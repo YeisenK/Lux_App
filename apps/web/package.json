@@ -1,6 +1,6 @@
 {
   "name": "@bc/web",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "scripts": {
     "dev": "node scripts/sync-bundled-packs.mjs && next dev -p 3000",
