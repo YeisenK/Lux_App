@@ -22,6 +22,7 @@ import { currentDay, doneCount, feastHint, startingSoon } from '@/lib/prayers/no
 import { todaySet } from '@/lib/rosary/flow';
 import { LAST_READ_KEY, type LastRead } from '@/lib/settings';
 import { lsGet } from '@/lib/storage';
+import { SimpleHome } from '@/components/simple/SimpleHome';
 
 function longDate(iso: string | null): string {
   if (!iso) return '';
@@ -73,6 +74,11 @@ function NovenasRail({ today }: { today: string | null }) {
 }
 
 export default function Home() {
+  const { settings } = useSettings();
+  return settings.simpleMode ? <SimpleHome /> : <NormalHome />;
+}
+
+function NormalHome() {
   const store = usePersonal();
   const version = useDefaultVersion();
   const versions = useVersions();

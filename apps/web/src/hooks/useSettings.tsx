@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { lsGet, lsSet } from '@/lib/storage';
-import { DEFAULT_SETTINGS, SETTINGS_KEY, mergeSettings, resolveTheme, type UserSettings } from '@/lib/settings';
+import { DEFAULT_SETTINGS, SETTINGS_KEY, mergeSettings, effectiveScales, resolveTheme, type UserSettings } from '@/lib/settings';
 import { getDb } from '@/lib/db';
 import { getSettings, putSettings } from '@/lib/personal';
 import { THEME_BG, applyNativeTheme } from '@/lib/native/theme';
@@ -50,8 +50,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       void applyNativeTheme(t);
     };
     apply();
-    root.style.setProperty('--font-scale', String(settings.fontScale));
-    root.style.setProperty('--prayer-scale', String(settings.prayerFontScale ?? 1));
+    const scales = effectiveScales(settings);
+    root.classList.toggle('simple', !!settings.simpleMode);
+    root.style.setProperty('--font-scale', String(scales.font));
+    root.style.setProperty('--prayer-scale', String(scales.prayer));
     root.style.setProperty('--line-height', String(settings.lineHeight));
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);

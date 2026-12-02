@@ -5,16 +5,21 @@ import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import type { Prayer, PrayerMoment } from '@bc/shared';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
+import { useSettings } from '@/hooks/useSettings';
+import { SimplePrayers } from '../simple/SimplePrayers';
 import { ArtHeader, Chip, EmptyState, ListGroup, ListRow, MOMENT_LABEL, ScreenHeader, Section } from '../ui';
 import { detailOf } from './PrayerReader';
 
 const MOMENTS: PrayerMoment[] = ['morning', 'midday', 'afternoon', 'night'];
 
 export function PrayerLibrary() {
-  const catId = useSearchParams().get('cat');
+  const params = useSearchParams();
+  const catId = params.get('cat');
+  const { settings } = useSettings();
   const { data: cat, isLoading } = usePrayerCatalog();
   const [moment, setMoment] = useState<PrayerMoment | null>(null);
 
+  if (settings.simpleMode && !catId && !params.get('todas')) return <SimplePrayers />;
   if (isLoading) return <p className="text-muted">Cargando…</p>;
   if (!cat || cat.empty) {
     return (

@@ -336,21 +336,22 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
       {/* Pie: navegación grande + audio */}
       <footer className="shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
         <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
-          <button type="button" onClick={prev} disabled={idx === 0} className="btn !min-h-[56px] !rounded-full !px-5 text-base" aria-label="Paso anterior">
-            <ChevronLeft /> <span className="hidden min-[400px]:inline">Anterior</span>
+          <button type="button" onClick={prev} disabled={idx === 0} className={`btn !rounded-full !px-5 text-base ${settings.simpleMode ? '!min-h-[72px]' : '!min-h-[56px]'}`} aria-label="Paso anterior">
+            <ChevronLeft /> <span className={settings.simpleMode ? '' : 'hidden min-[400px]:inline'}>Anterior</span>
           </button>
           <div className="flex min-w-[44px] flex-1 justify-center">
             {!paused && (
               <PrayerAudioButton
                 key={`${step.id}-${audioKey}`}
                 clipKey={audioKey}
+                className={settings.simpleMode ? '!h-16 !w-16' : ''}
                 repeat={settings.rosaryRepeatAves ? (step.id === 'open-aves' ? 3 : step.id.endsWith('-aves') ? 10 : 1) : 1}
                 autoPlay={settings.rosaryAutoplay}
                 onEnded={() => settings.rosaryAutoplay && next()}
               />
             )}
           </div>
-          <button type="button" onClick={next} className="btn btn-primary !min-h-[56px] !rounded-full !px-7 text-base" aria-label={isLast ? 'Terminar el Rosario' : 'Paso siguiente'}>
+          <button type="button" onClick={next} className={`btn btn-primary !rounded-full !px-7 text-base ${settings.simpleMode ? '!min-h-[72px] flex-1 !text-[1.25rem]' : '!min-h-[56px]'}`} aria-label={isLast ? 'Terminar el Rosario' : 'Paso siguiente'}>
             {isLast ? 'Terminar' : 'Siguiente'} {!isLast && <ChevronRight />}
           </button>
         </div>

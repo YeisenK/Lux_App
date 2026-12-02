@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ComponentType, ReactNode } from 'react';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
+import { useSettings } from '@/hooks/useSettings';
 import { LuxLogo } from './brand/LuxLogo';
 import { BookmarkIcon, ColumnsIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon } from './Icons';
 import { BookOpenIcon, HandsIcon, MoreIcon } from './icons/Sacred';
@@ -17,6 +18,14 @@ const MAIN: { id: Dest; href: string; label: string; Icon: Icon }[] = [
   { id: 'biblia', href: '/leer/', label: 'Biblia', Icon: () => <BookOpenIcon size={22} /> },
   { id: 'biblioteca', href: '/biblioteca/', label: 'Biblioteca', Icon: () => <LibraryIcon /> },
   { id: 'mas', href: '/mas/', label: 'Mi espacio', Icon: () => <MoreIcon size={22} /> },
+];
+
+/** Barra simplificada del modo sencillo: pocas pestañas con etiqueta siempre visible. */
+const SIMPLE_MAIN: { id: Dest; href: string; label: string; Icon: Icon }[] = [
+  { id: 'inicio', href: '/', label: 'Inicio', Icon: () => <HomeIcon /> },
+  { id: 'orar', href: '/oraciones/', label: 'Oraciones', Icon: () => <HandsIcon size={26} /> },
+  { id: 'biblia', href: '/leer/', label: 'Biblia', Icon: () => <BookOpenIcon size={26} /> },
+  { id: 'mas', href: '/ajustes/', label: 'Ajustes', Icon: () => <SettingsIcon /> },
 ];
 
 /**
@@ -68,11 +77,13 @@ function Brand() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname() ?? '/';
+  const simple = useSettings().settings.simpleMode;
+  const items = simple ? SIMPLE_MAIN : MAIN;
   const dest = destinationOf(path);
   const hide = useHideOnScroll();
   // En la lectura larga la barra inferior se retira al bajar y vuelve al subir.
   const reading = within(norm(path), '/leer') || within(norm(path), '/documento') || within(norm(path), '/libro');
-  const barHidden = reading && hide;
+  const barHidden = reading && hide && !simple;
   const dark = dest === 'orar' && !within(norm(path), '/rosario');
   const secondary = SECONDARY.filter((i) => ROUTE_READY[i.href] ?? true);
   const secondaryActive = (href: string) => norm(path) === norm(href);
@@ -86,7 +97,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Brand />
         </div>
         <nav aria-label="Principal" className="flex flex-col gap-1">
-          {MAIN.map((i) => {
+          {items.map((i) => {
             const on = dest === i.id;
             return (
               <Link
@@ -125,15 +136,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="Principal"
         className={`${dark ? 'theme-prayer ' : ''}pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur-xl transition-transform duration-200 md:hidden ${barHidden ? 'translate-y-full' : ''}`}
       >
-        <ul className="mx-auto grid max-w-xl grid-cols-5 px-1 pt-1">
-          {MAIN.map((i) => {
+        <ul className={`mx-auto grid max-w-xl ${simple ? 'grid-cols-4' : 'grid-cols-5'} px-1 pt-1`}>
+          {items.map((i) => {
             const on = dest === i.id;
             return (
               <li key={i.id}>
                 <Link
                   href={i.href}
                   aria-current={on ? 'page' : undefined}
-                  className={`tap flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] ${on ? 'font-semibold text-fg' : 'text-muted'}`}
+                  className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? 'font-bold text-fg underline decoration-2 underline-offset-4' : simple ? 'font-medium text-fg' : 'text-muted'}`}
                 >
                   <span className="grid h-7 w-12 place-items-center">
                     <i.Icon />

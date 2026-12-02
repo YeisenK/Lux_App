@@ -6,6 +6,7 @@ import { DailySettings } from '@/components/DailySettings';
 import { PrayerSettings } from '@/components/prayer/PrayerSettings';
 import { Banner, ScreenHeader, Toggle } from '@/components/ui';
 import { Modal } from '@/components/Modal';
+import { SimpleModeSwitch } from '@/components/simple/SimpleModeSwitch';
 import { StorageUsage } from '@/components/StorageUsage';
 import { WidgetStyleSettings } from '@/components/WidgetStyleSettings';
 import { useVersions } from '@/hooks/useBible';
@@ -119,6 +120,12 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-2xl">
       <ScreenHeader back="/mas/" title="Ajustes" subtitle="Apariencia, lectura, oración y tus datos. Todo se guarda en este dispositivo." />
+
+      <section className="card-soft mb-5" aria-labelledby="sm">
+        <h2 id="sm" className="mb-2 font-display text-[1.15rem]">Modo sencillo</h2>
+        <p className="mb-3 text-sm text-muted">Letra más grande, botones enormes y solo lo esencial: el versículo y Evangelio de hoy, el Rosario, las oraciones básicas y la Biblia. Pensado para quien prefiere menos opciones. Puedes volver al modo normal en cualquier momento desde aquí.</p>
+        <SimpleModeSwitch />
+      </section>
 
       <section className="card-soft mb-5" aria-labelledby="ap">
         <h2 id="ap" className="mb-3 font-display text-[1.15rem]">Apariencia y lectura</h2>

@@ -115,3 +115,19 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
 .verse-hl { background: rgb(var(--mark) / .55); border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/*
+ * Modo sencillo (html.simple): letra grande, más contraste, zonas táctiles de 56px y foco muy visible.
+ * Se apoya en las mismas variables de tema; solo refuerza texto secundario y bordes.
+ */
+html.simple { font-size: 118.75%; }
+html.simple[data-theme] { --muted: var(--fg); --line: var(--fg); }
+html.simple .text-muted { opacity: .88; }
+html.simple .text-\[10px\], html.simple .text-\[11px\], html.simple .text-\[12px\], html.simple .text-\[13px\], html.simple .text-\[13\.5px\], html.simple .text-\[14px\], html.simple .text-xs, html.simple .text-sm { font-size: 1rem; line-height: 1.5; }
+html.simple .btn, html.simple .input, html.simple .btn-primary { min-height: 56px; font-size: 1.05rem; border-width: 2px; }
+html.simple .card-soft, html.simple .card { border-width: 2px; }
+html.simple :focus-visible { outline: 4px solid rgb(var(--accent)); outline-offset: 3px; }
+html.simple .h-page { font-size: 2.1rem; }
+.simple-big { @apply tap flex min-h-[88px] w-full items-center gap-4 rounded-3xl border-2 border-fg bg-surface px-5 py-4 text-left text-[1.35rem] font-bold leading-snug text-fg hover:bg-sunken; }
+.simple-big-primary { @apply border-transparent bg-ink text-ink-fg hover:bg-ink hover:opacity-90; }
+html.simple a[aria-label='Volver'] { min-height: 56px; }

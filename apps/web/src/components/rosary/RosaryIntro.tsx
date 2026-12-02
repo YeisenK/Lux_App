@@ -29,6 +29,7 @@ export function RosaryIntro() {
   const [intention, setIntention] = useState('');
   const [busy, setBusy] = useState(false);
   const [confirmNew, setConfirmNew] = useState(false);
+  const [moreOptions, setMoreOptions] = useState(false);
 
   const rosary = catalog.data?.rosary ?? null;
   if (catalog.isLoading) return <p className="text-muted">Preparando el Rosario…</p>;
@@ -73,6 +74,55 @@ export function RosaryIntro() {
   };
 
   const primaryBtn = 'bg-ink text-ink-fg';
+
+  // Modo sencillo: un botón enorme para empezar, la voz a un toque y el resto de opciones escondidas.
+  if (settings.simpleMode && !moreOptions) {
+    const voiceOn = settings.prayerVoice !== null;
+    return (
+      <div className="mx-auto max-w-xl" data-testid="simple-rosary">
+        <ScreenHeader back="/" title="Rezar el Rosario" subtitle={`Hoy, ${weekday}: ${MYSTERY_SET_LABEL[today]}.`} />
+        {session && plan?.kind === 'resume' && (
+          <button type="button" onClick={resume} className={`mb-4 flex min-h-[88px] w-full items-center justify-center gap-2 rounded-3xl px-6 text-[1.35rem] font-bold ${primaryBtn}`}>
+            Continuar donde iba <ChevronRight />
+          </button>
+        )}
+        <button type="button" disabled={busy} onClick={() => void start()} className={`flex min-h-[88px] w-full items-center justify-center rounded-3xl px-6 text-[1.35rem] font-bold disabled:opacity-60 ${session && plan?.kind === 'resume' ? 'border-2 border-fg' : primaryBtn}`}>
+          Comenzar el Rosario de hoy
+        </button>
+        <div className="mt-6 flex flex-col gap-3">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={voiceOn}
+            onClick={() => update({ prayerVoice: voiceOn ? null : 'audio.oraciones.fraile', ...(voiceOn ? { rosaryAutoplay: false } : {}) })}
+            className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-2xl border-2 border-fg px-5 py-3 text-left"
+          >
+            <span>
+              <span className="block text-[1.15rem] font-bold">Escuchar la voz</span>
+              <span className="block text-[1rem]">{voiceOn ? 'Activada: una voz reza contigo.' : 'Desactivada. Toca para activarla.'}</span>
+            </span>
+            <span aria-hidden="true" className="rounded-full border-2 border-fg px-3 py-1 text-[1rem] font-bold">{voiceOn ? 'Sí' : 'No'}</span>
+          </button>
+          {voiceOn && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.rosaryAutoplay}
+              onClick={() => update({ rosaryAutoplay: !settings.rosaryAutoplay })}
+              className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-2xl border-2 border-fg px-5 py-3 text-left"
+            >
+              <span>
+                <span className="block text-[1.15rem] font-bold">Avanzar solo con la voz</span>
+                <span className="block text-[1rem]">{settings.rosaryAutoplay ? 'Activado: pasa solo a la siguiente oración.' : 'Desactivado: tú pulsas «Siguiente».'}</span>
+              </span>
+              <span aria-hidden="true" className="rounded-full border-2 border-fg px-3 py-1 text-[1rem] font-bold">{settings.rosaryAutoplay ? 'Sí' : 'No'}</span>
+            </button>
+          )}
+          <button type="button" onClick={() => setMoreOptions(true)} className="btn">Más opciones del Rosario</button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

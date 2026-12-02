@@ -69,6 +69,8 @@ export interface UserSettings {
   prayerFontScale: number;
   /** Mostrar el texto latino debajo cuando exista */
   prayerShowLatin: boolean;
+  /** Modo sencillo: letra grande, botones enormes, inicio y navegación reducidos (pensado para personas mayores). */
+  simpleMode: boolean;
 }
 
 export const DEFAULT_SETTINGS: UserSettings = {
@@ -118,7 +120,21 @@ export const DEFAULT_SETTINGS: UserSettings = {
   rosaryAutoplay: false,
   prayerFontScale: 1,
   prayerShowLatin: false,
+  simpleMode: false,
 };
+
+/** Tamaños mínimos de letra con el modo sencillo activo (no modifican lo guardado: al salir vuelven los del usuario). */
+export const SIMPLE_MIN_FONT_SCALE = 1.25;
+export const SIMPLE_MIN_PRAYER_SCALE = 1.4;
+
+/** Escalas de letra efectivas: con el modo sencillo se garantiza un mínimo grande. */
+export function effectiveScales(s: Pick<UserSettings, 'simpleMode' | 'fontScale' | 'prayerFontScale'>): { font: number; prayer: number } {
+  const prayer = s.prayerFontScale ?? 1;
+  return s.simpleMode ? { font: Math.max(s.fontScale, SIMPLE_MIN_FONT_SCALE), prayer: Math.max(prayer, SIMPLE_MIN_PRAYER_SCALE) } : { font: s.fontScale, prayer };
+}
+
+/** Oraciones básicas del modo sencillo, en orden (las que no existan en el devocionario se omiten). */
+export const SIMPLE_PRAYER_IDS = ['senal-de-la-cruz', 'padre-nuestro', 'ave-maria', 'gloria', 'credo-apostoles', 'angel-de-la-guarda', 'san-miguel-arcangel', 'salve', 'acto-de-contricion'];
 
 export const SETTINGS_KEY = 'bc.settings';
 
