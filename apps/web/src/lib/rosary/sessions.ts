@@ -4,7 +4,7 @@
  */
 import { MYSTERY_SET_LABEL, type MysterySet, type RosaryData } from '@bc/shared';
 import { getDb, type AppDb, type RosarySessionRow } from '../db';
-import { shiftIso, todayIso } from '../daily/date';
+import { prayerDayIso, shiftIso } from '../daily/date';
 import { buildSteps, firstStepOfDecade, optionsKey, parseOptionsKey, phaseOf, type RosaryOptions } from './flow';
 
 const newId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`);
@@ -124,7 +124,7 @@ export function rosaryStats(rows: Pick<RosarySessionRow, 'completedAt'>[], today
   for (const r of rows) {
     if (!r.completedAt) continue;
     total++;
-    const d = todayIso(tz, new Date(r.completedAt));
+    const d = prayerDayIso(tz, new Date(r.completedAt));
     days.add(d);
     if (d.slice(0, 7) === today.slice(0, 7)) thisMonth++;
   }

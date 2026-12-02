@@ -21,6 +21,7 @@ import org.json.JSONObject;
 /**
  * Widget «Versículo del día». Muestra el versículo que la app dejó para hoy (plugin LuxWidget) o,
  * si la app no se ha abierto hoy, el del ciclo incluido en res/raw/versiculos_dia.json (Biblia BLL).
+ * Estilo por widget (WidgetStyle, elegido en WidgetConfigActivity o en Ajustes de la app).
  * Se actualiza a medianoche (alarma inexacta, sin permisos especiales) y cada 3 h como respaldo.
  */
 public class VerseWidgetProvider extends AppWidgetProvider {
@@ -50,6 +51,11 @@ public class VerseWidgetProvider extends AppWidgetProvider {
     }
 
     @Override
+    public void onDeleted(Context context, int[] ids) {
+        for (int id : ids) WidgetStyle.forget(context, id);
+    }
+
+    @Override
     public void onDisabled(Context context) {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am != null) am.cancel(midnightIntent(context));
@@ -76,6 +82,12 @@ public class VerseWidgetProvider extends AppWidgetProvider {
         PendingIntent pi = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         for (int id : ids) {
             RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_versiculo);
+            WidgetStyle st = WidgetStyle.forWidget(context, id);
+            rv.setInt(R.id.widget_root, "setBackgroundResource", st.background);
+            rv.setInt(R.id.widget_star, "setColorFilter", st.accent);
+            rv.setTextColor(R.id.widget_label, st.accent);
+            rv.setTextColor(R.id.widget_text, st.text);
+            rv.setTextColor(R.id.widget_ref, st.muted);
             rv.setTextViewText(R.id.widget_text, verse[0]);
             rv.setTextViewText(R.id.widget_ref, verse[1]);
             rv.setTextViewText(R.id.widget_label, verse[2]);

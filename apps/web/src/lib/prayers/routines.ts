@@ -4,7 +4,7 @@
  */
 import type { PrayerMoment, RoutineTemplate } from '@bc/shared';
 import { getDb, type AppDb, type RoutineLogRow, type RoutineRow } from '../db';
-import { shiftIso, todayIso } from '../daily/date';
+import { shiftIso, prayerDayIso } from '../daily/date';
 
 export type Reminder = NonNullable<RoutineRow['reminder']>;
 export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
@@ -100,7 +100,7 @@ export async function moveItem(routineId: string, from: number, to: number, db: 
 /** Hecho de hoy por rutina: routineId → elementos marcados. */
 export type DoneMap = Map<string, Set<string>>;
 
-export async function doneForDate(date: string = todayIso(), db: AppDb = getDb()): Promise<DoneMap> {
+export async function doneForDate(date: string = prayerDayIso(), db: AppDb = getDb()): Promise<DoneMap> {
   const rows = await db.routineLog.where('date').equals(date).toArray();
   const m: DoneMap = new Map();
   for (const r of rows) {
@@ -111,7 +111,7 @@ export async function doneForDate(date: string = todayIso(), db: AppDb = getDb()
 }
 
 /** Marca un elemento como hecho en todas las rutinas de ese día que lo contengan. Devuelve cuántas. */
-export async function markItemDone(item: string, date: string = todayIso(), db: AppDb = getDb()): Promise<number> {
+export async function markItemDone(item: string, date: string = prayerDayIso(), db: AppDb = getDb()): Promise<number> {
   const routines = (await db.routines.toArray()).filter((r) => r.items.includes(item));
   const doneAt = new Date().toISOString();
   const rows: RoutineLogRow[] = routines.map((r) => ({ key: logKey(date, r.id, item), date, routineId: r.id, item, doneAt }));
@@ -120,7 +120,7 @@ export async function markItemDone(item: string, date: string = todayIso(), db: 
 }
 
 /** Alterna la casilla de un elemento en una rutina. Devuelve el nuevo estado (true = hecho). */
-export async function toggleDone(routineId: string, item: string, date: string = todayIso(), db: AppDb = getDb()): Promise<boolean> {
+export async function toggleDone(routineId: string, item: string, date: string = prayerDayIso(), db: AppDb = getDb()): Promise<boolean> {
   const key = logKey(date, routineId, item);
   if (await db.routineLog.get(key)) {
     await db.routineLog.delete(key);
@@ -157,7 +157,7 @@ export function pickRoutine(routines: RoutineRow[], moment: PrayerMoment, done?:
   return null;
 }
 
-export async function routineForMoment(moment: PrayerMoment, db: AppDb = getDb(), date: string = todayIso()): Promise<RoutineRow | null> {
+export async function routineForMoment(moment: PrayerMoment, db: AppDb = getDb(), date: string = prayerDayIso()): Promise<RoutineRow | null> {
   return pickRoutine(await listRoutines(db), moment, await doneForDate(date, db));
 }
 
@@ -181,7 +181,7 @@ export function computeProgress(routines: RoutineRow[], done: DoneMap): Progress
   return { done: d, total: t, ratio: t ? d / t : 0, byRoutine };
 }
 
-export async function progressForDate(date: string = todayIso(), db: AppDb = getDb()): Promise<Progress> {
+export async function progressForDate(date: string = prayerDayIso(), db: AppDb = getDb()): Promise<Progress> {
   return computeProgress(await listRoutines(db), await doneForDate(date, db));
 }
 
@@ -189,7 +189,7 @@ export async function progressForDate(date: string = todayIso(), db: AppDb = get
  * Días seguidos con al menos un elemento rezado, hasta hoy. Si hoy aún no se ha rezado, la racha
  * cuenta desde ayer (no se rompe hasta que acabe el día).
  */
-export async function streak(db: AppDb = getDb(), today: string = todayIso()): Promise<number> {
+export async function streak(db: AppDb = getDb(), today: string = prayerDayIso()): Promise<number> {
   const dates = new Set((await db.routineLog.toArray()).map((r) => r.date));
   let day = dates.has(today) ? today : shiftIso(today, -1);
   let n = 0;
@@ -223,6 +223,6 @@ export async function ensureDefaultRoutines(templates: RoutineTemplate[], db: Ap
 }
 
 /** Marca un elemento como hecho en una rutina (idempotente, a diferencia de `toggleDone`). */
-export async function setItemDone(routineId: string, item: string, date: string = todayIso(), db: AppDb = getDb()): Promise<void> {
+export async function setItemDone(routineId: string, item: string, date: string = prayerDayIso(), db: AppDb = getDb()): Promise<void> {
   await db.routineLog.put({ key: logKey(date, routineId, item), date, routineId, item, doneAt: new Date().toISOString() });
 }

@@ -31,6 +31,17 @@ export function todayIso(tz?: string | null, now: Date = new Date()): string {
   return `${String(now.getFullYear()).padStart(4, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
+/**
+ * Hora a la que empieza el «día de oración». Rutinas, novenas, Rosario y Horas no cambian de día a medianoche,
+ * sino a las 4:00: quien reza a la 1 de la madrugada sigue en el día anterior (como las Completas).
+ */
+export const PRAYER_DAY_START_HOUR = 4;
+
+/** Día de oración `YYYY-MM-DD`: el de hoy, o el de ayer si aún no son las 4:00. */
+export function prayerDayIso(tz?: string | null, now: Date = new Date()): string {
+  return todayIso(tz, new Date(now.getTime() - PRAYER_DAY_START_HOUR * 3_600_000));
+}
+
 export function shiftIso(iso: string, days: number): string {
   const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);

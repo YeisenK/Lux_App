@@ -120,7 +120,7 @@ describe('todaySet', () => {
     expect(todaySet(new Date(2026, 10, 26, 12))).toBe('luminous'); // jueves
   });
   it('respeta la zona horaria', () => {
-    const d = new Date('2026-11-23T02:00:00Z'); // lunes 02:00 UTC = domingo 21:00 en Lima
+    const d = new Date('2026-11-23T04:30:00Z'); // lunes 04:30 UTC = domingo 23:30 en Lima
     expect(todaySet(d, 'UTC')).toBe('joyful');
     expect(todaySet(d, 'America/Lima')).toBe('glorious');
   });

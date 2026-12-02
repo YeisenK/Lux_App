@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { MYSTERY_SET_LABEL } from '@bc/shared';
 import { useSettings } from '@/hooks/useSettings';
-import { formatLongDate, todayIso } from '@/lib/daily/date';
+import { formatLongDate, prayerDayIso } from '@/lib/daily/date';
 import { deleteSession, rosaryStats } from '@/lib/rosary/sessions';
 import { TrashIcon } from '../icons/Sacred';
 import { EmptyState, IconButton, ListGroup, ListRow, ScreenHeader, Section } from '../ui';
@@ -23,7 +23,7 @@ export function RosaryHistory() {
   const qc = useQueryClient();
   const q = useRosaryHistory();
   const rows = q.data ?? [];
-  const stats = rosaryStats(rows, todayIso(settings.timeZone), settings.timeZone);
+  const stats = rosaryStats(rows, prayerDayIso(settings.timeZone), settings.timeZone);
 
   const remove = async (id: string) => {
     if (!window.confirm('¿Quitar este Rosario del historial?')) return;
@@ -51,7 +51,7 @@ export function RosaryHistory() {
             <ListGroup>
               {rows.map((r) => {
                 const at = new Date(r.completedAt!);
-                const day = todayIso(settings.timeZone, at);
+                const day = prayerDayIso(settings.timeZone, at);
                 return (
                   <ListRow
                     key={r.id}

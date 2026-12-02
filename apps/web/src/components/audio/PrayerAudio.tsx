@@ -5,6 +5,7 @@
  * No renderiza nada si no hay voz elegida o si el clip no existe en el paquete de audio.
  */
 import { useEffect, useRef } from 'react';
+import { resolvePrayerAudioKey } from '@bc/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ProgressRing } from '@/components/ui';
 import { PauseIcon, PlayIcon } from '@/components/icons/Sacred';
@@ -17,9 +18,11 @@ import { useAudioState } from '@/lib/audio/useAudio';
  * `repeat`: número de veces que suena el clip seguido (p. ej. 10 Ave Marías de una decena
  * con rosario físico); `onEnded` se llama solo al terminar la última repetición.
  */
-export function PrayerAudioButton({ clipKey, autoPlay, onEnded, repeat = 1, className = '' }: { clipKey: string; autoPlay?: boolean; onEnded?: () => void; repeat?: number; className?: string }) {
+export function PrayerAudioButton({ clipKey: baseKey, autoPlay, onEnded, repeat = 1, className = '' }: { clipKey: string; autoPlay?: boolean; onEnded?: () => void; repeat?: number; className?: string }) {
   const { settings } = useSettings();
   const voice = settings.prayerVoice;
+  // Si el usuario eligió otra forma de la oración (p. ej. «Por la señal…»), suena esa forma.
+  const clipKey = resolvePrayerAudioKey(baseKey, settings.prayerVariants);
   const exists = useLiveQuery(() => hasClip(voice, clipKey), [voice, clipKey]);
   const audio = useAudioState();
   const doneRef = useRef(onEnded);

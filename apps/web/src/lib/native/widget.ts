@@ -85,3 +85,36 @@ export function widgetLinkPath(url: string | null | undefined): string | null {
     return null;
   }
 }
+
+/** Estilos del widget (mismos ids que WidgetStyle.java). */
+export const WIDGET_STYLES = [
+  { id: 'negro', label: 'Negro', detail: 'Acento plata', bg: '#000000', fg: '#ececee', accent: '#d6d6da' },
+  { id: 'noche', label: 'Azul noche', detail: 'Acento dorado', bg: '#0b0b12', fg: '#f3eee4', accent: '#e2b866' },
+  { id: 'grafito', label: 'Grafito', detail: 'Acento bronce', bg: '#181716', fg: '#ede8e0', accent: '#c8aa78' },
+  { id: 'claro', label: 'Claro', detail: 'Fondo blanco', bg: '#fbfaff', fg: '#1c1b22', accent: '#8a6420' },
+  { id: 'pergamino', label: 'Pergamino', detail: 'Tono sepia', bg: '#f2e6cc', fg: '#3b2f1e', accent: '#8a5a1e' },
+  { id: 'translucido', label: 'Translúcido', detail: 'Deja ver el fondo de pantalla', bg: 'rgba(0,0,0,.5)', fg: '#ffffff', accent: '#e2b866' },
+] as const;
+export type WidgetStyleId = (typeof WIDGET_STYLES)[number]['id'];
+
+/** ¿Android nativo? (el widget solo existe allí) */
+export async function isAndroidApp(): Promise<boolean> {
+  try {
+    const { Capacitor } = await import('@capacitor/core');
+    return Capacitor.getPlatform() === 'android';
+  } catch {
+    return false;
+  }
+}
+
+/** Aplica el estilo a todos los widgets colocados. Devuelve cuántos hay (null si no se pudo). */
+export async function setWidgetStyle(style: WidgetStyleId): Promise<number | null> {
+  if (!(await isAndroidApp())) return null;
+  try {
+    const { registerPlugin } = await import('@capacitor/core');
+    const LuxWidget = registerPlugin<{ setStyle(p: { style: string }): Promise<{ widgets: number }> }>('LuxWidget');
+    return (await LuxWidget.setStyle({ style })).widgets;
+  } catch {
+    return null;
+  }
+}

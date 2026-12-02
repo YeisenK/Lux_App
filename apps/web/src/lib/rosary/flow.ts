@@ -4,7 +4,7 @@
  * digital (cuentas en pantalla) y la física (con el rosario del usuario).
  */
 import { MYSTERY_SET_LABEL, mysterySetForWeekday, type Mystery, type MysterySet, type RosaryData } from '@bc/shared';
-import { todayIso } from '../daily/date';
+import { prayerDayIso } from '../daily/date';
 
 export type StepKind = 'prayer' | 'announce' | 'passage' | 'reflection' | 'cue';
 export type BeadType = 'crucifix' | 'large' | 'small' | 'centre';
@@ -256,9 +256,9 @@ export function reachedBead(steps: RosaryStep[], i: number): number {
 /** ¿Es el tramo final (ya fuera de las decenas)? */
 export const isClosing = (steps: RosaryStep[], i: number) => phaseOf(steps, i) === 6;
 
-/** Misterios del día según el día de la semana local (o de `tz` si existe). */
+/** Misterios del día según el día de la semana local (o de `tz` si existe); antes de las 4:00 cuenta el día anterior. */
 export function todaySet(date: Date = new Date(), tz?: string | null): MysterySet {
-  const [y, m, d] = todayIso(tz, date).split('-').map(Number) as [number, number, number];
+  const [y, m, d] = prayerDayIso(tz, date).split('-').map(Number) as [number, number, number];
   return mysterySetForWeekday(new Date(Date.UTC(y, m - 1, d)).getUTCDay());
 }
 

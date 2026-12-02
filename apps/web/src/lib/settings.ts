@@ -57,6 +57,8 @@ export interface UserSettings {
   rosaryExtras: string[];
   /** Rezar el Rosario en latín: oraciones y anuncios de los misterios en latín (pasajes y reflexiones siguen en español) */
   rosaryLatin: boolean;
+  /** Estilo del widget «Versículo del día» (Android): ids de WIDGET_STYLES */
+  widgetStyle: 'negro' | 'noche' | 'grafito' | 'claro' | 'pergamino' | 'translucido';
   /** Variantes elegidas por oración: { "padre-nuestro": "espana" } */
   prayerVariants: Record<string, string>;
   /** Paquete de audio (voz) para oír las oraciones; null = sin voz */
@@ -110,6 +112,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   rosaryPassages: true,
   rosaryExtras: ['fatima'],
   rosaryLatin: false,
+  widgetStyle: 'negro',
   prayerVariants: {},
   prayerVoice: 'audio.oraciones.fraile', // voz Fraile incluida en la app
   rosaryAutoplay: false,

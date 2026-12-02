@@ -11,3 +11,13 @@ describe('Rosario en latín', () => {
     expect(latinAudioKey('prayer:ave-maria')).toBe('prayer:ave-maria:la');
   });
 });
+
+import { resolvePrayerAudioKey } from './prayers';
+describe('audio de formas alternativas', () => {
+  it('usa la forma elegida solo en claves de oración simples', () => {
+    const v = { 'senal-de-la-cruz': 'larga' };
+    expect(resolvePrayerAudioKey('prayer:senal-de-la-cruz', v)).toBe('prayer:senal-de-la-cruz~larga');
+    expect(resolvePrayerAudioKey('prayer:senal-de-la-cruz:la', v)).toBe('prayer:senal-de-la-cruz:la');
+    expect(resolvePrayerAudioKey('prayer:gloria', v)).toBe('prayer:gloria');
+  });
+});

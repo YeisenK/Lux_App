@@ -1,7 +1,7 @@
 /** Progreso personal de las novenas (tabla `novenaProgress`, una fila por novena). */
 import type { Novena } from '@bc/shared';
 import { getDb, type AppDb, type NovenaProgressRow } from '../db';
-import { shiftIso, todayIso } from '../daily/date';
+import { shiftIso, prayerDayIso } from '../daily/date';
 import { recordPrayed } from './history';
 import { markItemDone } from './routines';
 
@@ -66,14 +66,14 @@ export function currentDay(p: Pick<NovenaProgressRow, 'done'> | undefined, total
 }
 
 /** Día que correspondería por calendario si se hubiera rezado cada día desde el inicio (acotado a 1..total). */
-export function calendarDay(p: Pick<NovenaProgressRow, 'startedAt'>, total: number, today: string = todayIso()): number {
+export function calendarDay(p: Pick<NovenaProgressRow, 'startedAt'>, total: number, today: string = prayerDayIso()): number {
   const start = p.startedAt.slice(0, 10);
   const n = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86_400_000) + 1;
   return Math.max(1, Math.min(total, n));
 }
 
 /** Aviso si hay más de un día de retraso respecto al calendario. */
-export function daysBehind(p: NovenaProgressRow, total: number, today: string = todayIso()): number {
+export function daysBehind(p: NovenaProgressRow, total: number, today: string = prayerDayIso()): number {
   const cur = currentDay(p, total);
   return cur === null ? 0 : Math.max(0, calendarDay(p, total, today) - cur);
 }
@@ -85,7 +85,7 @@ export function daysBehind(p: NovenaProgressRow, total: number, today: string = 
 export async function markDayDone(novena: Pick<Novena, 'id' | 'days'>, day: number, opts: { date?: string; markRoutine?: boolean; title?: string; db?: AppDb; now?: Date } = {}): Promise<NovenaProgressRow> {
   const db = opts.db ?? getDb();
   const now = opts.now ?? new Date();
-  const date = opts.date ?? todayIso();
+  const date = opts.date ?? prayerDayIso();
   const total = novena.days.length;
   const base = (await db.novenaProgress.get(novena.id)) ?? (await startNovena(novena.id, undefined, db, now));
   const done = { ...base.done, [day]: date };
@@ -120,7 +120,7 @@ const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Próxima celebración de la fiesta (hoy cuenta) y fecha sugerida de inicio: 9 días antes. */
-export function feastTiming(feast: { month: number; day: number }, today: string = todayIso(), length = NOVENA_LENGTH_DAYS): FeastTiming {
+export function feastTiming(feast: { month: number; day: number }, today: string = prayerDayIso(), length = NOVENA_LENGTH_DAYS): FeastTiming {
   const y = Number(today.slice(0, 4));
   let feastDate = `${y}-${pad(feast.month)}-${pad(feast.day)}`;
   if (feastDate < today) feastDate = `${y + 1}-${pad(feast.month)}-${pad(feast.day)}`;
@@ -129,7 +129,7 @@ export function feastTiming(feast: { month: number; day: number }, today: string
 }
 
 /** Novenas cuya fiesta está cerca: el inicio sugerido cae en los próximos `withinDays` días (o ya pasó sin llegar a la fiesta). */
-export function startingSoon(novenas: Novena[], today: string = todayIso(), withinDays = 14): { novena: Novena; timing: FeastTiming }[] {
+export function startingSoon(novenas: Novena[], today: string = prayerDayIso(), withinDays = 14): { novena: Novena; timing: FeastTiming }[] {
   return novenas
     .filter((n) => n.feast)
     .map((n) => ({ novena: n, timing: feastTiming(n.feast!, today, n.days.length || NOVENA_LENGTH_DAYS) }))

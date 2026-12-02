@@ -3,18 +3,18 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { getDb, type NovenaProgressRow, type RoutineRow } from '@/lib/db';
-import { todayIso } from '@/lib/daily/date';
+import { prayerDayIso } from '@/lib/daily/date';
 import { useSettings } from '@/hooks/useSettings';
 import { computeProgress, doneForDate, listRoutines, type DoneMap, type Progress } from '@/lib/prayers/routines';
 import { listInProgress, listScheduled } from '@/lib/prayers/novenas';
 
-/** Fecha de hoy en la zona del usuario; se refresca al pasar la medianoche. */
+/** Día de oración en la zona del usuario (cambia a las 4:00, no a medianoche); se refresca cada minuto. */
 export function useToday(): string {
   const { settings } = useSettings();
-  const [d, setD] = useState(() => todayIso(settings.timeZone));
+  const [d, setD] = useState(() => prayerDayIso(settings.timeZone));
   useEffect(() => {
-    setD(todayIso(settings.timeZone));
-    const t = setInterval(() => setD(todayIso(settings.timeZone)), 60_000);
+    setD(prayerDayIso(settings.timeZone));
+    const t = setInterval(() => setD(prayerDayIso(settings.timeZone)), 60_000);
     return () => clearInterval(t);
   }, [settings.timeZone]);
   return d;

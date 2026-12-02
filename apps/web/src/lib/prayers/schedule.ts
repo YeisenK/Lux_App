@@ -2,7 +2,7 @@
 import type { Novena } from '@bc/shared';
 import type { LiturgyOptions } from '@bc/shared';
 import { getDb, type AppDb, type NovenaProgressRow, type RoutineRow } from '../db';
-import { shiftIso, todayIso } from '../daily/date';
+import { shiftIso, prayerDayIso } from '../daily/date';
 import { novenaFeastDate } from '../notifications/liturgical';
 import { novenaKey } from './novenas';
 import { ALL_DAYS } from './routines';
@@ -25,7 +25,7 @@ export const startToEndOn = (feastIso: string, totalDays: number): string => shi
 export const endDate = (startIso: string, totalDays: number): string => shiftIso(startIso, totalDays - 1);
 
 /** Programada: empieza en el futuro y aún no se ha rezado ningún día. */
-export function isScheduled(p: Pick<NovenaProgressRow, 'startedAt' | 'done' | 'completedAt'>, today: string = todayIso()): boolean {
+export function isScheduled(p: Pick<NovenaProgressRow, 'startedAt' | 'done' | 'completedAt'>, today: string = prayerDayIso()): boolean {
   return !p.completedAt && p.startedAt.slice(0, 10) > today && Object.keys(p.done).length === 0;
 }
 
@@ -45,13 +45,13 @@ export async function scheduleNovena(novena: Pick<Novena, 'id' | 'title'>, start
     ? { ...cur!, updatedAt: now.toISOString() }
     : { novenaId: novena.id, startedAt: `${startIso}T00:00:00.000Z`, done: {}, completedAt: null, updatedAt: now.toISOString(), ...(text ? { intention: text } : {}) };
   await db.novenaProgress.put(row);
-  if (opts.reminderTime) await setNovenaReminder(novena, opts.reminderTime, startIso, opts.today ?? todayIso(), db, now);
+  if (opts.reminderTime) await setNovenaReminder(novena, opts.reminderTime, startIso, opts.today ?? prayerDayIso(), db, now);
   else await removeNovenaReminder(novena.id, db);
   return row;
 }
 
 /** Recordatorio diario como rutina de un solo elemento (usa el sistema de avisos de las rutinas). Activo desde el día de inicio. */
-export async function setNovenaReminder(novena: Pick<Novena, 'id' | 'title'>, time: string, startIso: string, today: string = todayIso(), db: AppDb = getDb(), now: Date = new Date()): Promise<RoutineRow> {
+export async function setNovenaReminder(novena: Pick<Novena, 'id' | 'title'>, time: string, startIso: string, today: string = prayerDayIso(), db: AppDb = getDb(), now: Date = new Date()): Promise<RoutineRow> {
   const id = reminderRoutineId(novena.id);
   const prev = await db.routines.get(id);
   const order = prev?.order ?? (await db.routines.toArray()).reduce((m, r) => Math.max(m, r.order + 1), 0);
@@ -75,7 +75,7 @@ export async function removeNovenaReminder(novenaId: string, db: AppDb = getDb()
 }
 
 /** Enciende los recordatorios de las novenas programadas cuyo inicio ya llegó. Devuelve cuántos activó. */
-export async function activateDueReminders(today: string = todayIso(), db: AppDb = getDb()): Promise<number> {
+export async function activateDueReminders(today: string = prayerDayIso(), db: AppDb = getDb()): Promise<number> {
   const rows = (await db.routines.toArray()).filter((r) => r.id.startsWith('novena-reminder-') && r.reminder && !r.reminder.enabled);
   let n = 0;
   for (const r of rows) {

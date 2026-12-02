@@ -11,7 +11,7 @@ import { MYSTERY_SET_LABEL, NATURE_HELP, NATURE_LABEL, PRAYER_LATIN_TITLE, latin
 import type { RosarySessionRow } from '@/lib/db';
 import { buildSteps, decadeLargeBead, isClosing, mysteryHeading, parseOptionsKey, progressOf, reachedBead, type RosaryOptions, type RosaryStep } from '@/lib/rosary/flow';
 import { completeSession, saveStep } from '@/lib/rosary/sessions';
-import { formatLongDate, todayIso } from '@/lib/daily/date';
+import { formatLongDate, prayerDayIso } from '@/lib/daily/date';
 import { prayerText } from '@/lib/prayers/catalog';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useSettings } from '@/hooks/useSettings';
@@ -406,7 +406,7 @@ function DecadeDots({ current }: { current: number }) {
 }
 
 function Closing({ session, completedAt, tz }: { session: RosarySessionRow; completedAt: string; tz: string | null }) {
-  const day = todayIso(tz, new Date(completedAt));
+  const day = prayerDayIso(tz, new Date(completedAt));
   const back = getVolver();
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-sacred px-6 text-center" style={SAFE} role="region" aria-label="Rosario completado">

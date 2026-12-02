@@ -7,6 +7,7 @@ import { PrayerSettings } from '@/components/prayer/PrayerSettings';
 import { Banner, ScreenHeader, Toggle } from '@/components/ui';
 import { Modal } from '@/components/Modal';
 import { StorageUsage } from '@/components/StorageUsage';
+import { WidgetStyleSettings } from '@/components/WidgetStyleSettings';
 import { useVersions } from '@/hooks/useBible';
 import { useSettings } from '@/hooks/useSettings';
 import { exportBackup, hasEncryptedDiary, importBackup } from '@/lib/backup';
@@ -139,6 +140,8 @@ export default function Page() {
       </section>
 
       <PrayerSettings />
+
+      <WidgetStyleSettings />
 
       <section className="card-soft mb-5" aria-labelledby="vs">
         <h2 id="vs" className="mb-3 font-display text-[1.15rem]">Versiones</h2>

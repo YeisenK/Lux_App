@@ -1,5 +1,7 @@
 package io.github.yeisenk.lux;
 
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -40,5 +42,22 @@ public class LuxWidgetPlugin extends Plugin {
         } catch (Exception e) {
             call.reject(e.getMessage());
         }
+    }
+
+    /** Estilo de todos los widgets, elegido en Ajustes de la app. */
+    @PluginMethod
+    public void setStyle(PluginCall call) {
+        String style = call.getString("style", "");
+        if (WidgetStyle.byId(style) == null) {
+            call.reject("Estilo desconocido");
+            return;
+        }
+        Context ctx = getContext();
+        int[] ids = AppWidgetManager.getInstance(ctx).getAppWidgetIds(new ComponentName(ctx, VerseWidgetProvider.class));
+        WidgetStyle.setDefault(ctx, style, ids);
+        VerseWidgetProvider.refreshAll(ctx);
+        JSObject r = new JSObject();
+        r.put("widgets", ids.length);
+        call.resolve(r);
     }
 }

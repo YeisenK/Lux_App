@@ -8,7 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { PACK_FORMAT_VERSION, latinAudioKey, latinMysteryAnnounce, parseReference, type AudioClip, type AudioPack, type BiblePack, type CatalogEntry, type PrayersPack } from '@bc/shared';
+import { PACK_FORMAT_VERSION, latinAudioKey, latinMysteryAnnounce, parseReference, variantAudioKey, type AudioClip, type AudioPack, type BiblePack, type CatalogEntry, type PrayersPack } from '@bc/shared';
 import { gzipDeterministic, upsertCatalogEntries } from '../../ingest/src/catalog';
 import { CATALOG_FILE, PACKS_DIR } from '../../ingest/src/paths';
 import { anuncioMisterio, limpiarMarkdown, textoVersiculos } from './texto';
@@ -126,6 +126,11 @@ export function planificar(pack: PrayersPack, biblia: BiblePack | null, o: Pick<
     if (!p) continue;
     const texto = limpiarMarkdown(p.text);
     if (texto) clips.push({ key: `prayer:${id}`, texto });
+    // Formas alternativas (tradicional, breve…): la app reproduce la que el usuario eligió.
+    for (const v of p.variants ?? []) {
+      const tv = limpiarMarkdown(v.text).replace(/\s*\([^)]*\d+,\d+[^)]*\)\s*$/, ''); // sin la cita final «(Lc 18,13)»
+      if (tv) clips.push({ key: variantAudioKey(id, v.id), texto: tv });
+    }
     // Rosario en latín: solo las oraciones del Rosario que tienen texto latino.
     if (usadas.has(id) && p.latin) {
       const la = limpiarMarkdown(p.latin);

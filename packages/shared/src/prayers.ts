@@ -317,3 +317,16 @@ export const NOVENA_GROUP_LABEL: Record<NovenaGroup, string> = {
   health: 'Salud y dificultades',
   other: 'Otras',
 };
+
+/** Clave de audio de una forma alternativa de una oración: «prayer:senal-de-la-cruz~larga». */
+export const variantAudioKey = (prayerId: string, variantId: string) => `prayer:${prayerId}~${variantId}`;
+
+/**
+ * Clave de audio que corresponde al texto que ve el usuario: si para esa oración eligió otra forma
+ * (`prayerVariants`), la de esa forma. Las demás claves (latín `:la`, misterios, novenas…) no cambian.
+ */
+export function resolvePrayerAudioKey(key: string, variants: Record<string, string> = {}): string {
+  const m = /^prayer:([a-z0-9-]+)$/.exec(key);
+  const v = m ? variants[m[1]!] : undefined;
+  return m && v ? variantAudioKey(m[1]!, v) : key;
+}

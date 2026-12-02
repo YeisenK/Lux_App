@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { HOURS_NOTICE, HOUR_IDS, HOUR_LABEL, hoursFor, suggestHour, type HourId } from '@bc/shared';
 import { useSettings } from '@/hooks/useSettings';
-import { formatLongDate, shiftIso, todayIso } from '@/lib/daily/date';
+import { formatLongDate, prayerDayIso, shiftIso } from '@/lib/daily/date';
 import { ensureHoursPack } from '@/lib/hours/pack';
 import { getHoursPrefs, getHoursProgress, setHoursPrefs, type HoursPrefs } from '@/lib/hours/prefs';
 import { Banner, Chip, EmptyState, IconButton, PrayerScreen, Section } from '../ui';
@@ -23,7 +23,7 @@ export function HorasRoute() {
   const [playing, setPlaying] = useState(false);
   const [resume, setResume] = useState<{ key: string; step: number } | null>(null);
   useEffect(() => {
-    setDate(todayIso(settings.timeZone));
+    setDate(prayerDayIso(settings.timeZone));
     setHour(suggestHour(new Date().getHours()));
     setPrefs(getHoursPrefs());
     setResume(getHoursProgress());
