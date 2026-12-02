@@ -20,7 +20,8 @@ interface ArtEntry extends Art {
 const ENTRIES: ArtEntry[] = [
   {
     "keys": [
-      "mystery:joyful-1"
+      "mystery:joyful-1",
+      "saint:anunciacion-del-senor"
     ],
     "src": "/art/mystery-joyful-1.webp",
     "title": "La Anunciación",
@@ -32,7 +33,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "mystery:joyful-2"
+      "mystery:joyful-2",
+      "saint:visitacion-de-la-virgen-maria"
     ],
     "src": "/art/mystery-joyful-2.webp",
     "title": "La Visitación",
@@ -57,7 +59,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "mystery:joyful-4"
+      "mystery:joyful-4",
+      "saint:presentacion-del-senor"
     ],
     "src": "/art/mystery-joyful-4.webp",
     "title": "La Presentación en el Templo",
@@ -242,7 +245,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "mystery:glorious-4"
+      "mystery:glorious-4",
+      "saint:asuncion-de-maria"
     ],
     "src": "/art/mystery-glorious-4.webp",
     "title": "La Asunción de la Virgen",
@@ -255,7 +259,8 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "mystery:glorious-5",
-      "set:glorious"
+      "set:glorious",
+      "saint:santa-maria-reina"
     ],
     "src": "/art/mystery-glorious-5.webp",
     "title": "La Coronación de la Virgen",
@@ -268,7 +273,8 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "novena:inmaculada-concepcion",
-      "home:default"
+      "home:default",
+      "saint:inmaculada-concepcion"
     ],
     "src": "/art/novena-inmaculada-concepcion.webp",
     "title": "La Inmaculada Concepción de Soult",
@@ -280,7 +286,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:virgen-del-rosario"
+      "novena:virgen-del-rosario",
+      "saint:nuestra-senora-del-rosario"
     ],
     "src": "/art/novena-virgen-del-rosario.webp",
     "title": "La Virgen del Rosario",
@@ -330,7 +337,8 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "novena:sagrado-corazon",
-      "prayer:consagracion-sagrado-corazon"
+      "prayer:consagracion-sagrado-corazon",
+      "saint:sacred-heart"
     ],
     "src": "/art/novena-sagrado-corazon.webp",
     "title": "El Sagrado Corazón de Jesús",
@@ -488,7 +496,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:virgen-del-carmen"
+      "novena:virgen-del-carmen",
+      "saint:nuestra-senora-del-carmen"
     ],
     "src": "/art/novena-virgen-del-carmen.webp",
     "title": "La Virgen del Carmen con santa Teresa y san Juan de la Cruz",
@@ -513,7 +522,8 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "novena:por-los-difuntos",
-      "category:difuntos"
+      "category:difuntos",
+      "saint:fieles-difuntos"
     ],
     "src": "/art/novena-por-los-difuntos.webp",
     "title": "In ictu oculi",
@@ -525,7 +535,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:lourdes"
+      "novena:lourdes",
+      "saint:nuestra-senora-de-lourdes"
     ],
     "src": "/art/novena-lourdes.webp",
     "title": "Nuestra Señora de Lourdes",
@@ -683,7 +694,9 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "category:virgen-maria",
-      "prayer:letania-lauretana"
+      "saint:presentacion-de-la-virgen",
+      "prayer:letania-lauretana",
+      "saint:santa-maria-madre-de-dios"
     ],
     "src": "/art/category-virgen-maria.webp",
     "title": "La Madonna Sixtina",
@@ -831,7 +844,8 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "novena:fatima",
-      "prayer:oracion-fatima"
+      "prayer:oracion-fatima",
+      "saint:nuestra-senora-de-fatima"
     ],
     "src": "/art/novena-fatima.webp",
     "title": "La Virgen del Rosario",
@@ -3201,12 +3215,2407 @@ const ENTRIES: ArtEntry[] = [
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Velazquez-The_Surrender_of_Breda.jpg",
     "license": "Public domain",
     "focus": "50% 40%"
+  },
+  {
+    "keys": [
+      "saint:hilario-de-poitiers"
+    ],
+    "src": "/art/saint-hilario-de-poitiers.webp",
+    "title": "San Hilario de Poitiers",
+    "artist": "PravoslavnyChristianin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hilary_of_Poitiers.png",
+    "license": "CC0",
+    "focus": "43% 55%"
+  },
+  {
+    "keys": [
+      "saint:antonio-abad"
+    ],
+    "src": "/art/saint-antonio-abad.webp",
+    "title": "San Antonio abad",
+    "artist": "Michael Damaskinos",
+    "year": "1550",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Anthony_(Damaskinos).png",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:fabian-papa"
+    ],
+    "src": "/art/saint-fabian-papa.webp",
+    "title": "San Fabián",
+    "artist": "Giovanni di Paolo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Fabian1.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:sebastian"
+    ],
+    "src": "/art/saint-sebastian.webp",
+    "title": "San Sebastián",
+    "artist": "Giacomo Raibolini",
+    "year": "1520",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giacomo_Francia,_San_Sebastian,_Google_Arts_and_Culture.jpg",
+    "license": "Public domain",
+    "focus": "50% 55%"
+  },
+  {
+    "keys": [
+      "saint:ines-de-roma"
+    ],
+    "src": "/art/saint-ines-de-roma.webp",
+    "title": "Santa Inés",
+    "artist": "Alonso Cano",
+    "year": "1635",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alonso_Cano_-_Saint_Agnes_-_c._1624%E2%80%931638.jpg",
+    "license": "Public domain",
+    "focus": "43% 31%"
+  },
+  {
+    "keys": [
+      "saint:vicente-de-zaragoza"
+    ],
+    "src": "/art/saint-vicente-de-zaragoza.webp",
+    "title": "San Vicente de Zaragoza",
+    "artist": "Anónimo",
+    "year": "1650-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vicente_de_Zaragoza_(School_of_Francisco_Ribalta)_XVII_century.jpeg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:francisco-de-sales"
+    ],
+    "src": "/art/saint-francisco-de-sales.webp",
+    "title": "San Francisco de Sales",
+    "artist": "Benjamin Gavaudo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales,_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_(bgw19_0375)_(cropped).jpg",
+    "license": "Public domain",
+    "focus": "43% 28%"
+  },
+  {
+    "keys": [
+      "saint:pablo-de-tarso"
+    ],
+    "src": "/art/saint-pablo-de-tarso.webp",
+    "title": "San Pablo, apóstol",
+    "artist": "Guercino",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Francesco_Barbieri_-_Saint_Paul.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:tomas-de-aquino"
+    ],
+    "src": "/art/saint-tomas-de-aquino.webp",
+    "title": "Santo Tomás de Aquino",
+    "artist": "Carlo Crivelli",
+    "year": "1476",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinasFXD.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:juan-bosco"
+    ],
+    "src": "/art/saint-juan-bosco.webp",
+    "title": "San Juan Bosco",
+    "artist": "Carlo Felice Deasti",
+    "year": "1887",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Bosco.jpg",
+    "license": "Public domain",
+    "focus": "50% 22%"
+  },
+  {
+    "keys": [
+      "saint:blas-de-sebaste"
+    ],
+    "src": "/art/saint-blas-de-sebaste.webp",
+    "title": "San Blas",
+    "artist": "Vicente Carducho",
+    "year": "1601",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Blas,_Vicente_Carducho.jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:agueda-de-catania"
+    ],
+    "src": "/art/saint-agueda-de-catania.webp",
+    "title": "Santa Águeda",
+    "artist": "Francisco de Zurbarán",
+    "year": "1630",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Agueda_-_Zurbar%C3%A1n_(detalle).png",
+    "license": "Public domain",
+    "focus": "56% 43%"
+  },
+  {
+    "keys": [
+      "saint:tito"
+    ],
+    "src": "/art/saint-tito.webp",
+    "title": "San Tito",
+    "artist": "Jacques Callot",
+    "year": "1636",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Titus,_Bishop_Met_DP890793.jpg",
+    "license": "CC0",
+    "focus": "65% 28%"
+  },
+  {
+    "keys": [
+      "saint:felipe-de-jesus"
+    ],
+    "src": "/art/saint-felipe-de-jesus.webp",
+    "title": "San Felipe de Jesús",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Felipe_de_Jes%C3%BAs,_m%C3%A1rtir_del_Jap%C3%B3n.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:pablo-miki-y-companeros"
+    ],
+    "src": "/art/saint-pablo-miki-y-companeros.webp",
+    "title": "San Pablo Miki y compañeros",
+    "artist": "Eustaquio Maria de Nenclares (1862)",
+    "year": "1862",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calvary-of-Nagasaki-1597-by-Eustaquio-Maria-de-Nenclares-(1862).png",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:jeronimo-emiliani"
+    ],
+    "src": "/art/saint-jeronimo-emiliani.webp",
+    "title": "San Jerónimo Emiliani",
+    "artist": "Didier Descouens",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ca%27_Rezzonico_-_Cappella_di_Zianigo_-_San_Girolamo_Miani_-_Giandomenico_Tiepolo.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:josefina-bakhita"
+    ],
+    "src": "/art/saint-josefina-bakhita.webp",
+    "title": "Santa Josefina Bakhita",
+    "artist": "Beloved female saints",
+    "year": "1910",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photograph_of_Saint_Josephine_Bakhita_(c._1910).jpg",
+    "license": "CC0",
+    "focus": "50% 50%"
+  },
+  {
+    "keys": [
+      "saint:escolastica"
+    ],
+    "src": "/art/saint-escolastica.webp",
+    "title": "Santa Escolástica",
+    "artist": "Andrea Mantegna",
+    "year": "1453",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_019.jpg",
+    "license": "Public domain",
+    "focus": "37% 22%"
+  },
+  {
+    "keys": [
+      "saint:cirilo-y-metodio"
+    ],
+    "src": "/art/saint-cirilo-y-metodio.webp",
+    "title": "Santos Cirilo y Metodio",
+    "artist": "Jan Matejko",
+    "year": "1885",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cyril_and_Methodius.jpg",
+    "license": "Public domain",
+    "focus": "35% 53%"
+  },
+  {
+    "keys": [
+      "saint:pedro-damian"
+    ],
+    "src": "/art/saint-pedro-damian.webp",
+    "title": "San Pedro Damián",
+    "artist": "Andrea Barbiani",
+    "year": "1750-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierodamiani2.JPG",
+    "license": "Public domain",
+    "focus": "40% 47%"
+  },
+  {
+    "keys": [
+      "saint:pedro-apostol"
+    ],
+    "src": "/art/saint-pedro-apostol.webp",
+    "title": "San Pedro, apóstol",
+    "artist": "Peter Paul Rubens",
+    "year": "1610",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope-peter_pprubens.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:policarpo-de-esmirna"
+    ],
+    "src": "/art/saint-policarpo-de-esmirna.webp",
+    "title": "San Policarpo de Esmirna",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polycarp.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:casimiro-de-polonia"
+    ],
+    "src": "/art/saint-casimiro-de-polonia.webp",
+    "title": "San Casimiro",
+    "artist": "Anónimo",
+    "year": "1520",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%A0ventasis_Kazimieras,_1520.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:perpetua-y-felicidad"
+    ],
+    "src": "/art/saint-perpetua-y-felicidad.webp",
+    "title": "Santas Perpetua y Felicidad",
+    "artist": "Anónimo",
+    "year": "1280",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perpetua.jpg",
+    "license": "Public domain",
+    "focus": "50% 37%"
+  },
+  {
+    "keys": [
+      "saint:juan-de-dios"
+    ],
+    "src": "/art/saint-juan-de-dios.webp",
+    "title": "San Juan de Dios",
+    "artist": "Claudio Coello",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Juan_de_Dios_con_un_%C3%A1ngel_-_Claudio_Coello.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:francisca-romana"
+    ],
+    "src": "/art/saint-francisca-romana.webp",
+    "title": "Santa Francisca Romana",
+    "artist": "Giovanni Antonio Galli detto Spadarino (1585 - 1652)",
+    "year": "1600",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Galli_-_Santa_Francesca_Romana_con_l%E2%80%99angelo.jpg",
+    "license": "Public domain",
+    "focus": "43% 34%"
+  },
+  {
+    "keys": [
+      "saint:patricio-de-irlanda"
+    ],
+    "src": "/art/saint-patricio-de-irlanda.webp",
+    "title": "San Patricio",
+    "artist": "Beloved female saints",
+    "year": "1925",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harry_Clarke,_Saint_Patrick_(detail)_(1925).jpg",
+    "license": "CC0",
+    "focus": "43% 37%"
+  },
+  {
+    "keys": [
+      "saint:cirilo-de-jerusalen"
+    ],
+    "src": "/art/saint-cirilo-de-jerusalen.webp",
+    "title": "San Cirilo de Jerusalén",
+    "artist": "Anónimo",
+    "year": "1350-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Cyril_of_Jerusalem.jpg",
+    "license": "Public domain",
+    "focus": "59% 55%"
+  },
+  {
+    "keys": [
+      "saint:toribio-de-mogrovejo"
+    ],
+    "src": "/art/saint-toribio-de-mogrovejo.webp",
+    "title": "Santo Toribio de Mogrovejo",
+    "artist": "MNBAArgentina",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santo_Toribio_Alfonso_de_Mogrovejo,_Arzobispo_de_Lima.jpg",
+    "license": "Public domain",
+    "focus": "59% 55%"
+  },
+  {
+    "keys": [
+      "saint:oscar-romero"
+    ],
+    "src": "/art/saint-oscar-romero.webp",
+    "title": "San Óscar Arnulfo Romero",
+    "artist": "Arzobispado de San Salvador; Congregatio de Causis Sanctorum",
+    "year": "1978",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monse%C3%B1or_Romero_(colour).jpg",
+    "license": "Public domain",
+    "focus": "50% 28%"
+  },
+  {
+    "keys": [
+      "saint:francisco-de-paula"
+    ],
+    "src": "/art/saint-francisco-de-paula.webp",
+    "title": "San Francisco de Paula",
+    "artist": "Bartolomé Esteban Murillo",
+    "year": "1650-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_de_Paula,_de_Bartolom%C3%A9_Esteban_Murillo_(Museo_del_Prado).jpg",
+    "license": "Public domain",
+    "focus": "35% 53%"
+  },
+  {
+    "keys": [
+      "saint:isidoro-de-sevilla"
+    ],
+    "src": "/art/saint-isidoro-de-sevilla.webp",
+    "title": "San Isidoro de Sevilla",
+    "artist": "Bartolomé Esteban Murillo",
+    "year": "1655",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isidor_von_Sevilla.jpeg",
+    "license": "Public domain",
+    "focus": "46% 55%"
+  },
+  {
+    "keys": [
+      "saint:juan-bautista-de-la-salle"
+    ],
+    "src": "/art/saint-juan-bautista-de-la-salle.webp",
+    "title": "San Juan Bautista de La Salle",
+    "artist": "Pierre Léger",
+    "year": "1600",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DeLasalle_Leger.jpg",
+    "license": "Public domain",
+    "focus": "59% 37%"
+  },
+  {
+    "keys": [
+      "saint:estanislao-de-cracovia"
+    ],
+    "src": "/art/saint-estanislao-de-cracovia.webp",
+    "title": "San Estanislao de Cracovia",
+    "artist": "Anónimo",
+    "year": "1490",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanctus_Stanislaus.JPG",
+    "license": "Public domain",
+    "focus": "56% 55%"
+  },
+  {
+    "keys": [
+      "saint:martin-i"
+    ],
+    "src": "/art/saint-martin-i.webp",
+    "title": "San Martín I",
+    "artist": "Oleografia Panigati e Meneghini Milano",
+    "year": "1879",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martinus_I._Martino_I,_santo_e_papa.jpg",
+    "license": "CC0",
+    "focus": "50% 55%"
+  },
+  {
+    "keys": [
+      "saint:anselmo-de-canterbury"
+    ],
+    "src": "/art/saint-anselmo-de-canterbury.webp",
+    "title": "San Anselmo de Canterbury",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anselm-CanterburyVit.jpg",
+    "license": "Public domain",
+    "focus": "46% 38%"
+  },
+  {
+    "keys": [
+      "saint:jorge-martir"
+    ],
+    "src": "/art/saint-jorge-martir.webp",
+    "title": "San Jorge",
+    "artist": "Bernat Martorell",
+    "year": "1434",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martorell_-_Sant_Jordi.jpg",
+    "license": "Public domain",
+    "focus": "65% 34%"
+  },
+  {
+    "keys": [
+      "saint:fidel-de-sigmaringa"
+    ],
+    "src": "/art/saint-fidel-de-sigmaringa.webp",
+    "title": "San Fidel de Sigmaringa",
+    "artist": "Photo: Andreas Praefcke",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pf%C3%A4rrenbach_Wandmalerei_Fidelis_von_Sigmaringen.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:marcos-evangelista"
+    ],
+    "src": "/art/saint-marcos-evangelista.webp",
+    "title": "San Marcos, evangelista",
+    "artist": "Emmanuel Tzanes",
+    "year": "1657",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emmanuel_Tzanes_-_St._Mark_the_Evangelist_-_1657.jpg",
+    "license": "Public domain",
+    "focus": "35% 25%"
+  },
+  {
+    "keys": [
+      "saint:maria-guadalupe-garcia-zavala"
+    ],
+    "src": "/art/saint-maria-guadalupe-garcia-zavala.webp",
+    "title": "Santa María Guadalupe García Zavala",
+    "artist": "Anónimo",
+    "year": "1946-10",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mar%C3%ADa_Lupita_Garc%C3%ADa_Zavala_(1946).png",
+    "license": "Public domain",
+    "focus": "50% 22%"
+  },
+  {
+    "keys": [
+      "saint:pedro-chanel"
+    ],
+    "src": "/art/saint-pedro-chanel.webp",
+    "title": "San Pedro Chanel",
+    "artist": "Claude Nicolet",
+    "year": "1885",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_de_Pierre_Chanel_jeune_-_Nicolet_1885_(cropped).png",
+    "license": "Public domain",
+    "focus": "53% 28%"
+  },
+  {
+    "keys": [
+      "saint:catalina-de-siena"
+    ],
+    "src": "/art/saint-catalina-de-siena.webp",
+    "title": "Santa Catalina de Siena",
+    "artist": "Joseph Hasslwander",
+    "year": "1838",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Hasslwander_-_Die_heilige_Katharina_mit_Monstranz_-_4506_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+    "license": "Public domain",
+    "focus": "46% 40%"
+  },
+  {
+    "keys": [
+      "saint:pio-v"
+    ],
+    "src": "/art/saint-pio-v.webp",
+    "title": "San Pío V",
+    "artist": "Bartolomeo Passarotti and workshop",
+    "year": "1566",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolomeo_Passarotti_-_Pius_V.jpg",
+    "license": "Public domain",
+    "focus": "43% 55%"
+  },
+  {
+    "keys": [
+      "saint:atanasio-de-alejandria"
+    ],
+    "src": "/art/saint-atanasio-de-alejandria.webp",
+    "title": "San Atanasio de Alejandría",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikone_Athanasius_von_Alexandria.jpg",
+    "license": "Public domain",
+    "focus": "56% 55%"
+  },
+  {
+    "keys": [
+      "saint:felipe-apostol"
+    ],
+    "src": "/art/saint-felipe-apostol.webp",
+    "title": "San Felipe, apóstol",
+    "artist": "La Tour, Georges de",
+    "year": "1624",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_053.jpg",
+    "license": "Public domain",
+    "focus": "46% 55%"
+  },
+  {
+    "keys": [
+      "saint:santiago-el-menor"
+    ],
+    "src": "/art/saint-santiago-el-menor.webp",
+    "title": "Santiago el Menor, apóstol",
+    "artist": "Didier Descouens",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Albi)_Saint_Jacques_le_Mineur_1620_-_Georges_de_La_Tour_Inv.169.jpg",
+    "license": "Public domain",
+    "focus": "56% 53%"
+  },
+  {
+    "keys": [
+      "saint:matias-apostol"
+    ],
+    "src": "/art/saint-matias-apostol.webp",
+    "title": "San Matías, apóstol",
+    "artist": "Taller de Simone Martini",
+    "year": "1317",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Matthias.PNG",
+    "license": "Public domain",
+    "focus": "35% 25%"
+  },
+  {
+    "keys": [
+      "saint:juan-de-avila"
+    ],
+    "src": "/art/saint-juan-de-avila.webp",
+    "title": "San Juan de Ávila",
+    "artist": "Taller de El Greco",
+    "year": "1580",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Attributed_to_el_Greco_-_Portrait_of_Juan_de_%C3%81vila_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "focus": "46% 27%"
+  },
+  {
+    "keys": [
+      "saint:bernardino-de-siena"
+    ],
+    "src": "/art/saint-bernardino-de-siena.webp",
+    "title": "San Bernardino de Siena",
+    "artist": "Anónimo",
+    "year": "1450-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Bernardino_of_Siena_(15._century,_National_Museum_of_Serbia).jpg",
+    "license": "Public domain",
+    "focus": "40% 25%"
+  },
+  {
+    "keys": [
+      "saint:beda-el-venerable"
+    ],
+    "src": "/art/saint-beda-el-venerable.webp",
+    "title": "San Beda el Venerable",
+    "artist": "James Doyle Penrose",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Doyle_Penrose_-_The_last_chapter_(Bonhams_2010).jpg",
+    "license": "Public domain",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:pablo-vi"
+    ],
+    "src": "/art/saint-pablo-vi.webp",
+    "title": "San Pablo VI",
+    "artist": "Fotografia Felici",
+    "year": "1969",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope_Paul_VI_1969_Portrait_(4x5_cropped).jpg",
+    "license": "Public domain",
+    "focus": "50% 46%"
+  },
+  {
+    "keys": [
+      "saint:mariana-de-jesus-paredes"
+    ],
+    "src": "/art/saint-mariana-de-jesus-paredes.webp",
+    "title": "Santa Mariana de Jesús Paredes",
+    "artist": "Antonio Salas",
+    "year": "1845",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Retrato_de_Mariana_de_Jes%C3%BAs.jpg",
+    "license": "Public domain",
+    "focus": "46% 27%"
+  },
+  {
+    "keys": [
+      "saint:nereo-y-aquileo"
+    ],
+    "src": "/art/saint-nereo-y-aquileo.webp",
+    "title": "Santos Nereo y Aquileo",
+    "artist": "Man vyi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:V%C3%A8rrinne_%C3%A9glyise_d%C3%A9_Saint_Thomas_J%C3%A8rri_33.jpg",
+    "license": "Public domain",
+    "focus": "65% 37%"
+  },
+  {
+    "keys": [
+      "saint:juan-i-papa"
+    ],
+    "src": "/art/saint-juan-i-papa.webp",
+    "title": "San Juan I, papa y mártir",
+    "artist": "Oleografia Panigati e Meneghini Milano",
+    "year": "1879",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ioannes_I._Giovanni_I,_santo_e_papa.jpg",
+    "license": "CC0",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:eugenio-de-mazenod"
+    ],
+    "src": "/art/saint-eugenio-de-mazenod.webp",
+    "title": "San Eugenio de Mazenod",
+    "artist": "Véronique PAGNIER",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_de_Mazenod.JPG",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:rita-de-casia"
+    ],
+    "src": "/art/saint-rita-de-casia.webp",
+    "title": "Santa Rita de Casia",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:S.Rita_da_Cascia.jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:gregorio-vii"
+    ],
+    "src": "/art/saint-gregorio-vii.webp",
+    "title": "San Gregorio VII",
+    "artist": "Giovanni Battista de'Cavalieri",
+    "year": "1580",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gregorius_VII._Gregorio_VII.jpg",
+    "license": "CC0",
+    "focus": "37% 55%"
+  },
+  {
+    "keys": [
+      "saint:maria-magdalena-de-pazzi"
+    ],
+    "src": "/art/saint-maria-magdalena-de-pazzi.webp",
+    "title": "Santa María Magdalena de Pazzi",
+    "artist": "Alonso Cano",
+    "year": "1628",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Mar%C3%ADa_Magdalena_de_Pazzi_(detalle),_Alonso_Cano.jpg",
+    "license": "Public domain",
+    "focus": "53% 55%"
+  },
+  {
+    "keys": [
+      "saint:agustin-de-cantorbery"
+    ],
+    "src": "/art/saint-agustin-de-cantorbery.webp",
+    "title": "San Agustín de Cantorbery",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Canterbury.jpg",
+    "license": "Public domain",
+    "focus": "46% 37%"
+  },
+  {
+    "keys": [
+      "saint:isidro-labrador"
+    ],
+    "src": "/art/saint-isidro-labrador.webp",
+    "title": "San Isidro Labrador",
+    "artist": "Anónimo",
+    "year": "1750-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%9Aw._Izydor_Oracz.jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:justino-martir"
+    ],
+    "src": "/art/saint-justino-martir.webp",
+    "title": "San Justino, mártir",
+    "artist": "André Thévet",
+    "year": "1550-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Justin_Martyr.jpg",
+    "license": "Public domain",
+    "focus": "46% 55%"
+  },
+  {
+    "keys": [
+      "saint:bernabe-apostol"
+    ],
+    "src": "/art/saint-bernabe-apostol.webp",
+    "title": "San Bernabé, apóstol",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Barnaba.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:luis-gonzaga"
+    ],
+    "src": "/art/saint-luis-gonzaga.webp",
+    "title": "San Luis Gonzaga",
+    "artist": "Didier Descouens",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collection_Motais_de_Narbonne_-_Saint_Louis_de_Gonzague_adorant_le_crucifix_-_Mazzanti.jpg",
+    "license": "Public domain",
+    "focus": "40% 44%"
+  },
+  {
+    "keys": [
+      "saint:juan-bautista"
+    ],
+    "src": "/art/saint-juan-bautista.webp",
+    "title": "San Juan Bautista",
+    "artist": "Titian",
+    "year": "1540",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Accademia_-_St_John_the_Baptist_by_Titian_Cat314.jpg",
+    "license": "Public domain",
+    "focus": "50% 37%"
+  },
+  {
+    "keys": [
+      "saint:tomas-moro"
+    ],
+    "src": "/art/saint-tomas-moro.webp",
+    "title": "Santo Tomás Moro",
+    "artist": "Hans Holbein the Younger",
+    "year": "1527",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein,_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "focus": "62% 25%"
+  },
+  {
+    "keys": [
+      "saint:juan-fisher"
+    ],
+    "src": "/art/saint-juan-fisher.webp",
+    "title": "San Juan Fisher",
+    "artist": "Copia de Hans Holbein the Younger",
+    "year": "1497",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Fisher_(painting).jpg",
+    "license": "Public domain",
+    "focus": "46% 37%"
+  },
+  {
+    "keys": [
+      "saint:ireneo-de-lyon"
+    ],
+    "src": "/art/saint-ireneo-de-lyon.webp",
+    "title": "San Ireneo de Lyon",
+    "artist": "Exanx777",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Irenaeus_of_Lyons.png",
+    "license": "Public domain",
+    "focus": "35% 28%"
+  },
+  {
+    "keys": [
+      "saint:marcelino-y-pedro"
+    ],
+    "src": "/art/saint-marcelino-y-pedro.webp",
+    "title": "Santos Marcelino y Pedro",
+    "artist": "Frater Rufillus",
+    "year": "1170",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Codex_Bodmer_127_073r_Detail_1.jpg",
+    "license": "Public domain",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:bonifacio"
+    ],
+    "src": "/art/saint-bonifacio.webp",
+    "title": "San Bonifacio",
+    "artist": "Cornelis Bloemaert",
+    "year": "1630",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cornelis_Bloemaert_-_S._Bonifacius.jpg",
+    "license": "Public domain",
+    "focus": "46% 55%"
+  },
+  {
+    "keys": [
+      "saint:norberto-de-xanten"
+    ],
+    "src": "/art/saint-norberto-de-xanten.webp",
+    "title": "San Norberto",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Norbert_siegreich_ca1750.JPG",
+    "license": "Public domain",
+    "focus": "65% 43%"
+  },
+  {
+    "keys": [
+      "saint:efren-de-nisibis"
+    ],
+    "src": "/art/saint-efren-de-nisibis.webp",
+    "title": "San Efrén",
+    "artist": "Anónimo",
+    "year": "1050-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ephrem_the_Syrian_(mosaic_in_Nea_Moni).jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:romualdo"
+    ],
+    "src": "/art/saint-romualdo.webp",
+    "title": "San Romualdo",
+    "artist": "Fra Angelico",
+    "year": "1441",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_032.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:paulino-de-nola"
+    ],
+    "src": "/art/saint-paulino-de-nola.webp",
+    "title": "San Paulino de Nola",
+    "artist": "Tiroler Glasmalerei",
+    "year": "1910",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linz_Dom_Fenster_09_img03.jpg",
+    "license": "Public domain",
+    "focus": "46% 49%"
+  },
+  {
+    "keys": [
+      "saint:cirilo-de-alejandria"
+    ],
+    "src": "/art/saint-cirilo-de-alejandria.webp",
+    "title": "San Cirilo de Alejandría",
+    "artist": "User:Erud",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rousanu16.jpg",
+    "license": "Public domain",
+    "focus": "35% 28%"
+  },
+  {
+    "keys": [
+      "saint:junipero-serra"
+    ],
+    "src": "/art/saint-junipero-serra.webp",
+    "title": "San Junípero Serra",
+    "artist": "Detroit Publishing Company",
+    "year": "1913",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jun%C3%ADpero_Serra.jpg",
+    "license": "Public domain",
+    "focus": "59% 28%"
+  },
+  {
+    "keys": [
+      "saint:tomas-apostol"
+    ],
+    "src": "/art/saint-tomas-apostol.webp",
+    "title": "Santo Tomás, apóstol",
+    "artist": "Caravaggio",
+    "year": "1601-1602",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Incredulity_of_Saint_Thomas-Caravaggio_(1601-2).jpg",
+    "license": "Public domain",
+    "focus": "35% 50%"
+  },
+  {
+    "keys": [
+      "saint:buenaventura-de-bagnoregio"
+    ],
+    "src": "/art/saint-buenaventura-de-bagnoregio.webp",
+    "title": "San Buenaventura",
+    "artist": "Claude François",
+    "year": "1655",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois,_Claude_(dit_Fr%C3%A8re_Luc)_-_Saint_Bonaventure.jpg",
+    "license": "Public domain",
+    "focus": "37% 55%"
+  },
+  {
+    "keys": [
+      "saint:maria-magdalena"
+    ],
+    "src": "/art/saint-maria-magdalena.webp",
+    "title": "Santa María Magdalena",
+    "artist": "Philippe de Champaigne",
+    "year": "1648",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_The_Repentant_Magdalen_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "focus": "40% 50%"
+  },
+  {
+    "keys": [
+      "saint:brigida-de-suecia"
+    ],
+    "src": "/art/saint-brigida-de-suecia.webp",
+    "title": "Santa Brígida de Suecia",
+    "artist": "Hermann Rode (late 15th century)",
+    "year": "1480",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heliga_Birgitta_p%C3%A5_ett_altarsk%C3%A5p_i_Salems_kyrka.jpg",
+    "license": "Public domain",
+    "focus": "37% 55%"
+  },
+  {
+    "keys": [
+      "saint:santiago-apostol"
+    ],
+    "src": "/art/saint-santiago-apostol.webp",
+    "title": "Santiago, apóstol",
+    "artist": "Tilman Riemenschneider (Umkreis)",
+    "year": "1520",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heiliger_Jakobus,_um_1520_01.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:joaquin-y-ana"
+    ],
+    "src": "/art/saint-joaquin-y-ana.webp",
+    "title": "Santos Joaquín y Ana",
+    "artist": "Giotto",
+    "year": "1303",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Expulsion_of_Joachim_from_the_Temple_detail3_Joachim_-_Cappella_degli_Scrovegni.jpg",
+    "license": "Public domain",
+    "focus": "37% 55%"
+  },
+  {
+    "keys": [
+      "saint:ignacio-de-loyola"
+    ],
+    "src": "/art/saint-ignacio-de-loyola.webp",
+    "title": "San Ignacio de Loyola",
+    "artist": "Jacopino del Conte",
+    "year": "1556",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Ignatius_by_del_Conte.jpg",
+    "license": "Public domain",
+    "focus": "43% 31%"
+  },
+  {
+    "keys": [
+      "saint:francisco-solano"
+    ],
+    "src": "/art/saint-francisco-solano.webp",
+    "title": "San Francisco Solano",
+    "artist": "Anónimo",
+    "year": "1800-01",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Francis_Solano.png",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:teresa-de-los-andes"
+    ],
+    "src": "/art/saint-teresa-de-los-andes.webp",
+    "title": "Santa Teresa de los Andes",
+    "artist": "Anónimo",
+    "year": "1919",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teresa_de_Los_Andes_con_habito_de_Carmelita_Descalza.jpg",
+    "license": "Public domain",
+    "focus": "56% 50%"
+  },
+  {
+    "keys": [
+      "saint:isabel-de-portugal"
+    ],
+    "src": "/art/saint-isabel-de-portugal.webp",
+    "title": "Santa Isabel de Portugal",
+    "artist": "Manuel Maria de Macedo",
+    "year": "1877",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Queen_Isabel,_passing_between_the_ranks_of_the_king_and_the_prince,_prevents_the_battle_of_Alvalade,_1323.jpg",
+    "license": "Public domain",
+    "focus": "65% 40%"
+  },
+  {
+    "keys": [
+      "saint:enrique-ii-emperador"
+    ],
+    "src": "/art/saint-enrique-ii-emperador.webp",
+    "title": "San Enrique II, emperador",
+    "artist": "Anónimo",
+    "year": "1002-1014",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronung_Heinrich_II.jpg",
+    "license": "Public domain",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:camilo-de-lelis"
+    ],
+    "src": "/art/saint-camilo-de-lelis.webp",
+    "title": "San Camilo de Lelis",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lellis2.jpg",
+    "license": "Public domain",
+    "focus": "53% 22%"
+  },
+  {
+    "keys": [
+      "saint:apolinar-de-ravena"
+    ],
+    "src": "/art/saint-apolinar-de-ravena.webp",
+    "title": "San Apolinar de Rávena",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Apollenaris.jpg",
+    "license": "Public domain",
+    "focus": "43% 37%"
+  },
+  {
+    "keys": [
+      "saint:lorenzo-de-brindis"
+    ],
+    "src": "/art/saint-lorenzo-de-brindis.webp",
+    "title": "San Lorenzo de Brindis",
+    "artist": "Anónimo",
+    "year": "1750-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slorenzo5.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:kateri-tekakwitha"
+    ],
+    "src": "/art/saint-kateri-tekakwitha.webp",
+    "title": "Santa Kateri Tekakwitha",
+    "artist": "Beloved female saints",
+    "year": "1943",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_Henryk_de_Rosen,_Saint_Kateri_Tekakwitha_(detail)_(1943).webp",
+    "license": "CC0",
+    "focus": "65% 47%"
+  },
+  {
+    "keys": [
+      "saint:alfonso-maria-de-ligorio"
+    ],
+    "src": "/art/saint-alfonso-maria-de-ligorio.webp",
+    "title": "San Alfonso María de Ligorio",
+    "artist": "Heinrich Windhausen",
+    "year": "1920",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_Volks-Missionaris_vol_057_no_009_p_259_De_Heilige_Alfonsus.jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:eusebio-de-vercelli"
+    ],
+    "src": "/art/saint-eusebio-de-vercelli.webp",
+    "title": "San Eusebio de Vercelli",
+    "artist": "Richard de Montbaston",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:EusebiodiVercelli.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:cayetano-de-thiene"
+    ],
+    "src": "/art/saint-cayetano-de-thiene.webp",
+    "title": "San Cayetano",
+    "artist": "Giovanni Battista Tiepolo",
+    "year": "1710",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiepolo_-_S%C3%A3o_Caetano_de_Tiene.jpg",
+    "license": "Public domain",
+    "focus": "65% 34%"
+  },
+  {
+    "keys": [
+      "saint:sixto-ii-y-companeros"
+    ],
+    "src": "/art/saint-sixto-ii-y-companeros.webp",
+    "title": "San Sixto II y compañeros",
+    "artist": "Sandro Botticelli",
+    "year": "1480",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_%E2%80%93_Sixtus_II.jpg",
+    "license": "Public domain",
+    "focus": "40% 55%"
+  },
+  {
+    "keys": [
+      "saint:domingo-de-guzman"
+    ],
+    "src": "/art/saint-domingo-de-guzman.webp",
+    "title": "Santo Domingo de Guzmán",
+    "artist": "Claudio Coello",
+    "year": "1685",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaintDominic.jpg",
+    "license": "Public domain",
+    "focus": "53% 55%"
+  },
+  {
+    "keys": [
+      "saint:edith-stein"
+    ],
+    "src": "/art/saint-edith-stein.webp",
+    "title": "Santa Teresa Benedicta de la Cruz",
+    "artist": "Anónimo",
+    "year": "1938",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edith_Stein_(ca._1938-1939).jpg",
+    "license": "Public domain",
+    "focus": "53% 37%"
+  },
+  {
+    "keys": [
+      "saint:lorenzo-de-roma"
+    ],
+    "src": "/art/saint-lorenzo-de-roma.webp",
+    "title": "San Lorenzo, diácono y mártir",
+    "artist": "Luis Lagarto",
+    "year": "1616",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Lorenzo_-_1616_-_Luis_Lagarto.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:clara-de-asis"
+    ],
+    "src": "/art/saint-clara-de-asis.webp",
+    "title": "Santa Clara de Asís",
+    "artist": "Simone Martini",
+    "year": "1322–1326",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simone_Martini_047.jpg",
+    "license": "Public domain",
+    "focus": "46% 37%"
+  },
+  {
+    "keys": [
+      "saint:juana-francisca-de-chantal"
+    ],
+    "src": "/art/saint-juana-francisca-de-chantal.webp",
+    "title": "Santa Juana Francisca de Chantal",
+    "artist": "Copia de Philippe de Champaigne",
+    "year": "1850-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joanna_de_Chantal.jpg",
+    "license": "Public domain",
+    "focus": "43% 50%"
+  },
+  {
+    "keys": [
+      "saint:ponciano-e-hipolito"
+    ],
+    "src": "/art/saint-ponciano-e-hipolito.webp",
+    "title": "Santos Ponciano e Hipólito",
+    "artist": "Oleografia Panigati e Meneghini Milano",
+    "year": "1879",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pontianus._Ponziano,_santo_e_papa.jpg",
+    "license": "CC0",
+    "focus": "56% 55%"
+  },
+  {
+    "keys": [
+      "saint:maximiliano-kolbe"
+    ],
+    "src": "/art/saint-maximiliano-kolbe.webp",
+    "title": "San Maximiliano María Kolbe",
+    "artist": "Anónimo",
+    "year": "1940",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_1939.jpg",
+    "license": "Public domain",
+    "focus": "50% 43%"
+  },
+  {
+    "keys": [
+      "saint:esteban-de-hungria"
+    ],
+    "src": "/art/saint-esteban-de-hungria.webp",
+    "title": "San Esteban de Hungría",
+    "artist": "Anónimo",
+    "year": "1930",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:StefanIHongarije.jpeg",
+    "license": "Public domain",
+    "focus": "65% 28%"
+  },
+  {
+    "keys": [
+      "saint:bernardo-de-claraval"
+    ],
+    "src": "/art/saint-bernardo-de-claraval.webp",
+    "title": "San Bernardo de Claraval",
+    "artist": "Juan Carreño de Miranda",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Virgen_lactante_con_san_Bernardo_-_Juan_Carre%C3%B1o_de_Miranda.jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:pio-x"
+    ],
+    "src": "/art/saint-pio-x.webp",
+    "title": "San Pío X",
+    "artist": "Anónimo",
+    "year": "1914",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pius_X,_by_Ernest_Walter_Histed_(retouched).jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:bartolome-apostol"
+    ],
+    "src": "/art/saint-bartolome-apostol.webp",
+    "title": "San Bartolomé, apóstol",
+    "artist": "Jusepe de Ribera",
+    "year": "1643",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circle_of_Jusepe_de_Ribera_-_Saint_Bartholomew,_1961.1.52,_1643.jpg",
+    "license": "Public domain",
+    "focus": "62% 55%"
+  },
+  {
+    "keys": [
+      "saint:jose-de-calasanz"
+    ],
+    "src": "/art/saint-jose-de-calasanz.webp",
+    "title": "San José de Calasanz",
+    "artist": "Francisco Jover y Casanova",
+    "year": "1879",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Jos%C3%A9_de_Calasanz_(Museo_del_Prado).jpg",
+    "license": "Public domain",
+    "focus": "43% 34%"
+  },
+  {
+    "keys": [
+      "saint:luis-ix-de-francia"
+    ],
+    "src": "/art/saint-luis-ix-de-francia.webp",
+    "title": "San Luis de Francia",
+    "artist": "Anónimo",
+    "year": "1250-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saintlouis.jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:monica-de-hipona"
+    ],
+    "src": "/art/saint-monica-de-hipona.webp",
+    "title": "Santa Mónica",
+    "artist": "Piero della Francesca",
+    "year": "1455",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piero,_santa_monaca.jpg",
+    "license": "Public domain",
+    "focus": "59% 55%"
+  },
+  {
+    "keys": [
+      "saint:agustin-de-hipona"
+    ],
+    "src": "/art/saint-agustin-de-hipona.webp",
+    "title": "San Agustín de Hipona",
+    "artist": "Philippe de Champaigne",
+    "year": "1645",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
+    "license": "Public domain",
+    "focus": "40% 55%"
+  },
+  {
+    "keys": [
+      "saint:gregorio-magno"
+    ],
+    "src": "/art/saint-gregorio-magno.webp",
+    "title": "San Gregorio Magno",
+    "artist": "Anónimo",
+    "year": "1150-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope_Gregory_I_illustration.jpg",
+    "license": "Public domain",
+    "focus": "40% 55%"
+  },
+  {
+    "keys": [
+      "saint:juan-crisostomo"
+    ],
+    "src": "/art/saint-juan-crisostomo.webp",
+    "title": "San Juan Crisóstomo",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johnchrysostom.jpg",
+    "license": "Public domain",
+    "focus": "59% 44%"
+  },
+  {
+    "keys": [
+      "saint:cornelio-papa"
+    ],
+    "src": "/art/saint-cornelio-papa.webp",
+    "title": "San Cornelio",
+    "artist": "Master of Messkirch",
+    "year": "1535",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heiliger_Cornelius.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:cipriano-de-cartago"
+    ],
+    "src": "/art/saint-cipriano-de-cartago.webp",
+    "title": "San Cipriano de Cartago",
+    "artist": "Master of Messkirch",
+    "year": "1535",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heiliger_Cyprianus.jpg",
+    "license": "Public domain",
+    "focus": "35% 37%"
+  },
+  {
+    "keys": [
+      "saint:roberto-belarmino"
+    ],
+    "src": "/art/saint-roberto-belarmino.webp",
+    "title": "San Roberto Belarmino",
+    "artist": "Anónimo",
+    "year": "1622",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portret_van_kardinaal_Robertus_Bellarminus,_onbekend,_schilderij,_Museum_Plantin-Moretus_(Antwerpen)_-_MPM_V_IV_110_(cropped).jpg",
+    "license": "CC0",
+    "focus": "43% 40%"
+  },
+  {
+    "keys": [
+      "saint:hildegarda-de-bingen"
+    ],
+    "src": "/art/saint-hildegarda-de-bingen.webp",
+    "title": "Santa Hildegarda de Bingen",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:andres-kim-y-companeros"
+    ],
+    "src": "/art/saint-andres-kim-y-companeros.webp",
+    "title": "San Andrés Kim Taegon, san Pablo Chong Hasang y compañeros",
+    "artist": "Paris Foreign Missions Society",
+    "year": "1924-1920",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:V%C3%A9n%C3%A9rable_Andr%C3%A9_Kim,_photographie_d%E2%80%99une_peinture_%C3%A0_l%E2%80%99huile_de_Tjyang_Louis_-_1920.jpg",
+    "license": "Public domain",
+    "focus": "62% 55%"
+  },
+  {
+    "keys": [
+      "saint:mateo-apostol"
+    ],
+    "src": "/art/saint-mateo-apostol.webp",
+    "title": "San Mateo, apóstol y evangelista",
+    "artist": "Anthony van Dyck",
+    "year": "1618",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_De_apostel_Mattheus_-_L%27apotre_Matthieu_-_Fonds_Generet_-_Koning_Boudewijnstichting_-_Fondation_Roi_Baudouin.jpg",
+    "license": "Public domain",
+    "focus": "43% 27%"
+  },
+  {
+    "keys": [
+      "saint:pio-de-pietrelcina"
+    ],
+    "src": "/art/saint-pio-de-pietrelcina.webp",
+    "title": "San Pío de Pietrelcina",
+    "artist": "Placido Bux",
+    "year": "1919",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padre-Pio-young.jpg",
+    "license": "Public domain",
+    "focus": "46% 22%"
+  },
+  {
+    "keys": [
+      "saint:vicente-de-paul"
+    ],
+    "src": "/art/saint-vicente-de-paul.webp",
+    "title": "San Vicente de Paúl",
+    "artist": "Simon François de Tours (1606-1671)",
+    "year": "1650-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_de_Paul.PNG",
+    "license": "Public domain",
+    "focus": "46% 37%"
+  },
+  {
+    "keys": [
+      "saint:lorenzo-ruiz-y-companeros"
+    ],
+    "src": "/art/saint-lorenzo-ruiz-y-companeros.webp",
+    "title": "San Lorenzo Ruiz y compañeros",
+    "artist": "Judgefloro",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:03973jfCubao_Cathedral_Interior_Quezon_Cityfvf_09_(cropped).jpg",
+    "license": "Public domain",
+    "focus": "65% 34%"
+  },
+  {
+    "keys": [
+      "saint:jeronimo-de-estridon"
+    ],
+    "src": "/art/saint-jeronimo-de-estridon.webp",
+    "title": "San Jerónimo",
+    "artist": "Francisco de Zurbarán",
+    "year": "1640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_041.jpg",
+    "license": "CC0",
+    "focus": "46% 28%"
+  },
+  {
+    "keys": [
+      "saint:bruno-de-colonia"
+    ],
+    "src": "/art/saint-bruno-de-colonia.webp",
+    "title": "San Bruno",
+    "artist": "Jacques Callot",
+    "year": "1636",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Bruno,_Carthusian_Monk_Met_DP891147.jpg",
+    "license": "CC0",
+    "focus": "56% 40%"
+  },
+  {
+    "keys": [
+      "saint:dionisio-y-companeros"
+    ],
+    "src": "/art/saint-dionisio-y-companeros.webp",
+    "title": "San Dionisio y compañeros",
+    "artist": "Jean Bourdichon",
+    "year": "1475",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:StDenis.jpg",
+    "license": "Public domain",
+    "focus": "53% 55%"
+  },
+  {
+    "keys": [
+      "saint:jenaro"
+    ],
+    "src": "/art/saint-jenaro.webp",
+    "title": "San Jenaro",
+    "artist": "Louis Finson",
+    "year": "1610",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Januarius.jpg",
+    "license": "Public domain",
+    "focus": "50% 55%"
+  },
+  {
+    "keys": [
+      "saint:cosme-y-damian"
+    ],
+    "src": "/art/saint-cosme-y-damian.webp",
+    "title": "Santos Cosme y Damián",
+    "artist": "Jean Bourdichon",
+    "year": "1503–1508",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_C%C3%B4me_%26_Saint_Damien_Grandes_Heures_Anne_de_Bretagne_XVIe.jpg",
+    "license": "Public domain",
+    "focus": "35% 46%"
+  },
+  {
+    "keys": [
+      "saint:venceslao"
+    ],
+    "src": "/art/saint-venceslao.webp",
+    "title": "San Venceslao",
+    "artist": "Anónimo",
+    "year": "1370",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Votivni_obraz_Ocko_-_Vaclav.jpg",
+    "license": "Public domain",
+    "focus": "43% 44%"
+  },
+  {
+    "keys": [
+      "saint:juan-leonardi"
+    ],
+    "src": "/art/saint-juan-leonardi.webp",
+    "title": "San Juan Leonardi",
+    "artist": "Emmanuel Laffon",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaintJeanLeonardi02.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:luis-beltran"
+    ],
+    "src": "/art/saint-luis-beltran.webp",
+    "title": "San Luis Beltrán",
+    "artist": "Francisco de Zurbarán",
+    "year": "1640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_Bertrand.jpg",
+    "license": "Public domain",
+    "focus": "35% 43%"
+  },
+  {
+    "keys": [
+      "saint:juan-xxiii"
+    ],
+    "src": "/art/saint-juan-xxiii.webp",
+    "title": "San Juan XXIII",
+    "artist": "De Agostini Editore",
+    "year": "1958",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ioannes_XXIII,_by_De_Agostini,_1958%E2%80%931963.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:calixto-i"
+    ],
+    "src": "/art/saint-calixto-i.webp",
+    "title": "San Calixto I",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresco_of_Pope_Callixtus_I_-_Basilica_of_Saint_Paul_Outside_the_Walls_(Before_1823).jpg",
+    "license": "Public domain",
+    "focus": "41% 55%"
+  },
+  {
+    "keys": [
+      "saint:teresa-de-jesus"
+    ],
+    "src": "/art/saint-teresa-de-jesus.webp",
+    "title": "Santa Teresa de Jesús",
+    "artist": "Peter Paul Rubens",
+    "year": "1615",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_138.jpg",
+    "license": "Public domain",
+    "focus": "47% 37%"
+  },
+  {
+    "keys": [
+      "saint:ignacio-de-antioquia"
+    ],
+    "src": "/art/saint-ignacio-de-antioquia.webp",
+    "title": "San Ignacio de Antioquía",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(south_west_chapel,_south_side)_-_Ignatios.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:lucas-evangelista"
+    ],
+    "src": "/art/saint-lucas-evangelista.webp",
+    "title": "San Lucas, evangelista",
+    "artist": "Petr Ivanov",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luke_Evangelist.png",
+    "license": "Public domain",
+    "focus": "35% 50%"
+  },
+  {
+    "keys": [
+      "saint:pablo-de-la-cruz"
+    ],
+    "src": "/art/saint-pablo-de-la-cruz.webp",
+    "title": "San Pablo de la Cruz",
+    "artist": "Plet philippe",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_de_la_croix.jpg",
+    "license": "Public domain",
+    "focus": "43% 22%"
+  },
+  {
+    "keys": [
+      "saint:laura-montoya"
+    ],
+    "src": "/art/saint-laura-montoya.webp",
+    "title": "Santa Laura Montoya",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SANTA_LAURA.jpg",
+    "license": "Public domain",
+    "focus": "46% 27%"
+  },
+  {
+    "keys": [
+      "saint:juan-pablo-ii"
+    ],
+    "src": "/art/saint-juan-pablo-ii.webp",
+    "title": "San Juan Pablo II",
+    "artist": "Photo by White House",
+    "year": "1991",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_H_W_Bush_and_Pope_John_Paul_II_(cropped).jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:juan-de-capistrano"
+    ],
+    "src": "/art/saint-juan-de-capistrano.webp",
+    "title": "San Juan de Capistrano",
+    "artist": "Anónimo",
+    "year": "1470",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:82Johannes_von_Capestrano.jpg",
+    "license": "Public domain",
+    "focus": "65% 47%"
+  },
+  {
+    "keys": [
+      "saint:antonio-maria-claret"
+    ],
+    "src": "/art/saint-antonio-maria-claret.webp",
+    "title": "San Antonio María Claret",
+    "artist": "Cesc2003",
+    "year": "1860",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonio_Mar%C3%ADa_Claret,_c.1860.jpg",
+    "license": "Public domain",
+    "focus": "35% 47%"
+  },
+  {
+    "keys": [
+      "saint:jose-gregorio-hernandez"
+    ],
+    "src": "/art/saint-jose-gregorio-hernandez.webp",
+    "title": "San José Gregorio Hernández",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Gregorio_Hern%C3%A1ndez.jpg",
+    "license": "Public domain",
+    "focus": "46% 22%"
+  },
+  {
+    "keys": [
+      "saint:carlos-borromeo"
+    ],
+    "src": "/art/saint-carlos-borromeo.webp",
+    "title": "San Carlos Borromeo",
+    "artist": "Giovanni Ambrogio Figino",
+    "year": "1575",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlo_Borromeo.jpg",
+    "license": "Public domain",
+    "focus": "53% 55%"
+  },
+  {
+    "keys": [
+      "saint:leon-magno"
+    ],
+    "src": "/art/saint-leon-magno.webp",
+    "title": "San León Magno",
+    "artist": "Francisco Herrera the Younger",
+    "year": "1650-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herrera_mozo_San_Le%C3%B3n_magno_Lienzo._%C3%93valo._164_x_105_cm._Museo_del_Prado.png",
+    "license": "Public domain",
+    "focus": "46% 22%"
+  },
+  {
+    "keys": [
+      "saint:martin-de-tours"
+    ],
+    "src": "/art/saint-martin-de-tours.webp",
+    "title": "San Martín de Tours",
+    "artist": "Simone Martini",
+    "year": "1322-1326",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simone_Martini_040.jpg",
+    "license": "Public domain",
+    "focus": "37% 22%"
+  },
+  {
+    "keys": [
+      "saint:josafat-kuncewicz"
+    ],
+    "src": "/art/saint-josafat-kuncewicz.webp",
+    "title": "San Josafat Kuncewicz",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JKuncewicz.jpg",
+    "license": "Public domain",
+    "focus": "46% 22%"
+  },
+  {
+    "keys": [
+      "saint:alberto-magno"
+    ],
+    "src": "/art/saint-alberto-magno.webp",
+    "title": "San Alberto Magno",
+    "artist": "Tommaso da Modena",
+    "year": "1352",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tommaso_da_modena,_ritratti_di_domenicani_(vescovo)_1352_150cm,_treviso,_ex_convento_di_san_niccol%C3%B2,_sala_del_capitolo.jpg",
+    "license": "Public domain",
+    "focus": "56% 47%"
+  },
+  {
+    "keys": [
+      "saint:isabel-de-hungria"
+    ],
+    "src": "/art/saint-isabel-de-hungria.webp",
+    "title": "Santa Isabel de Hungría",
+    "artist": "Rhenish Master ca. 1330",
+    "year": "1330",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Wings_of_the_Altenberg_Altarpiece_(SM_sg358-361)_(Elizabeth_of_Thuringia).png",
+    "license": "PDM-owner",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:cecilia-de-roma"
+    ],
+    "src": "/art/saint-cecilia-de-roma.webp",
+    "title": "Santa Cecilia",
+    "artist": "Simon Vouet",
+    "year": "1626",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vouet,_Simon_-_Saint_Cecilia_-_c._1626.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:miguel-agustin-pro"
+    ],
+    "src": "/art/saint-miguel-agustin-pro.webp",
+    "title": "Beato Miguel Agustín Pro",
+    "artist": "Anónimo",
+    "year": "1927-11",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miguel_Agustin_Pro_(1891-1927).jpg",
+    "license": "Public domain",
+    "focus": "40% 22%"
+  },
+  {
+    "keys": [
+      "saint:catalina-de-alejandria"
+    ],
+    "src": "/art/saint-catalina-de-alejandria.webp",
+    "title": "Santa Catalina de Alejandría",
+    "artist": "Caravaggio",
+    "year": "1595-1596",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Caravaggio_060.jpg",
+    "license": "Public domain",
+    "focus": "53% 31%"
+  },
+  {
+    "keys": [
+      "saint:andres-apostol"
+    ],
+    "src": "/art/saint-andres-apostol.webp",
+    "title": "San Andrés, apóstol",
+    "artist": "Peter Paul Rubens",
+    "year": "1611",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_andreas_grt.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:gertrudis-la-grande"
+    ],
+    "src": "/art/saint-gertrudis-la-grande.webp",
+    "title": "Santa Gertrudis la Grande",
+    "artist": "Miguel Cabrera",
+    "year": "1763",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miguel_Cabrera,_Santa_Gertrudis,_1763_Mexico.jpg",
+    "license": "Public domain",
+    "focus": "56% 55%"
+  },
+  {
+    "keys": [
+      "saint:clemente-i"
+    ],
+    "src": "/art/saint-clemente-i.webp",
+    "title": "San Clemente I",
+    "artist": "Anónimo",
+    "year": "1000",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clemens_Romanus.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:columbano"
+    ],
+    "src": "/art/saint-columbano.webp",
+    "title": "San Columbano",
+    "artist": "Anónimo",
+    "year": "1850-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Colombano.jpg",
+    "license": "Public domain",
+    "focus": "43% 55%"
+  },
+  {
+    "keys": [
+      "saint:francisco-javier"
+    ],
+    "src": "/art/saint-francisco-javier.webp",
+    "title": "San Francisco Javier",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franciscus_de_Xabier.jpg",
+    "license": "Public domain",
+    "focus": "65% 28%"
+  },
+  {
+    "keys": [
+      "saint:juan-damasceno"
+    ],
+    "src": "/art/saint-juan-damasceno.webp",
+    "title": "San Juan Damasceno",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_John_of_Damascus_2.jpg",
+    "license": "Public domain",
+    "focus": "50% 55%"
+  },
+  {
+    "keys": [
+      "saint:nicolas-de-bari"
+    ],
+    "src": "/art/saint-nicolas-de-bari.webp",
+    "title": "San Nicolás de Mira",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Nicholas_Icon_Sinai_13th_century.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:damaso-i"
+    ],
+    "src": "/art/saint-damaso-i.webp",
+    "title": "San Dámaso I",
+    "artist": "Anónimo",
+    "year": "1150",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope_Damasus.jpg",
+    "license": "Public domain",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:lucia-de-siracusa"
+    ],
+    "src": "/art/saint-lucia-de-siracusa.webp",
+    "title": "Santa Lucía de Siracusa",
+    "artist": "Francisco de Zurbarán",
+    "year": "1625",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n,_Saint_Lucy,_c._1625-1630,_NGA_12209.jpg",
+    "license": "CC0",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:juan-de-la-cruz"
+    ],
+    "src": "/art/saint-juan-de-la-cruz.webp",
+    "title": "San Juan de la Cruz",
+    "artist": "Anónimo",
+    "year": "1656",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zurbar%C3%A1n_(atribuido)-John_of_the_Cross-1656.jpg",
+    "license": "Public domain",
+    "focus": "43% 31%"
+  },
+  {
+    "keys": [
+      "saint:pedro-canisio"
+    ],
+    "src": "/art/saint-pedro-canisio.webp",
+    "title": "San Pedro Canisio",
+    "artist": "Anónimo",
+    "year": "1699",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Petrus_Canisius.jpg",
+    "license": "Public domain",
+    "focus": "40% 22%"
+  },
+  {
+    "keys": [
+      "saint:esteban-protomartir"
+    ],
+    "src": "/art/saint-esteban-protomartir.webp",
+    "title": "San Esteban, protomártir",
+    "artist": "Carlo Crivelli",
+    "year": "1476",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Stephen_(Carlo_Crivelli).jpg",
+    "license": "Public domain",
+    "focus": "37% 31%"
+  },
+  {
+    "keys": [
+      "saint:juan-evangelista"
+    ],
+    "src": "/art/saint-juan-evangelista.webp",
+    "title": "San Juan, apóstol y evangelista",
+    "artist": "Peter Paul Rubens",
+    "year": "1610",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_johannes_grt.jpg",
+    "license": "Public domain",
+    "focus": "65% 50%"
+  },
+  {
+    "keys": [
+      "saint:santos-inocentes"
+    ],
+    "src": "/art/saint-santos-inocentes.webp",
+    "title": "Los santos Inocentes",
+    "artist": "Creator:Kerald (Meister des Codex Egberti)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kerald_(Meister_des_Codex_Egberti)_001.jpg",
+    "license": "Public domain",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:silvestre-i"
+    ],
+    "src": "/art/saint-silvestre-i.webp",
+    "title": "San Silvestre I",
+    "artist": "Anónimo",
+    "year": "1247",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sylvester_I_and_Constantine.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:sebastian-de-aparicio"
+    ],
+    "src": "/art/saint-sebastian-de-aparicio.webp",
+    "title": "Beato Sebastián de Aparicio",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_visi%C3%B3n_de_Sebasti%C3%A1n_de_Aparicio,_de_Mariano_Salvador_Maella_(Museo_del_Prado).jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:epifania-del-senor"
+    ],
+    "src": "/art/saint-epifania-del-senor.webp",
+    "title": "La Epifanía del Señor",
+    "artist": "Domenico Ghirlandaio",
+    "year": "1488",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adoration_of_the_Magi_Spedale_degli_Innocenti.jpg",
+    "license": "Public domain",
+    "focus": "56% 34%"
+  },
+  {
+    "keys": [
+      "saint:dedicacion-santa-maria-la-mayor"
+    ],
+    "src": "/art/saint-dedicacion-santa-maria-la-mayor.webp",
+    "title": "Dedicación de la Basílica de Santa María la Mayor",
+    "artist": "LossRom",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salus_Populi_Romani_after_restoration.jpg",
+    "license": "Public domain",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:nuestra-senora-de-los-dolores"
+    ],
+    "src": "/art/saint-nuestra-senora-de-los-dolores.webp",
+    "title": "Nuestra Señora de los Dolores",
+    "artist": "Taller de Dieric Bouts",
+    "year": "1468",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atelier_van_Dieric_Bouts_-_Maria_als_Mater_Dolorosa_-_NG711_-_National_Gallery.jpg",
+    "license": "Public domain",
+    "focus": "59% 22%"
+  },
+  {
+    "keys": [
+      "saint:natividad-de-maria"
+    ],
+    "src": "/art/saint-natividad-de-maria.webp",
+    "title": "Natividad de la Virgen María",
+    "artist": "Francesco Solimena",
+    "year": "1690",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Birth_of_the_Virgin_MET_DT11676.jpg",
+    "license": "CC0",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:santisimo-nombre-de-maria"
+    ],
+    "src": "/art/saint-santisimo-nombre-de-maria.webp",
+    "title": "Santísimo Nombre de María",
+    "artist": "Giovanni Battista Salvi da Sassoferrato",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Virgin_praying_(Sassoferrato_(eg._Giovanni_Battista_Salvi))_-_Nationalmuseum_-_19839.tif",
+    "license": "Public domain",
+    "focus": "43% 55%"
+  },
+  {
+    "keys": [
+      "saint:immaculate-heart"
+    ],
+    "src": "/art/saint-immaculate-heart.webp",
+    "title": "Inmaculado Corazón de María",
+    "artist": "Carl Josef Ruff jr., Winklarn, Bayerischer Wald",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Josef_Ruff_jr_Herz_Mariens_2_c1900.jpg",
+    "license": "Public domain",
+    "focus": "46% 34%"
+  },
+  {
+    "keys": [
+      "saint:todos-los-santos"
+    ],
+    "src": "/art/saint-todos-los-santos.webp",
+    "title": "Todos los Santos",
+    "artist": "Albrecht Dürer",
+    "year": "1511",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adoration_of_the_Trinity_(Landauer_Altar)_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "focus": "65% 25%"
+  },
+  {
+    "keys": [
+      "saint:dedicacion-basilicas-pedro-y-pablo"
+    ],
+    "src": "/art/saint-dedicacion-basilicas-pedro-y-pablo.webp",
+    "title": "Dedicación de las Basílicas de San Pedro y San Pablo",
+    "artist": "El Greco",
+    "year": "1592",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Apostles_Peter_and_Paul_-_WGA10496.jpg",
+    "license": "Public domain",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:nuestra-senora-de-loreto"
+    ],
+    "src": "/art/saint-nuestra-senora-de-loreto.webp",
+    "title": "Nuestra Señora de Loreto",
+    "artist": "Caravaggio",
+    "year": "1604-1606",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg",
+    "license": "Public domain",
+    "focus": "50% 55%"
+  },
+  {
+    "keys": [
+      "saint:medalla-milagrosa"
+    ],
+    "src": "/art/saint-medalla-milagrosa.webp",
+    "title": "La aparición de la Virgen de la Medalla Milagrosa (París, 1830)",
+    "artist": "Alois Gege",
+    "year": "s. XIX",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gege_Erscheinung_der_Hl_Maria_zu_Paris_1830_Hinterglasbild_19Jh.jpg",
+    "license": "Public domain",
+    "focus": "60% 35%"
+  },
+  {
+    "keys": [
+      "saint:santisimo-nombre-de-jesus"
+    ],
+    "src": "/art/saint-santisimo-nombre-de-jesus.webp",
+    "title": "El Santísimo Nombre de Jesús",
+    "artist": "El Greco",
+    "year": "1577",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco,_The_Adoration_of_the_Name_of_Jesus.png",
+    "license": "Public domain",
+    "focus": "59% 22%"
+  },
+  {
+    "keys": [
+      "saint:raimundo-de-penafort"
+    ],
+    "src": "/art/saint-raimundo-de-penafort.webp",
+    "title": "San Raimundo de Peñafort",
+    "artist": "José Puiggarí",
+    "year": "1861",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Ramon_de_Pe%C3%B1afort_admirms_James_I_of_Aragon_and_Teresa_Vidaure,_c._1255.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:timoteo"
+    ],
+    "src": "/art/saint-timoteo.webp",
+    "title": "San Timoteo",
+    "artist": "Jacques Callot",
+    "year": "1636",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Timothy_Met_DP890815.jpg",
+    "license": "CC0",
+    "focus": "35% 55%"
+  },
+  {
+    "keys": [
+      "saint:jose-sanchez-del-rio"
+    ],
+    "src": "/art/saint-jose-sanchez-del-rio.webp",
+    "title": "San José Luis Sánchez del Río",
+    "artist": "OscarM19B",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SanJoseSanchez.png",
+    "license": "CC0",
+    "focus": "50% 37%"
+  },
+  {
+    "keys": [
+      "saint:toribio-romo-gonzalez"
+    ],
+    "src": "/art/saint-toribio-romo-gonzalez.webp",
+    "title": "Santo Toribio Romo González",
+    "artist": "FranchiscoPersuaJal",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santo_Toribio_Romo_Gonzalez.jpg",
+    "license": "Public domain",
+    "focus": "50% 22%"
+  },
+  {
+    "keys": [
+      "saint:luis-maria-grignion-de-montfort"
+    ],
+    "src": "/art/saint-luis-maria-grignion-de-montfort.webp",
+    "title": "San Luis María Grignion de Montfort",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D1%8E%D0%B4%D0%BE%D0%B2%D0%B8%D0%BA_%D0%9C%D0%B0%D1%80%D0%B8%D1%8F_%D0%93%D1%80%D0%B8%D0%BD%D1%8C%D0%BE%D0%BD_%D0%B4%D0%B5_%D0%9C%D0%BE%D0%BD%D1%84%D0%BE%D1%80.jpg",
+    "license": "Public domain",
+    "focus": "40% 30%"
+  },
+  {
+    "keys": [
+      "saint:felipe-neri"
+    ],
+    "src": "/art/saint-felipe-neri.webp",
+    "title": "San Felipe Neri",
+    "artist": "Pedro Ruiz González",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aparici%C3%B3n_de_la_Virgen_con_el_Ni%C3%B1o_a_san_Felipe_Neri_-_Pedro_Ruiz_Gonz%C3%A1lez.jpg",
+    "license": "Public domain",
+    "focus": "50% 22%"
+  },
+  {
+    "keys": [
+      "saint:pancracio"
+    ],
+    "src": "/art/saint-pancracio.webp",
+    "title": "San Pancracio",
+    "artist": "Anónimo",
+    "year": "1981",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pancratius_van_Rome_(tg-uact-1094).jpg",
+    "license": "CC0",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:jose-obrero"
+    ],
+    "src": "/art/saint-jose-obrero.webp",
+    "title": "San José Obrero",
+    "artist": "Guido Reni",
+    "year": "1620",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_St_Joseph_with_the_Infant_Jesus_-_WGA19304.jpg",
+    "license": "Public domain",
+    "focus": "40% 47%"
+  },
+  {
+    "keys": [
+      "saint:agustin-zhao-rong-y-companeros"
+    ],
+    "src": "/art/saint-agustin-zhao-rong-y-companeros.webp",
+    "title": "Santos Agustín Zhao Rong y compañeros, mártires",
+    "artist": "Judgefloro",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_Tchao.png",
+    "license": "CC0",
+    "focus": "59% 31%"
+  },
+  {
+    "keys": [
+      "saint:simon-el-zelote"
+    ],
+    "src": "/art/saint-simon-el-zelote.webp",
+    "title": "San Simón, apóstol",
+    "artist": "Jusepe de Ribera",
+    "year": "1630",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ribera-san_simon.jpg",
+    "license": "Public domain",
+    "focus": "40% 22%"
+  },
+  {
+    "keys": [
+      "saint:john-henry-newman"
+    ],
+    "src": "/art/saint-john-henry-newman.webp",
+    "title": "San John Henry Newman",
+    "artist": "Herbert Rose Barraud",
+    "year": "1887",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardinal_Newman_Portrait_(cropped).jpg",
+    "license": "Public domain",
+    "focus": "62% 34%"
+  },
+  {
+    "keys": [
+      "saint:luisa-de-marillac"
+    ],
+    "src": "/art/saint-luisa-de-marillac.webp",
+    "title": "Santa Luisa de Marillac",
+    "artist": "Anónimo",
+    "year": "1660",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Portrait_de_Louise_Legras,_n%C3%A9e_de_Marillac_(1591-1622)._-_P849_-_Mus%C3%A9e_Carnavalet.jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:vicente-ferrer"
+    ],
+    "src": "/art/saint-vicente-ferrer.webp",
+    "title": "San Vicente Ferrer",
+    "artist": "Alonso Cano",
+    "year": "1644",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alonso_Cano_Valencia.JPG",
+    "license": "Public domain",
+    "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:adalberto-de-praga"
+    ],
+    "src": "/art/saint-adalberto-de-praga.webp",
+    "title": "San Adalberto de Praga",
+    "artist": "Wojciech Gerson",
+    "year": "1887",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wojciech_Gerson_-_%C5%9Awi%C4%99ty_Wojciech_1887.jpg",
+    "license": "Public domain",
+    "focus": "53% 50%"
+  },
+  {
+    "keys": [
+      "saint:marta-maria-y-lazaro"
+    ],
+    "src": "/art/saint-marta-maria-y-lazaro.webp",
+    "title": "Santos Marta, María y Lázaro",
+    "artist": "Johannes Vermeer",
+    "year": "1654",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_(Jan)_Vermeer_-_Christ_in_the_House_of_Martha_and_Mary_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "focus": "43% 41%"
+  },
+  {
+    "keys": [
+      "saint:juan-maria-vianney"
+    ],
+    "src": "/art/saint-juan-maria-vianney.webp",
+    "title": "San Juan María Vianney",
+    "artist": "George Desvallières",
+    "year": "1920",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Marie_Vianney.png",
+    "license": "Public domain",
+    "focus": "50% 30%"
+  },
+  {
+    "keys": [
+      "saint:alberto-hurtado"
+    ],
+    "src": "/art/saint-alberto-hurtado.webp",
+    "title": "San Alberto Hurtado",
+    "artist": "Anónimo",
+    "year": "1923",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padre_Alberto_Hurtado_en_el_noviciado_de_Chill%C3%A1n,_ca._1923.jpg",
+    "license": "CC0",
+    "focus": "65% 22%"
+  },
+  {
+    "keys": [
+      "saint:ambrosio-de-milan"
+    ],
+    "src": "/art/saint-ambrosio-de-milan.webp",
+    "title": "San Ambrosio de Milán",
+    "artist": "Matthias Stom",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matthias_Stom_-_St_Ambrose_-_WGA21804.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:tomas-becket"
+    ],
+    "src": "/art/saint-tomas-becket.webp",
+    "title": "Santo Tomás Becket",
+    "artist": "Thomas Stothard",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Stothard_(1755-1834)_-_The_Martyrdom_of_St_Thomas_Becket_-_CANCM-1988.51_-_Canterbury_Museums_and_Galleries.jpg",
+    "license": "Public domain",
+    "focus": "35% 40%"
+  },
+  {
+    "keys": [
+      "saint:juan-de-brebeuf-isaac-jogues-y-companeros"
+    ],
+    "src": "/art/saint-juan-de-brebeuf-isaac-jogues-y-companeros.webp",
+    "title": "Santos Juan de Brébeuf e Isaac Jogues y compañeros",
+    "artist": "J. Boyes",
+    "year": "1907",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Isaac_Jogues.jpg",
+    "license": "Public domain",
+    "focus": "50% 31%"
+  },
+  {
+    "keys": [
+      "saint:margarita-de-escocia"
+    ],
+    "src": "/art/saint-margarita-de-escocia.webp",
+    "title": "Santa Margarita de Escocia",
+    "artist": "Karl Parsons",
+    "year": "1915-01",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Parsons_St._Margaret_window,_St_Giles_Cathedral.jpg",
+    "license": "Public domain",
+    "focus": "65% 44%"
+  },
+  {
+    "keys": [
+      "saint:gregorio-de-narek"
+    ],
+    "src": "/art/saint-gregorio-de-narek.webp",
+    "title": "San Gregorio de Narek",
+    "artist": "MarshallBagramyan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grigor_Narekatsi_1.jpg",
+    "license": "Public domain",
+    "focus": "65% 53%"
+  },
+  {
+    "keys": [
+      "saint:gregorio-nacianceno"
+    ],
+    "src": "/art/saint-gregorio-nacianceno.webp",
+    "title": "San Gregorio Nacianceno",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sv_Gr_Bogoslov_Simonopetra_kr18v.jpg",
+    "license": "Public domain",
+    "focus": "65% 55%"
+  },
+  {
+    "keys": [
+      "saint:basilio-magno"
+    ],
+    "src": "/art/saint-basilio-magno.webp",
+    "title": "San Basilio Magno",
+    "artist": "Anónimo",
+    "year": "1050-00",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basil_of_Caesarea.jpg",
+    "license": "Public domain",
+    "focus": "53% 46%"
+  },
+  {
+    "keys": [
+      "saint:charbel-makhluf"
+    ],
+    "src": "/art/saint-charbel-makhluf.webp",
+    "title": "San Charbel Makhlouf",
+    "artist": "Anónimo",
+    "year": "1898",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charbel.jpg",
+    "license": "Public domain",
+    "focus": "35% 44%"
+  },
+  {
+    "keys": [
+      "saint:juan-eudes"
+    ],
+    "src": "/art/saint-juan-eudes.webp",
+    "title": "San Juan Eudes",
+    "artist": "Anónimo",
+    "year": "1673",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JeanEudes.png",
+    "license": "Public domain",
+    "focus": "40% 22%"
+  },
+  {
+    "keys": [
+      "saint:angela-merici"
+    ],
+    "src": "/art/saint-angela-merici.webp",
+    "title": "Santa Ángela Merici",
+    "artist": "Pietro Calzavacca (1855-1890)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Angela_Merici.jpg",
+    "license": "Public domain",
+    "focus": "65% 40%"
+  },
+  {
+    "keys": [
+      "saint:pedro-julian-eymard"
+    ],
+    "src": "/art/saint-pedro-julian-eymard.webp",
+    "title": "San Pedro Julián Eymard",
+    "artist": "Anónimo",
+    "year": "1868",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eymard.jpg",
+    "license": "Public domain",
+    "focus": "46% 43%"
+  },
+  {
+    "keys": [
+      "saint:anacleto-gonzalez-flores"
+    ],
+    "src": "/art/saint-anacleto-gonzalez-flores.webp",
+    "title": "Beato Anacleto González Flores y compañeros",
+    "artist": "Anónimo",
+    "year": "1919",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anacleto_Gonz%C3%A1lez_Flores_(1919).jpg",
+    "license": "Public domain",
+    "focus": "35% 22%"
   }
 ];
 // </GENERADO>
 
 const BY_KEY = new Map<string, Art>();
 for (const { keys, ...art } of ENTRIES) for (const k of keys) BY_KEY.set(k, art);
+
+/** Todas las claves con imagen propia (para pruebas). */
+export const ART_KEYS: string[] = [...BY_KEY.keys()];
 
 /** Una o varias claves por orden de preferencia (la primera que tenga imagen gana). */
 export type ArtKey = string | string[];
@@ -3265,8 +5674,8 @@ export function fullResUrl(art: Pick<Art, 'sourceUrl'>): string {
   return m ? `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}` : art.sourceUrl;
 }
 
-export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Libros' | 'Otras';
-export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Libros', 'Otras'];
+export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Santos' | 'Libros' | 'Otras';
+export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Santos', 'Libros', 'Otras'];
 
 export interface GalleryWork extends Art {
   category: GalleryCategory;
@@ -3277,6 +5686,7 @@ function categoryOf(keys: string[]): GalleryCategory {
   if (k.startsWith('mystery:') || k.startsWith('set:')) return 'Rosario';
   if (k.startsWith('prayer:')) return 'Oraciones';
   if (k.startsWith('novena:')) return 'Novenas';
+  if (k.startsWith('saint:')) return 'Santos';
   if (k.startsWith('book:')) return 'Libros';
   return 'Otras';
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Descarga cuadros de dominio público de Wikimedia Commons, los convierte a WebP
-// (720 px de ancho) en apps/web/public/art/ y regenera el bloque de datos de
+// (720 px de ancho; 540 px para `saint:`) en apps/web/public/art/ y regenera el bloque de datos de
 // apps/web/src/lib/art.ts. Uso:
 //   node tools/art/fetch-art.mjs            # todo
 //   node tools/art/fetch-art.mjs --meta     # solo metadatos y licencias (no escribe nada)
@@ -21,9 +21,14 @@ const sharp = createRequire(join(ROOT, 'apps/web/package.json'))('sharp');
 
 const UA = 'LibreBibliaArt/1.0 (catalogo de arte sacro de dominio publico; uso no comercial)';
 const API = 'https://commons.wikimedia.org/w/api.php';
-const WIDTH = 720;
-const MAX_HEIGHT = 900; // 4:5 como máximo; el sobrante se recorta alrededor del foco
 const DEFAULT_MAX = 66 * 1024;
+// Perfiles por prefijo de la clave principal: los santos (cientos de imágenes) van más pequeños para no inflar la app.
+// Una entrada del catálogo puede fijar `width` y `max` (bytes) y tiene prioridad sobre el perfil.
+const PROFILES = [{ prefix: 'saint:', width: 540, max: 45 * 1024 }];
+const profile = (c) => {
+  const p = PROFILES.find((x) => c.keys[0].startsWith(x.prefix));
+  return { width: c.width ?? p?.width ?? 720, max: c.max ?? p?.max ?? DEFAULT_MAX };
+};
 const PASSES = 4;
 const META_ONLY = process.argv.includes('--meta');
 const PD = /^(PD|Public domain|CC0)/i;
@@ -33,7 +38,7 @@ let last = 0;
 async function get(url) {
   const upload = url.includes('upload.wikimedia.org');
   for (let t = 0; t < 6; t++) {
-    const wait = (upload ? 3200 : 1500) - (Date.now() - last); // ~1 petición cada 3 s a upload.wikimedia.org
+    const wait = (upload ? 5000 : 1500) - (Date.now() - last); // ~1 petición cada 5 s a upload.wikimedia.org
     if (wait > 0) await sleep(wait);
     last = Date.now();
     try {
@@ -54,12 +59,23 @@ async function get(url) {
 
 // Descarga binaria con curl (más robusta que fetch ante cortes de upload.wikimedia.org): IPv4, reintentos y espera entre ellos.
 async function download(url, dest) {
-  const wait = 3200 - (Date.now() - last);
-  if (wait > 0) await sleep(wait);
-  last = Date.now();
-  await new Promise((resolve, reject) =>
-    execFile('curl', ['-4', '-sS', '-f', '-L', '--max-time', '60', '--retry', '5', '--retry-delay', '8', '--retry-all-errors', '-A', UA, '-o', dest, url], (err, _o, stderr) => (err ? reject(new Error(stderr.trim() || err.message)) : resolve())),
-  );
+  // Sin reintentos automáticos de curl: ante un 429 (Retry-After largo) se espera lo que pida el servidor y se vuelve a intentar.
+  for (let t = 0; t < 4; t++) {
+    const wait = 6000 - (Date.now() - last);
+    if (wait > 0) await sleep(wait);
+    last = Date.now();
+    try {
+      await new Promise((resolve, reject) =>
+        execFile('curl', ['-4', '-sS', '-f', '-L', '--max-time', '60', '-A', UA, '-o', dest, url], (err, _o, stderr) => (err ? reject(new Error(stderr.trim() || err.message)) : resolve())),
+      );
+      return;
+    } catch (e) {
+      if (t === 3) throw e;
+      const rate = /429/.test(e.message);
+      console.error(`${rate ? '429: espera 10 min' : 'fallo'} (${e.message.slice(0, 60)})`);
+      await sleep(rate ? 620000 : 15000);
+    }
+  }
 }
 
 async function exists(p) { try { await access(p); return true; } catch { return false; } }
@@ -103,10 +119,13 @@ async function metadata(files) {
 }
 
 // Recorte entre 4:5 (retrato) y 4:3 (apaisado) alrededor del foco; ancho final 720 px.
-async function encode(buf, focus, MAX_BYTES = DEFAULT_MAX) {
+async function encode(buf, focus, MAX_BYTES = DEFAULT_MAX, TARGET = 720) {
   const [fx, fy] = focus.split(' ').map((s) => parseFloat(s) / 100);
+  // Las fuentes pequeñas (p. ej. fotografías antiguas de 300 px) no se amplían.
+  const { data, info } = await sharp(buf).rotate().resize({ width: TARGET, withoutEnlargement: true }).toBuffer({ resolveWithObject: true });
+  const WIDTH = info.width;
+  const MAX_HEIGHT = Math.round(WIDTH * 1.25); // 4:5 como máximo; el sobrante se recorta alrededor del foco
   const MIN_HEIGHT = Math.round((WIDTH * 3) / 4);
-  const { data, info } = await sharp(buf).rotate().resize({ width: WIDTH }).toBuffer({ resolveWithObject: true });
   let pipeline = sharp(data);
   if (info.height > MAX_HEIGHT) {
     const top = Math.round(Math.min(Math.max(fy * info.height - MAX_HEIGHT / 2, 0), info.height - MAX_HEIGHT));
@@ -121,7 +140,7 @@ async function encode(buf, focus, MAX_BYTES = DEFAULT_MAX) {
   let q = 70, webp;
   do { webp = await sharp(cropped).webp({ quality: q, effort: 6 }).toBuffer(); q -= 4; } while (webp.length > MAX_BYTES && q > 38);
   // Imágenes muy detalladas (grabados, miniaturas): si aún pesa de más, se reduce el ancho poco a poco.
-  for (let w = Math.round(WIDTH * 0.88); webp.length > MAX_BYTES && w >= 520; w = Math.round(w * 0.88)) {
+  for (let w = Math.round(WIDTH * 0.88); webp.length > MAX_BYTES && w >= Math.round(WIDTH * 0.72); w = Math.round(w * 0.88)) {
     webp = await sharp(cropped).resize({ width: w }).blur(0.7).webp({ quality: 36, effort: 6 }).toBuffer(); // el grano de algunas fotos infla el peso
   }
   return webp;
@@ -167,7 +186,8 @@ for (const c of CATALOG) {
   const raw = join(CACHE, `${name}.jpg`);
   const m = meta.get(c.file);
   if (!(await exists(raw))) { console.error(`PENDIENTE: ${name}`); missing++; continue; }
-  const webp = await encode(await readFile(raw), c.focus, c.max ?? DEFAULT_MAX);
+  const prof = profile(c);
+  const webp = await encode(await readFile(raw), c.focus, prof.max, prof.width);
   await writeFile(join(OUT, `${name}.webp`), webp);
   total += webp.length;
   console.log(`${name}.webp ${(webp.length / 1024).toFixed(0)} KB`);

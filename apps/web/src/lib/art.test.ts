@@ -1,11 +1,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ART_CREDITS, artFor, artForAny, bookArtKeys, hasOwnArt } from './art';
+import { ART_CREDITS, ART_KEYS, artFor, artForAny, bookArtKeys, hasOwnArt } from './art';
 
 const PRAYERS = join(__dirname, '../../../../tools/ingest/sources/prayers');
 const PUBLIC = join(__dirname, '../../public');
 const CATALOG = join(__dirname, '../../../../content/catalog.json');
+const SAINTS = join(__dirname, '../../../../tools/ingest/sources/saints');
+const SAINT_MAX_BYTES = 50 * 1024; // las imágenes de santos (clave saint:) van a ~540 px para no inflar la app
 const MAX_BYTES = 75 * 1024;
 
 describe('arte sacro', () => {
@@ -35,15 +37,26 @@ describe('arte sacro', () => {
     expect(artFor('desconocida:x')).toBeNull();
   });
 
-  it('cada imagen pesa menos de ~70 KB y el total no pasa de 12 MB', () => {
+  it('cada imagen pesa menos de ~75 KB (50 KB las de santos) y el total no pasa de 20 MB', () => {
     let total = 0;
     for (const a of ART_CREDITS) {
       const size = statSync(join(PUBLIC, a.src)).size;
-      expect(size, a.src).toBeLessThan(MAX_BYTES);
+      expect(size, a.src).toBeLessThan(a.src.startsWith('/art/saint-') ? SAINT_MAX_BYTES : MAX_BYTES);
       total += size;
     }
-    expect(total).toBeLessThan(12 * 1024 * 1024);
+    expect(total).toBeLessThan(20 * 1024 * 1024);
     expect(ART_CREDITS.length).toBeGreaterThanOrEqual(140);
+  });
+
+  it('las claves saint: existen en el santoral y casi todos los santos tienen imagen propia', () => {
+    const ids = new Set<string>();
+    for (const f of readdirSync(SAINTS).filter((f) => f.endsWith('.json'))) for (const s of JSON.parse(readFileSync(join(SAINTS, f), 'utf8'))) ids.add(s.id);
+    expect(ids.size).toBeGreaterThan(200);
+    const keys = ART_KEYS.filter((k) => k.startsWith('saint:'));
+    for (const k of keys) expect(ids.has(k.slice('saint:'.length)), k).toBe(true);
+    // Cada santo con `art` propio (novena) conserva esa clave; el resto usa `saint:<id>`.
+    expect([...ids].filter((id) => hasOwnArt(`saint:${id}`)).length).toBeGreaterThanOrEqual(215);
+    expect(artFor(['saint:no-existe', 'category:santos'])).not.toBeNull();
   });
 
   it('cada oración tiene imagen (propia o de su categoría) y la mayoría tiene imagen propia', () => {

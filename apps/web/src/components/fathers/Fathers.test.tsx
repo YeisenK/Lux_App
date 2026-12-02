@@ -78,7 +78,8 @@ describe('FathersScreen', () => {
     expect(screen.getByText('Traducción propia de Lux')).toBeTruthy();
     const santoral = screen.getByRole('link', { name: /santoral/i });
     expect(santoral.getAttribute('href')).toMatch(/^\/santo\/?\?id=agustin-de-hipona/);
-    expect(screen.getByTestId('father-portrait').textContent).toContain('Anónimo');
+    // Con arte del santoral (`saint:agustin-de-hipona`) se prefiere al retrato propio.
+    expect(screen.getByTestId('father-portrait').textContent).toContain('Philippe de Champaigne');
   });
 
   it('ficha sin saintId: retrato propio con autor y licencia', () => {

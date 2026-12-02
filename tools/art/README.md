@@ -10,7 +10,7 @@ node tools/art/fetch-art.mjs          # todo (varias pasadas hasta completar; re
 node tools/art/fetch-art.mjs --meta   # solo comprobar licencias
 ```
 
-Usa `sharp` de `apps/web`. Envía un `User-Agent` descriptivo genérico, espera ~3 s entre peticiones a `upload.wikimedia.org`, reintenta con espera exponencial ante 429/5xx/«fetch failed» y hace hasta 4 pasadas (60 s entre ellas); si quedan imágenes pendientes sale con código 2 y basta volver a ejecutarlo. Fuerza IPv4 primero (`dns.setDefaultResultOrder`). Lo descargado se reutiliza de la caché.
+Usa `sharp` de `apps/web`. Envía un `User-Agent` descriptivo genérico, espera ~5 s entre peticiones a `upload.wikimedia.org`, reintenta con espera exponencial ante 429/5xx/«fetch failed» y hace hasta 4 pasadas (60 s entre ellas); si quedan imágenes pendientes sale con código 2 y basta volver a ejecutarlo. Fuerza IPv4 primero (`dns.setDefaultResultOrder`). Lo descargado se reutiliza de la caché.
 
 ## Claves
 
