@@ -8,7 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { PACK_FORMAT_VERSION, parseReference, type AudioClip, type AudioPack, type BiblePack, type CatalogEntry, type PrayersPack } from '@bc/shared';
+import { PACK_FORMAT_VERSION, latinAudioKey, latinMysteryAnnounce, parseReference, type AudioClip, type AudioPack, type BiblePack, type CatalogEntry, type PrayersPack } from '@bc/shared';
 import { gzipDeterministic, upsertCatalogEntries } from '../../ingest/src/catalog';
 import { CATALOG_FILE, PACKS_DIR } from '../../ingest/src/paths';
 import { anuncioMisterio, limpiarMarkdown, textoVersiculos } from './texto';
@@ -108,7 +108,8 @@ function leerArgs(argv: string[]): Opciones {
 const sha = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 const leerJson = <T>(p: string): T => JSON.parse((p.endsWith('.gz') ? gunzipSync(readFileSync(p)) : readFileSync(p)).toString('utf8')) as T;
 
-interface Clip { key: string; texto: string }
+/** `revisar: false` = sin revisión de Whisper (el latín no lo transcribe bien y regeneraría sin motivo). */
+interface Clip { key: string; texto: string; revisar?: boolean }
 
 /** Decide la lista de clips y el texto de cada uno. */
 export function planificar(pack: PrayersPack, biblia: BiblePack | null, o: Pick<Opciones, 'soloRosario' | 'todasOraciones' | 'indicaciones'>): Clip[] {
@@ -125,10 +126,16 @@ export function planificar(pack: PrayersPack, biblia: BiblePack | null, o: Pick<
     if (!p) continue;
     const texto = limpiarMarkdown(p.text);
     if (texto) clips.push({ key: `prayer:${id}`, texto });
+    // Rosario en latín: solo las oraciones del Rosario que tienen texto latino.
+    if (usadas.has(id) && p.latin) {
+      const la = limpiarMarkdown(p.latin);
+      if (la) clips.push({ key: latinAudioKey(`prayer:${id}`), texto: la, revisar: false });
+    }
   }
   for (const m of pack.rosary?.mysteries ?? []) {
     const base = `mystery:${m.set}-${m.n}`;
     clips.push({ key: `${base}:announce`, texto: anuncioMisterio(m.set, m.n, m.title) });
+    clips.push({ key: latinAudioKey(`${base}:announce`), texto: latinMysteryAnnounce(m.set, m.n), revisar: false });
     const refl = limpiarMarkdown(m.reflection);
     if (refl) clips.push({ key: `${base}:reflection`, texto: refl });
     if (biblia) {
@@ -199,7 +206,7 @@ function generar(clip: Clip, voz: keyof typeof VOCES & string, destino: string, 
   const wav = join(tmp, 'clip.wav');
   writeFileSync(txt, clip.texto + '\n');
   rmSync(wav, { force: true });
-  const args = ['-v', `qwen:${cfg.carpeta}`, '-o', wav, '--qwen-ajustes', JSON.stringify(cfg.ajustes), ...(o.revisar ? [] : ['--no-revisar']), txt];
+  const args = ['-v', `qwen:${cfg.carpeta}`, '-o', wav, '--qwen-ajustes', JSON.stringify(cfg.ajustes), ...(o.revisar && clip.revisar !== false ? [] : ['--no-revisar']), txt];
   const r = spawnSync('md2audio', args, { encoding: 'utf8', maxBuffer: 1 << 26 });
   if (r.status !== 0 || !existsSync(wav)) throw new Error(`md2audio falló para ${clip.key}: ${(r.stderr || r.stdout).slice(-600)}`);
   const f = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', wav, '-ac', '1', '-c:a', 'libopus', '-b:a', '36k', '-application', 'voip', '-vbr', 'on', '-map_metadata', '-1', destino + '.tmp.ogg'], { encoding: 'utf8' });
@@ -258,7 +265,7 @@ async function main() {
       version: src.retrievedAt.slice(0, 10).replace(/-/g, '.'),
       meta: {
         title: `Voz de oración: ${meta.label}`,
-        description: `Oraciones, misterios del Rosario y pasajes leídos con la voz «${meta.label}». ${meta.descripcion ?? ''}`.trim(),
+        description: `Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «${meta.label}». ${meta.descripcion ?? ''}`.trim(),
         authority: 'devotional',
         language: 'es',
         voice: { id: voz, label: meta.label, ...(meta.descripcion ? { description: meta.descripcion } : {}) },

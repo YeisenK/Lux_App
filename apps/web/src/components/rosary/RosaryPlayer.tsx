@@ -7,7 +7,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MYSTERY_SET_LABEL, NATURE_HELP, NATURE_LABEL } from '@bc/shared';
+import { MYSTERY_SET_LABEL, NATURE_HELP, NATURE_LABEL, PRAYER_LATIN_TITLE, latinAudioKey, latinMysteryHeading, latinMysteryTitle } from '@bc/shared';
 import type { RosarySessionRow } from '@/lib/db';
 import { buildSteps, decadeLargeBead, isClosing, mysteryHeading, parseOptionsKey, progressOf, reachedBead, type RosaryOptions, type RosaryStep } from '@/lib/rosary/flow';
 import { completeSession, saveStep } from '@/lib/rosary/sessions';
@@ -192,6 +192,12 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
   };
 
   const text = prayer ? prayerText(prayer, settings.prayerVariants) : null;
+  // Rosario en latín: oraciones con texto latino y anuncios de los misterios; lo demás sigue en español.
+  const latin = settings.rosaryLatin;
+  const latinText = latin && prayer?.latin ? prayer.latin : null;
+  const latinTitle = latin && mystery && step.decade ? latinMysteryTitle(session.set, step.decade) : null;
+  const audioKey = (latinText && step.kind === 'prayer') || (latinTitle && step.kind === 'announce') ? latinAudioKey(step.audioKey) : step.audioKey;
+  const prayerTitle = latinText && step.prayerId ? (PRAYER_LATIN_TITLE[step.prayerId] ?? step.title) : step.title;
   const where = whereLabel(step);
   const isLast = idx === last;
 
@@ -200,8 +206,9 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
       {heading && step.kind !== 'announce' && <p className="eyebrow mb-2">{heading}</p>}
       {step.kind === 'announce' && mystery && (
         <>
-          <p className="eyebrow mb-2">{heading}</p>
-          <h2 className="font-display text-[2.1rem] font-semibold leading-[1.1]">{mystery.title}</h2>
+          <p className="eyebrow mb-2">{latinTitle && step.decade ? latinMysteryHeading(session.set, step.decade) : heading}</p>
+          <h2 className="font-display text-[2.1rem] font-semibold leading-[1.1]">{latinTitle ?? mystery.title}</h2>
+          {latinTitle && <p className="mt-2 text-[15px] text-muted">{heading}: {mystery.title}</p>}
           {mystery.fruit && <p className="mt-3 text-[15px] text-accent">Fruto del misterio: {mystery.fruit}</p>}
           <p className="prayer-text mt-4 text-muted">{mystery.teaching}</p>
         </>
@@ -223,12 +230,26 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
           <h2 className="font-display text-[1.7rem] font-semibold leading-tight">{step.instruction}</h2>
           {step.hint && <p className="mt-1 text-[14px] text-muted">{step.hint}</p>}
           <div className="mt-1 flex flex-wrap items-center gap-2">
-            <span className="eyebrow">{step.title}</span>
+            <span className="eyebrow">{prayerTitle}</span>
             {prayer && (prayer.nature === 'devotion' || prayer.nature === 'popular_piety') && <NatureBadge label={NATURE_LABEL[prayer.nature]} title={NATURE_HELP[prayer.nature]} />}
           </div>
           <div className="mt-4">
-            {text ? <PrayerBody text={text} /> : <p className="text-muted">El texto de esta oración no está en el devocionario instalado.</p>}
-            {settings.prayerShowLatin && prayer?.latin && <PrayerBody text={prayer.latin} className="mt-5 italic text-muted" />}
+            {latinText ? (
+              <>
+                <PrayerBody text={latinText} />
+                {text && (
+                  <details className="mt-5">
+                    <summary className="min-h-[44px] cursor-pointer py-2 text-[14px] text-muted">Ver en español</summary>
+                    <PrayerBody text={text} className="mt-2 italic text-muted" />
+                  </details>
+                )}
+              </>
+            ) : text ? (
+              <PrayerBody text={text} />
+            ) : (
+              <p className="text-muted">El texto de esta oración no está en el devocionario instalado.</p>
+            )}
+            {!latin && settings.prayerShowLatin && prayer?.latin && <PrayerBody text={prayer.latin} className="mt-5 italic text-muted" />}
           </div>
         </>
       )}
@@ -321,8 +342,8 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
           <div className="flex min-w-[44px] flex-1 justify-center">
             {!paused && (
               <PrayerAudioButton
-                key={step.id}
-                clipKey={step.audioKey}
+                key={`${step.id}-${audioKey}`}
+                clipKey={audioKey}
                 repeat={settings.rosaryRepeatAves ? (step.id === 'open-aves' ? 3 : step.id.endsWith('-aves') ? 10 : 1) : 1}
                 autoPlay={settings.rosaryAutoplay}
                 onEnded={() => settings.rosaryAutoplay && next()}
@@ -349,6 +370,9 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
             </div>
             <div className="mt-6 flex flex-col items-center gap-3">
               <TextSizeControl value={settings.prayerFontScale} onChange={(v) => update({ prayerFontScale: v })} />
+              <div className="w-full max-w-[260px]">
+                <Segmented label="Idioma" value={latin ? 'la' : 'es'} options={[{ value: 'es', label: 'Español' }, { value: 'la', label: 'Latín' }]} onChange={(v) => update({ rosaryLatin: v === 'la' })} />
+              </div>
               <div className="w-full max-w-[260px]">
                 <Segmented label="Modalidad" value={session.mode} options={[{ value: 'digital', label: 'Digital' }, { value: 'physical', label: 'Con mi rosario' }]} onChange={() => undefined} />
               </div>

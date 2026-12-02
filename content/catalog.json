@@ -347,13 +347,13 @@
     {
       "id": "doc.devocionario-catolico",
       "kind": "document",
-      "version": "2026.11.20",
+      "version": "2026.12.01",
       "title": "Devocionario católico",
       "description": "Oraciones, devociones y prácticas de piedad",
       "language": "es",
       "url": "packs/doc.devocionario-catolico.json.gz",
-      "bytes": 18496,
-      "sha256": "015d04bb8cc9e793ff0cabf1ccb9ea3eeb83a6e5be24bb7b11b079d6030a127a",
+      "bytes": 18468,
+      "sha256": "ec60cea45f88693695292bb634159b25d9460080d0ac7f1168553e4e37fb115c",
       "authority": "devotional",
       "collection": "Oración y devoción",
       "source": {
@@ -361,8 +361,8 @@
         "license": "CC BY-SA 4.0 (recopilación); oraciones tradicionales de dominio público. Las respuestas y fórmulas de la Misa provienen de traducciones litúrgicas aprobadas y se incluyen como citas breves de referencia; para la celebración consúltese el Misal vigente.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/blob/main/tools/ingest/sources/devocionario-catolico.md",
-        "originalSha256": "ee6ddeabc2e4ae1ab5fe1e3b36dc62f08f6fa874a9e26741a642f7d11fdee799",
-        "retrievedAt": "2026-11-20T00:00:00.000Z",
+        "originalSha256": "6e6d3f5649cdba7aef3b4e8839f56c2b1d92c69d7303b82ef237336bcd32ae27",
+        "retrievedAt": "2026-12-01",
         "notes": "Idioma principal español, con fragmentos en latín. No es texto litúrgico oficial."
       }
     },
@@ -720,13 +720,13 @@
     {
       "id": "prayers.es",
       "kind": "prayers",
-      "version": "2026.11.26.1",
+      "version": "2026.12.01.1",
       "title": "Oraciones y Rosario",
       "description": "Oraciones tradicionales de la Iglesia, devociones, novenas, Santo Rosario con sus veinte misterios y rutinas de oración, en español.",
       "language": "es",
       "url": "packs/prayers.es.json.gz",
-      "bytes": 231849,
-      "sha256": "e17dfa107819a573be147e7ae96ea33f75e0f0e468297d916eb38efb389c1f2a",
+      "bytes": 232730,
+      "sha256": "18efe803e9f10b29719a00f363bfe132f818d26ec509705b5d702dc786fc8ece",
       "authority": "devotional",
       "collection": "Oraciones",
       "source": {
@@ -734,7 +734,7 @@
         "license": "CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-11-26-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
         "notes": "Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial."
       }
     },

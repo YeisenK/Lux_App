@@ -42,6 +42,9 @@ Opciones: `--voz narrador|fraile|helena|micael|todas` (admite lista separada por
   «V.» y «R.» se quitan y cada intervención queda en su párrafo.
 - `mystery:<set>-<n>:announce` («Primer misterio gozoso: la Encarnación…»), `:reflection` y `:passage` (versículos de
   `bible.BLL.json.gz`, resueltos con `parseReference` de `@bc/shared`).
+- Rosario en latín: `prayer:<id>:la` (oraciones del Rosario con campo `latin`) y `mystery:<set>-<n>:announce:la`
+  («Primum mysterium gaudiosum: Annuntiatio Domini.», de `@bc/shared/rosary-latin`). Se generan sin revisión de Whisper
+  (no transcribe bien el latín) y se leen con la pronunciación hispana habitual en México.
 - `rosary:cue:<id>` solo con `--indicaciones`.
 - Cada clip lleva `textSha256` (sha256 del texto leído) para detectar audios desfasados.
 

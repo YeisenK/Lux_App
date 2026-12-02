@@ -162,6 +162,7 @@ export function RosaryIntro() {
 
       <Section title="Ajustes del rezo">
         <ListGroup>
+          <Toggle checked={settings.rosaryLatin} onChange={(v) => update({ rosaryLatin: v })} label="Rezar en latín" detail="Oraciones y misterios en latín, con su audio; los pasajes y las reflexiones siguen en español" />
           <Toggle checked={settings.rosaryPassages} onChange={(v) => update({ rosaryPassages: v })} label="Leer el pasaje bíblico" detail="Al comenzar cada misterio" />
           <Toggle checked={settings.rosaryReflections} onChange={(v) => update({ rosaryReflections: v })} label="Reflexión breve" detail="Un momento de meditación en cada misterio" />
           {rosary.extras.map((e) => (

@@ -14,10 +14,10 @@ export const metadata: Metadata = {
   icons: { icon: '/icons/icon.svg', apple: '/icons/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: 'Lux', statusBarStyle: 'black-translucent' },
 };
-export const viewport: Viewport = { themeColor: '#0b0b12', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#000000', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 // Evita el parpadeo de tema antes de hidratar.
-const themeScript = `try{var s=JSON.parse(localStorage.getItem('bc.settings')||'{}');var t=s.theme||'dark';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);if(s.fontScale)document.documentElement.style.setProperty('--font-scale',s.fontScale);if(s.lineHeight)document.documentElement.style.setProperty('--line-height',s.lineHeight)}catch(e){}`;
+const themeScript = `try{var s=JSON.parse(localStorage.getItem('bc.settings')||'{}');var t=s.theme||'black';if(t==='dark'&&!(s.themeRev>=2))t='black';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'black':'light';document.documentElement.setAttribute('data-theme',t);if(s.fontScale)document.documentElement.style.setProperty('--font-scale',s.fontScale);if(s.lineHeight)document.documentElement.style.setProperty('--line-height',s.lineHeight)}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

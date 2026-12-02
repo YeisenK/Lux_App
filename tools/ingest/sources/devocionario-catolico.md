@@ -709,7 +709,7 @@ Angele Dei, qui custos es mei, me tibi commissum pietate superna, illumina, cust
 
 **Español**
 
-San Miguel Arcángel, defiéndenos en la lucha; sé nuestro amparo contra la perversidad y las asechanzas del demonio. Que Dios manifieste sobre él su poder, es nuestra humilde súplica; y tú, Príncipe de la milicia celestial, con el poder que Dios te ha conferido, arroja al infierno a Satanás y a los demás espíritus malignos que andan por el mundo buscando la perdición de las almas. Amén.
+San Miguel Arcángel, defiéndenos en la batalla. Sé nuestro amparo contra la perversidad y asechanzas del demonio. Reprímale Dios, pedimos suplicantes, y tú, Príncipe de la milicia celestial, arroja al infierno con el divino poder a Satanás y a los otros espíritus malignos que andan dispersos por el mundo para la perdición de las almas. Amén.
 
 **Latín**
 

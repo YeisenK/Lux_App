@@ -3,6 +3,8 @@ export type AppTheme = 'light' | 'dark' | 'sepia' | 'black' | 'graphite';
 
 export interface UserSettings {
   theme: AppTheme | 'system';
+  /** Revisión del tema por defecto: 2 = el oscuro por defecto es «Negro» (antes «Oscuro» azul). */
+  themeRev?: number;
   fontScale: number;
   lineHeight: number;
   margin: 'narrow' | 'normal' | 'wide';
@@ -53,6 +55,8 @@ export interface UserSettings {
   rosaryPassages: boolean;
   /** ids de `RosaryExtra` activados (la oración de Fátima es «fatima») */
   rosaryExtras: string[];
+  /** Rezar el Rosario en latín: oraciones y anuncios de los misterios en latín (pasajes y reflexiones siguen en español) */
+  rosaryLatin: boolean;
   /** Variantes elegidas por oración: { "padre-nuestro": "espana" } */
   prayerVariants: Record<string, string>;
   /** Paquete de audio (voz) para oír las oraciones; null = sin voz */
@@ -66,7 +70,8 @@ export interface UserSettings {
 }
 
 export const DEFAULT_SETTINGS: UserSettings = {
-  theme: 'dark', // Oscuro por defecto (estética Hallow); el usuario puede elegir claro, sepia o el del sistema
+  theme: 'black', // Negro por defecto (desde 0.7.1); el usuario puede elegir Oscuro azul, Grafito, Claro, Sepia o el del sistema
+  themeRev: 2,
   fontScale: 1,
   lineHeight: 1.7,
   margin: 'normal',
@@ -104,6 +109,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   rosaryReflections: true,
   rosaryPassages: true,
   rosaryExtras: ['fatima'],
+  rosaryLatin: false,
   prayerVariants: {},
   prayerVoice: 'audio.oraciones.fraile', // voz Fraile incluida en la app
   rosaryAutoplay: false,
@@ -116,11 +122,17 @@ export const SETTINGS_KEY = 'bc.settings';
 export function mergeSettings(base: UserSettings, patch: Partial<UserSettings> | null | undefined): UserSettings {
   // Ajustes guardados antes de los calendarios propios: sus traslados eran los valores por defecto de entonces, no una elección; pasan a depender del calendario.
   const legacy = patch && !('calendar' in patch) && ('epiphanySunday' in patch || 'corpusSunday' in patch || 'ascensionSunday' in patch);
-  return { ...base, ...(legacy ? { ...patch, epiphanySunday: null, ascensionSunday: null, corpusSunday: null } : (patch ?? {})) };
+  const out = { ...base, ...(legacy ? { ...patch, epiphanySunday: null, ascensionSunday: null, corpusSunday: null } : (patch ?? {})) };
+  // Ajustes de antes de la 0.7.1: «Oscuro» (azul) era el valor por defecto, no una elección; pasa a «Negro» una sola vez.
+  if (patch && (patch.themeRev ?? 0) < 2) {
+    if (patch.theme === 'dark' || patch.theme === undefined) out.theme = 'black';
+    out.themeRev = 2;
+  }
+  return out;
 }
 
 export function resolveTheme(theme: UserSettings['theme'], prefersDark: boolean): AppTheme {
-  return theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme;
+  return theme === 'system' ? (prefersDark ? 'black' : 'light') : theme;
 }
 
 export const MARGIN_CLASS: Record<UserSettings['margin'], string> = {

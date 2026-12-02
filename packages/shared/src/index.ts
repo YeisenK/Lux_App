@@ -6,6 +6,7 @@ export * from './liturgy';
 export * from './versification';
 export * from './lectionary';
 export * from './prayers';
+export * from './rosary-latin';
 export * from './saints';
 export * from './formation';
 export * from './hours';
