@@ -122,7 +122,7 @@ export default function Page() {
       <section className="card-soft mb-5" aria-labelledby="ap">
         <h2 id="ap" className="mb-3 font-display text-[1.15rem]">Apariencia y lectura</h2>
         <Seg<UserSettings['theme']> label="Tema" value={s.theme} onChange={(theme) => update({ theme })} options={[{ id: 'dark', label: 'Oscuro' }, { id: 'black', label: 'Negro' }, { id: 'graphite', label: 'Grafito' }, { id: 'light', label: 'Claro' }, { id: 'sepia', label: 'Sepia' }, { id: 'system', label: 'Sistema' }]} />
-        <p className="-mt-2 mb-4 text-[13px] text-muted">Oscuro es el predeterminado. Negro (ideal para pantallas OLED) y Grafito son oscuros sobrios con acento dorado. Sepia está pensado para leer la Biblia con luz cálida; la oración se muestra siempre en oscuro (o en Negro y Grafito si los eliges).</p>
+        <p className="-mt-2 mb-4 text-[13px] text-muted">Oscuro es el predeterminado. Negro (ideal para pantallas OLED, con acento plata) y Grafito (con acento bronce) son oscuros sobrios. Sepia está pensado para leer la Biblia con luz cálida; la oración se muestra siempre en oscuro (o en Negro y Grafito si los eliges).</p>
         <label className="mb-4 block text-sm font-medium">
           Tamaño de letra ({Math.round(s.fontScale * 100)}%)
           <input type="range" min={0.8} max={1.8} step={0.05} value={s.fontScale} onChange={(e) => update({ fontScale: Number(e.target.value) })} className="mt-1 block h-11 w-full" />

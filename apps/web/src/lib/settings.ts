@@ -1,4 +1,4 @@
-/** Temas de la app. `black` (Negro, OLED) y `graphite` (Grafito) son oscuros sobrios con acento dorado. */
+/** Temas de la app. `black` (Negro, OLED, acento plata) y `graphite` (Grafito, acento bronce) son oscuros sobrios. */
 export type AppTheme = 'light' | 'dark' | 'sepia' | 'black' | 'graphite';
 
 export interface UserSettings {

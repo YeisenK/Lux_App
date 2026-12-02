@@ -49,15 +49,15 @@
   --night: 30 22 14; --night-2: 58 42 28;
   color-scheme: light;
 }
-/* Negro: negro puro (OLED), grises neutros y acento dorado sobrio. También rige las pantallas de oración. */
+/* Negro: negro puro (OLED), grises neutros y acento plata (monocromo, sin dorado ni azul). También rige las pantallas de oración. */
 :root[data-theme='black'], :root[data-theme='black'] .theme-prayer {
   --bg: 0 0 0; --surface: 14 14 14; --sunken: 20 20 20; --raised: 26 26 26;
-  --fg: 236 234 228; --muted: 150 146 138; --line: 38 38 38;
-  --accent: 214 178 110; --accent-fg: 0 0 0; --accent-fill: 196 160 92;
+  --fg: 236 236 238; --muted: 150 150 156; --line: 38 38 38;
+  --accent: 214 214 218; --accent-fg: 0 0 0; --accent-fill: 190 190 196;
   --ink: 255 255 255; --ink-fg: 0 0 0;
-  --gold: 226 184 102; --gold-soft: 40 32 18;
-  --mark: 92 72 32; --danger: 240 120 110; --warn: 230 180 90; --ok: 120 190 140;
-  --night: 0 0 0; --night-2: 22 20 16;
+  --gold: 214 214 218; --gold-soft: 34 34 36;
+  --mark: 70 70 74; --danger: 240 120 110; --warn: 230 180 90; --ok: 120 190 140;
+  --night: 0 0 0; --night-2: 20 20 22;
   color-scheme: dark;
 }
 /* Grafito: gris carbón cálido, sin matiz azul, acento bronce. */

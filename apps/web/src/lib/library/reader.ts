@@ -14,7 +14,7 @@ export const PALETTE: Record<ReaderTheme, { bg: string; fg: string; muted: strin
   light: { bg: '#fbfaf7', fg: '#1d1d20', muted: '#6b6b73', link: '#5b3fb0' },
   sepia: { bg: '#f4ecd8', fg: '#433422', muted: '#7a6a52', link: '#8a4b14' },
   dark: { bg: '#101014', fg: '#e6e6ea', muted: '#9a9aa6', link: '#b9a8ff' },
-  black: { bg: '#000000', fg: '#e2dfd8', muted: '#928e86', link: '#d6b26e' },
+  black: { bg: '#000000', fg: '#e4e4e6', muted: '#929296', link: '#d6d6da' },
   graphite: { bg: '#181716', fg: '#e6e1d8', muted: '#a0998e', link: '#c8aa78' },
 };
 export const FONT_STACK = { serif: 'Georgia, "Times New Roman", serif', sans: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' } as const;
