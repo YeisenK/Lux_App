@@ -23,12 +23,13 @@ const MAIN: { id: Dest; href: string; label: string; Icon: Icon }[] = [
  * Pantallas que llegan en otras olas del plan Lux (docs/PLAN_LUX.md). Se activan (true) cuando la ruta existe;
  * mientras tanto no se enlazan. Ola 1: /calendario (L2). Ola 3: /formacion, /galeria.
  */
-export const ROUTE_READY: Record<string, boolean> = { '/calendario/': true, '/formacion/': true, '/galeria/': false };
+export const ROUTE_READY: Record<string, boolean> = { '/calendario/': true, '/formacion/': true, '/galeria/': true };
 
 /** Accesos secundarios solo en la barra lateral de escritorio. */
 const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
   { href: '/hoy/', label: 'Hoy', Icon: () => <SunIcon /> },
   { href: '/calendario/', label: 'Calendario', Icon: () => <SunIcon /> },
+  { href: '/galeria/', label: 'Galería', Icon: () => <LibraryIcon /> },
   { href: '/buscar/', label: 'Buscar', Icon: () => <SearchIcon /> },
   { href: '/comparar/', label: 'Comparar', Icon: () => <ColumnsIcon /> },
   { href: '/marcadores/', label: 'Marcadores', Icon: () => <BookmarkIcon /> },

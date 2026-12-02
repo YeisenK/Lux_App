@@ -24,7 +24,15 @@ const MAX_VERSES = 3;
 
 type Chapters = Record<string, [number, string][]>;
 
-export interface WidgetVerse { ref: string; text: string }
+export interface WidgetVerse { ref: string; text: string; href: string }
+
+/** Ruta del lector de la app para lo mostrado (mismo formato que `readerHref` de apps/web/src/lib/links.ts). */
+export function readerPath(version: string, r: BibleRef): string {
+  const q = new URLSearchParams({ v: version, b: r.book, c: String(r.chapter) });
+  if (r.verseStart) q.set('vs', String(r.verseStart));
+  if (r.verseStart && r.verseEnd && !r.chapterEnd && r.verseEnd > r.verseStart) q.set('ve', String(r.verseEnd));
+  return `/leer/?${q.toString()}`;
+}
 
 const readGz = (p: string) => JSON.parse(gunzipSync(readFileSync(p)).toString('utf8'));
 
@@ -77,7 +85,7 @@ export function shorten(books: Record<string, Chapters>, refStr: string): Widget
     shown.verseEnd = last.verse;
     if (last.chapter !== first.chapter) shown.chapterEnd = last.chapter;
   }
-  return { ref: formatReference(shown, { long: true }), text };
+  return { ref: formatReference(shown, { long: true }), text, href: readerPath(BIBLE, shown) };
 }
 
 export function buildWidgetVerses(): { version: string; source: string; days: Record<string, WidgetVerse> } {

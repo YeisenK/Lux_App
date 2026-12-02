@@ -4,7 +4,7 @@ Estado: el proyecto Xcode **existe y está configurado**, pero **no se ha compil
 
 ## Qué hay
 - `apps/mobile/ios/` creado con `npx cap add ios` (Capacitor 8, **Swift Package Manager**, sin CocoaPods). Plataforma `@capacitor/ios` ^8 añadida a `apps/mobile`.
-- Nombre visible **Lux** (`CFBundleDisplayName`); Bundle ID `io.github.yeisenk.librebiblia` (el mismo `appId`; ADR-019); versión 0.5.0 (`MARKETING_VERSION`) y build 5 (`CURRENT_PROJECT_VERSION`). Mínimo iOS 15.
+- Nombre visible **Lux** (`CFBundleDisplayName`); Bundle ID `io.github.yeisenk.lux` (el mismo `appId`; ADR-019); versión 0.5.0 (`MARKETING_VERSION`) y build 5 (`CURRENT_PROJECT_VERSION`). Mínimo iOS 15.
 - `Info.plist` (`apps/mobile/ios/App/App/Info.plist`):
   - `UIBackgroundModes: audio` (Rosario y oraciones con voz con la pantalla bloqueada).
   - `UIFileSharingEnabled` y `LSSupportsOpeningDocumentsInPlace` (carpeta de Lux en Archivos; importar EPUB, PDF, TXT y Markdown), más `CFBundleDocumentTypes` (EPUB, PDF, texto, Markdown como tipo importado `net.daringfireball.markdown`).
@@ -18,7 +18,7 @@ Estado: el proyecto Xcode **existe y está configurado**, pero **no se ha compil
 1. **Mac** con macOS reciente y **Xcode 16 o superior** (Capacitor 8 pide Xcode 16+; con SPM no hace falta CocoaPods).
 2. Node >= 22 y pnpm (`corepack enable`).
 3. **Cuenta de Apple Developer** (99 USD/año) para instalar en un iPhone durante más de 7 días, TestFlight y App Store. Para probar en simulador basta Xcode gratuito.
-4. **App Store Connect**: crear la app con el Bundle ID `io.github.yeisenk.librebiblia` (registrarlo antes en *Certificates, Identifiers & Profiles*), nombre «Lux» (comprobar que esté libre en la tienda), idioma principal español, categoría Referencia o Estilo de vida, política de privacidad (URL de `PRIVACY.md`), «Privacidad de la app: datos no recopilados», clasificación por edades, capturas (6,9" y 6,5"; iPad si se admite), icono 1024.
+4. **App Store Connect**: crear la app con el Bundle ID `io.github.yeisenk.lux` (registrarlo antes en *Certificates, Identifiers & Profiles*), nombre «Lux» (comprobar que esté libre en la tienda), idioma principal español, categoría Referencia o Estilo de vida, política de privacidad (URL de `PRIVACY.md`), «Privacidad de la app: datos no recopilados», clasificación por edades, capturas (6,9" y 6,5"; iPad si se admite), icono 1024.
 
 ## Pasos
 ```sh

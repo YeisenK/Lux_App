@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.github.yeisenk.librebiblia',
+  appId: 'io.github.yeisenk.lux',
   appName: 'Lux',
   webDir: '../web/out',
   server: { androidScheme: 'https' },

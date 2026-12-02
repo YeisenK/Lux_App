@@ -26,3 +26,12 @@ Cambia **solo lo visible**: título y metadatos web, manifiesto PWA (`name`, `sh
 ## Consecuencias
 - La actualización a Lux conserva todos los datos de los usuarios existentes.
 - Algunos identificadores técnicos seguirán diciendo «librebiblia»; es esperado y está documentado aquí.
+
+## Actualización (01-12-2026, v0.6.0)
+
+Antes de la **primera** publicación en Google Play se revisaron dos decisiones:
+- `appId` / `applicationId` / `namespace` pasan a **`io.github.yeisenk.lux`** (paquete Java `io.github.yeisenk.lux`, Bundle ID de iOS igual). Como la app aún no estaba publicada, no hay usuarios que pierdan actualizaciones; solo las instalaciones de prueba quedan como una app aparte (con sus datos) que puede desinstalarse.
+- El repositorio se renombró a `YeisenK/Lux_App`: `OFFICIAL_CATALOG_URL` apunta a `cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/catalog.json`, y `listRepositories` retira la entrada oficial antigua (`LEGACY_OFFICIAL_CATALOG_URLS`).
+- El widget abre la app con el esquema `io.github.yeisenk.lux://abrir?href=/leer/?…`.
+
+Siguen sin cambiar la base de datos `bc-local` y las claves `bc.*`.

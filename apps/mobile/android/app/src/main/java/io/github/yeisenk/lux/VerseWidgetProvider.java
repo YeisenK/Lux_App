@@ -1,4 +1,4 @@
-package io.github.yeisenk.librebiblia;
+package io.github.yeisenk.lux;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -8,6 +8,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.widget.RemoteViews;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -26,7 +27,7 @@ public class VerseWidgetProvider extends AppWidgetProvider {
 
     static final String PREFS = "lux_widget";
     static final String KEY_TODAY = "today";
-    private static final String ACTION_MIDNIGHT = "io.github.yeisenk.librebiblia.WIDGET_MIDNIGHT";
+    private static final String ACTION_MIDNIGHT = "io.github.yeisenk.lux.WIDGET_MIDNIGHT";
 
     private static JSONObject bundledDays;
 
@@ -67,6 +68,11 @@ public class VerseWidgetProvider extends AppWidgetProvider {
         String[] verse = verseForToday(context);
         Intent open = new Intent(context, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (!verse[3].isEmpty()) {
+            // La web (lib/native/init.ts) lee este enlace y abre el lector en el versículo.
+            open.setAction(Intent.ACTION_VIEW);
+            open.setData(Uri.parse("io.github.yeisenk.lux://abrir?href=" + Uri.encode(verse[3])));
+        }
         PendingIntent pi = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         for (int id : ids) {
             RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_versiculo);
@@ -79,7 +85,7 @@ public class VerseWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    /** {texto, referencia, etiqueta} del día. */
+    /** {texto, referencia, etiqueta, ruta del lector} del día. */
     static String[] verseForToday(Context context) {
         Calendar now = Calendar.getInstance();
         String iso = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(now.getTime());
@@ -91,7 +97,7 @@ public class VerseWidgetProvider extends AppWidgetProvider {
                 JSONObject o = new JSONObject(saved);
                 if (iso.equals(o.optString("date")) && !o.optString("text").isEmpty()) {
                     String l = o.optString("label", "");
-                    return new String[] { o.getString("text"), refWithVersion(o.optString("ref"), o.optString("version")), l.isEmpty() ? label : l };
+                    return new String[] { o.getString("text"), refWithVersion(o.optString("ref"), o.optString("version")), l.isEmpty() ? label : l, o.optString("href", "") };
                 }
             }
         } catch (Exception ignored) {
@@ -100,7 +106,7 @@ public class VerseWidgetProvider extends AppWidgetProvider {
         try {
             JSONObject root = bundled(context);
             JSONObject d = root.getJSONObject("days").optJSONObject(iso.substring(5));
-            if (d != null) return new String[] { d.getString("text"), refWithVersion(d.getString("ref"), root.optString("version")), label };
+            if (d != null) return new String[] { d.getString("text"), refWithVersion(d.getString("ref"), root.optString("version")), label, d.optString("href", "") };
         } catch (Exception ignored) {
             // sin datos incluidos: versículo de respaldo
         }
@@ -108,6 +114,7 @@ public class VerseWidgetProvider extends AppWidgetProvider {
             context.getString(R.string.widget_verse_fallback_text),
             context.getString(R.string.widget_verse_fallback_ref),
             label,
+            "/leer/?v=BLL&b=John&c=8&vs=12",
         };
     }
 

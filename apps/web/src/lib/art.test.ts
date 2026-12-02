@@ -75,3 +75,23 @@ describe('arte sacro', () => {
     expect(artFor('book:doc')).not.toBeNull();
   });
 });
+
+import { GALLERY, fullResUrl } from './art';
+
+describe('galería', () => {
+  it('fullResUrl deriva la URL del original de Commons', () => {
+    expect(fullResUrl({ sourceUrl: 'https://commons.wikimedia.org/wiki/File:La_anunciaci%C3%B3n_(Murillo,_h._1660).jpg' })).toBe(
+      'https://commons.wikimedia.org/wiki/Special:FilePath/La_anunciaci%C3%B3n_(Murillo,_h._1660).jpg',
+    );
+    expect(fullResUrl({ sourceUrl: 'https://example.org/obra' })).toBe('https://example.org/obra');
+  });
+  it('sin duplicados y todas con autor, licencia y original', () => {
+    expect(new Set(GALLERY.map((a) => a.src)).size).toBe(GALLERY.length);
+    expect(GALLERY.length).toBeGreaterThan(200);
+    for (const a of GALLERY) {
+      expect(a.artist.trim(), a.src).not.toBe('');
+      expect(a.license.trim(), a.src).not.toBe('');
+      expect(fullResUrl(a), a.src).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/./);
+    }
+  });
+});

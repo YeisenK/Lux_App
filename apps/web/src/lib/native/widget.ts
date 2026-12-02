@@ -1,5 +1,6 @@
 import { formatReference, type BibleRef } from '@bc/shared';
 import type { DailyVerse } from '../daily/select';
+import { readerHref } from '../links';
 import { isNative } from './platform';
 
 /**
@@ -16,6 +17,8 @@ export interface WidgetVerse {
   ref: string;
   text: string;
   version: string;
+  /** Ruta del lector que abre el widget al tocarlo. */
+  href: string;
 }
 
 export function widgetPayload(date: string, v: DailyVerse): WidgetVerse | null {
@@ -44,7 +47,8 @@ export function widgetPayload(date: string, v: DailyVerse): WidgetVerse | null {
     ref.verseEnd = last.verse;
     if (last.chapter !== first.chapter) ref.chapterEnd = last.chapter;
   }
-  return { date, ref: formatReference(ref, { long: true }), text, version: v.version.code };
+  const href = readerHref({ v: v.version.code, b: ref.book, c: ref.chapter, vs: ref.verseStart ?? null, ve: ref.chapterEnd ? null : (ref.verseEnd ?? null) });
+  return { date, ref: formatReference(ref, { long: true }), text, version: v.version.code, href };
 }
 
 let lastSent = '';
@@ -63,5 +67,21 @@ export async function pushWidgetVerse(date: string, v: DailyVerse | null): Promi
     lastSent = key;
   } catch {
     // versión nativa sin el plugin (p. ej. iOS): se ignora
+  }
+}
+
+/** Esquema con que el widget abre la app; la ruta del lector va en `?href=`. */
+export const WIDGET_URL_SCHEME = 'io.github.yeisenk.lux:';
+
+/** Ruta interna (`/leer/?…`) de un enlace del widget, o null si no es uno válido. */
+export function widgetLinkPath(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== WIDGET_URL_SCHEME) return null;
+    const href = u.searchParams.get('href');
+    return href && /^\/leer\/\?/.test(href) ? href : null;
+  } catch {
+    return null;
   }
 }

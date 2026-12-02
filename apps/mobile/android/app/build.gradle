@@ -14,10 +14,10 @@ if (!hasSigning) {
 }
 
 android {
-    namespace = "io.github.yeisenk.librebiblia"
+    namespace = "io.github.yeisenk.lux"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.yeisenk.librebiblia"
+        applicationId "io.github.yeisenk.lux"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode versionInfo.versionCode as Integer

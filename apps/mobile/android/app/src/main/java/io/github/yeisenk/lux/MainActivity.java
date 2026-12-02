@@ -1,4 +1,4 @@
-package io.github.yeisenk.librebiblia;
+package io.github.yeisenk.lux;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

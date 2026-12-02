@@ -1,4 +1,4 @@
-package io.github.yeisenk.librebiblia;
+package io.github.yeisenk.lux;
 
 import android.content.Context;
 import com.getcapacitor.JSObject;
@@ -28,6 +28,8 @@ public class LuxWidgetPlugin extends Plugin {
             o.put("ref", ref);
             o.put("version", call.getString("version", ""));
             o.put("label", call.getString("label", ""));
+            String href = call.getString("href", "");
+            o.put("href", href != null && href.startsWith("/leer/?") ? href : "");
             Context ctx = getContext();
             ctx.getSharedPreferences(VerseWidgetProvider.PREFS, Context.MODE_PRIVATE)
                 .edit()

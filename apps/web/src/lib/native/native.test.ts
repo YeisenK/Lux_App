@@ -9,8 +9,9 @@ const splash = { hide: vi.fn(async () => undefined) };
 let backHandler: ((e: { canGoBack: boolean }) => void) | null = null;
 const remove = vi.fn(async () => undefined);
 const app = {
-  addListener: vi.fn(async (_n: string, h: (e: { canGoBack: boolean }) => void) => ((backHandler = h), { remove })),
+  addListener: vi.fn(async (n: string, h: (e: { canGoBack: boolean }) => void) => (n === 'backButton' && (backHandler = h), { remove })),
   exitApp: vi.fn(async () => undefined),
+  getLaunchUrl: vi.fn(async () => undefined),
 };
 
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => state.native } }));

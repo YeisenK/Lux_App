@@ -27,7 +27,7 @@ La app pasa a llamarse **Lux** («Yo soy la luz del mundo», Jn 8,12). Este docu
 
 ## 3. Identidad Lux
 - Nombre visible «Lux» en web, Android (strings.xml, appName), manifiesto, títulos, splash, documentación.
-- **No cambia** `appId` (`io.github.yeisenk.librebiblia`), la base de datos IndexedDB (`bc-local`), las claves de localStorage (`bc.*`) ni la URL del repositorio/CDN: cambiarlos rompería las instalaciones y los datos existentes. Se documenta en `docs/adr/` como ADR-019.
+- `appId` pasa a `io.github.yeisenk.lux` en la 0.6.0 (antes de la primera publicación en Google Play; ver ADR-019). **No cambian** la base de datos IndexedDB (`bc-local`), las claves de localStorage (`bc.*`) ni la URL del repositorio/CDN: cambiarlos rompería las instalaciones y los datos existentes. Se documenta en `docs/adr/` como ADR-019.
 - Logotipo: monograma/luz sobria (llama o estrella de luz con cruz sutil), SVG propio; icono adaptativo Android y PWA.
 
 ## 4. Contratos comunes (ya en el código)

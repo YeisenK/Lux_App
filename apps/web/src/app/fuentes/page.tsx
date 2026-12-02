@@ -57,7 +57,7 @@ export default function Page() {
         <>
           <h2 className="mb-3 mt-10 font-display text-[1.15rem]">Arte sacro</h2>
           <section className="card-soft" data-testid="art-credits">
-            <p className="mb-3 text-sm text-muted">Obras de dominio público (reproducciones fotográficas fieles de obras bidimensionales, PD-Art) usadas en las pantallas de oración.</p>
+            <p className="mb-3 text-sm text-muted">Obras de dominio público (reproducciones fotográficas fieles de obras bidimensionales, PD-Art) usadas en las pantallas de oración. Todas pueden verse en la <a className="text-accent underline" href="/galeria/">Galería</a>.</p>
             <ul className="divide-y divide-line text-sm">
               {ART_CREDITS.map((c) => (
                 <li key={c.sourceUrl} className="py-2">

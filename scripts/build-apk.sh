@@ -86,6 +86,6 @@ if [ "$INSTALL" = 1 ]; then
   echo
   echo "> Instalando en $TARGET"
   "$ADB" -s "$TARGET" install -r "$APK"
-  "$ADB" -s "$TARGET" shell monkey -p io.github.yeisenk.librebiblia -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+  "$ADB" -s "$TARGET" shell monkey -p io.github.yeisenk.lux -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
   echo "Instalada y abierta."
 fi

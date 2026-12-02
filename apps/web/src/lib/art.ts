@@ -3258,3 +3258,37 @@ export function bookArtKeys(id: string, kind?: string): string[] {
 
 /** Créditos sin duplicados (una entrada por cuadro), para «Fuentes y licencias». */
 export const ART_CREDITS: Art[] = ENTRIES.map(({ keys: _keys, ...art }) => art);
+
+/** URL del archivo original (máxima resolución) de una obra de Commons; fuera de Commons, su página de origen. */
+export function fullResUrl(art: Pick<Art, 'sourceUrl'>): string {
+  const m = /^https:\/\/commons\.wikimedia\.org\/wiki\/File:(.+)$/.exec(art.sourceUrl);
+  return m ? `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}` : art.sourceUrl;
+}
+
+export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Libros' | 'Otras';
+export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Libros', 'Otras'];
+
+export interface GalleryWork extends Art {
+  category: GalleryCategory;
+}
+
+function categoryOf(keys: string[]): GalleryCategory {
+  const k = keys[0] ?? '';
+  if (k.startsWith('mystery:') || k.startsWith('set:')) return 'Rosario';
+  if (k.startsWith('prayer:')) return 'Oraciones';
+  if (k.startsWith('novena:')) return 'Novenas';
+  if (k.startsWith('book:')) return 'Libros';
+  return 'Otras';
+}
+
+/** Todas las obras de la app, una por imagen (sin duplicados por `src`), para la Galería. */
+export const GALLERY: GalleryWork[] = (() => {
+  const seen = new Set<string>();
+  const out: GalleryWork[] = [];
+  for (const { keys, ...art } of ENTRIES) {
+    if (seen.has(art.src)) continue;
+    seen.add(art.src);
+    out.push({ ...art, category: categoryOf(keys) });
+  }
+  return out;
+})();

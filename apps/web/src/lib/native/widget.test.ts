@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { DailyVerse } from '../daily/select';
-import { WIDGET_MAX_CHARS, widgetPayload } from './widget';
+import { WIDGET_MAX_CHARS, widgetLinkPath, widgetPayload } from './widget';
 
 const dv = (verses: [number, number, string][], book = 'Luke'): DailyVerse =>
   ({
@@ -17,6 +17,7 @@ describe('widgetPayload', () => {
     expect(p.ref).toBe('Lucas 2,16-18');
     expect(p.version).toBe('SCIO');
     expect(p.date).toBe('2026-11-30');
+    expect(p.href).toBe('/leer/?v=SCIO&b=Luke&c=2&vs=16&ve=18');
   });
 
   it('corta un versículo largo en una palabra y cierra comillas abiertas', () => {
@@ -35,5 +36,17 @@ describe('widgetPayload', () => {
   it('referencia que cruza capítulo', () => {
     const p = widgetPayload('2026-11-30', dv([[1, 80, 'A.'], [2, 1, 'B.']]))!;
     expect(p.ref).toBe('Lucas 1,80-2,1');
+  });
+});
+
+describe('widgetLinkPath', () => {
+  it('extrae la ruta del lector del enlace del widget', () => {
+    const href = '/leer/?v=BLL&b=Luke&c=2&vs=16&ve=17';
+    expect(widgetLinkPath(`io.github.yeisenk.lux://abrir?href=${encodeURIComponent(href)}`)).toBe(href);
+  });
+  it('rechaza otros esquemas y rutas', () => {
+    expect(widgetLinkPath('https://evil.example/?href=%2Fleer%2F%3Fb%3DJohn')).toBeNull();
+    expect(widgetLinkPath('io.github.yeisenk.lux://abrir?href=https%3A%2F%2Fevil.example')).toBeNull();
+    expect(widgetLinkPath(null)).toBeNull();
   });
 });

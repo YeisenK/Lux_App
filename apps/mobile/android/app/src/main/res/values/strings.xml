@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Lux</string>
     <string name="title_activity_main">Lux</string>
-    <string name="package_name">io.github.yeisenk.librebiblia</string>
-    <string name="custom_url_scheme">io.github.yeisenk.librebiblia</string>
+    <string name="package_name">io.github.yeisenk.lux</string>
+    <string name="custom_url_scheme">io.github.yeisenk.lux</string>
 </resources>

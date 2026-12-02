@@ -1,6 +1,6 @@
 # App Android (Google Play) · Lux
 
-`apps/mobile` envuelve `apps/web/out` con Capacitor 8. `appId`: `io.github.yeisenk.librebiblia`. compileSdk/targetSdk 36, minSdk 24.
+`apps/mobile` envuelve `apps/web/out` con Capacitor 8. `appId`: `io.github.yeisenk.lux`. compileSdk/targetSdk 36, minSdk 24.
 
 ## Requisitos
 - Node >= 22, pnpm, Android SDK (`~/Android/Sdk`, plataforma 36 y build-tools) y **JDK 17 o 21** (Gradle 8.14 no soporta JDK 25). El script usa `/usr/lib/jvm/java-21-openjdk` si `JAVA_HOME` no es válido.
@@ -55,7 +55,7 @@ Detección con `Capacitor.isNativePlatform()` (import dinámico), compartir arch
 **Sin probar en dispositivo:** al cerrar esta ola no había teléfono conectado (`adb devices` vacío). Verificado con Playwright en modo móvil táctil (`hasTouch`, `isMobile`) simulando `--safe-area-inset-top: 48px` inyectado como lo hace Capacitor: los botones responden y la franja cubre la barra. **Pendiente comprobar en el S24 Ultra:** `LB_DEBUG=1 scripts/build-apk.sh --install` y abrir `chrome://inspect`; si siguiera fallando, mirar `getComputedStyle(document.documentElement).getPropertyValue('--sat')` y `document.elementFromPoint(x, y)` sobre un botón de la cabecera.
 
 ## Lista de comprobación para publicar en Google Play (Lux 0.5.0)
-- [x] `applicationId` `io.github.yeisenk.librebiblia` (no cambia, ADR-019), `versionCode 5` / `versionName 0.5.0` en `apps/mobile/version.json`.
+- [x] `applicationId` `io.github.yeisenk.lux` (desde 0.6.0, antes de publicar en Google Play; ADR-019), `versionCode 5` / `versionName 0.5.0` en `apps/mobile/version.json`.
 - [x] `compileSdk`/`targetSdk` 36 (Play exige 35 o superior para apps nuevas y actualizaciones desde 31-08-2025; revisar cada año: sube en agosto), `minSdk` 24 (Android 7).
 - [x] Permisos mínimos: `INTERNET`, `POST_NOTIFICATIONS` (Android 13+, en ejecución), `RECEIVE_BOOT_COMPLETED` y `WAKE_LOCK` (reprogramar avisos tras reiniciar). `SCHEDULE_EXACT_ALARM` eliminado: los avisos son inexactos y no hace falta la declaración de alarmas exactas en Play Console.
 - [ ] **Audio en segundo plano (Rosario con voz)**: hoy el audio es HTML dentro del WebView; Android puede detenerlo con la pantalla apagada o en segundo plano. Para fiabilidad hace falta un **servicio en primer plano de tipo `mediaPlayback`** (`FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, notificación de reproducción) mediante un plugin de audio nativo. **No implementado**; si se añade, declarar el uso en el formulario «Servicios en primer plano» de Play Console.

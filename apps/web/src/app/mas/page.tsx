@@ -30,6 +30,7 @@ export default function Page() {
           <ListRow title="Hoy" detail="Lecturas y versículo del día" href="/hoy/" />
           {ROUTE_READY['/calendario/'] && <ListRow title="Calendario" detail="Fiestas, santos y tiempos litúrgicos" href="/calendario/" />}
           <ListRow title="Santoral" detail="Vidas de los santos, por mes" href="/santo/" />
+          <ListRow title="Galería" detail="Arte sacro de dominio público" href="/galeria/" />
           {ROUTE_READY['/formacion/'] && <ListRow title="Formación" detail="Catecismo, documentos de la Iglesia e itinerarios" href="/formacion/" />}
           <ListRow title="Oración de las Horas" detail="Laudes, Vísperas, Completas…" href="/horas/" />
         </ListGroup>

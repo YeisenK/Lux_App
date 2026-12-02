@@ -1,6 +1,7 @@
 import { closeTopModal } from './modalStack';
 import { notifyBusyBack } from './busy';
 import { isNative } from './platform';
+import { widgetLinkPath } from './widget';
 
 /** Un enlace es externo si apunta a otro origen http(s) distinto del de la app. */
 export function isExternalHref(href: string | null, origin: string): boolean {
@@ -36,9 +37,27 @@ export async function initNative(): Promise<() => void> {
   };
   document.addEventListener('click', onClick, true);
 
+  // Widget «Versículo del día»: al tocarlo abre el lector en ese versículo (app cerrada o abierta).
+  const openWidgetLink = (url: string | null | undefined) => {
+    const path = widgetLinkPath(url);
+    if (!path) return;
+    // getLaunchUrl() sigue devolviendo el mismo enlace tras recargar: se abre una sola vez por enlace.
+    if (sessionStorage.getItem('lux.widget.opened') === url) return;
+    sessionStorage.setItem('lux.widget.opened', url!);
+    if (window.location.pathname + window.location.search !== path) window.location.assign(path);
+  };
+  const urlOpen = await App.addListener('appUrlOpen', ({ url }) => {
+    sessionStorage.removeItem('lux.widget.opened');
+    openWidgetLink(url);
+  });
+  void App.getLaunchUrl()
+    .then((r) => openWidgetLink(r?.url))
+    .catch(() => undefined);
+
   void SplashScreen.hide().catch(() => undefined);
   return () => {
     void back.remove();
+    void urlOpen.remove();
     document.removeEventListener('click', onClick, true);
   };
 }
