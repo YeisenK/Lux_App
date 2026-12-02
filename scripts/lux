@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# libre-biblia — abre la app Libre Biblia en el navegador del PC y la gestiona.
-# Uso: libre-biblia [orden]   (sin orden = abrir)
+# lux — abre la app Lux en el navegador del PC y la gestiona (antes «libre-biblia», que sigue como alias).
+# Uso: lux [orden]   (sin orden = abrir)
 set -euo pipefail
 
-REPO="${LIBRE_BIBLIA_REPO:-$HOME/BibliaCatolica}"
+REPO="${LUX_REPO:-${LIBRE_BIBLIA_REPO:-$HOME/BibliaCatolica}}"
 WEB="$REPO/apps/web"
-PORT="${LIBRE_BIBLIA_PORT:-4321}"
-DEV_PORT="${LIBRE_BIBLIA_DEV_PORT:-4322}"
-STATE="${XDG_CACHE_HOME:-$HOME/.cache}/libre-biblia"
+PORT="${LUX_PORT:-${LIBRE_BIBLIA_PORT:-4321}}"
+DEV_PORT="${LUX_DEV_PORT:-${LIBRE_BIBLIA_DEV_PORT:-4322}}"
+STATE="${XDG_CACHE_HOME:-$HOME/.cache}/lux"
 PID="$STATE/servidor.pid"
 DEV_PID="$STATE/dev.pid"
 LOG="$STATE/servidor.log"
@@ -29,7 +29,7 @@ navegador() {
 
 compilar() {
   echo "Compilando la web…"
-  (cd "$REPO" && pnpm --filter web build) >"$STATE/compilacion.log" 2>&1 \
+  (cd "$REPO" && pnpm --filter @bc/web build) >"$STATE/compilacion.log" 2>&1 \
     || { echo "Falló la compilación; mira $STATE/compilacion.log"; exit 1; }
   echo "Compilada."
 }
@@ -49,26 +49,26 @@ parar() {
     if vivo "$f"; then kill "$(cat "$f")" 2>/dev/null || true; hubo=1; fi
     rm -f "$f"
   done
-  ((hubo)) && echo "Libre Biblia cerrada." || echo "No había nada abierto."
+  ((hubo)) && echo "Lux cerrada." || echo "No había nada abierto."
 }
 
 ayuda() {
   cat <<EOF
-libre-biblia — Libre Biblia en el navegador del PC
+lux — Lux en el navegador del PC
 
-  libre-biblia                abrir (arranca el servidor si hace falta y abre la ventana)
-  libre-biblia abrir [ruta]   abrir en una ruta, p. ej.: libre-biblia abrir orar/
-  libre-biblia cerrar         parar el servidor (y el modo desarrollo)
-  libre-biblia reiniciar      cerrar y volver a abrir
-  libre-biblia actualizar     recompilar la web y reabrir (tras cambiar el código)
-  libre-biblia dev            modo desarrollo con recarga automática (puerto $DEV_PORT)
-  libre-biblia estado         ver si está en marcha
-  libre-biblia log            ver el registro del servidor
-  libre-biblia apk            compilar el APK de Android
-  libre-biblia instalar       compilar el APK e instalarlo en el teléfono (USB)
-  libre-biblia ayuda          esta ayuda
+  lux                       abrir (arranca el servidor si hace falta y abre la ventana)
+  lux        abrir [ruta]   abrir en una ruta, p. ej.: lux abrir orar/
+  lux        cerrar         parar el servidor (y el modo desarrollo)
+  lux        reiniciar      cerrar y volver a abrir
+  lux        actualizar     recompilar la web y reabrir (tras cambiar el código)
+  lux        dev            modo desarrollo con recarga automática (puerto $DEV_PORT)
+  lux        estado         ver si está en marcha
+  lux        log            ver el registro del servidor
+  lux        apk            compilar el APK de Android
+  lux        instalar       compilar el APK e instalarlo en el teléfono (USB)
+  lux        ayuda          esta ayuda
 
-Puerto: $PORT (cámbialo con LIBRE_BIBLIA_PORT). Repo: $REPO
+Puerto: $PORT (cámbialo con LUX_PORT). Repo: $REPO
 EOF
 }
 
