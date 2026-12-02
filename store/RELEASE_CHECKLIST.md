@@ -6,7 +6,7 @@ Identificador: `io.github.yeisenk.lux` · Versión actual: 6 (0.6.0) · Idioma p
 1. **Respalda** `~/.android-keys/librebiblia-upload.jks` y `~/.android-keys/librebiblia-keystore.properties` en al menos dos lugares seguros (gestor de contraseñas / disco cifrado). Sin ellos no podrás subir actualizaciones sin pedir un restablecimiento de la clave de subida.
 2. Cuenta de desarrollador de Google Play (pago único de 25 USD; verificación de identidad). Las cuentas **personales nuevas** (creadas desde nov. 2023) deben hacer una **prueba cerrada con al menos 12 testers que permanezcan suscritos durante 14 días consecutivos** antes de poder solicitar el acceso a producción.
 3. Publica `PRIVACY.md` en la rama `main` de GitHub (la URL de la política debe responder 200): https://github.com/YeisenK/Lux_App/blob/main/PRIVACY.md
-4. Confirma que el catálogo oficial está publicado en `main` (https://cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/catalog.json): la app descarga de ahí.
+4. Confirma que el catálogo oficial está publicado en `main` (https://raw.githubusercontent.com/YeisenK/Lux_App/main/content/catalog.json): la app descarga de ahí.
 5. Genera el paquete firmado:
    ```sh
    export LIBREBIBLIA_KEYSTORE_PROPERTIES=$HOME/.android-keys/librebiblia-keystore.properties

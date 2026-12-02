@@ -31,7 +31,7 @@ Cambia **solo lo visible**: título y metadatos web, manifiesto PWA (`name`, `sh
 
 Antes de la **primera** publicación en Google Play se revisaron dos decisiones:
 - `appId` / `applicationId` / `namespace` pasan a **`io.github.yeisenk.lux`** (paquete Java `io.github.yeisenk.lux`, Bundle ID de iOS igual). Como la app aún no estaba publicada, no hay usuarios que pierdan actualizaciones; solo las instalaciones de prueba quedan como una app aparte (con sus datos) que puede desinstalarse.
-- El repositorio se renombró a `YeisenK/Lux_App`: `OFFICIAL_CATALOG_URL` apunta a `cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/catalog.json`, y `listRepositories` retira la entrada oficial antigua (`LEGACY_OFFICIAL_CATALOG_URLS`).
+- El repositorio se renombró a `YeisenK/Lux_App`: `OFFICIAL_CATALOG_URL` apunta a `raw.githubusercontent.com/YeisenK/Lux_App/main/content/catalog.json` (GitHub directo: jsDelivr no sirve archivos nuevos de repositorios de más de 50 MB), y `listRepositories` retira la entrada oficial antigua (`LEGACY_OFFICIAL_CATALOG_URLS`).
 - El widget abre la app con el esquema `io.github.yeisenk.lux://abrir?href=/leer/?…`.
 
 Siguen sin cambiar la base de datos `bc-local` y las claves `bc.*`.

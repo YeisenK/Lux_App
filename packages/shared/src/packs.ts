@@ -12,10 +12,16 @@
 export const PACK_FORMAT_VERSION = 1;
 
 export const OFFICIAL_CATALOG_URL =
-  'https://cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/catalog.json';
+  'https://raw.githubusercontent.com/YeisenK/Lux_App/main/content/catalog.json';
 
-/** URL oficial anterior al cambio de nombre del repositorio (Libre_Biblia → Lux_App, v0.6.0). */
-export const LEGACY_OFFICIAL_CATALOG_URLS = ['https://cdn.jsdelivr.net/gh/YeisenK/Libre_Biblia@main/content/catalog.json'];
+/**
+ * URL oficiales anteriores: jsDelivr con el nombre antiguo del repositorio y jsDelivr con el nuevo
+ * (jsDelivr deja de servir archivos nuevos de repositorios de más de 50 MB; desde la v0.6.0 se usa GitHub directamente).
+ */
+export const LEGACY_OFFICIAL_CATALOG_URLS = [
+  'https://cdn.jsdelivr.net/gh/YeisenK/Libre_Biblia@main/content/catalog.json',
+  'https://cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/catalog.json',
+];
 
 import type { AudioPack, PrayersPack } from './prayers';
 import type { SaintsPack } from './saints';

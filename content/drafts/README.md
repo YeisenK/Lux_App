@@ -5,7 +5,7 @@ Catálogo **separado** del oficial (`content/catalog.json`) con contenido editor
 URL para añadirlo en la app (jsDelivr):
 
 ```
-https://cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/drafts/catalog.json
+https://raw.githubusercontent.com/YeisenK/Lux_App/main/content/drafts/catalog.json
 ```
 
 ## Contenido
