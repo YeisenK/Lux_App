@@ -7,13 +7,13 @@
     {
       "id": "audio.oraciones.fraile",
       "kind": "audio",
-      "version": "2026.12.01",
+      "version": "2026.12.02",
       "title": "Voz de oración: Fraile",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Fraile». Voz de hombre de unos 55 años, fraile. Timbre suave y grave. Tono sereno y bondadoso, habla despacio. Habla con naturalidad y calma, con la entonación normal de una conversación, sin exagerar ni dramatizar. Hablante nativo de español, acento latinoamericano neutro, sin ningún acento extranjero.",
       "language": "es",
       "url": "packs/audio.oraciones.fraile.json.gz",
-      "bytes": 14275086,
-      "sha256": "2cab22226e4367764a21eea05fd2c8d68b0cb3d400b9258cd4f5e87b5acaff54",
+      "bytes": 14843092,
+      "sha256": "6d5ad84ff84d7355ec25d10a5a71ce016d7cb59a807e0b3b2d1fc038d7dcbfb7",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -21,20 +21,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.helena",
       "kind": "audio",
-      "version": "2026.12.01",
+      "version": "2026.12.02",
       "title": "Voz de oración: Helena",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Helena». Voz de mujer de unos cincuenta y cinco años en apariencia, emperatriz. Contralto cálida, suave, un poco susurrante. Tono maternal y elegante. Habla con ligereza de cosas pequeñas, de plantas, de comida, de recuerdos de sus hijos, y con esa charla tapa su preocupación. Cuando algo le importa de verdad se calla un momento y luego dice una frase corta, baja y certera. Nunca es brusca. Acento latinoamericano neutro.",
       "language": "es",
       "url": "packs/audio.oraciones.helena.json.gz",
-      "bytes": 14919451,
-      "sha256": "0ddcbf0c848a7da56927c64d1ef00bd768961b2d5c9ba5b64dcb8b655ea3fb57",
+      "bytes": 15522788,
+      "sha256": "29b0753e0b17df448d666c21d93aca7f89f82169db81e9b69c544c6b1b5aa70f",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -42,20 +42,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.micael",
       "kind": "audio",
-      "version": "2026.12.01",
+      "version": "2026.12.02",
       "title": "Voz de oración: Micael",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Micael». Young man, about 28, firm low-medium voice, serious and grounded, short sentences, calm courage, quiet authority, little ornament. Neutral Latin American Spanish.",
       "language": "es",
       "url": "packs/audio.oraciones.micael.json.gz",
-      "bytes": 14308400,
-      "sha256": "31c687c03b133e5bc29c37d24039241561602d5f264a7bf7d42f6aa9d8cf14d8",
+      "bytes": 14898260,
+      "sha256": "4d465d2aee711c3da356308823248fd55ccbbb92b8b8259214b3c90263598500",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -63,20 +63,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.narrador",
       "kind": "audio",
-      "version": "2026.12.01",
+      "version": "2026.12.02",
       "title": "Voz de oración: Narrador (hombre)",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Narrador (hombre)». Narrador de audiolibros, hombre de unos 40 años, voz grave, cálida y resonante, español latinoamericano neutro, dicción impecable, ritmo pausado y envolvente.",
       "language": "es",
       "url": "packs/audio.oraciones.narrador.json.gz",
-      "bytes": 14485061,
-      "sha256": "c7934d0003f9f649ee362dc75d40b614c4a41c03bcd1956428dc8da55a310fba",
+      "bytes": 15065513,
+      "sha256": "958ee861c05d118ac621767b03794967b790d562ecd0ba7533924f62adcbda62",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -84,7 +84,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
@@ -720,13 +720,13 @@
     {
       "id": "prayers.es",
       "kind": "prayers",
-      "version": "2026.12.01.1",
+      "version": "2026.12.02.1",
       "title": "Oraciones y Rosario",
       "description": "Oraciones tradicionales de la Iglesia, devociones, novenas, Santo Rosario con sus veinte misterios y rutinas de oración, en español.",
       "language": "es",
       "url": "packs/prayers.es.json.gz",
       "bytes": 232730,
-      "sha256": "18efe803e9f10b29719a00f363bfe132f818d26ec509705b5d702dc786fc8ece",
+      "sha256": "3b78ce0485badf37bfc6c4d9fe9aa78cfdfe79ba2b4614f503190d5c3488437f",
       "authority": "devotional",
       "collection": "Oraciones",
       "source": {
@@ -734,7 +734,7 @@
         "license": "CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
         "notes": "Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial."
       }
     },
