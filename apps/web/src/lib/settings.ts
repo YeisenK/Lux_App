@@ -1,5 +1,8 @@
+/** Temas de la app. `black` (Negro, OLED) y `graphite` (Grafito) son oscuros sobrios con acento dorado. */
+export type AppTheme = 'light' | 'dark' | 'sepia' | 'black' | 'graphite';
+
 export interface UserSettings {
-  theme: 'light' | 'dark' | 'sepia' | 'system';
+  theme: AppTheme | 'system';
   fontScale: number;
   lineHeight: number;
   margin: 'narrow' | 'normal' | 'wide';
@@ -116,7 +119,7 @@ export function mergeSettings(base: UserSettings, patch: Partial<UserSettings> |
   return { ...base, ...(legacy ? { ...patch, epiphanySunday: null, ascensionSunday: null, corpusSunday: null } : (patch ?? {})) };
 }
 
-export function resolveTheme(theme: UserSettings['theme'], prefersDark: boolean): 'light' | 'dark' | 'sepia' {
+export function resolveTheme(theme: UserSettings['theme'], prefersDark: boolean): AppTheme {
   return theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme;
 }
 

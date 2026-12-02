@@ -49,6 +49,28 @@
   --night: 30 22 14; --night-2: 58 42 28;
   color-scheme: light;
 }
+/* Negro: negro puro (OLED), grises neutros y acento dorado sobrio. También rige las pantallas de oración. */
+:root[data-theme='black'], :root[data-theme='black'] .theme-prayer {
+  --bg: 0 0 0; --surface: 14 14 14; --sunken: 20 20 20; --raised: 26 26 26;
+  --fg: 236 234 228; --muted: 150 146 138; --line: 38 38 38;
+  --accent: 214 178 110; --accent-fg: 0 0 0; --accent-fill: 196 160 92;
+  --ink: 255 255 255; --ink-fg: 0 0 0;
+  --gold: 226 184 102; --gold-soft: 40 32 18;
+  --mark: 92 72 32; --danger: 240 120 110; --warn: 230 180 90; --ok: 120 190 140;
+  --night: 0 0 0; --night-2: 22 20 16;
+  color-scheme: dark;
+}
+/* Grafito: gris carbón cálido, sin matiz azul, acento bronce. */
+:root[data-theme='graphite'], :root[data-theme='graphite'] .theme-prayer {
+  --bg: 24 23 22; --surface: 33 32 30; --sunken: 40 38 36; --raised: 46 44 41;
+  --fg: 234 230 222; --muted: 160 153 142; --line: 58 55 51;
+  --accent: 200 170 120; --accent-fg: 24 23 22; --accent-fill: 176 146 96;
+  --ink: 255 255 255; --ink-fg: 24 23 22;
+  --gold: 214 176 104; --gold-soft: 54 44 28;
+  --mark: 92 76 44; --danger: 238 124 112; --warn: 226 178 92; --ok: 124 186 138;
+  --night: 14 13 12; --night-2: 36 32 26;
+  color-scheme: dark;
+}
 .theme-prayer { background: rgb(var(--bg)); color: rgb(var(--fg)); }
 
 html { -webkit-text-size-adjust: 100%; }
