@@ -1,0 +1,508 @@
+[
+  {
+    "id": "revelaciones-sagrado-corazon-paray-le-monial",
+    "era": "moderna",
+    "year": 1673,
+    "yearEnd": 1675,
+    "title": "Revelaciones del Sagrado Corazón en Paray-le-Monial",
+    "summary": "Entre diciembre de 1673 y junio de 1675, en el monasterio de la Visitación de Paray-le-Monial en Francia, Jesucristo manifiesta su Corazón lleno de amor a santa Margarita María Alacoque, pidiendo la comunión reparadora y una fiesta litúrgica específica. Con el apoyo de san Claudio de la Colombière, esta devoción se extendió a toda la Iglesia y fue objeto de las encíclicas Haurietis aquas y Dilexit nos.",
+    "tags": ["liturgia", "teologia", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "margarita-maria-alacoque" },
+      { "kind": "saint", "ref": "sacred-heart" },
+      { "kind": "shrine", "ref": "santuario-paray-le-monial" },
+      { "kind": "church-doc", "ref": "haurietis-aquas" },
+      { "kind": "church-doc", "ref": "dilexit-nos" }
+    ],
+    "sources": [
+      { "label": "Francisco, Encíclica Dilexit nos (2024)", "url": "https://www.vatican.va/content/francesco/es/encyclicals/documents/20241024-enciclica-dilexit-nos.html" }
+    ]
+  },
+  {
+    "id": "juan-bautista-de-la-salle-escuelas",
+    "era": "moderna",
+    "year": 1680,
+    "yearEnd": 1719,
+    "title": "San Juan Bautista de La Salle y los Hermanos de las Escuelas Cristianas",
+    "summary": "Canónigo de Reims conmovido por la situación de los niños pobres, san Juan Bautista de La Salle renuncia a su prebenda y funda hacia 1680 el Instituto de los Hermanos de las Escuelas Cristianas, congregación laical dedicada a la enseñanza gratuita. Sus métodos pedagógicos, las clases simultáneas en lengua materna y la formación de maestros rurales marcaron la educación moderna.",
+    "tags": ["ordenes", "cultura", "doctrina-social", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "juan-bautista-de-la-salle" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. John Baptist de la Salle", "url": "https://www.newadvent.org/cathen/08444a.htm" }
+    ]
+  },
+  {
+    "id": "grignion-de-montfort-misiones-y-maria",
+    "era": "moderna",
+    "year": 1700,
+    "yearEnd": 1716,
+    "title": "San Luis María Grignion de Montfort y la consagración mariana",
+    "summary": "Ordenado sacerdote en 1700, san Luis María Grignion de Montfort recorre el oeste de Francia predicando misiones populares para renovar las promesas bautismales frente al rigorismo jansenista y fundando la Compañía de María y las Hijas de la Sabiduría. Su Tratado de la verdadera devoción a la Santísima Virgen influyó hondamente en la espiritualidad católica contemporánea.",
+    "tags": ["mariano", "mision", "ordenes", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "luis-maria-grignion-de-montfort" },
+      { "kind": "church-doc", "ref": "redemptoris-mater" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Carta a la Familia monfortana (13 de enero de 2004)", "url": "https://www.vatican.va/content/john-paul-ii/es/letters/2004/documents/hf_jp-ii_let_20040113_famiglie-monfortane.html" }
+    ]
+  },
+  {
+    "id": "pablo-de-la-cruz-y-pasionistas",
+    "era": "moderna",
+    "year": 1720,
+    "yearEnd": 1775,
+    "title": "San Pablo de la Cruz funda los Pasionistas",
+    "summary": "En 1720 el joven comerciante italiano san Pablo Danei recibe la inspiración de reunir compañeros dedicados a predicar misiones populares centradas en la memoria de la Pasión de Cristo. Aprobada en 1741 por Benedicto XIV, la Congregación de la Pasión unió vida contemplativa exigente y predicación apostólica por toda Italia y después por el mundo.",
+    "tags": ["ordenes", "mision", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "pablo-de-la-cruz" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Paul of the Cross", "url": "https://www.newadvent.org/cathen/11590a.htm" }
+    ]
+  },
+  {
+    "id": "alfonso-de-ligorio-redentoristas",
+    "era": "moderna",
+    "year": 1732,
+    "date": "11-09",
+    "title": "San Alfonso María de Ligorio funda los Redentoristas",
+    "summary": "El 9 de noviembre de 1732, tras dejar la abogacía en Nápoles para servir a los campesinos y pastores abandonados de Scala, san Alfonso María de Ligorio funda la Congregación del Santísimo Redentor. Doctor de la Iglesia en teología moral, propuso la benignidad pastoral del confesonario frente al rigorismo jansenista y promovió la devoción popular al Santísimo Sacramento y a la Virgen.",
+    "tags": ["ordenes", "teologia", "mision", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "alfonso-maria-de-ligorio" },
+      { "kind": "father", "ref": "alfonso-maria-de-ligorio" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Alfonso María de Ligorio (2011)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110330.html" }
+    ]
+  },
+  {
+    "id": "supresion-compania-de-jesus-1773",
+    "era": "moderna",
+    "year": 1773,
+    "date": "07-21",
+    "title": "Supresión pontificia de la Compañía de Jesús",
+    "summary": "Tras las expulsiones decretadas sucesivamente por Portugal, Francia y España y bajo fuerte presión diplomática de las cortes borbónicas, el papa Clemente XIV firma el 21 de julio de 1773 el breve Dominus ac Redemptor que suprime la Compañía de Jesús en casi todo el mundo. Solo subsistió un núcleo jesuita en los dominios de Rusia blanca, aguardando la restauración de 1814.",
+    "tags": ["iglesia-estado", "papado", "ordenes"],
+    "countries": ["va", "es", "fr", "pt"],
+    "links": [
+      { "kind": "history", "ref": "expulsion-jesuitas-1767" },
+      { "kind": "history", "ref": "restauracion-compania-de-jesus-1814" }
+    ],
+    "sources": [
+      { "label": "Clemente XIV, Breve Dominus ac Redemptor (21 de julio de 1773)" },
+      { "label": "Enciclopedia Católica: Suppression of the Jesuits", "url": "https://www.newadvent.org/cathen/14096a.htm" }
+    ]
+  },
+  {
+    "id": "revolucion-francesa-y-descristianizacion",
+    "era": "moderna",
+    "year": 1789,
+    "yearEnd": 1799,
+    "title": "Revolución francesa y Constitución Civil del Clero",
+    "summary": "La Asamblea Nacional francesa nacionaliza los bienes eclesiásticos en 1789 y promulga en julio de 1790 la Constitución Civil del Clero, condenada por el papa Pío VI por someter la Iglesia al Estado sin consenso apostólico. La negativa de la mayoría del clero a prestar el juramento desencadenó deportaciones, ejecuciones y la campaña revolucionaria de descristianización en Francia.",
+    "tags": ["iglesia-estado", "martirio", "reforma"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "history", "ref": "martires-de-compiegne-1794" },
+      { "kind": "history", "ref": "concordato-de-1801" }
+    ],
+    "sources": [
+      { "label": "Pío VI, Breve Quod aliquantum (1791)" },
+      { "label": "Enciclopedia Católica: French Revolution", "url": "https://www.newadvent.org/cathen/13009a.htm" }
+    ]
+  },
+  {
+    "id": "martires-de-compiegne-1794",
+    "era": "moderna",
+    "year": 1794,
+    "date": "07-17",
+    "title": "Martirio de las dieciséis carmelitas de Compiègne",
+    "summary": "En los últimos días del Terror jacobino, el 17 de julio de 1794 dieciséis monjas carmelitas descalzas de Compiègne son guillotinadas en París tras haber ofrecido su vida a Dios por la paz de Francia y de la Iglesia. Subieron al cadalso renovando sus votos religiosos y cantando el Veni Creator Spiritus ante el silencio conmovido de la multitud.",
+    "tags": ["martirio", "ordenes", "iglesia-estado", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "history", "ref": "revolucion-francesa-y-descristianizacion" }
+    ],
+    "sources": [
+      { "label": "Dicasterio para las Causas de los Santos: Mártires de Compiègne" },
+      { "label": "Enciclopedia Católica: The Sixteen Blessed Teresian Martyrs of Compiègne", "url": "https://www.newadvent.org/cathen/14517a.htm" }
+    ]
+  },
+  {
+    "id": "concordato-de-1801",
+    "era": "moderna",
+    "year": 1801,
+    "date": "07-15",
+    "title": "Concordato de 1801 entre el papa Pío VII y Francia",
+    "summary": "El 15 de julio de 1801 el papa Pío VII y el primer cónsul Napoleón Bonaparte firman en París un concordato que pone fin a la persecución religiosa revolucionaria y reconoce el ejercicio público y libre del culto católico en Francia. El pacto reorganizó las diócesis francesas y restauró la vida parroquial en condiciones inéditas tras la secularización revolucionaria.",
+    "tags": ["iglesia-estado", "papado"],
+    "countries": ["fr", "va"],
+    "links": [
+      { "kind": "history", "ref": "revolucion-francesa-y-descristianizacion" }
+    ],
+    "sources": [
+      { "label": "Concordato de 1801 entre Pío VII y la República Francesa" },
+      { "label": "Enciclopedia Católica: The French Concordat of 1801", "url": "https://www.newadvent.org/cathen/04204a.htm" }
+    ]
+  },
+  {
+    "id": "restauracion-compania-de-jesus-1814",
+    "era": "moderna",
+    "year": 1814,
+    "date": "08-07",
+    "title": "Restauración universal de la Compañía de Jesús por Pío VII",
+    "summary": "Poco después de regresar a Roma tras su cautiverio bajo Napoleón, el papa Pío VII promulga el 7 de agosto de 1814 la bula Sollicitudo omnium ecclesiarum restableciendo la Compañía de Jesús en todo el mundo. La orden reconstruyó progresivamente sus colegios, universidades y misiones en Europa, América y Asia.",
+    "tags": ["ordenes", "papado", "mision"],
+    "countries": ["va", "it"],
+    "links": [
+      { "kind": "history", "ref": "supresion-compania-de-jesus-1773" },
+      { "kind": "saint", "ref": "ignacio-de-loyola" }
+    ],
+    "sources": [
+      { "label": "Pío VII, Bula Sollicitudo omnium ecclesiarum (7 de agosto de 1814)" },
+      { "label": "Enciclopedia Católica: Society of Jesus", "url": "https://www.newadvent.org/cathen/14081a.htm" }
+    ]
+  },
+  {
+    "id": "medalla-milagrosa-paris-1830",
+    "era": "moderna",
+    "year": 1830,
+    "date": "11-27",
+    "title": "Apariciones de la Medalla Milagrosa a santa Catalina Labouré",
+    "summary": "El 27 de noviembre de 1830 en la capilla de las Hijas de la Caridad en la Rue du Bac de París, la Virgen María confía a la novicia santa Catalina Labouré el modelo de la medalla con la invocación «Oh María, sin pecado concebida, ruega por nosotros que recurrimos a ti». La rápida difusión de la Medalla Milagrosa preparó el clima devocional del dogma de la Inmaculada Concepción.",
+    "tags": ["mariano", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "medalla-milagrosa" },
+      { "kind": "shrine", "ref": "capilla-medalla-milagrosa-paris" },
+      { "kind": "history", "ref": "dogma-inmaculada-concepcion-1854" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Miraculous Medal", "url": "https://www.newadvent.org/cathen/10115a.htm" }
+    ]
+  },
+  {
+    "id": "gregorio-xvi-misiones-y-esclavitud",
+    "era": "moderna",
+    "year": 1839,
+    "date": "12-03",
+    "title": "Gregorio XVI condena la trata de esclavos e impulsa las misiones",
+    "summary": "El 3 de diciembre de 1839 el papa Gregorio XVI publica la carta apostólica In supremo apostolatus, condenando severamente la esclavitud y el comercio de personas africanas e indígenas y prohibiendo a todo católico justificar o participar en la trata. Antiguo prefecto de Propaganda Fide, este pontífice impulsó además la erección de decenas de vicariatos apostólicos en África, Asia y Oceanía.",
+    "tags": ["magisterio", "doctrina-social", "mision", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "saint", "ref": "pedro-chanel" },
+      { "kind": "history", "ref": "martires-asia-y-africa-siglo-xix" }
+    ],
+    "sources": [
+      { "label": "Gregorio XVI, Carta apostólica In supremo apostolatus (3 de diciembre de 1839)" },
+      { "label": "Enciclopedia Católica: Pope Gregory XVI", "url": "https://www.newadvent.org/cathen/07006a.htm" }
+    ]
+  },
+  {
+    "id": "movimiento-oxford-conversion-newman",
+    "era": "moderna",
+    "year": 1845,
+    "date": "10-09",
+    "title": "Movimiento de Oxford y conversión de san John Henry Newman",
+    "summary": "Tras iniciar en 1833 el Movimiento de Oxford para recuperar las raíces patrísticas y sacramentales de la Iglesia en Inglaterra, el teólogo anglicano John Henry Newman redacta su Ensayo sobre el desarrollo de la doctrina cristiana. El 9 de octubre de 1845 pide ser recibido en la Iglesia católica en Littlemore de manos del beato Domingo Barberi, y más tarde funda el Oratorio inglés y es creado cardenal.",
+    "tags": ["teologia", "ecumenismo", "santos", "cultura"],
+    "countries": ["gb"],
+    "links": [
+      { "kind": "saint", "ref": "john-henry-newman" },
+      { "kind": "father", "ref": "john-henry-newman" },
+      { "kind": "history", "ref": "dilexi-te-y-newman-doctor-2025" }
+    ],
+    "sources": [
+      { "label": "San John Henry Newman, Apologia pro vita sua" },
+      { "label": "Enciclopedia Católica: John Henry Newman", "url": "https://www.newadvent.org/cathen/10794a.htm" }
+    ]
+  },
+  {
+    "id": "jaime-balmes-pensamiento-catolico",
+    "era": "moderna",
+    "year": 1842,
+    "yearEnd": 1848,
+    "title": "Jaime Balmes y la apologética filosófica en lengua española",
+    "summary": "El sacerdote y pensador catalán Jaime Balmes publica obras de amplia difusión en España e Hispanoamérica como El Protestantismo comparado con el Catolicismo y El Criterio. En ellas dialoga con la filosofía moderna, la sociología naciente y la historia europea, proponiendo el sentido común y la armonía entre fe católica, ciencia y progreso humano.",
+    "tags": ["cultura", "teologia"],
+    "countries": ["es"],
+    "links": [
+      { "kind": "work", "ref": "doc.el-criterio-balmes" },
+      { "kind": "work", "ref": "doc.protestantismo-catolicismo-balmes" }
+    ],
+    "sources": [
+      { "label": "Wikipedia: Jaime Balmes", "url": "https://es.wikipedia.org/wiki/Jaime_Balmes" }
+    ]
+  },
+  {
+    "id": "dogma-inmaculada-concepcion-1854",
+    "era": "moderna",
+    "year": 1854,
+    "date": "12-08",
+    "title": "Definición dogmática de la Inmaculada Concepción",
+    "summary": "El 8 de diciembre de 1854, tras consultar a los obispos de todo el orbe católico, el papa Pío IX promulga la bula Ineffabilis Deus en la basílica de San Pedro. Define como verdad revelada por Dios que la santísima Virgen María, desde el primer instante de su concepción, fue preservada inmune de toda mancha de pecado original por singular gracia y privilegio de Dios en previsión de los méritos de Cristo.",
+    "tags": ["mariano", "magisterio", "papado", "teologia"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "saint", "ref": "inmaculada-concepcion" },
+      { "kind": "history", "ref": "medalla-milagrosa-paris-1830" },
+      { "kind": "history", "ref": "apariciones-de-lourdes-1858" }
+    ],
+    "sources": [
+      { "label": "Pío IX, Bula Ineffabilis Deus (8 de diciembre de 1854)" },
+      { "label": "Catecismo de la Iglesia Católica, n. 491", "url": "https://www.vatican.va/archive/catechism_sp/p122a3p2_sp.html" }
+    ]
+  },
+  {
+    "id": "apariciones-de-lourdes-1858",
+    "era": "moderna",
+    "year": 1858,
+    "date": "02-11",
+    "title": "Apariciones de Nuestra Señora de Lourdes a santa Bernardita",
+    "summary": "Entre el 11 de febrero y el 16 de julio de 1858, la Virgen María se aparece dieciocho veces en la gruta de Massabielle, en Lourdes, a la joven campesina santa Bernardita Soubirous llamando a la oración y a la penitencia. El 25 de marzo se presentó diciendo «Yo soy la Inmaculada Concepción», convirtiendo a Lourdes en un gran santuario internacional de peregrinación y consuelo para los enfermos.",
+    "tags": ["mariano", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-de-lourdes" },
+      { "kind": "shrine", "ref": "santuario-de-lourdes" },
+      { "kind": "history", "ref": "dogma-inmaculada-concepcion-1854" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Notre-Dame de Lourdes", "url": "https://www.newadvent.org/cathen/09389b.htm" }
+    ]
+  },
+  {
+    "id": "juan-maria-vianney-cura-de-ars",
+    "era": "moderna",
+    "year": 1818,
+    "yearEnd": 1859,
+    "title": "San Juan María Vianney, el santo Cura de Ars",
+    "summary": "Párroco durante cuarenta y un años de la pequeña aldea francesa de Ars desde 1818 hasta su muerte en agosto de 1859, san Juan María Vianney transforma su comunidad mediante la oración eucarística, la catequesis sencilla y horas diarias en el confesonario. Peregrinos de toda Francia acudían a confesarse con él, siendo nombrado patrono de todos los párrocos del mundo.",
+    "tags": ["santos", "liturgia"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "juan-maria-vianney" }
+    ],
+    "sources": [
+      { "label": "San Juan XXIII, Encíclica Sacerdotii nostri primordia (1959)" },
+      { "label": "Benedicto XVI, Carta para la convocación del Año Sacerdotal (2009)", "url": "https://www.vatican.va/content/benedict-xvi/es/letters/2009/documents/hf_ben-xvi_let_20090616_anno-sacerdotale.html" }
+    ]
+  },
+  {
+    "id": "leyes-de-reforma-mexico",
+    "era": "moderna",
+    "year": 1859,
+    "date": "07-12",
+    "yearEnd": 1861,
+    "title": "Leyes de Reforma en México y separación Iglesia-Estado",
+    "summary": "Tras la Constitución de 1857 y en medio de la guerra civil, el presidente Benito Juárez promulga desde Veracruz las Leyes de Reforma, iniciadas el 12 de julio de 1859 con la nacionalización de bienes eclesiásticos, el cierre de órdenes religiosas y el registro y matrimonio civiles. La Ley de Libertad de Cultos del 4 de diciembre de 1860 consuma la separación radical entre el Estado mexicano y la Iglesia católica.",
+    "tags": ["iglesia-estado", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "iglesia-e-independencias-america" },
+      { "kind": "history", "ref": "constitucion-mexicana-1917" },
+      { "kind": "history", "ref": "relaciones-mexico-santa-sede-1992" }
+    ],
+    "sources": [
+      { "label": "Leyes de Reforma (1859-1860), Archivo General de la Nación" },
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" }
+    ]
+  },
+  {
+    "id": "juan-bosco-y-salesianos-1859",
+    "era": "moderna",
+    "year": 1859,
+    "date": "12-18",
+    "title": "San Juan Bosco funda la Congregación Salesiana",
+    "summary": "El 18 de diciembre de 1859 en Turín, san Juan Bosco constituye oficialmente con sus jóvenes colaboradores de Valdocco la Pía Sociedad de San Francisco de Sales, dedicada a la educación cristiana de los muchachos pobres y aprendices. Junto con santa María Mazzarello fundó además las Hijas de María Auxiliadora, difundiendo el sistema preventivo basado en razón, religión y amabilidad.",
+    "tags": ["ordenes", "doctrina-social", "cultura", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "juan-bosco" },
+      { "kind": "shrine", "ref": "basilica-maria-auxiliadora-turin" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Carta apostólica Juvenum Patris (1988)", "url": "https://www.vatican.va/content/john-paul-ii/es/letters/1988/documents/hf_jp-ii_let_19880131_iuvenum-patris.html" }
+    ]
+  },
+  {
+    "id": "concilio-vaticano-i-apertura",
+    "era": "moderna",
+    "year": 1869,
+    "date": "12-08",
+    "yearEnd": 1870,
+    "title": "Concilio Vaticano I: Dei Filius y Pastor aeternus",
+    "summary": "Inaugurado por Pío IX el 8 de diciembre de 1869 en San Pedro del Vaticano con asistencia de obispos de los cinco continentes, el vigésimo concilio ecuménico aprueba dos constituciones dogmáticas fundamentales. Dei Filius expone la armonía entre fe y razón frente al racionalismo y al fideísmo, y Pastor aeternus, el 18 de julio de 1870, define el primado y la infalibilidad pontificia cuando el papa enseña ex cathedra.",
+    "tags": ["concilio", "papado", "magisterio", "teologia"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "council", "ref": "vaticano-i" },
+      { "kind": "history", "ref": "toma-de-roma-porta-pia-1870" }
+    ],
+    "sources": [
+      { "label": "Concilio Vaticano I, Constituciones Dei Filius y Pastor aeternus (1870)", "url": "https://www.vatican.va/archive/hist_councils/i-vatican-council/index_sp.htm" }
+    ]
+  },
+  {
+    "id": "toma-de-roma-porta-pia-1870",
+    "era": "moderna",
+    "year": 1870,
+    "date": "09-20",
+    "title": "Toma de Roma y fin de los Estados Pontificios",
+    "summary": "El 20 de septiembre de 1870, tras el estallido de la guerra franco-prusiana, las tropas del Reino de Italia entran en Roma por la brecha de Porta Pia, poniendo fin a más de mil años de soberanía temporal papal. El Concilio Vaticano I queda suspendido indefinidamente y se abre la llamada «cuestión romana», que no se resolvería hasta los Pactos de Letrán de 1929.",
+    "tags": ["papado", "iglesia-estado"],
+    "countries": ["it", "va"],
+    "links": [
+      { "kind": "history", "ref": "concilio-vaticano-i-apertura" },
+      { "kind": "history", "ref": "origen-estados-pontificios" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Pope Pius IX", "url": "https://www.newadvent.org/cathen/12134b.htm" }
+    ]
+  },
+  {
+    "id": "martires-asia-y-africa-siglo-xix",
+    "era": "moderna",
+    "year": 1839,
+    "yearEnd": 1886,
+    "title": "Mártires del siglo XIX en Asia, Oceanía y África",
+    "summary": "En medio del gran impulso misionero del siglo diecinueve surgen nuevas comunidades martiriales fuera de Europa, encabezadas por san Andrés Kim Taegon en Corea, san Andrés Dung-Lac y compañeros en Vietnam, san Agustín Zhao Rong en China y san Pedro Chanel en Futuna. El 3 de junio de 1886 san Carlos Lwanga y sus compañeros jóvenes entregan la vida en Uganda por fidelidad a la fe bautismal.",
+    "tags": ["martirio", "mision", "santos"],
+    "countries": ["kr", "vn", "cn", "ug"],
+    "links": [
+      { "kind": "saint", "ref": "andres-kim-y-companeros" },
+      { "kind": "saint", "ref": "andres-dung-lac-y-companeros" },
+      { "kind": "saint", "ref": "agustin-zhao-rong-y-companeros" },
+      { "kind": "saint", "ref": "pedro-chanel" },
+      { "kind": "saint", "ref": "carlos-lwanga-y-companeros" }
+    ],
+    "sources": [
+      { "label": "Wikipedia: Mártires de Uganda", "url": "https://es.wikipedia.org/wiki/Mártires_de_Uganda" },
+      { "label": "Wikipedia: Mártires coreanos", "url": "https://es.wikipedia.org/wiki/Mártires_de_Corea" }
+    ]
+  },
+  {
+    "id": "aeterni-patris-leon-xiii-1879",
+    "era": "moderna",
+    "year": 1879,
+    "date": "08-04",
+    "title": "León XIII publica Aeterni Patris e impulsa el tomismo",
+    "summary": "El 4 de agosto de 1879 el papa León XIII promulga la encíclica Aeterni Patris para promover la renovación de la filosofía cristiana tomando como maestro privilegiado a santo Tomás de Aquino. Esta orientación impulsó centros universitarios católicos en todo el mundo y preparó el diálogo intelectual católico con las ciencias y la modernidad, profundizado luego en Fides et ratio.",
+    "tags": ["magisterio", "teologia", "cultura", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "aeterni-patris" },
+      { "kind": "church-doc", "ref": "fides-et-ratio" },
+      { "kind": "saint", "ref": "tomas-de-aquino" }
+    ],
+    "sources": [
+      { "label": "León XIII, Encíclica Aeterni Patris (4 de agosto de 1879)", "url": "https://www.vatican.va/content/leo-xiii/es/encyclicals/documents/hf_l-xiii_enc_04081879_aeterni-patris.html" }
+    ]
+  },
+  {
+    "id": "rerum-novarum-1891",
+    "era": "moderna",
+    "year": 1891,
+    "date": "05-15",
+    "title": "Encíclica Rerum novarum y nacimiento de la doctrina social moderna",
+    "summary": "El 15 de mayo de 1891 León XIII publica la encíclica Rerum novarum sobre la situación de los obreros frente a las tensiones de la revolución industrial. Rechaza tanto el socialismo colectivista como el liberalismo indiferente a la dignidad humana, defiende el salario justo, el descanso dominical, la propiedad privada con función social y el derecho de asociación sindical.",
+    "tags": ["doctrina-social", "magisterio", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "rerum-novarum" },
+      { "kind": "history", "ref": "quadragesimo-anno-1931" },
+      { "kind": "history", "ref": "in-unitate-fidei-y-magnifica-humanitas" }
+    ],
+    "sources": [
+      { "label": "León XIII, Encíclica Rerum novarum (15 de mayo de 1891)", "url": "https://www.vatican.va/content/leo-xiii/es/encyclicals/documents/hf_l-xiii_enc_15051891_rerum-novarum.html" }
+    ]
+  },
+  {
+    "id": "providentissimus-deus-estudios-biblicos",
+    "era": "moderna",
+    "year": 1893,
+    "date": "11-18",
+    "title": "Providentissimus Deus sobre los estudios bíblicos",
+    "summary": "El 18 de noviembre de 1893 León XIII promulga la encíclica Providentissimus Deus, alentando el estudio crítico de las lenguas bíblicas y de las ciencias históricas y arqueológicas junto con la lectura teológica de la Tradición. Reafirma la inspiración y verdad salvífica de la Sagrada Escritura, abriendo la exégesis católica moderna que culminaría en Divino afflante Spiritu y Dei Verbum.",
+    "tags": ["escritura", "magisterio", "teologia"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "providentissimus-deus" },
+      { "kind": "church-doc", "ref": "divino-afflante-spiritu" },
+      { "kind": "church-doc", "ref": "dei-verbum" }
+    ],
+    "sources": [
+      { "label": "León XIII, Encíclica Providentissimus Deus (18 de noviembre de 1893)", "url": "https://www.vatican.va/content/leo-xiii/es/encyclicals/documents/hf_l-xiii_enc_18111893_providentissimus-deus.html" }
+    ]
+  },
+  {
+    "id": "coronacion-guadalupe-1895",
+    "era": "moderna",
+    "year": 1895,
+    "date": "10-12",
+    "title": "Coronación pontificia de Nuestra Señora de Guadalupe en el Tepeyac",
+    "summary": "Con autorización del papa León XIII y tras una intensa preparación espiritual en todas las diócesis mexicanas encabezada por el abad Antonio Plancarte y el arzobispo Próspero María Alarcón, el 12 de octubre de 1895 es coronada solemnemente la sagrada imagen de Nuestra Señora de Guadalupe. Fue la primera imagen mariana del continente americano en recibir la coronación pontificia.",
+    "tags": ["mariano", "mexico", "liturgia"],
+    "countries": ["mx", "va"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "shrine", "ref": "antigua-basilica-guadalupe" },
+      { "kind": "shrine", "ref": "basilica-de-guadalupe" },
+      { "kind": "history", "ref": "patronato-guadalupe-1737-y-1754" },
+      { "kind": "history", "ref": "nueva-basilica-guadalupe-1976" }
+    ],
+    "sources": [
+      { "label": "León XIII, Breve de coronación y Oficio guadalupano (1894-1895)" },
+      { "label": "Enciclopedia Católica: Shrine of Guadalupe", "url": "https://www.newadvent.org/cathen/07043a.htm" }
+    ]
+  },
+  {
+    "id": "muerte-teresa-del-nino-jesus-1897",
+    "era": "moderna",
+    "year": 1897,
+    "date": "09-30",
+    "title": "Muerte de santa Teresa del Niño Jesús y el «caminito» espiritual",
+    "summary": "El 30 de septiembre de 1897 fallece de tuberculosis a los veinticuatro años en el Carmelo de Lisieux santa Teresa del Niño Jesús y de la Santa Faz. Sus manuscritos autobiográficos publicados como Historia de un alma revelan la «pequeña vía» de infancia espiritual y confianza filial, por la cual fue declarada patrona universal de las misiones y Doctora de la Iglesia.",
+    "tags": ["santos", "teologia", "mision", "ordenes"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "teresa-del-nino-jesus" },
+      { "kind": "father", "ref": "teresa-del-nino-jesus" },
+      { "kind": "shrine", "ref": "basilica-santa-teresa-lisieux" },
+      { "kind": "work", "ref": "doc.historia-de-un-alma" }
+    ],
+    "sources": [
+      { "label": "Santa Teresa del Niño Jesús, Historia de un alma" },
+      { "label": "Francisco, Exhortación apostólica C'est la confiance (2023)", "url": "https://www.vatican.va/content/francesco/es/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html" }
+    ]
+  },
+  {
+    "id": "concilio-plenario-america-latina",
+    "era": "moderna",
+    "year": 1899,
+    "date": "05-28",
+    "title": "Primer Concilio Plenario de América Latina en Roma",
+    "summary": "Convocados por el papa León XIII, cincuenta y tres arzobispos y obispos latinoamericanos se reúnen en el Colegio Pío Latinoamericano de Roma del 28 de mayo al 9 de julio de 1899. Esta asamblea histórica unificó la disciplina canónica, la formación de seminarios y la pastoral educativa y social para todo el continente, estrechando los lazos de las Iglesias latinoamericanas con la Santa Sede.",
+    "tags": ["concilio", "america-latina", "mexico", "papado"],
+    "countries": ["va", "mx", "ar", "br", "co"],
+    "links": [
+      { "kind": "history", "ref": "iglesia-e-independencias-america" },
+      { "kind": "history", "ref": "fundacion-del-celam-1955" }
+    ],
+    "sources": [
+      { "label": "Actas y decretos del Concilio Plenario de la América Latina (1899)" },
+      { "label": "León XIII, Carta apostólica Trans Oceanum (1897)" }
+    ]
+  }
+]

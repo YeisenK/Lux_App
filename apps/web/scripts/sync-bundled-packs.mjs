@@ -1,4 +1,4 @@
-// Copia a public/packs/ los paquetes que van incluidos en la app (Biblias en español, Vulgata, voz Fraile)
+// Copia a public/packs/ los paquetes que van incluidos en la app (Biblias, santoral, formación, Horas, historia, Padres, santuarios, voz Fraile)
 // y genera public/packs/bundled.json (id, versión, bytes, sha256). Fuente: content/packs/ + content/catalog.json.
 // Extensión `.pack`: Android descomprime y renombra los `.gz` de los assets, y eso rompería el sha256.
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -15,6 +15,13 @@ export const BUNDLED = [
   { id: 'bible.SCIO', group: 'bible' },
   { id: 'bible.VULG', group: 'bible' },
   { id: 'daily.ciclo-tematico', group: 'daily' },
+  // Contenido de consulta: antes solo lo copiaban sus generadores a public/packs (ignorado por git); aquí entra también en una compilación limpia.
+  { id: 'saints.es', group: 'content' },
+  { id: 'formation.es', group: 'content' },
+  { id: 'hours.es', group: 'content' },
+  { id: 'history.es', group: 'content' },
+  { id: 'fathers.es', group: 'content' },
+  { id: 'shrines.es', group: 'content' },
   { id: 'audio.oraciones.fraile', group: 'voice' },
 ];
 

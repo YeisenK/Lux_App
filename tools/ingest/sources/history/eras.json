@@ -1,0 +1,58 @@
+[
+  {
+    "id": "apostolica",
+    "title": "Época apostólica",
+    "from": 30,
+    "to": 100,
+    "intro": "Desde Pentecostés hasta la muerte del último apóstol, el Evangelio pasa de Jerusalén a Antioquía, Grecia y Roma. Nacen los escritos del Nuevo Testamento y se consolida la estructura ministerial de la Iglesia naciente."
+  },
+  {
+    "id": "persecuciones",
+    "title": "Era de los mártires y apologistas",
+    "from": 100,
+    "to": 313,
+    "intro": "Entre los siglos II y comienzos del IV, la Iglesia crece en todo el Imperio romano a pesar de las persecuciones periódicas y del rechazo pagano. Los Padres apostólicos, los apologistas y los mártires defienden la fe frente a las herejías gnósticas y al culto imperial."
+  },
+  {
+    "id": "padres",
+    "title": "Iglesia imperial y Padres de la Iglesia",
+    "from": 313,
+    "to": 604,
+    "intro": "Tras el Edicto de Milán, la Iglesia formula los grandes dogmas trinitarios y cristológicos en los primeros concilios ecuménicos. Florecen los Padres de Oriente y Occidente, el monacato del desierto, la Regla de san Benito y la evangelización de los pueblos europeos."
+  },
+  {
+    "id": "edad-media",
+    "title": "Cristiandad medieval",
+    "from": 604,
+    "to": 1517,
+    "intro": "A lo largo de nueve siglos, el cristianismo configura la cultura europea mientras enfrenta el avance del islam y el doloroso Cisma de Oriente de 1054. La reforma gregoriana, las órdenes mendicantes, las universidades y la escolástica renuevan la vida cristiana antes de las tensiones del Cisma de Occidente."
+  },
+  {
+    "id": "reforma",
+    "title": "Reforma protestante y renovación católica",
+    "from": 1517,
+    "to": 1648,
+    "intro": "La ruptura protestante divide la cristiandad europea en confesiones enfrentadas, mientras la Iglesia católica emprende una profunda reforma interior en el Concilio de Trento. Nuevas órdenes religiosas, misioneros en Asia y grandes místicos impulsan la renovación espiritual, doctrinal y litúrgica."
+  },
+  {
+    "id": "america",
+    "title": "Evangelización de América",
+    "from": 1493,
+    "to": 1825,
+    "intro": "De forma paralela a la Reforma europea, la fe católica llega al continente americano y echa raíces hondas en los pueblos indígenas y mestizos, con el acontecimiento guadalupano de 1531 como centro espiritual de México. Misioneros, concilios provinciales, universidades y santos americanos forjan una cristiandad propia hasta la época de las independencias."
+  },
+  {
+    "id": "moderna",
+    "title": "Iglesia ante la modernidad",
+    "from": 1648,
+    "to": 1903,
+    "intro": "Desde la Paz de Westfalia hasta el inicio del siglo XX, la Iglesia afronta la Ilustración, las revoluciones liberales y la secularización del Estado en Europa y América, incluidas las Leyes de Reforma en México. El Concilio Vaticano I, el nacimiento de la doctrina social en Rerum novarum y la devoción mariana sostienen la vida eclesial."
+  },
+  {
+    "id": "contemporanea",
+    "title": "Iglesia contemporánea",
+    "from": 1903,
+    "to": 2026,
+    "intro": "En el siglo XX y el inicio del XXI, la Iglesia atraviesa guerras mundiales y persecuciones como la Cristiada mexicana, y responde con el Concilio Vaticano II, el diálogo ecuménico y la nueva evangelización. La Iglesia latinoamericana madura en sus conferencias generales y el papado alcanza una proyección verdaderamente universal hasta el Jubileo de 2025 y León XIV."
+  }
+]

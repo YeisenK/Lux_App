@@ -1,0 +1,978 @@
+[
+  {
+    "id": "san-pio-x-reforma-liturgica-y-catequesis",
+    "era": "contemporanea",
+    "year": 1903,
+    "date": "08-04",
+    "yearEnd": 1914,
+    "title": "Pontificado de san Pío X: comunión, música sacra y doctrina",
+    "summary": "Elegido papa el 4 de agosto de 1903 bajo el lema de restaurarlo todo en Cristo, san Pío X promueve la comunión frecuente y la primera comunión temprana de los niños, reforma el canto gregoriano y el Breviario e inicia la codificación del derecho canónico. Impulsa un catecismo claro para el pueblo y enfrenta la crisis modernista con la encíclica Pascendi en 1907.",
+    "tags": ["papado", "liturgia", "magisterio", "santos"],
+    "countries": ["va", "it"],
+    "links": [
+      { "kind": "saint", "ref": "pio-x" },
+      { "kind": "church-doc", "ref": "e-supremi" },
+      { "kind": "church-doc", "ref": "acerbo-nimis" },
+      { "kind": "church-doc", "ref": "pascendi" }
+    ],
+    "sources": [
+      { "label": "San Pío X, Encíclicas E supremi apostolatus y Pascendi" },
+      { "label": "Enciclopedia Católica: Pope Pius X", "url": "https://www.newadvent.org/cathen/12137a.htm" }
+    ]
+  },
+  {
+    "id": "constitucion-mexicana-1917",
+    "era": "contemporanea",
+    "year": 1917,
+    "date": "02-05",
+    "title": "Constitución mexicana de 1917 y restricciones a la Iglesia",
+    "summary": "El 5 de febrero de 1917 se promulga en Querétaro la nueva Constitución Política de los Estados Unidos Mexicanos, cuyos artículos 3, 24, 27 y 130 endurecen la orientación anticlerical heredada de las Leyes de Reforma. Estas disposiciones negaron personalidad jurídica a las Iglesias, prohibieron los votos monásticos, nacionalizaron todos los templos, excluyeron la enseñanza religiosa y facultaron a los estados a limitar el número de sacerdotes.",
+    "tags": ["iglesia-estado", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "leyes-de-reforma-mexico" },
+      { "kind": "history", "ref": "guerra-cristera-mexico" },
+      { "kind": "history", "ref": "relaciones-mexico-santa-sede-1992" }
+    ],
+    "sources": [
+      { "label": "Constitución Política de los Estados Unidos Mexicanos (1917), arts. 3, 24, 27 y 130" },
+      { "label": "Jean Meyer, La Cristiada" }
+    ]
+  },
+  {
+    "id": "apariciones-de-fatima-1917",
+    "era": "contemporanea",
+    "year": 1917,
+    "date": "05-13",
+    "title": "Apariciones de Nuestra Señora de Fátima en Portugal",
+    "summary": "En plena Primera Guerra Mundial, entre el 13 de mayo y el 13 de octubre de 1917, la Virgen María se aparece en Cova da Iria a los tres pastorcitos Lucía dos Santos y los santos hermanos Francisco y Jacinta Marto. Invita a la conversión, al rezo diario del Rosario por la paz y a la consagración a su Inmaculado Corazón, culminando sus visitas el 13 de octubre ante decenas de miles de testigos.",
+    "tags": ["mariano", "santos"],
+    "countries": ["pt"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-de-fatima" },
+      { "kind": "shrine", "ref": "santuario-de-fatima" }
+    ],
+    "sources": [
+      { "label": "Congregación para la Doctrina de la Fe, El mensaje de Fátima (2000)", "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000626_message-fatima_sp.html" }
+    ]
+  },
+  {
+    "id": "benedicto-xv-codigo-y-misiones-1917-1919",
+    "era": "contemporanea",
+    "year": 1917,
+    "date": "05-27",
+    "yearEnd": 1919,
+    "title": "Código de Derecho Canónico de 1917 y carta misionera Maximum illud",
+    "summary": "El 27 de mayo de 1917 el papa Benedicto XV promulga con Providentissima Mater Ecclesia el primer Código de Derecho Canónico sistemático de la Iglesia latina, iniciado bajo san Pío X. Dos años después, el 30 de noviembre de 1919, publica Maximum illud para desvincular la evangelización de los intereses coloniales y promover la formación de clero y obispos autóctonos.",
+    "tags": ["papado", "magisterio", "mision"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "history", "ref": "san-pio-x-reforma-liturgica-y-catequesis" },
+      { "kind": "history", "ref": "codigo-derecho-canonico-1983" },
+      { "kind": "church-doc", "ref": "maximum-illud" },
+      { "kind": "church-doc", "ref": "ad-gentes" }
+    ],
+    "sources": [
+      { "label": "Benedicto XV, Constitución apostólica Providentissima Mater Ecclesia (1917)" },
+      { "label": "Benedicto XV, Carta apostólica Maximum illud (30 de noviembre de 1919)", "url": "https://www.vatican.va/content/benedict-xv/es/apost_letters/documents/hf_ben-xv_apl_19191130_maximum-illud.html" }
+    ]
+  },
+  {
+    "id": "quas-primas-cristo-rey-1925",
+    "era": "contemporanea",
+    "year": 1925,
+    "date": "12-11",
+    "title": "Pío XI instituye la fiesta de Cristo Rey con Quas primas",
+    "summary": "El 11 de diciembre de 1925 el papa Pío XI publica la encíclica Quas primas al concluir el Año Santo e instituye la fiesta litúrgica de Jesucristo Rey del Universo. Frente al avance del laicismo estatal y de los totalitarismos de entreguerras, recuerda la soberanía espiritual y pacífica de Cristo sobre las personas, las familias y la sociedad.",
+    "tags": ["magisterio", "liturgia", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "quas-primas" },
+      { "kind": "history", "ref": "guerra-cristera-mexico" }
+    ],
+    "sources": [
+      { "label": "Pío XI, Encíclica Quas primas (11 de diciembre de 1925)", "url": "https://www.vatican.va/content/pius-xi/es/encyclicals/documents/hf_p-xi_enc_11121925_quas-primas.html" }
+    ]
+  },
+  {
+    "id": "guerra-cristera-mexico",
+    "era": "contemporanea",
+    "year": 1926,
+    "date": "07-31",
+    "yearEnd": 1929,
+    "title": "Suspensión del culto y Guerra Cristera en México",
+    "summary": "Ante la entrada en vigor de la Ley Calles que tipificaba como delito diversas prácticas del ministerio sacerdotal, el episcopado mexicano suspende el culto público en los templos el 31 de julio de 1926 con aprobación de la Santa Sede. Entre 1926 y 1929 miles de católicos campesinos y urbanos toman las armas en el centro y occidente del país en defensa de la libertad religiosa bajo el grito «¡Viva Cristo Rey!».",
+    "tags": ["iglesia-estado", "mexico", "martirio"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "constitucion-mexicana-1917" },
+      { "kind": "history", "ref": "arreglos-fin-cristiada-1929" },
+      { "kind": "saint", "ref": "cristobal-magallanes-y-companeros" },
+      { "kind": "shrine", "ref": "cristo-rey-del-cubilete" },
+      { "kind": "shrine", "ref": "santuario-martires-mexicanos" }
+    ],
+    "sources": [
+      { "label": "Pío XI, Encíclica Iniquis afflictisque (18 de noviembre de 1926)" },
+      { "label": "CEM, Documentos colectivos del episcopado durante la persecución religiosa" }
+    ]
+  },
+  {
+    "id": "martires-de-1927-anacleto-y-pro",
+    "era": "contemporanea",
+    "year": 1927,
+    "date": "11-23",
+    "title": "Martirio de los beatos Anacleto González Flores y Miguel Agustín Pro",
+    "summary": "Durante la persecución religiosa en México, el abogado laico y padre de familia beato Anacleto González Flores, impulsor de la resistencia cívica pacífica en Guadalajara, es torturado y fusilado el 1 de abril de 1927. Meses después, el 23 de noviembre de 1927 en la Ciudad de México, el jesuita beato Miguel Agustín Pro es fusilado sin juicio tras su ministerio clandestino exclamando «¡Viva Cristo Rey!».",
+    "tags": ["martirio", "ordenes", "mexico", "santos"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "saint", "ref": "anacleto-gonzalez-flores" },
+      { "kind": "saint", "ref": "miguel-agustin-pro" },
+      { "kind": "history", "ref": "guerra-cristera-mexico" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Homilía de beatificación de seis siervos de Dios, entre ellos el padre Miguel Agustín Pro (25 de septiembre de 1988)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/1988/documents/hf_jp-ii_hom_19880925_sei-beati.html" },
+      { "label": "Dicasterio para las Causas de los Santos, Beatificación de Anacleto González Flores y compañeros (2005)" }
+    ]
+  },
+  {
+    "id": "martires-cristeros-1928",
+    "era": "contemporanea",
+    "year": 1928,
+    "date": "02-10",
+    "title": "Martirio de san José Sánchez del Río y santo Toribio Romo",
+    "summary": "El 10 de febrero de 1928 en Sahuayo, Michoacán, el adolescente de catorce años san José Luis Sánchez del Río muere mártir tras padecer tormentos al negarse a renegar de su fe cristiana. Quince días después, el 25 de febrero de 1928, es ejecutado en Tequila, Jalisco, el párroco santo Toribio Romo González, testigo de los sacerdotes diocesanos que permanecieron junto a sus fieles.",
+    "tags": ["martirio", "mexico", "santos"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "saint", "ref": "jose-sanchez-del-rio" },
+      { "kind": "saint", "ref": "toribio-romo-gonzalez" },
+      { "kind": "shrine", "ref": "santuario-santo-toribio-romo" },
+      { "kind": "history", "ref": "canonizacion-martires-mexicanos-2000" },
+      { "kind": "history", "ref": "jubileo-misericordia-y-sanchez-del-rio-2016" }
+    ],
+    "sources": [
+      { "label": "Francisco, Homilía de canonización de san José Sánchez del Río (16 de octubre de 2016)", "url": "https://www.vatican.va/content/francesco/es/homilies/2016/documents/papa-francesco_20161016_omelia-canonizzazione.html" },
+      { "label": "San Juan Pablo II, Homilía de canonización de san Cristóbal Magallanes y compañeros (2000)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2000/documents/hf_jp-ii_hom_20000521_canonizations.html" }
+    ]
+  },
+  {
+    "id": "pactos-de-letran-1929",
+    "era": "contemporanea",
+    "year": 1929,
+    "date": "02-11",
+    "title": "Firma de los Pactos de Letrán y creación del Estado de la Ciudad del Vaticano",
+    "summary": "El 11 de febrero de 1929 el cardenal Pietro Gasparri, en nombre de Pío XI, y el gobierno italiano firman los Pactos de Letrán, resolviendo la Cuestión Romana abierta en 1870. El tratado reconoce la plena soberanía internacional de la Santa Sede y crea el Estado de la Ciudad del Vaticano como garantía territorial mínima de la independencia espiritual del papado.",
+    "tags": ["papado", "iglesia-estado"],
+    "countries": ["va", "it"],
+    "links": [
+      { "kind": "history", "ref": "toma-de-roma-porta-pia-1870" }
+    ],
+    "sources": [
+      { "label": "Pactos de Letrán (11 de febrero de 1929), Secretaría de Estado de la Santa Sede" }
+    ]
+  },
+  {
+    "id": "arreglos-fin-cristiada-1929",
+    "era": "contemporanea",
+    "year": 1929,
+    "date": "06-21",
+    "title": "Los Arreglos de 1929 y reanudación del culto público en México",
+    "summary": "Tras intensas gestiones diplomáticas y la mediación del embajador estadounidense Dwight Morrow, el 21 de junio de 1929 el presidente interino Emilio Portes Gil y los obispos Leopoldo Ruiz y Flores y Pascual Díaz alcanzan los Arreglos que ponen fin a la Guerra Cristera. Sin reformarse la Constitución, el gobierno aseguró el respeto al registro de obispos y sacerdotes, devolvió templos y permitió reabrir el culto público.",
+    "tags": ["iglesia-estado", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "guerra-cristera-mexico" },
+      { "kind": "history", "ref": "enciclicas-de-marzo-1937-pio-xi" }
+    ],
+    "sources": [
+      { "label": "Declaraciones del 21 de junio de 1929 (Leopoldo Ruiz y Flores y Emilio Portes Gil)" }
+    ]
+  },
+  {
+    "id": "quadragesimo-anno-1931",
+    "era": "contemporanea",
+    "year": 1931,
+    "date": "05-15",
+    "title": "Encíclica Quadragesimo anno y principio de subsidiariedad",
+    "summary": "Al cumplirse cuarenta años de Rerum novarum en medio de la Gran Depresión, Pío XI promulga el 15 de mayo de 1931 la encíclica Quadragesimo anno sobre la reconstrucción del orden social. El documento formula explícitamente el principio de subsidiariedad, condena los abusos de la concentración financiera y orienta la participación obrera y familiar en la economía.",
+    "tags": ["doctrina-social", "magisterio", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "quadragesimo-anno" },
+      { "kind": "history", "ref": "rerum-novarum-1891" }
+    ],
+    "sources": [
+      { "label": "Pío XI, Encíclica Quadragesimo anno (15 de mayo de 1931)", "url": "https://www.vatican.va/content/pius-xi/es/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html" }
+    ]
+  },
+  {
+    "id": "persecucion-religiosa-espana-1936",
+    "era": "contemporanea",
+    "year": 1936,
+    "yearEnd": 1939,
+    "title": "Persecución religiosa y mártires en España",
+    "summary": "Durante la Guerra Civil española, entre 1936 y 1939, se desata en la zona republicana una severa persecución contra la Iglesia católica que ocasiona el asesinato de trece obispos, más de seis mil sacerdotes y religiosos y miles de laicos por odio a la fe. Más de dos mil de estos testigos han sido beatificados o canonizados tras comprobarse su muerte en actitud de perdón.",
+    "tags": ["martirio", "iglesia-estado", "santos"],
+    "countries": ["es"],
+    "links": [
+      { "kind": "history", "ref": "enciclicas-de-marzo-1937-pio-xi" }
+    ],
+    "sources": [
+      { "label": "Carta colectiva de los obispos españoles (1 de julio de 1937)" },
+      { "label": "Benedicto XVI, Ángelus del 28 de octubre de 2007 (beatificación de 498 mártires en España)", "url": "https://www.vatican.va/content/benedict-xvi/es/angelus/2007/documents/hf_ben-xvi_ang_20071028.html" }
+    ]
+  },
+  {
+    "id": "enciclicas-de-marzo-1937-pio-xi",
+    "era": "contemporanea",
+    "year": 1937,
+    "date": "03-28",
+    "title": "Encíclicas de marzo de 1937: Mit brennender Sorge, Divini Redemptoris y Firmissimam Constantiam",
+    "summary": "En marzo de 1937 Pío XI publica tres grandes encíclicas en dos semanas: Mit brennender Sorge el 14 de marzo en alemán contra el neopaganismo racista nazi, y Divini Redemptoris el 19 de marzo frente al comunismo ateo. El 28 de marzo, domingo de Pascua, dirige al episcopado mexicano Firmissimam Constantiam elogiando la fidelidad en la persecución, impulsando la Acción Católica y confiando México a Santa María de Guadalupe.",
+    "tags": ["magisterio", "iglesia-estado", "doctrina-social", "mexico", "mariano"],
+    "countries": ["va", "de", "mx"],
+    "links": [
+      { "kind": "church-doc", "ref": "mit-brennender-sorge" },
+      { "kind": "church-doc", "ref": "divini-redemptoris" },
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "history", "ref": "arreglos-fin-cristiada-1929" },
+      { "kind": "history", "ref": "rafael-guizar-y-valencia-1938" }
+    ],
+    "sources": [
+      { "label": "Pío XI, Encíclica Mit brennender Sorge (14 de marzo de 1937)", "url": "https://www.vatican.va/content/pius-xi/es/encyclicals/documents/hf_p-xi_enc_14031937_mit-brennender-sorge.html" },
+      { "label": "Pío XI, Encíclica Divini Redemptoris (19 de marzo de 1937)", "url": "https://www.vatican.va/content/pius-xi/es/encyclicals/documents/hf_p-xi_enc_19370319_divini-redemptoris.html" },
+      { "label": "Pío XI, Encíclica Firmissimam Constantiam (28 de marzo de 1937)", "url": "https://www.vatican.va/content/pius-xi/es/encyclicals/documents/hf_p-xi_enc_19370328_firmissimam-constantiam.html" }
+    ]
+  },
+  {
+    "id": "rafael-guizar-y-valencia-1938",
+    "era": "contemporanea",
+    "year": 1938,
+    "date": "06-06",
+    "title": "Muerte de san Rafael Guízar y Valencia, obispo de Veracruz",
+    "summary": "El 6 de junio de 1938 fallece en la Ciudad de México san Rafael Guízar y Valencia, obispo de Veracruz desde 1919 y misionero incansable en campos, cárceles y hospitales durante la Revolución y la persecución religiosa. Sostuvo el seminario en la clandestinidad ante la clausura estatal de templos en su diócesis y fue canonizado por Benedicto XVI en 2006.",
+    "tags": ["santos", "mision", "mexico", "iglesia-estado"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "saint", "ref": "rafael-guizar-y-valencia" },
+      { "kind": "history", "ref": "enciclicas-de-marzo-1937-pio-xi" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Homilía de canonización de san Rafael Guízar y Valencia (15 de octubre de 2006)", "url": "https://www.vatican.va/content/benedict-xvi/es/homilies/2006/documents/hf_ben-xvi_hom_20061015_canonizzazioni.html" }
+    ]
+  },
+  {
+    "id": "martires-de-auschwitz-kolbe-y-stein",
+    "era": "contemporanea",
+    "year": 1941,
+    "date": "08-14",
+    "yearEnd": 1942,
+    "title": "Mártires en Auschwitz: san Maximiliano Kolbe y santa Edith Stein",
+    "summary": "Durante los horrores de la Segunda Guerra Mundial y del Holocausto, el franciscano polaco san Maximiliano María Kolbe ofrece su vida en Auschwitz para salvar a un padre de familia y muere el 14 de agosto de 1941. Un año después, el 9 de agosto de 1942, la filósofa judía conversa y carmelita descalza santa Teresa Benedicta de la Cruz (Edith Stein) es asesinada en el mismo campo tras haber sido deportada desde los Países Bajos.",
+    "tags": ["martirio", "ordenes", "santos"],
+    "countries": ["pl", "de", "nl"],
+    "links": [
+      { "kind": "saint", "ref": "maximiliano-kolbe" },
+      { "kind": "saint", "ref": "edith-stein" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Homilía de canonización de santa Edith Stein (11 de octubre de 1998)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/1998/documents/hf_jp-ii_hom_11101998_stein.html" }
+    ]
+  },
+  {
+    "id": "mystici-corporis-y-divino-afflante-1943",
+    "era": "contemporanea",
+    "year": 1943,
+    "date": "09-30",
+    "title": "Pío XII publica Mystici Corporis Christi y Divino afflante Spiritu",
+    "summary": "En medio de la guerra mundial, el papa Pío XII emite dos encíclicas que preparan el terreno teológico del Concilio Vaticano II: Mystici Corporis Christi el 29 de junio sobre la Iglesia como Cuerpo Místico de Cristo, y Divino afflante Spiritu el 30 de septiembre de 1943. Esta última alienta el uso de las lenguas originales y el análisis de los géneros literarios en la interpretación bíblica católica.",
+    "tags": ["magisterio", "escritura", "teologia", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "mystici-corporis" },
+      { "kind": "church-doc", "ref": "divino-afflante-spiritu" },
+      { "kind": "church-doc", "ref": "dei-verbum" }
+    ],
+    "sources": [
+      { "label": "Pío XII, Encíclica Divino afflante Spiritu (30 de septiembre de 1943)", "url": "https://www.vatican.va/content/pius-xii/es/encyclicals/documents/hf_p-xii_enc_30091943_divino-afflante-spiritu.html" }
+    ]
+  },
+  {
+    "id": "dogma-asuncion-de-maria-1950",
+    "era": "contemporanea",
+    "year": 1950,
+    "date": "11-01",
+    "title": "Definición dogmática de la Asunción de María",
+    "summary": "El 1 de noviembre de 1950, durante el Año Santo, Pío XII proclama en la constitución apostólica Munificentissimus Deus el dogma de la Asunción tras consultar a los obispos católicos del mundo. Afirma como verdad de fe que la Inmaculada Madre de Dios, terminado el curso de su vida terrena, fue asunta en cuerpo y alma a la gloria celestial como primicia de la resurrección prometida a la Iglesia.",
+    "tags": ["mariano", "magisterio", "papado", "teologia"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "munificentissimus-deus" },
+      { "kind": "saint", "ref": "asuncion-de-maria" }
+    ],
+    "sources": [
+      { "label": "Pío XII, Constitución apostólica Munificentissimus Deus (1 de noviembre de 1950)", "url": "https://www.vatican.va/content/pius-xii/es/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html" }
+    ]
+  },
+  {
+    "id": "fundacion-del-celam-1955",
+    "era": "contemporanea",
+    "year": 1955,
+    "date": "07-25",
+    "title": "Conferencia de Río de Janeiro y creación del CELAM",
+    "summary": "Del 25 de julio al 4 de agosto de 1955 se reúne en Río de Janeiro la Primera Conferencia General del Episcopado Latinoamericano, impulsada por Pío XII para responder a la escasez de clero, la formación de los laicos y los retos sociales del continente. De esta asamblea nació la solicitud para crear el Consejo Episcopal Latinoamericano (CELAM), aprobado por el papa en noviembre de ese mismo año.",
+    "tags": ["america-latina", "concilio", "mexico"],
+    "countries": ["br", "mx", "co"],
+    "links": [
+      { "kind": "church-doc", "ref": "repositorio-celam" },
+      { "kind": "history", "ref": "concilio-plenario-america-latina" },
+      { "kind": "history", "ref": "conferencia-celam-medellin-1968" }
+    ],
+    "sources": [
+      { "label": "Pío XII, Carta apostólica Ad Ecclesiam Christi (1955)" },
+      { "label": "CELAM, Conclusiones de la I Conferencia General de Río de Janeiro (1955)" }
+    ]
+  },
+  {
+    "id": "juan-xxiii-vaticano-ii-y-pacem-in-terris",
+    "era": "contemporanea",
+    "year": 1962,
+    "date": "10-11",
+    "yearEnd": 1963,
+    "title": "San Juan XXIII abre el Concilio Vaticano II y publica Pacem in terris",
+    "summary": "El 11 de octubre de 1962 san Juan XXIII inaugura el Concilio Vaticano II con el discurso Gaudet Mater Ecclesia, llamando a presentar con lenguaje pastoral renovado el depósito íntegro de la fe. Meses después, el 11 de abril de 1963, promulga Pacem in terris, dirigida a todas las personas de buena voluntad sobre la paz mundial fundada en la verdad, la justicia, el amor y la libertad.",
+    "tags": ["concilio", "papado", "doctrina-social", "magisterio", "santos"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "council", "ref": "vaticano-ii" },
+      { "kind": "church-doc", "ref": "pacem-in-terris" },
+      { "kind": "saint", "ref": "juan-xxiii" },
+      { "kind": "history", "ref": "clausura-vaticano-ii-y-reforma-liturgica" }
+    ],
+    "sources": [
+      { "label": "San Juan XXIII, Discurso Gaudet Mater Ecclesia (11 de octubre de 1962)", "url": "https://www.vatican.va/content/john-xxiii/es/speeches/1962/documents/hf_j-xxiii_spe_19621011_opening-council.html" },
+      { "label": "San Juan XXIII, Encíclica Pacem in terris (11 de abril de 1963)", "url": "https://www.vatican.va/content/john-xxiii/es/encyclicals/documents/hf_j-xxiii_enc_11041963_pacem.html" }
+    ]
+  },
+  {
+    "id": "pablo-vi-atenagoras-ecumenismo-1964-1965",
+    "era": "contemporanea",
+    "year": 1964,
+    "date": "01-05",
+    "yearEnd": 1965,
+    "title": "San Pablo VI y el patriarca Atenágoras: Jerusalén y declaración común de 1965",
+    "summary": "El 5 de enero de 1964 san Pablo VI y el patriarca ecuménico Atenágoras I se abrazan y rezan juntos en Jerusalén, en el primer encuentro entre Roma y Constantinopla desde 1439. El 7 de diciembre de 1965, víspera de la clausura conciliar, ambos leen en Roma y Estambul la Declaración conjunta que borra de la memoria eclesial las excomuniones mutuas de 1054.",
+    "tags": ["ecumenismo", "papado", "concilio", "santos"],
+    "countries": ["il", "ps", "tr", "va"],
+    "links": [
+      { "kind": "saint", "ref": "pablo-vi" },
+      { "kind": "history", "ref": "cisma-de-oriente" }
+    ],
+    "sources": [
+      { "label": "Declaración común de Pablo VI y Atenágoras I (7 de diciembre de 1965)", "url": "https://www.vatican.va/content/paul-vi/es/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html" }
+    ]
+  },
+  {
+    "id": "clausura-vaticano-ii-y-reforma-liturgica",
+    "era": "contemporanea",
+    "year": 1965,
+    "date": "12-08",
+    "yearEnd": 1969,
+    "title": "Clausura del Concilio Vaticano II y reforma litúrgica de 1969",
+    "summary": "El 8 de diciembre de 1965 san Pablo VI clausura el Concilio Vaticano II tras aprobar dieciséis documentos, entre ellos Sacrosanctum Concilium, Lumen gentium, Dei Verbum y Gaudium et spes. Aplicando la renovación litúrgica conciliar, el 3 de abril de 1969 promulga el Misal Romano revisado con leccionario bíblico ampliado y uso de lenguas vernáculas.",
+    "tags": ["concilio", "magisterio", "liturgia", "teologia"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "council", "ref": "vaticano-ii" },
+      { "kind": "church-doc", "ref": "sacrosanctum-concilium" },
+      { "kind": "church-doc", "ref": "lumen-gentium" },
+      { "kind": "church-doc", "ref": "dei-verbum" },
+      { "kind": "church-doc", "ref": "gaudium-et-spes" },
+      { "kind": "church-doc", "ref": "desiderio-desideravi" }
+    ],
+    "sources": [
+      { "label": "Documentos del Concilio Vaticano II (1963-1965)", "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/index_sp.htm" },
+      { "label": "San Pablo VI, Constitución apostólica Missale Romanum (3 de abril de 1969)", "url": "https://www.vatican.va/content/paul-vi/es/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html" }
+    ]
+  },
+  {
+    "id": "magisterio-social-y-familiar-pablo-vi",
+    "era": "contemporanea",
+    "year": 1967,
+    "date": "03-26",
+    "yearEnd": 1968,
+    "title": "Encíclicas Populorum progressio y Humanae vitae de san Pablo VI",
+    "summary": "El 26 de marzo de 1967 san Pablo VI publica Populorum progressio, enseñando que el desarrollo auténtico es integral y constituye el nuevo nombre de la paz entre los pueblos. Un año después, el 25 de julio de 1968, promulga Humanae vitae reafirmando la inseparabilidad entre el amor conyugal y la apertura responsable a la vida humana.",
+    "tags": ["doctrina-social", "magisterio", "teologia", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "populorum-progressio" },
+      { "kind": "church-doc", "ref": "humanae-vitae" },
+      { "kind": "church-doc", "ref": "caritas-in-veritate" },
+      { "kind": "saint", "ref": "pablo-vi" }
+    ],
+    "sources": [
+      { "label": "San Pablo VI, Encíclica Populorum progressio (26 de marzo de 1967)", "url": "https://www.vatican.va/content/paul-vi/es/encyclicals/documents/hf_p-vi_enc_26031967_populorum.html" },
+      { "label": "San Pablo VI, Encíclica Humanae vitae (25 de julio de 1968)", "url": "https://www.vatican.va/content/paul-vi/es/encyclicals/documents/hf_p-vi_enc_25071968_humanae-vitae.html" }
+    ]
+  },
+  {
+    "id": "conferencia-celam-medellin-1968",
+    "era": "contemporanea",
+    "year": 1968,
+    "date": "08-24",
+    "title": "II Conferencia General del CELAM en Medellín",
+    "summary": "Inaugurada por san Pablo VI en Bogotá durante el primer viaje de un papa a América Latina, la II Conferencia General del Episcopado Latinoamericano se inaugura el 24 de agosto y sesiona en Medellín del 26 de agosto al 6 de septiembre de 1968. Sus documentos aplican el Concilio Vaticano II al continente, denuncian las injusticias estructurales e impulsan la opción preferencial por los pobres y la pastoral de comunidades.",
+    "tags": ["america-latina", "doctrina-social", "concilio"],
+    "countries": ["co", "br", "mx"],
+    "links": [
+      { "kind": "church-doc", "ref": "repositorio-celam" },
+      { "kind": "history", "ref": "fundacion-del-celam-1955" },
+      { "kind": "history", "ref": "juan-pablo-ii-mexico-y-puebla-1979" }
+    ],
+    "sources": [
+      { "label": "CELAM, Documentos finales de Medellín (1968)" }
+    ]
+  },
+  {
+    "id": "evangelii-nuntiandi-1975",
+    "era": "contemporanea",
+    "year": 1975,
+    "date": "12-08",
+    "title": "Exhortación apostólica Evangelii nuntiandi de san Pablo VI",
+    "summary": "Al cumplirse diez años de la clausura del Concilio Vaticano II, el 8 de diciembre de 1975 san Pablo VI publica la exhortación apostólica Evangelii nuntiandi como fruto del Sínodo de 1974. Afirma que evangelizar constituye la dicha y vocación propia de la Iglesia y valora la piedad popular latinoamericana y mundial como expresión legítima de fe inculturada.",
+    "tags": ["mision", "magisterio", "cultura"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "evangelii-nuntiandi" },
+      { "kind": "church-doc", "ref": "evangelii-gaudium" },
+      { "kind": "saint", "ref": "pablo-vi" }
+    ],
+    "sources": [
+      { "label": "San Pablo VI, Exhortación apostólica Evangelii nuntiandi (8 de diciembre de 1975)", "url": "https://www.vatican.va/content/paul-vi/es/apost_exhortations/documents/hf_p-vi_exh_19751208_evangelii-nuntiandi.html" }
+    ]
+  },
+  {
+    "id": "nueva-basilica-guadalupe-1976",
+    "era": "contemporanea",
+    "year": 1976,
+    "date": "10-12",
+    "title": "Dedicación de la nueva Basílica de Guadalupe en el Tepeyac",
+    "summary": "Ante el grave hundimiento estructural de la antigua basílica del siglo dieciocho, se erige en el Tepeyac un nuevo santuario de planta circular diseñado por Pedro Ramírez Vázquez y un equipo de arquitectos en el que participó el monje benedictino fray Gabriel Chávez de la Mora. El 12 de octubre de 1976 se dedica solemnemente la nueva Basílica de Santa María de Guadalupe con el traslado procesional de la tilma sagrada.",
+    "tags": ["mariano", "mexico", "liturgia", "cultura"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "shrine", "ref": "basilica-de-guadalupe" },
+      { "kind": "history", "ref": "coronacion-guadalupe-1895" },
+      { "kind": "history", "ref": "canonizacion-juan-diego-mexico-2002" }
+    ],
+    "sources": [
+      { "label": "Insigne y Nacional Basílica de Guadalupe, reseña histórica oficial" },
+      { "label": "Conferencia del Episcopado Mexicano, Documentos colectivos" }
+    ]
+  },
+  {
+    "id": "eleccion-de-san-juan-pablo-ii-1978",
+    "era": "contemporanea",
+    "year": 1978,
+    "date": "10-16",
+    "title": "Breve pontificado de Juan Pablo I y elección de san Juan Pablo II",
+    "summary": "En el llamado año de los tres papas, tras fallecer san Pablo VI en agosto y el beato Juan Pablo I el 28 de septiembre después de solo treinta y tres días de ministerio, los cardenales eligen el 16 de octubre de 1978 al arzobispo de Cracovia Karol Wojtyła. Como Juan Pablo II, fue el primer papa no italiano en más de cuatro siglos y recorrió el mundo con su encíclica programática Redemptor hominis.",
+    "tags": ["papado", "santos"],
+    "countries": ["va", "pl"],
+    "links": [
+      { "kind": "saint", "ref": "juan-pablo-ii" },
+      { "kind": "church-doc", "ref": "redemptor-hominis" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Encíclica Redemptor hominis (4 de marzo de 1979)", "url": "https://www.vatican.va/content/john-paul-ii/es/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html" }
+    ]
+  },
+  {
+    "id": "juan-pablo-ii-mexico-y-puebla-1979",
+    "era": "contemporanea",
+    "year": 1979,
+    "date": "01-27",
+    "title": "Primer viaje de Juan Pablo II a México y III Conferencia de Puebla",
+    "summary": "En su primer viaje apostólico fuera de Italia, san Juan Pablo II visita México del 26 de enero al 1 de febrero de 1979 ante multitudes que desbordaron las calles pese a la ausencia de relaciones diplomáticas. El 27 de enero preside la misa de apertura en la Basílica de Guadalupe y el 28 pronuncia en Puebla el discurso inaugural de la III Conferencia General del Episcopado Latinoamericano, que sesionó hasta el 13 de febrero y profundizó en la comunión, la evangelización de la cultura y la opción preferencial por los pobres.",
+    "tags": ["mexico", "america-latina", "papado", "mariano"],
+    "countries": ["mx", "va"],
+    "links": [
+      { "kind": "saint", "ref": "juan-pablo-ii" },
+      { "kind": "church-doc", "ref": "repositorio-celam" },
+      { "kind": "church-doc", "ref": "documentos-colectivos-cem" },
+      { "kind": "history", "ref": "relaciones-mexico-santa-sede-1992" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Discurso inaugural de la III Conferencia de Puebla (28 de enero de 1979)", "url": "https://www.vatican.va/content/john-paul-ii/es/speeches/1979/january/documents/hf_jp-ii_spe_19790128_messico-puebla-episc-latam.html" }
+    ]
+  },
+  {
+    "id": "martirio-oscar-romero-1980",
+    "era": "contemporanea",
+    "year": 1980,
+    "date": "03-24",
+    "title": "Martirio de san Óscar Arnulfo Romero en San Salvador",
+    "summary": "El 24 de marzo de 1980, mientras celebraba la Eucaristía en la capilla del hospital de la Divina Providencia en San Salvador, el arzobispo san Óscar Arnulfo Romero es asesinado de un disparo ante el altar. Pastor incansable en medio de la violencia política, había denunciado la represión contra campesinos, catequistas y sacerdotes y llamado a la reconciliación fundada en la justicia evangélica.",
+    "tags": ["martirio", "america-latina", "doctrina-social", "santos"],
+    "countries": ["sv"],
+    "links": [
+      { "kind": "saint", "ref": "oscar-romero" },
+      { "kind": "history", "ref": "canonizacion-oscar-romero-y-pablo-vi-2018" }
+    ],
+    "sources": [
+      { "label": "Francisco, Homilía de canonización de san Óscar Romero y san Pablo VI (14 de octubre de 2018)", "url": "https://www.vatican.va/content/francesco/es/homilies/2018/documents/papa-francesco_20181014_omelia-canonizzazione.html" }
+    ]
+  },
+  {
+    "id": "codigo-derecho-canonico-1983",
+    "era": "contemporanea",
+    "year": 1983,
+    "date": "01-25",
+    "title": "Promulgación del Código de Derecho Canónico de 1983",
+    "summary": "El 25 de enero de 1983, mediante la constitución apostólica Sacrae disciplinae leges, san Juan Pablo II promulga el nuevo Código de Derecho Canónico para la Iglesia latina, culminando la revisión pedida por san Juan XXIII. El texto traduce a lenguaje jurídico la eclesiología conciliar de comunión, los derechos de los fieles laicos y la corresponsabilidad sinodal y episcopal.",
+    "tags": ["magisterio", "papado", "concilio"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "sacrae-disciplinae-leges" },
+      { "kind": "history", "ref": "benedicto-xv-codigo-y-misiones-1917-1919" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Constitución apostólica Sacrae disciplinae leges (25 de enero de 1983)", "url": "https://www.vatican.va/content/john-paul-ii/es/apost_constitutions/documents/hf_jp-ii_apc_25011983_sacrae-disciplinae-leges.html" }
+    ]
+  },
+  {
+    "id": "encuentro-de-asis-1986",
+    "era": "contemporanea",
+    "year": 1986,
+    "date": "10-27",
+    "title": "Jornada Mundial de Oración por la Paz en Asís",
+    "summary": "El 27 de octubre de 1986 san Juan Pablo II convoca en Asís, ciudad de san Francisco, a dirigentes de Iglesias cristianas y representantes de diversas religiones del mundo para ayunar y orar por la paz. Inspirado en el espíritu dialogante de Nostra aetate, el encuentro inauguró el llamado «espíritu de Asís», distinguido claramente de cualquier sincretismo al orar cada tradición fiel a su propia fe.",
+    "tags": ["ecumenismo", "papado", "doctrina-social"],
+    "countries": ["it", "va"],
+    "links": [
+      { "kind": "church-doc", "ref": "nostra-aetate" },
+      { "kind": "saint", "ref": "juan-pablo-ii" },
+      { "kind": "saint", "ref": "francisco-de-asis" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Discurso conclusivo de la Jornada de Asís (27 de octubre de 1986)", "url": "https://www.vatican.va/content/john-paul-ii/es/speeches/1986/october/documents/hf_jp-ii_spe_19861027_prayer-peace-assisi-final.html" }
+    ]
+  },
+  {
+    "id": "relaciones-mexico-santa-sede-1992",
+    "era": "contemporanea",
+    "year": 1992,
+    "date": "09-21",
+    "title": "Reforma constitucional y relaciones diplomáticas México-Santa Sede",
+    "summary": "Tras las reformas a los artículos 3, 24, 27 y 130 de la Constitución mexicana y la promulgación de la Ley de Asociaciones Religiosas y Culto Público de 1992 que devolvieron personalidad jurídica a las Iglesias, México y la Santa Sede formalizan relaciones diplomáticas plenas el 21 de septiembre de 1992. El acuerdo cerró más de un siglo de ruptura formal iniciada en el siglo diecinueve.",
+    "tags": ["iglesia-estado", "mexico"],
+    "countries": ["mx", "va"],
+    "links": [
+      { "kind": "history", "ref": "leyes-de-reforma-mexico" },
+      { "kind": "history", "ref": "constitucion-mexicana-1917" },
+      { "kind": "church-doc", "ref": "documentos-colectivos-cem" }
+    ],
+    "sources": [
+      { "label": "Comunicado conjunto México–Santa Sede (21 de septiembre de 1992)" },
+      { "label": "Conferencia del Episcopado Mexicano, Documentos colectivos" }
+    ]
+  },
+  {
+    "id": "catecismo-iglesia-catolica-1992",
+    "era": "contemporanea",
+    "year": 1992,
+    "date": "10-11",
+    "title": "Publicación del Catecismo de la Iglesia Católica",
+    "summary": "El 11 de octubre de 1992, trigésimo aniversario del inicio del Concilio Vaticano II, san Juan Pablo II promulga con la constitución Fidei depositum el Catecismo de la Iglesia Católica. Elaborado por una comisión presidida por el cardenal Joseph Ratzinger tras el Sínodo extraordinario de 1985, expone de modo orgánico el Credo, los sacramentos, la moral en Cristo y la oración cristiana.",
+    "tags": ["magisterio", "teologia", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "fidei-depositum" },
+      { "kind": "church-doc", "ref": "catechesi-tradendae" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Constitución apostólica Fidei depositum (11 de octubre de 1992)", "url": "https://www.vatican.va/content/john-paul-ii/es/apost_constitutions/documents/hf_jp-ii_apc_19921011_fidei-depositum.html" }
+    ]
+  },
+  {
+    "id": "conferencia-celam-santo-domingo-1992",
+    "era": "contemporanea",
+    "year": 1992,
+    "date": "10-12",
+    "title": "IV Conferencia General del CELAM en Santo Domingo",
+    "summary": "Al cumplirse quinientos años del inicio de la evangelización en América, del 12 al 28 de octubre de 1992 se celebra en Santo Domingo la IV Conferencia General del Episcopado Latinoamericano, inaugurada por san Juan Pablo II. Sus conclusiones se centran en la nueva evangelización, la promoción humana integral y la inculturación del Evangelio con especial atención a los pueblos indígenas y afroamericanos.",
+    "tags": ["america-latina", "mision", "cultura"],
+    "countries": ["do", "mx", "co", "pe"],
+    "links": [
+      { "kind": "church-doc", "ref": "repositorio-celam" },
+      { "kind": "history", "ref": "primera-misa-la-isabela" },
+      { "kind": "history", "ref": "conferencia-celam-aparecida-2007" }
+    ],
+    "sources": [
+      { "label": "CELAM, Documento conclusivo de Santo Domingo (1992)" },
+      { "label": "San Juan Pablo II, Discurso inaugural en Santo Domingo (12 de octubre de 1992)", "url": "https://www.vatican.va/content/john-paul-ii/es/speeches/1992/october/documents/hf_jp-ii_spe_19921012_iv-conferencia-latinoamerica.html" }
+    ]
+  },
+  {
+    "id": "ut-unum-sint-y-fides-et-ratio",
+    "era": "contemporanea",
+    "year": 1995,
+    "date": "05-25",
+    "yearEnd": 1998,
+    "title": "Encíclicas Ut unum sint y Fides et ratio de san Juan Pablo II",
+    "summary": "En la preparación hacia el tercer milenio, san Juan Pablo II publica el 25 de mayo de 1995 Ut unum sint, ratificando la irreversibilidad del camino ecuménico y abriendo un diálogo fraterno sobre el ejercicio del ministerio petrino. Tres años después, el 14 de septiembre de 1998, promulga Fides et ratio destacando que la fe y la razón son dos alas con las que el espíritu humano se eleva a la verdad.",
+    "tags": ["magisterio", "ecumenismo", "teologia", "cultura"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "ut-unum-sint" },
+      { "kind": "church-doc", "ref": "fides-et-ratio" },
+      { "kind": "history", "ref": "declaracion-justificacion-1999" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Encíclica Ut unum sint (25 de mayo de 1995)", "url": "https://www.vatican.va/content/john-paul-ii/es/encyclicals/documents/hf_jp-ii_enc_25051995_ut-unum-sint.html" },
+      { "label": "San Juan Pablo II, Encíclica Fides et ratio (14 de septiembre de 1998)", "url": "https://www.vatican.va/content/john-paul-ii/es/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html" }
+    ]
+  },
+  {
+    "id": "declaracion-justificacion-1999",
+    "era": "contemporanea",
+    "year": 1999,
+    "date": "10-31",
+    "title": "Declaración conjunta sobre la doctrina de la justificación",
+    "summary": "El 31 de octubre de 1999 en Augsburgo, el Consejo Pontificio para la Promoción de la Unidad de los Cristianos y la Federación Luterana Mundial firman la Declaración conjunta sobre la doctrina de la justificación. Ambos reconocen un consenso en las verdades básicas de la salvación por gracia mediante la fe en Cristo, superando las condenas mutuas del siglo dieciséis, acuerdo al que luego se adhirieron metodistas, anglicanos y reformados.",
+    "tags": ["ecumenismo", "teologia", "reforma"],
+    "countries": ["de", "va"],
+    "links": [
+      { "kind": "history", "ref": "tesis-de-lutero-1517" },
+      { "kind": "history", "ref": "ut-unum-sint-y-fides-et-ratio" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Ángelus del 31 de octubre de 1999 (firma de la Declaración conjunta sobre la justificación en Augsburgo)", "url": "https://www.vatican.va/content/john-paul-ii/es/angelus/1999/documents/hf_jp-ii_ang_31101999.html" }
+    ]
+  },
+  {
+    "id": "canonizacion-martires-mexicanos-2000",
+    "era": "contemporanea",
+    "year": 2000,
+    "date": "05-21",
+    "title": "Gran Jubileo del Año 2000 y canonización de los veinticinco mártires mexicanos",
+    "summary": "Durante el Gran Jubileo del Año 2000 convocado por san Juan Pablo II bajo el signo de la purificación de la memoria y la nueva evangelización, el 21 de mayo de 2000 son canonizados en Roma san Cristóbal Magallanes y veinticuatro compañeros mártires de la persecución religiosa mexicana. Veintidós sacerdotes diocesanos y tres laicos recibieron el reconocimiento universal de su martirio en el corazón del Año Santo.",
+    "tags": ["santos", "martirio", "mexico", "papado"],
+    "countries": ["mx", "va"],
+    "links": [
+      { "kind": "saint", "ref": "cristobal-magallanes-y-companeros" },
+      { "kind": "saint", "ref": "toribio-romo-gonzalez" },
+      { "kind": "church-doc", "ref": "novo-millennio-ineunte" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Homilía de canonización (21 de mayo de 2000)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2000/documents/hf_jp-ii_hom_20000521_canonizations.html" }
+    ]
+  },
+  {
+    "id": "canonizacion-juan-diego-mexico-2002",
+    "era": "contemporanea",
+    "year": 2002,
+    "date": "07-31",
+    "title": "Canonización de san Juan Diego en la Basílica de Guadalupe",
+    "summary": "En su quinta visita apostólica a México, el 31 de julio de 2002 san Juan Pablo II preside en la Basílica de Guadalupe la canonización de san Juan Diego Cuauhtlatoatzin, vidente del Tepeyac y primer santo indígena de América. Al día siguiente beatificó en el mismo santuario a los mártires zapotecos de San Francisco Cajonos, Juan Bautista y Jacinto de los Ángeles.",
+    "tags": ["santos", "mariano", "mexico", "america-latina"],
+    "countries": ["mx", "va"],
+    "links": [
+      { "kind": "saint", "ref": "juan-diego" },
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "shrine", "ref": "basilica-de-guadalupe" },
+      { "kind": "history", "ref": "apariciones-guadalupe-1531" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Homilía de canonización de san Juan Diego (31 de julio de 2002)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html" }
+    ]
+  },
+  {
+    "id": "benedicto-xvi-eleccion-y-enciclicas-2005",
+    "era": "contemporanea",
+    "year": 2005,
+    "date": "04-19",
+    "title": "Elección del papa Benedicto XVI y su trilogía teológica",
+    "summary": "Tras la muerte de san Juan Pablo II el 2 de abril de 2005, el cónclave elige el 19 de abril al cardenal Joseph Ratzinger, quien adopta el nombre de Benedicto XVI y se presenta como humilde trabajador de la viña del Señor. Su magisterio destacó por la profundidad teológica de sus encíclicas Deus caritas est, Spe salvi y Caritas in veritate, así como por su defensa de la armonía entre fe, razón y caridad.",
+    "tags": ["papado", "magisterio", "teologia"],
+    "countries": ["va", "de"],
+    "links": [
+      { "kind": "church-doc", "ref": "deus-caritas-est" },
+      { "kind": "church-doc", "ref": "spe-salvi" },
+      { "kind": "church-doc", "ref": "caritas-in-veritate" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Encíclica Deus caritas est (25 de diciembre de 2005)", "url": "https://www.vatican.va/content/benedict-xvi/es/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html" }
+    ]
+  },
+  {
+    "id": "conferencia-celam-aparecida-2007",
+    "era": "contemporanea",
+    "year": 2007,
+    "date": "05-13",
+    "title": "V Conferencia General del Episcopado Latinoamericano en Aparecida",
+    "summary": "Del 13 al 31 de mayo de 2007 se reúne en el santuario mariano de Aparecida en Brasil la V Conferencia General del CELAM, inaugurada por Benedicto XVI con un discurso que recordó que ser cristiano comienza por el encuentro personal con Cristo vivo. Su documento final propuso la Misión Continental para pasar de una pastoral de mera conservación a una Iglesia decididamente misionera.",
+    "tags": ["america-latina", "mision", "mariano", "mexico"],
+    "countries": ["br", "ar", "mx", "va"],
+    "links": [
+      { "kind": "church-doc", "ref": "repositorio-celam" },
+      { "kind": "church-doc", "ref": "ecclesia-in-america" },
+      { "kind": "shrine", "ref": "santuario-nacional-aparecida" },
+      { "kind": "history", "ref": "conferencia-celam-santo-domingo-1992" }
+    ],
+    "sources": [
+      { "label": "CELAM, Documento conclusivo de Aparecida (2007)" },
+      { "label": "Benedicto XVI, Discurso inaugural en Aparecida (13 de mayo de 2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/speeches/2007/may/documents/hf_ben-xvi_spe_20070513_conference-aparecida.html" }
+    ]
+  },
+  {
+    "id": "benedicto-xvi-visita-mexico-2012",
+    "era": "contemporanea",
+    "year": 2012,
+    "date": "03-23",
+    "title": "Visita apostólica de Benedicto XVI a Guanajuato, México",
+    "summary": "Del 23 al 26 de marzo de 2012 el papa Benedicto XVI realiza su viaje apostólico a México visitando León y la ciudad de Guanajuato. En la misa multitudinaria del Parque Bicentenario al pie del cerro del Cubilete, bajo el santuario de Cristo Rey, alentó a los católicos mexicanos a vencer el mal con el bien y a ser constructores de paz y justicia frente al sufrimiento causado por la violencia.",
+    "tags": ["mexico", "papado", "doctrina-social"],
+    "countries": ["mx", "va"],
+    "links": [
+      { "kind": "church-doc", "ref": "documentos-colectivos-cem" },
+      { "kind": "shrine", "ref": "cristo-rey-del-cubilete" },
+      { "kind": "history", "ref": "francisco-en-la-habana-y-mexico-2016" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Homilía en el Parque Bicentenario de León, Guanajuato (25 de marzo de 2012)", "url": "https://www.vatican.va/content/benedict-xvi/es/homilies/2012/documents/hf_ben-xvi_hom_20120325_leon.html" }
+    ]
+  },
+  {
+    "id": "renuncia-benedicto-xvi-y-eleccion-francisco-2013",
+    "era": "contemporanea",
+    "year": 2013,
+    "date": "03-13",
+    "title": "Renuncia de Benedicto XVI y elección del papa Francisco",
+    "summary": "El 11 de febrero de 2013 Benedicto XVI anuncia su renuncia libre al ministerio petrino a partir del 28 de febrero, la primera desde Celestino V en 1294, abriendo un período inédito de oración y retiro. El 13 de marzo siguiente el cónclave elige al cardenal argentino Jorge Mario Bergoglio, quien toma el nombre de Francisco y propone una Iglesia misionera «en salida» cercana a los pobres y a la creación en Evangelii gaudium y Laudato si'.",
+    "tags": ["papado", "america-latina", "magisterio", "mision"],
+    "countries": ["va", "ar", "de"],
+    "links": [
+      { "kind": "church-doc", "ref": "evangelii-gaudium" },
+      { "kind": "church-doc", "ref": "laudato-si" },
+      { "kind": "history", "ref": "fallecimiento-benedicto-xvi-2022" },
+      { "kind": "history", "ref": "jubileo-misericordia-y-sanchez-del-rio-2016" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Declaración de renuncia (11 de febrero de 2013)", "url": "https://www.vatican.va/content/benedict-xvi/es/speeches/2013/february/documents/hf_ben-xvi_spe_20130211_declaratio.html" },
+      { "label": "Francisco, Exhortación apostólica Evangelii gaudium (24 de noviembre de 2013)", "url": "https://www.vatican.va/content/francesco/es/apost_exhortations/documents/papa-francesco_esortazione-ap_20131124_evangelii-gaudium.html" }
+    ]
+  },
+  {
+    "id": "jubileo-misericordia-y-sanchez-del-rio-2016",
+    "era": "contemporanea",
+    "year": 2015,
+    "date": "12-08",
+    "yearEnd": 2016,
+    "title": "Jubileo de la Misericordia y canonización de san José Sánchez del Río",
+    "summary": "Convocado con la bula Misericordiae vultus, el Jubileo Extraordinario de la Misericordia se celebra del 8 de diciembre de 2015 al 20 de noviembre de 2016 poniendo en el centro la reconciliación y las obras de misericordia. Durante ese Año Santo, el 16 de octubre de 2016 el papa Francisco canoniza en Roma al joven mártir michoacano san José Luis Sánchez del Río junto al cura argentino san José Gabriel del Rosario Brochero.",
+    "tags": ["papado", "liturgia", "santos", "martirio", "mexico"],
+    "countries": ["va", "mx", "ar"],
+    "links": [
+      { "kind": "church-doc", "ref": "misericordia-et-misera" },
+      { "kind": "saint", "ref": "faustina-kowalska" },
+      { "kind": "shrine", "ref": "santuario-divina-misericordia-cracovia" },
+      { "kind": "saint", "ref": "jose-sanchez-del-rio" },
+      { "kind": "history", "ref": "martires-cristeros-1928" }
+    ],
+    "sources": [
+      { "label": "Francisco, Bula Misericordiae vultus (11 de abril de 2015)", "url": "https://www.vatican.va/content/francesco/es/bulls/documents/papa-francesco_bolla_20150411_misericordiae-vultus.html" },
+      { "label": "Francisco, Homilía de canonización (16 de octubre de 2016)", "url": "https://www.vatican.va/content/francesco/es/homilies/2016/documents/papa-francesco_20161016_omelia-canonizzazione.html" }
+    ]
+  },
+  {
+    "id": "francisco-en-la-habana-y-mexico-2016",
+    "era": "contemporanea",
+    "year": 2016,
+    "date": "02-12",
+    "title": "Encuentro en La Habana y viaje apostólico de Francisco a México",
+    "summary": "El 12 de febrero de 2016 en el aeropuerto de La Habana, el papa Francisco y el patriarca Cirilo de Moscú mantienen el primer encuentro entre un obispo de Roma y un patriarca ortodoxo ruso, firmando una declaración común por la paz y la protección de los cristianos perseguidos. Inmediatamente después, hasta el 17 de febrero, Francisco peregrina a la Basílica de Guadalupe y visita Ecatepec, San Cristóbal de las Casas, Morelia y Ciudad Juárez.",
+    "tags": ["ecumenismo", "mexico", "papado", "mariano"],
+    "countries": ["cu", "mx", "ru", "va"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "shrine", "ref": "basilica-de-guadalupe" },
+      { "kind": "shrine", "ref": "catedral-san-cristobal-de-las-casas" },
+      { "kind": "history", "ref": "benedicto-xvi-visita-mexico-2012" }
+    ],
+    "sources": [
+      { "label": "Declaración conjunta del papa Francisco y el patriarca Kiril (12 de febrero de 2016)", "url": "https://www.vatican.va/content/francesco/es/speeches/2016/february/documents/papa-francesco_20160212_dichiarazione-comune-kirill.html" },
+      { "label": "Francisco, Viaje apostólico a México (12-17 de febrero de 2016)", "url": "https://www.vatican.va/content/francesco/es/travels/2016/outside/documents/papa-francesco-messico-2016.html" }
+    ]
+  },
+  {
+    "id": "canonizacion-oscar-romero-y-pablo-vi-2018",
+    "era": "contemporanea",
+    "year": 2018,
+    "date": "10-14",
+    "title": "Canonización de san Pablo VI y san Óscar Arnulfo Romero",
+    "summary": "Durante el Sínodo sobre los jóvenes, el 14 de octubre de 2018 el papa Francisco canoniza conjuntamente al papa san Pablo VI, timonel de la etapa final del Vaticano II, y al arzobispo mártir salvadoreño san Óscar Romero, entre otros santos. La celebración unió el magisterio universal del concilio con el testimonio martirial de la Iglesia en América Latina.",
+    "tags": ["santos", "papado", "america-latina", "martirio"],
+    "countries": ["va", "sv", "it"],
+    "links": [
+      { "kind": "saint", "ref": "oscar-romero" },
+      { "kind": "saint", "ref": "pablo-vi" },
+      { "kind": "history", "ref": "martirio-oscar-romero-1980" }
+    ],
+    "sources": [
+      { "label": "Francisco, Homilía de canonización de Pablo VI y Óscar Romero (14 de octubre de 2018)", "url": "https://www.vatican.va/content/francesco/es/homilies/2018/documents/papa-francesco_20181014_omelia-canonizzazione.html" }
+    ]
+  },
+  {
+    "id": "fratelli-tutti-2020",
+    "era": "contemporanea",
+    "year": 2020,
+    "date": "10-03",
+    "title": "Encíclica Fratelli tutti sobre la fraternidad universal",
+    "summary": "Firmada en Asís el 3 de octubre de 2020 ante la tumba de san Francisco en el contexto de la pandemia global, la encíclica Fratelli tutti llama a superar la indiferencia y los conflictos construyendo una cultura del encuentro. Partiendo de la parábola del buen samaritano, el texto propone la amistad social, la dignidad de los migrantes y el rechazo de la guerra como caminos de fraternidad.",
+    "tags": ["doctrina-social", "magisterio", "papado"],
+    "countries": ["va", "it"],
+    "links": [
+      { "kind": "church-doc", "ref": "fratelli-tutti" },
+      { "kind": "bible", "ref": "Lc 10,25-37", "label": "Parábola del buen samaritano" }
+    ],
+    "sources": [
+      { "label": "Francisco, Encíclica Fratelli tutti (3 de octubre de 2020)", "url": "https://www.vatican.va/content/francesco/es/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html" }
+    ]
+  },
+  {
+    "id": "ireneo-doctor-de-la-iglesia",
+    "era": "contemporanea",
+    "year": 2022,
+    "date": "01-21",
+    "title": "San Ireneo de Lyon proclamado Doctor de la Iglesia",
+    "summary": "El 21 de enero de 2022 el papa Francisco declara a san Ireneo de Lyon Doctor de la Iglesia con el título de Doctor Unitatis, trigésimo séptimo en recibir esta distinción. Al recordar al obispo del siglo segundo formado en Asia Menor y pastor en la Galia, la Iglesia subraya su papel como puente teológico y espiritual entre el cristianismo oriental y el occidental.",
+    "tags": ["patristica", "ecumenismo", "teologia", "santos"],
+    "countries": ["va", "fr", "tr"],
+    "links": [
+      { "kind": "saint", "ref": "ireneo-de-lyon" },
+      { "kind": "father", "ref": "ireneo-de-lyon" },
+      { "kind": "history", "ref": "ireneo-de-lyon-contra-herejias" }
+    ],
+    "sources": [
+      { "label": "Francisco, Decreto de proclamación de san Ireneo como Doctor de la Iglesia (21 de enero de 2022)", "url": "https://www.vatican.va/content/francesco/es/events/event.dir.html/content/vaticanevents/es/2022/1/21/decreto-santireneo.html" }
+    ]
+  },
+  {
+    "id": "fallecimiento-benedicto-xvi-2022",
+    "era": "contemporanea",
+    "year": 2022,
+    "date": "12-31",
+    "title": "Fallecimiento del papa emérito Benedicto XVI",
+    "summary": "El 31 de diciembre de 2022 muere a los noventa y cinco años en el monasterio Mater Ecclesiae del Vaticano el papa emérito Benedicto XVI, tras casi diez años de retiro dedicado al estudio y a la oración por la Iglesia. El 5 de enero de 2023 el papa Francisco presidió sus exequias en la plaza de San Pedro ante miles de fieles y obispos llegados de todo el mundo.",
+    "tags": ["papado", "teologia"],
+    "countries": ["va", "de"],
+    "links": [
+      { "kind": "history", "ref": "benedicto-xvi-eleccion-y-enciclicas-2005" },
+      { "kind": "history", "ref": "renuncia-benedicto-xvi-y-eleccion-francisco-2013" }
+    ],
+    "sources": [
+      { "label": "Francisco, Homilía en las exequias de Benedicto XVI (5 de enero de 2023)", "url": "https://www.vatican.va/content/francesco/es/homilies/2023/documents/20230105_omelia-esequie-benedetto-xvi.html" }
+    ]
+  },
+  {
+    "id": "sinodo-sinodalidad-y-dilexit-nos-2024",
+    "era": "contemporanea",
+    "year": 2024,
+    "date": "10-27",
+    "title": "Culminación del Sínodo sobre la Sinodalidad y encíclica Dilexit nos",
+    "summary": "Tras tres años de escucha diocesana, continental y dos sesiones generales en Roma desde 2021, la XVI Asamblea General Ordinaria del Sínodo de los Obispos concluye el 27 de octubre de 2024 promoviendo una Iglesia participativa y misionera. Tres días antes, el 24 de octubre de 2024, el papa Francisco publica su cuarta encíclica, Dilexit nos, sobre el amor humano y divino del Corazón de Jesucristo.",
+    "tags": ["concilio", "magisterio", "teologia", "papado"],
+    "countries": ["va"],
+    "links": [
+      { "kind": "church-doc", "ref": "dilexit-nos" },
+      { "kind": "history", "ref": "revelaciones-sagrado-corazon-paray-le-monial" }
+    ],
+    "sources": [
+      { "label": "Francisco, Encíclica Dilexit nos (24 de octubre de 2024)", "url": "https://www.vatican.va/content/francesco/es/encyclicals/documents/20241024-enciclica-dilexit-nos.html" },
+      { "label": "Secretaría General del Sínodo, Documento final de la XVI Asamblea (26 de octubre de 2024)", "url": "https://www.synod.va/es.html" }
+    ]
+  },
+  {
+    "id": "jubileo-2025-apertura-y-clausura",
+    "era": "contemporanea",
+    "year": 2024,
+    "date": "12-24",
+    "yearEnd": 2026,
+    "title": "Jubileo Ordinario de 2025 «Peregrinos de esperanza»",
+    "summary": "El 24 de diciembre de 2024 el papa Francisco abre la Puerta Santa de la basílica de San Pedro inaugurando el Jubileo Ordinario de 2025, seguido dos días después por una puerta santa extraordinaria en la cárcel de Rebibbia. Celebrado a lo largo de 2025 con peregrinos de todo el mundo, el Año Santo fue clausurado solemnemente por su sucesor León XIV en la Epifanía del 6 de enero de 2026.",
+    "tags": ["papado", "liturgia", "mision"],
+    "countries": ["va", "it"],
+    "links": [
+      { "kind": "history", "ref": "fallecimiento-francisco-y-eleccion-leon-xiv" }
+    ],
+    "sources": [
+      { "label": "Francisco, Bula Spes non confundit (9 de mayo de 2024)", "url": "https://www.vatican.va/content/francesco/es/bulls/documents/20240509_spes-non-confundit_bolla-giubileo2025.html" },
+      { "label": "Dicasterio para la Evangelización, Jubileo 2025", "url": "https://www.iubilaeum2025.va/es.html" }
+    ]
+  },
+  {
+    "id": "fallecimiento-francisco-y-eleccion-leon-xiv",
+    "era": "contemporanea",
+    "year": 2025,
+    "date": "05-08",
+    "title": "Fallecimiento del papa Francisco y elección de León XIV",
+    "summary": "El Lunes de Pascua del 21 de abril de 2025 fallece en la Casa Santa Marta el papa Francisco tras doce años de pontificado marcados por la cercanía pastoral a los pobres y a las periferias. En el cónclave reunido poco después, el 8 de mayo de 2025 los cardenales eligen obispo de Roma al cardenal Robert Francis Prevost, agustino con larga trayectoria misionera y episcopal en el Perú, quien asume el nombre de León XIV.",
+    "tags": ["papado", "america-latina", "mision"],
+    "countries": ["va", "us", "pe", "ar"],
+    "links": [
+      { "kind": "church-doc", "ref": "dilexi-te" },
+      { "kind": "history", "ref": "renuncia-benedicto-xvi-y-eleccion-francisco-2013" },
+      { "kind": "history", "ref": "jubileo-2025-apertura-y-clausura" }
+    ],
+    "sources": [
+      { "label": "Santa Sede, Boletín de la elección del Santo Padre León XIV (8 de mayo de 2025)", "url": "https://www.vatican.va/content/leo-xiv/es.html" }
+    ]
+  },
+  {
+    "id": "dilexi-te-y-newman-doctor-2025",
+    "era": "contemporanea",
+    "year": 2025,
+    "date": "11-01",
+    "title": "Exhortación Dilexi te y proclamación de san John Henry Newman como Doctor",
+    "summary": "El 4 de octubre de 2025 León XIV firma Dilexi te sobre el amor hacia los pobres, recogiendo y completando el proyecto pastoral iniciado por el papa Francisco. Semanas después, el 1 de noviembre de 2025 en la plaza de San Pedro, proclama a san John Henry Newman trigésimo octavo Doctor de la Iglesia y copatrono de la misión educativa católica junto a santo Tomás de Aquino.",
+    "tags": ["magisterio", "teologia", "doctrina-social", "santos"],
+    "countries": ["va", "gb"],
+    "links": [
+      { "kind": "church-doc", "ref": "dilexi-te" },
+      { "kind": "saint", "ref": "john-henry-newman" },
+      { "kind": "father", "ref": "john-henry-newman" },
+      { "kind": "history", "ref": "movimiento-oxford-conversion-newman" }
+    ],
+    "sources": [
+      { "label": "León XIV, Exhortación apostólica Dilexi te (4 de octubre de 2025)", "url": "https://www.vatican.va/content/leo-xiv/es/apost_exhortations/documents/20251004-dilexi-te.html" },
+      { "label": "León XIV, Homilía en el Jubileo del Mundo Educativo (1 de noviembre de 2025)", "url": "https://www.vatican.va/content/leo-xiv/es/homilies/2025.html" }
+    ]
+  },
+  {
+    "id": "in-unitate-fidei-y-magnifica-humanitas",
+    "era": "contemporanea",
+    "year": 2025,
+    "date": "11-23",
+    "yearEnd": 2026,
+    "title": "Carta apostólica In unitate fidei y encíclica Magnifica humanitas de León XIV",
+    "summary": "El 23 de noviembre de 2025, en los mil setecientos años del primer Concilio de Nicea, León XIV publica la carta apostólica In unitate fidei subrayando el Credo niceno como vínculo de unidad cristiana. El 15 de mayo de 2026 promulga su primera encíclica, Magnifica humanitas, discerniendo el impacto de la inteligencia artificial a la luz de la doctrina social en el ciento treinta y cinco aniversario de Rerum novarum.",
+    "tags": ["magisterio", "doctrina-social", "ecumenismo", "papado"],
+    "countries": ["va", "tr"],
+    "links": [
+      { "kind": "church-doc", "ref": "in-unitate-fidei" },
+      { "kind": "church-doc", "ref": "magnifica-humanitas" },
+      { "kind": "church-doc", "ref": "antiqua-et-nova" },
+      { "kind": "council", "ref": "nicea-i" },
+      { "kind": "history", "ref": "concilio-de-nicea-i" },
+      { "kind": "history", "ref": "rerum-novarum-1891" }
+    ],
+    "sources": [
+      { "label": "León XIV, Carta apostólica In unitate fidei (23 de noviembre de 2025)", "url": "https://www.vatican.va/content/leo-xiv/es/apost_letters/documents/20251123-in-unitate-fidei.html" },
+      { "label": "León XIV, Encíclica Magnifica humanitas (15 de mayo de 2026)", "url": "https://www.vatican.va/content/leo-xiv/es/encyclicals/documents/20260515-magnifica-humanitas.html" }
+    ]
+  }
+]

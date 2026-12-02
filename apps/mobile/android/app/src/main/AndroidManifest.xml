@@ -68,6 +68,9 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Santuarios «Cerca de mí»: solo se pide al pulsar el botón; la ubicación no sale del dispositivo. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Android 13+: permiso en ejecución para avisos (versículo, oración, rutinas, liturgia). Lo declara también el plugin. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Notificaciones locales (el plugin añade POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED y WAKE_LOCK).

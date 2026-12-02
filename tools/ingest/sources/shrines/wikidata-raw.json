@@ -1,0 +1,4217 @@
+{
+  "retrievedAt": "2026-12-02T19:58:25.765Z",
+  "byQid": {
+    "Q1050600": {
+      "qid": "Q1050600",
+      "lat": -34.907,
+      "lon": -56.20411,
+      "countries": [
+        "uy"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Montevideo",
+      "website": "http://www.icm.org.uy",
+      "image": {
+        "file": "Catedral de Montevideo 02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Montevideo_02.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Catedral_de_Montevideo_02.jpg/500px-Catedral_de_Montevideo_02.jpg",
+        "artist": "Nicolas Barriola",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q1050668": {
+      "qid": "Q1050668",
+      "lat": -23.55125,
+      "lon": -46.63437,
+      "countries": [
+        "br"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_S%C3%A3o_Paulo",
+      "website": "http://www.catedraldase.org.br/site/",
+      "image": {
+        "file": "Catedral da Sé 13.Nov.2022.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_13.Nov.2022.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Catedral_da_S%C3%A9_13.Nov.2022.jpg/500px-Catedral_da_S%C3%A9_13.Nov.2022.jpg",
+        "artist": "Geovana li malike",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q105847435": {
+      "qid": "Q105847435",
+      "lat": 20.38105,
+      "lon": -104.82191,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "Basilica de Nuestra Senora de Talpa.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_de_Nuestra_Senora_de_Talpa.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Basilica_de_Nuestra_Senora_de_Talpa.JPG/500px-Basilica_de_Nuestra_Senora_de_Talpa.JPG",
+        "artist": "Jrobertiko",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q105946094": {
+      "qid": "Q105946094",
+      "lat": 19.0512,
+      "lon": -98.19695,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_Conventual_de_Santa_M%C3%B3nica",
+      "image": {
+        "file": "Templo Conventual de Santa Mónica, Puebla.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_Conventual_de_Santa_M%C3%B3nica,_Puebla.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Templo_Conventual_de_Santa_M%C3%B3nica%2C_Puebla.jpg/500px-Templo_Conventual_de_Santa_M%C3%B3nica%2C_Puebla.jpg",
+        "artist": "CUTI1",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q10663658": {
+      "qid": "Q10663658",
+      "lat": 28.6358,
+      "lon": -106.0773,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_Chihuahua",
+      "website": "http://www.arquidiocesischihuahua.com.mx/",
+      "image": {
+        "file": "ChihuahuaCathFacade1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:ChihuahuaCathFacade1.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/ChihuahuaCathFacade1.jpg/500px-ChihuahuaCathFacade1.jpg",
+        "artist": "Lyricmac at English Wikipedia",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "Q107167690": {
+      "qid": "Q107167690",
+      "lat": -33.32292,
+      "lon": -60.23,
+      "countries": [
+        "ar"
+      ],
+      "image": {
+        "file": "Santuario Virgen del Rosario de San Nicolás.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_Virgen_del_Rosario_de_San_Nicol%C3%A1s.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Santuario_Virgen_del_Rosario_de_San_Nicol%C3%A1s.jpg/500px-Santuario_Virgen_del_Rosario_de_San_Nicol%C3%A1s.jpg",
+        "artist": "Fernando de Gorocica",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q109423296": {
+      "qid": "Q109423296",
+      "lat": 18.9327,
+      "lon": -99.4345,
+      "countries": [],
+      "wikipedia": "https://es.wikipedia.org/wiki/Se%C3%B1or_de_Chalma"
+    },
+    "Q1108897": {
+      "qid": "Q1108897",
+      "lat": 37.4025,
+      "lon": -5.98944,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_la_Macarena",
+      "website": "http://www.hermandaddelamacarena.es/la-basilica/",
+      "image": {
+        "file": "Entrada de la Macarena.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Entrada_de_la_Macarena.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Entrada_de_la_Macarena.JPG/500px-Entrada_de_la_Macarena.JPG",
+        "artist": "Pirado",
+        "license": "Public domain"
+      }
+    },
+    "Q111721586": {
+      "qid": "Q111721586",
+      "lat": 32.53531,
+      "lon": -117.04031,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_la_Virgen_de_Guadalupe",
+      "image": {
+        "file": "Catedral de Nuestra Señora de Guadalupe TIjuana BC.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Nuestra_Se%C3%B1ora_de_Guadalupe_TIjuana_BC.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Catedral_de_Nuestra_Se%C3%B1ora_de_Guadalupe_TIjuana_BC.jpg/500px-Catedral_de_Nuestra_Se%C3%B1ora_de_Guadalupe_TIjuana_BC.jpg",
+        "artist": "Juan.osunacastro",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q1123180": {
+      "qid": "Q1123180",
+      "lat": 39.85708,
+      "lon": -4.02389,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Toledo",
+      "website": "https://www.catedralprimada.es/",
+      "image": {
+        "file": "FP Toledo Cathedral 2025 - West façade.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:FP_Toledo_Cathedral_2025_-_West_fa%C3%A7ade.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/FP_Toledo_Cathedral_2025_-_West_fa%C3%A7ade.jpg/500px-FP_Toledo_Cathedral_2025_-_West_fa%C3%A7ade.jpg",
+        "artist": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q1125177": {
+      "qid": "Q1125177",
+      "lat": 42.1701,
+      "lon": 0.23481,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Torreciudad",
+      "website": "http://www.torreciudad.org/",
+      "image": {
+        "file": "Foto santuarium.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Foto_santuarium.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Foto_santuarium.jpg/500px-Foto_santuarium.jpg",
+        "artist": "Kareelvos",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q112738": {
+      "qid": "Q112738",
+      "lat": 42.59403,
+      "lon": -1.21583,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Castillo_de_Javier",
+      "image": {
+        "file": "Castillo de Javier Aircraft Turismo de Navarra.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Castillo_de_Javier_Aircraft_Turismo_de_Navarra.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Castillo_de_Javier_Aircraft_Turismo_de_Navarra.jpg/500px-Castillo_de_Javier_Aircraft_Turismo_de_Navarra.jpg",
+        "artist": "Aircraft",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q112867720": {
+      "qid": "Q112867720",
+      "lat": 20.67971,
+      "lon": -103.35116,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_San_Felipe_Neri",
+      "image": {
+        "file": "00281 templo de san felipe neri.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:00281_templo_de_san_felipe_neri.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/00281_templo_de_san_felipe_neri.jpg/500px-00281_templo_de_san_felipe_neri.jpg",
+        "artist": "Sergio Aguilar Meza",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q113799426": {
+      "qid": "Q113799426",
+      "lat": 20.68069,
+      "lon": -103.34742,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_San_Jos%C3%A9_de_Gracia",
+      "image": {
+        "file": "02059 templo de san josé de gracia.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:02059_templo_de_san_jos%C3%A9_de_gracia.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/02059_templo_de_san_jos%C3%A9_de_gracia.jpg/500px-02059_templo_de_san_jos%C3%A9_de_gracia.jpg",
+        "artist": "Sergio Aguilar Meza",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q11680163": {
+      "qid": "Q11680163",
+      "lat": 25.65778,
+      "lon": -100.31444,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Guadalupe_(Monterrey)",
+      "image": {
+        "file": "Basilica de Guadalupe Monterrey 17.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_de_Guadalupe_Monterrey_17.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Basilica_de_Guadalupe_Monterrey_17.jpg/500px-Basilica_de_Guadalupe_Monterrey_17.jpg",
+        "artist": "Valdez Lopez",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "Q117006958": {
+      "qid": "Q117006958",
+      "lat": 18.96549,
+      "lon": -99.59351,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Tenancingo",
+      "image": {
+        "file": "Cathedral Basilica of Saint Clement, Tenancingo, Mexico State, Mexico .jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_Saint_Clement,_Tenancingo,_Mexico_State,_Mexico_.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Cathedral_Basilica_of_Saint_Clement%2C_Tenancingo%2C_Mexico_State%2C_Mexico_.jpg/500px-Cathedral_Basilica_of_Saint_Clement%2C_Tenancingo%2C_Mexico_State%2C_Mexico_.jpg",
+        "artist": "Enrique López-Tamayo Biosca",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q117356098": {
+      "qid": "Q117356098",
+      "lat": 20.95236,
+      "lon": -97.40487,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "Catedral de Nuestra Señora de la Asunción Tuxpan ver.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_Tuxpan_ver.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_Tuxpan_ver.jpg/500px-Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_Tuxpan_ver.jpg",
+        "artist": "Jorge Peruyero",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q118469385": {
+      "qid": "Q118469385",
+      "lat": 16.73754,
+      "lon": -92.63774,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_San_Crist%C3%B3bal_de_Las_Casas",
+      "image": {
+        "file": "Catedral de San Cristóbal de las Casas 1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_San_Crist%C3%B3bal_de_las_Casas_1.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Catedral_de_San_Crist%C3%B3bal_de_las_Casas_1.jpg/500px-Catedral_de_San_Crist%C3%B3bal_de_las_Casas_1.jpg",
+        "artist": "GameOfLight",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q119522559": {
+      "qid": "Q119522559",
+      "lat": 25.54002,
+      "lon": -103.44959,
+      "countries": [
+        "mx"
+      ]
+    },
+    "Q121508594": {
+      "qid": "Q121508594",
+      "lat": 19.68194,
+      "lon": -98.87019,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Teotihuac%C3%A1n",
+      "image": {
+        "file": "Catedral del divino redentor San Juan teotihuacan.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_del_divino_redentor_San_Juan_teotihuacan.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Catedral_del_divino_redentor_San_Juan_teotihuacan.jpg/500px-Catedral_del_divino_redentor_San_Juan_teotihuacan.jpg",
+        "artist": "Bruss Edgars",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q122979557": {
+      "qid": "Q122979557",
+      "lat": 20.61509,
+      "lon": -103.40573,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_los_M%C3%A1rtires_de_Cristo_Rey",
+      "image": {
+        "file": "Santuario De Los Mártires Mexicanos GDL.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_De_Los_M%C3%A1rtires_Mexicanos_GDL.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Santuario_De_Los_M%C3%A1rtires_Mexicanos_GDL.jpg/500px-Santuario_De_Los_M%C3%A1rtires_Mexicanos_GDL.jpg",
+        "artist": "Elmerhomerochombo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q123560921": {
+      "qid": "Q123560921",
+      "lat": 21.15719,
+      "lon": -86.84256,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Canc%C3%BAn",
+      "website": "https://www.catedralcancun.org/"
+    },
+    "Q123604521": {
+      "qid": "Q123604521",
+      "lat": 16.33344,
+      "lon": -95.23094,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "OriginalChurchTehuantepec.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:OriginalChurchTehuantepec.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/OriginalChurchTehuantepec.jpg/500px-OriginalChurchTehuantepec.jpg",
+        "artist": "AlejandroLinaresGarcia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q123604936": {
+      "qid": "Q123604936",
+      "lat": 32.66331,
+      "lon": -115.48931,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Mexicali",
+      "image": {
+        "file": "Catedral de Mexicali 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Mexicali_01.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Catedral_de_Mexicali_01.jpg/500px-Catedral_de_Mexicali_01.jpg",
+        "artist": "ProtoplasmaKid",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q123720298": {
+      "qid": "Q123720298",
+      "lat": 24.85919,
+      "lon": -99.56781,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_San_Felipe_Ap%C3%B3stol_(Linares)",
+      "image": {
+        "file": "Linares - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Linares_-_panoramio.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Linares_-_panoramio.jpg/500px-Linares_-_panoramio.jpg",
+        "artist": "Tereso Hernández",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q123720579": {
+      "qid": "Q123720579",
+      "lat": 20.44594,
+      "lon": -97.32206,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "Catedral de Nuestra Señora de la Asuncion.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asuncion.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asuncion.jpg/500px-Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asuncion.jpg",
+        "artist": "AleejnadroPat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q12512": {
+      "qid": "Q12512",
+      "lat": 41.90222,
+      "lon": 12.45342,
+      "countries": [
+        "va"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_San_Pedro",
+      "website": "https://www.basilicasanpietro.va/",
+      "image": {
+        "file": "Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/500px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+        "artist": "Alvesgaspar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q1275971": {
+      "qid": "Q1275971",
+      "lat": 46.44983,
+      "lon": 4.12176,
+      "countries": [
+        "fr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Sagrado_Coraz%C3%B3n_(Paray-le-Monial)",
+      "website": "https://www.sacrecoeur-paray.org/",
+      "image": {
+        "file": "ParayLeMonialBasilique.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:ParayLeMonialBasilique.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/ParayLeMonialBasilique.jpg/500px-ParayLeMonialBasilique.jpg",
+        "artist": "DidierTais",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q1298819": {
+      "qid": "Q1298819",
+      "lat": 39.5675,
+      "lon": 2.64806,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Palma_de_Mallorca",
+      "website": "http://catedraldemallorca.org/",
+      "image": {
+        "file": "Kathedrale von Palma II.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_II.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Kathedrale_von_Palma_II.jpg/500px-Kathedrale_von_Palma_II.jpg",
+        "artist": "Thomas Wolf , www.foto-tw.de",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      }
+    },
+    "Q130815": {
+      "qid": "Q130815",
+      "lat": 32.70214,
+      "lon": 35.29769,
+      "countries": [
+        "il"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_la_Anunciaci%C3%B3n",
+      "website": "https://www.custodia.org/it/santuari/nazaret-basilica-dellannunciazione/",
+      "image": {
+        "file": "Nazaret Verkuendigungsbasilika BW 16.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Nazaret_Verkuendigungsbasilika_BW_16.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Nazaret_Verkuendigungsbasilika_BW_16.JPG/500px-Nazaret_Verkuendigungsbasilika_BW_16.JPG",
+        "artist": "Berthold Werner",
+        "license": "Public domain"
+      }
+    },
+    "Q1331689": {
+      "qid": "Q1331689",
+      "lat": 31.77923,
+      "lon": 35.23963,
+      "countries": [
+        "il",
+        "ps"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Getseman%C3%AD",
+      "website": "https://www.custodia.org/it/santuari/getsemani-basilica-dellagonia/",
+      "image": {
+        "file": "Church of all Nations.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Church_of_all_Nations.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Church_of_all_Nations.jpg/500px-Church_of_all_Nations.jpg",
+        "artist": "Karsten Müller, User Etc. gamma on de.wikipedia",
+        "license": "Public domain"
+      }
+    },
+    "Q134501143": {
+      "qid": "Q134501143",
+      "lat": 14.90556,
+      "lon": -92.26319,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "Tapachula (6348544747).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Tapachula_(6348544747).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Tapachula_%286348544747%29.jpg/500px-Tapachula_%286348544747%29.jpg",
+        "artist": "Eduardo Robles Pacheco from Tapachula, Chiapas., México",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q1369633": {
+      "qid": "Q1369633",
+      "lat": 18.5563,
+      "lon": -99.60459,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_de_Santa_Prisca_(Taxco_de_Alarc%C3%B3n)",
+      "image": {
+        "file": "Prisca taxco guerrero.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Prisca_taxco_guerrero.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Prisca_taxco_guerrero.jpg/500px-Prisca_taxco_guerrero.jpg",
+        "artist": "Mario guerrero ledesma 1",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q1466926": {
+      "qid": "Q1466926",
+      "lat": 39.47561,
+      "lon": -0.37514,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Santa_Mar%C3%ADa_(Valencia)",
+      "website": "http://www.catedraldevalencia.es",
+      "image": {
+        "file": "Catedral de Valencia, Valencia, España, 2014-06-30, DD 160.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Valencia,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_160.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Catedral_de_Valencia%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-30%2C_DD_160.JPG/500px-Catedral_de_Valencia%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-30%2C_DD_160.JPG",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q14907783": {
+      "qid": "Q14907783",
+      "lat": 21.012,
+      "lon": -101.369,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://en.wikipedia.org/wiki/Cristo_Rey_(Silao)",
+      "image": {
+        "file": "Cristo Cubilete.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cristo_Cubilete.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Cristo_Cubilete.jpg/500px-Cristo_Cubilete.jpg",
+        "artist": "Zeratai",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q15042373": {
+      "qid": "Q15042373",
+      "lat": -33.43766,
+      "lon": -70.65181,
+      "countries": [
+        "cl"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_Santiago",
+      "image": {
+        "file": "Catedral de Santiago.tif",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Santiago.tif",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Catedral_de_Santiago.tif/lossy-page1-500px-Catedral_de_Santiago.tif.jpg",
+        "artist": "Cadres.g",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q1510389": {
+      "qid": "Q1510389",
+      "lat": 21.00499,
+      "lon": -100.79456,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Jes%C3%BAs_Nazareno_de_Atotonilco",
+      "website": "https://whc.unesco.org/en/list/1274",
+      "image": {
+        "file": "SanctuaryAtotonilco.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:SanctuaryAtotonilco.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/SanctuaryAtotonilco.JPG/500px-SanctuaryAtotonilco.JPG",
+        "artist": "AlejandroLinaresGarcia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q15708496": {
+      "qid": "Q15708496",
+      "lat": 28.62557,
+      "lon": -106.08799,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Guadalupe_(Chihuahua)",
+      "image": {
+        "file": "Santuario de Guadalupe, Chihuahua - 2013 - 15.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_Guadalupe,_Chihuahua_-_2013_-_15.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Santuario_de_Guadalupe%2C_Chihuahua_-_2013_-_15.JPG/500px-Santuario_de_Guadalupe%2C_Chihuahua_-_2013_-_15.JPG",
+        "artist": "Juan Pablo Gutiérrez Balderrama",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q1606585": {
+      "qid": "Q1606585",
+      "lat": 32.82667,
+      "lon": 34.97028,
+      "countries": [
+        "il"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Monasterio_de_Stella_Maris",
+      "image": {
+        "file": "97599 stella maris monastery PikiWiki Israel.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:97599_stella_maris_monastery_PikiWiki_Israel.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/97599_stella_maris_monastery_PikiWiki_Israel.jpg/500px-97599_stella_maris_monastery_PikiWiki_Israel.jpg",
+        "artist": "זאב שטיין",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "Q16489554": {
+      "qid": "Q16489554",
+      "lat": -3.85086,
+      "lon": -79.42646,
+      "countries": [
+        "ec"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_El_Cisne",
+      "image": {
+        "file": "Kathedrale El Santuario Ecuador87.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Kathedrale_El_Santuario_Ecuador87.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Kathedrale_El_Santuario_Ecuador87.JPG/500px-Kathedrale_El_Santuario_Ecuador87.JPG",
+        "artist": "Arabsalam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q16489558": {
+      "qid": "Q16489558",
+      "lat": 19.3179,
+      "lon": -98.22796,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Ocotl%C3%A1n",
+      "image": {
+        "file": "Basilica-de-Ocotlán-Tlaxcala.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica-de-Ocotl%C3%A1n-Tlaxcala.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Basilica-de-Ocotl%C3%A1n-Tlaxcala.jpg/500px-Basilica-de-Ocotl%C3%A1n-Tlaxcala.jpg",
+        "artist": "Juan de la Malinche",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q16629022": {
+      "qid": "Q16629022",
+      "lat": 18.85058,
+      "lon": -97.09383,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_la_Concordia_(Orizaba)",
+      "image": {
+        "file": "Santuario de la Concordia, Orizaba.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_la_Concordia,_Orizaba.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Santuario_de_la_Concordia%2C_Orizaba.jpg/500px-Santuario_de_la_Concordia%2C_Orizaba.jpg",
+        "artist": "Isaac Vásquez",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q1706069": {
+      "qid": "Q1706069",
+      "lat": 20.67697,
+      "lon": -103.347,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Guadalajara",
+      "website": "http://arquidiocesisgdl.org/inicio.php",
+      "image": {
+        "file": "Catedral metropolitana de Guadalajara 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_metropolitana_de_Guadalajara_01.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Catedral_metropolitana_de_Guadalajara_01.jpg/500px-Catedral_metropolitana_de_Guadalajara_01.jpg",
+        "artist": "ProtoplasmaKid",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q1736173": {
+      "qid": "Q1736173",
+      "lat": 10.5062,
+      "lon": -66.914,
+      "countries": [
+        "ve"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Santa_Ana_(Caracas)",
+      "image": {
+        "file": "Catedral de Caracas 2013 001.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Caracas_2013_001.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Catedral_de_Caracas_2013_001.JPG/500px-Catedral_de_Caracas_2013_001.JPG",
+        "artist": "Veronidae",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q17374321": {
+      "qid": "Q17374321",
+      "lat": 19.43106,
+      "lon": -99.14345,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_San_Jos%C3%A9_y_Nuestra_Se%C3%B1ora_del_Sagrado_Coraz%C3%B3n",
+      "image": {
+        "file": "Basilica de san jose.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_de_san_jose.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Basilica_de_san_jose.jpg/500px-Basilica_de_san_jose.jpg",
+        "artist": "Henryficar",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q17374444": {
+      "qid": "Q17374444",
+      "lat": 19.43375,
+      "lon": -99.13986,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_Expiatorio_Nacional_de_San_Felipe_de_Jes%C3%BAs",
+      "image": {
+        "file": "Templo Expiatorio Nacional de San Felipe de Jesús - Mexico 2024.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_Expiatorio_Nacional_de_San_Felipe_de_Jes%C3%BAs_-_Mexico_2024.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Templo_Expiatorio_Nacional_de_San_Felipe_de_Jes%C3%BAs_-_Mexico_2024.jpg/500px-Templo_Expiatorio_Nacional_de_San_Felipe_de_Jes%C3%BAs_-_Mexico_2024.jpg",
+        "artist": "José Luiz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q175874": {
+      "qid": "Q175874",
+      "lat": 42.59944,
+      "lon": -5.56667,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Le%C3%B3n",
+      "website": "http://www.catedraldeleon.org/",
+      "image": {
+        "file": "Catedral Gótica de León.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_G%C3%B3tica_de_Le%C3%B3n.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Catedral_G%C3%B3tica_de_Le%C3%B3n.jpg/500px-Catedral_G%C3%B3tica_de_Le%C3%B3n.jpg",
+        "artist": "David Jiménez Llanes",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q180274": {
+      "qid": "Q180274",
+      "lat": 48.44778,
+      "lon": 1.48778,
+      "countries": [
+        "fr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Chartres",
+      "website": "http://www.cathedrale-chartres.org/",
+      "image": {
+        "file": "Westfassade Chartres.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Westfassade_Chartres.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Westfassade_Chartres.jpg/500px-Westfassade_Chartres.jpg",
+        "artist": "BT",
+        "license": "Public domain"
+      }
+    },
+    "Q18068": {
+      "qid": "Q18068",
+      "lat": 45.46397,
+      "lon": 9.19058,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Mil%C3%A1n",
+      "website": "https://www.duomomilano.it/it/",
+      "image": {
+        "file": "20110724 Milan Cathedral 5260.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5260.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/20110724_Milan_Cathedral_5260.jpg/500px-20110724_Milan_Cathedral_5260.jpg",
+        "artist": "Jakub Hałun",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q18138281": {
+      "qid": "Q18138281",
+      "lat": 14.5875,
+      "lon": 121.177,
+      "countries": [
+        "ph"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Se%C3%B1ora_de_la_Paz_(Antipolo)",
+      "website": "http://antipolocathedral.com/",
+      "image": {
+        "file": "Antipolo Cathedral facade 2014.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Antipolo_Cathedral_facade_2014.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Antipolo_Cathedral_facade_2014.JPG/500px-Antipolo_Cathedral_facade_2014.JPG",
+        "artist": "Urbanroamer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q186282": {
+      "qid": "Q186282",
+      "lat": 41.8975,
+      "lon": 12.49861,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Santa_Mar%C3%ADa_la_Mayor",
+      "website": "https://www.basilicasantamariamaggiore.va/it.html",
+      "image": {
+        "file": "Basilica di Santa Maria Maggiore - Roma.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg/500px-Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg",
+        "artist": "NikonZ7II",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q187702": {
+      "qid": "Q187702",
+      "lat": 31.77844,
+      "lon": 35.22975,
+      "countries": [
+        "il",
+        "ps"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santo_Sepulcro",
+      "image": {
+        "file": "The Church of the Holy Sepulchre-Jerusalem.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG/500px-The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG",
+        "artist": "https://www.flickr.com/photos/jlascar/",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q1895577": {
+      "qid": "Q1895577",
+      "lat": 45.0809,
+      "lon": 7.6759,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Mar%C3%ADa_Auxiliadora_(Tur%C3%ADn)",
+      "website": "https://basilicamariaausiliatrice.it/home-3/?lang=en",
+      "image": {
+        "file": "Facciata delle chiesa di Santa Maria Ausiliatrice - Torino.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Facciata_delle_chiesa_di_Santa_Maria_Ausiliatrice_-_Torino.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Facciata_delle_chiesa_di_Santa_Maria_Ausiliatrice_-_Torino.jpg/500px-Facciata_delle_chiesa_di_Santa_Maria_Ausiliatrice_-_Torino.jpg",
+        "artist": "TorinoDoc",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q194504": {
+      "qid": "Q194504",
+      "lat": 31.70431,
+      "lon": 35.20758,
+      "countries": [
+        "ps"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_la_Natividad",
+      "website": "https://www.custodia.org/it/santuari/betlemme",
+      "image": {
+        "file": "Church of the Nativity (7703592746).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Nativity_(7703592746).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Church_of_the_Nativity_%287703592746%29.jpg/500px-Church_of_the_Nativity_%287703592746%29.jpg",
+        "artist": "Neil Ward",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q1994735": {
+      "qid": "Q1994735",
+      "lat": 19.04283,
+      "lon": -98.19836,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Puebla",
+      "image": {
+        "file": "Catedral de Puebla, México, 2013-10-11, DD 06.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Puebla,_M%C3%A9xico,_2013-10-11,_DD_06.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Catedral_de_Puebla%2C_M%C3%A9xico%2C_2013-10-11%2C_DD_06.JPG/500px-Catedral_de_Puebla%2C_M%C3%A9xico%2C_2013-10-11%2C_DD_06.JPG",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q20007903": {
+      "qid": "Q20007903",
+      "lat": -25.386,
+      "lon": -57.141,
+      "countries": [
+        "py"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Se%C3%B1ora_de_los_Milagros_(Caacup%C3%A9)",
+      "image": {
+        "file": "Caacupe.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Caacupe.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Caacupe.JPG/500px-Caacupe.JPG",
+        "artist": "Signals",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q20013404": {
+      "qid": "Q20013404",
+      "lat": 20.77961,
+      "lon": -100.0528,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Santuario_de_Nuestra_Se%C3%B1ora_de_los_Dolores",
+      "image": {
+        "file": "Basilica de la Virgen de Soriano.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_de_la_Virgen_de_Soriano.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Basilica_de_la_Virgen_de_Soriano.JPG/500px-Basilica_de_la_Virgen_de_Soriano.JPG",
+        "artist": "Nicklasmark",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q20024662": {
+      "qid": "Q20024662",
+      "lat": 22.77817,
+      "lon": -102.56613,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_de_Nuestra_Se%C3%B1ora_del_Patrocinio_o_de_la_Bufa",
+      "image": {
+        "file": "Santuario de La Virgen del Patrocinio 03.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_La_Virgen_del_Patrocinio_03.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Santuario_de_La_Virgen_del_Patrocinio_03.JPG/500px-Santuario_de_La_Virgen_del_Patrocinio_03.JPG",
+        "artist": "ProtoplasmaKid",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q201720": {
+      "qid": "Q201720",
+      "lat": -15.79833,
+      "lon": -47.87556,
+      "countries": [
+        "br"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Brasilia",
+      "website": "http://catedral.org.br/",
+      "image": {
+        "file": "Brasilia Catedral 08 2005 03.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Brasilia_Catedral_08_2005_03.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Brasilia_Catedral_08_2005_03.jpg/500px-Brasilia_Catedral_08_2005_03.jpg",
+        "artist": "Mariordo (Mario Roberto Durán Ortiz)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q205136": {
+      "qid": "Q205136",
+      "lat": 42.88056,
+      "lon": -8.54444,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Santiago_de_Compostela",
+      "website": "http://www.catedraldesantiago.es",
+      "image": {
+        "file": "Santiago cathedral 2021.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santiago_cathedral_2021.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Santiago_cathedral_2021.jpg/500px-Santiago_cathedral_2021.jpg",
+        "artist": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q207486": {
+      "qid": "Q207486",
+      "lat": 43.07484,
+      "lon": 12.60581,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_San_Francisco_de_As%C3%ADs",
+      "website": "http://www.sanfrancescoassisi.org",
+      "image": {
+        "file": "BasilicaDiSanFrancescoAssisiMar262024 02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:BasilicaDiSanFrancescoAssisiMar262024_02.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BasilicaDiSanFrancescoAssisiMar262024_02.jpg/500px-BasilicaDiSanFrancescoAssisiMar262024_02.jpg",
+        "artist": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2109794": {
+      "qid": "Q2109794",
+      "lat": 32.87186,
+      "lon": 35.5503,
+      "countries": [
+        "il"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_del_Primado_de_San_Pedro",
+      "website": "https://www.custodia.org/en/sanctuaries/tabgha-and-magdala",
+      "image": {
+        "file": "Primatskapelle BW 7.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Primatskapelle_BW_7.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Primatskapelle_BW_7.jpg/500px-Primatskapelle_BW_7.jpg",
+        "artist": "Berthold Werner",
+        "license": "Public domain"
+      }
+    },
+    "Q21515155": {
+      "qid": "Q21515155",
+      "lat": 19.43819,
+      "lon": -99.14681,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_de_San_Hip%C3%B3lito",
+      "image": {
+        "file": "Templo de San Hipólito.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_de_San_Hip%C3%B3lito.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Templo_de_San_Hip%C3%B3lito.jpg/500px-Templo_de_San_Hip%C3%B3lito.jpg",
+        "artist": "ProtoplasmaKid",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2167317": {
+      "qid": "Q2167317",
+      "lat": 43.17444,
+      "lon": -2.28237,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Loyola"
+    },
+    "Q2227269": {
+      "qid": "Q2227269",
+      "lat": 0.8055,
+      "lon": -77.586,
+      "countries": [
+        "co"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Las_Lajas",
+      "website": "http://www.laslajas.org",
+      "image": {
+        "file": "Santuario de Las Lajas, Ipiales, Colombia, 2015-07-21, DD 21-23 HDR.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_Las_Lajas,_Ipiales,_Colombia,_2015-07-21,_DD_21-23_HDR.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Santuario_de_Las_Lajas%2C_Ipiales%2C_Colombia%2C_2015-07-21%2C_DD_21-23_HDR.jpg/500px-Santuario_de_Las_Lajas%2C_Ipiales%2C_Colombia%2C_2015-07-21%2C_DD_21-23_HDR.jpg",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2256022": {
+      "qid": "Q2256022",
+      "lat": 43.15033,
+      "lon": -4.65434,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Monasterio_de_Santo_Toribio_de_Li%C3%A9bana",
+      "website": "http://www.santotoribiodeliebana.org",
+      "image": {
+        "file": "Santo Toribio Exterior.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santo_Toribio_Exterior.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Santo_Toribio_Exterior.jpg/500px-Santo_Toribio_Exterior.jpg",
+        "artist": "Dbascones",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q231606": {
+      "qid": "Q231606",
+      "lat": 37.38574,
+      "lon": -5.9931,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Sevilla",
+      "website": "http://www.catedraldesevilla.es/",
+      "image": {
+        "file": "CATEDRAL DE SEVILLA.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_SEVILLA.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/CATEDRAL_DE_SEVILLA.jpg/500px-CATEDRAL_DE_SEVILLA.jpg",
+        "artist": "PEPE GADEIRAS",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q231699": {
+      "qid": "Q231699",
+      "lat": 41.85861,
+      "lon": 12.47722,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_San_Pablo_Extramuros",
+      "website": "http://www.vatican.va/various/basiliche/san_paolo/index_en.html",
+      "image": {
+        "file": "StPaul.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:StPaul.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/StPaul.jpg/500px-StPaul.jpg",
+        "artist": "StPaul.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q2329558": {
+      "qid": "Q2329558",
+      "lat": 19.70239,
+      "lon": -101.19239,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Morelia",
+      "image": {
+        "file": "Morelia Cathedral DSC 0524 AD.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Morelia_Cathedral_DSC_0524_AD.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Morelia_Cathedral_DSC_0524_AD.JPG/500px-Morelia_Cathedral_DSC_0524_AD.JPG",
+        "artist": "Adavyd",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2364438": {
+      "qid": "Q2364438",
+      "lat": 53.7921,
+      "lon": -8.91766,
+      "countries": [
+        "ie"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Knock",
+      "website": "https://www.knockshrine.ie",
+      "image": {
+        "file": "Knock Shrine.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Knock_Shrine.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Knock_Shrine.jpg/500px-Knock_Shrine.jpg",
+        "artist": "Paul Cowan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q23890126": {
+      "qid": "Q23890126",
+      "lat": -25.2816,
+      "lon": -57.6324,
+      "countries": [
+        "py"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Asunci%C3%B3n",
+      "image": {
+        "file": "Catedral de Asunción Paraguay.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Asunci%C3%B3n_Paraguay.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Catedral_de_Asunci%C3%B3n_Paraguay.jpg/500px-Catedral_de_Asunci%C3%B3n_Paraguay.jpg",
+        "artist": "FF MM",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2404214": {
+      "qid": "Q2404214",
+      "lat": -12.0455,
+      "lon": -77.02739,
+      "countries": [
+        "pe"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_y_convento_de_San_Francisco_(Lima)",
+      "website": "https://museoconventosanfranciscoycatacumbas.com.pe/",
+      "image": {
+        "file": "Iglesia de San Francisco, Lima, Perú, 2015-07-28, DD 70.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Francisco,_Lima,_Per%C3%BA,_2015-07-28,_DD_70.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Iglesia_de_San_Francisco%2C_Lima%2C_Per%C3%BA%2C_2015-07-28%2C_DD_70.jpg/500px-Iglesia_de_San_Francisco%2C_Lima%2C_Per%C3%BA%2C_2015-07-28%2C_DD_70.jpg",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2411716": {
+      "qid": "Q2411716",
+      "lat": -22.91092,
+      "lon": -43.18071,
+      "countries": [
+        "br"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_R%C3%ADo_de_Janeiro",
+      "website": "https://catedral.com.br/",
+      "image": {
+        "file": "Catedral Rio de Janeiro.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Rio_de_Janeiro.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Catedral_Rio_de_Janeiro.jpg/500px-Catedral_Rio_de_Janeiro.jpg",
+        "artist": "Haakon S. Krohn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2423708": {
+      "qid": "Q2423708",
+      "lat": 22.13904,
+      "lon": -102.43126,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/El_Cristo_Roto",
+      "image": {
+        "file": "Santuario del Cristo Roto en San José de Gracia, Aguascalientes 03.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_del_Cristo_Roto_en_San_Jos%C3%A9_de_Gracia,_Aguascalientes_03.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Santuario_del_Cristo_Roto_en_San_Jos%C3%A9_de_Gracia%2C_Aguascalientes_03.JPG/500px-Santuario_del_Cristo_Roto_en_San_Jos%C3%A9_de_Gracia%2C_Aguascalientes_03.JPG",
+        "artist": "Luisalvaz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2446793": {
+      "qid": "Q2446793",
+      "lat": -12.04647,
+      "lon": -77.03004,
+      "countries": [
+        "pe"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Lima",
+      "website": "https://catedraldelima.org.pe/",
+      "image": {
+        "file": "Fachada principal de la Catedral de Lima.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fachada_principal_de_la_Catedral_de_Lima.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Fachada_principal_de_la_Catedral_de_Lima.jpg/500px-Fachada_principal_de_la_Catedral_de_Lima.jpg",
+        "artist": "Wasiwatana",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2462558": {
+      "qid": "Q2462558",
+      "lat": 40.96069,
+      "lon": -5.666,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_Nueva_de_Salamanca",
+      "website": "http://catedralsalamanca.vocces.com/",
+      "image": {
+        "file": "WLM14ES - Catedral Nueva de Salamanca. - julianrdc edited.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:WLM14ES_-_Catedral_Nueva_de_Salamanca._-_julianrdc_edited.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/WLM14ES_-_Catedral_Nueva_de_Salamanca._-_julianrdc_edited.jpg/500px-WLM14ES_-_Catedral_Nueva_de_Salamanca._-_julianrdc_edited.jpg",
+        "artist": "Julián Rejas De Castro",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q24961095": {
+      "qid": "Q24961095",
+      "lat": 21.01647,
+      "lon": -101.25333,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_colegiata_de_Nuestra_Se%C3%B1ora_de_Guanajuato",
+      "image": {
+        "file": "Basílica Colegiata de Nuestra Señora de Guanajuato.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Colegiata_de_Nuestra_Se%C3%B1ora_de_Guanajuato.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Bas%C3%ADlica_Colegiata_de_Nuestra_Se%C3%B1ora_de_Guanajuato.jpg/500px-Bas%C3%ADlica_Colegiata_de_Nuestra_Se%C3%B1ora_de_Guanajuato.jpg",
+        "artist": "User:Pachanka",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q252535": {
+      "qid": "Q252535",
+      "lat": 25.5253,
+      "lon": -103.4556,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Cristo_de_las_Noas",
+      "image": {
+        "file": "Santuario del Cerro de las noas 03 (crop).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_del_Cerro_de_las_noas_03_(crop).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Santuario_del_Cerro_de_las_noas_03_%28crop%29.jpg/500px-Santuario_del_Cerro_de_las_noas_03_%28crop%29.jpg",
+        "artist": "ProtoplasmaKid",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q25412475": {
+      "qid": "Q25412475",
+      "lat": 22.13626,
+      "lon": -100.9709,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe_(San_Luis_Potos%C3%AD)",
+      "image": {
+        "file": "Basílica Santuario de Nuestra Señora de Guadalupe (San Luis Potosí).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe_(San_Luis_Potos%C3%AD).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Bas%C3%ADlica_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe_%28San_Luis_Potos%C3%AD%29.jpg/500px-Bas%C3%ADlica_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe_%28San_Luis_Potos%C3%AD%29.jpg",
+        "artist": "Orobroy1",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q25414344": {
+      "qid": "Q25414344",
+      "lat": 19.66889,
+      "lon": -99.17869,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_San_Buenaventura_(Cuautitl%C3%A1n)",
+      "image": {
+        "file": "Catedral de Cuautitlán.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Cuautitl%C3%A1n.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Catedral_de_Cuautitl%C3%A1n.jpg/500px-Catedral_de_Cuautitl%C3%A1n.jpg",
+        "artist": "Creater1707",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2607636": {
+      "qid": "Q2607636",
+      "lat": -34.56444,
+      "lon": -59.12139,
+      "countries": [
+        "ar"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Luj%C3%A1n",
+      "website": "https://santuariodelujan.org.ar/",
+      "image": {
+        "file": "Basilica de Nuestra Senora de Lujan.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_de_Nuestra_Senora_de_Lujan.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Basilica_de_Nuestra_Senora_de_Lujan.jpg/500px-Basilica_de_Nuestra_Senora_de_Lujan.jpg",
+        "artist": "Fernando bonsembiante (shifted & cropped by Rabanus Flavus )",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2627029": {
+      "qid": "Q2627029",
+      "lat": 39.63243,
+      "lon": -8.67154,
+      "countries": [
+        "pt"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_F%C3%A1tima",
+      "website": "http://www.fatima.pt/en/",
+      "image": {
+        "file": "Panoramas of Santuário de Fátima 32.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Panoramas_of_Santu%C3%A1rio_de_F%C3%A1tima_32.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Panoramas_of_Santu%C3%A1rio_de_F%C3%A1tima_32.jpg/500px-Panoramas_of_Santu%C3%A1rio_de_F%C3%A1tima_32.jpg",
+        "artist": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q26926677": {
+      "qid": "Q26926677",
+      "lat": 19.02217,
+      "lon": -98.30864,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_de_San_Francisco_Acatepec",
+      "image": {
+        "file": "Fachada del Templo de San Francisco Acatepec 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fachada_del_Templo_de_San_Francisco_Acatepec_01.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Fachada_del_Templo_de_San_Francisco_Acatepec_01.jpg/500px-Fachada_del_Templo_de_San_Francisco_Acatepec_01.jpg",
+        "artist": "Luisalvaz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2707216": {
+      "qid": "Q2707216",
+      "lat": 41.5546,
+      "lon": -8.3775,
+      "countries": [
+        "pt"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bom_Jesus_do_Monte",
+      "website": "https://bomjesus.pt/",
+      "image": {
+        "file": "Stairs in Bom Jesus from miradouro 03.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Stairs_in_Bom_Jesus_from_miradouro_03.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Stairs_in_Bom_Jesus_from_miradouro_03.jpg/500px-Stairs_in_Bom_Jesus_from_miradouro_03.jpg",
+        "artist": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q2779092": {
+      "qid": "Q2779092",
+      "lat": 17.06556,
+      "lon": -96.72306,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_de_Santo_Domingo_de_Guzm%C3%A1n_(Oaxaca)",
+      "image": {
+        "file": "Templo de Santo Domingo de Guzmán- 2023.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Santo_Domingo_de_Guzm%C3%A1n-_2023.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Templo_de_Santo_Domingo_de_Guzm%C3%A1n-_2023.jpg/500px-Templo_de_Santo_Domingo_de_Guzm%C3%A1n-_2023.jpg",
+        "artist": "nan palmero",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q284716": {
+      "qid": "Q284716",
+      "lat": 45.49167,
+      "lon": -73.61667,
+      "countries": [
+        "ca"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Oratorio_de_San_Jos%C3%A9",
+      "website": "http://www.saint-joseph.org",
+      "image": {
+        "file": "View of St. Joseph's Oratory on Mount Royal 08 2025.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_St._Joseph%27s_Oratory_on_Mount_Royal_08_2025.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/View_of_St._Joseph%27s_Oratory_on_Mount_Royal_08_2025.jpg/500px-View_of_St._Joseph%27s_Oratory_on_Mount_Royal_08_2025.jpg",
+        "artist": "Dpalma01",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q28664214": {
+      "qid": "Q28664214",
+      "lat": 10.50531,
+      "lon": -66.90428,
+      "countries": [
+        "ve"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_de_Nuestra_Se%C3%B1ora_de_la_Candelaria_(Caracas)",
+      "image": {
+        "file": "La Candelaria Church.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:La_Candelaria_Church.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/La_Candelaria_Church.jpg/500px-La_Candelaria_Church.jpg",
+        "artist": "Guillermo Ramos Flamerich",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "Q28785": {
+      "qid": "Q28785",
+      "lat": 48.88665,
+      "lon": 2.34295,
+      "countries": [
+        "fr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Sagrado_Coraz%C3%B3n_(Par%C3%ADs)",
+      "website": "https://www.sacre-coeur-montmartre.com",
+      "image": {
+        "file": "Le sacre coeur.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Le_sacre_coeur.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_sacre_coeur.jpg/500px-Le_sacre_coeur.jpg",
+        "artist": "Tonchino",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2879692": {
+      "qid": "Q2879692",
+      "lat": 21.8807,
+      "lon": -102.2969,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Aguascalientes",
+      "image": {
+        "file": "Catedral de Aguascalientes, Aguascalientes, Aguascalientes- Aguascalientes cathedral (20232942553).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Aguascalientes,_Aguascalientes,_Aguascalientes-_Aguascalientes_cathedral_(20232942553).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Catedral_de_Aguascalientes%2C_Aguascalientes%2C_Aguascalientes-_Aguascalientes_cathedral_%2820232942553%29.jpg/500px-Catedral_de_Aguascalientes%2C_Aguascalientes%2C_Aguascalientes-_Aguascalientes_cathedral_%2820232942553%29.jpg",
+        "artist": "Comisión Mexicana de Filmaciones from México D. F., México",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q2886950": {
+      "qid": "Q2886950",
+      "lat": -22.8504,
+      "lon": -45.2338,
+      "countries": [
+        "br"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_Aparecida",
+      "website": "https://www.a12.com/santuario",
+      "image": {
+        "file": "CatedralAparecida.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:CatedralAparecida.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/CatedralAparecida.jpg/500px-CatedralAparecida.jpg",
+        "artist": "Barros0711",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2889993": {
+      "qid": "Q2889993",
+      "lat": 19.51511,
+      "lon": -101.60615,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_la_Salud_(P%C3%A1tzcuaro)",
+      "image": {
+        "file": "FacadeSaludPatz1.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:FacadeSaludPatz1.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/FacadeSaludPatz1.JPG/500px-FacadeSaludPatz1.JPG",
+        "artist": "Thelmadatter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2918487": {
+      "qid": "Q2918487",
+      "lat": 32.88086,
+      "lon": 35.55579,
+      "countries": [
+        "il"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_de_las_Bienaventuranzas",
+      "website": "http://beatitudeschurch.com/",
+      "image": {
+        "file": "Church of beatitudes israel.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Church_of_beatitudes_israel.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Church_of_beatitudes_israel.jpg/500px-Church_of_beatitudes_israel.jpg",
+        "artist": "Bantosh",
+        "license": "Public domain"
+      }
+    },
+    "Q2942237": {
+      "qid": "Q2942237",
+      "lat": 17.06152,
+      "lon": -96.72509,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Oaxaca",
+      "website": "https://arzobispadodeoaxaca.org/",
+      "image": {
+        "file": "FacadeOaxCathedral.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:FacadeOaxCathedral.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/FacadeOaxCathedral.jpg/500px-FacadeOaxCathedral.jpg",
+        "artist": "Thelmadatter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2942242": {
+      "qid": "Q2942242",
+      "lat": -13.5163,
+      "lon": -71.9781,
+      "countries": [
+        "pe"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_del_Cusco",
+      "image": {
+        "file": "Cathédrale de Cusco Décembre 2007e.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_de_Cusco_D%C3%A9cembre_2007e.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Cath%C3%A9drale_de_Cusco_D%C3%A9cembre_2007e.jpg/500px-Cath%C3%A9drale_de_Cusco_D%C3%A9cembre_2007e.jpg",
+        "artist": "Martin St-Amant ( S23678 )",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "Q2942252": {
+      "qid": "Q2942252",
+      "lat": 22.77558,
+      "lon": -102.57225,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_la_Asunci%C3%B3n_de_Mar%C3%ADa_(Zacatecas)",
+      "image": {
+        "file": "Catedral zacatecas.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_zacatecas.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Catedral_zacatecas.jpg/500px-Catedral_zacatecas.jpg",
+        "artist": "Jvitela",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2942282": {
+      "qid": "Q2942282",
+      "lat": -16.3981,
+      "lon": -71.5364,
+      "countries": [
+        "pe"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Arequipa",
+      "image": {
+        "file": "Façana de la catedral d'Arequipa.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_de_la_catedral_d%27Arequipa.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Fa%C3%A7ana_de_la_catedral_d%27Arequipa.jpg/500px-Fa%C3%A7ana_de_la_catedral_d%27Arequipa.jpg",
+        "artist": "Pitxiquin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2942294": {
+      "qid": "Q2942294",
+      "lat": -31.41667,
+      "lon": -64.18472,
+      "countries": [
+        "ar"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_(C%C3%B3rdoba)",
+      "website": "https://www.catedraldecordoba.org.ar/",
+      "image": {
+        "file": "Catedral de Córdoba (2010 01) - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_C%C3%B3rdoba_(2010_01)_-_panoramio.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Catedral_de_C%C3%B3rdoba_%282010_01%29_-_panoramio.jpg/500px-Catedral_de_C%C3%B3rdoba_%282010_01%29_-_panoramio.jpg",
+        "artist": "Maula",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2942364": {
+      "qid": "Q2942364",
+      "lat": 26.9336,
+      "lon": -105.669,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe_(Parral)",
+      "image": {
+        "file": "ParralPlaza.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:ParralPlaza.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/ParralPlaza.jpg/500px-ParralPlaza.jpg",
+        "artist": "Lyricmac at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q2942782": {
+      "qid": "Q2942782",
+      "lat": -28.46889,
+      "lon": -65.78028,
+      "countries": [
+        "ar"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_del_Valle",
+      "image": {
+        "file": "Catedral Basílica Nuestra Señora del Valle, Catamarca.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Valle,_Catamarca.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Catedral_Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Valle%2C_Catamarca.jpg/500px-Catedral_Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Valle%2C_Catamarca.jpg",
+        "artist": "Agus ferrocarril",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2942872": {
+      "qid": "Q2942872",
+      "lat": 4.59796,
+      "lon": -74.07524,
+      "countries": [
+        "co"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_primada_de_Colombia",
+      "website": "http://catedraldebogota.org",
+      "image": {
+        "file": "2021 Bogotá - Catedral Primada de Colombia.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2021_Bogot%C3%A1_-_Catedral_Primada_de_Colombia.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/2021_Bogot%C3%A1_-_Catedral_Primada_de_Colombia.jpg/500px-2021_Bogot%C3%A1_-_Catedral_Primada_de_Colombia.jpg",
+        "artist": "Felipe Restrpo Acosta",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q2942929": {
+      "qid": "Q2942929",
+      "lat": 13.69859,
+      "lon": -89.19108,
+      "countries": [
+        "sv"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_San_Salvador",
+      "website": "https://www.catedralmetropolitanadess.com/",
+      "image": {
+        "file": "San Salvador - El Salvador (50899440617).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:San_Salvador_-_El_Salvador_(50899440617).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/San_Salvador_-_El_Salvador_%2850899440617%29.jpg/500px-San_Salvador_-_El_Salvador_%2850899440617%29.jpg",
+        "artist": "Rômulo Gama Ferreira from Vitória-ES",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q2981": {
+      "qid": "Q2981",
+      "lat": 48.853,
+      "lon": 2.3498,
+      "countries": [
+        "fr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Notre_Dame_de_Par%C3%ADs",
+      "website": "https://www.notredamedeparis.fr/",
+      "image": {
+        "file": "Notre-Dame de Paris 2013-07-24.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Notre-Dame_de_Paris_2013-07-24.jpg/500px-Notre-Dame_de_Paris_2013-07-24.jpg",
+        "artist": "P e z i",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q3038877": {
+      "qid": "Q3038877",
+      "lat": 10.68031,
+      "lon": 79.84962,
+      "countries": [
+        "in"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_la_Salud_(India)",
+      "website": "http://www.vailankannishrine.net/",
+      "image": {
+        "file": "Vailankanni Basilica1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Vailankanni_Basilica1.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Vailankanni_Basilica1.jpg/500px-Vailankanni_Basilica1.jpg",
+        "artist": "Tiven Gonsalves",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "Q305419": {
+      "qid": "Q305419",
+      "lat": 19.48444,
+      "lon": -99.11722,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe",
+      "website": "http://www.virgendeguadalupe.org.mx",
+      "image": {
+        "file": "Mexico city Insigne y Nacional Basílica de Santa María de Guadalupe 7.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Mexico_city_Insigne_y_Nacional_Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe_7.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Mexico_city_Insigne_y_Nacional_Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe_7.JPG/500px-Mexico_city_Insigne_y_Nacional_Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe_7.JPG",
+        "artist": "Arne Müseler",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      }
+    },
+    "Q3108092": {
+      "qid": "Q3108092",
+      "lat": 42.9789,
+      "lon": -2.39861,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Ar%C3%A1nzazu",
+      "website": "https://www.arantzazu.org/",
+      "image": {
+        "file": "Arantzazuko santutegiko ikuspegia.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Arantzazuko_santutegiko_ikuspegia.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Arantzazuko_santutegiko_ikuspegia.jpg/500px-Arantzazuko_santutegiko_ikuspegia.jpg",
+        "artist": "Keta",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    },
+    "Q322678": {
+      "qid": "Q322678",
+      "lat": 48.22627,
+      "lon": 12.67646,
+      "countries": [
+        "de"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Capilla_de_Nuestra_Se%C3%B1ora_de_Alt%C3%B6tting",
+      "image": {
+        "file": "00 7668 2 Altötting - Gnadenkapelle und St. Magdalena.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:00_7668_2_Alt%C3%B6tting_-_Gnadenkapelle_und_St._Magdalena.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/00_7668_2_Alt%C3%B6tting_-_Gnadenkapelle_und_St._Magdalena.jpg/500px-00_7668_2_Alt%C3%B6tting_-_Gnadenkapelle_und_St._Magdalena.jpg",
+        "artist": "W. Bulach",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q3297735": {
+      "qid": "Q3297735",
+      "lat": 43.25869,
+      "lon": -2.91385,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Bego%C3%B1a",
+      "website": "http://www.basilicadebegona.com/",
+      "image": {
+        "file": "Bilbao - Basilica de Begoña 14.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Bilbao_-_Basilica_de_Bego%C3%B1a_14.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Bilbao_-_Basilica_de_Bego%C3%B1a_14.JPG/500px-Bilbao_-_Basilica_de_Bego%C3%B1a_14.JPG",
+        "artist": "Zarateman",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    },
+    "Q33200": {
+      "qid": "Q33200",
+      "lat": 37.87887,
+      "lon": -4.77934,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Mezquita-catedral_de_C%C3%B3rdoba",
+      "website": "https://mezquita-catedraldecordoba.es/",
+      "image": {
+        "file": "Mezquita de Córdoba desde el aire (Córdoba, España).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mezquita_de_C%C3%B3rdoba_desde_el_aire_(C%C3%B3rdoba,_Espa%C3%B1a).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Mezquita_de_C%C3%B3rdoba_desde_el_aire_%28C%C3%B3rdoba%2C_Espa%C3%B1a%29.jpg/500px-Mezquita_de_C%C3%B3rdoba_desde_el_aire_%28C%C3%B3rdoba%2C_Espa%C3%B1a%29.jpg",
+        "artist": "Toni Castillo Quero",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q3325000": {
+      "qid": "Q3325000",
+      "lat": 37.13071,
+      "lon": -6.48502,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Ermita_de_El_Roc%C3%ADo",
+      "image": {
+        "file": "El Rocio church R02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:El_Rocio_church_R02.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/El_Rocio_church_R02.jpg/500px-El_Rocio_church_R02.jpg",
+        "artist": "Marc Ryckaert",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q3445644": {
+      "qid": "Q3445644",
+      "lat": 9.86389,
+      "lon": -83.91278,
+      "countries": [
+        "cr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_los_%C3%81ngeles_(Cartago)",
+      "website": "http://www.santuarionacional.org",
+      "image": {
+        "file": "Basílica de Los Ángeles.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Los_%C3%81ngeles.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Bas%C3%ADlica_de_Los_%C3%81ngeles.jpg/500px-Bas%C3%ADlica_de_Los_%C3%81ngeles.jpg",
+        "artist": "Archtktn",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q34485": {
+      "qid": "Q34485",
+      "lat": 28.35128,
+      "lon": -16.36978,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_la_Candelaria",
+      "website": "https://basilicadecandelaria.wordpress.com/",
+      "image": {
+        "file": "At Tenerife 2021 0288.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2021_0288.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/At_Tenerife_2021_0288.jpg/500px-At_Tenerife_2021_0288.jpg",
+        "artist": "Photograph by Mike Peel ( www.mikepeel.net )",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q3663692": {
+      "qid": "Q3663692",
+      "lat": 16.84911,
+      "lon": -99.90899,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Acapulco",
+      "image": {
+        "file": "Cathedral of Nuestra Señora de la Soledad in Acapulco 10.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Nuestra_Se%C3%B1ora_de_la_Soledad_in_Acapulco_10.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Cathedral_of_Nuestra_Se%C3%B1ora_de_la_Soledad_in_Acapulco_10.jpg/500px-Cathedral_of_Nuestra_Se%C3%B1ora_de_la_Soledad_in_Acapulco_10.jpg",
+        "artist": "Henry Merino from Mexico City, Mexico",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q3689424": {
+      "qid": "Q3689424",
+      "lat": 20.93262,
+      "lon": -89.01862,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Convento_de_San_Antonio_de_Padua_(Yucat%C3%A1n)",
+      "image": {
+        "file": "ConventodeIzamalYucatan.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:ConventodeIzamalYucatan.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/ConventodeIzamalYucatan.jpg/500px-ConventodeIzamalYucatan.jpg",
+        "artist": "RMM rodolfo@menendezymenendez.com",
+        "license": "Public domain"
+      }
+    },
+    "Q3774277": {
+      "qid": "Q3774277",
+      "lat": 43.3086,
+      "lon": -5.05361,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Santa_Mar%C3%ADa_la_Real_(Covadonga)",
+      "website": "https://santuariodecovadonga.es/",
+      "image": {
+        "file": "Covadonga, basilica 03.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Covadonga,_basilica_03.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Covadonga%2C_basilica_03.jpg/500px-Covadonga%2C_basilica_03.jpg",
+        "artist": "Luis Fermín TURIEL PEREDO",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q3878630": {
+      "qid": "Q3878630",
+      "lat": -33.25683,
+      "lon": -71.43827,
+      "countries": [
+        "cl"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_la_Virgen_de_Lo_V%C3%A1squez",
+      "image": {
+        "file": "Santuario de la Inmaculada de la Concepcion Lo Vasquez Virgen 03.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_la_Inmaculada_de_la_Concepcion_Lo_Vasquez_Virgen_03.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Santuario_de_la_Inmaculada_de_la_Concepcion_Lo_Vasquez_Virgen_03.jpg/500px-Santuario_de_la_Inmaculada_de_la_Concepcion_Lo_Vasquez_Virgen_03.jpg",
+        "artist": "Penarc",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q390131": {
+      "qid": "Q390131",
+      "lat": 4.60518,
+      "lon": -74.05544,
+      "countries": [
+        "co"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Se%C3%B1or_de_Monserrate",
+      "website": "http://www.cerromonserrate.com/",
+      "image": {
+        "file": "2019 Bogotá - Iglesia de Monserrate.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2019_Bogot%C3%A1_-_Iglesia_de_Monserrate.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/2019_Bogot%C3%A1_-_Iglesia_de_Monserrate.jpg/500px-2019_Bogot%C3%A1_-_Iglesia_de_Monserrate.jpg",
+        "artist": "Felipe Restrepo Acosta",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q4176": {
+      "qid": "Q4176",
+      "lat": 50.94139,
+      "lon": 6.95833,
+      "countries": [
+        "de"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Colonia",
+      "website": "http://www.koelner-dom.de/",
+      "image": {
+        "file": "Kölner Dom von Osten.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_von_Osten.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/K%C3%B6lner_Dom_von_Osten.jpg/500px-K%C3%B6lner_Dom_von_Osten.jpg",
+        "artist": "Thomas Wolf , www.foto-tw.de",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      }
+    },
+    "Q430626": {
+      "qid": "Q430626",
+      "lat": 32.73417,
+      "lon": 129.87028,
+      "countries": [
+        "jp"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_los_Veintis%C3%A9is_Santos_M%C3%A1rtires_de_Jap%C3%B3n",
+      "website": "https://nagasaki-oura-church.jp",
+      "image": {
+        "file": "Oura Cathedral 20180623.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Oura_Cathedral_20180623.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Oura_Cathedral_20180623.jpg/500px-Oura_Cathedral_20180623.jpg",
+        "artist": "Houjyou-Minori",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    },
+    "Q4425957": {
+      "qid": "Q4425957",
+      "lat": -34.1005,
+      "lon": -56.2141,
+      "countries": [
+        "uy"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Florida",
+      "image": {
+        "file": "Catedral de Florida.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Florida.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Catedral_de_Florida.jpg/500px-Catedral_de_Florida.jpg",
+        "artist": "Andrea Mazza",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q4425966": {
+      "qid": "Q4425966",
+      "lat": 20.5914,
+      "lon": -100.39663,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Quer%C3%A9taro",
+      "image": {
+        "file": "Catedral de Querétaro (México).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Quer%C3%A9taro_(M%C3%A9xico).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Catedral_de_Quer%C3%A9taro_%28M%C3%A9xico%29.jpg/500px-Catedral_de_Quer%C3%A9taro_%28M%C3%A9xico%29.jpg",
+        "artist": "Juan Carlos Fonseca Mata",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q4706745": {
+      "qid": "Q4706745",
+      "lat": 43.05833,
+      "lon": 12.58056,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_los_%C3%81ngeles",
+      "website": "http://www.porziuncola.org"
+    },
+    "Q48435": {
+      "qid": "Q48435",
+      "lat": 41.40369,
+      "lon": 2.17433,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_Expiatorio_de_la_Sagrada_Familia",
+      "website": "https://sagradafamilia.org/",
+      "image": {
+        "file": "SF maig 2026.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/SF_maig_2026.jpg/500px-SF_maig_2026.jpg",
+        "artist": "Canaan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q48605": {
+      "qid": "Q48605",
+      "lat": 12.435,
+      "lon": -86.8781,
+      "countries": [
+        "ni"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Le%C3%B3n_(Nicaragua)",
+      "image": {
+        "file": "Nicaragua 2017-03-13 (32976253324).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Nicaragua_2017-03-13_(32976253324).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Nicaragua_2017-03-13_%2832976253324%29.jpg/500px-Nicaragua_2017-03-13_%2832976253324%29.jpg",
+        "artist": "Guillaume Baviere from Uppsala, Sweden",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q4867361": {
+      "qid": "Q4867361",
+      "lat": -16.16636,
+      "lon": -69.08543,
+      "countries": [
+        "bo"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Copacabana",
+      "website": "https://www.turismoreligioso.travel/patronas-de-america/nuestra-senora-de-copacabana/"
+    },
+    "Q4867365": {
+      "qid": "Q4867365",
+      "lat": 17.06361,
+      "lon": -96.73028,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_la_Soledad_(Oaxaca)",
+      "image": {
+        "file": "BasilicaVirgenSoledadOaxaca.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:BasilicaVirgenSoledadOaxaca.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/BasilicaVirgenSoledadOaxaca.jpg/500px-BasilicaVirgenSoledadOaxaca.jpg",
+        "artist": "AlejandroLinaresGarcia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q4867367": {
+      "qid": "Q4867367",
+      "lat": 20.72128,
+      "lon": -103.39231,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Zapopan",
+      "image": {
+        "file": "Basilica de Zapopan atrio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_de_Zapopan_atrio.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Basilica_de_Zapopan_atrio.jpg/500px-Basilica_de_Zapopan_atrio.jpg",
+        "artist": "Iqmann",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "Q4868419": {
+      "qid": "Q4868419",
+      "lat": 18.47303,
+      "lon": -69.88394,
+      "countries": [
+        "do"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_primada_de_Am%C3%A9rica",
+      "website": "http://arquidiocesisd.org/catedral-santa-maria-de-la-encarnacion/",
+      "image": {
+        "file": "Dominikanische Republik Santo Domingo Basilica Catedral Menor de Santa Maria 02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Dominikanische_Republik_Santo_Domingo_Basilica_Catedral_Menor_de_Santa_Maria_02.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Dominikanische_Republik_Santo_Domingo_Basilica_Catedral_Menor_de_Santa_Maria_02.jpg/500px-Dominikanische_Republik_Santo_Domingo_Basilica_Catedral_Menor_de_Santa_Maria_02.jpg",
+        "artist": "Georg Karl Ell",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q4868422": {
+      "qid": "Q4868422",
+      "lat": 18.61611,
+      "lon": -68.71694,
+      "countries": [
+        "do"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_la_Altagracia_(Hig%C3%BCey)",
+      "image": {
+        "file": "BasílicaHigüey.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlicaHig%C3%BCey.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Bas%C3%ADlicaHig%C3%BCey.jpg/500px-Bas%C3%ADlicaHig%C3%BCey.jpg",
+        "artist": "Celiovmota",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q4868427": {
+      "qid": "Q4868427",
+      "lat": 20.05083,
+      "lon": -75.94896,
+      "countries": [
+        "cu"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_Santuario_Nacional_de_Nuestra_Se%C3%B1ora_de_la_Caridad_del_Cobre",
+      "image": {
+        "file": "Iglesia El Cobre Santiago de Cuba 2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Iglesia_El_Cobre_Santiago_de_Cuba_2.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Iglesia_El_Cobre_Santiago_de_Cuba_2.jpg/500px-Iglesia_El_Cobre_Santiago_de_Cuba_2.jpg",
+        "artist": "Escla",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q4868435": {
+      "qid": "Q4868435",
+      "lat": -0.215,
+      "lon": -78.50739,
+      "countries": [
+        "ec"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Voto_Nacional",
+      "website": "http://arquidiocesisdequito.com.ec/index.php/parroquias/vicaria-santa-mariana-de-jesus/zona-pastoral-quito-colonial-el-sagrario/280-sagrado-corazon-de-jesus-basilica-del-voto-nacional",
+      "image": {
+        "file": "Basilica del voto nacional.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_del_voto_nacional.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Basilica_del_voto_nacional.jpg/500px-Basilica_del_voto_nacional.jpg",
+        "artist": "Quito magnífico (shifted by Rabanus Flavus )",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q487036": {
+      "qid": "Q487036",
+      "lat": 37.56333,
+      "lon": 126.98722,
+      "countries": [
+        "kr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_la_Inmaculada_Concepci%C3%B3n_(Se%C3%BAl)",
+      "website": "http://www.mdsd.or.kr",
+      "image": {
+        "file": "Myeongdong Cathedral 6.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Myeongdong_Cathedral_6.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Myeongdong_Cathedral_6.jpg/500px-Myeongdong_Cathedral_6.jpg",
+        "artist": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q50008822": {
+      "qid": "Q50008822",
+      "lat": 21.10767,
+      "lon": -102.41567,
+      "countries": [
+        "mx"
+      ]
+    },
+    "Q5051804": {
+      "qid": "Q5051804",
+      "lat": 29.07509,
+      "lon": -110.95967,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Hermosillo",
+      "website": "http://catedraldehermosillo.com.mx/",
+      "image": {
+        "file": "Catedral de la Asunción en Hermosillo, Sonora. México. 02.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Asunci%C3%B3n_en_Hermosillo,_Sonora._M%C3%A9xico._02.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Catedral_de_la_Asunci%C3%B3n_en_Hermosillo%2C_Sonora._M%C3%A9xico._02.JPG/500px-Catedral_de_la_Asunci%C3%B3n_en_Hermosillo%2C_Sonora._M%C3%A9xico._02.JPG",
+        "artist": "Alvaro Dioni",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5052384": {
+      "qid": "Q5052384",
+      "lat": 18.46583,
+      "lon": -66.11778,
+      "countries": [
+        "us"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_San_Juan_Bautista_(San_Juan,_Puerto_Rico)",
+      "image": {
+        "file": "Catedral de San Juan Bautista a.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_San_Juan_Bautista_a.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Catedral_de_San_Juan_Bautista_a.jpg/500px-Catedral_de_San_Juan_Bautista_a.jpg",
+        "artist": "https://www.flickr.com/people/oquendo/",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q5052422": {
+      "qid": "Q5052422",
+      "lat": 19.19977,
+      "lon": -96.13828,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Veracruz",
+      "image": {
+        "file": "FacadeCatVeracruz.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:FacadeCatVeracruz.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/FacadeCatVeracruz.JPG/500px-FacadeCatVeracruz.JPG",
+        "artist": "AlejandroLinaresGarcia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q5146830": {
+      "qid": "Q5146830",
+      "lat": 20.59306,
+      "lon": -100.38333,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_y_exconvento_de_la_Cruz",
+      "image": {
+        "file": "Convento de la Cruz Querétaro.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Convento_de_la_Cruz_Quer%C3%A9taro.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Convento_de_la_Cruz_Quer%C3%A9taro.JPG/500px-Convento_de_la_Cruz_Quer%C3%A9taro.JPG",
+        "artist": "Adamcastforth",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5192604": {
+      "qid": "Q5192604",
+      "lat": 18.92021,
+      "lon": -99.23678,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Cuernavaca",
+      "website": "http://catedraldecuernavaca.org",
+      "image": {
+        "file": "02564 COPIA CATEDRAL CUERNAVACA.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:02564_COPIA_CATEDRAL_CUERNAVACA.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/02564_COPIA_CATEDRAL_CUERNAVACA.jpg/500px-02564_COPIA_CATEDRAL_CUERNAVACA.jpg",
+        "artist": "José Luis Tristán Espino",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5201720": {
+      "qid": "Q5201720",
+      "lat": -12.04558,
+      "lon": -77.03743,
+      "countries": [
+        "pe"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_y_Monasterio_de_Las_Nazarenas",
+      "image": {
+        "file": "Las Nazarenas, Lima 2004.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Las_Nazarenas,_Lima_2004.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Las_Nazarenas%2C_Lima_2004.jpg/500px-Las_Nazarenas%2C_Lima_2004.jpg",
+        "artist": "12C HSMN",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5352394": {
+      "qid": "Q5352394",
+      "lat": 24.23333,
+      "lon": -99.61333,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/El_Chorrito"
+    },
+    "Q538462": {
+      "qid": "Q538462",
+      "lat": 19.5277,
+      "lon": -96.923,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Xalapa"
+    },
+    "Q5419362": {
+      "qid": "Q5419362",
+      "lat": 37.17599,
+      "lon": -3.59904,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Granada",
+      "website": "http://catedraldegranada.com/",
+      "image": {
+        "file": "Spain Andalusia Granada BW 2015-10-25 13-20-43.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Spain_Andalusia_Granada_BW_2015-10-25_13-20-43.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Spain_Andalusia_Granada_BW_2015-10-25_13-20-43.jpg/500px-Spain_Andalusia_Granada_BW_2015-10-25_13-20-43.jpg",
+        "artist": "Berthold Werner",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5493405": {
+      "qid": "Q5493405",
+      "lat": 20.08056,
+      "lon": -98.36778,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Tulancingo",
+      "image": {
+        "file": "CathTulancingo.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:CathTulancingo.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/CathTulancingo.JPG/500px-CathTulancingo.JPG",
+        "artist": "Thelmadatter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q56208139": {
+      "qid": "Q56208139",
+      "lat": -34.6379,
+      "lon": -58.5281,
+      "countries": [
+        "ar"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_de_San_Cayetano_(Buenos_Aires)",
+      "website": "https://www.sancayetano.org.ar/",
+      "image": {
+        "file": "Archivo General de la Nación Argentina sin fecha Buenos Aires, barrio de Liniers, Iglesia de San Cayetano.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Archivo_General_de_la_Naci%C3%B3n_Argentina_sin_fecha_Buenos_Aires,_barrio_de_Liniers,_Iglesia_de_San_Cayetano.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Archivo_General_de_la_Naci%C3%B3n_Argentina_sin_fecha_Buenos_Aires%2C_barrio_de_Liniers%2C_Iglesia_de_San_Cayetano.jpg/500px-Archivo_General_de_la_Naci%C3%B3n_Argentina_sin_fecha_Buenos_Aires%2C_barrio_de_Liniers%2C_Iglesia_de_San_Cayetano.jpg",
+        "artist": "Autor desconocido",
+        "license": "Public domain"
+      }
+    },
+    "Q5648854": {
+      "qid": "Q5648854",
+      "lat": 24.8087,
+      "lon": -107.3939,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Culiac%C3%A1n",
+      "image": {
+        "file": "Culiacan,sinaloa..JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Culiacan,sinaloa..JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Culiacan%2Csinaloa..JPG/500px-Culiacan%2Csinaloa..JPG",
+        "artist": "Orland77",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5679692": {
+      "qid": "Q5679692",
+      "lat": 25.88019,
+      "lon": -97.50356,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Matamoros",
+      "image": {
+        "file": "Catedral Nuestra Señora del Refugio.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Nuestra_Se%C3%B1ora_del_Refugio.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Catedral_Nuestra_Se%C3%B1ora_del_Refugio.JPG/500px-Catedral_Nuestra_Se%C3%B1ora_del_Refugio.JPG",
+        "artist": "M. Campos",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "Q56811416": {
+      "qid": "Q56811416",
+      "lat": 19.47228,
+      "lon": -99.25149,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_los_Remedios",
+      "website": "http://basilicadelosremedios.com",
+      "image": {
+        "file": "Los Remedios - panoramio (8).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Los_Remedios_-_panoramio_(8).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Los_Remedios_-_panoramio_%288%29.jpg/500px-Los_Remedios_-_panoramio_%288%29.jpg",
+        "artist": "Octavio Alonso Maya …",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5694278": {
+      "qid": "Q5694278",
+      "lat": 22.15172,
+      "lon": -100.97553,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_San_Luis_Potos%C3%AD",
+      "image": {
+        "file": "Metropolitan Cathedral - San Luis Potosi - Mexico (32486136258).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Metropolitan_Cathedral_-_San_Luis_Potosi_-_Mexico_(32486136258).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Metropolitan_Cathedral_-_San_Luis_Potosi_-_Mexico_%2832486136258%29.jpg/500px-Metropolitan_Cathedral_-_San_Luis_Potosi_-_Mexico_%2832486136258%29.jpg",
+        "artist": "Adam Jones from Kelowna, BC, Canada",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q5721926": {
+      "qid": "Q5721926",
+      "lat": 20.11944,
+      "lon": -98.74139,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_Menor_de_Nuestra_Se%C3%B1ora_de_Guadalupe_(Pachuca)",
+      "image": {
+        "file": "Fachada 3. Basílica de Santa María de Guadalupe de Pachuca, México..jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fachada_3._Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe_de_Pachuca,_M%C3%A9xico..jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Fachada_3._Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe_de_Pachuca%2C_M%C3%A9xico..jpg/500px-Fachada_3._Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Guadalupe_de_Pachuca%2C_M%C3%A9xico..jpg",
+        "artist": "Enrique López-Tamayo Biosca from Ciudad de México, Mexico",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q5721959": {
+      "qid": "Q5721959",
+      "lat": 10.64303,
+      "lon": -71.61589,
+      "countries": [
+        "ve"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Chiquinquir%C3%A1_(Maracaibo)",
+      "image": {
+        "file": "Basílica de Nuestra Señora de Chiquinquirá II.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Chiquinquir%C3%A1_II.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Chiquinquir%C3%A1_II.JPG/500px-Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Chiquinquir%C3%A1_II.JPG",
+        "artist": "Rjcastillo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5721961": {
+      "qid": "Q5721961",
+      "lat": 19.41594,
+      "lon": -98.14089,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_la_Misericordia_(Apizaco)",
+      "image": {
+        "file": "Basilica Apizaco.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_Apizaco.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Basilica_Apizaco.jpg/500px-Basilica_Apizaco.jpg",
+        "artist": "AlejandroLinaresGarcia (changes by Rabanus Flavus )",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q5721982": {
+      "qid": "Q5721982",
+      "lat": 5.61861,
+      "lon": -73.81706,
+      "countries": [
+        "co"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_del_Rosario_(Chiquinquir%C3%A1)",
+      "image": {
+        "file": "Basilica Chiquinquira 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_Chiquinquira_01.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Basilica_Chiquinquira_01.jpg/500px-Basilica_Chiquinquira_01.jpg",
+        "artist": "Docfon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5722062": {
+      "qid": "Q5722062",
+      "lat": 14.08037,
+      "lon": -87.15707,
+      "countries": [
+        "hn"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Suyapa",
+      "image": {
+        "file": "Basilica Virgen de Suyapa.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_Virgen_de_Suyapa.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Basilica_Virgen_de_Suyapa.jpg/500px-Basilica_Virgen_de_Suyapa.jpg",
+        "artist": "Marduk",
+        "license": "Public domain"
+      }
+    },
+    "Q5722083": {
+      "qid": "Q5722083",
+      "lat": 38.1075,
+      "lon": -1.86,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_la_Vera_Cruz",
+      "image": {
+        "file": "Caravaca-castillo-santuario-Vera-Cruz.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Caravaca-castillo-santuario-Vera-Cruz.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Caravaca-castillo-santuario-Vera-Cruz.jpg/500px-Caravaca-castillo-santuario-Vera-Cruz.jpg",
+        "artist": "Darabuc",
+        "license": "Public domain"
+      }
+    },
+    "Q5722098": {
+      "qid": "Q5722098",
+      "lat": 37.39716,
+      "lon": -5.99606,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Jes%C3%BAs_del_Gran_Poder",
+      "image": {
+        "file": "Fachada de la basílica.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_bas%C3%ADlica.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Fachada_de_la_bas%C3%ADlica.JPG/500px-Fachada_de_la_bas%C3%ADlica.JPG",
+        "artist": "Pirado",
+        "license": "Public domain"
+      }
+    },
+    "Q5722131": {
+      "qid": "Q5722131",
+      "lat": -12.04409,
+      "lon": -77.03193,
+      "countries": [
+        "pe"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_y_convento_de_Santo_Domingo",
+      "image": {
+        "file": "Convento Santo Domingo - Lima.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Convento_Santo_Domingo_-_Lima.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Convento_Santo_Domingo_-_Lima.jpg/500px-Convento_Santo_Domingo_-_Lima.jpg",
+        "artist": "Ingo Mehling",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q573920": {
+      "qid": "Q573920",
+      "lat": 50.8125,
+      "lon": 19.09722,
+      "countries": [
+        "pl"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Jasna_G%C3%B3ra",
+      "website": "http://www.jasnagora.pl/",
+      "image": {
+        "file": "Jasna Góra i otoczenie 06.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jasna_G%C3%B3ra_i_otoczenie_06.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Jasna_G%C3%B3ra_i_otoczenie_06.jpg/500px-Jasna_G%C3%B3ra_i_otoczenie_06.jpg",
+        "artist": "Ebielmaj",
+        "license": "CC BY-SA 3.0 pl",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en"
+      }
+    },
+    "Q5748432": {
+      "qid": "Q5748432",
+      "lat": 19.48618,
+      "lon": -99.11598,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Capilla_del_Cerrito",
+      "image": {
+        "file": "Capilla del Cerrito.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Capilla_del_Cerrito.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Capilla_del_Cerrito.JPG/500px-Capilla_del_Cerrito.JPG",
+        "artist": "Patricia Alzuarte Díaz",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758353": {
+      "qid": "Q5758353",
+      "lat": 19.24313,
+      "lon": -103.72779,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_menor_de_Colima",
+      "image": {
+        "file": "Catedral de Colima.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Colima.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Catedral_de_Colima.jpg/500px-Catedral_de_Colima.jpg",
+        "artist": "Salvador alc",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758355": {
+      "qid": "Q5758355",
+      "lat": 24.0251,
+      "lon": -104.6703,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Durango",
+      "website": "https://catedraldedurango.mx",
+      "image": {
+        "file": "Catedral durango.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_durango.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Catedral_durango.jpg/500px-Catedral_durango.jpg",
+        "artist": "https://www.flickr.com/photos/oliveralex/",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q5758358": {
+      "qid": "Q5758358",
+      "lat": 21.1242,
+      "lon": -101.6819,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Le%C3%B3n",
+      "image": {
+        "file": "Catedral5.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral5.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Catedral5.JPG/500px-Catedral5.JPG",
+        "artist": "Marbet",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758361": {
+      "qid": "Q5758361",
+      "lat": 23.20086,
+      "lon": -106.42186,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Mazatl%C3%A1n",
+      "website": "https://sinaloa.travel/directorio/catedral-basilica-de-la-inmaculada-concepcion",
+      "image": {
+        "file": "Catedral Basílica de la Inmaculada Concepción 2012-09-08 18-20-27.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Bas%C3%ADlica_de_la_Inmaculada_Concepci%C3%B3n_2012-09-08_18-20-27.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Catedral_Bas%C3%ADlica_de_la_Inmaculada_Concepci%C3%B3n_2012-09-08_18-20-27.jpg/500px-Catedral_Bas%C3%ADlica_de_la_Inmaculada_Concepci%C3%B3n_2012-09-08_18-20-27.jpg",
+        "artist": "wittenbergman",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758365": {
+      "qid": "Q5758365",
+      "lat": 21.24545,
+      "lon": -102.33402,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_San_Juan_de_los_Lagos",
+      "image": {
+        "file": "Basílica de San Juan de los Lagos.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_San_Juan_de_los_Lagos.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Bas%C3%ADlica_de_San_Juan_de_los_Lagos.jpg/500px-Bas%C3%ADlica_de_San_Juan_de_los_Lagos.jpg",
+        "artist": "pedro sanchez",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "Q5758380": {
+      "qid": "Q5758380",
+      "lat": -0.22028,
+      "lon": -78.51417,
+      "countries": [
+        "ec"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito",
+      "website": "http://www.arquidiocesisdequito.ec/link_catedral.htm",
+      "image": {
+        "file": "Metropolitan Cathedral of Quito.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Metropolitan_Cathedral_of_Quito.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Metropolitan_Cathedral_of_Quito.jpg/500px-Metropolitan_Cathedral_of_Quito.jpg",
+        "artist": "Ángel M. Felicísimo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q5758389": {
+      "qid": "Q5758389",
+      "lat": 25.66567,
+      "lon": -100.30961,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Monterrey",
+      "image": {
+        "file": "Monterrey - Catedral de la Inmaculada Concepción - 4.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Monterrey_-_Catedral_de_la_Inmaculada_Concepci%C3%B3n_-_4.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Monterrey_-_Catedral_de_la_Inmaculada_Concepci%C3%B3n_-_4.jpg/500px-Monterrey_-_Catedral_de_la_Inmaculada_Concepci%C3%B3n_-_4.jpg",
+        "artist": "Peter Potrowl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q5758391": {
+      "qid": "Q5758391",
+      "lat": 8.95252,
+      "lon": -79.53521,
+      "countries": [
+        "pa"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Panam%C3%A1",
+      "image": {
+        "file": "Panama Catedral Metropolitana.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Panama_Catedral_Metropolitana.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Panama_Catedral_Metropolitana.jpg/500px-Panama_Catedral_Metropolitana.jpg",
+        "artist": "Editorpana",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "Q5758393": {
+      "qid": "Q5758393",
+      "lat": 19.5378,
+      "lon": -99.1941,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Tlalnepantla",
+      "image": {
+        "file": "Catedral de Corpus Christi.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Corpus_Christi.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Catedral_de_Corpus_Christi.JPG/500px-Catedral_de_Corpus_Christi.JPG",
+        "artist": "Pastoral de la Comunicación",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758434": {
+      "qid": "Q5758434",
+      "lat": 19.84608,
+      "lon": -90.53622,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Campeche",
+      "image": {
+        "file": "Campeche6.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Campeche6.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Campeche6.jpg/500px-Campeche6.jpg",
+        "artist": "lapin.lapin",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q5758442": {
+      "qid": "Q5758442",
+      "lat": 20.52242,
+      "lon": -100.81174,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Celaya",
+      "image": {
+        "file": "Monumentos (Celaya, Guanajuato).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Monumentos_(Celaya,_Guanajuato).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Monumentos_%28Celaya%2C_Guanajuato%29.jpg/500px-Monumentos_%28Celaya%2C_Guanajuato%29.jpg",
+        "artist": "Juan Carlos Fonseca Mata",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q5758449": {
+      "qid": "Q5758449",
+      "lat": 19.70361,
+      "lon": -103.46306,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Ciudad_Guzm%C3%A1n",
+      "image": {
+        "file": "Catedral de Cd. Guzmán.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Cd._Guzm%C3%A1n.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Catedral_de_Cd._Guzm%C3%A1n.JPG/500px-Catedral_de_Cd._Guzm%C3%A1n.JPG",
+        "artist": "Kato99",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758452": {
+      "qid": "Q5758452",
+      "lat": 31.73858,
+      "lon": -106.48679,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Ciudad_Ju%C3%A1rez",
+      "website": "https://diocesisciudadjuarez.com/",
+      "image": {
+        "file": "Juarez Cathedrale et mission 24-02-2007.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Juarez_Cathedrale_et_mission_24-02-2007.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Juarez_Cathedrale_et_mission_24-02-2007.jpg/500px-Juarez_Cathedrale_et_mission_24-02-2007.jpg",
+        "artist": "François Hirsch",
+        "license": "Public domain"
+      }
+    },
+    "Q5758458": {
+      "qid": "Q5758458",
+      "lat": 23.73153,
+      "lon": -99.15069,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Ciudad_Victoria",
+      "image": {
+        "file": "Catedral Ciudad Victoria, Sagrado Corazón de Jesús, Ciudad Victoria, Estado de Tamaulipas, México (10634382494).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Ciudad_Victoria,_Sagrado_Coraz%C3%B3n_de_Jes%C3%BAs,_Ciudad_Victoria,_Estado_de_Tamaulipas,_M%C3%A9xico_(10634382494).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Catedral_Ciudad_Victoria%2C_Sagrado_Coraz%C3%B3n_de_Jes%C3%BAs%2C_Ciudad_Victoria%2C_Estado_de_Tamaulipas%2C_M%C3%A9xico_%2810634382494%29.jpg/500px-Catedral_Ciudad_Victoria%2C_Sagrado_Coraz%C3%B3n_de_Jes%C3%BAs%2C_Ciudad_Victoria%2C_Estado_de_Tamaulipas%2C_M%C3%A9xico_%2810634382494%29.jpg",
+        "artist": "Catedrales e Iglesias/Cathedrals and Churches from Ciudad de México, Mexico",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q5758476": {
+      "qid": "Q5758476",
+      "lat": 17.80717,
+      "lon": -97.77531,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Huajuapan_de_Le%C3%B3n",
+      "image": {
+        "file": "CathedralHuajuapan2.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:CathedralHuajuapan2.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/CathedralHuajuapan2.JPG/500px-CathedralHuajuapan2.JPG",
+        "artist": "Thelmadatter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758481": {
+      "qid": "Q5758481",
+      "lat": 20.675,
+      "lon": -101.34667,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Irapuato",
+      "image": {
+        "file": "Nuestra Señora de la Soledad Irapuato.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Nuestra_Se%C3%B1ora_de_la_Soledad_Irapuato.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Nuestra_Se%C3%B1ora_de_la_Soledad_Irapuato.JPG/500px-Nuestra_Se%C3%B1ora_de_la_Soledad_Irapuato.JPG",
+        "artist": "Beda Angehrn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758514": {
+      "qid": "Q5758514",
+      "lat": 19.31389,
+      "lon": -98.23778,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Tlaxcala",
+      "image": {
+        "file": "Capilla Campanario.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Capilla_Campanario.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Capilla_Campanario.jpg/500px-Capilla_Campanario.jpg",
+        "artist": "David S. Aguirre Palestina",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    },
+    "Q5758537": {
+      "qid": "Q5758537",
+      "lat": 18.8495,
+      "lon": -97.10502,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Orizaba",
+      "image": {
+        "file": "Orizaba3.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Orizaba3.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Orizaba3.jpg/500px-Orizaba3.jpg",
+        "artist": "Airvillanueva",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758554": {
+      "qid": "Q5758554",
+      "lat": 25.42167,
+      "lon": -101,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Saltillo",
+      "image": {
+        "file": "Catedral Santiago Saltillo Coah Mex Front.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Santiago_Saltillo_Coah_Mex_Front.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Catedral_Santiago_Saltillo_Coah_Mex_Front.JPG/500px-Catedral_Santiago_Saltillo_Coah_Mex_Front.JPG",
+        "artist": "Dupondt",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758570": {
+      "qid": "Q5758570",
+      "lat": 18.44861,
+      "lon": -95.21194,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_San_Jos%C3%A9_y_San_Andr%C3%A9s_(San_Andr%C3%A9s_Tuxtla)",
+      "image": {
+        "file": "CathedralSanAndresTuxtla02.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:CathedralSanAndresTuxtla02.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/CathedralSanAndresTuxtla02.JPG/500px-CathedralSanAndresTuxtla02.JPG",
+        "artist": "AlejandroLinaresGarcia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758577": {
+      "qid": "Q5758577",
+      "lat": 16.7533,
+      "lon": -93.1158,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Tuxtla"
+    },
+    "Q5758594": {
+      "qid": "Q5758594",
+      "lat": 17.55261,
+      "lon": -99.50133,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Chilpancingo",
+      "image": {
+        "file": "Catedralchilpancingo2.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedralchilpancingo2.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Catedralchilpancingo2.JPG/500px-Catedralchilpancingo2.JPG",
+        "artist": "Ibiza1808",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758604": {
+      "qid": "Q5758604",
+      "lat": 22.21639,
+      "lon": -97.8575,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Tampico",
+      "image": {
+        "file": "Catedral de la Inmaculada Concepción desde Edificio.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Inmaculada_Concepci%C3%B3n_desde_Edificio.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Catedral_de_la_Inmaculada_Concepci%C3%B3n_desde_Edificio.JPG/500px-Catedral_de_la_Inmaculada_Concepci%C3%B3n_desde_Edificio.JPG",
+        "artist": "JuanGLoya",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758606": {
+      "qid": "Q5758606",
+      "lat": 21.51181,
+      "lon": -104.89119,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Tepic",
+      "image": {
+        "file": "Catedral de Nuestra Señora de la Asunción, Tepic.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n,_Tepic.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n%2C_Tepic.JPG/500px-Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n%2C_Tepic.JPG",
+        "artist": "Michelle Domínguez Granillo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758610": {
+      "qid": "Q5758610",
+      "lat": 19.51347,
+      "lon": -98.88375,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Texcoco",
+      "image": {
+        "file": "TexcocoCathFacade2.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:TexcocoCathFacade2.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/TexcocoCathFacade2.JPG/500px-TexcocoCathFacade2.JPG",
+        "artist": "Thelmadatter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758613": {
+      "qid": "Q5758613",
+      "lat": 19.29139,
+      "lon": -99.65722,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_Toluca",
+      "image": {
+        "file": "CatTolucaMexSt.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:CatTolucaMexSt.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/CatTolucaMexSt.JPG/500px-CatTolucaMexSt.JPG",
+        "artist": "Thelmadatter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q5758616": {
+      "qid": "Q5758616",
+      "lat": 20.055,
+      "lon": -99.343,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Tula",
+      "image": {
+        "file": "Catedral de tula.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_tula.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Catedral_de_tula.jpg/500px-Catedral_de_tula.jpg",
+        "artist": "g_leon_h",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q5758629": {
+      "qid": "Q5758629",
+      "lat": 20.96712,
+      "lon": -89.62259,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_San_Ildefonso_(M%C3%A9rida)"
+    },
+    "Q5758636": {
+      "qid": "Q5758636",
+      "lat": 19.98364,
+      "lon": -102.28503,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Zamora_de_Hidalgo",
+      "image": {
+        "file": "Catedral Zamora-Mich.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Zamora-Mich.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Catedral_Zamora-Mich.jpg/500px-Catedral_Zamora-Mich.jpg",
+        "artist": "Moadib",
+        "license": "Public domain"
+      }
+    },
+    "Q5800956": {
+      "qid": "Q5800956",
+      "lat": 8.91542,
+      "lon": -69.77289,
+      "countries": [
+        "ve"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_Menor_Santuario_Nacional_de_Nuestra_Se%C3%B1ora_de_Coromoto",
+      "website": "http://www.santuariobasilicacoromoto.com",
+      "image": {
+        "file": "Basílica de la Virgen de Coromoto.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_la_Virgen_de_Coromoto.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/47/Bas%C3%ADlica_de_la_Virgen_de_Coromoto.jpg",
+        "artist": "Sarcus06",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q583900": {
+      "qid": "Q583900",
+      "lat": -12.9237,
+      "lon": -38.5081,
+      "countries": [
+        "br"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_de_Nuestro_Se%C3%B1or_de_Bonfim",
+      "website": "http://santuariosenhordobonfim.com/",
+      "image": {
+        "file": "Senhordobonfim.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Senhordobonfim.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Senhordobonfim.jpg/500px-Senhordobonfim.jpg",
+        "artist": "Andrevruas",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "Q5912518": {
+      "qid": "Q5912518",
+      "lat": 25.66971,
+      "lon": -100.32602,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_de_la_Pur%C3%ADsima_(Monterrey)",
+      "image": {
+        "file": "Lapurisima.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Lapurisima.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Lapurisima.JPG/500px-Lapurisima.JPG",
+        "artist": "Pacogq",
+        "license": "Public domain"
+      }
+    },
+    "Q5991759": {
+      "qid": "Q5991759",
+      "lat": 40.65542,
+      "lon": -4.70271,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia-convento_de_Santa_Teresa",
+      "image": {
+        "file": "Avila Convento de Sta Theresa01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Avila_Convento_de_Sta_Theresa01.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Avila_Convento_de_Sta_Theresa01.jpg/500px-Avila_Convento_de_Sta_Theresa01.jpg",
+        "artist": "Håkan Svensson",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "Q5991792": {
+      "qid": "Q5991792",
+      "lat": 19.05815,
+      "lon": -98.30178,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Nuestra_Se%C3%B1ora_de_los_Remedios_(San_Pedro_Cholula)",
+      "image": {
+        "file": "Santuario de Nuestra Señora de los Remedios Cholula 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_Nuestra_Se%C3%B1ora_de_los_Remedios_Cholula_01.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Santuario_de_Nuestra_Se%C3%B1ora_de_los_Remedios_Cholula_01.jpg/500px-Santuario_de_Nuestra_Se%C3%B1ora_de_los_Remedios_Cholula_01.jpg",
+        "artist": "Burkhard Mücke",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q60365436": {
+      "qid": "Q60365436",
+      "lat": 44.85886,
+      "lon": 5.97863,
+      "countries": [
+        "fr"
+      ],
+      "website": "http://lasalette.cef.fr/",
+      "image": {
+        "file": "Panorama LaSalette.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Panorama_LaSalette.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Panorama_LaSalette.jpg/500px-Panorama_LaSalette.jpg",
+        "artist": "Gilles CHARLES",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q6046327": {
+      "qid": "Q6046327",
+      "lat": 16.23757,
+      "lon": -97.29261,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "Juquilita.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Juquilita.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/84/Juquilita.jpg",
+        "artist": "Autor desconocido",
+        "license": "Public domain"
+      }
+    },
+    "Q610961": {
+      "qid": "Q610961",
+      "lat": 19.43417,
+      "lon": -99.13306,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico",
+      "website": "https://catedralmetropolitana.mx",
+      "image": {
+        "file": "Catedral Metropolitana de la Ciudad de México 1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg/500px-Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg",
+        "artist": "ProtoplasmaKid",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q6113598": {
+      "qid": "Q6113598",
+      "lat": 19.53325,
+      "lon": -102.24733,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_del_Se%C3%B1or_de_los_Milagros_(Michoac%C3%A1n)",
+      "image": {
+        "file": "ParicutinMichoacan029.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:ParicutinMichoacan029.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/ParicutinMichoacan029.JPG/500px-ParicutinMichoacan029.JPG",
+        "artist": "AlejandroLinaresGarcia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q6119471": {
+      "qid": "Q6119471",
+      "lat": 19.24,
+      "lon": -98.33306,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/San_Miguel_del_Milagro",
+      "image": {
+        "file": "San miguel del milagro nativitas tlaxcala..jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:San_miguel_del_milagro_nativitas_tlaxcala..jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/San_miguel_del_milagro_nativitas_tlaxcala..jpg/500px-San_miguel_del_milagro_nativitas_tlaxcala..jpg",
+        "artist": "Mario guerrero ledesma 1",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q6121493": {
+      "qid": "Q6121493",
+      "lat": 19.35719,
+      "lon": -99.09169,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Iztapalapa",
+      "image": {
+        "file": "La Cuevita de Iztapalapa en Semana Santa.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:La_Cuevita_de_Iztapalapa_en_Semana_Santa.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/La_Cuevita_de_Iztapalapa_en_Semana_Santa.jpg/500px-La_Cuevita_de_Iztapalapa_en_Semana_Santa.jpg",
+        "artist": "Yavidaxiu",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "Q6121508": {
+      "qid": "Q6121508",
+      "lat": 20.68444,
+      "lon": -103.34806,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe_(Guadalajara,_Jalisco)",
+      "image": {
+        "file": "Santuario de Guadalupe - GDL JAL.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_Guadalupe_-_GDL_JAL.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Santuario_de_Guadalupe_-_GDL_JAL.jpg/500px-Santuario_de_Guadalupe_-_GDL_JAL.jpg",
+        "artist": "El Gran Dee",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q6121546": {
+      "qid": "Q6121546",
+      "lat": 23.22917,
+      "lon": -102.84083,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Plateros",
+      "website": "http://santuariodeplateros.com.mx",
+      "image": {
+        "file": "Santuario del Santo Niño de Atocha 02.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_del_Santo_Ni%C3%B1o_de_Atocha_02.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Santuario_del_Santo_Ni%C3%B1o_de_Atocha_02.JPG/500px-Santuario_del_Santo_Ni%C3%B1o_de_Atocha_02.JPG",
+        "artist": "Francisco Javier Alavarez Aparicio",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q6121563": {
+      "qid": "Q6121563",
+      "lat": -32.89277,
+      "lon": -70.67921,
+      "countries": [
+        "cl"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Santa_Teresa_de_Los_Andes"
+    },
+    "Q6141009": {
+      "qid": "Q6141009",
+      "lat": 21.12028,
+      "lon": -101.67471,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_Expiatorio_(Le%C3%B3n)",
+      "image": {
+        "file": "Fachada lateral del Templo Expiatorio de León, Gto., México 2.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Fachada_lateral_del_Templo_Expiatorio_de_Le%C3%B3n,_Gto.,_M%C3%A9xico_2.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Fachada_lateral_del_Templo_Expiatorio_de_Le%C3%B3n%2C_Gto.%2C_M%C3%A9xico_2.JPG/500px-Fachada_lateral_del_Templo_Expiatorio_de_Le%C3%B3n%2C_Gto.%2C_M%C3%A9xico_2.JPG",
+        "artist": "Luisalvaz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q6141077": {
+      "qid": "Q6141077",
+      "lat": 20.56843,
+      "lon": -101.20034,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Parroquia_del_Se%C3%B1or_del_Hospital_(Salamanca)",
+      "image": {
+        "file": "SeñorHospitalSalamanca003.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Se%C3%B1orHospitalSalamanca003.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Se%C3%B1orHospitalSalamanca003.jpg/500px-Se%C3%B1orHospitalSalamanca003.jpg",
+        "artist": "AlejandroLinaresGarcia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q616513": {
+      "qid": "Q616513",
+      "lat": 19.98365,
+      "lon": -102.28082,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_Diocesano_de_Nuestra_Se%C3%B1ora_de_Guadalupe",
+      "image": {
+        "file": "Santuario deGuadalupe Mexico.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_deGuadalupe_Mexico.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Santuario_deGuadalupe_Mexico.jpg/500px-Santuario_deGuadalupe_Mexico.jpg",
+        "artist": "Maximiliandrake",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q624556": {
+      "qid": "Q624556",
+      "lat": 40.75861,
+      "lon": -73.97639,
+      "countries": [
+        "us"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_San_Patricio_(Nueva_York)",
+      "website": "https://saintpatrickscathedral.org/",
+      "image": {
+        "file": "StPatCathExt1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:StPatCathExt1.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ee/StPatCathExt1.jpg",
+        "artist": "MoTabChoir01",
+        "license": "Public domain"
+      }
+    },
+    "Q63148167": {
+      "qid": "Q63148167",
+      "lat": -0.11109,
+      "lon": -78.29615,
+      "countries": [
+        "ec"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_El_Quinche",
+      "image": {
+        "file": "Santuario de El Quinche, El Quinche, Ecuador, 2015-07-21, DD 03.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_El_Quinche,_El_Quinche,_Ecuador,_2015-07-21,_DD_03.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Santuario_de_El_Quinche%2C_El_Quinche%2C_Ecuador%2C_2015-07-21%2C_DD_03.JPG/500px-Santuario_de_El_Quinche%2C_El_Quinche%2C_Ecuador%2C_2015-07-21%2C_DD_03.JPG",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q63213972": {
+      "qid": "Q63213972",
+      "lat": 21.88435,
+      "lon": -102.30124,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_del_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe_(Aguascalientes)",
+      "image": {
+        "file": "Templo del Santuario de Nuestra Señora de Guadalupe, Aguascalientes, Ags..jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_del_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe,_Aguascalientes,_Ags..jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Templo_del_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe%2C_Aguascalientes%2C_Ags..jpg/500px-Templo_del_Santuario_de_Nuestra_Se%C3%B1ora_de_Guadalupe%2C_Aguascalientes%2C_Ags..jpg",
+        "artist": "Luisalvaz",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q6394268": {
+      "qid": "Q6394268",
+      "lat": 3.8972,
+      "lon": -76.302,
+      "countries": [
+        "co"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Se%C3%B1or_de_los_Milagros_(Buga)",
+      "image": {
+        "file": "Basílica de Buga.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Buga.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Bas%C3%ADlica_de_Buga.jpg/500px-Bas%C3%ADlica_de_Buga.jpg",
+        "artist": "Jordi Gomara ( itaca2000 )",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "Q63974283": {
+      "qid": "Q63974283",
+      "lat": 19.02988,
+      "lon": -98.3197,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://en.wikipedia.org/wiki/Church_of_Santa_Mar%C3%ADa_Tonantzintla",
+      "image": {
+        "file": "Cholula, Puebla, Mexico (2018) - 119.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cholula,_Puebla,_Mexico_(2018)_-_119.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Cholula%2C_Puebla%2C_Mexico_%282018%29_-_119.jpg/500px-Cholula%2C_Puebla%2C_Mexico_%282018%29_-_119.jpg",
+        "artist": "Another Believer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q6407466": {
+      "qid": "Q6407466",
+      "lat": 24.16167,
+      "lon": -110.31278,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_La_Paz_(M%C3%A9xico)",
+      "image": {
+        "file": "La Paz Cathedral.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:La_Paz_Cathedral.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/La_Paz_Cathedral.jpg/500px-La_Paz_Cathedral.jpg",
+        "artist": "Daniel Morgan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q6407543": {
+      "qid": "Q6407543",
+      "lat": 17.98917,
+      "lon": -92.92806,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_del_Se%C3%B1or_de_Tabasco",
+      "image": {
+        "file": "Catedral de Villahermosa 6.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Villahermosa_6.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Catedral_de_Villahermosa_6.JPG/500px-Catedral_de_Villahermosa_6.JPG",
+        "artist": "Alfonsobouchot",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q654996": {
+      "qid": "Q654996",
+      "lat": 43.44093,
+      "lon": 13.61092,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_la_Santa_Casa",
+      "website": "https://www.santuarioloreto.va/",
+      "image": {
+        "file": "Basilica Pontificia della Santa Casa di Loreto.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg/500px-Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg",
+        "artist": "Loreto250706.JPG : Mroselli derivative work: Rabanus Flavus",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    },
+    "Q666552": {
+      "qid": "Q666552",
+      "lat": 10.29402,
+      "lon": 123.90147,
+      "countries": [
+        "ph"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Santo_Ni%C3%B1o",
+      "website": "http://www.basilicasantonino.org.ph",
+      "image": {
+        "file": "Basilica Minore del Santo Niño de Cebu (Osmeña Boulevard, Cebu City; 09-05-2022).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_Minore_del_Santo_Ni%C3%B1o_de_Cebu_(Osme%C3%B1a_Boulevard,_Cebu_City;_09-05-2022).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Basilica_Minore_del_Santo_Ni%C3%B1o_de_Cebu_%28Osme%C3%B1a_Boulevard%2C_Cebu_City%3B_09-05-2022%29.jpg/500px-Basilica_Minore_del_Santo_Ni%C3%B1o_de_Cebu_%28Osme%C3%B1a_Boulevard%2C_Cebu_City%3B_09-05-2022%29.jpg",
+        "artist": "Patrickroque01",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q669743": {
+      "qid": "Q669743",
+      "lat": 47.77278,
+      "lon": 15.31861,
+      "countries": [
+        "at"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Mariazell",
+      "website": "http://www.basilika-mariazell.at/",
+      "image": {
+        "file": "Mariazell - Basilika1.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Mariazell_-_Basilika1.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Mariazell_-_Basilika1.JPG/500px-Mariazell_-_Basilika1.JPG",
+        "artist": "C.Stadler/Bwag",
+        "license": "CC BY-SA 3.0 at",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en"
+      }
+    },
+    "Q67772495": {
+      "qid": "Q67772495",
+      "lat": 19.484,
+      "lon": -99.117,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "2011-08-26 Basílica Gpe. (3).JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:2011-08-26_Bas%C3%ADlica_Gpe._(3).JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/2011-08-26_Bas%C3%ADlica_Gpe._%283%29.JPG/500px-2011-08-26_Bas%C3%ADlica_Gpe._%283%29.JPG",
+        "artist": "Minaram",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q685940": {
+      "qid": "Q685940",
+      "lat": 41.88778,
+      "lon": 12.51639,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_la_Santa_Cruz_en_Jerusal%C3%A9n",
+      "website": "http://www.santacroceroma.it/",
+      "image": {
+        "file": "Santa croce di gerusalemme at Night.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santa_croce_di_gerusalemme_at_Night.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Santa_croce_di_gerusalemme_at_Night.jpg/500px-Santa_croce_di_gerusalemme_at_Night.jpg",
+        "artist": "Livioandronico2013",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q738214": {
+      "qid": "Q738214",
+      "lat": 41.90253,
+      "lon": 12.52055,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_San_Lorenzo_Extramuros",
+      "website": "https://www.basilicasanlorenzofuorilemura.it/",
+      "image": {
+        "file": "Basilica of Saint Lawrence outside the Walls.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_of_Saint_Lawrence_outside_the_Walls.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Basilica_of_Saint_Lawrence_outside_the_Walls.jpg/500px-Basilica_of_Saint_Lawrence_outside_the_Walls.jpg",
+        "artist": "Livioandronico2013",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q739364": {
+      "qid": "Q739364",
+      "lat": 51.49583,
+      "lon": -0.13947,
+      "countries": [
+        "gb"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Westminster",
+      "website": "http://westminstercathedral.org.uk",
+      "image": {
+        "file": "Westminster Cathedral London, 4th May 2024 - 53708806889.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Westminster_Cathedral_London,_4th_May_2024_-_53708806889.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Westminster_Cathedral_London%2C_4th_May_2024_-_53708806889.jpg/500px-Westminster_Cathedral_London%2C_4th_May_2024_-_53708806889.jpg",
+        "artist": "Frank Kovalchek",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q7420507": {
+      "qid": "Q7420507",
+      "lat": 19.43838,
+      "lon": -99.13372,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Ciudad_de_M%C3%A9xico)",
+      "image": {
+        "file": "00929 Exconvento de Santo Domingo Templo y Antiguo Convento de Santo Domingo.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:00929_Exconvento_de_Santo_Domingo_Templo_y_Antiguo_Convento_de_Santo_Domingo.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/00929_Exconvento_de_Santo_Domingo_Templo_y_Antiguo_Convento_de_Santo_Domingo.JPG/500px-00929_Exconvento_de_Santo_Domingo_Templo_y_Antiguo_Convento_de_Santo_Domingo.JPG",
+        "artist": "fractales222",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q744420": {
+      "qid": "Q744420",
+      "lat": 42.34081,
+      "lon": -3.70447,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Burgos",
+      "website": "http://www.catedraldeburgos.es",
+      "image": {
+        "file": "FP Burgos Cathedral 2026 - West Façade.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:FP_Burgos_Cathedral_2026_-_West_Fa%C3%A7ade.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/FP_Burgos_Cathedral_2026_-_West_Fa%C3%A7ade.jpg/500px-FP_Burgos_Cathedral_2026_-_West_Fa%C3%A7ade.jpg",
+        "artist": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q750248": {
+      "qid": "Q750248",
+      "lat": 39.45278,
+      "lon": -5.3275,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Real_Monasterio_de_Santa_Mar%C3%ADa_de_Guadalupe",
+      "website": "http://www.monasterioguadalupe.com",
+      "image": {
+        "file": "Royal Monastery of Santa Maria de Guadalupe.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Royal_Monastery_of_Santa_Maria_de_Guadalupe.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Royal_Monastery_of_Santa_Maria_de_Guadalupe.jpg/500px-Royal_Monastery_of_Santa_Maria_de_Guadalupe.jpg",
+        "artist": "Jörn Wendland",
+        "license": "Public domain"
+      }
+    },
+    "Q7540890": {
+      "qid": "Q7540890",
+      "lat": 52.881,
+      "lon": 0.85315,
+      "countries": [
+        "gb"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Walsingham",
+      "website": "http://www.walsingham.org.uk/home",
+      "image": {
+        "file": "Slipper Chapel, Houghton St Giles, Norfolk - geograph.org.uk - 319689.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Slipper_Chapel,_Houghton_St_Giles,_Norfolk_-_geograph.org.uk_-_319689.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Slipper_Chapel%2C_Houghton_St_Giles%2C_Norfolk_-_geograph.org.uk_-_319689.jpg",
+        "artist": "John Salmon",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q769842": {
+      "qid": "Q769842",
+      "lat": 48.85084,
+      "lon": 2.32293,
+      "countries": [
+        "fr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Capilla_de_Nuestra_Se%C3%B1ora_de_la_Medalla_Milagrosa",
+      "website": "http://www.chapellenotredamedelamedaillemiraculeuse.com/",
+      "image": {
+        "file": "Paris - Maison des Filles de la Charité - 136-140 rue du Bac - 005bis.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Maison_des_Filles_de_la_Charit%C3%A9_-_136-140_rue_du_Bac_-_005bis.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Paris_-_Maison_des_Filles_de_la_Charit%C3%A9_-_136-140_rue_du_Bac_-_005bis.jpg/500px-Paris_-_Maison_des_Filles_de_la_Charit%C3%A9_-_136-140_rue_du_Bac_-_005bis.jpg",
+        "artist": "Thesupermat",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q7698848": {
+      "qid": "Q7698848",
+      "lat": 20.67344,
+      "lon": -103.35906,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_Expiatorio_del_Sant%C3%ADsimo_Sacramento",
+      "image": {
+        "file": "Templo Expiatorio de GDL.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Templo_Expiatorio_de_GDL.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Templo_Expiatorio_de_GDL.jpg/500px-Templo_Expiatorio_de_GDL.jpg",
+        "artist": "El Gran Dee",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q7709620": {
+      "qid": "Q7709620",
+      "lat": 43.0976,
+      "lon": -0.05654,
+      "countries": [
+        "fr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Lourdes",
+      "website": "https://www.lourdes-france.org/",
+      "image": {
+        "file": "Lourdes basilique vue depuis château (3).JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Lourdes_basilique_vue_depuis_ch%C3%A2teau_(3).JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Lourdes_basilique_vue_depuis_ch%C3%A2teau_%283%29.JPG/500px-Lourdes_basilique_vue_depuis_ch%C3%A2teau_%283%29.JPG",
+        "artist": "Père Igor",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q771935": {
+      "qid": "Q771935",
+      "lat": 41.59319,
+      "lon": 1.83714,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Monasterio_de_Montserrat",
+      "website": "http://www.abadiamontserrat.cat/",
+      "image": {
+        "file": "Montserrat Natural Park 4.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Montserrat_Natural_Park_4.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Montserrat_Natural_Park_4.jpg/500px-Montserrat_Natural_Park_4.jpg",
+        "artist": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q77529409": {
+      "qid": "Q77529409",
+      "lat": 19.70054,
+      "lon": -101.17829,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "Sanctuary of Our Lady of Guadalupe-1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Our_Lady_of_Guadalupe-1.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sanctuary_of_Our_Lady_of_Guadalupe-1.jpg/500px-Sanctuary_of_Our_Lady_of_Guadalupe-1.jpg",
+        "artist": "Irina Gelbukh",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q79961": {
+      "qid": "Q79961",
+      "lat": -22.95192,
+      "lon": -43.21046,
+      "countries": [
+        "br"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Cristo_Redentor",
+      "website": "http://www.corcovado.com.br/",
+      "image": {
+        "file": "Christ the Redeemer - Cristo Redentor.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/500px-Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+        "artist": "Arne Müseler",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      }
+    },
+    "Q810098": {
+      "qid": "Q810098",
+      "lat": 49.1396,
+      "lon": 0.23662,
+      "countries": [
+        "fr"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Santa_Teresa_(Lisieux)",
+      "website": "https://www.therese-de-lisieux.catholique.fr/lisieux/la-basilique/",
+      "image": {
+        "file": "Basilique Sainte-Thérèse de Lisieux-2876.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilique_Sainte-Th%C3%A9r%C3%A8se_de_Lisieux-2876.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Basilique_Sainte-Th%C3%A9r%C3%A8se_de_Lisieux-2876.jpg/500px-Basilique_Sainte-Th%C3%A9r%C3%A8se_de_Lisieux-2876.jpg",
+        "artist": "Raimond Spekking",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q810139": {
+      "qid": "Q810139",
+      "lat": 45.40137,
+      "lon": 11.88053,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_San_Antonio_de_Padua",
+      "website": "https://www.santantonio.org/it/basilica/percorso-artistico",
+      "image": {
+        "file": "Sant'Antonio (Padua) - Facade.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sant%27Antonio_(Padua)_-_Facade.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Sant%27Antonio_%28Padua%29_-_Facade.jpg/500px-Sant%27Antonio_%28Padua%29_-_Facade.jpg",
+        "artist": "Didier Descouens",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q810148": {
+      "qid": "Q810148",
+      "lat": 47.02385,
+      "lon": -70.92897,
+      "countries": [
+        "ca"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Sainte-Anne-de-Beaupr%C3%A9",
+      "website": "https://sanctuairesainteanne.org/en/",
+      "image": {
+        "file": "Basilique Sainte-Anne-de-Beaupré 5.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilique_Sainte-Anne-de-Beaupr%C3%A9_5.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Basilique_Sainte-Anne-de-Beaupr%C3%A9_5.jpg/500px-Basilique_Sainte-Anne-de-Beaupr%C3%A9_5.jpg",
+        "artist": "Wilfredo Rodríguez (Wilfredor)",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    },
+    "Q810684": {
+      "qid": "Q810684",
+      "lat": 41.65688,
+      "lon": -0.87833,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_del_Pilar_(Zaragoza)",
+      "website": "https://catedraldezaragoza.es",
+      "image": {
+        "file": "Zaragoza - Basilica de Nuestra Señora del Pilar 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Zaragoza_-_Basilica_de_Nuestra_Se%C3%B1ora_del_Pilar_01.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Zaragoza_-_Basilica_de_Nuestra_Se%C3%B1ora_del_Pilar_01.jpg/500px-Zaragoza_-_Basilica_de_Nuestra_Se%C3%B1ora_del_Pilar_01.jpg",
+        "artist": "Rab Lawrence",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q815584": {
+      "qid": "Q815584",
+      "lat": 6.81111,
+      "lon": -5.29694,
+      "countries": [
+        "ci"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_la_Paz_(Yamusukro)",
+      "website": "https://basiliquenotredamedelapaix.com/",
+      "image": {
+        "file": "Basilique notre Dame de la Paix de Yamoussoukro 16.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilique_notre_Dame_de_la_Paix_de_Yamoussoukro_16.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Basilique_notre_Dame_de_la_Paix_de_Yamoussoukro_16.jpg/500px-Basilique_notre_Dame_de_la_Paix_de_Yamoussoukro_16.jpg",
+        "artist": "Didierwiki",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    },
+    "Q82387": {
+      "qid": "Q82387",
+      "lat": 38.93333,
+      "lon": -77.00056,
+      "countries": [
+        "us"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_del_Santuario_Nacional_de_la_Inmaculada_Concepci%C3%B3n",
+      "website": "http://www.nationalshrine.com/",
+      "image": {
+        "file": "Basilica of the National Shrine of the Immaculate Conception.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_of_the_National_Shrine_of_the_Immaculate_Conception.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Basilica_of_the_National_Shrine_of_the_Immaculate_Conception.jpg/500px-Basilica_of_the_National_Shrine_of_the_Immaculate_Conception.jpg",
+        "artist": "AgnosticPreachersKid",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q8243752": {
+      "qid": "Q8243752",
+      "lat": 14.56178,
+      "lon": -89.35086,
+      "countries": [
+        "gt"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Esquipulas",
+      "image": {
+        "file": "Esquipulas basilica.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Esquipulas_basilica.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Esquipulas_basilica.JPG/500px-Esquipulas_basilica.JPG",
+        "artist": "Sapfan at English Wikipedia",
+        "license": "Public domain"
+      }
+    },
+    "Q8243756": {
+      "qid": "Q8243756",
+      "lat": -27.26925,
+      "lon": -58.24369,
+      "countries": [
+        "ar"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_Itat%C3%AD",
+      "image": {
+        "file": "Basílica Itatí edit.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Itat%C3%AD_edit.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Bas%C3%ADlica_Itat%C3%AD_edit.jpg/500px-Bas%C3%ADlica_Itat%C3%AD_edit.jpg",
+        "artist": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q8342814": {
+      "qid": "Q8342814",
+      "lat": -16.49593,
+      "lon": -68.13395,
+      "countries": [
+        "bo"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_de_La_Paz",
+      "image": {
+        "file": "Catedral Metropolitana de La Paz.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_La_Paz.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Catedral_Metropolitana_de_La_Paz.JPG/500px-Catedral_Metropolitana_de_La_Paz.JPG",
+        "artist": "Elemaki",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "Q8342833": {
+      "qid": "Q8342833",
+      "lat": 18.89433,
+      "lon": -96.93419,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_C%C3%B3rdoba_(M%C3%A9xico)",
+      "image": {
+        "file": "6051-Catedral de La Inmaculada Concepción-Córdoba, Veracruz, México-Enrique Carpio Fotógrafo-EDSC07611.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:6051-Catedral_de_La_Inmaculada_Concepci%C3%B3n-C%C3%B3rdoba,_Veracruz,_M%C3%A9xico-Enrique_Carpio_Fot%C3%B3grafo-EDSC07611.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/6051-Catedral_de_La_Inmaculada_Concepci%C3%B3n-C%C3%B3rdoba%2C_Veracruz%2C_M%C3%A9xico-Enrique_Carpio_Fot%C3%B3grafo-EDSC07611.jpg/500px-6051-Catedral_de_La_Inmaculada_Concepci%C3%B3n-C%C3%B3rdoba%2C_Veracruz%2C_M%C3%A9xico-Enrique_Carpio_Fot%C3%B3grafo-EDSC07611.jpg",
+        "artist": "Enrique Carpio Fotógrafo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q84090": {
+      "qid": "Q84090",
+      "lat": 41.88591,
+      "lon": 12.50616,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Archibas%C3%ADlica_de_San_Juan_de_Letr%C3%A1n",
+      "website": "https://www.basilicasangiovanni.va/",
+      "image": {
+        "file": "San Giovanni in Laterano 2021.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:San_Giovanni_in_Laterano_2021.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/San_Giovanni_in_Laterano_2021.jpg/500px-San_Giovanni_in_Laterano_2021.jpg",
+        "artist": "NikonZ7II",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q842004": {
+      "qid": "Q842004",
+      "lat": 41.70712,
+      "lon": 15.70303,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://en.wikipedia.org/wiki/Sanctuary_of_Saint_Pio_of_Pietrelcina",
+      "website": "http://www.conventosantuariopadrepio.it/",
+      "image": {
+        "file": "Chiesa San Pio da Pietrelcina.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Chiesa_San_Pio_da_Pietrelcina.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Chiesa_San_Pio_da_Pietrelcina.JPG/500px-Chiesa_San_Pio_da_Pietrelcina.JPG",
+        "artist": "Nikzia",
+        "license": "Public domain"
+      }
+    },
+    "Q849711": {
+      "qid": "Q849711",
+      "lat": 40.41556,
+      "lon": -3.71444,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_la_Almudena",
+      "website": "http://www.catedraldelaalmudena.es/",
+      "image": {
+        "file": "Almudena 2022 - overview.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Almudena_2022_-_overview.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Almudena_2022_-_overview.jpg/500px-Almudena_2022_-_overview.jpg",
+        "artist": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q85877546": {
+      "qid": "Q85877546",
+      "lat": 19.44917,
+      "lon": -99.14194,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_Nuestra_Se%C3%B1ora_de_los_%C3%81ngeles_(Ciudad_de_M%C3%A9xico)",
+      "image": {
+        "file": "Santuario de Nuestra Señora de Los Angeles 04.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_de_Nuestra_Se%C3%B1ora_de_Los_Angeles_04.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Santuario_de_Nuestra_Se%C3%B1ora_de_Los_Angeles_04.jpg/500px-Santuario_de_Nuestra_Se%C3%B1ora_de_Los_Angeles_04.jpg",
+        "artist": "GAED",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q9007271": {
+      "qid": "Q9007271",
+      "lat": 10.4217,
+      "lon": -75.551,
+      "countries": [
+        "co"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Iglesia_de_San_Pedro_Claver_(Cartagena)",
+      "website": "https://sanpedroclaver.co/",
+      "image": {
+        "file": "Main facade Iglesia San Pedro Claver CTG 11 2019 2719.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Main_facade_Iglesia_San_Pedro_Claver_CTG_11_2019_2719.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Main_facade_Iglesia_San_Pedro_Claver_CTG_11_2019_2719.jpg/500px-Main_facade_Iglesia_San_Pedro_Claver_CTG_11_2019_2719.jpg",
+        "artist": "Mariordo (Mario Roberto Durán Ortiz)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q9085727": {
+      "qid": "Q9085727",
+      "lat": -33.51078,
+      "lon": -70.76607,
+      "countries": [
+        "cl"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Templo_Votivo_de_Maip%C3%BA",
+      "website": "http://santuarionacional.cl/",
+      "image": {
+        "file": "Santuario Nacional de Maipú 2012.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Santuario_Nacional_de_Maip%C3%BA_2012.JPG",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Santuario_Nacional_de_Maip%C3%BA_2012.JPG/500px-Santuario_Nacional_de_Maip%C3%BA_2012.JPG",
+        "artist": "Jorge Barrios Riquelme",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "Q93398397": {
+      "qid": "Q93398397",
+      "lat": 21.13953,
+      "lon": -98.42167,
+      "countries": [
+        "mx"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_de_Huejutla",
+      "image": {
+        "file": "Catedral de Huejutla. 06.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Huejutla._06.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Catedral_de_Huejutla._06.jpg/500px-Catedral_de_Huejutla._06.jpg",
+        "artist": "RubeHM",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "Q936830": {
+      "qid": "Q936830",
+      "lat": 50.02,
+      "lon": 19.9375,
+      "countries": [
+        "pl"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_la_Divina_Misericordia_(Cracovia)",
+      "website": "http://www.milosierdzie.pl",
+      "image": {
+        "file": "Łagiewniki, Kraków, Poland - panoramio (1).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%C5%81agiewniki,_Krak%C3%B3w,_Poland_-_panoramio_(1).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/%C5%81agiewniki%2C_Krak%C3%B3w%2C_Poland_-_panoramio_%281%29.jpg/500px-%C5%81agiewniki%2C_Krak%C3%B3w%2C_Poland_-_panoramio_%281%29.jpg",
+        "artist": "marek7400",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "Q96185678": {
+      "qid": "Q96185678",
+      "lat": 25.67212,
+      "lon": -100.31488,
+      "countries": [
+        "mx"
+      ],
+      "image": {
+        "file": "Basilica Nuestra Señora del Roble (Monterrey).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Basilica_Nuestra_Se%C3%B1ora_del_Roble_(Monterrey).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Basilica_Nuestra_Se%C3%B1ora_del_Roble_%28Monterrey%29.jpg/500px-Basilica_Nuestra_Se%C3%B1ora_del_Roble_%28Monterrey%29.jpg",
+        "artist": "Enrique López-Tamayo Biosca from Ciudad de México, Mexico",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "Q967929": {
+      "qid": "Q967929",
+      "lat": -34.60741,
+      "lon": -58.37328,
+      "countries": [
+        "ar"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Buenos_Aires",
+      "website": "https://catedralprimadabue.wixsite.com/buenosaires",
+      "image": {
+        "file": "Argentina-02271 - Metropolitan Cathedral (49024465657).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Argentina-02271_-_Metropolitan_Cathedral_(49024465657).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Argentina-02271_-_Metropolitan_Cathedral_%2849024465657%29.jpg/500px-Argentina-02271_-_Metropolitan_Cathedral_%2849024465657%29.jpg",
+        "artist": "Dennis G. Jarvis",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "Q97179571": {
+      "qid": "Q97179571",
+      "lat": 20.54181,
+      "lon": -100.44189,
+      "countries": [],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_la_Virgen_del_Pueblito"
+    },
+    "Q978306": {
+      "qid": "Q978306",
+      "lat": 39.47621,
+      "lon": -0.37482,
+      "countries": [
+        "es"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_la_Virgen_de_los_Desamparados",
+      "website": "https://basilicadesamparados.org/"
+    },
+    "Q980745": {
+      "qid": "Q980745",
+      "lat": 40.75,
+      "lon": 14.50056,
+      "countries": [
+        "it"
+      ],
+      "wikipedia": "https://es.wikipedia.org/wiki/Santuario_de_la_Beata_Virgen_del_Rosario",
+      "website": "http://www.santuario.it/",
+      "image": {
+        "file": "Pompei duomo.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Pompei_duomo.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Pompei_duomo.jpg/500px-Pompei_duomo.jpg",
+        "artist": "Velvet",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    }
+  }
+}

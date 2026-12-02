@@ -1,0 +1,4673 @@
+[
+  {
+    "id": "basilica-de-guadalupe",
+    "name": "Basílica de Santa María de Guadalupe",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Principal centro de peregrinación católica de América al pie del cerro del Tepeyac. Custodia la tilma de san Juan Diego con la imagen de la Virgen de Guadalupe desde las apariciones de 1531.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q305419"
+  },
+  {
+    "id": "antigua-basilica-guadalupe",
+    "name": "Templo Expiatorio a Cristo Rey (Antigua Basílica de Guadalupe)",
+    "types": [
+      "basilica-menor",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Cristo Rey",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Templo del siglo XVIII en la Villa de Guadalupe que albergó la tilma guadalupana hasta 1976. Restaurado para la adoración eucarística perpetua y la veneración de Cristo Rey en el conjunto del Tepeyac.",
+    "feast": {
+      "label": "Solemnidad de Cristo Rey"
+    },
+    "wikidata": "Q67772495"
+  },
+  {
+    "id": "capilla-del-cerrito",
+    "name": "Capilla del Cerrito del Tepeyac",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Pequeño santuario en la cima del cerro del Tepeyac donde la tradición sitúa el encuentro de san Juan Diego con Santa María de Guadalupe y el prodigio de las rosas de diciembre de 1531.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q5748432"
+  },
+  {
+    "id": "catedral-metropolitana-cdmx",
+    "name": "Catedral Metropolitana de la Ciudad de México",
+    "types": [
+      "catedral",
+      "templo"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Sede de la arquidiócesis primada de México en el Zócalo capitalino, levantada entre los siglos XVI y XIX. Integra retablos barrocos como el Altar de los Reyes y el Sagrario Metropolitano.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q610961"
+  },
+  {
+    "id": "templo-san-hipolito-cdmx",
+    "name": "Templo de San Hipólito",
+    "types": [
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Hipólito y San Judas Tadeo",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Iglesia histórica de la Ciudad de México edificada desde el siglo XVI. Es hoy uno de los puntos de devoción popular más concurridos del país en honor a san Judas Tadeo, cada día veintiocho.",
+    "feast": {
+      "label": "San Judas Tadeo",
+      "date": "10-28"
+    },
+    "wikidata": "Q21515155"
+  },
+  {
+    "id": "santuario-nuestra-senora-angeles-cdmx",
+    "name": "Santuario de Nuestra Señora de los Ángeles",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de los Ángeles",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Santuario mariano en la colonia Guerrero de la Ciudad de México, cuya devoción se remonta al siglo XVI en torno a una antigua imagen pintada sobre adobe preservada tras inundaciones.",
+    "feast": {
+      "label": "Nuestra Señora de los Ángeles",
+      "date": "08-02"
+    },
+    "wikidata": "Q85877546",
+    "coordOverride": [
+      19.44917,
+      -99.14194
+    ]
+  },
+  {
+    "id": "templo-san-felipe-de-jesus-cdmx",
+    "name": "Templo Expiatorio Nacional de San Felipe de Jesús",
+    "types": [
+      "templo"
+    ],
+    "dedication": "San Felipe de Jesús",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Templo dedicado al primer santo y mártir mexicano, ejecutado en Nagasaki en 1597. Se erigió en el centro de la capital mexicana como casa de adoración eucarística y memoria del santo franciscano.",
+    "feast": {
+      "label": "San Felipe de Jesús",
+      "date": "02-05"
+    },
+    "wikidata": "Q17374444"
+  },
+  {
+    "id": "basilica-san-jose-cdmx",
+    "name": "Basílica de San José y Nuestra Señora del Sagrado Corazón",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "San José y Nuestra Señora del Sagrado Corazón",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Basílica menor en el Centro Histórico de la Ciudad de México confiada a los Misioneros del Sagrado Corazón. Destaca por su devoción a san José y a Nuestra Señora del Sagrado Corazón.",
+    "feast": {
+      "label": "San José",
+      "date": "03-19"
+    },
+    "wikidata": "Q17374321"
+  },
+  {
+    "id": "santuario-la-cuevita-iztapalapa",
+    "name": "Santuario del Señor de la Cuevita",
+    "types": [
+      "santuario",
+      "catedral",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor del Santo Entierro (Señor de la Cuevita)",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Santuario en Iztapalapa venerado en torno a la imagen del Señor de la Cuevita y sede catedralicia de la diócesis de Iztapalapa. Su devoción está ligada a la tradición de Semana Santa en la comarca.",
+    "wikidata": "Q6121493"
+  },
+  {
+    "id": "templo-santo-domingo-cdmx",
+    "name": "Templo de Santo Domingo de Guzmán",
+    "types": [
+      "templo"
+    ],
+    "dedication": "Santo Domingo de Guzmán",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Ciudad de México",
+    "city": "Ciudad de México",
+    "description": "Iglesia barroca del siglo XVIII en la plaza de Santo Domingo, heredera de la presencia de la Orden de Predicadores en la capital novohispana desde el siglo XVI.",
+    "feast": {
+      "label": "Santo Domingo de Guzmán",
+      "date": "08-08"
+    },
+    "wikidata": "Q7420507"
+  },
+  {
+    "id": "santuario-senor-de-chalma",
+    "name": "Santuario del Señor de Chalma",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor de Chalma",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Chalma, Ocuilan",
+    "description": "Uno de los santuarios cristológicos de mayor peregrinación en México, enclavado en una cañada del Estado de México. Desde el siglo XVI los fieles acuden en romerías a pie ante la venerada imagen de Cristo crucificado.",
+    "wikidata": "Q109423296",
+    "coordOverride": [
+      18.9327,
+      -99.4345
+    ]
+  },
+  {
+    "id": "basilica-nuestra-senora-remedios-naucalpan",
+    "name": "Basílica de Nuestra Señora de los Remedios",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de los Remedios",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Naucalpan de Juárez",
+    "description": "Santuario mariano sobre el cerro de Moctezuma en Naucalpan, custodio de una pequeña talla de la Virgen venerada en el valle de México desde el siglo XVI y elevada a basílica menor.",
+    "feast": {
+      "label": "Nuestra Señora de los Remedios",
+      "date": "09-01"
+    },
+    "wikidata": "Q56811416",
+    "websiteOverride": "https://basilicadelosremedios.org.mx/"
+  },
+  {
+    "id": "catedral-de-toluca",
+    "name": "Catedral Metropolitana de San José de Toluca",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San José",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Toluca",
+    "description": "Catedral neoclásica de la arquidiócesis de Toluca, cuya construcción abarcó de 1867 a 1978 sobre el antiguo convento franciscano de la ciudad.",
+    "feast": {
+      "label": "San José",
+      "date": "03-19"
+    },
+    "wikidata": "Q5758613"
+  },
+  {
+    "id": "catedral-de-cuautitlan",
+    "name": "Catedral de San Buenaventura de Cuautitlán",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Buenaventura",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Cuautitlán",
+    "description": "Antiguo conjunto conventual franciscano del siglo XVI en la tierra natal de san Juan Diego Cuauhtlatoatzin. Hoy sirve como catedral de la diócesis de Cuautitlán.",
+    "feast": {
+      "label": "San Buenaventura",
+      "date": "07-15"
+    },
+    "wikidata": "Q25414344"
+  },
+  {
+    "id": "catedral-de-texcoco",
+    "name": "Catedral de la Inmaculada Concepción de Texcoco",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Texcoco",
+    "description": "Templo catedralicio heredero de la evangelización franciscana iniciada en Texcoco en el siglo XVI, frente al histórico jardín central de la ciudad.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758610"
+  },
+  {
+    "id": "catedral-de-tlalnepantla",
+    "name": "Catedral Metropolitana de Corpus Christi de Tlalnepantla",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Corpus Christi",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Tlalnepantla de Baz",
+    "description": "Antigua iglesia conventual del siglo XVI construida con la participación de comunidades otomíes y mexicas. Desde 1964 es la catedral de la arquidiócesis de Tlalnepantla.",
+    "feast": {
+      "label": "Corpus Christi"
+    },
+    "wikidata": "Q5758393"
+  },
+  {
+    "id": "catedral-basilica-tenancingo",
+    "name": "Catedral Basílica de San Clemente de Tenancingo",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "San Clemente",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Tenancingo",
+    "description": "Iglesia principal y catedral de la diócesis de Tenancingo en el sur del Estado de México, punto de paso habitual hacia el cercano santuario de Chalma.",
+    "feast": {
+      "label": "San Clemente I",
+      "date": "11-23"
+    },
+    "wikidata": "Q117006958"
+  },
+  {
+    "id": "catedral-de-teotihuacan",
+    "name": "Catedral del Divino Redentor de Teotihuacán",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Divino Redentor",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Estado de México",
+    "city": "Teotihuacán",
+    "description": "Antiguo convento agustino de San Juan Bautista del siglo XVI, adaptado como sede catedralicia de la diócesis de Teotihuacán en el valle homónimo.",
+    "wikidata": "Q121508594"
+  },
+  {
+    "id": "catedral-basilica-san-juan-de-los-lagos",
+    "name": "Catedral Basílica de Nuestra Señora de San Juan de los Lagos",
+    "types": [
+      "basilica-menor",
+      "catedral",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de San Juan de los Lagos",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "San Juan de los Lagos",
+    "description": "Uno de los santuarios marianos más visitados de México, situado en los Altos de Jalisco. Millones de peregrinos acuden ante la venerada imagen de la Virgen de San Juan, cuya devoción floreció desde el siglo XVII.",
+    "feast": {
+      "label": "Nuestra Señora de San Juan de los Lagos",
+      "date": "02-02"
+    },
+    "wikidata": "Q5758365"
+  },
+  {
+    "id": "basilica-de-zapopan",
+    "name": "Basílica de Nuestra Señora de Zapopan",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Expectación (Virgen de Zapopan)",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Zapopan",
+    "description": "Santuario franciscano en la zona metropolitana de Guadalajara que resguarda a La Generala, venerada desde el siglo XVI. Cada 12 de octubre culmina aquí la multitudinaria Romería desde la catedral tapatía.",
+    "feast": {
+      "label": "Nuestra Señora de Zapopan",
+      "date": "10-12"
+    },
+    "wikidata": "Q4867367"
+  },
+  {
+    "id": "basilica-de-talpa",
+    "name": "Basílica de Nuestra Señora del Rosario de Talpa",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Rosario de Talpa",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Talpa de Allende",
+    "description": "Santuario serrano de Jalisco famoso por la Ruta del Peregrino que recorren cada año miles de devotos a pie desde Ameca y otros pueblos. Custodia la imagen renovada de la Virgen del Rosario desde 1644.",
+    "feast": {
+      "label": "Renovación de Nuestra Señora del Rosario de Talpa",
+      "date": "09-19"
+    },
+    "wikidata": "Q105847435"
+  },
+  {
+    "id": "catedral-de-guadalajara",
+    "name": "Catedral Basílica de la Asunción de María Santísima",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Guadalajara",
+    "description": "Catedral metropolitana de Guadalajara, erigida entre 1561 y 1618, reconocible por sus características torres neogóticas. Es punto de partida de la Romería anual de la Virgen de Zapopan.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q1706069"
+  },
+  {
+    "id": "templo-expiatorio-guadalajara",
+    "name": "Templo Expiatorio del Santísimo Sacramento",
+    "types": [
+      "templo"
+    ],
+    "dedication": "Santísimo Sacramento",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Guadalajara",
+    "description": "Obra neogótica de piedra tallada iniciada en 1897 en Guadalajara para la adoración perpetua del Santísimo Sacramento. Su diseño y vitrales lo convierten en uno de los templos emblemáticos del occidente mexicano.",
+    "feast": {
+      "label": "Corpus Christi"
+    },
+    "wikidata": "Q7698848"
+  },
+  {
+    "id": "santuario-martires-mexicanos",
+    "name": "Santuario de los Mártires de Cristo Rey",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santos Mártires Mexicanos",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "San Pedro Tlaquepaque",
+    "description": "Gran santuario contemporáneo sobre el cerro del Tesoro dedicado a san Cristóbal Magallanes y sus compañeros mártires canonizados en el año 2000.",
+    "feast": {
+      "label": "San Cristóbal Magallanes y compañeros mártires",
+      "date": "05-21"
+    },
+    "wikidata": "Q122979557"
+  },
+  {
+    "id": "santuario-santo-toribio-romo",
+    "name": "Santuario de Santo Toribio Romo",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santo Toribio Romo González",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Santa Ana de Guadalupe, Jalostotitlán",
+    "description": "Santuario en Los Altos de Jalisco donde nació y se venera a santo Toribio Romo, sacerdote mártir de 1928 y muy invocado como protector de los migrantes.",
+    "feast": {
+      "label": "San Toribio Romo González",
+      "date": "02-25"
+    },
+    "wikidata": "Q50008822",
+    "coordOverride": [
+      21.1077,
+      -102.4156
+    ]
+  },
+  {
+    "id": "santuario-guadalupe-guadalajara",
+    "name": "Santuario de Nuestra Señora de Guadalupe de Guadalajara",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Guadalajara",
+    "description": "Templo guadalupano del siglo XVIII impulsado por fray Antonio Alcalde en Guadalajara. Su atrio y fachada reciben cada diciembre multitudinarias peregrinaciones locales.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q6121508"
+  },
+  {
+    "id": "basilica-san-felipe-neri-guadalajara",
+    "name": "Basílica de San Felipe Neri (Templo del Oratorio)",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "San Felipe Neri",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Guadalajara",
+    "description": "Templo barroco del centro de Guadalajara levantado en el siglo XVIII para el Oratorio de San Felipe Neri y distinguido posteriormente con el título de basílica menor.",
+    "feast": {
+      "label": "San Felipe Neri",
+      "date": "05-26"
+    },
+    "wikidata": "Q112867720"
+  },
+  {
+    "id": "santuario-san-jose-gracia-guadalajara",
+    "name": "Santuario de San José de Gracia",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "San José",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Guadalajara",
+    "description": "Iglesia decimonónica en el centro tapatío reconocida como santuario diocesano dedicado a san José, con gran tradición espiritual en la arquidiócesis de Guadalajara.",
+    "feast": {
+      "label": "San José",
+      "date": "03-19"
+    },
+    "wikidata": "Q113799426"
+  },
+  {
+    "id": "catedral-ciudad-guzman",
+    "name": "Catedral de San José de Ciudad Guzmán",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San José",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Jalisco",
+    "city": "Ciudad Guzmán",
+    "description": "Sede de la diócesis de Ciudad Guzmán en el sur de Jalisco, vinculada a la arraigada devoción local en honor a san José patriarca.",
+    "feast": {
+      "label": "San José",
+      "date": "03-19"
+    },
+    "wikidata": "Q5758449"
+  },
+  {
+    "id": "cristo-rey-del-cubilete",
+    "name": "Santuario de Cristo Rey del Cubilete",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Cristo Rey",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "Silao",
+    "description": "Santuario monumental en la cima del cerro del Cubilete, cerca del centro geográfico de México. Su basílica circular bajo la estatua de Cristo Rey congrega peregrinaciones nacionales cada año.",
+    "feast": {
+      "label": "Solemnidad de Nuestro Señor Jesucristo, Rey del Universo"
+    },
+    "wikidata": "Q14907783"
+  },
+  {
+    "id": "santuario-de-atotonilco",
+    "name": "Santuario de Jesús Nazareno de Atotonilco",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion",
+      "templo"
+    ],
+    "dedication": "Jesús Nazareno",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "Atotonilco, San Miguel de Allende",
+    "description": "Casa de ejercicios espirituales y santuario barroco fundado en el siglo XVIII por el padre Luis Felipe Neri de Alfaro. Sus capillas cubiertas de pintura mural devocional son Patrimonio de la Humanidad.",
+    "wikidata": "Q1510389",
+    "websiteOverride": "https://www.santuariodeatotonilco.org/"
+  },
+  {
+    "id": "basilica-colegiata-guanajuato",
+    "name": "Basílica Colegiata de Nuestra Señora de Guanajuato",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de Guanajuato",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "Guanajuato",
+    "description": "Iglesia barroca del siglo XVII en el corazón de Guanajuato que resguarda la talla de la Virgen enviada desde España en 1557 y patrona de la ciudad.",
+    "wikidata": "Q24961095"
+  },
+  {
+    "id": "catedral-basilica-leon",
+    "name": "Catedral Basílica de Nuestra Señora de la Luz",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Nuestra Señora de la Luz",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "León",
+    "description": "Sede de la arquidiócesis de León, consagrada en 1866 y elevada a basílica menor. Custodia el lienzo histórico de la Madre Santísima de la Luz, patrona de la ciudad y la arquidiócesis.",
+    "wikidata": "Q5758358"
+  },
+  {
+    "id": "templo-expiatorio-leon",
+    "name": "Templo Expiatorio del Sagrado Corazón de Jesús",
+    "types": [
+      "templo"
+    ],
+    "dedication": "Sagrado Corazón de Jesús",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "León",
+    "description": "Monumental iglesia neogótica iniciada en 1921 en León en honor al Sagrado Corazón de Jesús, destacada por sus criptas, altas bóvedas y cantera labrada.",
+    "feast": {
+      "label": "Sagrado Corazón de Jesús"
+    },
+    "wikidata": "Q6141009"
+  },
+  {
+    "id": "catedral-de-irapuato",
+    "name": "Catedral de Nuestra Señora de la Soledad de Irapuato",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora de la Soledad",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "Irapuato",
+    "description": "Templo barroco-neoclásico del siglo XVIII convertido en catedral de la diócesis de Irapuato en 2004, bajo la advocación de la Virgen de la Soledad.",
+    "feast": {
+      "label": "Nuestra Señora de la Soledad",
+      "date": "04-30"
+    },
+    "wikidata": "Q5758481"
+  },
+  {
+    "id": "catedral-de-celaya",
+    "name": "Catedral de la Purísima Concepción de Celaya",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "Celaya",
+    "description": "Antiguo templo franciscano del siglo XVII y XVIII designado en 1973 como sede de la diócesis de Celaya, en el Bajío guanajuatense.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758442"
+  },
+  {
+    "id": "santuario-senor-del-hospital-salamanca",
+    "name": "Santuario Diocesano del Señor del Hospital",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor del Hospital",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Guanajuato",
+    "city": "Salamanca",
+    "description": "Santuario diocesano de Salamanca donde se venera la imagen del Cristo negro conocido como Señor del Hospital desde el siglo XVI, centro de peregrinaciones del Bajío en Semana Santa.",
+    "wikidata": "Q6141077"
+  },
+  {
+    "id": "basilica-nuestra-senora-salud-patzcuaro",
+    "name": "Basílica de Nuestra Señora de la Salud",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Salud",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Michoacán",
+    "city": "Pátzcuaro",
+    "description": "Basílica de Pátzcuaro que alberga la imagen de la Virgen de la Salud elaborada en pasta de caña de maíz en el siglo XVI por iniciativa de don Vasco de Quiroga, patrona de la arquidiócesis de Morelia.",
+    "feast": {
+      "label": "Nuestra Señora de la Salud",
+      "date": "12-08"
+    },
+    "wikidata": "Q2889993"
+  },
+  {
+    "id": "catedral-de-morelia",
+    "name": "Catedral Metropolitana de Morelia",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Transfiguración del Señor",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Michoacán",
+    "city": "Morelia",
+    "description": "Catedral barroca de cantera rosada construida entre 1660 y 1744 en el centro histórico de Morelia, dedicada al Divino Salvador en su Transfiguración.",
+    "feast": {
+      "label": "Transfiguración del Señor",
+      "date": "08-06"
+    },
+    "wikidata": "Q2329558"
+  },
+  {
+    "id": "capilla-guadalupe-morelia",
+    "name": "Santuario de Nuestra Señora de Guadalupe (Templo de San Diego)",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Michoacán",
+    "city": "Morelia",
+    "description": "Antiguo santuario franciscano de Morelia al final de la Calzada Fray Antonio de San Miguel, célebre por la exuberante decoración barroca de su nave y su tradición guadalupana.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q77529409"
+  },
+  {
+    "id": "santuario-guadalupano-zamora",
+    "name": "Santuario Guadalupano de Zamora",
+    "types": [
+      "santuario",
+      "catedral",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Michoacán",
+    "city": "Zamora de Hidalgo",
+    "description": "Imponente templo neogótico iniciado en 1898 como segunda catedral de Zamora y consagrado como santuario diocesano de la Virgen de Guadalupe, con las torres más altas de México.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q616513"
+  },
+  {
+    "id": "catedral-de-zamora-michoacan",
+    "name": "Catedral de la Inmaculada Concepción de Zamora",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Michoacán",
+    "city": "Zamora de Hidalgo",
+    "description": "Templo neoclásico del siglo XIX en el centro de Zamora, sede episcopal de la diócesis desde su creación en 1863.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758636"
+  },
+  {
+    "id": "santuario-senor-milagros-parangaricutiro",
+    "name": "Ruinas del Santuario del Señor de los Milagros (San Juan Parangaricutiro)",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor de los Milagros",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Michoacán",
+    "city": "San Juan Parangaricutiro",
+    "description": "Vestigios históricos del antiguo santuario sepultado por la lava del volcán Paricutín en 1943-1944, cuya venerada imagen del Cristo de los Milagros fue trasladada al nuevo poblado.",
+    "feast": {
+      "label": "Señor de los Milagros",
+      "date": "09-14"
+    },
+    "wikidata": "Q6113598"
+  },
+  {
+    "id": "basilica-nuestra-senora-soledad-oaxaca",
+    "name": "Basílica de Nuestra Señora de la Soledad",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Soledad",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Oaxaca",
+    "city": "Oaxaca de Juárez",
+    "description": "Santuario barroco de cantera verde concluido en 1690 en la ciudad de Oaxaca. Custodia a la Virgen de la Soledad, patrona de Oaxaca, coronada pontificiamente en 1909.",
+    "feast": {
+      "label": "Nuestra Señora de la Soledad",
+      "date": "12-18"
+    },
+    "wikidata": "Q4867365"
+  },
+  {
+    "id": "catedral-de-oaxaca",
+    "name": "Catedral Metropolitana de Nuestra Señora de la Asunción de Oaxaca",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Oaxaca",
+    "city": "Oaxaca de Juárez",
+    "description": "Catedral de la arquidiócesis de Antequera-Oaxaca, cuya historia constructiva comenzó en el siglo XVI frente a la plaza mayor de la ciudad.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2942237"
+  },
+  {
+    "id": "santuario-nuestra-senora-de-juquila",
+    "name": "Santuario de Nuestra Señora de Juquila",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Inmaculada Concepción (Nuestra Señora de Juquila)",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Oaxaca",
+    "city": "Santa Catarina Juquila",
+    "description": "Famoso santuario mariano en la Sierra Sur de Oaxaca donde se venera una pequeña imagen de la Inmaculada Concepción salvada de un incendio en 1633, meta de peregrinaciones de todo el sureste mexicano.",
+    "feast": {
+      "label": "Nuestra Señora de Juquila",
+      "date": "12-08"
+    },
+    "wikidata": "Q6046327",
+    "coordOverride": [
+      16.23757,
+      -97.29261
+    ]
+  },
+  {
+    "id": "templo-santo-domingo-oaxaca",
+    "name": "Templo de Santo Domingo de Guzmán",
+    "types": [
+      "templo"
+    ],
+    "dedication": "Santo Domingo de Guzmán",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Oaxaca",
+    "city": "Oaxaca de Juárez",
+    "description": "Conjunto conventual dominico del barroco novohispano en Oaxaca, célebre por su Capilla del Rosario y el árbol genealógico de santo Domingo en la bóveda de entrada.",
+    "feast": {
+      "label": "Santo Domingo de Guzmán",
+      "date": "08-08"
+    },
+    "wikidata": "Q2779092"
+  },
+  {
+    "id": "catedral-huajuapan-de-leon",
+    "name": "Catedral de Nuestra Señora de Guadalupe de Huajuapan",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Oaxaca",
+    "city": "Huajuapan de León",
+    "description": "Catedral de la Mixteca oaxaqueña y sede de la diócesis de Huajuapan de León desde su erección en el siglo XX.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q5758476"
+  },
+  {
+    "id": "catedral-de-tehuantepec",
+    "name": "Catedral de Santo Domingo Tehuantepec",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santo Domingo de Guzmán",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Oaxaca",
+    "city": "Santo Domingo Tehuantepec",
+    "description": "Templo histórico del siglo XVI en el istmo de Tehuantepec, sede episcopal de la diócesis homónima desde 1891.",
+    "feast": {
+      "label": "Santo Domingo de Guzmán",
+      "date": "08-08"
+    },
+    "wikidata": "Q123604521"
+  },
+  {
+    "id": "catedral-de-puebla",
+    "name": "Catedral Basílica de Nuestra Señora de la Inmaculada Concepción",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Puebla",
+    "city": "Puebla de Zaragoza",
+    "description": "Catedral metropolitana de Puebla consagrada en 1649 por el obispo Juan de Palafox y Mendoza. Posee las torres campanario más altas de las catedrales mexicanas y el Altar de los Reyes.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q1994735"
+  },
+  {
+    "id": "iglesia-santa-monica-puebla",
+    "name": "Templo Conventual de Santa Mónica (Santuario del Señor de las Maravillas)",
+    "types": [
+      "templo",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor de las Maravillas",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Puebla",
+    "city": "Puebla de Zaragoza",
+    "description": "Iglesia del antiguo convento agustino de Santa Mónica en Puebla, célebre en todo el país por la devoción popular al Señor de las Maravillas, imagen del Nazareno caído.",
+    "wikidata": "Q105946094"
+  },
+  {
+    "id": "santuario-remedios-cholula",
+    "name": "Santuario de Nuestra Señora de los Remedios de Cholula",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de los Remedios",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Puebla",
+    "city": "San Pedro Cholula",
+    "description": "Templo mariano edificado a finales del siglo XVI sobre la gran pirámide de Cholula. Es emblema de la ciudad y punto de encuentro de peregrinaciones y festividades en el valle poblano.",
+    "feast": {
+      "label": "Nuestra Señora de los Remedios",
+      "date": "09-08"
+    },
+    "wikidata": "Q5991792"
+  },
+  {
+    "id": "santa-maria-tonantzintla",
+    "name": "Templo de Santa María Tonantzintla",
+    "types": [
+      "templo"
+    ],
+    "dedication": "Asunción de María (Santa María Tonantzintla)",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Puebla",
+    "city": "San Andrés Cholula",
+    "description": "Joya del barroco popular indígena en Puebla, célebre por su bóveda cubierta de yeserías policromadas con frutos de la tierra, ángeles y motivos marianos.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q63974283"
+  },
+  {
+    "id": "templo-san-francisco-acatepec",
+    "name": "Templo de San Francisco Acatepec",
+    "types": [
+      "templo"
+    ],
+    "dedication": "San Francisco de Asís",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Puebla",
+    "city": "San Andrés Cholula",
+    "description": "Iglesia barroca poblana famosa por su fachada recubierta íntegramente de azulejos de talavera y ladrillo rojo vidriado, obra cumbre del arte novohispano regional.",
+    "feast": {
+      "label": "San Francisco de Asís",
+      "date": "10-04"
+    },
+    "wikidata": "Q26926677"
+  },
+  {
+    "id": "basilica-nuestra-senora-de-ocotlan",
+    "name": "Basílica de Nuestra Señora de Ocotlán",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Ocotlán",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Tlaxcala",
+    "city": "Ocotlán, Tlaxcala",
+    "description": "Santuario barroco en lo alto de la colina de Ocotlán que recuerda las apariciones de la Virgen María a Juan Diego Bernardino en 1541. Destaca por su fachada blanca enmarcada en ladrillo rojo.",
+    "feast": {
+      "label": "Nuestra Señora de Ocotlán"
+    },
+    "wikidata": "Q16489558"
+  },
+  {
+    "id": "santuario-san-miguel-del-milagro",
+    "name": "Santuario de San Miguel del Milagro",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Miguel Arcángel",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Tlaxcala",
+    "city": "San Miguel del Milagro, Natívitas",
+    "description": "Santuario tlaxcalteca edificado en torno al pozo de agua curativa vinculado a las apariciones de san Miguel Arcángel a Diego Lázaro de San Francisco en 1631.",
+    "feast": {
+      "label": "San Miguel Arcángel",
+      "date": "09-29"
+    },
+    "wikidata": "Q6119471"
+  },
+  {
+    "id": "basilica-misericordia-apizaco",
+    "name": "Basílica de Nuestra Señora de la Misericordia",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de la Misericordia",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Tlaxcala",
+    "city": "Apizaco",
+    "description": "Templo monumental de piedra gris con elementos neogóticos construido en el siglo XX en Apizaco y elevado al rango de basílica menor.",
+    "wikidata": "Q5721961"
+  },
+  {
+    "id": "catedral-de-tlaxcala",
+    "name": "Catedral de Nuestra Señora de la Asunción de Tlaxcala",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Tlaxcala",
+    "city": "Tlaxcala de Xicohténcatl",
+    "description": "Antiguo conjunto conventual franciscano del siglo XVI, uno de los primeros templos de la evangelización en la Nueva España, con artesonado mudéjar y capilla abierta.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q5758514"
+  },
+  {
+    "id": "santuario-santo-nino-de-atocha-plateros",
+    "name": "Santuario del Santo Niño de Atocha (Plateros)",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santo Niño de Atocha",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Zacatecas",
+    "city": "Plateros, Fresnillo",
+    "description": "Santuario de fama internacional en el antiguo mineral de Plateros, donde se venera al Santo Niño de Atocha desde los siglos XVIII y XIX y se conservan millares de exvotos de peregrinos.",
+    "feast": {
+      "label": "Natividad del Señor (Santo Niño de Atocha)",
+      "date": "12-25"
+    },
+    "wikidata": "Q6121546",
+    "websiteOverride": null
+  },
+  {
+    "id": "catedral-de-zacatecas",
+    "name": "Catedral Basílica de Nuestra Señora de la Asunción de Zacatecas",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Zacatecas",
+    "city": "Zacatecas",
+    "description": "Obra maestra del barroco exuberante en cantera rosada levantada en el siglo XVIII en el corazón minero de Zacatecas y declarada basílica menor.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2942252"
+  },
+  {
+    "id": "santuario-patrocinio-bufa-zacatecas",
+    "name": "Santuario de Nuestra Señora del Patrocinio (Cerro de la Bufa)",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora del Patrocinio",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Zacatecas",
+    "city": "Zacatecas",
+    "description": "Capilla y santuario mariano situado en la cumbre del cerro de la Bufa desde el siglo XVIII, desde donde domina la ciudad de Zacatecas.",
+    "wikidata": "Q20024662",
+    "coordOverride": [
+      22.77817,
+      -102.56613
+    ]
+  },
+  {
+    "id": "catedral-de-aguascalientes",
+    "name": "Catedral Basílica de Nuestra Señora de la Asunción de Aguascalientes",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Aguascalientes",
+    "city": "Aguascalientes",
+    "description": "Catedral del siglo XVIII en la plaza principal de Aguascalientes que resguarda la imagen de la Virgen de la Asunción y ostenta el título de basílica menor.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2879692"
+  },
+  {
+    "id": "santuario-guadalupe-aguascalientes",
+    "name": "Santuario de Nuestra Señora de Guadalupe de Aguascalientes",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Aguascalientes",
+    "city": "Aguascalientes",
+    "description": "Templo barroco del siglo XVIII en el tradicional barrio de Guadalupe, meta de las peregrinaciones guadalupanas de la capital hidrocálida.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q63213972"
+  },
+  {
+    "id": "cristo-roto-san-jose-de-gracia",
+    "name": "Santuario del Cristo Roto",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Cristo Roto",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Aguascalientes",
+    "city": "San José de Gracia",
+    "description": "Santuario contemporáneo erigido en una isla de la presa Calles en memoria del antiguo pueblo de San José de Gracia, presidido por una monumental escultura de Cristo crucificado sin una extremidad.",
+    "wikidata": "Q2423708"
+  },
+  {
+    "id": "catedral-san-luis-potosi",
+    "name": "Catedral Metropolitana de San Luis Rey",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Luis Rey de Francia y Expectación del Parto",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "San Luis Potosí",
+    "city": "San Luis Potosí",
+    "description": "Catedral de la arquidiócesis potosina construida entre los siglos XVII y XVIII con fachada barroca salomónica adornada con esculturas de los doce apóstoles.",
+    "feast": {
+      "label": "San Luis, rey de Francia",
+      "date": "08-25"
+    },
+    "wikidata": "Q5694278"
+  },
+  {
+    "id": "basilica-guadalupe-san-luis-potosi",
+    "name": "Basílica Santuario de Nuestra Señora de Guadalupe",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "San Luis Potosí",
+    "city": "San Luis Potosí",
+    "description": "Santuario guadalupano al final de la Calzada de Guadalupe en San Luis Potosí, concluido en el siglo XIX y elevado a basílica menor en 1991.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q25412475"
+  },
+  {
+    "id": "catedral-de-queretaro",
+    "name": "Catedral de San Felipe Neri de Querétaro",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Felipe Neri",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Querétaro",
+    "city": "Santiago de Querétaro",
+    "description": "Antiguo oratorio de San Felipe Neri concluido en 1804 en estilo barroco y neoclásico, erigido en sede catedralicia de la diócesis de Querétaro en el siglo XX.",
+    "feast": {
+      "label": "San Felipe Neri",
+      "date": "05-26"
+    },
+    "wikidata": "Q4425966"
+  },
+  {
+    "id": "basilica-dolores-de-soriano",
+    "name": "Basílica de Nuestra Señora de los Dolores de Soriano",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de los Dolores",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Querétaro",
+    "city": "Colón",
+    "description": "Principal santuario mariano del semidesierto queretano, custodio de la imagen de Nuestra Señora de los Dolores de Soriano, patrona de la diócesis de Querétaro.",
+    "feast": {
+      "label": "Nuestra Señora de los Dolores",
+      "date": "09-15"
+    },
+    "wikidata": "Q20013404"
+  },
+  {
+    "id": "santuario-virgen-del-pueblito",
+    "name": "Santuario de Nuestra Señora del Pueblito",
+    "types": [
+      "santuario",
+      "basilica-menor",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Pueblito",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Querétaro",
+    "city": "El Pueblito, Corregidora",
+    "description": "Santuario franciscano en el municipio de Corregidora que resguarda la pequeña escultura de la Inmaculada conocida como Virgen del Pueblito desde el siglo XVII.",
+    "wikidata": "Q97179571",
+    "coordOverride": [
+      20.54181,
+      -100.44189
+    ]
+  },
+  {
+    "id": "templo-santa-cruz-queretaro",
+    "name": "Templo y Exconvento de la Santa Cruz de los Milagros",
+    "types": [
+      "templo",
+      "santuario"
+    ],
+    "dedication": "Exaltación de la Santa Cruz",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Querétaro",
+    "city": "Santiago de Querétaro",
+    "description": "Santuario y colegio apostólico franciscano donde se fundó en 1683 el primer Colegio de Propaganda Fide de América, ligado a la formación de misioneros para el norte novohispano.",
+    "feast": {
+      "label": "Exaltación de la Santa Cruz",
+      "date": "09-14"
+    },
+    "wikidata": "Q5146830"
+  },
+  {
+    "id": "basilica-del-roble-monterrey",
+    "name": "Basílica de Nuestra Señora del Roble",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Roble",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Nuevo León",
+    "city": "Monterrey",
+    "description": "Santuario mariano del centro de Monterrey donde se venera a Nuestra Señora del Roble, patrona de la arquidiócesis de Monterrey, hallada según la tradición en el tronco de un roble.",
+    "feast": {
+      "label": "Nuestra Señora del Roble",
+      "date": "12-18"
+    },
+    "wikidata": "Q96185678"
+  },
+  {
+    "id": "basilica-guadalupe-monterrey",
+    "name": "Basílica de Nuestra Señora de Guadalupe de Monterrey",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Nuevo León",
+    "city": "Monterrey",
+    "description": "Monumental basílica contemporánea en la colonia Independencia de Monterrey, punto de llegada de las tradicionales peregrinaciones guadalupanas de todo Nuevo León.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q11680163"
+  },
+  {
+    "id": "catedral-de-monterrey",
+    "name": "Catedral Metropolitana de Nuestra Señora de Monterrey",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Nuevo León",
+    "city": "Monterrey",
+    "description": "Sede episcopal de la arquidiócesis de Monterrey frente a la Macroplaza, edificada entre los siglos XVII y XIX sobre el antiguo templo parroquial de la ciudad.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758389"
+  },
+  {
+    "id": "basilica-la-purisima-monterrey",
+    "name": "Basílica de la Purísima Concepción de Monterrey",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Nuevo León",
+    "city": "Monterrey",
+    "description": "Iglesia emblemática de la arquitectura religiosa moderna mexicana diseñada por Enrique de la Mora y Palomar entre 1941 y 1946 con cubiertas parabólicas de concreto.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5912518"
+  },
+  {
+    "id": "catedral-de-linares",
+    "name": "Catedral de San Felipe Apóstol de Linares",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Felipe Apóstol",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Nuevo León",
+    "city": "Linares",
+    "description": "Templo del siglo XVIII de fachada barroca sobria en la región citrícola de Nuevo León, sede de la diócesis de Linares desde 1962.",
+    "feast": {
+      "label": "San Felipe y Santiago, apóstoles",
+      "date": "05-03"
+    },
+    "wikidata": "Q123720298"
+  },
+  {
+    "id": "santuario-nuestra-senora-del-chorrito",
+    "name": "Santuario de Nuestra Señora del Chorrito",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe (Virgen del Chorrito)",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Tamaulipas",
+    "city": "Hidalgo",
+    "description": "Santuario serrano de Tamaulipas al pie de una cascada natural en la Sierra Madre Oriental, donde peregrinos del noreste veneran una imagen guadalupana formada en la roca de la gruta.",
+    "wikidata": "Q5352394"
+  },
+  {
+    "id": "catedral-de-tampico",
+    "name": "Catedral de la Inmaculada Concepción de Tampico",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Tamaulipas",
+    "city": "Tampico",
+    "description": "Catedral neoclásica de la diócesis de Tampico frente a la Plaza de Armas del puerto, consagrada a mediados del siglo XIX.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758604"
+  },
+  {
+    "id": "catedral-ciudad-victoria",
+    "name": "Catedral del Sagrado Corazón de Jesús de Ciudad Victoria",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Sagrado Corazón de Jesús",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Tamaulipas",
+    "city": "Ciudad Victoria",
+    "description": "Sede episcopal de la diócesis de Ciudad Victoria, elevada a catedral en 1964 en la capital tamaulipeca.",
+    "feast": {
+      "label": "Sagrado Corazón de Jesús"
+    },
+    "wikidata": "Q5758458"
+  },
+  {
+    "id": "catedral-de-matamoros",
+    "name": "Catedral de Nuestra Señora del Refugio de Matamoros",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora del Refugio",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Tamaulipas",
+    "city": "Heroica Matamoros",
+    "description": "Templo neoclásico del siglo XIX en el centro de Matamoros y sede de la diócesis fronteriza homónima.",
+    "feast": {
+      "label": "Nuestra Señora del Refugio",
+      "date": "07-04"
+    },
+    "wikidata": "Q5679692"
+  },
+  {
+    "id": "catedral-de-saltillo",
+    "name": "Catedral de Santiago Apóstol de Saltillo",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santiago Apóstol",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Coahuila",
+    "city": "Saltillo",
+    "description": "Joya barroca y churrigueresca del norte de México construida entre 1745 y 1800, sede de la diócesis de Saltillo.",
+    "feast": {
+      "label": "Santiago Apóstol",
+      "date": "07-25"
+    },
+    "wikidata": "Q5758554"
+  },
+  {
+    "id": "cristo-de-las-noas-torreon",
+    "name": "Santuario de Cristo Rey del Cerro de las Noas",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Cristo Rey",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Coahuila",
+    "city": "Torreón",
+    "description": "Complejo religioso y mirador sobre el cerro de las Noas en Torreón, presidido por una monumental escultura de Cristo y réplicas devocionales de Tierra Santa.",
+    "feast": {
+      "label": "Solemnidad de Nuestro Señor Jesucristo, Rey del Universo"
+    },
+    "wikidata": "Q252535"
+  },
+  {
+    "id": "catedral-de-torreon",
+    "name": "Catedral de Nuestra Señora del Carmen de Torreón",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora del Carmen",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Coahuila",
+    "city": "Torreón",
+    "description": "Iglesia principal y catedral de la diócesis de Torreón en la Comarca Lagunera, dedicada a la Virgen del Carmen.",
+    "feast": {
+      "label": "Nuestra Señora del Carmen",
+      "date": "07-16"
+    },
+    "wikidata": "Q119522559"
+  },
+  {
+    "id": "catedral-ciudad-juarez",
+    "name": "Catedral de Nuestra Señora de Guadalupe de Ciudad Juárez",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Chihuahua",
+    "city": "Ciudad Juárez",
+    "description": "Catedral moderna junto a la antigua misión franciscana de Nuestra Señora de Guadalupe de los Mansos del Paso del Norte, fundada en 1659.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q5758452"
+  },
+  {
+    "id": "catedral-de-chihuahua",
+    "name": "Catedral Metropolitana de la Santa Cruz, Nuestra Señora de Regla y San Francisco",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santa Cruz y Nuestra Señora de Regla",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Chihuahua",
+    "city": "Chihuahua",
+    "description": "Obra maestra del barroco en el norte mexicano edificada entre 1725 y 1826, sede de la arquidiócesis de Chihuahua.",
+    "feast": {
+      "label": "Exaltación de la Santa Cruz",
+      "date": "09-14"
+    },
+    "wikidata": "Q10663658"
+  },
+  {
+    "id": "santuario-guadalupe-chihuahua",
+    "name": "Santuario de Nuestra Señora de Guadalupe de Chihuahua",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Chihuahua",
+    "city": "Chihuahua",
+    "description": "Templo guadalupano histórico de la ciudad de Chihuahua, centro de devoción y peregrinaciones decembrinas en el estado.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q15708496"
+  },
+  {
+    "id": "catedral-santuario-parral",
+    "name": "Catedral Santuario de Nuestra Señora de Guadalupe de Parral",
+    "types": [
+      "catedral",
+      "santuario"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Chihuahua",
+    "city": "Hidalgo del Parral",
+    "description": "Sede episcopal de la diócesis de Parral en el sur de Chihuahua, que une la función catedralicia con la devoción guadalupana.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q2942364"
+  },
+  {
+    "id": "catedral-de-durango",
+    "name": "Catedral Basílica Menor de la Inmaculada Concepción de Durango",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Durango",
+    "city": "Victoria de Durango",
+    "description": "Catedral metropolitana de la arquidiócesis de Durango iniciada a fines del siglo XVII, destacada por su fachada barroca, su sillería coral y su rango de basílica menor.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758355"
+  },
+  {
+    "id": "catedral-de-hermosillo",
+    "name": "Catedral Metropolitana de la Asunción de María de Hermosillo",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Sonora",
+    "city": "Hermosillo",
+    "description": "Catedral de la arquidiócesis de Hermosillo consagrada en el siglo XIX e inaugurada en su forma actual en 1908 frente a la Plaza Zaragoza.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q5051804"
+  },
+  {
+    "id": "catedral-de-culiacan",
+    "name": "Catedral Basílica de Nuestra Señora del Rosario de Culiacán",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Nuestra Señora del Rosario",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Sinaloa",
+    "city": "Culiacán",
+    "description": "Catedral del siglo XIX en la capital sinaloense, sede de la diócesis de Culiacán y consagrada bajo la advocación de la Virgen del Rosario.",
+    "feast": {
+      "label": "Nuestra Señora del Rosario",
+      "date": "10-07"
+    },
+    "wikidata": "Q5648854"
+  },
+  {
+    "id": "catedral-de-mazatlan",
+    "name": "Catedral Basílica de la Inmaculada Concepción de Mazatlán",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Sinaloa",
+    "city": "Mazatlán",
+    "description": "Templo neogótico y barroco ecléctico concluido en 1899 en el puerto de Mazatlán, elevado a basílica menor y catedral diocesana.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758361",
+    "websiteOverride": "https://catedralmazatlan.org/"
+  },
+  {
+    "id": "catedral-de-tijuana",
+    "name": "Catedral de Nuestra Señora de Guadalupe de Tijuana",
+    "types": [
+      "catedral",
+      "santuario"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Baja California",
+    "city": "Tijuana",
+    "description": "Santuario guadalupano y sede de la arquidiócesis de Tijuana en la frontera noroeste de México.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q111721586"
+  },
+  {
+    "id": "catedral-de-mexicali",
+    "name": "Catedral de Nuestra Señora de Guadalupe de Mexicali",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Baja California",
+    "city": "Mexicali",
+    "description": "Templo catedralicio de Mexicali dedicado a Santa María de Guadalupe, sede diocesana desde 1966.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q123604936"
+  },
+  {
+    "id": "catedral-de-la-paz",
+    "name": "Catedral de Nuestra Señora de La Paz",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora de La Paz",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Baja California Sur",
+    "city": "La Paz",
+    "description": "Iglesia construida en el siglo XIX sobre el antiguo emplazamiento misional jesuita de La Paz, hoy catedral de la diócesis homónima.",
+    "feast": {
+      "label": "Nuestra Señora de La Paz",
+      "date": "01-24"
+    },
+    "wikidata": "Q6407466"
+  },
+  {
+    "id": "catedral-de-xalapa",
+    "name": "Catedral Metropolitana de la Inmaculada Concepción de Xalapa",
+    "types": [
+      "catedral",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "Xalapa",
+    "description": "Catedral neogótica de la arquidiócesis de Xalapa donde reposan las reliquias de san Rafael Guízar y Valencia, obispo de Veracruz canonizado en 2006 y patrono del episcopado mexicano.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q538462"
+  },
+  {
+    "id": "catedral-de-veracruz",
+    "name": "Catedral de Nuestra Señora de la Asunción de Veracruz",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "Veracruz",
+    "description": "Templo neoclásico del siglo XVIII levantado con piedra múcara coralina en el centro histórico del puerto de Veracruz y catedral diocesana desde 1963.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q5052422"
+  },
+  {
+    "id": "catedral-de-orizaba",
+    "name": "Catedral de San Miguel Arcángel de Orizaba",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Miguel Arcángel",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "Orizaba",
+    "description": "Antigua parroquia de los siglos XVII y XVIII en el valle de Orizaba, convertida en catedral de la diócesis de Orizaba en el año 2000.",
+    "feast": {
+      "label": "San Miguel Arcángel",
+      "date": "09-29"
+    },
+    "wikidata": "Q5758537"
+  },
+  {
+    "id": "santuario-concordia-orizaba",
+    "name": "Santuario de Santa María de Guadalupe La Concordia",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "Orizaba",
+    "description": "Conjunto barroco del siglo XVIII en Orizaba vinculado a los padres filipenses, reconocido como santuario guadalupano regional.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q16629022"
+  },
+  {
+    "id": "catedral-de-cordoba-veracruz",
+    "name": "Catedral de la Inmaculada Concepción de Córdoba",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "Córdoba",
+    "description": "Iglesia parroquial histórica del siglo XVII en el centro de Córdoba y sede de la diócesis homónima desde el año 2000.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q8342833"
+  },
+  {
+    "id": "catedral-de-tuxpan",
+    "name": "Catedral de Nuestra Señora de la Asunción de Tuxpan",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "Tuxpan",
+    "description": "Catedral de la diócesis de Tuxpan junto al río homónimo en la región Huasteca veracruzana.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q117356098"
+  },
+  {
+    "id": "catedral-de-papantla",
+    "name": "Catedral de Nuestra Señora de la Asunción de Papantla",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "Papantla",
+    "description": "Templo parroquial histórico en el corazón del Totonacapan, primera sede de la diócesis de Papantla.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q123720579"
+  },
+  {
+    "id": "catedral-san-andres-tuxtla",
+    "name": "Catedral de San José y San Andrés de San Andrés Tuxtla",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San José y San Andrés",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Veracruz",
+    "city": "San Andrés Tuxtla",
+    "description": "Catedral de la diócesis de San Andrés Tuxtla en la región de Los Tuxtlas, concluida en su fisonomía actual a mediados del siglo XX.",
+    "feast": {
+      "label": "San Andrés Apóstol",
+      "date": "11-30"
+    },
+    "wikidata": "Q5758570"
+  },
+  {
+    "id": "basilica-guadalupe-pachuca",
+    "name": "Basílica Menor de Santa María de Guadalupe de Pachuca",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Hidalgo",
+    "city": "Pachuca de Soto",
+    "description": "Santuario conocido popularmente como La Villita en Pachuca, elevado a basílica menor en 2004 y centro de la devoción guadalupana en Hidalgo.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q5721926"
+  },
+  {
+    "id": "catedral-de-tulancingo",
+    "name": "Catedral Metropolitana de San Juan Bautista de Tulancingo",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Juan Bautista",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Hidalgo",
+    "city": "Tulancingo",
+    "description": "Antiguo convento franciscano del siglo XVI reformado en estilo neoclásico en el siglo XVIII, sede de la arquidiócesis de Tulancingo.",
+    "feast": {
+      "label": "Natividad de san Juan Bautista",
+      "date": "06-24"
+    },
+    "wikidata": "Q5493405"
+  },
+  {
+    "id": "catedral-de-tula",
+    "name": "Catedral de San José de Tula",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San José",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Hidalgo",
+    "city": "Tula de Allende",
+    "description": "Conjunto conventual franciscano fortificado del siglo XVI en el valle del Mezquital, hoy catedral de la diócesis de Tula.",
+    "feast": {
+      "label": "San José",
+      "date": "03-19"
+    },
+    "wikidata": "Q5758616"
+  },
+  {
+    "id": "catedral-de-huejutla",
+    "name": "Catedral de Cristo Rey de Huejutla",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Cristo Rey",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Hidalgo",
+    "city": "Huejutla de Reyes",
+    "description": "Antiguo convento agustino del siglo XVI en la Huasteca hidalguense y sede de la diócesis de Huejutla.",
+    "wikidata": "Q93398397"
+  },
+  {
+    "id": "catedral-de-cuernavaca",
+    "name": "Catedral de la Asunción de María de Cuernavaca",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Morelos",
+    "city": "Cuernavaca",
+    "description": "Conjunto conventual franciscano del siglo XVI declarado Patrimonio de la Humanidad junto con los monasterios de las laderas del Popocatépetl. Conserva frescos históricos sobre el martirio de san Felipe de Jesús.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q5192604"
+  },
+  {
+    "id": "catedral-de-chilpancingo",
+    "name": "Catedral de Santa María de la Asunción de Chilpancingo",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Guerrero",
+    "city": "Chilpancingo de los Bravo",
+    "description": "Templo neoclásico histórico de la capital guerrerense, donde en 1813 se instaló el Primer Congreso de Anáhuac, hoy catedral diocesana.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q5758594"
+  },
+  {
+    "id": "santa-prisca-taxco",
+    "name": "Templo de Santa Prisca y San Sebastián de Taxco",
+    "types": [
+      "templo"
+    ],
+    "dedication": "Santa Prisca y San Sebastián",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Guerrero",
+    "city": "Taxco de Alarcón",
+    "description": "Obra cumbre del churrigueresco mexicano edificada entre 1751 y 1758 en cantera rosada con patrocinio de José de la Borda. Sobresalen sus retablos dorados y órgano tubular.",
+    "feast": {
+      "label": "Santa Prisca",
+      "date": "01-18"
+    },
+    "wikidata": "Q1369633"
+  },
+  {
+    "id": "catedral-de-acapulco",
+    "name": "Catedral de Nuestra Señora de la Soledad de Acapulco",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora de la Soledad",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Guerrero",
+    "city": "Acapulco",
+    "description": "Catedral metropolitana de Acapulco frente al zócalo porteño, remodelada en el siglo XX con cúpulas bizantinas y dedicada a la Virgen de la Soledad.",
+    "feast": {
+      "label": "Nuestra Señora de la Soledad",
+      "date": "12-18"
+    },
+    "wikidata": "Q3663692"
+  },
+  {
+    "id": "catedral-de-tepic",
+    "name": "Catedral de la Purísima Concepción de Tepic",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Nayarit",
+    "city": "Tepic",
+    "description": "Catedral neogótica de torres gemelas iniciada en el siglo XIX frente a la plaza principal de Tepic, sede de la diócesis nayarita.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758606"
+  },
+  {
+    "id": "catedral-de-colima",
+    "name": "Catedral Basílica Menor de Nuestra Señora de Guadalupe de Colima",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Colima",
+    "city": "Colima",
+    "description": "Catedral neoclásica de la capital colimense elevada a basílica menor en 1998, dedicada a Santa María de Guadalupe.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe",
+      "date": "12-12"
+    },
+    "wikidata": "Q5758353"
+  },
+  {
+    "id": "santuario-izamal",
+    "name": "Santuario de Nuestra Señora de Izamal (Convento de San Antonio de Padua)",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Izamal (Inmaculada Concepción)",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Yucatán",
+    "city": "Izamal",
+    "description": "Conjunto conventual franciscano fundado en 1549 por fray Diego de Landa, célebre por su gran atrio cerrado y por resguardar a la Virgen de Izamal, patrona de Yucatán.",
+    "feast": {
+      "label": "Nuestra Señora de Izamal",
+      "date": "12-08"
+    },
+    "wikidata": "Q3689424"
+  },
+  {
+    "id": "catedral-de-merida",
+    "name": "Catedral de San Ildefonso de Mérida",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Ildefonso",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Yucatán",
+    "city": "Mérida",
+    "description": "Primera catedral concluida en la América continental en el siglo XVI, sede de la arquidiócesis de Yucatán y custodio de la venerada imagen del Cristo de las Ampollas.",
+    "feast": {
+      "label": "San Ildefonso",
+      "date": "01-23"
+    },
+    "wikidata": "Q5758629"
+  },
+  {
+    "id": "catedral-de-campeche",
+    "name": "Catedral de Nuestra Señora de la Purísima Concepción de Campeche",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "mx",
+    "region": "Campeche",
+    "city": "San Francisco de Campeche",
+    "description": "Templo barroco-neoclásico de los siglos XVII y XVIII en el recinto amurallado de Campeche, sede de la diócesis desde 1895.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q5758434"
+  },
+  {
+    "id": "catedral-de-villahermosa",
+    "name": "Catedral del Señor de Tabasco",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Señor de Tabasco",
+    "dedicationGroup": "cristologica",
+    "country": "mx",
+    "region": "Tabasco",
+    "city": "Villahermosa",
+    "description": "Sede episcopal de la diócesis de Tabasco en Villahermosa, reconstruida en el siglo XX con dos altas torres características y dedicada al Señor de Tabasco.",
+    "wikidata": "Q6407543"
+  },
+  {
+    "id": "catedral-san-cristobal-de-las-casas",
+    "name": "Catedral de San Cristóbal Mártir",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Cristóbal",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Chiapas",
+    "city": "San Cristóbal de las Casas",
+    "description": "Catedral histórica de Chiapas vinculada a la diócesis erigida en 1539 y a fray Bartolomé de las Casas. Sobresale por su fachada amarilla barroca y su púlpito dorado.",
+    "feast": {
+      "label": "San Cristóbal",
+      "date": "07-25"
+    },
+    "wikidata": "Q118469385"
+  },
+  {
+    "id": "catedral-tuxtla-gutierrez",
+    "name": "Catedral Metropolitana de San Marcos",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Marcos Evangelista",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Chiapas",
+    "city": "Tuxtla Gutiérrez",
+    "description": "Templo de raíces coloniales en el centro de Tuxtla Gutiérrez y sede de la arquidiócesis homónima, famoso por su torre con carillón y figuras de los apóstoles.",
+    "feast": {
+      "label": "San Marcos Evangelista",
+      "date": "04-25"
+    },
+    "wikidata": "Q5758577"
+  },
+  {
+    "id": "catedral-de-tapachula",
+    "name": "Catedral de San José de Tapachula",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San José",
+    "dedicationGroup": "santo",
+    "country": "mx",
+    "region": "Chiapas",
+    "city": "Tapachula",
+    "description": "Iglesia catedralicia del Soconusco y sede episcopal de la diócesis de Tapachula en el sur de Chiapas.",
+    "feast": {
+      "label": "San José",
+      "date": "03-19"
+    },
+    "wikidata": "Q134501143"
+  },
+  {
+    "id": "catedral-de-cancun",
+    "name": "Catedral de la Santa Cruz y la Santísima Trinidad de Cancún",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santa Cruz y Santísima Trinidad",
+    "dedicationGroup": "otra",
+    "country": "mx",
+    "region": "Quintana Roo",
+    "city": "Cancún",
+    "description": "Templo catedralicio de arquitectura contemporánea en Cancún, sede de la diócesis de Cancún-Chetumal en el Caribe mexicano.",
+    "feast": {
+      "label": "Santísima Trinidad"
+    },
+    "wikidata": "Q123560921"
+  },
+  {
+    "id": "santuario-nacional-aparecida",
+    "name": "Basílica del Santuario Nacional de Nuestra Señora Aparecida",
+    "types": [
+      "basilica-menor",
+      "catedral",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Concepción Aparecida",
+    "dedicationGroup": "mariana",
+    "country": "br",
+    "region": "São Paulo",
+    "city": "Aparecida",
+    "description": "Mayor santuario mariano del mundo por capacidad y centro de peregrinación católica de Brasil. Custodia la pequeña imagen de terracota hallada en el río Paraíba en 1717.",
+    "feast": {
+      "label": "Nuestra Señora Aparecida",
+      "date": "10-12"
+    },
+    "wikidata": "Q2886950"
+  },
+  {
+    "id": "catedral-de-brasilia",
+    "name": "Catedral Metropolitana de Nuestra Señora Aparecida de Brasilia",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora Aparecida",
+    "dedicationGroup": "mariana",
+    "country": "br",
+    "region": "Distrito Federal",
+    "city": "Brasilia",
+    "description": "Catedral modernista diseñada por Oscar Niemeyer con dieciséis columnas hiperboloides de concreto y vitrales monumentales en el Eje Monumental de Brasilia.",
+    "feast": {
+      "label": "Nuestra Señora Aparecida",
+      "date": "10-12"
+    },
+    "wikidata": "Q201720"
+  },
+  {
+    "id": "basilica-senor-bonfim-salvador",
+    "name": "Basílica de Nuestro Señor del Bonfim",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor del Bonfim",
+    "dedicationGroup": "cristologica",
+    "country": "br",
+    "region": "Bahía",
+    "city": "Salvador",
+    "description": "Iglesia barroca del siglo XVIII en la colina Sagrada de Salvador de Bahía, emblema de la piedad popular brasileña en torno a Cristo crucificado.",
+    "wikidata": "Q583900"
+  },
+  {
+    "id": "cristo-redentor-corcovado",
+    "name": "Santuario del Cristo Redentor del Corcovado",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Cristo Redentor",
+    "dedicationGroup": "cristologica",
+    "country": "br",
+    "region": "Río de Janeiro",
+    "city": "Río de Janeiro",
+    "description": "Santuario arquidiocesano en la cima del monte Corcovado, presidido por la monumental estatua art déco de Cristo Redentor inaugurada en 1931 como signo de fe sobre Río de Janeiro.",
+    "wikidata": "Q79961",
+    "websiteOverride": "https://www.santuariocristoredentor.com.br/"
+  },
+  {
+    "id": "catedral-metropolitana-rio-de-janeiro",
+    "name": "Catedral Metropolitana de San Sebastián de Río de Janeiro",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Sebastián",
+    "dedicationGroup": "santo",
+    "country": "br",
+    "region": "Río de Janeiro",
+    "city": "Río de Janeiro",
+    "description": "Catedral de forma troncocónica inaugurada en 1979 en el centro de Río de Janeiro, destacada por cuatro inmensos vitrales verticales que convergen hacia una cruz luminosa.",
+    "feast": {
+      "label": "San Sebastián",
+      "date": "01-20"
+    },
+    "wikidata": "Q2411716"
+  },
+  {
+    "id": "catedral-da-se-sao-paulo",
+    "name": "Catedral Metropolitana de Nuestra Señora de la Asunción (Catedral da Sé)",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "br",
+    "region": "São Paulo",
+    "city": "São Paulo",
+    "description": "Imponente templo neogótico concluido en el siglo XX en la plaza da Sé, sede de la arquidiócesis de São Paulo.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q1050668"
+  },
+  {
+    "id": "basilica-de-lujan",
+    "name": "Basílica de Nuestra Señora de Luján",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Luján",
+    "dedicationGroup": "mariana",
+    "country": "ar",
+    "region": "Buenos Aires",
+    "city": "Luján",
+    "description": "Santuario nacional de la Argentina edificado en estilo neogótico desde 1890 para venerar a la Inmaculada Concepción de Luján, patrona del país desde el milagro de 1630.",
+    "feast": {
+      "label": "Nuestra Señora de Luján",
+      "date": "05-08"
+    },
+    "wikidata": "Q2607636"
+  },
+  {
+    "id": "catedral-metropolitana-buenos-aires",
+    "name": "Catedral Metropolitana de Buenos Aires",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santísima Trinidad",
+    "dedicationGroup": "otra",
+    "country": "ar",
+    "region": "Ciudad Autónoma de Buenos Aires",
+    "city": "Buenos Aires",
+    "description": "Principal templo católico de Buenos Aires frente a la Plaza de Mayo, de fachada neoclásica con doce columnas que simbolizan a los apóstoles y sede primada de la Argentina.",
+    "feast": {
+      "label": "Santísima Trinidad"
+    },
+    "wikidata": "Q967929"
+  },
+  {
+    "id": "catedral-basilica-virgen-del-valle-catamarca",
+    "name": "Catedral Basílica de Nuestra Señora del Valle",
+    "types": [
+      "catedral",
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Valle",
+    "dedicationGroup": "mariana",
+    "country": "ar",
+    "region": "Catamarca",
+    "city": "San Fernando del Valle de Catamarca",
+    "description": "Santuario mariano del noroeste argentino que custodia la venerada imagen de la Virgen del Valle hallada en una gruta de Choya en el siglo XVII.",
+    "wikidata": "Q2942782"
+  },
+  {
+    "id": "santuario-virgen-rosario-san-nicolas",
+    "name": "Santuario de María del Rosario de San Nicolás",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "María del Rosario de San Nicolás",
+    "dedicationGroup": "mariana",
+    "country": "ar",
+    "region": "Buenos Aires",
+    "city": "San Nicolás de los Arroyos",
+    "description": "Santuario junto al río Paraná erigido a raíz de los hechos devocionales iniciados en 1983 y reconocido a nivel diocesano, meta de multitudinarias peregrinaciones argentinas.",
+    "feast": {
+      "label": "María del Rosario de San Nicolás",
+      "date": "09-25"
+    },
+    "wikidata": "Q107167690"
+  },
+  {
+    "id": "catedral-de-cordoba-argentina",
+    "name": "Catedral de Nuestra Señora de la Asunción de Córdoba",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "ar",
+    "region": "Córdoba",
+    "city": "Córdoba",
+    "description": "Templo colonial más antiguo en pie como catedral en la Argentina, culminado en el siglo XVIII con una cúpula de estilo barroco americano.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2942294"
+  },
+  {
+    "id": "basilica-nuestra-senora-itati",
+    "name": "Basílica de Nuestra Señora de Itatí",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Itatí",
+    "dedicationGroup": "mariana",
+    "country": "ar",
+    "region": "Corrientes",
+    "city": "Itatí",
+    "description": "Gran santuario del litoral argentino y del noreste del país junto al río Paraná, centro de devoción guaraní y criolla a la Pura y Limpia Concepción de Itatí.",
+    "feast": {
+      "label": "Nuestra Señora de Itatí",
+      "date": "07-09"
+    },
+    "wikidata": "Q8243756"
+  },
+  {
+    "id": "santuario-san-cayetano-liniers",
+    "name": "Santuario de San Cayetano de Liniers",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Cayetano",
+    "dedicationGroup": "santo",
+    "country": "ar",
+    "region": "Ciudad Autónoma de Buenos Aires",
+    "city": "Buenos Aires",
+    "description": "Templo porteño del barrio de Liniers que cada 7 de agosto reúne a miles de fieles para pedir paz, pan y trabajo bajo la intercesión de san Cayetano de Thiene.",
+    "feast": {
+      "label": "San Cayetano",
+      "date": "08-07"
+    },
+    "wikidata": "Q56208139"
+  },
+  {
+    "id": "santuario-de-las-lajas",
+    "name": "Santuario de Nuestra Señora del Rosario de Las Lajas",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Rosario de Las Lajas",
+    "dedicationGroup": "mariana",
+    "country": "co",
+    "region": "Nariño",
+    "city": "Ipiales",
+    "description": "Basílica neogótica edificada sobre un puente en el cañón del río Guáitara, al sur de Colombia, donde se venera la imagen de la Virgen pintada sobre la piedra laja en el siglo XVIII.",
+    "feast": {
+      "label": "Nuestra Señora de Las Lajas",
+      "date": "09-16"
+    },
+    "wikidata": "Q2227269"
+  },
+  {
+    "id": "basilica-senor-milagros-buga",
+    "name": "Basílica del Señor de los Milagros de Buga",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor de los Milagros",
+    "dedicationGroup": "cristologica",
+    "country": "co",
+    "region": "Valle del Cauca",
+    "city": "Guadalajara de Buga",
+    "description": "Basílica redentorista en el Valle del Cauca custodio del crucifijo conocido como Señor de los Milagros desde el siglo XVI, centro de peregrinaciones de toda Colombia y países vecinos.",
+    "feast": {
+      "label": "Señor de los Milagros de Buga",
+      "date": "09-14"
+    },
+    "wikidata": "Q6394268"
+  },
+  {
+    "id": "basilica-nuestra-senora-chiquinquira",
+    "name": "Basílica de Nuestra Señora del Rosario de Chiquinquirá",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Rosario de Chiquinquirá",
+    "dedicationGroup": "mariana",
+    "country": "co",
+    "region": "Boyacá",
+    "city": "Chiquinquirá",
+    "description": "Santuario nacional de Colombia confiado a los padres dominicos, donde se venera el lienzo renovado en 1586 de la Virgen del Rosario, reina y patrona de Colombia.",
+    "feast": {
+      "label": "Nuestra Señora del Rosario de Chiquinquirá",
+      "date": "07-09"
+    },
+    "wikidata": "Q5721982"
+  },
+  {
+    "id": "catedral-primada-bogota",
+    "name": "Catedral Basílica Metropolitana Primada de Bogotá",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "co",
+    "region": "Bogotá",
+    "city": "Bogotá",
+    "description": "Sede de la arquidiócesis de Bogotá y primada de Colombia en la Plaza de Bolívar, concluida a comienzos del siglo XIX en estilo neoclásico.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q2942872"
+  },
+  {
+    "id": "santuario-de-monserrate",
+    "name": "Santuario del Señor Caído de Monserrate",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor Caído de Monserrate",
+    "dedicationGroup": "cristologica",
+    "country": "co",
+    "region": "Bogotá",
+    "city": "Bogotá",
+    "description": "Basílica ubicada en la cima del cerro de Monserrate a más de tres mil metros sobre Bogotá, donde los peregrinos veneran la imagen del Señor Caído desde el siglo XVII.",
+    "wikidata": "Q390131",
+    "websiteOverride": "https://monserrate.co/"
+  },
+  {
+    "id": "santuario-san-pedro-claver",
+    "name": "Santuario de San Pedro Claver",
+    "types": [
+      "santuario",
+      "templo"
+    ],
+    "dedication": "San Pedro Claver",
+    "dedicationGroup": "santo",
+    "country": "co",
+    "region": "Bolívar",
+    "city": "Cartagena de Indias",
+    "description": "Iglesia jesuita del siglo XVII en el centro amurallado de Cartagena donde vivió, sirvió a los esclavizados africanos y reposa san Pedro Claver.",
+    "feast": {
+      "label": "San Pedro Claver",
+      "date": "09-09"
+    },
+    "wikidata": "Q9007271"
+  },
+  {
+    "id": "catedral-de-lima",
+    "name": "Basílica Catedral de San Juan Apóstol y Evangelista de Lima",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "San Juan Evangelista",
+    "dedicationGroup": "santo",
+    "country": "pe",
+    "region": "Lima",
+    "city": "Lima",
+    "description": "Catedral primada del Perú frente a la Plaza Mayor de Lima, cuya arquitectura renacentista y barroca guarda la sillería coral y los restos de santo Toribio de Mogrovejo.",
+    "feast": {
+      "label": "San Juan Apóstol y Evangelista",
+      "date": "12-27"
+    },
+    "wikidata": "Q2446793"
+  },
+  {
+    "id": "basilica-convento-santo-domingo-lima",
+    "name": "Basílica y Convento de Santo Domingo de Lima",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "templo"
+    ],
+    "dedication": "Nuestra Señora del Rosario",
+    "dedicationGroup": "mariana",
+    "country": "pe",
+    "region": "Lima",
+    "city": "Lima",
+    "description": "Conjunto conventual dominico del siglo XVI en el centro limeño donde reposan los restos de tres grandes santos peruanos: santa Rosa de Lima, san Martín de Porres y san Juan Macías.",
+    "feast": {
+      "label": "Santa Rosa de Lima",
+      "date": "08-30"
+    },
+    "wikidata": "Q5722131"
+  },
+  {
+    "id": "santuario-senor-milagros-nazarenas-lima",
+    "name": "Santuario y Monasterio de Las Nazarenas (Señor de los Milagros)",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Señor de los Milagros",
+    "dedicationGroup": "cristologica",
+    "country": "pe",
+    "region": "Lima",
+    "city": "Lima",
+    "description": "Santuario limeño que custodia el muro original con la pintura del Cristo Moreno que resistió terremotos desde el siglo XVII. Es el punto central de la procesión de octubre en el Perú.",
+    "feast": {
+      "label": "Señor de los Milagros",
+      "date": "10-18"
+    },
+    "wikidata": "Q5201720"
+  },
+  {
+    "id": "catedral-del-cuzco",
+    "name": "Basílica Catedral de Nuestra Señora de la Asunción del Cuzco",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "pe",
+    "region": "Cuzco",
+    "city": "Cuzco",
+    "description": "Catedral renacentista y barroca erigida en el corazón del Cuzco entre los siglos XVI y XVII, hogar de la escuela cuzqueña de pintura y de la devoción al Señor de los Temblores.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2942242"
+  },
+  {
+    "id": "catedral-de-arequipa",
+    "name": "Basílica Catedral de Santa María de Arequipa",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "pe",
+    "region": "Arequipa",
+    "city": "Arequipa",
+    "description": "Catedral neoclásica construida en sillar volcánico blanco a lo largo de todo un frente de la Plaza de Armas de Arequipa, reconstruida tras el terremoto de 1868.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2942282"
+  },
+  {
+    "id": "basilica-san-francisco-lima",
+    "name": "Basílica y Convento de San Francisco de Lima",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "San Francisco de Asís",
+    "dedicationGroup": "santo",
+    "country": "pe",
+    "region": "Lima",
+    "city": "Lima",
+    "description": "Conjunto monumental barroco del siglo XVII en el centro histórico de Lima, célebre por sus claustros con azulejos sevillanos, biblioteca conventual y catacumbas.",
+    "feast": {
+      "label": "San Francisco de Asís",
+      "date": "10-04"
+    },
+    "wikidata": "Q2404214"
+  },
+  {
+    "id": "santuario-nacional-maipu",
+    "name": "Santuario Nacional de Nuestra Señora del Carmen (Templo Votivo de Maipú)",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Carmen",
+    "dedicationGroup": "mariana",
+    "country": "cl",
+    "region": "Metropolitana de Santiago",
+    "city": "Maipú, Santiago",
+    "description": "Templo votivo levantado en el lugar de la batalla de Maipú para cumplir la promesa nacional de 1818 a la Virgen del Carmen, reina y patrona de Chile.",
+    "feast": {
+      "label": "Nuestra Señora del Carmen",
+      "date": "07-16"
+    },
+    "wikidata": "Q9085727"
+  },
+  {
+    "id": "santuario-de-lo-vasquez",
+    "name": "Santuario de la Purísima de Lo Vásquez",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "cl",
+    "region": "Valparaíso",
+    "city": "Casablanca",
+    "description": "Santuario mariano ubicado en la ruta entre Santiago y Valparaíso que cada 8 de diciembre congrega a cientos de miles de peregrinos a pie y en bicicleta.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q3878630"
+  },
+  {
+    "id": "catedral-de-santiago-chile",
+    "name": "Catedral Metropolitana de Santiago de Chile",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "cl",
+    "region": "Metropolitana de Santiago",
+    "city": "Santiago",
+    "description": "Templo neoclásico proyectado por Joaquín Toesca en la Plaza de Armas de Santiago y sede de la arquidiócesis primada de Chile.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q15042373"
+  },
+  {
+    "id": "santuario-santa-teresa-de-los-andes",
+    "name": "Santuario de Santa Teresa de los Andes",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santa Teresa de los Andes",
+    "dedicationGroup": "santo",
+    "country": "cl",
+    "region": "Valparaíso",
+    "city": "Rinconada de Los Andes",
+    "description": "Santuario cordillerano en el valle de Aconcagua que custodia las reliquias de santa Teresa de Jesús de Los Andes, primera santa chilena y carmelita descalza.",
+    "feast": {
+      "label": "Santa Teresa de los Andes",
+      "date": "07-13"
+    },
+    "wikidata": "Q6121563"
+  },
+  {
+    "id": "basilica-nuestra-senora-coromoto",
+    "name": "Basílica Santuario Nacional de Nuestra Señora de Coromoto",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Coromoto",
+    "dedicationGroup": "mariana",
+    "country": "ve",
+    "region": "Portuguesa",
+    "city": "Guanare",
+    "description": "Santuario nacional de Venezuela edificado en el sitio de la aparición de la Virgen al cacique Coromoto en 1652, consagrado en 1996 durante la visita de san Juan Pablo II.",
+    "feast": {
+      "label": "Nuestra Señora de Coromoto",
+      "date": "09-11"
+    },
+    "wikidata": "Q5800956"
+  },
+  {
+    "id": "basilica-chiquinquira-maracaibo",
+    "name": "Basílica de Nuestra Señora de Chiquinquirá de Maracaibo",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Rosario de Chiquinquirá",
+    "dedicationGroup": "mariana",
+    "country": "ve",
+    "region": "Zulia",
+    "city": "Maracaibo",
+    "description": "Corazón espiritual del estado Zulia en Venezuela, donde se venera la tablilla renovada de La Chinita hallada a orillas del lago de Maracaibo en 1709.",
+    "feast": {
+      "label": "Nuestra Señora de Chiquinquirá (La Chinita)",
+      "date": "11-18"
+    },
+    "wikidata": "Q5721959"
+  },
+  {
+    "id": "iglesia-candelaria-caracas",
+    "name": "Santuario de Nuestra Señora de la Candelaria de Caracas",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Candelaria y San José Gregorio Hernández",
+    "dedicationGroup": "santo",
+    "country": "ve",
+    "region": "Distrito Capital",
+    "city": "Caracas",
+    "description": "Templo caraqueño de inicios del siglo XVIII que alberga las reliquias de san José Gregorio Hernández, el «médico de los pobres» venerado por el pueblo venezolano.",
+    "feast": {
+      "label": "San José Gregorio Hernández",
+      "date": "10-26"
+    },
+    "wikidata": "Q28664214"
+  },
+  {
+    "id": "catedral-de-caracas",
+    "name": "Catedral Metropolitana de Santa Ana de Caracas",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santa Ana",
+    "dedicationGroup": "santo",
+    "country": "ve",
+    "region": "Distrito Capital",
+    "city": "Caracas",
+    "description": "Templo colonial reconstruido tras los sismos de los siglos XVII y XIX frente a la Plaza Bolívar, sede de la arquidiócesis de Caracas.",
+    "feast": {
+      "label": "Santa Ana",
+      "date": "07-26"
+    },
+    "wikidata": "Q1736173"
+  },
+  {
+    "id": "santuario-de-el-quinche",
+    "name": "Santuario Nacional de Nuestra Señora de la Presentación de El Quinche",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de El Quinche",
+    "dedicationGroup": "mariana",
+    "country": "ec",
+    "region": "Pichincha",
+    "city": "El Quinche, Quito",
+    "description": "Santuario mariano andino cercano a Quito donde se venera la imagen tallada por Diego de Robles a fines del siglo XVI, meta de la gran caminata nocturna de noviembre.",
+    "feast": {
+      "label": "Presentación de la Virgen María (Virgen de El Quinche)",
+      "date": "11-21"
+    },
+    "wikidata": "Q63148167"
+  },
+  {
+    "id": "basilica-voto-nacional-quito",
+    "name": "Basílica del Voto Nacional",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "Sagrado Corazón de Jesús",
+    "dedicationGroup": "cristologica",
+    "country": "ec",
+    "region": "Pichincha",
+    "city": "Quito",
+    "description": "Monumental basílica neogótica erigida en lo alto del centro histórico de Quito en memoria de la consagración del Ecuador al Sagrado Corazón de Jesús.",
+    "feast": {
+      "label": "Sagrado Corazón de Jesús"
+    },
+    "wikidata": "Q4868435"
+  },
+  {
+    "id": "catedral-metropolitana-quito",
+    "name": "Catedral Metropolitana de Quito",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "ec",
+    "region": "Pichincha",
+    "city": "Quito",
+    "description": "Catedral primada del Ecuador en la Plaza de la Independencia de Quito, levantada desde el siglo XVI como testimonio del arte de la Escuela Quiteña.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q5758380",
+    "websiteOverride": "https://www.arquidiocesisdequito.com.ec/"
+  },
+  {
+    "id": "santuario-virgen-del-cisne",
+    "name": "Basílica Santuario de Nuestra Señora de El Cisne",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de El Cisne",
+    "dedicationGroup": "mariana",
+    "country": "ec",
+    "region": "Loja",
+    "city": "El Cisne",
+    "description": "Santuario neogótico en las montañas de Loja desde donde cada agosto parte la histórica romería de la Virgen de El Cisne en hombros de sus devotos hasta la ciudad de Loja.",
+    "feast": {
+      "label": "Nuestra Señora de El Cisne",
+      "date": "08-15"
+    },
+    "wikidata": "Q16489554"
+  },
+  {
+    "id": "basilica-nuestra-senora-copacabana",
+    "name": "Basílica de Nuestra Señora de Copacabana",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Copacabana",
+    "dedicationGroup": "mariana",
+    "country": "bo",
+    "region": "La Paz",
+    "city": "Copacabana",
+    "description": "Santuario colonial junto al lago Titicaca en el altiplano boliviano que custodia la imagen de la Virgen de la Candelaria tallada por Francisco Tito Yupanqui en 1583, patrona de Bolivia.",
+    "feast": {
+      "label": "Virgen de la Candelaria de Copacabana",
+      "date": "02-02"
+    },
+    "wikidata": "Q4867361",
+    "websiteOverride": null
+  },
+  {
+    "id": "catedral-de-la-paz-bolivia",
+    "name": "Catedral Basílica de Nuestra Señora de La Paz",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Nuestra Señora de La Paz",
+    "dedicationGroup": "mariana",
+    "country": "bo",
+    "region": "La Paz",
+    "city": "La Paz",
+    "description": "Templo neoclásico de cantería andina en la Plaza Murillo de La Paz, elevado a basílica menor y sede de la arquidiócesis paceña.",
+    "feast": {
+      "label": "Nuestra Señora de La Paz",
+      "date": "01-24"
+    },
+    "wikidata": "Q8342814"
+  },
+  {
+    "id": "basilica-de-caacupe",
+    "name": "Basílica Santuario de Nuestra Señora de los Milagros de Caacupé",
+    "types": [
+      "basilica-menor",
+      "catedral",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Inmaculada Concepción (Virgen de Caacupé)",
+    "dedicationGroup": "mariana",
+    "country": "py",
+    "region": "Cordillera",
+    "city": "Caacupé",
+    "description": "Centro espiritual del Paraguay y sede de la diócesis de Caacupé. Cada 8 de diciembre acuden peregrinos de todo el país ante la talla mariana confiada por la tradición a un indígena guaraní.",
+    "feast": {
+      "label": "Virgen de los Milagros de Caacupé",
+      "date": "12-08"
+    },
+    "wikidata": "Q20007903"
+  },
+  {
+    "id": "catedral-metropolitana-asuncion",
+    "name": "Catedral Metropolitana de Nuestra Señora de la Asunción",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "py",
+    "region": "Asunción",
+    "city": "Asunción",
+    "description": "Templo neoclásico inaugurado en 1845 sobre el emplazamiento de las primeras iglesias del Río de la Plata y sede de la arquidiócesis de Asunción.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q23890126"
+  },
+  {
+    "id": "catedral-metropolitana-montevideo",
+    "name": "Catedral Metropolitana de Montevideo",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Inmaculada Concepción y Santos Felipe y Santiago",
+    "dedicationGroup": "mariana",
+    "country": "uy",
+    "region": "Montevideo",
+    "city": "Montevideo",
+    "description": "Iglesia matriz neoclásica de Montevideo consagrada en 1804 frente a la Plaza Constitución y sede primada de la Iglesia católica en el Uruguay.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q1050600"
+  },
+  {
+    "id": "santuario-virgen-treinta-y-tres-florida",
+    "name": "Catedral Basílica y Santuario Nacional de la Virgen de los Treinta y Tres",
+    "types": [
+      "catedral",
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Virgen de los Treinta y Tres",
+    "dedicationGroup": "mariana",
+    "country": "uy",
+    "region": "Florida",
+    "city": "Florida",
+    "description": "Santuario nacional del Uruguay en la ciudad de Florida que custodia la pequeña talla de madera conocida como la Virgen de los Treinta y Tres, patrona del país.",
+    "feast": {
+      "label": "Virgen de los Treinta y Tres"
+    },
+    "wikidata": "Q4425957"
+  },
+  {
+    "id": "basilica-angeles-cartago",
+    "name": "Basílica de Nuestra Señora de los Ángeles de Cartago",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de los Ángeles (La Negrita)",
+    "dedicationGroup": "mariana",
+    "country": "cr",
+    "region": "Cartago",
+    "city": "Cartago",
+    "description": "Santuario nacional de Costa Rica donde se venera La Negrita, pequeña imagen de piedra hallada en 1635. Cada agosto miles de romeros caminan desde todo el país hasta Cartago.",
+    "feast": {
+      "label": "Nuestra Señora de los Ángeles",
+      "date": "08-02"
+    },
+    "wikidata": "Q3445644"
+  },
+  {
+    "id": "basilica-de-esquipulas",
+    "name": "Catedral Basílica del Cristo Negro de Esquipulas",
+    "types": [
+      "basilica-menor",
+      "catedral",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Cristo Negro de Esquipulas",
+    "dedicationGroup": "cristologica",
+    "country": "gt",
+    "region": "Chiquimula",
+    "city": "Esquipulas",
+    "description": "Centro de peregrinación de Centroamérica y sur de México en torno al crucifijo tallado por Quirio Cataño en 1594. La basílica actual fue inaugurada en 1759 en estilo barroco.",
+    "feast": {
+      "label": "Señor de Esquipulas",
+      "date": "01-15"
+    },
+    "wikidata": "Q8243752"
+  },
+  {
+    "id": "catedral-san-salvador",
+    "name": "Catedral Metropolitana de San Salvador",
+    "types": [
+      "catedral",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Divino Salvador del Mundo",
+    "dedicationGroup": "cristologica",
+    "country": "sv",
+    "region": "San Salvador",
+    "city": "San Salvador",
+    "description": "Sede de la arquidiócesis de San Salvador cuya cripta custodia la tumba de san Óscar Arnulfo Romero, arzobispo mártir asesinado en 1980 y canonizado en 2018.",
+    "feast": {
+      "label": "Transfiguración del Señor (Divino Salvador)",
+      "date": "08-06"
+    },
+    "wikidata": "Q2942929"
+  },
+  {
+    "id": "basilica-de-suyapa",
+    "name": "Basílica de Nuestra Señora de Suyapa",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Suyapa",
+    "dedicationGroup": "mariana",
+    "country": "hn",
+    "region": "Francisco Morazán",
+    "city": "Tegucigalpa",
+    "description": "Santuario nacional de Honduras en las afueras de Tegucigalpa que resguarda la diminuta imagen de la Inmaculada hallada en 1747 y declarada patrona de Honduras.",
+    "feast": {
+      "label": "Nuestra Señora de Suyapa",
+      "date": "02-03"
+    },
+    "wikidata": "Q5722062"
+  },
+  {
+    "id": "catedral-de-leon-nicaragua",
+    "name": "Basílica Catedral de la Asunción de León",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "ni",
+    "region": "León",
+    "city": "León",
+    "description": "Mayor catedral de Centroamérica, construida entre 1747 y principios del siglo XIX y declarada Patrimonio de la Humanidad. Guarda la sillería episcopal histórica y la tumba de Rubén Darío.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q48605"
+  },
+  {
+    "id": "catedral-basilica-panama",
+    "name": "Catedral Basílica Santa María la Antigua",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Santa María la Antigua",
+    "dedicationGroup": "mariana",
+    "country": "pa",
+    "region": "Panamá",
+    "city": "Ciudad de Panamá",
+    "description": "Catedral del Casco Antiguo de Panamá, heredera de la primera diócesis en tierra firme americana fundada en 1513 y restaurada para la Jornada Mundial de la Juventud de 2019.",
+    "feast": {
+      "label": "Santa María la Antigua",
+      "date": "09-09"
+    },
+    "wikidata": "Q5758391"
+  },
+  {
+    "id": "santuario-caridad-del-cobre",
+    "name": "Basílica Santuario Nacional de Nuestra Señora de la Caridad del Cobre",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Caridad del Cobre",
+    "dedicationGroup": "mariana",
+    "country": "cu",
+    "region": "Santiago de Cuba",
+    "city": "El Cobre",
+    "description": "Santuario nacional de Cuba en la Sierra Maestra que alberga a la Virgen de la Caridad, hallada en la bahía de Nipe a comienzos del siglo XVII y coronada como patrona de la isla.",
+    "feast": {
+      "label": "Nuestra Señora de la Caridad del Cobre",
+      "date": "09-08"
+    },
+    "wikidata": "Q4868427"
+  },
+  {
+    "id": "basilica-altagracia-higuey",
+    "name": "Basílica Catedral de Nuestra Señora de la Altagracia",
+    "types": [
+      "basilica-menor",
+      "catedral",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Altagracia",
+    "dedicationGroup": "mariana",
+    "country": "do",
+    "region": "La Altagracia",
+    "city": "Salvaleón de Higüey",
+    "description": "Santuario nacional de la República Dominicana inaugurado en 1971 con su característico arco de concreto, donde se venera el antiguo lienzo de Nuestra Señora de la Altagracia.",
+    "feast": {
+      "label": "Nuestra Señora de la Altagracia",
+      "date": "01-21"
+    },
+    "wikidata": "Q4868422"
+  },
+  {
+    "id": "catedral-primada-santo-domingo",
+    "name": "Catedral Primada de América (Basílica de Santa María la Menor)",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Santa María de la Encarnación",
+    "dedicationGroup": "mariana",
+    "country": "do",
+    "region": "Distrito Nacional",
+    "city": "Santo Domingo",
+    "description": "Primera catedral edificada en el Nuevo Mundo, consagrada en 1541 en la Ciudad Colonial de Santo Domingo en estilo gótico tardío y renacentista.",
+    "feast": {
+      "label": "Anunciación del Señor",
+      "date": "03-25"
+    },
+    "wikidata": "Q4868419"
+  },
+  {
+    "id": "catedral-san-juan-puerto-rico",
+    "name": "Catedral Metropolitana Basílica de San Juan Bautista",
+    "types": [
+      "catedral",
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "San Juan Bautista",
+    "dedicationGroup": "santo",
+    "country": "pr",
+    "region": "San Juan",
+    "city": "San Juan",
+    "description": "Catedral histórica del Viejo San Juan cuyos orígenes datan de 1521, custodio de las reliquias del beato Carlos Manuel Rodríguez Santiago y de Nuestra Señora de la Divina Providencia.",
+    "feast": {
+      "label": "Natividad de san Juan Bautista",
+      "date": "06-24"
+    },
+    "wikidata": "Q5052384"
+  },
+  {
+    "id": "catedral-santiago-de-compostela",
+    "name": "Catedral de Santiago de Compostela",
+    "types": [
+      "catedral",
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santiago el Mayor, Apóstol",
+    "dedicationGroup": "santo",
+    "country": "es",
+    "region": "Galicia",
+    "city": "Santiago de Compostela",
+    "description": "Meta milenaria del Camino de Santiago y uno de los tres grandes centros de peregrinación de la cristiandad junto con Jerusalén y Roma. Custodia bajo el altar mayor el sepulcro del apóstol Santiago.",
+    "feast": {
+      "label": "Santiago Apóstol",
+      "date": "07-25"
+    },
+    "wikidata": "Q205136"
+  },
+  {
+    "id": "basilica-del-pilar-zaragoza",
+    "name": "Catedral-Basílica de Nuestra Señora del Pilar",
+    "types": [
+      "catedral",
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Pilar",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Aragón",
+    "city": "Zaragoza",
+    "description": "Santuario mariano barroco a orillas del río Ebro en Zaragoza, edificado en torno a la Santa Capilla del Pilar donde la tradición sitúa la venida de la Virgen María al apóstol Santiago.",
+    "feast": {
+      "label": "Nuestra Señora del Pilar",
+      "date": "10-12"
+    },
+    "wikidata": "Q810684"
+  },
+  {
+    "id": "monasterio-de-montserrat",
+    "name": "Monasterio y Basílica de Santa María de Montserrat",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Montserrat",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Cataluña",
+    "city": "Monistrol de Montserrat",
+    "description": "Abadía benedictina enclavada en el macizo rocoso de Montserrat desde el siglo XI. Custodia la talla románica de La Moreneta, patrona de Cataluña, y mantiene su escolanía litúrgica.",
+    "feast": {
+      "label": "Nuestra Señora de Montserrat",
+      "date": "04-27"
+    },
+    "wikidata": "Q771935"
+  },
+  {
+    "id": "basilica-de-covadonga",
+    "name": "Basílica de Santa María la Real de Covadonga",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Covadonga",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Asturias",
+    "city": "Cangas de Onís",
+    "description": "Santuario neorrománico en piedra rosada junto a la Santa Cueva de los Picos de Europa, ligado a la devoción asturiana a La Santina y a los orígenes de la Reconquista.",
+    "feast": {
+      "label": "Nuestra Señora de Covadonga",
+      "date": "09-08"
+    },
+    "wikidata": "Q3774277"
+  },
+  {
+    "id": "basilica-sagrada-familia-barcelona",
+    "name": "Templo Expiatorio de la Sagrada Familia",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "Sagrada Familia de Nazaret",
+    "dedicationGroup": "otra",
+    "country": "es",
+    "region": "Cataluña",
+    "city": "Barcelona",
+    "description": "Basílica iniciada en 1882 y concebida por el siervo de Dios Antoni Gaudí como una catequesis de piedra y luz dedicada a la Sagrada Familia, consagrada por Benedicto XVI en 2010.",
+    "wikidata": "Q48435"
+  },
+  {
+    "id": "catedral-de-toledo",
+    "name": "Catedral Primada de Santa María de Toledo",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Castilla-La Mancha",
+    "city": "Toledo",
+    "description": "Catedral gótica iniciada en 1226 en la sede primada de España. Conserva la capilla mozárabe, el Transparente barroco y la custodia procesional de Arfe.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q1123180"
+  },
+  {
+    "id": "catedral-de-sevilla",
+    "name": "Catedral de Santa María de la Sede de Sevilla",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santa María de la Sede",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Andalucía",
+    "city": "Sevilla",
+    "description": "Mayor catedral gótica del mundo, levantada entre los siglos XV y XVI junto a la Giralda y el Patio de los Naranjos, custodio de la imagen medieval de la Virgen de los Reyes.",
+    "feast": {
+      "label": "Nuestra Señora de los Reyes",
+      "date": "08-15"
+    },
+    "wikidata": "Q231606"
+  },
+  {
+    "id": "catedral-de-burgos",
+    "name": "Catedral de Santa María de Burgos",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Castilla y León",
+    "city": "Burgos",
+    "description": "Cumbre del gótico español comenzada en 1221 en la ruta del Camino de Santiago Francés, reconocida por sus agujas caladas, el cimborrio estrellado y la Capilla del Condestable.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q744420"
+  },
+  {
+    "id": "catedral-de-leon-espana",
+    "name": "Catedral de Santa María de Regla de León",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Santa María de Regla",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Castilla y León",
+    "city": "León",
+    "description": "Catedral gótica del siglo XIII llamada la Pulchra Leonina por su esbelta estructura y su conjunto de vitrales medievales en la ruta jacobea.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q175874"
+  },
+  {
+    "id": "basilica-candelaria-tenerife",
+    "name": "Basílica de Nuestra Señora de la Candelaria",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Candelaria",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Canarias",
+    "city": "Candelaria, Tenerife",
+    "description": "Santuario mariano del siglo XX junto al océano Atlántico en Tenerife, morada de la Virgen de la Candelaria, patrona general del archipiélago canario.",
+    "feast": {
+      "label": "Presentación del Señor (Virgen de la Candelaria)",
+      "date": "02-02"
+    },
+    "wikidata": "Q34485"
+  },
+  {
+    "id": "monasterio-guadalupe-caceres",
+    "name": "Real Monasterio de Santa María de Guadalupe",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Guadalupe",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Extremadura",
+    "city": "Guadalupe",
+    "description": "Monasterio gótico-mudéjar en las Villuercas que resguarda desde el siglo XIV la talla de Santa María de Guadalupe, patrona de Extremadura y Reina de la Hispanidad.",
+    "feast": {
+      "label": "Nuestra Señora de Guadalupe (Extremadura)",
+      "date": "09-08"
+    },
+    "wikidata": "Q750248"
+  },
+  {
+    "id": "basilica-desamparados-valencia",
+    "name": "Real Basílica de Nuestra Señora de los Desamparados",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "Nuestra Señora de los Desamparados",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Comunidad Valenciana",
+    "city": "Valencia",
+    "description": "Santuario barroco del siglo XVII unido a la catedral de Valencia, donde se venera a la Geperudeta, patrona de la ciudad y del reino de Valencia.",
+    "feast": {
+      "label": "Nuestra Señora de los Desamparados"
+    },
+    "wikidata": "Q978306"
+  },
+  {
+    "id": "basilica-macarena-sevilla",
+    "name": "Basílica de Santa María de la Esperanza Macarena",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "María Santísima de la Esperanza Macarena",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Andalucía",
+    "city": "Sevilla",
+    "description": "Templo neobarroco sevillano inaugurado en 1949 para acoger a la Virgen de la Esperanza Macarena y al Señor de la Sentencia, centro de profunda devoción de Semana Santa.",
+    "feast": {
+      "label": "Nuestra Señora de la Esperanza",
+      "date": "12-18"
+    },
+    "wikidata": "Q1108897"
+  },
+  {
+    "id": "basilica-gran-poder-sevilla",
+    "name": "Basílica de Nuestro Padre Jesús del Gran Poder",
+    "types": [
+      "basilica-menor",
+      "templo"
+    ],
+    "dedication": "Nuestro Padre Jesús del Gran Poder",
+    "dedicationGroup": "cristologica",
+    "country": "es",
+    "region": "Andalucía",
+    "city": "Sevilla",
+    "description": "Basílica de planta circular en el barrio de San Lorenzo de Sevilla que guarda la talla de Jesús del Gran Poder, esculpida por Juan de Mesa en 1620.",
+    "wikidata": "Q5722098"
+  },
+  {
+    "id": "santuario-de-loyola",
+    "name": "Santuario de San Ignacio de Loyola",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Ignacio de Loyola",
+    "dedicationGroup": "santo",
+    "country": "es",
+    "region": "País Vasco",
+    "city": "Azpeitia",
+    "description": "Complejo barroco levantado en torno a la casa natal de san Ignacio de Loyola, fundador de la Compañía de Jesús, presidido por la basílica circular diseñada por Carlo Fontana.",
+    "feast": {
+      "label": "San Ignacio de Loyola",
+      "date": "07-31"
+    },
+    "wikidata": "Q2167317"
+  },
+  {
+    "id": "convento-santa-teresa-avila",
+    "name": "Iglesia-Convento de Santa Teresa de Ávila",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santa Teresa de Jesús",
+    "dedicationGroup": "santo",
+    "country": "es",
+    "region": "Castilla y León",
+    "city": "Ávila",
+    "description": "Convento carmelita del siglo XVII erigido sobre la casa donde nació santa Teresa de Cepeda y Ahumada en 1515, meta de peregrinos en la ruta teresiana.",
+    "feast": {
+      "label": "Santa Teresa de Jesús",
+      "date": "10-15"
+    },
+    "wikidata": "Q5991759"
+  },
+  {
+    "id": "basilica-vera-cruz-caravaca",
+    "name": "Real Basílica-Santuario de la Santísima y Vera Cruz de Caravaca",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santísima y Vera Cruz",
+    "dedicationGroup": "cristologica",
+    "country": "es",
+    "region": "Región de Murcia",
+    "city": "Caravaca de la Cruz",
+    "description": "Santuario fortificado que custodia la reliquia de la Vera Cruz desde la Edad Media, reconocido por la Iglesia con jubileo perpetuo cada siete años.",
+    "feast": {
+      "label": "Invención y Exaltación de la Santa Cruz",
+      "date": "05-03"
+    },
+    "wikidata": "Q5722083"
+  },
+  {
+    "id": "monasterio-santo-toribio-liebana",
+    "name": "Monasterio de Santo Toribio de Liébana",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion",
+      "templo"
+    ],
+    "dedication": "Lignum Crucis y Santo Toribio de Astorga",
+    "dedicationGroup": "cristologica",
+    "country": "es",
+    "region": "Cantabria",
+    "city": "Camaleño",
+    "description": "Antiguo cenobio en los Picos de Europa donde vivió Beato de Liébana y se venera el mayor fragmento conservado del Lignum Crucis, lugar jubilar desde el siglo XVI.",
+    "feast": {
+      "label": "Exaltación de la Santa Cruz",
+      "date": "09-14"
+    },
+    "wikidata": "Q2256022"
+  },
+  {
+    "id": "santuario-del-rocio",
+    "name": "Santuario de Nuestra Señora del Rocío",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Rocío",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Andalucía",
+    "city": "Almonte",
+    "description": "Ermita junto a las marismas de Doñana donde cada Pentecostés confluyen decenas de hermandades romeras para venerar a la Blanca Paloma.",
+    "feast": {
+      "label": "Pentecostés (Romería del Rocío)"
+    },
+    "wikidata": "Q3325000"
+  },
+  {
+    "id": "catedral-almudena-madrid",
+    "name": "Catedral de Santa María la Real de la Almudena",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Nuestra Señora de la Almudena",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Comunidad de Madrid",
+    "city": "Madrid",
+    "description": "Catedral de la archidiócesis de Madrid junto al Palacio Real, consagrada por san Juan Pablo II en 1993 en honor a la patrona madrileña.",
+    "feast": {
+      "label": "Nuestra Señora de la Almudena",
+      "date": "11-09"
+    },
+    "wikidata": "Q849711"
+  },
+  {
+    "id": "santuario-de-torreciudad",
+    "name": "Santuario de Torreciudad",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de los Ángeles de Torreciudad",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Aragón",
+    "city": "Secastilla",
+    "description": "Santuario mariano aragonés junto al embalse de El Grado, impulsado en 1975 por san Josemaría Escrivá de Balaguer en torno a una antigua ermita románica del siglo XI.",
+    "wikidata": "Q1125177"
+  },
+  {
+    "id": "castillo-basilica-javier",
+    "name": "Castillo y Basílica de San Francisco Javier",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Francisco Javier",
+    "dedicationGroup": "santo",
+    "country": "es",
+    "region": "Navarra",
+    "city": "Javier",
+    "description": "Fortaleza medieval donde nació san Francisco Javier en 1506 y basílica anexa, destino de las tradicionales Javieradas de marzo en Navarra.",
+    "feast": {
+      "label": "San Francisco Javier",
+      "date": "12-03"
+    },
+    "wikidata": "Q112738"
+  },
+  {
+    "id": "santuario-de-aranzazu",
+    "name": "Santuario de Nuestra Señora de Aránzazu",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Aránzazu",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "País Vasco",
+    "city": "Oñate",
+    "description": "Santuario franciscano en las montañas de Guipúzcoa dedicado a la patrona de la provincia, reconstruido en el siglo XX con notables esculturas y arquitectura sacra contemporánea.",
+    "feast": {
+      "label": "Nuestra Señora de Aránzazu",
+      "date": "09-09"
+    },
+    "wikidata": "Q3108092"
+  },
+  {
+    "id": "mezquita-catedral-cordoba",
+    "name": "Catedral de Nuestra Señora de la Asunción (Mezquita-Catedral de Córdoba)",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Andalucía",
+    "city": "Córdoba",
+    "description": "Catedral de la diócesis de Córdoba consagrada al culto cristiano en 1236, en la que dialogan las arquerías califales con el crucero renacentista del siglo XVI.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q33200"
+  },
+  {
+    "id": "catedral-de-granada",
+    "name": "Catedral Metropolitana de la Encarnación de Granada",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Encarnación del Señor",
+    "dedicationGroup": "cristologica",
+    "country": "es",
+    "region": "Andalucía",
+    "city": "Granada",
+    "description": "Obra maestra del Renacimiento español proyectada por Diego de Siloé en el siglo XVI, sede de la archidiócesis de Granada.",
+    "feast": {
+      "label": "Anunciación del Señor",
+      "date": "03-25"
+    },
+    "wikidata": "Q5419362"
+  },
+  {
+    "id": "catedral-de-valencia",
+    "name": "Catedral de Santa María de Valencia",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Comunidad Valenciana",
+    "city": "Valencia",
+    "description": "Catedral gótica junto al Miguelete que guarda en la Capilla del Santo Cáliz una copa de ágata venerada desde la Edad Media como reliquia de la Última Cena.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q1466926"
+  },
+  {
+    "id": "catedral-nueva-salamanca",
+    "name": "Catedral Nueva de la Asunción de la Virgen de Salamanca",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Castilla y León",
+    "city": "Salamanca",
+    "description": "Conjunto catedralicio levantado entre 1513 y 1733 junto a la catedral románica vieja, testimonio de la transición del gótico tardío al barroco.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2462558",
+    "websiteOverride": "https://catedralsalamanca.org/"
+  },
+  {
+    "id": "catedral-palma-mallorca",
+    "name": "Catedral de Santa María de Palma de Mallorca",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "Islas Baleares",
+    "city": "Palma de Mallorca",
+    "description": "Catedral gótica levantina frente a la bahía de Palma conocida como La Seu, célebre por su gran rosetón oriental y la intervención litúrgica de Antoni Gaudí en el presbiterio.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q1298819"
+  },
+  {
+    "id": "basilica-begona-bilbao",
+    "name": "Basílica de Nuestra Señora de Begoña",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "Nuestra Señora de Begoña",
+    "dedicationGroup": "mariana",
+    "country": "es",
+    "region": "País Vasco",
+    "city": "Bilbao",
+    "description": "Templo gótico vasco del siglo XVI elevado sobre Bilbao en honor a la Amatxu de Begoña, patrona de Vizcaya.",
+    "feast": {
+      "label": "Nuestra Señora de Begoña",
+      "date": "08-15"
+    },
+    "wikidata": "Q3297735"
+  },
+  {
+    "id": "basilica-san-pedro-vaticano",
+    "name": "Basílica Papal de San Pedro",
+    "types": [
+      "basilica-mayor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Pedro Apóstol",
+    "dedicationGroup": "santo",
+    "country": "va",
+    "region": "Ciudad del Vaticano",
+    "city": "Ciudad del Vaticano",
+    "description": "Basílica mayor de la cristiandad erigida sobre la tumba del apóstol san Pedro en la colina Vaticana, centro de la comunión católica y obra renacentista y barroca de Bramante, Miguel Ángel y Bernini.",
+    "feast": {
+      "label": "Santos Pedro y Pablo, apóstoles",
+      "date": "06-29"
+    },
+    "wikidata": "Q12512"
+  },
+  {
+    "id": "basilica-san-juan-letran",
+    "name": "Archibasílica Papal de San Juan de Letrán",
+    "types": [
+      "basilica-mayor",
+      "catedral"
+    ],
+    "dedication": "Santísimo Salvador y Santos Juan Bautista y Evangelista",
+    "dedicationGroup": "cristologica",
+    "country": "it",
+    "region": "Lacio (Propiedad extraterritorial de la Santa Sede)",
+    "city": "Roma",
+    "description": "Catedral propia del Obispo de Roma y «madre y cabeza de todas las iglesias de la Urbe y del Orbe», fundada por el emperador Constantino en el siglo IV.",
+    "feast": {
+      "label": "Dedicación de la Basílica de Letrán",
+      "date": "11-09"
+    },
+    "wikidata": "Q84090"
+  },
+  {
+    "id": "basilica-santa-maria-mayor",
+    "name": "Basílica Papal de Santa María la Mayor",
+    "types": [
+      "basilica-mayor",
+      "santuario"
+    ],
+    "dedication": "Santa María Madre de Dios",
+    "dedicationGroup": "mariana",
+    "country": "it",
+    "region": "Lacio (Propiedad extraterritorial de la Santa Sede)",
+    "city": "Roma",
+    "description": "Primera gran basílica mariana de Occidente, levantada tras el Concilio de Éfeso (431). Conserva mosaicos paleocristianos del siglo V, las reliquias del pesebre y el icono Salus Populi Romani.",
+    "feast": {
+      "label": "Dedicación de la Basílica de Santa María",
+      "date": "08-05"
+    },
+    "wikidata": "Q186282"
+  },
+  {
+    "id": "basilica-san-pablo-extramuros",
+    "name": "Basílica Papal de San Pablo Extramuros",
+    "types": [
+      "basilica-mayor",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Pablo Apóstol",
+    "dedicationGroup": "santo",
+    "country": "it",
+    "region": "Lacio (Propiedad extraterritorial de la Santa Sede)",
+    "city": "Roma",
+    "description": "Basílica mayor junto a la Vía Ostiense que custodia bajo el altar papal el sepulcro del apóstol san Pablo, reconstruida tras el incendio de 1823 respetando su traza paleocristiana.",
+    "feast": {
+      "label": "Santos Pedro y Pablo, apóstoles",
+      "date": "06-29"
+    },
+    "wikidata": "Q231699"
+  },
+  {
+    "id": "basilica-san-lorenzo-extramuros",
+    "name": "Basílica de San Lorenzo Extramuros",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "San Lorenzo, diácono y mártir",
+    "dedicationGroup": "santo",
+    "country": "it",
+    "region": "Lacio",
+    "city": "Roma",
+    "description": "Antigua basílica romana incluida tradicionalmente entre las siete iglesias de peregrinación de Roma, erigida sobre la tumba del diácono mártir san Lorenzo.",
+    "feast": {
+      "label": "San Lorenzo, diácono y mártir",
+      "date": "08-10"
+    },
+    "wikidata": "Q738214"
+  },
+  {
+    "id": "basilica-santa-cruz-jerusalen",
+    "name": "Basílica de la Santa Cruz en Jerusalén",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "Santa Cruz",
+    "dedicationGroup": "cristologica",
+    "country": "it",
+    "region": "Lacio",
+    "city": "Roma",
+    "description": "Basílica romana originada en el palacio de santa Elena en el siglo IV para custodiar las reliquias de la Pasión de Cristo traídas de Jerusalén.",
+    "feast": {
+      "label": "Exaltación de la Santa Cruz",
+      "date": "09-14"
+    },
+    "wikidata": "Q685940"
+  },
+  {
+    "id": "basilica-santo-sepulcro-jerusalen",
+    "name": "Basílica del Santo Sepulcro",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Pasión, Muerte y Resurrección de Cristo",
+    "dedicationGroup": "cristologica",
+    "country": "il",
+    "region": "Jerusalén",
+    "city": "Jerusalén",
+    "description": "Corazón de la cristiandad en la Ciudad Vieja de Jerusalén, que abarca el Gólgota de la crucifixión y el Edículo del sepulcro vacío de la Resurrección de Jesucristo.",
+    "feast": {
+      "label": "Domingo de Pascua de la Resurrección"
+    },
+    "wikidata": "Q187702"
+  },
+  {
+    "id": "basilica-natividad-belen",
+    "name": "Basílica de la Natividad de Belén",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Natividad del Señor",
+    "dedicationGroup": "cristologica",
+    "country": "ps",
+    "region": "Cisjordania",
+    "city": "Belén",
+    "description": "Una de las iglesias en uso continuo más antiguas del mundo, erigida por Constantino y Justiniano sobre la gruta venerada como el lugar del nacimiento de Jesús en Belén.",
+    "feast": {
+      "label": "Natividad del Señor",
+      "date": "12-25"
+    },
+    "wikidata": "Q194504"
+  },
+  {
+    "id": "basilica-anunciacion-nazaret",
+    "name": "Basílica de la Anunciación",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Anunciación del Señor",
+    "dedicationGroup": "mariana",
+    "country": "il",
+    "region": "Distrito Norte",
+    "city": "Nazaret",
+    "description": "Santuario contemporáneo consagrado en 1969 sobre restos bizantinos y cruzados en Nazaret, custodio de la Gruta donde el arcángel san Gabriel anunció a María la Encarnación del Verbo.",
+    "feast": {
+      "label": "Anunciación del Señor",
+      "date": "03-25"
+    },
+    "wikidata": "Q130815"
+  },
+  {
+    "id": "iglesia-todas-las-naciones-getsemani",
+    "name": "Basílica de la Agonía (Iglesia de Todas las Naciones)",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Agonía de Jesús en Getsemaní",
+    "dedicationGroup": "cristologica",
+    "country": "il",
+    "region": "Jerusalén",
+    "city": "Jerusalén",
+    "description": "Iglesia franciscana al pie del Monte de los Olivos que encierra la roca de Getsemaní donde Jesús oró la noche de su Pasión antes del prendimiento.",
+    "wikidata": "Q1331689"
+  },
+  {
+    "id": "iglesia-bienaventuranzas-galilea",
+    "name": "Santuario de las Bienaventuranzas",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Sermón de la Montaña",
+    "dedicationGroup": "cristologica",
+    "country": "il",
+    "region": "Distrito Norte",
+    "city": "Tabgha, Galilea",
+    "description": "Templo octogonal diseñado por Antonio Barluzzi en 1938 sobre una colina junto al lago de Tiberíades, en memoria del Sermón de las Bienaventuranzas.",
+    "wikidata": "Q2918487"
+  },
+  {
+    "id": "monasterio-stella-maris-carmelo",
+    "name": "Santuario de Stella Maris (Monte Carmelo)",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Carmen",
+    "dedicationGroup": "mariana",
+    "country": "il",
+    "region": "Haifa",
+    "city": "Haifa",
+    "description": "Monasterio carmelita descalzo en el promontorio del Monte Carmelo sobre la gruta del profeta Elías, casa madre espiritual de la devoción al Escapulario del Carmen.",
+    "feast": {
+      "label": "Nuestra Señora del Carmen",
+      "date": "07-16"
+    },
+    "wikidata": "Q1606585"
+  },
+  {
+    "id": "iglesia-primado-san-pedro-tabgha",
+    "name": "Iglesia del Primado de San Pedro",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Primado de San Pedro",
+    "dedicationGroup": "santo",
+    "country": "il",
+    "region": "Distrito Norte",
+    "city": "Tabgha, Galilea",
+    "description": "Pequeña capilla franciscana de basalto negro a orillas del mar de Galilea que recuerda la aparición de Cristo resucitado y el encargo pastoral a san Pedro de apacentar sus ovejas.",
+    "wikidata": "Q2109794"
+  },
+  {
+    "id": "santuario-de-lourdes",
+    "name": "Santuario de Nuestra Señora de Lourdes",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Inmaculada Concepción (Nuestra Señora de Lourdes)",
+    "dedicationGroup": "mariana",
+    "country": "fr",
+    "region": "Occitania",
+    "city": "Lourdes",
+    "description": "Santuario mariano mundial en los Pirineos franceses en torno a la Gruta de Massabielle, donde la Virgen se apareció a santa Bernadette Soubirous en 1858 revelándose como la Inmaculada Concepción.",
+    "feast": {
+      "label": "Nuestra Señora de Lourdes",
+      "date": "02-11"
+    },
+    "wikidata": "Q7709620"
+  },
+  {
+    "id": "basilica-sacre-coeur-montmartre",
+    "name": "Basílica del Sagrado Corazón de Montmartre",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "Sagrado Corazón de Jesús",
+    "dedicationGroup": "cristologica",
+    "country": "fr",
+    "region": "Isla de Francia",
+    "city": "París",
+    "description": "Basílica de travertino blanco en la colina de Montmartre iniciada en 1875, donde se mantiene la adoración eucarística perpetua día y noche desde 1885.",
+    "feast": {
+      "label": "Sagrado Corazón de Jesús"
+    },
+    "wikidata": "Q28785"
+  },
+  {
+    "id": "catedral-notre-dame-paris",
+    "name": "Catedral de Notre-Dame de París",
+    "types": [
+      "catedral",
+      "basilica-menor"
+    ],
+    "dedication": "Nuestra Señora de París",
+    "dedicationGroup": "mariana",
+    "country": "fr",
+    "region": "Isla de Francia",
+    "city": "París",
+    "description": "Emblema del gótico francés levantado en la Île de la Cité entre los siglos XII y XIV, sede de la archidiócesis de París y custodio histórico de la Corona de Espinas.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q2981"
+  },
+  {
+    "id": "catedral-de-chartres",
+    "name": "Catedral de Nuestra Señora de Chartres",
+    "types": [
+      "catedral",
+      "basilica-menor",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Asunción de María",
+    "dedicationGroup": "mariana",
+    "country": "fr",
+    "region": "Centro-Valle del Loira",
+    "city": "Chartres",
+    "description": "Obra cumbre del gótico clásico edificada tras 1194 y célebre por sus vitrales azules medievales, su laberinto y la reliquia del Velo de la Virgen.",
+    "feast": {
+      "label": "Asunción de la Santísima Virgen María",
+      "date": "08-15"
+    },
+    "wikidata": "Q180274"
+  },
+  {
+    "id": "basilica-santa-teresa-lisieux",
+    "name": "Basílica de Santa Teresa de Lisieux",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santa Teresa del Niño Jesús",
+    "dedicationGroup": "santo",
+    "country": "fr",
+    "region": "Normandía",
+    "city": "Lisieux",
+    "description": "Monumental basílica normanda consagrada en 1954 en honor a santa Teresa de Lisieux, carmelita y Doctora de la Iglesia, cuyo santuario recibe peregrinos de todo el mundo.",
+    "feast": {
+      "label": "Santa Teresa del Niño Jesús",
+      "date": "10-01"
+    },
+    "wikidata": "Q810098"
+  },
+  {
+    "id": "santuario-paray-le-monial",
+    "name": "Basílica del Sagrado Corazón de Paray-le-Monial",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Sagrado Corazón de Jesús",
+    "dedicationGroup": "cristologica",
+    "country": "fr",
+    "region": "Borgoña-Franco Condado",
+    "city": "Paray-le-Monial",
+    "description": "Basílica románica cluniacense del siglo XII en Borgoña, centro mundial de la espiritualidad del Sagrado Corazón de Jesús a partir de las revelaciones a santa Margarita María Alacoque.",
+    "feast": {
+      "label": "Sagrado Corazón de Jesús"
+    },
+    "wikidata": "Q1275971"
+  },
+  {
+    "id": "capilla-medalla-milagrosa-paris",
+    "name": "Capilla de Nuestra Señora de la Medalla Milagrosa",
+    "types": [
+      "santuario",
+      "templo",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Medalla Milagrosa",
+    "dedicationGroup": "mariana",
+    "country": "fr",
+    "region": "Isla de Francia",
+    "city": "París",
+    "description": "Capilla de la casa madre de las Hijas de la Caridad en la Rue du Bac, donde en 1830 la Virgen María confió a santa Catalina Labouré el modelo de la Medalla Milagrosa.",
+    "feast": {
+      "label": "Nuestra Señora de la Medalla Milagrosa",
+      "date": "11-27"
+    },
+    "wikidata": "Q769842"
+  },
+  {
+    "id": "santuario-de-la-salette",
+    "name": "Santuario de Nuestra Señora de La Salette",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de La Salette",
+    "dedicationGroup": "mariana",
+    "country": "fr",
+    "region": "Auvernia-Ródano-Alpes",
+    "city": "La Salette-Fallavaux",
+    "description": "Santuario alpino situado a mil ochocientos metros de altitud donde Nuestra Señora se apareció llorando en 1846 a Maximino Giraud y Melania Calvat llamando a la reconciliación.",
+    "feast": {
+      "label": "Nuestra Señora de La Salette",
+      "date": "09-19"
+    },
+    "wikidata": "Q60365436"
+  },
+  {
+    "id": "santuario-de-fatima",
+    "name": "Santuario de Nuestra Señora del Rosario de Fátima",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Fátima",
+    "dedicationGroup": "mariana",
+    "country": "pt",
+    "region": "Santarém",
+    "city": "Fátima",
+    "description": "Santuario mariano en Cova da Iria en torno a la Capilla de las Apariciones, lugar donde la Virgen María se manifestó en 1917 a los tres pastorcitos Lucía, san Francisco y santa Jacinta Marto.",
+    "feast": {
+      "label": "Nuestra Señora de Fátima",
+      "date": "05-13"
+    },
+    "wikidata": "Q2627029"
+  },
+  {
+    "id": "santuario-bom-jesus-braga",
+    "name": "Santuario del Buen Jesús del Monte",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Buen Jesús del Monte",
+    "dedicationGroup": "cristologica",
+    "country": "pt",
+    "region": "Norte",
+    "city": "Braga",
+    "description": "Santuario barroco portugués al pie de una célebre escalinata sacra de Vía Crucis y fuentes simbólicas de los sentidos y las virtudes, declarado Patrimonio de la Humanidad.",
+    "wikidata": "Q2707216"
+  },
+  {
+    "id": "basilica-san-francisco-asis",
+    "name": "Basílica Papal de San Francisco de Asís",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Francisco de Asís",
+    "dedicationGroup": "santo",
+    "country": "it",
+    "region": "Umbría",
+    "city": "Asís",
+    "description": "Basílica doble iniciada en 1228 para albergar el sepulcro de san Francisco de Asís, decorada con ciclos de frescos medievales de Giotto y Cimabue.",
+    "feast": {
+      "label": "San Francisco de Asís",
+      "date": "10-04"
+    },
+    "wikidata": "Q207486"
+  },
+  {
+    "id": "basilica-santa-maria-angeles-porciuncula",
+    "name": "Basílica de Santa María de los Ángeles (Porciúncula)",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santa María de los Ángeles",
+    "dedicationGroup": "mariana",
+    "country": "it",
+    "region": "Umbría",
+    "city": "Asís",
+    "description": "Gran basílica renacentista y barroca construida para proteger en su interior la humilde capilla de la Porciúncula, donde nació la orden franciscana y murió san Francisco en 1226.",
+    "feast": {
+      "label": "Nuestra Señora de los Ángeles (Perdón de Asís)",
+      "date": "08-02"
+    },
+    "wikidata": "Q4706745"
+  },
+  {
+    "id": "basilica-san-antonio-padua",
+    "name": "Basílica Pontificia de San Antonio de Padua",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Antonio de Padua",
+    "dedicationGroup": "santo",
+    "country": "it",
+    "region": "Véneto",
+    "city": "Padua",
+    "description": "Basílica de cúpulas románico-góticas edificada desde 1232 en torno al sepulcro y las reliquias de san Antonio de Padua, Doctor de la Iglesia.",
+    "feast": {
+      "label": "San Antonio de Padua",
+      "date": "06-13"
+    },
+    "wikidata": "Q810139"
+  },
+  {
+    "id": "santuario-santa-casa-loreto",
+    "name": "Basílica de la Santa Casa de Loreto",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Loreto",
+    "dedicationGroup": "mariana",
+    "country": "it",
+    "region": "Marcas",
+    "city": "Loreto",
+    "description": "Santuario mariano que resguarda bajo un revestimiento marmóreo renacentista los muros venerados por antigua tradición como la casa de la Sagrada Familia en Nazaret.",
+    "feast": {
+      "label": "Nuestra Señora de Loreto",
+      "date": "12-10"
+    },
+    "wikidata": "Q654996"
+  },
+  {
+    "id": "santuario-padre-pio-san-giovanni-rotondo",
+    "name": "Santuario de San Pío de Pietrelcina",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Pío de Pietrelcina",
+    "dedicationGroup": "santo",
+    "country": "it",
+    "region": "Apulia",
+    "city": "San Giovanni Rotondo",
+    "description": "Santuario contemporáneo diseñado por Renzo Piano junto al antiguo convento capuchino de San Giovanni Rotondo, donde vivió su ministerio y reposa san Pío de Pietrelcina.",
+    "feast": {
+      "label": "San Pío de Pietrelcina",
+      "date": "09-23"
+    },
+    "wikidata": "Q842004"
+  },
+  {
+    "id": "catedral-de-milan",
+    "name": "Catedral de Santa María Naciente de Milán (Duomo)",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Natividad de la Virgen María",
+    "dedicationGroup": "mariana",
+    "country": "it",
+    "region": "Lombardía",
+    "city": "Milán",
+    "description": "Monumental catedral gótica de mármol blanco en la sede ambrosiana de Milán, cuya construcción abarcó más de cinco siglos y resguarda los sepulcros de san Carlos Borromeo y santos locales.",
+    "feast": {
+      "label": "Natividad de la Virgen María",
+      "date": "09-08"
+    },
+    "wikidata": "Q18068"
+  },
+  {
+    "id": "santuario-virgen-rosario-pompeya",
+    "name": "Santuario de la Santísima Virgen del Rosario de Pompeya",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora del Rosario",
+    "dedicationGroup": "mariana",
+    "country": "it",
+    "region": "Campania",
+    "city": "Pompeya",
+    "description": "Basílica pontificia fundada en 1876 por iniciativa de san Bartolo Longo junto al valle de Pompeya, célebre por la Súplica a la Reina del Santo Rosario.",
+    "feast": {
+      "label": "Nuestra Señora del Rosario",
+      "date": "10-07"
+    },
+    "wikidata": "Q980745"
+  },
+  {
+    "id": "basilica-maria-auxiliadora-turin",
+    "name": "Basílica de María Auxiliadora de Turín",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "María Auxiliadora",
+    "dedicationGroup": "mariana",
+    "country": "it",
+    "region": "Piamonte",
+    "city": "Turín",
+    "description": "Iglesia madre de la familia salesiana edificada por san Juan Bosco entre 1865 y 1868 en Valdocco, donde reposan sus reliquias y las de santo Domingo Savio y santa María Mazzarello.",
+    "feast": {
+      "label": "María Auxiliadora",
+      "date": "05-24"
+    },
+    "wikidata": "Q1895577"
+  },
+  {
+    "id": "santuario-jasna-gora-czestochowa",
+    "name": "Santuario de Jasna Góra (Częstochowa)",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Częstochowa",
+    "dedicationGroup": "mariana",
+    "country": "pl",
+    "region": "Silesia",
+    "city": "Częstochowa",
+    "description": "Monasterio paulino fundado en 1382 y principal santuario nacional de Polonia, custodio del venerado icono bizantino de la Virgen Negra de Częstochowa.",
+    "feast": {
+      "label": "Nuestra Señora de Częstochowa",
+      "date": "08-26"
+    },
+    "wikidata": "Q573920"
+  },
+  {
+    "id": "santuario-divina-misericordia-cracovia",
+    "name": "Santuario de la Divina Misericordia de Cracovia-Łagiewniki",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Divina Misericordia",
+    "dedicationGroup": "cristologica",
+    "country": "pl",
+    "region": "Pequeña Polonia",
+    "city": "Cracovia",
+    "description": "Centro mundial de la devoción a Jesús Misericordioso consagrado por san Juan Pablo II en 2002 junto al convento donde vivió y reposa santa Faustina Kowalska.",
+    "feast": {
+      "label": "Domingo de la Divina Misericordia"
+    },
+    "wikidata": "Q936830"
+  },
+  {
+    "id": "santuario-de-altotting",
+    "name": "Capilla de la Gracia y Santuario de Altötting",
+    "types": [
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Altötting",
+    "dedicationGroup": "mariana",
+    "country": "de",
+    "region": "Baviera",
+    "city": "Altötting",
+    "description": "Santuario mariano más importante de Alemania desde el siglo XV, centrado en la pequeña capilla octogonal de la Virgen Negra en el corazón de Baviera.",
+    "wikidata": "Q322678"
+  },
+  {
+    "id": "catedral-de-colonia",
+    "name": "Catedral de San Pedro y Santa María de Colonia",
+    "types": [
+      "catedral",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San Pedro Apóstol y Santa María",
+    "dedicationGroup": "santo",
+    "country": "de",
+    "region": "Renania del Norte-Westfalia",
+    "city": "Colonia",
+    "description": "Catedral gótica iniciada en 1248 y terminada en 1880 a orillas del Rin, célebre por custodiar el relicario medieval de los Tres Reyes Magos.",
+    "feast": {
+      "label": "Epifanía del Señor",
+      "date": "01-06"
+    },
+    "wikidata": "Q4176"
+  },
+  {
+    "id": "basilica-de-mariazell",
+    "name": "Basílica de la Natividad de la Virgen María (Mariazell)",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Magna Mater Austriae (Virgen de Mariazell)",
+    "dedicationGroup": "mariana",
+    "country": "at",
+    "region": "Estiria",
+    "city": "Mariazell",
+    "description": "Principal santuario mariano de Austria y de Europa Central desde el siglo XII, en torno a la talla de tilo conocida como Magna Mater Austriae.",
+    "feast": {
+      "label": "Natividad de la Virgen María",
+      "date": "09-08"
+    },
+    "wikidata": "Q669743"
+  },
+  {
+    "id": "santuario-de-knock",
+    "name": "Santuario de Nuestra Señora de Knock",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Knock",
+    "dedicationGroup": "mariana",
+    "country": "ie",
+    "region": "Connacht",
+    "city": "Knock",
+    "description": "Santuario nacional de Irlanda en el condado de Mayo donde en agosto de 1879 quince vecinos dieron testimonio de una aparición silenciosa de la Virgen, san José, san Juan y el Cordero eucarístico.",
+    "feast": {
+      "label": "Nuestra Señora de Knock",
+      "date": "08-21"
+    },
+    "wikidata": "Q2364438"
+  },
+  {
+    "id": "santuario-de-walsingham",
+    "name": "Basílica y Santuario Nacional Católico de Nuestra Señora de Walsingham",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de Walsingham",
+    "dedicationGroup": "mariana",
+    "country": "gb",
+    "region": "Norfolk",
+    "city": "Walsingham",
+    "description": "Santuario mariano inglés heredero de la antigua devoción medieval a la Santa Casa de Nazaret fundada en 1061 y restaurada como santuario nacional católico en el siglo XX.",
+    "feast": {
+      "label": "Nuestra Señora de Walsingham",
+      "date": "09-24"
+    },
+    "wikidata": "Q7540890"
+  },
+  {
+    "id": "catedral-de-westminster",
+    "name": "Catedral Metropolitana de la Preciosísima Sangre de Westminster",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Preciosísima Sangre de Cristo",
+    "dedicationGroup": "cristologica",
+    "country": "gb",
+    "region": "Londres",
+    "city": "Londres",
+    "description": "Iglesia madre de los católicos de Inglaterra y Gales inaugurada en 1903 en estilo neobizantino con ladrillo y mármoles policromos.",
+    "wikidata": "Q739364"
+  },
+  {
+    "id": "basilica-inmaculada-concepcion-washington",
+    "name": "Basílica del Santuario Nacional de la Inmaculada Concepción",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "us",
+    "region": "Distrito de Columbia",
+    "city": "Washington D. C.",
+    "description": "Mayor iglesia católica de América del Norte, erigida como santuario nacional de los Estados Unidos y dedicada a su patrona, la Inmaculada Concepción, con más de ochenta capillas de diversas advocaciones.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q82387"
+  },
+  {
+    "id": "catedral-san-patricio-nueva-york",
+    "name": "Catedral de San Patricio de Nueva York",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "San Patricio",
+    "dedicationGroup": "santo",
+    "country": "us",
+    "region": "Nueva York",
+    "city": "Nueva York",
+    "description": "Catedral neogótica consagrada en 1879 en la Quinta Avenida de Manhattan, sede de la arquidiócesis de Nueva York.",
+    "feast": {
+      "label": "San Patricio",
+      "date": "03-17"
+    },
+    "wikidata": "Q624556"
+  },
+  {
+    "id": "oratorio-san-jose-mont-royal",
+    "name": "Oratorio de San José de Mont-Royal",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "San José",
+    "dedicationGroup": "santo",
+    "country": "ca",
+    "region": "Quebec",
+    "city": "Montreal",
+    "description": "Mayor iglesia dedicada a san José en el mundo, fundada por san Andrés Bessette en 1904 en las laderas del monte Royal en Montreal.",
+    "feast": {
+      "label": "San José",
+      "date": "03-19"
+    },
+    "wikidata": "Q284716"
+  },
+  {
+    "id": "basilica-sainte-anne-de-beaupre",
+    "name": "Basílica de Santa Ana de Beaupré",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santa Ana",
+    "dedicationGroup": "santo",
+    "country": "ca",
+    "region": "Quebec",
+    "city": "Sainte-Anne-de-Beaupré",
+    "description": "Santuario católico junto al río San Lorenzo venerado desde el siglo XVII bajo la intercesión de santa Ana, madre de la Virgen María y patrona de Quebec.",
+    "feast": {
+      "label": "Santa Ana y San Joaquín",
+      "date": "07-26"
+    },
+    "wikidata": "Q810148"
+  },
+  {
+    "id": "basilica-nuestra-senora-paz-yamusukro",
+    "name": "Basílica de Nuestra Señora de la Paz de Yamusukro",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "Nuestra Señora de la Paz",
+    "dedicationGroup": "mariana",
+    "country": "ci",
+    "region": "Lacs",
+    "city": "Yamusukro",
+    "description": "Basílica monumental de Costa de Marfil consagrada por san Juan Pablo II en 1990 como signo de paz y reconciliación en el África occidental.",
+    "feast": {
+      "label": "Nuestra Señora de la Paz",
+      "date": "01-24"
+    },
+    "wikidata": "Q815584"
+  },
+  {
+    "id": "basilica-velankanni-india",
+    "name": "Basílica de Nuestra Señora de la Buena Salud de Velankanni",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Buena Salud",
+    "dedicationGroup": "mariana",
+    "country": "in",
+    "region": "Tamil Nadu",
+    "city": "Velankanni",
+    "description": "Gran santuario mariano en la costa de Bengala en la India, célebre desde los siglos XVI y XVII por la devoción a Nuestra Señora de la Buena Salud entre peregrinos de toda Asia.",
+    "feast": {
+      "label": "Natividad de María (Nuestra Señora de la Buena Salud)",
+      "date": "09-08"
+    },
+    "wikidata": "Q3038877"
+  },
+  {
+    "id": "basilica-santo-nino-cebu",
+    "name": "Basílica Menor del Santo Niño de Cebú",
+    "types": [
+      "basilica-menor",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Santo Niño de Cebú",
+    "dedicationGroup": "cristologica",
+    "country": "ph",
+    "region": "Visayas Centrales",
+    "city": "Cebú",
+    "description": "Basílica más antigua de Filipinas, erigida en el lugar donde en 1565 se halló la talla del Santo Niño entregada durante la primera expedición cristiana de 1521.",
+    "feast": {
+      "label": "Santo Niño de Cebú"
+    },
+    "wikidata": "Q666552"
+  },
+  {
+    "id": "catedral-de-antipolo",
+    "name": "Santuario Internacional de Nuestra Señora de la Paz y del Buen Viaje (Catedral de Antipolo)",
+    "types": [
+      "catedral",
+      "santuario",
+      "lugar-peregrinacion"
+    ],
+    "dedication": "Nuestra Señora de la Paz y del Buen Viaje",
+    "dedicationGroup": "mariana",
+    "country": "ph",
+    "region": "Calabarzon",
+    "city": "Antipolo",
+    "description": "Primer santuario internacional de Filipinas y de Asia sudoriental, custodio de la talla mariana traída desde Acapulco en 1626 en la ruta del Galeón de Manila.",
+    "wikidata": "Q18138281"
+  },
+  {
+    "id": "iglesia-oura-nagasaki",
+    "name": "Basílica de los Veintiséis Santos Mártires de Japón (Iglesia de Ōura)",
+    "types": [
+      "basilica-menor",
+      "santuario"
+    ],
+    "dedication": "San Pablo Miki y compañeros mártires",
+    "dedicationGroup": "santo",
+    "country": "jp",
+    "region": "Kyushu",
+    "city": "Nagasaki",
+    "description": "Iglesia neogótica de 1864 dedicada a los mártires crucificados en Nagasaki en 1597, lugar del histórico reencuentro de los cristianos ocultos del Japón en 1865.",
+    "feast": {
+      "label": "San Pablo Miki y compañeros mártires",
+      "date": "02-06"
+    },
+    "wikidata": "Q430626"
+  },
+  {
+    "id": "catedral-myeongdong-seul",
+    "name": "Catedral de la Inmaculada Concepción de Myeongdong",
+    "types": [
+      "catedral"
+    ],
+    "dedication": "Inmaculada Concepción",
+    "dedicationGroup": "mariana",
+    "country": "kr",
+    "region": "Seúl",
+    "city": "Seúl",
+    "description": "Catedral neogótica consagrada en 1898 en el corazón de Seúl, sede arquidiocesana y memorial de los santos mártires coreanos en la cripta.",
+    "feast": {
+      "label": "Inmaculada Concepción de María",
+      "date": "12-08"
+    },
+    "wikidata": "Q487036"
+  }
+]

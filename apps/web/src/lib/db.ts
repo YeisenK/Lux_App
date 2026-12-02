@@ -5,7 +5,7 @@ import type { ChapterIndex } from './chapters';
 
 export interface InstalledPack {
   id: string;
-  kind: 'bible' | 'document' | 'daily' | 'prayers' | 'audio' | 'saints' | 'hours' | 'formation';
+  kind: 'bible' | 'document' | 'daily' | 'prayers' | 'audio' | 'saints' | 'hours' | 'formation' | 'history' | 'fathers' | 'shrines';
   version: string;
   title: string;
   description?: string;

@@ -7,6 +7,7 @@ import { LuxMark } from '@/components/brand/LuxLogo';
 import { GoToBox } from '@/components/GoToBox';
 import { TodayCard } from '@/components/TodayCard';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
+import { TodayInHistory } from '@/components/history';
 import { SeasonHighlight } from '@/components/seasons/SeasonHighlight';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
 import { useNovenasInProgress } from '@/components/prayer/RoutineData';
@@ -113,6 +114,7 @@ function NormalHome() {
 
       <SeasonHighlight className="mb-8" />
       <SaintOfDayCard className="mb-8" />
+      <TodayInHistory limit={2} />
 
       <TodayAgenda />
 

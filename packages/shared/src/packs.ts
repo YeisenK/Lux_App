@@ -27,8 +27,11 @@ import type { AudioPack, PrayersPack } from './prayers';
 import type { SaintsPack } from './saints';
 import type { FormationPack } from './formation';
 import type { HoursPack } from './hours/types';
+import type { HistoryPack } from './history';
+import type { FathersPack } from './fathers';
+import type { ShrinesPack } from './shrines';
 
-export type PackKind = 'bible' | 'document' | 'daily' | 'prayers' | 'audio' | 'saints' | 'formation' | 'hours';
+export type PackKind = 'bible' | 'document' | 'daily' | 'prayers' | 'audio' | 'saints' | 'formation' | 'hours' | 'history' | 'fathers' | 'shrines';
 
 export type Authority =
   | 'scripture'
@@ -39,6 +42,7 @@ export type Authority =
   | 'spiritual_classic' // obras de santos y maestros espirituales (no magisterio)
   | 'devotional' // oraciones y devocionarios (no texto litúrgico oficial)
   | 'literary'
+  | 'reference' // obras de consulta propias: historia, geografía (santuarios)
   | 'personal'; // reservado a contenido del propio usuario
 
 export interface PackSource {
@@ -191,7 +195,7 @@ export interface DailyPack {
   entries: DailyEntry[];
 }
 
-export type ContentPack = BiblePack | DocumentPack | DailyPack | PrayersPack | AudioPack | SaintsPack | FormationPack | HoursPack;
+export type ContentPack = BiblePack | DocumentPack | DailyPack | PrayersPack | AudioPack | SaintsPack | FormationPack | HoursPack | HistoryPack | FathersPack | ShrinesPack;
 
 /** Validación estructural mínima de un paquete recién descargado. */
 export function assertPack(p: unknown): asserts p is ContentPack {
@@ -219,6 +223,15 @@ export function assertPack(p: unknown): asserts p is ContentPack {
   } else if (o.kind === 'hours') {
     const h = o as Partial<HoursPack>;
     if (!o.meta || !h.psalter || !h.hymns || !h.collects || !h.shortReadings) throw new Error('Paquete de Oración de las Horas incompleto');
+  } else if (o.kind === 'history') {
+    const h = o as Partial<HistoryPack>;
+    if (!o.meta || !Array.isArray(h.eras) || !Array.isArray(h.entries)) throw new Error('Paquete de historia incompleto');
+  } else if (o.kind === 'fathers') {
+    const f = o as Partial<FathersPack>;
+    if (!o.meta || !Array.isArray(f.fathers)) throw new Error('Paquete de Padres de la Iglesia incompleto');
+  } else if (o.kind === 'shrines') {
+    const s = o as Partial<ShrinesPack>;
+    if (!o.meta || !Array.isArray(s.shrines)) throw new Error('Paquete de santuarios incompleto');
   } else {
     throw new Error('Tipo de paquete desconocido');
   }

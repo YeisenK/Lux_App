@@ -1,0 +1,719 @@
+[
+  {
+    "id": "columbano-mision-europea",
+    "era": "edad-media",
+    "year": 610,
+    "yearEnd": 615,
+    "approx": true,
+    "title": "San Columbano y la misión monástica irlandesa en Europa",
+    "summary": "Procedente de Irlanda con doce compañeros, el abad san Columbano funda monasterios en Luxeuil, la región alpina y Bobbio en el norte de Italia. Su labor misionera revitaliza la vida cristiana en los reinos merovingios y lombardos y difunde en el continente la práctica de la confesión privada frecuente.",
+    "tags": ["monacato", "mision", "liturgia", "santos"],
+    "countries": ["ie", "fr", "ch", "it"],
+    "links": [
+      { "kind": "saint", "ref": "columbano" },
+      { "kind": "history", "ref": "patricio-evangelizador-de-irlanda" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Columbano (2008)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080611.html" }
+    ]
+  },
+  {
+    "id": "isidoro-de-sevilla-cultura",
+    "era": "edad-media",
+    "year": 604,
+    "yearEnd": 636,
+    "title": "San Isidoro de Sevilla y las Etimologías",
+    "summary": "Arzobispo de Sevilla tras su hermano san Leandro, san Isidoro preside el Cuarto Concilio de Toledo en 633, promueve escuelas catedralicias y redacta las Etimologías. Esta gran enciclopedia recopiló el saber bíblico, jurídico y clásico para las escuelas medievales de toda Europa.",
+    "tags": ["cultura", "patristica", "santos"],
+    "countries": ["es"],
+    "links": [
+      { "kind": "saint", "ref": "isidoro-de-sevilla" },
+      { "kind": "father", "ref": "isidoro-de-sevilla" },
+      { "kind": "history", "ref": "tercer-concilio-de-toledo" }
+    ],
+    "sources": [
+      { "label": "San Isidoro de Sevilla, Etimologías" },
+      { "label": "Enciclopedia Católica: St. Isidore of Seville", "url": "https://www.newadvent.org/cathen/08186a.htm" }
+    ]
+  },
+  {
+    "id": "expansion-del-islam-oriente",
+    "era": "edad-media",
+    "year": 636,
+    "yearEnd": 711,
+    "title": "Expansión del islam y situación de las cristiandades orientales",
+    "summary": "En pocas décadas tras la predicación de Mahoma, los ejércitos árabes conquistan Siria, Palestina, Egipto, el norte de África y gran parte de la península ibérica. Los antiguos patriarcados de Jerusalén, Antioquía y Alejandría pasan a vivir como comunidades minoritarias protegidas bajo dominio islámico, conservando su fe y liturgia en medio de fuertes limitaciones.",
+    "tags": ["cultura", "iglesia-estado"],
+    "countries": ["sy", "ps", "eg", "es"],
+    "links": [
+      { "kind": "history", "ref": "juan-damasceno-iconoclasia" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Mohammed and Mohammedanism", "url": "https://www.newadvent.org/cathen/10424a.htm" }
+    ]
+  },
+  {
+    "id": "concilio-de-constantinopla-iii",
+    "era": "edad-media",
+    "year": 680,
+    "yearEnd": 681,
+    "date": "11-07",
+    "title": "Sínodo de Letrán de san Martín I y III Concilio de Constantinopla",
+    "summary": "Tras el sínodo romano de 649 y el destierro del papa san Martín I en Crimea en 655 por rechazar el monotelismo imperial, la Iglesia orienta la controversia hacia una solución ecuménica. Inaugurado el 7 de noviembre de 680 con la carta dogmática del papa san Agatón, el sexto concilio ecuménico define que en Jesucristo hay dos voluntades y operaciones naturales, divina y humana, unidas sin oposición.",
+    "tags": ["concilio", "teologia", "papado", "martirio"],
+    "countries": ["tr", "it", "ua"],
+    "links": [
+      { "kind": "council", "ref": "constantinopla-iii" },
+      { "kind": "saint", "ref": "martin-i" }
+    ],
+    "sources": [
+      { "label": "Concilio de Constantinopla III (680-681), Exposición de fe" },
+      { "label": "Catecismo de la Iglesia Católica, n. 475", "url": "https://www.vatican.va/archive/catechism_sp/p122a3p1_sp.html" }
+    ]
+  },
+  {
+    "id": "bonifacio-apostol-de-germania",
+    "era": "edad-media",
+    "year": 719,
+    "yearEnd": 754,
+    "title": "San Bonifacio evangeliza Germania",
+    "summary": "El monje inglés Winfrido recibe del papa Gregorio II el nombre de Bonifacio y la misión de anunciar la fe y organizar la jerarquía eclesiástica en tierras germanas. Funda diócesis y la gran abadía de Fulda en estrecha comunión con Roma, hasta sufrir el martirio en Frisia en junio de 754.",
+    "tags": ["mision", "martirio", "monacato", "santos"],
+    "countries": ["gb", "de", "nl"],
+    "links": [
+      { "kind": "saint", "ref": "bonifacio" }
+    ],
+    "sources": [
+      { "label": "San Bonifacio, Epístolas; Vilibaldo, Vida de san Bonifacio" },
+      { "label": "Enciclopedia Católica: St. Boniface", "url": "https://www.newadvent.org/cathen/02656a.htm" }
+    ]
+  },
+  {
+    "id": "juan-damasceno-iconoclasia",
+    "era": "edad-media",
+    "year": 726,
+    "yearEnd": 749,
+    "title": "San Juan Damasceno y la defensa de los iconos",
+    "summary": "Cuando el emperador bizantino León III prohíbe las imágenes sagradas en 726, el monje san Juan Damasceno, desde el monasterio de San Sabas en Palestina, escribe tres tratados defendiendo los iconos. Argumenta que al hacerse hombre el Hijo de Dios y asumir materia visible, es legítimo representar a Cristo, a María y a los santos.",
+    "tags": ["teologia", "patristica", "liturgia", "santos"],
+    "countries": ["sy", "ps", "il"],
+    "links": [
+      { "kind": "saint", "ref": "juan-damasceno" },
+      { "kind": "father", "ref": "juan-damasceno" },
+      { "kind": "history", "ref": "concilio-de-nicea-ii" }
+    ],
+    "sources": [
+      { "label": "San Juan Damasceno, Discursos en defensa de las imágenes sagradas" },
+      { "label": "Benedicto XVI, Audiencia sobre san Juan Damasceno (2009)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090506.html" }
+    ]
+  },
+  {
+    "id": "beda-el-venerable-historia",
+    "era": "edad-media",
+    "year": 731,
+    "title": "San Beda el Venerable concluye su Historia eclesiástica",
+    "summary": "Desde el monasterio inglés de Jarrow, el monje y doctor san Beda el Venerable culmina en 731 su Historia eclesiástica del pueblo inglés, fuente capital sobre la cristianización de Britania. Sus obras cronológicas difundieron en toda Europa la datación de los acontecimientos históricos a partir del nacimiento de Cristo.",
+    "tags": ["cultura", "monacato", "patristica", "santos"],
+    "countries": ["gb"],
+    "links": [
+      { "kind": "saint", "ref": "beda-el-venerable" },
+      { "kind": "father", "ref": "beda-el-venerable" }
+    ],
+    "sources": [
+      { "label": "San Beda el Venerable, Historia eclesiástica del pueblo inglés" },
+      { "label": "Benedicto XVI, Audiencia sobre san Beda el Venerable (2009)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090218.html" }
+    ]
+  },
+  {
+    "id": "origen-estados-pontificios",
+    "era": "edad-media",
+    "year": 754,
+    "yearEnd": 756,
+    "title": "Alianza de Esteban II con Pipino y origen de los Estados Pontificios",
+    "summary": "Amenazado por las conquistas lombardas sobre Roma y el exarcado de Rávena, el papa Esteban II viaja a Francia y unge al rey Pipino el Breve en 754. Tras recuperar esas tierras en 756, Pipino las entrega a la Sede de Pedro, dando origen histórico a los Estados Pontificios como garantía de autonomía papal.",
+    "tags": ["papado", "iglesia-estado"],
+    "countries": ["it", "fr"],
+    "links": [
+      { "kind": "history", "ref": "coronacion-de-carlomagno" }
+    ],
+    "sources": [
+      { "label": "Liber Pontificalis, Vida de Esteban II" },
+      { "label": "Enciclopedia Católica: States of the Church", "url": "https://www.newadvent.org/cathen/14257a.htm" }
+    ]
+  },
+  {
+    "id": "concilio-de-nicea-ii",
+    "era": "edad-media",
+    "year": 787,
+    "date": "09-24",
+    "title": "Segundo Concilio de Nicea y restauración de las imágenes",
+    "summary": "Reunido en Nicea a partir del 24 de septiembre de 787 con legados del papa Adriano I, el séptimo concilio ecuménico rechaza la iconoclasia y legitima la veneración de los iconos de Cristo, la Madre de Dios y los santos. Distingue con precisión entre la veneración de honor ante las imágenes y la adoración debida únicamente a Dios.",
+    "tags": ["concilio", "liturgia", "teologia", "cultura"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "council", "ref": "nicea-ii" },
+      { "kind": "saint", "ref": "juan-damasceno" },
+      { "kind": "history", "ref": "juan-damasceno-iconoclasia" }
+    ],
+    "sources": [
+      { "label": "Concilio de Nicea II (787), Definición sobre las sagradas imágenes" },
+      { "label": "Catecismo de la Iglesia Católica, nn. 1159-1162", "url": "https://www.vatican.va/archive/catechism_sp/p2s1c2a1_sp.html" }
+    ]
+  },
+  {
+    "id": "coronacion-de-carlomagno",
+    "era": "edad-media",
+    "year": 800,
+    "date": "12-25",
+    "title": "Coronación imperial de Carlomagno en Roma",
+    "summary": "El 25 de diciembre del año 800, durante la misa de Navidad en la basílica de San Pedro, el papa León III corona emperador al rey franco Carlomagno. Este acontecimiento inaugura el ideal político de la cristiandad occidental y consolida el renacimiento carolingio de las escuelas monásticas, la copia de manuscritos y la unificación litúrgica.",
+    "tags": ["iglesia-estado", "papado", "cultura"],
+    "countries": ["it", "fr", "de"],
+    "links": [
+      { "kind": "history", "ref": "origen-estados-pontificios" }
+    ],
+    "sources": [
+      { "label": "Anales reales francos, año 800" },
+      { "label": "Enciclopedia Católica: Charlemagne", "url": "https://www.newadvent.org/cathen/03610c.htm" }
+    ]
+  },
+  {
+    "id": "anscario-mision-escandinavia",
+    "era": "edad-media",
+    "year": 826,
+    "yearEnd": 865,
+    "title": "San Anscario predica el Evangelio en Escandinavia",
+    "summary": "Monje de Corbie y luego arzobispo de Hamburgo-Bremen, san Anscario viaja desde 826 a Dinamarca y Suecia para anunciar la fe cristiana entre los pueblos nórdicos. Funda las primeras comunidades e iglesias en Birka y Hedeby, ganándose el reconocimiento como apóstol del norte europeo.",
+    "tags": ["mision", "santos"],
+    "countries": ["de", "dk", "se"],
+    "links": [
+      { "kind": "saint", "ref": "anscario" }
+    ],
+    "sources": [
+      { "label": "San Rimberto, Vida de san Anscario" }
+    ]
+  },
+  {
+    "id": "cirilo-y-metodio-eslavos",
+    "era": "edad-media",
+    "year": 863,
+    "yearEnd": 885,
+    "title": "Misión de los santos Cirilo y Metodio entre los eslavos",
+    "summary": "Enviados desde Constantinopla a la Gran Moravia en 863, los hermanos santos Cirilo y Metodio crean un alfabeto para la lengua eslava y traducen la Biblia y los textos litúrgicos. El papa Adriano II aprueba en Roma su uso litúrgico del eslavo, sentando las bases espirituales y culturales de los pueblos eslavos cristianos.",
+    "tags": ["mision", "liturgia", "cultura", "santos"],
+    "countries": ["cz", "sk", "gr"],
+    "links": [
+      { "kind": "saint", "ref": "cirilo-y-metodio" },
+      { "kind": "church-doc", "ref": "slavorum-apostoli" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Encíclica Slavorum apostoli (1985)", "url": "https://www.vatican.va/content/john-paul-ii/es/encyclicals/documents/hf_jp-ii_enc_19850602_slavorum-apostoli.html" }
+    ]
+  },
+  {
+    "id": "concilio-de-constantinopla-iv",
+    "era": "edad-media",
+    "year": 869,
+    "yearEnd": 870,
+    "date": "10-05",
+    "title": "Cuarto Concilio de Constantinopla",
+    "summary": "Abierto el 5 de octubre de 869 con el respaldo del emperador Basilio I y legados del papa Adriano II, el sínodo intenta zanjar el cisma provocado por la deposición del patriarca Ignacio y el ascenso de Focio. La Iglesia católica lo enumera como octavo concilio ecuménico, aunque posteriormente las Iglesias orientales no lo recibieron como tal.",
+    "tags": ["concilio", "papado", "ecumenismo"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "council", "ref": "constantinopla-iv" },
+      { "kind": "history", "ref": "cisma-de-oriente" }
+    ],
+    "sources": [
+      { "label": "Concilio de Constantinopla IV (869-870)" },
+      { "label": "Enciclopedia Católica: Fourth Council of Constantinople", "url": "https://www.newadvent.org/cathen/04310b.htm" }
+    ]
+  },
+  {
+    "id": "fundacion-de-cluny",
+    "era": "edad-media",
+    "year": 910,
+    "date": "09-11",
+    "title": "Fundación de la abadía de Cluny y reforma monástica",
+    "summary": "El 11 de septiembre de 910, Guillermo de Aquitania funda el monasterio de Cluny bajo la guía del abad Bernón y lo somete directamente a la protección de la Sede Apostólica, libre de injerencias feudales. Cluny encabeza una vasta red monástica centrada en el esplendor litúrgico y la renovación espiritual del clero europeo.",
+    "tags": ["monacato", "reforma", "liturgia"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "benito-de-nursia" },
+      { "kind": "history", "ref": "reforma-gregoriana" }
+    ],
+    "sources": [
+      { "label": "Carta de fundación de Cluny (910)" },
+      { "label": "Enciclopedia Católica: Congregation of Cluny", "url": "https://www.newadvent.org/cathen/04073a.htm" }
+    ]
+  },
+  {
+    "id": "cristianizacion-polonia-y-hungria",
+    "era": "edad-media",
+    "year": 966,
+    "yearEnd": 1000,
+    "title": "Cristianización de Polonia y del reino de Hungría",
+    "summary": "En 966 el duque polaco Miecislao I recibe el bautismo católico y se vincula a Roma, erigiéndose en el año 1000 la sede metropolitana de Gniezno junto a la tumba del mártir san Adalberto de Praga. En ese mismo cambio de milenio san Esteban I recibe la corona enviada por el papa Silvestre II y consolida la red de diócesis y monasterios católicos en Hungría.",
+    "tags": ["mision", "iglesia-estado", "cultura", "santos"],
+    "countries": ["pl", "hu", "cz"],
+    "links": [
+      { "kind": "saint", "ref": "adalberto-de-praga" },
+      { "kind": "saint", "ref": "venceslao" },
+      { "kind": "saint", "ref": "esteban-de-hungria" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Poland", "url": "https://www.newadvent.org/cathen/12181a.htm" },
+      { "label": "Enciclopedia Católica: Hungary", "url": "https://www.newadvent.org/cathen/07547a.htm" }
+    ]
+  },
+  {
+    "id": "bautismo-de-la-rus-de-kiev",
+    "era": "edad-media",
+    "year": 988,
+    "title": "Bautismo de san Vladimiro y cristianización de la Rus de Kiev",
+    "summary": "El príncipe Vladimiro de Kiev abraza el cristianismo en 988 y dispone el bautismo colectivo de su pueblo en las aguas del río Dniéper, vinculando a la Rus de Kiev con la tradición bizantina. Al ocurrir antes de la ruptura de 1054, esta evangelización pertenece al patrimonio común de católicos y ortodoxos.",
+    "tags": ["mision", "ecumenismo", "cultura"],
+    "countries": ["ua", "ru"],
+    "links": [
+      { "kind": "history", "ref": "cisma-de-oriente" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Carta apostólica Euntes in mundum (1988)", "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/1988/documents/hf_jp-ii_apl_19880125_euntes-in-mundum-universum.html" }
+    ]
+  },
+  {
+    "id": "cisma-de-oriente",
+    "era": "edad-media",
+    "year": 1054,
+    "date": "07-16",
+    "title": "Cisma de Oriente entre Roma y Constantinopla",
+    "summary": "Tras largos distanciamientos litúrgicos, teológicos y jurisdiccionales sobre el Filioque y el primado papal, el 16 de julio de 1054 el cardenal Humberto de Silva Cándida deposita una bula de excomunión sobre el altar de Santa Sofía contra el patriarca Miguel Cerulario. Aunque en su momento afectó a personas concretas, la fecha quedó como símbolo de la dolorosa separación entre Oriente y Occidente.",
+    "tags": ["ecumenismo", "papado", "teologia"],
+    "countries": ["tr", "it"],
+    "links": [
+      { "kind": "history", "ref": "concilio-de-florencia-union" },
+      { "kind": "history", "ref": "pablo-vi-atenagoras-ecumenismo-1964-1965" }
+    ],
+    "sources": [
+      { "label": "Declaración común católico-ortodoxa de Pablo VI y Atenágoras (1965)", "url": "https://www.vatican.va/content/paul-vi/es/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html" },
+      { "label": "Enciclopedia Católica: The Eastern Schism", "url": "https://www.newadvent.org/cathen/13535a.htm" }
+    ]
+  },
+  {
+    "id": "reforma-gregoriana",
+    "era": "edad-media",
+    "year": 1073,
+    "yearEnd": 1085,
+    "title": "Reforma gregoriana y pontificado de san Gregorio VII",
+    "summary": "Aupado por colaboradores como san Pedro Damián y elegido papa en 1073, san Gregorio VII emprende una reforma decidida contra la simonía, la relajación moral del clero y la investidura de obispos por gobernantes laicos. Su enfrentamiento con el emperador Enrique IV en Canossa reafirma la libertad espiritual de la Iglesia frente al poder secular.",
+    "tags": ["reforma", "papado", "iglesia-estado", "santos"],
+    "countries": ["it", "de"],
+    "links": [
+      { "kind": "saint", "ref": "gregorio-vii" },
+      { "kind": "saint", "ref": "pedro-damian" },
+      { "kind": "history", "ref": "concilio-de-letran-i-y-worms" }
+    ],
+    "sources": [
+      { "label": "Dictatus Papae y Registro de Gregorio VII" },
+      { "label": "Enciclopedia Católica: Pope St. Gregory VII", "url": "https://www.newadvent.org/cathen/06791c.htm" }
+    ]
+  },
+  {
+    "id": "fundacion-de-los-cartujos",
+    "era": "edad-media",
+    "year": 1084,
+    "title": "San Bruno funda la Orden de los Cartujos",
+    "summary": "Dejando la enseñanza en Reims, san Bruno de Colonia se retira en 1084 con seis compañeros al valle alpino de la Chartreuse en Francia. Da origen a la Orden cartuja, donde el silencio eremítico en celda individual se armoniza con la liturgia comunitaria y la fidelidad contemplativa sin necesidad de reformas posteriores.",
+    "tags": ["monacato", "ordenes", "santos"],
+    "countries": ["fr", "de", "it"],
+    "links": [
+      { "kind": "saint", "ref": "bruno-de-colonia" },
+      { "kind": "saint", "ref": "romualdo" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Bruno (2010)" },
+      { "label": "Enciclopedia Católica: Carthusian Order", "url": "https://www.newadvent.org/cathen/03388a.htm" }
+    ]
+  },
+  {
+    "id": "anselmo-de-canterbury-teologia",
+    "era": "edad-media",
+    "year": 1093,
+    "yearEnd": 1109,
+    "title": "San Anselmo de Canterbury y la fe que busca entender",
+    "summary": "Monje benedictino en Bec y luego arzobispo de Canterbury desde 1093, san Anselmo defiende la autonomía eclesial ante los reyes ingleses sufriendo dos exilios. Sus tratados Monologion, Proslogion y Cur Deus Homo inauguran el método escolástico de la «fe que busca el entendimiento» y profundizan el sentido redentor de la Encarnación.",
+    "tags": ["teologia", "monacato", "iglesia-estado", "santos"],
+    "countries": ["gb", "fr", "it"],
+    "links": [
+      { "kind": "saint", "ref": "anselmo-de-canterbury" },
+      { "kind": "father", "ref": "anselmo-de-canterbury" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Anselmo de Canterbury (2009)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090923.html" }
+    ]
+  },
+  {
+    "id": "primera-cruzada-y-jerusalen",
+    "era": "edad-media",
+    "year": 1095,
+    "yearEnd": 1099,
+    "title": "Concilio de Clermont y primera cruzada a Jerusalén",
+    "summary": "Ante las peticiones de auxilio bizantinas y las dificultades de los peregrinos cristianos en Oriente, el papa Urbano II convoca en Clermont en 1095 una expedición armada para liberar los Santos Lugares. En julio de 1099 los cruzados conquistan Jerusalén en medio de una matanza trágica, fundando los Estados latinos de Oriente.",
+    "tags": ["iglesia-estado", "papado", "cultura"],
+    "countries": ["fr", "il", "tr"],
+    "links": [
+      { "kind": "history", "ref": "cisma-de-oriente" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Crusades", "url": "https://www.newadvent.org/cathen/04543c.htm" }
+    ]
+  },
+  {
+    "id": "orden-del-cister-y-bernardo-de-claraval",
+    "era": "edad-media",
+    "year": 1098,
+    "date": "03-21",
+    "yearEnd": 1153,
+    "title": "Fundación del Císter y ministerio de san Bernardo de Claraval",
+    "summary": "El 21 de marzo de 1098 san Roberto de Molesmes funda en Borgoña la abadía de Cîteaux para vivir la Regla de san Benito en sobriedad, pobreza y trabajo manual. Bajo san Esteban Harding y sobre todo con san Bernardo, abad de Claraval desde 1115 y Doctor de la Iglesia, la reforma cisterciense irradia por toda Europa y renueva la mística mariana y cristológica.",
+    "tags": ["monacato", "ordenes", "reforma", "mariano", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "bernardo-de-claraval" },
+      { "kind": "father", "ref": "bernardo-de-claraval" }
+    ],
+    "sources": [
+      { "label": "Carta de Caridad de san Esteban Harding" },
+      { "label": "Benedicto XVI, Audiencia sobre san Bernardo de Claraval (2009)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20091021.html" }
+    ]
+  },
+  {
+    "id": "concilio-de-letran-i-y-worms",
+    "era": "edad-media",
+    "year": 1122,
+    "yearEnd": 1123,
+    "title": "Concordato de Worms y Primer Concilio de Letrán",
+    "summary": "El Concordato de Worms de 1122 entre el papa Calixto II y el emperador Enrique V distingue entre la investidura espiritual con báculo y anillo, propia de la Iglesia, y la investidura temporal con el cetro. El Primer Concilio de Letrán de 1123, primero ecuménico celebrado en Occidente, ratifica este acuerdo y renueva la disciplina eclesial.",
+    "tags": ["concilio", "iglesia-estado", "reforma"],
+    "countries": ["it", "de"],
+    "links": [
+      { "kind": "council", "ref": "letran-i" },
+      { "kind": "history", "ref": "reforma-gregoriana" }
+    ],
+    "sources": [
+      { "label": "Concilio de Letrán I (1123), Cánones" },
+      { "label": "Enciclopedia Católica: First Lateran Council", "url": "https://www.newadvent.org/cathen/09016b.htm" }
+    ]
+  },
+  {
+    "id": "concilios-letran-ii-y-iii",
+    "era": "edad-media",
+    "year": 1139,
+    "yearEnd": 1179,
+    "title": "Concilios de Letrán II y Letrán III",
+    "summary": "El Segundo Concilio de Letrán de 1139 cierra el cisma de Anacleto II y confirma la nulidad de los matrimonios de clérigos mayores en el rito latino. Cuarenta años después, Letrán III en 1179 bajo Alejandro III fija la regla de los dos tercios de los votos cardenalicios para la elección válida del romano pontífice.",
+    "tags": ["concilio", "papado", "reforma"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "council", "ref": "letran-ii" },
+      { "kind": "council", "ref": "letran-iii" }
+    ],
+    "sources": [
+      { "label": "Concilios de Letrán II (1139) y Letrán III (1179)" },
+      { "label": "Enciclopedia Católica: Third Lateran Council", "url": "https://www.newadvent.org/cathen/09017b.htm" }
+    ]
+  },
+  {
+    "id": "hildegarda-de-bingen-y-mistica",
+    "era": "edad-media",
+    "year": 1141,
+    "yearEnd": 1179,
+    "title": "Santa Hildegarda de Bingen, mística y Doctora de la Iglesia",
+    "summary": "Abadesa benedictina en Renania, santa Hildegarda recibe visiones proféticas examinadas por el papa Eugenio III y redacta obras teológicas como el Scivias junto a cantos litúrgicos y tratados de medicina natural. Aconsejó con valentía a papas, obispos y emperadores, siendo proclamada Doctora de la Iglesia por Benedicto XVI en 2012.",
+    "tags": ["monacato", "teologia", "cultura", "santos"],
+    "countries": ["de"],
+    "links": [
+      { "kind": "saint", "ref": "hildegarda-de-bingen" },
+      { "kind": "father", "ref": "hildegarda-de-bingen" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre santa Hildegarda de Bingen (2010)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100901.html" }
+    ]
+  },
+  {
+    "id": "nacimiento-de-las-universidades",
+    "era": "edad-media",
+    "year": 1150,
+    "yearEnd": 1230,
+    "approx": true,
+    "title": "Nacimiento de las universidades medievales bajo impulso eclesial",
+    "summary": "A partir de las escuelas catedralicias y con privilegios jurídicos otorgados por papas y monarcas, se consolidan entre los siglos duodécimo y decimotercero las universidades de Bolonia, París, Oxford y Salamanca. Estas comunidades de maestros y estudiantes impulsaron el estudio sistemático de la Escritura, la teología, el derecho canónico y las artes.",
+    "tags": ["cultura", "teologia"],
+    "countries": ["it", "fr", "gb", "es"],
+    "links": [
+      { "kind": "church-doc", "ref": "ex-corde-ecclesiae" },
+      { "kind": "history", "ref": "tomas-de-aquino-y-escolastica" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Constitución apostólica Ex corde Ecclesiae, n. 1" },
+      { "label": "Enciclopedia Católica: Universities", "url": "https://www.newadvent.org/cathen/15188a.htm" }
+    ]
+  },
+  {
+    "id": "martirio-tomas-becket",
+    "era": "edad-media",
+    "year": 1170,
+    "date": "12-29",
+    "title": "Martirio de santo Tomás Becket en Canterbury",
+    "summary": "Antiguo canciller convertido en arzobispo de Canterbury, santo Tomás Becket resiste las pretensiones del rey Enrique II de someter la jurisdicción eclesiástica a la corona. El 29 de diciembre de 1170 es asesinado dentro de su catedral por cuatro caballeros reales, suscitando una inmediata veneración popular y la defensa de la libertad de la Iglesia.",
+    "tags": ["martirio", "iglesia-estado", "santos"],
+    "countries": ["gb"],
+    "links": [
+      { "kind": "saint", "ref": "tomas-becket" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Thomas Becket", "url": "https://www.newadvent.org/cathen/14676a.htm" }
+    ]
+  },
+  {
+    "id": "ordenes-franciscanas-francisco-clara-antonio",
+    "era": "edad-media",
+    "year": 1209,
+    "yearEnd": 1231,
+    "title": "San Francisco, santa Clara y san Antonio de Padua en los orígenes franciscanos",
+    "summary": "San Francisco de Asís obtiene de Inocencio III en 1209 la aprobación inicial de los Frailes Menores, santa Clara funda en San Damián las Damas Pobres en 1212 y el portugués san Antonio de Padua se convierte en su primer maestro de teología y gran predicador hasta 1231. Su pobreza evangélica, fraternidad universal y predicación bíblica renovaron hondamente a la Iglesia medieval.",
+    "tags": ["ordenes", "reforma", "teologia", "santos"],
+    "countries": ["it", "pt", "fr"],
+    "links": [
+      { "kind": "saint", "ref": "francisco-de-asis" },
+      { "kind": "saint", "ref": "clara-de-asis" },
+      { "kind": "saint", "ref": "antonio-de-padua" },
+      { "kind": "father", "ref": "antonio-de-padua" },
+      { "kind": "shrine", "ref": "basilica-san-francisco-asis" },
+      { "kind": "shrine", "ref": "basilica-santa-maria-angeles-porciuncula" },
+      { "kind": "shrine", "ref": "basilica-san-antonio-padua" },
+      { "kind": "church-doc", "ref": "admirabile-signum" }
+    ],
+    "sources": [
+      { "label": "Regla bulada de san Francisco (1223) y Testamento" },
+      { "label": "Benedicto XVI, Audiencias sobre san Francisco de Asís y san Antonio de Padua (2010)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100127.html" }
+    ]
+  },
+  {
+    "id": "concilio-de-letran-iv",
+    "era": "edad-media",
+    "year": 1215,
+    "date": "11-11",
+    "title": "Cuarto Concilio de Letrán bajo Inocencio III",
+    "summary": "Inaugurado el 11 de noviembre de 1215 por el papa Inocencio III con cientos de obispos, abades y enviados civiles, el duodécimo concilio ecuménico es la cumbre reformadora del medievo. Formula la profesión de fe contra el dualismo cátaro, emplea el término «transubstanciación» para el misterio eucarístico y establece el precepto de la confesión y comunión anual.",
+    "tags": ["concilio", "liturgia", "teologia", "reforma"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "council", "ref": "letran-iv" },
+      { "kind": "history", "ref": "ordenes-franciscanas-francisco-clara-antonio" },
+      { "kind": "history", "ref": "domingo-de-guzman-predicadores" }
+    ],
+    "sources": [
+      { "label": "Concilio de Letrán IV (1215), Constituciones" },
+      { "label": "Enciclopedia Católica: Fourth Lateran Council", "url": "https://www.newadvent.org/cathen/09018a.htm" }
+    ]
+  },
+  {
+    "id": "domingo-de-guzman-predicadores",
+    "era": "edad-media",
+    "year": 1216,
+    "date": "12-22",
+    "title": "Santo Domingo de Guzmán y confirmación de los Predicadores",
+    "summary": "Tras años de predicación evangélica y diálogo frente al catarismo en el sur de Francia, santo Domingo de Guzmán agrupa una comunidad dedicada al estudio sagrado y a la evangelización itinerante. El 22 de diciembre de 1216 el papa Honorio III confirma mediante la bula Religiosam vitam a la Orden de Predicadores, conocida como orden dominica.",
+    "tags": ["ordenes", "mision", "teologia", "santos"],
+    "countries": ["es", "fr", "it"],
+    "links": [
+      { "kind": "saint", "ref": "domingo-de-guzman" },
+      { "kind": "history", "ref": "tomas-de-aquino-y-escolastica" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre santo Domingo de Guzmán (2010)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100203.html" }
+    ]
+  },
+  {
+    "id": "concilios-de-lyon-i-y-ii",
+    "era": "edad-media",
+    "year": 1245,
+    "yearEnd": 1274,
+    "title": "Concilios de Lyon I y II y creación del cónclave papal",
+    "summary": "En el Primer Concilio de Lyon de 1245, Inocencio IV afronta el grave conflicto con el emperador Federico II. Posteriormente, en el Segundo Concilio de Lyon de 1274 bajo el beato Gregorio X, se alcanza una breve unión con los delegados bizantinos y se promulga la constitución Ubi periculum que instituye el cónclave cerrado para elegir al papa.",
+    "tags": ["concilio", "papado", "ecumenismo"],
+    "countries": ["fr", "it"],
+    "links": [
+      { "kind": "council", "ref": "lyon-i" },
+      { "kind": "council", "ref": "lyon-ii" }
+    ],
+    "sources": [
+      { "label": "Concilios de Lyon I (1245) y Lyon II (1274)" },
+      { "label": "Enciclopedia Católica: Second Council of Lyons (1274)", "url": "https://www.newadvent.org/cathen/09476c.htm" }
+    ]
+  },
+  {
+    "id": "tomas-de-aquino-y-escolastica",
+    "era": "edad-media",
+    "year": 1274,
+    "date": "03-07",
+    "title": "Santo Tomás de Aquino y san Buenaventura en la cumbre escolástica",
+    "summary": "Santo Tomás de Aquino, discípulo de san Alberto Magno, armoniza la filosofía aristotélica y la Revelación en la Suma Teológica, mientras san Buenaventura guía la orden franciscana con una profunda teología de la luz y del amor. Ambos doctores fallecen en el mismo año de 1274, Tomás el 7 de marzo camino al Concilio de Lyon y Buenaventura durante las sesiones conciliares.",
+    "tags": ["teologia", "ordenes", "cultura", "santos"],
+    "countries": ["it", "fr", "de"],
+    "links": [
+      { "kind": "saint", "ref": "tomas-de-aquino" },
+      { "kind": "father", "ref": "tomas-de-aquino" },
+      { "kind": "saint", "ref": "buenaventura-de-bagnoregio" },
+      { "kind": "father", "ref": "buenaventura-de-bagnoregio" },
+      { "kind": "saint", "ref": "alberto-magno" },
+      { "kind": "church-doc", "ref": "aeterni-patris" }
+    ],
+    "sources": [
+      { "label": "León XIII, Encíclica Aeterni Patris (1879)", "url": "https://www.vatican.va/content/leo-xiii/es/encyclicals/documents/hf_l-xiii_enc_04081879_aeterni-patris.html" },
+      { "label": "Benedicto XVI, Audiencia sobre santo Tomás de Aquino (2010)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100602.html" }
+    ]
+  },
+  {
+    "id": "concilio-de-vienne",
+    "era": "edad-media",
+    "year": 1311,
+    "yearEnd": 1312,
+    "date": "10-16",
+    "title": "Concilio de Vienne y supresión de los templarios",
+    "summary": "Inaugurado el 16 de octubre de 1311 por el papa Clemente V en medio de las presiones del rey Felipe IV de Francia, el decimoquinto concilio ecuménico examina las acusaciones contra la Orden del Temple y decreta su disolución administrativa. El concilio adopta además reformas pastorales y ordena crear cátedras de hebreo, árabe y caldeo en las grandes universidades.",
+    "tags": ["concilio", "iglesia-estado", "ordenes"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "council", "ref": "vienne" }
+    ],
+    "sources": [
+      { "label": "Concilio de Vienne (1311-1312), Decretos" },
+      { "label": "Enciclopedia Católica: Council of Vienne", "url": "https://www.newadvent.org/cathen/15423a.htm" }
+    ]
+  },
+  {
+    "id": "papado-de-avinon-y-catalina-de-siena",
+    "era": "edad-media",
+    "year": 1309,
+    "yearEnd": 1377,
+    "title": "El papado en Aviñón y el regreso promovido por santa Catalina de Siena",
+    "summary": "Desde 1309 hasta 1377 siete papas sucesivos residen en Aviñón debido a las turbulencias políticas de Roma y al peso diplomático de la corona francesa. Animado por las cartas apremiantes de santa Catalina de Siena y el testimonio profético de santa Brígida de Suecia, Gregorio XI retorna definitivamente a Roma el 17 de enero de 1377.",
+    "tags": ["papado", "reforma", "santos"],
+    "countries": ["fr", "it", "se"],
+    "links": [
+      { "kind": "saint", "ref": "catalina-de-siena" },
+      { "kind": "father", "ref": "catalina-de-siena" },
+      { "kind": "saint", "ref": "brigida-de-suecia" }
+    ],
+    "sources": [
+      { "label": "Santa Catalina de Siena, Cartas a Gregorio XI" },
+      { "label": "Benedicto XVI, Audiencia sobre santa Catalina de Siena (2010)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20101124.html" }
+    ]
+  },
+  {
+    "id": "cisma-de-occidente-y-constanza",
+    "era": "edad-media",
+    "year": 1378,
+    "yearEnd": 1418,
+    "title": "Cisma de Occidente y Concilio de Constanza",
+    "summary": "En 1378 una doble elección divide la cristiandad occidental entre papas rivales en Roma y en Aviñón, situación agravada tras el Concilio de Pisa de 1409 con un tercer contendiente. El Concilio de Constanza, reunido entre 1414 y 1418, recibe la abdicación del papa romano Gregorio XII, depone a los otros aspirantes y elige a Martín V, devolviendo la unidad al papado.",
+    "tags": ["concilio", "papado", "reforma"],
+    "countries": ["de", "it", "fr"],
+    "links": [
+      { "kind": "council", "ref": "constanza" },
+      { "kind": "saint", "ref": "vicente-ferrer" }
+    ],
+    "sources": [
+      { "label": "Concilio de Constanza (1414-1418)" },
+      { "label": "Enciclopedia Católica: Western Schism", "url": "https://www.newadvent.org/cathen/13539a.htm" }
+    ]
+  },
+  {
+    "id": "devotio-moderna-imitacion-de-cristo",
+    "era": "edad-media",
+    "year": 1420,
+    "approx": true,
+    "title": "La Devotio Moderna y la Imitación de Cristo",
+    "summary": "Nacida en los Países Bajos con Gerardo Groote y los Hermanos de la Vida Común, la Devotio Moderna fomenta la oración personal metódica, la lectura asidua de la Escritura y el seguimiento interior de Jesús. De este movimiento brota hacia 1420 la Imitación de Cristo, atribuida a Tomás de Kempis, uno de los libros espirituales más leídos de la historia cristiana.",
+    "tags": ["cultura", "reforma", "teologia"],
+    "countries": ["nl", "de"],
+    "links": [
+      { "kind": "work", "ref": "doc.imitacion-de-cristo" }
+    ],
+    "sources": [
+      { "label": "Tomás de Kempis, Imitación de Cristo" },
+      { "label": "Enciclopedia Católica: Imitation of Christ", "url": "https://www.newadvent.org/cathen/07674c.htm" }
+    ]
+  },
+  {
+    "id": "concilio-de-florencia-union",
+    "era": "edad-media",
+    "year": 1439,
+    "date": "07-06",
+    "title": "Concilio de Florencia y decreto de unión Laetentur caeli",
+    "summary": "En el marco del Concilio de Basilea-Ferrara-Florencia bajo el papa Eugenio IV, el 6 de julio de 1439 se firma la bula Laetentur caeli tras intensos debates teológicos sobre el Filioque, el purgatorio y el primado romano. Aunque la unión con los griegos, armenios y coptos no logró consolidarse en Oriente, su formulación doctrinal siguió siendo un hito teológico.",
+    "tags": ["concilio", "ecumenismo", "teologia"],
+    "countries": ["it", "tr", "gr"],
+    "links": [
+      { "kind": "council", "ref": "florencia" },
+      { "kind": "history", "ref": "cisma-de-oriente" }
+    ],
+    "sources": [
+      { "label": "Bula Laetentur caeli (6 de julio de 1439)" },
+      { "label": "Enciclopedia Católica: Council of Florence", "url": "https://www.newadvent.org/cathen/06111a.htm" }
+    ]
+  },
+  {
+    "id": "caida-de-constantinopla",
+    "era": "edad-media",
+    "year": 1453,
+    "date": "05-29",
+    "title": "Caída de Constantinopla ante el Imperio otomano",
+    "summary": "El 29 de mayo de 1453 las tropas otomanas del sultán Mehmed II toman Constantinopla, poniendo fin al Imperio romano de Oriente y transformando la basílica de Santa Sofía en mezquita. La emigración de numerosos eruditos griegos hacia Italia impulsó el conocimiento del griego clásico y bíblico en el Renacimiento europeo.",
+    "tags": ["cultura", "iglesia-estado", "ecumenismo"],
+    "countries": ["tr", "it"],
+    "links": [
+      { "kind": "saint", "ref": "juan-de-capistrano" },
+      { "kind": "history", "ref": "concilio-de-florencia-union" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Constantinople", "url": "https://www.newadvent.org/cathen/04301a.htm" }
+    ]
+  },
+  {
+    "id": "imprenta-biblia-de-gutenberg",
+    "era": "edad-media",
+    "year": 1455,
+    "approx": true,
+    "title": "La imprenta de tipos móviles y la Biblia de Gutenberg",
+    "summary": "En Maguncia, Johannes Gutenberg imprime hacia 1455 la Vulgata latina de cuarenta y dos líneas, primer gran libro producido en Europa con tipos móviles metálicos. La rápida difusión de la imprenta por monasterios, universidades y ciudades europeas multiplica el acceso a la Sagrada Escritura, los Padres de la Iglesia y los textos litúrgicos.",
+    "tags": ["escritura", "cultura"],
+    "countries": ["de"],
+    "links": [
+      { "kind": "history", "ref": "jeronimo-y-la-vulgata" }
+    ],
+    "sources": [
+      { "label": "Wikipedia: Biblia de Gutenberg", "url": "https://es.wikipedia.org/wiki/Biblia_de_Gutenberg" }
+    ]
+  },
+  {
+    "id": "concilio-de-letran-v",
+    "era": "edad-media",
+    "year": 1512,
+    "yearEnd": 1517,
+    "title": "Quinto Concilio de Letrán",
+    "summary": "Convocado por Julio II y clausurado por León X en marzo de 1517, el decimoctavo concilio ecuménico reafirma la inmortalidad del alma frente a corrientes filosóficas averroístas y aprueba decretos sobre la reforma de la curia y la predicación. Sin embargo, la débil aplicación práctica de estas reformas no logró contener la crisis que estallaría pocos meses después.",
+    "tags": ["concilio", "reforma", "papado"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "council", "ref": "letran-v" },
+      { "kind": "history", "ref": "tesis-de-lutero-1517" }
+    ],
+    "sources": [
+      { "label": "Concilio de Letrán V (1512-1517)" },
+      { "label": "Enciclopedia Católica: Fifth Lateran Council", "url": "https://www.newadvent.org/cathen/09018b.htm" }
+    ]
+  }
+]

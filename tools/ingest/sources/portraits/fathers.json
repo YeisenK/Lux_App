@@ -1,0 +1,63 @@
+{
+  "papias-de-hierapolis": {
+    "src": "/portraits/papias-de-hierapolis.webp",
+    "file": "Papias.png",
+    "title": "Papías de Hierápolis (Crónica de Núremberg)",
+    "artist": "Michael Wolgemut y Wilhelm Pleydenwurff",
+    "year": "1493",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papias.png"
+  },
+  "clemente-de-alejandria": {
+    "src": "/portraits/clemente-de-alejandria.webp",
+    "file": "Clement_alexandrin.jpg",
+    "title": "Clemente de Alejandría (Les vrais pourtraits…)",
+    "artist": "André Thevet",
+    "year": "1584",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clement_alexandrin.jpg"
+  },
+  "origenes-de-alejandria": {
+    "src": "/portraits/origenes-de-alejandria.webp",
+    "file": "Origen3.jpg",
+    "title": "Orígenes",
+    "artist": "Autor desconocido",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Origen3.jpg"
+  },
+  "gregorio-de-nisa": {
+    "src": "/portraits/gregorio-de-nisa.webp",
+    "file": "Gregory_of_Nyssa.jpg",
+    "title": "San Gregorio de Nisa (Meteora)",
+    "artist": "Teófanes el Griego",
+    "year": "s. XIV",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gregory_of_Nyssa.jpg"
+  },
+  "teodoro-estudita": {
+    "src": "/portraits/teodoro-estudita.webp",
+    "file": "Studite.jpg",
+    "title": "San Teodoro Estudita (mosaico de Nea Moni)",
+    "artist": "Autor desconocido",
+    "year": "s. XI",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Studite.jpg"
+  },
+  "juan-casiano": {
+    "src": "/portraits/juan-casiano.webp",
+    "file": "John_Cassian.jpeg",
+    "title": "San Juan Casiano",
+    "artist": "Autor desconocido",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Cassian.jpeg"
+  },
+  "boecio": {
+    "src": "/portraits/boecio.webp",
+    "file": "Boethius.jpeg",
+    "title": "Boecio (ilustración medieval)",
+    "artist": "Autor desconocido",
+    "year": "principios del s. XII",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boethius.jpeg"
+  }
+}

@@ -53,6 +53,13 @@ export function SaintDetail() {
         </Banner>
       )}
       <p className="mb-6 font-serif text-[17px] leading-relaxed">{saint.summary}</p>
+      {(saint.categories.includes('doctor') || saint.categories.includes('church_father')) && (
+        <p className="-mt-3 mb-6 text-[15px]">
+          <Link className="text-accent underline" href={`/padres/?id=${encodeURIComponent(saint.id)}`}>
+            {saint.categories.includes('doctor') ? 'Ver su ficha de Doctor de la Iglesia' : 'Ver su ficha entre los Padres de la Iglesia'}
+          </Link>
+        </p>
+      )}
 
       <dl className="mb-8 flex flex-col gap-1.5">
         {fact('Nacimiento', [saint.born?.date, saint.born?.place].filter(Boolean).join(', '))}

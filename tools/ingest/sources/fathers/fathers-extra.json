@@ -1,0 +1,1671 @@
+[
+  {
+    "id": "clemente-i",
+    "name": "San Clemente Romano",
+    "fullName": "Clemente I, obispo de Roma",
+    "born": {
+      "date": "siglo I",
+      "place": "Roma"
+    },
+    "died": {
+      "date": "c. 99",
+      "place": "Roma o Quersoneso"
+    },
+    "century": 1,
+    "groups": [
+      "apostolico"
+    ],
+    "bio": "Tercer sucesor de san Pedro en la sede de Roma según la lista de san Ireneo de Lyon, Clemente gobernó la comunidad romana hacia el fin del siglo I. Ante una grave división en Corinto por la deposición injusta de sus presbíteros, escribió hacia el año 96 la Primera Carta a los Corintios para restaurar la concordia. En ella formuló el testimonio más antiguo sobre la sucesión apostólica de obispos y diáconos instituida por Cristo y los apóstoles. Recordó también el martirio de Pedro y Pablo en Roma y elevó una solemne plegaria litúrgica por la paz y las autoridades. Su carta gozó de tal autoridad que llegó a leerse públicamente en las asambleas cristianas.",
+    "ideas": [
+      "Sucesión apostólica ordenada: el Padre envió a Cristo, Cristo envió a los apóstoles y estos instituyeron obispos y diáconos con sucesores legítimos.",
+      "La caridad humilde, la paz y la obediencia eclesial reflejan la armonía cósmica establecida por el Creador.",
+      "Primacía pastoral de la Iglesia de Roma al exhortar fraternalmente a otra comunidad apostólica en crisis.",
+      "Valor salvífico y ejemplar de la confesión martirial de Pedro y Pablo."
+    ],
+    "works": [
+      {
+        "title": "Primera Carta a los Corintios (1 Clemente)",
+        "original": "Epistula I ad Corinthios",
+        "date": "c. 96"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Los apóstoles nos anunciaron el Evangelio enviados por nuestro Señor Jesucristo; Jesucristo fue enviado por Dios. Cristo procede de Dios y los apóstoles de Cristo: ambas cosas ocurrieron ordenadamente según la voluntad de Dios.",
+        "work": "Primera Carta a los Corintios (1 Clemente)",
+        "ref": "Capítulo 42, 1–2",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Nuestros apóstoles supieron por nuestro Señor Jesucristo que habría contienda acerca del nombre del episcopado. Por esta causa, dotados de perfecto conocimiento previo, instituyeron a los ministros ya mencionados y dieron después la norma de que, cuando murieran, otros varones probados sucedieran en su ministerio.",
+        "work": "Primera Carta a los Corintios (1 Clemente)",
+        "ref": "Capítulo 44, 1–2",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "clemente-i",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «Pope St. Clement I»",
+        "url": "https://www.newadvent.org/cathen/04012c.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Clemente Romano (7-III-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070307.html"
+      }
+    ]
+  },
+  {
+    "id": "ignacio-de-antioquia",
+    "name": "San Ignacio de Antioquía",
+    "fullName": "Ignacio Teóforo",
+    "born": {
+      "date": "c. 35–50",
+      "place": "Siria"
+    },
+    "died": {
+      "date": "c. 107–110",
+      "place": "Roma"
+    },
+    "century": 2,
+    "groups": [
+      "apostolico"
+    ],
+    "bio": "Obispo de Antioquía de Siria desde fines del siglo I, Ignacio fue arrestado durante el reinado del emperador Trajano y conducido encadenado por tierra y mar hacia Roma para morir devorado por las fieras en el anfiteatro. Durante las escalas en Esmirna y Tróade redactó siete cartas dirigidas a las Iglesias de Éfeso, Magnesia, Trales, Roma, Filadelfia, Esmirna y a san Policarpo. En ellas exhortó a vivir unidos al obispo, al presbiterio y a los diáconos como garantía contra las herejías docetistas que negaban la carne real de Cristo. Llamó por primera vez por escrito «Iglesia católica» a la asamblea universal congregada en torno a Cristo y describió la Eucaristía como «medicina de inmortalidad». Su carta a los Romanos contiene una de las confesiones martiriales más ardientes de la historia cristiana, suplicando que no le impidan entregarse a Dios como trigo molido. Murió mártir en Roma hacia el año 107.",
+    "ideas": [
+      "La Iglesia es una en la Eucaristía: un solo altar, un solo obispo junto al presbiterio y los diáconos.",
+      "Primera mención escrita conservada de la expresión «Iglesia católica» en la Carta a los Esmirniotas.",
+      "Realismo de la Encarnación y de la Eucaristía como «medicina de inmortalidad» frente al docetismo.",
+      "El martirio cristiano como imitación perfecta de la Pasión de Cristo («soy trigo de Dios»)."
+    ],
+    "works": [
+      {
+        "title": "Siete cartas auténticas (Éfeso, Magnesia, Trales, Roma, Filadelfia, Esmirna, Policarpo)",
+        "original": "Epistulae VII",
+        "date": "c. 107–110"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Soy trigo de Dios y he de ser molido por los dientes de las fieras para convertirme en pan limpio de Cristo.",
+        "work": "Carta a los Romanos",
+        "ref": "4, 1",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Partiendo un mismo pan, que es medicina de inmortalidad y antídoto para no morir, sino para vivir por siempre en Jesucristo.",
+        "work": "Carta a los Efesios",
+        "ref": "20, 2",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Donde aparezca el obispo, allí esté la comunidad, así como donde está Jesucristo, allí está la Iglesia católica.",
+        "work": "Carta a los Esmirniotas",
+        "ref": "8, 2",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "ignacio-de-antioquia",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Ignatius of Antioch»",
+        "url": "https://www.newadvent.org/cathen/07644a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Ignacio de Antioquía (14-III-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070314.html"
+      }
+    ]
+  },
+  {
+    "id": "policarpo-de-esmirna",
+    "name": "San Policarpo de Esmirna",
+    "born": {
+      "date": "c. 69",
+      "place": "Asia Menor"
+    },
+    "died": {
+      "date": "c. 155–156",
+      "place": "Esmirna"
+    },
+    "century": 2,
+    "groups": [
+      "apostolico"
+    ],
+    "bio": "Discípulo directo del apóstol san Juan y testigo vivo de la generación apostólica, Policarpo sirvió durante décadas como obispo de Esmirna en Asia Menor. Acogió y alentó a san Ignacio de Antioquía a su paso hacia el martirio en Roma, y conservó sus cartas enviándolas luego junto a su propia Carta a los Filipenses. En esa epístola exhortó a los cristianos a la caridad, la firmeza en la resurrección real de Cristo y el rechazo de las falsas doctrinas. En su ancianidad viajó a Roma para dialogar fraternalmente con el papa san Aniceto sobre la fecha de la celebración pascual, manteniendo intacta la comunión eucarística a pesar de la diversidad litúrgica. Hacia 155 fue arrestado y quemado vivo en Esmirna, quedando su proceso relatado en el célebre Martirio de san Policarpo. Su figura enlaza de modo inmediato el testimonio de los apóstoles con san Ireneo de Lyon.",
+    "ideas": [
+      "Fidelidad inquebrantable a la predicación recibida directamente de los apóstoles y testigos oculares de Cristo.",
+      "Unidad en la fe esencial acompañada de respeto fraterno por las costumbres litúrgicas locales.",
+      "Confesión real de la encarnación, cruz y resurrección de Jesucristo contra todo error docetista.",
+      "El martirio vivido como ofrenda eucarística de alabanza y acción de gracias al Padre."
+    ],
+    "works": [
+      {
+        "title": "Carta a los Filipenses",
+        "original": "Epistula ad Philippenses",
+        "date": "c. 110–140"
+      },
+      {
+        "title": "Martirio de san Policarpo (relato eclesial de Esmirna)",
+        "original": "Martyrium Polycarpi",
+        "date": "c. 156"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Ceñidos, pues, los lomos, sirvan a Dios en temor y verdad, dejando a un lado las conversaciones vacías y el error de la multitud, creyendo en Aquel que resucitó de entre los muertos a nuestro Señor Jesucristo y le dio gloria.",
+        "work": "Carta a los Filipenses",
+        "ref": "Capítulo 2, 1",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Ochenta y seis años le he servido y ningún mal me ha hecho: ¿cómo podría ahora blasfemar de mi Rey, que me ha salvado?",
+        "work": "Martirio de san Policarpo (confesión ante el procónsul recogida por la Iglesia de Esmirna)",
+        "ref": "Capítulo 9, 3",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "policarpo-de-esmirna",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1911), «St. Polycarp»",
+        "url": "https://www.newadvent.org/cathen/12219b.htm"
+      },
+      {
+        "label": "Concilio Vaticano II / Patrología: Carta a los Filipenses",
+        "url": "https://www.newadvent.org/fathers/0136.htm"
+      }
+    ]
+  },
+  {
+    "id": "papias-de-hierapolis",
+    "name": "San Papías de Hierápolis",
+    "born": {
+      "date": "c. 60–70",
+      "place": "Asia Menor"
+    },
+    "died": {
+      "date": "c. 130–140",
+      "place": "Hierápolis (Frigia)"
+    },
+    "century": 2,
+    "groups": [
+      "apostolico"
+    ],
+    "bio": "Obispo de Hierápolis en Frigia durante la primera mitad del siglo II, Papías perteneció a la generación que sucedió inmediatamente a los apóstoles. Según el testimonio de san Ireneo de Lyon, fue oyente del apóstol Juan y compañero de san Policarpo de Esmirna. Redactó hacia el año 110–130 una obra en cinco libros titulada Exposición de las sentencias del Señor, hoy perdida salvo los valiosos fragmentos citados por Eusebio de Cesarea e Ireneo. En su prólogo explicó con esmero histórico que recogía las enseñanzas orales transmitidas por los «presbíteros» y discípulos directos de los apóstoles, prefiriendo la voz viva de los testigos fieles. A Papías debemos las noticias eclesiásticas más antiguas que se conservan sobre la composición del Evangelio según san Marcos —escrito como intérprete de Pedro— y sobre la colección de los dichos atribuida a san Mateo. Su testimonio resulta clave para la historia del canon evangélico.",
+    "ideas": [
+      "Valor primordial de la tradición apostólica viva transmitida de boca en boca por los testigos fieles.",
+      "Testimonio primitivo sobre san Marcos como intérprete fiel de la predicación de san Pedro en Roma.",
+      "Búsqueda cuidadosa de la verdad histórica sobre los dichos y hechos del Señor.",
+      "Vínculo generacional entre los apóstoles en Asia Menor y los Padres de finales del siglo II."
+    ],
+    "works": [
+      {
+        "title": "Exposición de las sentencias del Señor (fragmentos en Eusebio e Ireneo)",
+        "original": "Logion Kyriakon exegesis",
+        "date": "c. 110–130"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Pues no pensaba que lo sacado de los libros me aprovechase tanto como lo que procedía de la voz viva y permanente.",
+        "work": "Exposición de las sentencias del Señor (citado en Eusebio, Historia eclesiástica)",
+        "ref": "Libro III, Capítulo 39, 4",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Y el presbítero decía esto: Marcos, habiéndose hecho intérprete de Pedro, escribió con exactitud todo cuanto recordaba, aunque no por orden, de lo dicho o hecho por Cristo.",
+        "work": "Exposición de las sentencias del Señor (citado en Eusebio, Historia eclesiástica)",
+        "ref": "Libro III, Capítulo 39, 15",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1911), «Papias»",
+        "url": "https://www.newadvent.org/cathen/11457c.htm"
+      },
+      {
+        "label": "Eusebio de Cesarea, Historia eclesiástica III, 39",
+        "url": "https://www.newadvent.org/fathers/250103.htm"
+      }
+    ]
+  },
+  {
+    "id": "hermas-de-roma",
+    "name": "Hermas de Roma",
+    "born": {
+      "date": "siglo I–II",
+      "place": "Roma"
+    },
+    "died": {
+      "date": "siglo II",
+      "place": "Roma"
+    },
+    "century": 2,
+    "groups": [
+      "apostolico"
+    ],
+    "bio": "Antiguo liberto y padre de familia en la Iglesia de Roma en la primera mitad del siglo II, Hermas fue hermano del papa san Pío I según el Canon Muratoriano. Compuso el Pastor de Hermas en Visiones, Mandamientos y Similitudes, obra muy leída en las Iglesias antiguas y citada con respeto por san Ireneo y Orígenes. En sus visiones, una anciana que simboliza a la Iglesia y un ángel penitencial exhortan al bautizado a una conversión sincera. El texto desarrolla la imagen eclesial de una gran torre edificada sobre las aguas del bautismo con piedras vivas purificadas. Frente al rigorismo extremo, enseñó la posibilidad de una penitencia postbautismal sostenida por la misericordia de Dios.",
+    "ideas": [
+      "La Iglesia es representada como una torre edificada sobre las aguas bautismales antes que todas las cosas.",
+      "Posibilidad misericordiosa de conversión y penitencia después del bautismo para permanecer como piedra viva.",
+      "Confesión clara de un solo Dios creador que sacó todas las cosas de la nada.",
+      "Integridad moral en la familia, los negocios y la caridad hacia los necesitados."
+    ],
+    "works": [
+      {
+        "title": "El Pastor de Hermas (Visiones, Mandamientos y Similitudes)",
+        "original": "Poimen (Pastor Hermae)",
+        "date": "c. 135–150"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Ante todo, cree que Dios es uno, el que creó y ordenó todas las cosas, el que trajo todo de la nada al ser, y que todo lo contiene siendo solo Él incontenible.",
+        "work": "El Pastor de Hermas",
+        "ref": "Mandamiento 1, 1",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "El sello, pues, es el agua: descienden al agua muertos y suben vivos.",
+        "work": "El Pastor de Hermas",
+        "ref": "Similitud IX, Capítulo 16, 4",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Escucha por qué la torre está edificada sobre las aguas: porque su vida fue salvada y será salvada mediante el agua.",
+        "work": "El Pastor de Hermas",
+        "ref": "Visión III",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «Hermas»",
+        "url": "https://www.newadvent.org/cathen/07268b.htm"
+      },
+      {
+        "label": "Early Christian Writings: The Shepherd of Hermas",
+        "url": "https://www.newadvent.org/fathers/0201.htm"
+      }
+    ]
+  },
+  {
+    "id": "justino-martir",
+    "name": "San Justino Mártir",
+    "fullName": "Justino de Flavia Neápolis",
+    "born": {
+      "date": "c. 100",
+      "place": "Flavia Neápolis (Samaria)"
+    },
+    "died": {
+      "date": "c. 165",
+      "place": "Roma"
+    },
+    "century": 2,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Nacido en Samaria en una familia pagana griega, Justino recorrió diversas escuelas filosóficas hasta que un anciano lo orientó hacia los profetas y hacia Cristo. Tras convertirse conservó el manto de filósofo para anunciar el cristianismo como la verdadera filosofía y abrió una escuela en Roma. En sus dos Apologías defendió la inocencia moral de los fieles ante el emperador Antonino Pío y el Senado. La Primera Apología conserva el relato más antiguo y pormenorizado de la asamblea dominical y de la Eucaristía como carne y sangre del Verbo encarnado. En el Diálogo con Trifón desarrolló la doctrina de las «semillas del Verbo» presentes en la razón humana. Fue decapitado en Roma hacia el año 165.",
+    "ideas": [
+      "El cristianismo es la filosofía verdadera y salvadora, plenitud de todas las verdades sembradas por el Logos en las culturas.",
+      "Testimonio explícito de la Eucaristía como carne y sangre de Jesús encarnado, no pan ni bebida comunes.",
+      "Explicación histórica del culto dominical celebrado en el «día del sol» en memoria de la Creación y la Resurrección.",
+      "Armonía temprana entre fe cristiana, razón filosófica y cumplimiento de las profecías bíblicas."
+    ],
+    "works": [
+      {
+        "title": "Primera Apología",
+        "original": "Apologia I",
+        "date": "c. 153–155"
+      },
+      {
+        "title": "Segunda Apología",
+        "original": "Apologia II",
+        "date": "c. 155–160"
+      },
+      {
+        "title": "Diálogo con Trifón",
+        "original": "Dialogus cum Tryphone",
+        "date": "c. 155–160"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Todo cuanto de recto fue dicho por todos los hombres nos pertenece a nosotros los cristianos; pues cada uno habló rectamente según la parte que tuvo del Verbo seminal divino.",
+        "work": "Segunda Apología",
+        "ref": "Capítulo 13",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Al instante se encendió un fuego en mi alma y me poseyó el amor a los profetas y a los amigos de Cristo; y meditando sus palabras hallé que esta filosofía es la única segura y provechosa.",
+        "work": "Diálogo con Trifón",
+        "ref": "Capítulo 8",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Y en el día llamado del sol tiene lugar la reunión en un mismo sitio de todos los que habitan en las ciudades o en los campos, y se leen las memorias de los apóstoles o los escritos de los profetas mientras alcanza el tiempo.",
+        "work": "Primera Apología",
+        "ref": "Capítulo 67",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "justino-martir",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Justin Martyr»",
+        "url": "https://www.newadvent.org/cathen/08580c.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Justino (21-III-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070321.html"
+      }
+    ]
+  },
+  {
+    "id": "clemente-de-alejandria",
+    "name": "Clemente de Alejandría",
+    "fullName": "Tito Flavio Clemente",
+    "born": {
+      "date": "c. 150",
+      "place": "Probablemente Atenas"
+    },
+    "died": {
+      "date": "c. 215",
+      "place": "Capadocia o Palestina"
+    },
+    "century": 3,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Nacido en una familia pagana culta y formado en la filosofía griega, Clemente buscó maestros cristianos hasta encontrar en Alejandría a Panteno, a quien sucedió en la escuela catequética hacia 190. Aunque no figura en el Martirologio Romano moderno, la Iglesia valora su papel pionero en el diálogo entre la fe y la cultura helénica. Su trilogía —Protréptico, Pedagogo y Stromata— guía al hombre desde la conversión hacia el Verbo como «canto nuevo» hasta la madurez espiritual de la caridad. Sostuvo que la filosofía sirvió a los griegos de pedagogo hacia Cristo, subordinada siempre a la Revelación. Salió de Egipto durante la persecución de 202 y murió en Oriente hacia 215.",
+    "ideas": [
+      "Diálogo positivo con la cultura clásica: la filosofía griega preparó a los gentiles hacia Cristo bajo la Providencia.",
+      "Cristo es el verdadero Pedagogo divino que sana las pasiones y educa íntegramente al creyente.",
+      "La verdadera «gnosis» cristiana no es elitismo secreto, sino fe madura perfeccionada por el amor.",
+      "Uso recto y desprendido de los bienes materiales enseñado en su homilía ¿Qué rico se salvará?"
+    ],
+    "works": [
+      {
+        "title": "Protréptico (Exhortación a los griegos)",
+        "original": "Protrepticus",
+        "date": "c. 195"
+      },
+      {
+        "title": "El Pedagogo",
+        "original": "Paedagogus",
+        "date": "c. 198"
+      },
+      {
+        "title": "Stromata (Tapices)",
+        "original": "Stromata",
+        "date": "c. 200–210"
+      },
+      {
+        "title": "¿Qué rico se salvará?",
+        "original": "Quis dives salvetur",
+        "date": "c. 200"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Antes de la venida del Señor, la filosofía fue necesaria a los griegos para la justicia; y ahora resulta útil para la piedad, siendo una preparación pedagógica para quienes alcanzan la fe por demostración. Fue un pedagogo que condujo la mente helénica hacia Cristo, como la Ley a los hebreos.",
+        "work": "Stromata (Tapices)",
+        "ref": "Libro I, Capítulo 5",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Este es el canto nuevo, la manifestación del Verbo que estaba en el principio y antes del principio. El Salvador, que existía antes, se ha manifestado en estos últimos días.",
+        "work": "Exhortación a los griegos (Protréptico)",
+        "ref": "Capítulo 1",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «Clement of Alexandria»",
+        "url": "https://www.newadvent.org/cathen/04045a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre Clemente de Alejandría (18-IV-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070418.html"
+      }
+    ]
+  },
+  {
+    "id": "origenes-de-alejandria",
+    "name": "Orígenes de Alejandría",
+    "born": {
+      "date": "c. 185",
+      "place": "Alejandría (Egipto)"
+    },
+    "died": {
+      "date": "c. 253–254",
+      "place": "Tiro"
+    },
+    "century": 3,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Hijo del mártir san Leónidas, Orígenes enseñó en Alejandría y después en Cesarea de Palestina como presbítero, exegeta monumental y maestro espiritual. Con la Hexapla fundó la crítica textual bíblica y desarrolló la lectura literal, moral y espiritual de la Escritura unida siempre a la oración. En Sobre los principios expuso la primera gran síntesis teológica cristiana partiendo de la regla apostólica de la Iglesia. Sin embargo, algunas hipótesis especulativas suyas —como la preexistencia de las almas o la apocatástasis— nunca fueron recibidas por la Iglesia y motivaron condenas posteriores, por lo que no recibe culto ni el título de Doctor. Confesó valientemente la fe bajo tortura en 250 y murió en Tiro hacia 254.",
+    "ideas": [
+      "Lectura espiritual tridimensional de la Sagrada Escritura: cuerpo (literal), alma (moral) y espíritu (místico).",
+      "Inseparabilidad entre estudio bíblico profundo, oración continua (lectio divina) y amor personal a Cristo.",
+      "Sometimiento declarado a la tradición apostólica de la Iglesia como norma firme de la fe.",
+      "Aporte decisivo a la exégesis patrística, distinguido serenamente por la Iglesia respecto de sus hipótesis especulativas no recibidas."
+    ],
+    "works": [
+      {
+        "title": "Sobre los principios",
+        "original": "De principiis (Peri Archon)",
+        "date": "c. 220–230"
+      },
+      {
+        "title": "Contra Celso",
+        "original": "Contra Celsum",
+        "date": "c. 248"
+      },
+      {
+        "title": "Hexapla y Homilías bíblicas",
+        "original": "Hexapla / Homiliae",
+        "date": "c. 230–250"
+      },
+      {
+        "title": "Exhortación al martirio",
+        "original": "Exhortatio ad martyrium",
+        "date": "235"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Solo debe aceptarse como verdad aquello que en nada difiere de la tradición eclesiástica y apostólica.",
+        "work": "Sobre los principios (De principiis)",
+        "ref": "Prefacio, 2",
+        "translation": "Traducción propia de Lux a partir de la versión latina de Rufino en dominio público"
+      },
+      {
+        "text": "Dedícate ante todo a la lectura de las divinas Escrituras; y mientras estudias con fe, llama a lo que está cerrado y te abrirá el portero. Lo absolutamente necesario para entender las cosas divinas es la oración.",
+        "work": "Carta a Gregorio Taumaturgo",
+        "ref": "Sección 3–4 (citada por Benedicto XVI el 2-V-2007)",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Benedicto XVI, audiencias generales sobre Orígenes (25-IV y 2-V-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070502.html"
+      },
+      {
+        "label": "Catholic Encyclopedia (1911), «Origen and Origenism»",
+        "url": "https://www.newadvent.org/cathen/11306b.htm"
+      }
+    ]
+  },
+  {
+    "id": "hipolito-de-roma",
+    "name": "San Hipólito de Roma",
+    "born": {
+      "date": "c. 170",
+      "place": "Oriente griego o Roma"
+    },
+    "died": {
+      "date": "235",
+      "place": "Cerdeña"
+    },
+    "century": 3,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Presbítero erudito y escritor de lengua griega en Roma entre los siglos II y III, Hipólito compuso amplios tratados exegéticos, cronográficos y antiheréticos contra el modalismo de Noeto y diversas corrientes gnósticas. Por diferencias disciplinares y cristológicas rompió temporalmente la comunión con el papa san Calixto I y sus sucesores inmediatos, actuando como líder de una comunidad disidente. Cuando el emperador Maximino el Tracio desató la persecución en 235, Hipólito fue deportado a las minas insalubres de Cerdeña junto con el legítimo papa san Ponciano. En el destierro se reconcilió plenamente con la Iglesia romana antes de morir mártir, exhortando a sus seguidores a regresar a la unidad católica, por lo que la Iglesia los venera juntos cada 13 de agosto. Su nombre quedó ligado además a la Tradición apostólica, documento litúrgico y disciplinar clave sobre la ordenación episcopal y la plegaria eucarística antigua.",
+    "ideas": [
+      "Testimonio primitivo de la teología del Logos encarnado frente al modalismo (Contra Noeto).",
+      "Valor litúrgico de la Tradición apostólica en la oración de ordenación episcopal, bautismo y Eucaristía.",
+      "Reconciliación ejemplar en el martirio junto al papa san Ponciano al servicio de la unidad de la Iglesia.",
+      "Tipología bíblica temprana que lee a Cristo y a la Iglesia en las figuras del Antiguo Testamento."
+    ],
+    "works": [
+      {
+        "title": "Contra Noeto",
+        "original": "Contra haeresin Noeti",
+        "date": "c. 210–220"
+      },
+      {
+        "title": "Comentario a Daniel",
+        "original": "Commentarium in Danielem",
+        "date": "c. 204"
+      },
+      {
+        "title": "Refutación de todas las herejías",
+        "original": "Refutatio omnium haeresium",
+        "date": "c. 225–230"
+      },
+      {
+        "title": "Tradición apostólica (atribuida tradicionalmente a su círculo romano)",
+        "original": "Traditio Apostolica",
+        "date": "c. 215"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Creemos, hermanos amados, conforme a la tradición de los Apóstoles, que Dios el Verbo descendió del cielo a la santa Virgen María para salvar al hombre.",
+        "work": "Contra Noeto",
+        "ref": "Capítulo 17",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "ponciano-e-hipolito",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Hippolytus of Rome»",
+        "url": "https://www.newadvent.org/cathen/07360c.htm"
+      },
+      {
+        "label": "Martirologio Romano (13 de agosto): Santos Ponciano e Hipólito",
+        "url": "https://www.newadvent.org/fathers/0521.htm"
+      }
+    ]
+  },
+  {
+    "id": "antonio-abad",
+    "name": "San Antonio Abad",
+    "fullName": "Antonio el Grande, padre de los monjes",
+    "born": {
+      "date": "c. 251",
+      "place": "Coma (Egipto)"
+    },
+    "died": {
+      "date": "17 de enero de 356",
+      "place": "Monte Colzim (desierto de Egipto)"
+    },
+    "century": 4,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Nacido en Egipto en una familia cristiana acomodada, Antonio escuchó hacia los veinte años el Evangelio del joven rico, repartió sus bienes a los pobres y se retiró a la soledad del desierto. Avanzó hacia el monte Colzim junto al mar Rojo en ayuno, trabajo manual y combate espiritual, atrayendo a numerosos discípulos como padre del monacato cristiano. En tiempos de persecución bajó a Alejandría para sostener a los mártires y apoyó a san Atanasio en defensa de la fe de Nicea contra el arrianismo. Sus Cartas auténticas, los Apotegmas y la célebre Vida de Antonio escrita por Atanasio inspiraron la vida monástica en Oriente y Occidente. Murió en el desierto en 356.",
+    "ideas": [
+      "Desprendimiento evangélico total para seguir únicamente a Cristo en la soledad y el combate interior.",
+      "Discernimiento de espíritus que distingue la paz luminosa de Dios frente a los engaños del enemigo.",
+      "La virtud cristiana no es ajena al hombre, pues habita en el alma que coopera con la gracia.",
+      "Apoyo humilde y firme de los monjes a la fe apostólica proclamada por los obispos de Nicea."
+    ],
+    "works": [
+      {
+        "title": "Siete cartas auténticas a los monjes",
+        "original": "Epistulae VII",
+        "date": "c. 330–355"
+      },
+      {
+        "title": "Discursos y enseñanzas en la Vida de Antonio (por san Atanasio) y Apotegmas",
+        "original": "Vita Antonii / Apophthegmata",
+        "date": "c. 357"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Las Escrituras bastan ciertamente para nuestra instrucción, pero es bueno animarnos unos a otros en la fe y alentarnos mutuamente con la palabra.",
+        "work": "Vida de san Antonio (discurso recogido por san Atanasio)",
+        "ref": "Capítulo 16",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "No teman oír hablar de la virtud ni se asombren de ese nombre, porque no está lejos ni fuera de nosotros, sino dentro de nosotros, y su obra es fácil si tan solo queremos.",
+        "work": "Vida de san Antonio (discurso recogido por san Atanasio)",
+        "ref": "Capítulo 20",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "antonio-abad",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Anthony»",
+        "url": "https://www.newadvent.org/cathen/01553d.htm"
+      },
+      {
+        "label": "San Atanasio, Vida de Antonio (NPNF)",
+        "url": "https://www.newadvent.org/fathers/2811.htm"
+      }
+    ]
+  },
+  {
+    "id": "gregorio-de-nisa",
+    "name": "San Gregorio de Nisa",
+    "born": {
+      "date": "c. 335",
+      "place": "Cesarea de Capadocia"
+    },
+    "died": {
+      "date": "c. 394–395",
+      "place": "Nisa (Capadocia)"
+    },
+    "century": 4,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Hermano menor de san Basilio Magno y discípulo espiritual de su hermana santa Macrina, Gregorio fue consagrado obispo de Nisa en 371 tras enseñar retórica. Depuesto brevemente por presiones arrianas, regresó tras la muerte de Valente y desempeñó un papel teológico decisivo en el Concilio de Constantinopla I en 381. Junto con Basilio y san Gregorio Nacianceno completó la fórmula trinitaria de una única esencia en tres personas divinas. En la Vida de Moisés y en sus homilías místicas enseñó el progreso sin fin del alma hacia Dios (epektasis) en la tiniebla luminosa del misterio. Defendió además la dignidad igual de todo ser humano creado a imagen divina y murió hacia 395.",
+    "ideas": [
+      "Teología apofática y epektasis: como Dios es infinito, la unión mística consiste en un progreso eterno hacia Él.",
+      "Claridad dogmática sobre las tres personas (hipóstasis) en la única naturaleza (ousía) de la Trinidad.",
+      "Todos los seres humanos llevan igualmente la imagen de Dios, fundamento de la caridad fraterna y contra la esclavitud.",
+      "La Encarnación y la resurrección de Cristo restauran íntegra la unidad humana de cuerpo y alma."
+    ],
+    "works": [
+      {
+        "title": "Vida de Moisés",
+        "original": "De vita Moysis",
+        "date": "c. 390"
+      },
+      {
+        "title": "Gran discurso catequético",
+        "original": "Oratio catechetica magna",
+        "date": "c. 385"
+      },
+      {
+        "title": "Homilías sobre el Cantar de los Cantares",
+        "original": "In Canticum Canticorum",
+        "date": "c. 390–394"
+      },
+      {
+        "title": "Sobre el alma y la resurrección",
+        "original": "De anima et resurrectione",
+        "date": "c. 380"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Gregory of Nyssa»",
+        "url": "https://www.newadvent.org/cathen/07016a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencias generales sobre san Gregorio de Nisa (29-VIII y 5-IX-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070829.html"
+      }
+    ]
+  },
+  {
+    "id": "epifanio-de-salamina",
+    "name": "San Epifanio de Salamina",
+    "born": {
+      "date": "c. 310–320",
+      "place": "Eleuterópolis (Judea)"
+    },
+    "died": {
+      "date": "12 de mayo de 403",
+      "place": "En el mar, regresando a Chipre"
+    },
+    "century": 4,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Educado en Palestina y formado junto a los monjes de Egipto, Epifanio fundó un monasterio en Judea y adquirió un amplio dominio de las lenguas antiguas. Elegido obispo metropolitano de Salamina en Chipre en 367, defendió con fervor la fe trinitaria de Nicea durante más de treinta y cinco años. En sus obras Ancoratus y Panarion («Botiquín contra ochenta herejías») combatió las desviaciones doctrinales y preservó valiosos fragmentos patrísticos antiguos. Frente a extremos opuestos, defendió la virginidad perpetua de María y distinguió con claridad entre el honor debido a la Madre de Dios y la adoración reservada solo al Creador. Murió en el mar en mayo de 403.",
+    "ideas": [
+      "Custodia íntegra del depósito de la fe trinitaria y cristológica definida en Nicea y Constantinopla.",
+      "Equilibrio mariológico clásico: María debe ser honrada con veneración singular, pero solo Dios es adorado.",
+      "Defensa temprana de la virginidad perpetua de la Madre de Dios frente a los errores del siglo IV.",
+      "Preservación documental de las fuentes antiguas y apología pastoral contra las divisiones doctrinales."
+    ],
+    "works": [
+      {
+        "title": "Panarion (Botiquín contra las herejías)",
+        "original": "Panarion (Adversus haereses)",
+        "date": "374–377"
+      },
+      {
+        "title": "Ancoratus (El bien anclado)",
+        "original": "Ancoratus",
+        "date": "374"
+      },
+      {
+        "title": "Sobre los pesos y medidas",
+        "original": "De mensuris et ponderibus",
+        "date": "392"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Wikipedia, «Epifanio de Salamina»",
+        "url": "https://es.wikipedia.org/wiki/Epifanio_de_Salamina"
+      }
+    ]
+  },
+  {
+    "id": "evagrio-pontico",
+    "name": "Evagrio Póntico",
+    "born": {
+      "date": "345",
+      "place": "Ibora (Ponto)"
+    },
+    "died": {
+      "date": "399",
+      "place": "Kellia (desierto de Egipto)"
+    },
+    "century": 4,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Instruido por los Padres capadocios y ordenado diácono por san Gregorio Nacianceno en Constantinopla, Evagrio abrazó el monacato en Jerusalén y vivió dieciséis años en los desiertos egipcios de Nitria y Kellia. Sus tratados ascéticos, como el Praktikos y los Capítulos sobre la oración, sistematizaron el discernimiento de los ocho pensamientos tentadores (logismoi) y la oración pura del corazón. Su enseñanza vinculó inseparablemente la vida teológica verdadera con la oración contemplativa e influyó hondamente en san Juan Casiano. Sin embargo, tesis especulativas origenistas de sus Kefalaia Gnostica fueron condenadas en Constantinopla II en 553, por lo que la Iglesia distingue su legado ascético de aquellas especulaciones. Murió en Kellia en 399.",
+    "ideas": [
+      "Unión indivisible entre vida espiritual y teología: el verdadero teólogo es quien ora de verdad.",
+      "Análisis psicológico pionero de los ocho pensamientos tentadores (logismoi) y del combate contra la acedia.",
+      "Itinerario espiritual ascendente desde la ascesis práctica (praktiké) hasta la contemplación y la caridad.",
+      "Influencia duradera en la espiritualidad oriental y en san Juan Casiano, purificada de sus excesos especulativos."
+    ],
+    "works": [
+      {
+        "title": "Tratado práctico (Praktikos)",
+        "original": "Praktikos",
+        "date": "c. 385–395"
+      },
+      {
+        "title": "Capítulos sobre la oración",
+        "original": "De oratione",
+        "date": "c. 390–399"
+      },
+      {
+        "title": "Antirrético (contra los pensamientos tentadores)",
+        "original": "Antirrheticus",
+        "date": "c. 390–399"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1909), «Evagrius Ponticus»",
+        "url": "https://www.newadvent.org/cathen/05640a.htm"
+      }
+    ]
+  },
+  {
+    "id": "maximo-el-confesor",
+    "name": "San Máximo el Confesor",
+    "born": {
+      "date": "c. 580",
+      "place": "Constantinopla o Palestina"
+    },
+    "died": {
+      "date": "13 de agosto de 662",
+      "place": "Lázica (Georgia actual)"
+    },
+    "century": 7,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Primer secretario de la corte imperial de Heraclio, Máximo dejó los cargos civiles hacia 614 para profesar como monje en Constantinopla y luego en Cartago. Frente al monotelismo imperial defendió con rigor que Cristo posee íntegras dos voluntades —divina y humana— libremente armonizadas en la única persona del Verbo. Viajó a Roma para colaborar en el Sínodo de Letrán de 649 con el papa san Martín I en defensa de la fe calcedoniana. Por rechazar toda concesión al error imperial sufrió destierros, cárcel y la mutilación de la lengua y de la mano derecha. Sus Ambigua y los Cuatrocientos capítulos sobre la caridad marcan una cumbre patrística. Murió en el exilio en 662.",
+    "ideas": [
+      "Cristo posee íntegra voluntad humana libremente unida a la voluntad divina («no se haga mi voluntad, sino la tuya»).",
+      "La caridad cristiana supera el odio y el egoísmo mediante la oración por los enemigos y la humildad.",
+      "Síntesis cósmica en Cristo: el Verbo encarnado recapitula la creación y vence las divisiones del pecado.",
+      "Libertad de la conciencia cristiana y fidelidad a la sede apostólica de Roma frente a la imposición política del error."
+    ],
+    "works": [
+      {
+        "title": "Cuatrocientos capítulos sobre la caridad",
+        "original": "Capita de caritate",
+        "date": "c. 626"
+      },
+      {
+        "title": "Ambigua",
+        "original": "Ambiguorum liber",
+        "date": "c. 628–634"
+      },
+      {
+        "title": "Mistagogia",
+        "original": "Mystagogia",
+        "date": "c. 630"
+      },
+      {
+        "title": "Respuestas a Talasio",
+        "original": "Quaestiones ad Thalassium",
+        "date": "c. 630–633"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1911), «St. Maximus of Constantinople»",
+        "url": "https://www.newadvent.org/cathen/10078b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Máximo el Confesor (25-VI-2008)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080625.html"
+      }
+    ]
+  },
+  {
+    "id": "teodoro-estudita",
+    "name": "San Teodoro Estudita",
+    "born": {
+      "date": "759",
+      "place": "Constantinopla"
+    },
+    "died": {
+      "date": "11 de noviembre de 826",
+      "place": "Isla de Prinkipo (cerca de Constantinopla)"
+    },
+    "century": 9,
+    "groups": [
+      "griego"
+    ],
+    "bio": "Nacido en Constantinopla en una familia culta, Teodoro abrazó la vida monástica hacia 781 y dirigió desde 799 el famoso monasterio de Studios en la capital bizantina. Impulsó una reforma centrada en la liturgia, la pobreza común, el amor al trabajo (philergia) y la copia de manuscritos sagrados. Defendió con firmeza la moral evangélica y la libertad espiritual de la Iglesia frente a las imposiciones cesaropapistas del emperador, sufriendo tres destierros y azotes. En sus Antirréticos demostró contra la segunda crisis iconoclasta que negar las imágenes de Cristo equivale a negar la realidad de su Encarnación, apelando siempre a la sede de Roma. Murió en el exilio en 826.",
+    "ideas": [
+      "La negación de representar a Cristo en los iconos equivale a cuestionar la realidad verdadera de su Encarnación.",
+      "Distinción entre la esencia de la imagen y la identidad personal del prototipo al que se dirige la veneración.",
+      "Independencia espiritual de la Iglesia respecto del poder político para defender la moral evangélica y la fe.",
+      "La philergia (amor al trabajo cotidiano) como virtud monástica tan esencial como la obediencia y la humildad."
+    ],
+    "works": [
+      {
+        "title": "Tres discursos contra los iconoclastas (Sobre los santos iconos)",
+        "original": "Antirrhetici tres adversus iconomachos",
+        "date": "c. 815–820"
+      },
+      {
+        "title": "Pequeñas y Grandes Catequesis",
+        "original": "Parva et Magna Catechesis",
+        "date": "c. 800–826"
+      },
+      {
+        "title": "Epistolario y Testamento",
+        "original": "Epistulae / Testamentum",
+        "date": "795–826"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1912), «St. Theodore of Studium»",
+        "url": "https://www.newadvent.org/cathen/14574a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Teodoro Estudita (27-V-2009)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090527.html"
+      }
+    ]
+  },
+  {
+    "id": "tertuliano",
+    "name": "Tertuliano",
+    "fullName": "Quinto Septimio Florente Tertuliano",
+    "born": {
+      "date": "c. 155",
+      "place": "Cartago (África Proconsular)"
+    },
+    "died": {
+      "date": "c. 220–240",
+      "place": "Cartago"
+    },
+    "century": 3,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Educado en retórica y derecho, Tertuliano se convirtió hacia 193 y fue el primer gran escritor cristiano en lengua latina. En obras como el Apologético, Sobre la prescripción contra los herejes y Contra Praxeas defendió la inocencia cristiana y forjó el vocabulario teológico occidental sobre la Trinidad —una sustancia en tres personas— y los sacramentos. Sus escritos celebraron el testimonio de los mártires y la fidelidad a las Iglesias apostólicas. Sin embargo, su temperamento rigorista lo llevó hacia 207–213 al movimiento montanista y a morir fuera de la comunión católica, por lo que no es venerado como santo. Aun así, su terminología latina y sus obras católicas iniciales dejaron huella duradera en la teología occidental.",
+    "ideas": [
+      "Creación del vocabulario teológico latino trinitario y cristológico («una sustancia en tres personas»).",
+      "El martirio lejos de destruir a la Iglesia la fecunda («la sangre de los cristianos es semilla»).",
+      "Criterio jurídico de prescripción: solo las Iglesias fundadas por los apóstoles custodian la fe genuina.",
+      "Tensión rigorista entre fe revelada y filosofía pagana que desembocó tristemente en su paso final al montanismo."
+    ],
+    "works": [
+      {
+        "title": "Apologético",
+        "original": "Apologeticus",
+        "date": "197"
+      },
+      {
+        "title": "Sobre la prescripción contra los herejes",
+        "original": "De praescriptione haereticorum",
+        "date": "c. 200"
+      },
+      {
+        "title": "Sobre el bautismo",
+        "original": "De baptismo",
+        "date": "c. 200"
+      },
+      {
+        "title": "Contra Praxeas",
+        "original": "Adversus Praxean",
+        "date": "c. 213"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Nos multiplicamos cada vez que somos segados por ustedes: la sangre de los cristianos es semilla.",
+        "work": "Apologético (Apologeticus)",
+        "ref": "Capítulo 50, 13",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Plures efficimur, quoties metimur a vobis: semen est sanguis Christianorum."
+      },
+      {
+        "text": "¿Qué tiene que ver Atenas con Jerusalén? ¿Qué concordia hay entre la Academia y la Iglesia? ¿Qué tienen en común los herejes y los cristianos?",
+        "work": "Sobre la prescripción contra los herejes (De praescriptione haereticorum)",
+        "ref": "Capítulo 7",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Quid ergo Athenis et Hierosolymis? quid academiae et ecclesiae? quid haereticis et christianis?"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1912), «Tertullian»",
+        "url": "https://www.newadvent.org/cathen/14520c.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre Tertuliano (30-V-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070530.html"
+      }
+    ]
+  },
+  {
+    "id": "cipriano-de-cartago",
+    "name": "San Cipriano de Cartago",
+    "born": {
+      "date": "c. 200–210",
+      "place": "África Proconsular"
+    },
+    "died": {
+      "date": "14 de septiembre de 258",
+      "place": "Cartago"
+    },
+    "century": 3,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Distinguido maestro de retórica en Cartago, Cipriano se convirtió hacia 246, distribuyó sus bienes entre los pobres y fue elegido obispo de su ciudad en 248. Durante la persecución de Decio guio a su comunidad por carta y afrontó con clemencia pastoral el retorno penitencial de los lapsi frente al rigorismo de Novaciano. En Sobre la unidad de la Iglesia enseñó que no puede tener a Dios por Padre quien no tiene a la Iglesia por Madre. Aunque sostuvo ante san Esteban I una postura luego superada sobre el bautismo de los herejes, jamás rompió la comunión fraterna. Selló su fidelidad pastoral muriendo decapitado como mártir el 14 de septiembre de 258.",
+    "ideas": [
+      "Maternidad espiritual indivisible de la Iglesia: no puede tener a Dios por Padre quien no tiene a la Iglesia por Madre.",
+      "Colegialidad episcopal en armonía con la unidad de la cátedra de Pedro («el episcopado es uno solo»).",
+      "Caridad heroica con los enfermos durante la peste y discernimiento pastoral para reconciliar a los arrepentidos.",
+      "El martirio como gracia culminante que une al pastor con su rebaño."
+    ],
+    "works": [
+      {
+        "title": "Sobre la unidad de la Iglesia católica",
+        "original": "De catholicae ecclesiae unitate",
+        "date": "251"
+      },
+      {
+        "title": "Sobre la oración del Señor (Padre Nuestro)",
+        "original": "De dominica oratione",
+        "date": "c. 252"
+      },
+      {
+        "title": "Sobre los apóstatas",
+        "original": "De lapsis",
+        "date": "251"
+      },
+      {
+        "title": "Epistolario",
+        "original": "Epistulae",
+        "date": "249–258"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Ya no puede tener a Dios por Padre quien no tiene a la Iglesia por Madre.",
+        "work": "Sobre la unidad de la Iglesia católica (De catholicae ecclesiae unitate)",
+        "ref": "Capítulo 6",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Habere iam non potest Deum patrem qui ecclesiam non habet matrem."
+      }
+    ],
+    "saintId": "cipriano-de-cartago",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «St. Cyprian of Carthage»",
+        "url": "https://www.newadvent.org/cathen/04583b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Cipriano (6-VI-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070606.html"
+      }
+    ]
+  },
+  {
+    "id": "lactancio",
+    "name": "Lactancio",
+    "fullName": "Lucio Celio Firmiano Lactancio",
+    "born": {
+      "date": "c. 250",
+      "place": "África del Norte"
+    },
+    "died": {
+      "date": "c. 325",
+      "place": "Tréveris (Galia)"
+    },
+    "century": 4,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Discípulo del retórico Arnobio en África, Lactancio enseñó retórica en Nicomedia por llamado de Diocleciano antes de convertirse al cristianismo y perder su cátedra en la persecución de 303. Su prosa latina elegante le ganó el título de «Cicerón cristiano». En las Instituciones divinas expuso la unión inseparable entre la verdadera sabiduría y la adoración al Dios único. Defendió con firmeza la libertad religiosa al sostener que la fe brota del convencimiento interior y nunca de la coacción violenta. En su vejez fue preceptor en Tréveris de Crispo, hijo del emperador Constantino.",
+    "ideas": [
+      "Libertad religiosa: la fe no puede imponerse por la fuerza, sino solo proponerse mediante la palabra y el ejemplo.",
+      "Unión inseparable entre verdadera sabiduría (filosofía rectificada) y verdadera religión (culto al Dios único).",
+      "La justicia cristiana y la fraternidad universal frente al egoísmo y la idolatría del mundo pagano.",
+      "Diálogo elegante y respetuoso con la literatura clásica latina puesto al servicio del Evangelio."
+    ],
+    "works": [
+      {
+        "title": "Instituciones divinas",
+        "original": "Divinae institutiones",
+        "date": "c. 304–313"
+      },
+      {
+        "title": "Epítome de las Instituciones divinas",
+        "original": "Epitome divinarum institutionum",
+        "date": "c. 314–320"
+      },
+      {
+        "title": "Sobre la muerte de los perseguidores",
+        "original": "De mortibus persecutorum",
+        "date": "c. 314–318"
+      },
+      {
+        "title": "Sobre la obra de Dios",
+        "original": "De opificio Dei",
+        "date": "c. 303–304"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "La religión está contenida en la sabiduría, y la sabiduría en la religión. No puede separarse la una de la otra, porque la sabiduría no es otra cosa que el culto del Dios verdadero con justa y piadosa adoración.",
+        "work": "Instituciones divinas (Divinae institutiones)",
+        "ref": "Libro IV, Capítulo 3",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «Lucius Caecilius Firmianus Lactantius»",
+        "url": "https://www.newadvent.org/cathen/08736a.htm"
+      },
+      {
+        "label": "New Advent: Lactantius, Divine Institutes & Epitome",
+        "url": "https://www.newadvent.org/fathers/0701.htm"
+      }
+    ]
+  },
+  {
+    "id": "damaso-i",
+    "name": "San Dámaso I",
+    "fullName": "Dámaso I, obispo de Roma",
+    "born": {
+      "date": "c. 305",
+      "place": "Roma (de familia de origen hispano)"
+    },
+    "died": {
+      "date": "11 de diciembre de 384",
+      "place": "Roma"
+    },
+    "century": 4,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Hijo de un presbítero romano de origen hispano, Dámaso fue elegido obispo de Roma en octubre de 366 tras servir fielmente al clero de la urbe. Consolidó la fe nicena en Occidente, condenó los errores apolinaristas y promovió en el Sínodo romano de 382 la fijación autorizada del canon bíblico. Impulsó la consolidación del latín como lengua litúrgica romana y encargó a su secretario san Jerónimo la revisión de las versiones bíblicas que dio origen a la Vulgata. Restauró asimismo las catacumbas romanas y compuso epigramas en mármol para honrar las tumbas de los mártires. Murió en Roma en 384.",
+    "ideas": [
+      "Primado de la sede de san Pedro como centro de unidad doctrinal y de comunión de toda la Iglesia.",
+      "Veneración litúrgica e histórica de los mártires romanos preservada en los epigramas de las catacumbas.",
+      "Impulso decisivo a la revisión bíblica latina encomendada a san Jerónimo (génesis de la Vulgata).",
+      "Consolidación de la liturgia latina romana y defensa clara de la Trinidad nicena."
+    ],
+    "works": [
+      {
+        "title": "Epigramas damasianos (inscripciones de los mártires)",
+        "original": "Epigrammata Damasiana",
+        "date": "366–384"
+      },
+      {
+        "title": "Cartas y actas sinodales romanas (Tomo de Dámaso)",
+        "original": "Epistulae et Tomus Damasi",
+        "date": "368–382"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Aquí, lo confieso, yo Dámaso quise depositar mis miembros, pero temí perturbar las santas cenizas de los piadosos mártires.",
+        "work": "Epigramas damasianos",
+        "ref": "Epigrama de la Cripta Papal (Catacumba de san Calixto)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Hic, fateor, Damasus volui mea condere membra, sed cineres timui sanctos vexare piorum."
+      },
+      {
+        "text": "Cuando una turba furiosa apremiaba al santo Tarsicio, que llevaba los sacramentos de Cristo, para que los mostrara a los profanos, prefirió entregar el alma herido de muerte antes que entregar los miembros celestiales a perros rabiosos.",
+        "work": "Epigramas damasianos",
+        "ref": "Epigrama XIII (ed. de Wikisource latín)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      },
+      {
+        "text": "Con Pedro como garante, a quien fue confiada la puerta del cielo, Dámaso obispo de Cristo ordenó estas obras: una es la sede de Pedro y uno solo el bautismo verdadero.",
+        "work": "Epigramas damasianos",
+        "ref": "Epigrama V (ed. de Wikisource latín)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Una Petri sedes, unum verumque lavacrum."
+      }
+    ],
+    "saintId": "damaso-i",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «Pope St. Damasus I»",
+        "url": "https://www.newadvent.org/cathen/04613a.htm"
+      }
+    ]
+  },
+  {
+    "id": "paulino-de-nola",
+    "name": "San Paulino de Nola",
+    "fullName": "Meropio Poncio Paulino",
+    "born": {
+      "date": "c. 354",
+      "place": "Burdeos (Galia)"
+    },
+    "died": {
+      "date": "22 de junio de 431",
+      "place": "Nola (Campania, Italia)"
+    },
+    "century": 5,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Aristócrata galo-romano y discípulo del poeta Ausonio en Burdeos, Paulino llegó a ser cónsul y gobernador de Campania antes de recibir el bautismo en 389. Tras perder a su único hijo, él y su esposa Terasia vendieron sus bienes para socorrer a los pobres y abrazar una vida ascética. Ordenado sacerdote y elegido luego obispo de Nola hacia 409, atendió con caridad generosa a peregrinos y desvalidos junto al santuario de san Félix. Su amplio epistolario con Agustín, Jerónimo y Ambrosio exaltó la amistad espiritual como vínculo de comunión eclesial, y sus poemas renovaron la lírica cristiana. Murió en Nola en 431.",
+    "ideas": [
+      "La amistad espiritual en Cristo une los corazones más allá de las distancias y edifica la comunión de la Iglesia.",
+      "Renuncia evangélica de las riquezas aristocráticas puestas al servicio directo de los pobres y peregrinos.",
+      "Consolación cristiana ante la muerte: la fe alegra el corazón aun en medio de las lágrimas del amor humano.",
+      "Poesía cristiana y culto a los mártires (san Félix de Nola) al servicio de la alabanza a Dios."
+    ],
+    "works": [
+      {
+        "title": "Epistolario",
+        "original": "Epistulae",
+        "date": "c. 393–430"
+      },
+      {
+        "title": "Poemas (entre ellos los Cármenes natalicios a san Félix)",
+        "original": "Carmina",
+        "date": "c. 394–409"
+      }
+    ],
+    "quotes": [],
+    "saintId": "paulino-de-nola",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1911), «St. Paulinus of Nola»",
+        "url": "https://www.newadvent.org/cathen/11585b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Paulino de Nola (12-XII-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071212.html"
+      }
+    ]
+  },
+  {
+    "id": "juan-casiano",
+    "name": "San Juan Casiano",
+    "born": {
+      "date": "c. 360",
+      "place": "Escitia Menor (actual Dobruja, Rumania)"
+    },
+    "died": {
+      "date": "c. 435",
+      "place": "Marsella (Galia)"
+    },
+    "century": 5,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Formado en el monacato de Belén, Juan Casiano marchó hacia 385 a Egipto para aprender de los grandes padres de Escete y Nitria. Ordenado diácono por san Juan Crisóstomo y luego presbítero, fundó hacia 415 dos monasterios en Marsella que transmitieron la espiritualidad del desierto al Occidente latino. Sus Instituciones y Colaciones —recomendadas expresamente en la Regla de san Benito— presentaron la pureza de corazón como meta del combate ascético y la súplica «Oh Dios, ven en mi auxilio» como oración continua. Aunque su Colación XIII suscitó precisiones que luego zanjó el Concilio de Orange de 529, fue venerado como gran maestro monástico. Murió hacia 435.",
+    "ideas": [
+      "La pureza de corazón (caridad perfecta) es el objetivo inmediato hacia el cual ordena el monje toda su ascesis.",
+      "La oración continua mediante una breve invocación sálmica que sostiene el alma en toda tentación o consuelo.",
+      "Transmisión orgánica de la espiritualidad de los Padres del desierto egipcio al monacato occidental.",
+      "La discreción o discernimiento como virtud madre y moderadora de todas las demás virtudes."
+    ],
+    "works": [
+      {
+        "title": "Colaciones (Conferencias de los Padres)",
+        "original": "Collationes Patrum XXIV",
+        "date": "c. 420–429"
+      },
+      {
+        "title": "Instituciones cenobíticas",
+        "original": "De institutis coenobiorum",
+        "date": "c. 420–424"
+      },
+      {
+        "title": "Sobre la Encarnación del Señor contra Nestorio",
+        "original": "De incarnatione Domini contra Nestorium",
+        "date": "430"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "El fin de nuestra profesión, como dije, es el Reino de Dios o Reino de los cielos; pero la meta inmediata hacia la cual miramos es la pureza de corazón, sin la cual nadie puede alcanzar aquel fin.",
+        "work": "Colaciones (Collationes)",
+        "ref": "Colación 1 (Primera conferencia del abad Moisés), Capítulo 4",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      },
+      {
+        "text": "Para mantener perpetuo el recuerdo de Dios ha de proponerse sin cesar esta fórmula breve de piedad tomada del salmo: «Oh Dios, ven en mi auxilio; Señor, date prisa en socorrerme».",
+        "work": "Colaciones (Collationes)",
+        "ref": "Colación 10 (Segunda conferencia del abad Isaac), Capítulo 10",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «John Cassian»",
+        "url": "https://www.newadvent.org/cathen/03404a.htm"
+      },
+      {
+        "label": "New Advent: Conferences of John Cassian",
+        "url": "https://www.newadvent.org/fathers/3508.htm"
+      }
+    ]
+  },
+  {
+    "id": "vicente-de-lerins",
+    "name": "San Vicente de Lérins",
+    "born": {
+      "date": "fines del siglo IV",
+      "place": "Galia"
+    },
+    "died": {
+      "date": "c. 445–450",
+      "place": "Monasterio de Lérins (Provenza)"
+    },
+    "century": 5,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Tras servir en la vida secular de las Galias, Vicente ingresó en el célebre monasterio insular de Lérins y fue ordenado presbítero. En 434 redactó bajo el nombre de «Peregrinus» su famoso Conmonitorio para discernir la fe católica frente a las novedades heréticas. Allí formuló el criterio de la tradición universal: creer lo que ha sido sostenido en todas partes, siempre y por todos. Al mismo tiempo enseñó que la comprensión del dogma progresa orgánicamente como un cuerpo vivo, creciendo sin cambiar su sentido ni su identidad. Su síntesis inspiró al Vaticano I y a san John Henry Newman. Murió hacia 445.",
+    "ideas": [
+      "Canon de la tradición católica: fidelidad a lo creído en todas partes, siempre y por todos.",
+      "Progreso orgánico y homogéneo de la doctrina cristiana en el mismo sentido y en la misma sentencia (eodem sensu eademque sententia).",
+      "Distinción neta entre verdadero desarrollo de la comprensión y corrupción o alteración de la fe revelada.",
+      "La Escritura ha de interpretarse siempre conforme a la norma del sentir eclesiástico y católico."
+    ],
+    "works": [
+      {
+        "title": "Conmonitorio (Tratado de la antigüedad y universalidad de la fe católica)",
+        "original": "Commonitorium",
+        "date": "434"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "En la misma Iglesia católica ha de ponerse el máximo cuidado en mantener aquello que ha sido creído en todas partes, siempre y por todos; pues eso es verdadera y propiamente católico, como declaran la fuerza y razón del nombre mismo.",
+        "work": "Conmonitorio (Commonitorium)",
+        "ref": "Capítulo 2, 6",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "In ipsa item catholica ecclesia magnopere curandum est, ut id teneamus quod ubique, quod semper, quod ab omnibus creditum est."
+      },
+      {
+        "text": "¿Acaso no habrá progreso alguno de la religión en la Iglesia de Cristo? Claro que ha de haberlo, y grandísimo. Pero de tal modo que sea verdadero progreso de la fe y no alteración, pues propio del progreso es que cada cosa se desarrolle en sí misma, mientras la alteración muda una cosa en otra.",
+        "work": "Conmonitorio (Commonitorium)",
+        "ref": "Capítulo 23, 54",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1912), «St. Vincent of Lérins»",
+        "url": "https://www.newadvent.org/cathen/15439b.htm"
+      },
+      {
+        "label": "New Advent: Commonitorium",
+        "url": "https://www.newadvent.org/fathers/3506.htm"
+      }
+    ]
+  },
+  {
+    "id": "cesareo-de-arles",
+    "name": "San Cesáreo de Arlés",
+    "born": {
+      "date": "c. 470",
+      "place": "Chalon-sur-Saône (Borgoña)"
+    },
+    "died": {
+      "date": "27 de agosto de 542",
+      "place": "Arlés (Provenza)"
+    },
+    "century": 6,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Monje de Lérins y arzobispo de Arlés desde 502, Cesáreo pastoreó durante cuarenta años en tiempos convulsos bajo reyes visigodos, ostrogodos y francos. Presidió el II Concilio de Orange de 529, cuyas decisiones aprobadas por Roma afirmaron el primado gratuito de la gracia contra el semipelagianismo. Sus más de doscientos treinta sermones populares instruyeron con sencillez al pueblo sobre la caridad, la lectura doméstica de la Escritura y el canto litúrgico. Compuso la primera regla monástica escrita exclusivamente para religiosas y rescató cautivos vendiendo vasos sagrados. Murió el 27 de agosto de 542.",
+    "ideas": [
+      "La caridad con el prójimo y el recto uso de los bienes temporales abren el corazón a la amistad con Dios.",
+      "Primado gratuito de la gracia divina en toda buena obra y en el inicio mismo de la fe (Concilio de Orange II).",
+      "Predicación pastoral llana, concreta y accesible para la santificación de los laicos en su trabajo cotidiano.",
+      "Lectura familiar de la Sagrada Escritura y participación activa del pueblo en el canto litúrgico."
+    ],
+    "works": [
+      {
+        "title": "Sermones al pueblo",
+        "original": "Sermones",
+        "date": "502–542"
+      },
+      {
+        "title": "Regla para las vírgenes",
+        "original": "Regula ad virgines",
+        "date": "c. 512–534"
+      },
+      {
+        "title": "Actas del II Concilio de Orange",
+        "original": "Concilium Arausicanum II",
+        "date": "529"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «St. Caesarius of Arles»",
+        "url": "https://www.newadvent.org/cathen/03135b.htm"
+      },
+      {
+        "label": "Benedicto XVI, Ángelus citando a san Cesáreo de Arlés (30-IX-2012)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/angelus/2012/documents/hf_ben-xvi_ang_20120930.html"
+      }
+    ]
+  },
+  {
+    "id": "benito-de-nursia",
+    "name": "San Benito de Nursia",
+    "born": {
+      "date": "c. 480",
+      "place": "Nursia (Umbría)"
+    },
+    "died": {
+      "date": "21 de marzo de 547",
+      "place": "Montecasino (Lacio)"
+    },
+    "century": 6,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Nacido en Nursia hacia 480, Benito dejó sus estudios en Roma para buscar a Dios como ermitaño en Subiaco antes de fundar la abadía de Montecasino hacia 529. Allí redactó su célebre Regla de los monjes, organizando la comunidad bajo un abad como una «escuela del servicio divino». Su síntesis armónica entre oración litúrgica (Opus Dei), lectura sagrada y trabajo manual renovó espiritualmente a toda Europa sin nada áspero ni opresivo. Junto a su hermana santa Escolástica dio testimonio de amistad santa hasta la muerte en 547. San Pablo VI lo proclamó patrono principal de Europa en 1964.",
+    "ideas": [
+      "El monasterio concebido como «escuela del servicio divino», sin nada áspero ni opresivo, guiada por la caridad.",
+      "Centralidad de Cristo: no anteponer absolutamente nada al amor de Cristo ni a la obra de Dios (liturgia).",
+      "Equilibrio humano y espiritual entre oración litúrgica, lectio divina, trabajo manual y hospitalidad acogedora.",
+      "Estabilidad, conversión de costumbres y obediencia humilde bajo la paternidad discreta del abad."
+    ],
+    "works": [
+      {
+        "title": "Regla de san Benito (Regla de los monjes)",
+        "original": "Regula sancti Benedicti",
+        "date": "c. 530–547"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Hemos de instituir, pues, una escuela del servicio divino, en cuya organización esperamos no establecer nada áspero ni gravoso.",
+        "work": "Regla de san Benito (Regula Benedicti)",
+        "ref": "Prólogo, 45–46",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Constituenda est ergo nobis dominici schola servitii. In qua institutione nihil asperum, nihil grave nos constituturos speramus."
+      },
+      {
+        "text": "No anteponer nada al amor de Cristo.",
+        "work": "Regla de san Benito (Regula Benedicti)",
+        "ref": "Capítulo 4, 21 (Instrumentos de las buenas obras)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Nihil amori Christi praeponere."
+      },
+      {
+        "text": "No antepongan absolutamente nada a Cristo, quien nos lleve a todos juntos a la vida eterna.",
+        "work": "Regla de san Benito (Regula Benedicti)",
+        "ref": "Capítulo 72, 11–12",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Christo omnino nihil praeponant, qui nos pariter ad vitam aeternam perducat."
+      }
+    ],
+    "saintId": "benito-de-nursia",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Benedict of Nursia»",
+        "url": "https://www.newadvent.org/cathen/02467b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Benito de Nursia (9-IV-2008)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080409.html"
+      }
+    ]
+  },
+  {
+    "id": "boecio",
+    "name": "Severino Boecio",
+    "fullName": "Anicio Manlio Torcuato Severino Boecio",
+    "born": {
+      "date": "c. 480",
+      "place": "Roma"
+    },
+    "died": {
+      "date": "c. 524",
+      "place": "Pavía (Italia)"
+    },
+    "century": 6,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Aristócrata romano bilingüe en latín y griego, Boecio fue cónsul y alto ministro en la corte ostrogoda de Teodorico el Grande. Sus traducciones filosóficas y breves tratados teológicos legaron a la escolástica medieval conceptos decisivos como las definiciones de «persona» y «eternidad». Acusado injustamente de traición, fue encarcelado en Pavía y ejecutado hacia 524, venerándose en esa ciudad su culto como mártir confirmado en 1883. En prisión compuso La consolación de la filosofía sobre la Providencia divina, el bien supremo y la libertad humana. Su obra tendió un puente intelectual decisivo entre la antigüedad y la Edad Media.",
+    "ideas": [
+      "Definición clásica de la eternidad como posesión total, simultánea y perfecta de una vida sin término.",
+      "La verdadera felicidad no reside en la fortuna, el poder ni las riquezas, sino únicamente en Dios como Bien sumo.",
+      "Conciliación entre la omnisciencia eterna de la Providencia y el libre albedrío responsable del hombre.",
+      "Definición teológica de persona («sustancia individual de naturaleza racional») y puente filosófico hacia la escolástica."
+    ],
+    "works": [
+      {
+        "title": "La consolación de la filosofía",
+        "original": "De consolatione philosophiae",
+        "date": "523–524"
+      },
+      {
+        "title": "Opúsculos sagrados (Sobre la Trinidad, Contra Eutiques y Nestorio)",
+        "original": "Opuscula sacra",
+        "date": "c. 512–523"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «Anicius Manlius Severinus Boethius»",
+        "url": "https://www.newadvent.org/cathen/02610b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre Boecio y Casiodoro (12-III-2008)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080312.html"
+      }
+    ]
+  },
+  {
+    "id": "venancio-fortunato",
+    "name": "San Venancio Fortunato",
+    "born": {
+      "date": "c. 530",
+      "place": "Valdobbiadene (cerca de Treviso, Italia)"
+    },
+    "died": {
+      "date": "c. 609",
+      "place": "Poitiers (Francia)"
+    },
+    "century": 6,
+    "groups": [
+      "latino"
+    ],
+    "bio": "Formado en Rávena en poesía y letras latinas, Venancio Fortunato peregrinó a Tours tras sanar de una dolencia ocular por intercesión de san Martín. En Poitiers cultivó una profunda amistad espiritual con santa Radegunda e Inés en el monasterio de la Santa Cruz. Para recibir una reliquia de la Vera Cruz compuso hacia 569 los himnos Vexilla Regis y Pange lingua gloriosi proelium certaminis. En ellos celebró la Cruz de Cristo como trono regio y árbol victorioso de salvación en toda la liturgia occidental. Elegido obispo de Poitiers en su ancianidad, murió hacia el año 609.",
+    "ideas": [
+      "Teología litúrgica de la Cruz gloriosa como trono real de Cristo y árbol de vida para el mundo náufrago.",
+      "Síntesis entre la métrica clásica latina y la devoción popular eclesial que dio forma a la himnodia occidental.",
+      "Amistad espiritual cristiana vivida en torno a santa Radegunda y al monasterio de la Santa Cruz.",
+      "Celebración poética de los misterios de la salvación y de la memoria de los santos confesores y mártires."
+    ],
+    "works": [
+      {
+        "title": "Himnos de la Santa Cruz (Vexilla Regis; Pange lingua gloriosi proelium)",
+        "original": "Hymni in honorem Sanctae Crucis",
+        "date": "c. 569"
+      },
+      {
+        "title": "Poemas variados (Carmina)",
+        "original": "Carmina",
+        "date": "c. 565–600"
+      },
+      {
+        "title": "Vida de santa Radegunda y Vida de san Martín",
+        "original": "Vita sanctae Radegundis / Vita sancti Martini",
+        "date": "c. 573–590"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Cruz fiel, entre todos los árboles eres el único noble: ninguna selva produce otro igual en flor, en hoja y en fruto; dulce leño, dulces clavos que sostienen un peso tan dulce.",
+        "work": "Himno «Pange lingua gloriosi proelium certaminis»",
+        "ref": "Estrofa «Crux fidelis»",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Crux fidelis, inter omnes arbor una nobilis: nulla talem silva profert flore, fronde, germine, dulce lignum, dulce clavo, dulce pondus sustinens."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia, «Venancio Fortunato»",
+        "url": "https://es.wikipedia.org/wiki/Venancio_Fortunato"
+      }
+    ]
+  },
+  {
+    "id": "afraates",
+    "name": "Afraates",
+    "fullName": "Afraates, «el Sabio Persa»",
+    "born": {
+      "date": "c. 270–280",
+      "place": "Imperio sasánida (Persia / Mesopotamia)"
+    },
+    "died": {
+      "date": "c. 345",
+      "place": "Mesopotamia persa"
+    },
+    "century": 4,
+    "groups": [
+      "sirio"
+    ],
+    "bio": "Venerado como «el Sabio Persa», Afraates vivió en las comunidades cristianas de lengua siríaca del Imperio sasánida y ejerció probablemente como obispo y abad en Mesopotamia. Entre 337 y 345 compuso sus veintitrés Demostraciones acrósticas según el alfabeto siríaco, el testimonio doctrinal más antiguo conservado del cristianismo siríaco. Desde una teología puramente bíblica expuso la fe cimentada en Cristo Piedra verdadera, la ascesis de los «Hijos de la Alianza» y la oración inseparablemente unida al servicio a los pobres. Durante las persecuciones del rey Sapor II confortó con sus escritos a la Iglesia sufriente. Murió hacia 345.",
+    "ideas": [
+      "La oración auténtica no se separa de las obras de misericordia: socorrer al pobre y perdonar las ofensas es oración viva.",
+      "Teología semítica bíblica construida íntegramente sobre la Escritura y centrada en Cristo como cimiento del creyente.",
+      "Testimonio temprano de la espiritualidad ascética de los «Hijos e Hijas de la Alianza» en Siria y Persia.",
+      "Fortaleza cristiana ante el martirio durante las persecuciones del Imperio sasánida."
+    ],
+    "works": [
+      {
+        "title": "Veintitrés Demostraciones (Exposiciones)",
+        "original": "Tahwyata (Demonstrationes XXIII)",
+        "date": "337–345"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "La fe se compone de muchos elementos y por muchos modos llega a la perfección: es como un edificio levantado con muchas obras hasta la cima, cuyo cimiento entero es la Piedra verdadera, nuestro Señor Jesucristo.",
+        "work": "Demostraciones (Exposiciones)",
+        "ref": "Demostración 1 (Sobre la fe), 2",
+        "translation": "Traducción propia de Lux a partir del texto siríaco en dominio público"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Benedicto XVI, audiencia general sobre Afraates el Sabio Persa (21-XI-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071121.html"
+      },
+      {
+        "label": "Wikipedia, «Afraates»",
+        "url": "https://es.wikipedia.org/wiki/Afraates"
+      }
+    ]
+  },
+  {
+    "id": "jacobo-de-sarug",
+    "name": "San Jacobo de Sarug",
+    "born": {
+      "date": "c. 451",
+      "place": "Curtam (junto al Éufrates, Siria)"
+    },
+    "died": {
+      "date": "29 de noviembre de 521",
+      "place": "Batnan (Sarug, Siria)"
+    },
+    "century": 6,
+    "groups": [
+      "sirio"
+    ],
+    "bio": "Nacido hacia 451 junto al Éufrates en una familia sacerdotal, Jacobo estudió en la escuela de Edesa inspirado por la poesía bíblica de san Efrén. Sirvió como visitador pastoral en Siria antes de ser consagrado obispo de Batnan en Sarug en 519. Llamado «la Flauta del Espíritu Santo», compuso más de setecientas homilías métricas (mēmrē) en verso siríaco para instruir al pueblo en la liturgia. Su poesía teológica cantó a María como nueva Arca de la Alianza y la acción del Espíritu Santo en la Eucaristía, buscando siempre la paz eclesial. Murió el 29 de noviembre de 521.",
+    "ideas": [
+      "Exégesis poética y tipológica en verso siríaco que canta los misterios de Cristo y la historia de la salvación.",
+      "Contemplación admirada de la Virgen María como Arca santificada del Verbo y nueva Eva.",
+      "Realismo pneumatológico de la Eucaristía: el Espíritu Santo desciende sobre el pan y el vino haciéndolos Cuerpo y Sangre.",
+      "Sencillez pastoral alejada de polémicas estériles para nutrir al pueblo fiel mediante la liturgia cantada."
+    ],
+    "works": [
+      {
+        "title": "Homilías métricas (Mēmrē)",
+        "original": "Mēmrē",
+        "date": "c. 480–521"
+      },
+      {
+        "title": "Cartas",
+        "original": "Epistulae",
+        "date": "c. 500–521"
+      },
+      {
+        "title": "Liturgia y prosas homiléticas",
+        "original": "Turgamē / Anaphora",
+        "date": "c. 500–521"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Wikipedia, «Jacobo de Sarug»",
+        "url": "https://es.wikipedia.org/wiki/Jacobo_de_Sarug"
+      }
+    ]
+  },
+  {
+    "id": "isaac-de-ninive",
+    "name": "San Isaac de Nínive",
+    "fullName": "Isaac el Sirio",
+    "born": {
+      "date": "c. 613–640",
+      "place": "Beth Qatraye (Catar / golfo Pérsico)"
+    },
+    "died": {
+      "date": "c. 700",
+      "place": "Monasterio de Rabban Shabur (Juzestán)"
+    },
+    "century": 7,
+    "groups": [
+      "sirio"
+    ],
+    "bio": "Nacido en Beth Qatraye junto al golfo Pérsico, Isaac abrazó la vida monástica y fue consagrado obispo de Nínive hacia 676 en Beth Abhe. Tras cinco meses dejó el cargo para retirarse como eremita a las montañas de Juzestán, donde perdió la vista dictando sus escritos espirituales. Sus Homilías ascéticas, traducidas pronto al griego y al latín, enseñaron la humildad infantil, el don de las lágrimas y el «corazón misericordioso» que arde por toda la creación. En noviembre de 2024 el papa Francisco anunció su inscripción en el Martirologio Romano. Murió hacia el año 700.",
+    "ideas": [
+      "El «corazón misericordioso» que arde de compasión y ora con lágrimas por toda la humanidad y toda la creación.",
+      "El don de las lágrimas como frontera espiritual entre las pasiones corporales y la pureza del corazón.",
+      "La humildad radical y la sencillez infantil ante Dios como camino seguro de la oración verdadera.",
+      "Primacía infinita de la misericordia divina que supera todo cálculo meramente humano."
+    ],
+    "works": [
+      {
+        "title": "Homilías ascéticas (Primera y Segunda colección)",
+        "original": "Mēmrē d-'al dubārā",
+        "date": "c. 680–700"
+      }
+    ],
+    "quotes": [],
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «Isaac of Nineveh»",
+        "url": "https://www.newadvent.org/cathen/08176a.htm"
+      }
+    ]
+  }
+]

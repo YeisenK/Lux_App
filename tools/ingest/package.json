@@ -17,6 +17,9 @@
     "prayers": "tsx src/cli.ts prayers",
     "saints": "tsx src/cli.ts saints",
     "formation": "tsx src/cli.ts formation",
+    "history": "tsx src/cli.ts history",
+    "fathers": "tsx src/cli.ts fathers",
+    "shrines": "tsx src/cli.ts shrines",
     "hours": "tsx src/cli.ts hours",
     "versification": "tsx src/cli.ts versification",
     "validate-content": "tsx src/cli.ts validate-content"

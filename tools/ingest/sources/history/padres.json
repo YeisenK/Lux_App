@@ -1,0 +1,589 @@
+[
+  {
+    "id": "pacomio-monacato-cenobitico",
+    "era": "padres",
+    "year": 323,
+    "approx": true,
+    "title": "San Pacomio funda el monacato cenobítico en Egipto",
+    "summary": "En Tabennisi, junto al Nilo, san Pacomio organiza la primera comunidad monástica bajo una regla escrita común, combinando oración litúrgica, lectura de la Escritura y trabajo manual. Este modelo cenobítico ofrece un camino estable de vida fraterna que pronto se multiplica en grandes monasterios de hombres y mujeres.",
+    "tags": ["monacato", "ordenes", "santos"],
+    "countries": ["eg"],
+    "links": [
+      { "kind": "history", "ref": "antonio-abad-desierto" }
+    ],
+    "sources": [
+      { "label": "Regla de san Pacomio y Vida griega de Pacomio" },
+      { "label": "Enciclopedia Católica: St. Pachomius", "url": "https://www.newadvent.org/cathen/11381a.htm" }
+    ]
+  },
+  {
+    "id": "basilicas-constantinianas-roma",
+    "era": "padres",
+    "year": 324,
+    "approx": true,
+    "title": "Construcción de las primeras grandes basílicas de Roma",
+    "summary": "Con el respaldo imperial de Constantino tras la paz religiosa, la Iglesia de Roma edifica amplias basílicas para la liturgia pública, entre ellas San Juan de Letrán como catedral del obispo de Roma y San Pedro sobre la memoria apostólica del Vaticano. La arquitectura cristiana adopta el espacio basilical para acoger asambleas eucarísticas numerosas.",
+    "tags": ["liturgia", "papado", "cultura"],
+    "countries": ["it", "va"],
+    "links": [
+      { "kind": "history", "ref": "edicto-de-milan" },
+      { "kind": "saint", "ref": "silvestre-i" },
+      { "kind": "shrine", "ref": "basilica-san-juan-letran" },
+      { "kind": "shrine", "ref": "basilica-san-pedro-vaticano" }
+    ],
+    "sources": [
+      { "label": "Liber Pontificalis, Vida de Silvestre I" },
+      { "label": "Enciclopedia Católica: St. John Lateran", "url": "https://www.newadvent.org/cathen/09014b.htm" }
+    ]
+  },
+  {
+    "id": "concilio-de-nicea-i",
+    "era": "padres",
+    "year": 325,
+    "date": "05-20",
+    "title": "Primer Concilio Ecuménico de Nicea",
+    "summary": "Convocado en Bitinia con la presencia de obispos de todo el orbe cristiano y legados del papa san Silvestre I, el primer concilio ecuménico rechaza la enseñanza de Arrio, que negaba la divinidad plena de Cristo. El sínodo proclama el Símbolo niceno confesando que el Hijo es consustancial al Padre y fija criterios comunes para celebrar la Pascua.",
+    "tags": ["concilio", "teologia", "patristica"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "council", "ref": "nicea-i" },
+      { "kind": "saint", "ref": "silvestre-i" },
+      { "kind": "saint", "ref": "atanasio-de-alejandria" },
+      { "kind": "history", "ref": "in-unitate-fidei-y-magnifica-humanitas" }
+    ],
+    "sources": [
+      { "label": "Concilio de Nicea I (325), Símbolo y cánones" },
+      { "label": "Enciclopedia Católica: First Council of Nicaea", "url": "https://www.newadvent.org/cathen/11044a.htm" }
+    ]
+  },
+  {
+    "id": "peregrinacion-tierra-santa-elena",
+    "era": "padres",
+    "year": 326,
+    "approx": true,
+    "title": "Peregrinación de santa Elena y basílicas de Tierra Santa",
+    "summary": "La emperatriz santa Elena, madre de Constantino, peregrina a Palestina e impulsa la veneración de los lugares vinculados a la vida terrena de Jesús. Se erigen la basílica del Santo Sepulcro en Jerusalén y la de la Natividad en Belén, consolidando el movimiento de peregrinaciones cristianas hacia Tierra Santa.",
+    "tags": ["cultura", "liturgia", "santos"],
+    "countries": ["il", "ps"],
+    "links": [
+      { "kind": "history", "ref": "basilicas-constantinianas-roma" },
+      { "kind": "shrine", "ref": "basilica-santo-sepulcro-jerusalen" },
+      { "kind": "shrine", "ref": "basilica-natividad-belen" }
+    ],
+    "sources": [
+      { "label": "Eusebio de Cesarea, Vida de Constantino III" },
+      { "label": "Enciclopedia Católica: St. Helena", "url": "https://www.newadvent.org/cathen/07202b.htm" }
+    ]
+  },
+  {
+    "id": "atanasio-defensor-de-nicea",
+    "era": "padres",
+    "year": 328,
+    "yearEnd": 373,
+    "title": "San Atanasio de Alejandría y la defensa de la fe nicena",
+    "summary": "Elegido obispo de Alejandría en 328, san Atanasio sostiene durante cuarenta y cinco años la confesión nicena frente a las presiones arrianas e imperiales, padeciendo cinco destierros. En su Carta Pascual número treinta y nueve del año 367 recoge por primera vez la lista exacta de los veintisiete libros del Nuevo Testamento.",
+    "tags": ["patristica", "teologia", "escritura", "santos"],
+    "countries": ["eg"],
+    "links": [
+      { "kind": "saint", "ref": "atanasio-de-alejandria" },
+      { "kind": "father", "ref": "atanasio-de-alejandria" },
+      { "kind": "council", "ref": "nicea-i" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Atanasio (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070620.html" },
+      { "label": "Enciclopedia Católica: St. Athanasius", "url": "https://www.newadvent.org/cathen/02035a.htm" }
+    ]
+  },
+  {
+    "id": "antonio-abad-desierto",
+    "era": "padres",
+    "year": 330,
+    "approx": true,
+    "title": "San Antonio Abad y los Padres del desierto egipcio",
+    "summary": "Retirado desde joven a la soledad del desierto de Egipto, san Antonio Abad atrae numerosos discípulos que buscan la oración continua, el combate espiritual y la caridad radical tras el fin de las persecuciones. La biografía que le dedicó san Atanasio difundió el ideal monástico por todo el mundo mediterráneo.",
+    "tags": ["monacato", "santos", "patristica"],
+    "countries": ["eg"],
+    "links": [
+      { "kind": "saint", "ref": "antonio-abad" },
+      { "kind": "saint", "ref": "atanasio-de-alejandria" },
+      { "kind": "history", "ref": "pacomio-monacato-cenobitico" }
+    ],
+    "sources": [
+      { "label": "San Atanasio de Alejandría, Vida de Antonio" },
+      { "label": "Enciclopedia Católica: St. Anthony", "url": "https://www.newadvent.org/cathen/01553d.htm" }
+    ]
+  },
+  {
+    "id": "eusebio-de-cesarea-historia",
+    "era": "padres",
+    "year": 325,
+    "approx": true,
+    "title": "Eusebio de Cesarea redacta la Historia Eclesiástica",
+    "summary": "El obispo Eusebio de Cesarea compila en diez libros la primera gran historia sistemática de la Iglesia desde los apóstoles hasta el triunfo de Constantino. Gracias a los documentos y extractos de autores antiguos que conservó, conocemos testimonios indispensables de los tres primeros siglos cristianos.",
+    "tags": ["cultura", "patristica"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "history", "ref": "concilio-de-nicea-i" }
+    ],
+    "sources": [
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica" },
+      { "label": "Enciclopedia Católica: Eusebius of Caesarea", "url": "https://www.newadvent.org/cathen/05617b.htm" }
+    ]
+  },
+  {
+    "id": "cirilo-de-jerusalen-catequesis",
+    "era": "padres",
+    "year": 350,
+    "approx": true,
+    "title": "Catequesis bautismales de san Cirilo de Jerusalén",
+    "summary": "En la basílica del Santo Sepulcro, san Cirilo instruye a los candidatos al bautismo durante la Cuaresma y explica luego los sacramentos de la iniciación en las célebres catequesis mistagógicas. Su enseñanza articula con claridad el Credo, el bautismo, la crismación y la Eucaristía como entrega real del Cuerpo y Sangre de Cristo.",
+    "tags": ["liturgia", "patristica", "teologia"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "saint", "ref": "cirilo-de-jerusalen" },
+      { "kind": "father", "ref": "cirilo-de-jerusalen" }
+    ],
+    "sources": [
+      { "label": "San Cirilo de Jerusalén, Catequesis bautismales y mistagógicas" },
+      { "label": "Benedicto XVI, Audiencia sobre san Cirilo de Jerusalén (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070627.html" }
+    ]
+  },
+  {
+    "id": "hilario-de-poitiers-occidente",
+    "era": "padres",
+    "year": 356,
+    "yearEnd": 367,
+    "title": "San Hilario de Poitiers sostiene la ortodoxia nicena en Occidente",
+    "summary": "Exiliado en Frigia por el emperador arriano Constancio II, el obispo galo san Hilario profundiza en la teología griega y redacta su tratado De Trinitate. De regreso en la Galia logra unir a los obispos occidentales en torno a la fe nicena y fomenta la vida monástica junto a san Martín.",
+    "tags": ["patristica", "teologia", "santos"],
+    "countries": ["fr", "tr"],
+    "links": [
+      { "kind": "saint", "ref": "hilario-de-poitiers" },
+      { "kind": "father", "ref": "hilario-de-poitiers" },
+      { "kind": "saint", "ref": "eusebio-de-vercelli" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Hilario de Poitiers (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071010.html" }
+    ]
+  },
+  {
+    "id": "efren-de-nisibis-siria",
+    "era": "padres",
+    "year": 363,
+    "yearEnd": 373,
+    "title": "San Efrén de Nísibis y la teología poética siriaca",
+    "summary": "Diácono y maestro en Nísibis y después en Edesa, san Efrén canta los misterios de la Encarnación, la Virgen María y la Eucaristía en himnos de profunda belleza teológica escritos en siríaco. Su predicación cantada defendió la fe popular frente al arrianismo y dio a la tradición oriental siriaca a uno de sus mayores doctores.",
+    "tags": ["patristica", "liturgia", "teologia", "santos"],
+    "countries": ["tr", "sy"],
+    "links": [
+      { "kind": "saint", "ref": "efren-de-nisibis" },
+      { "kind": "father", "ref": "efren-de-nisibis" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Efrén (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071128.html" }
+    ]
+  },
+  {
+    "id": "basilio-y-padres-capadocios",
+    "era": "padres",
+    "year": 370,
+    "yearEnd": 394,
+    "title": "San Basilio Magno y los Padres Capadocios",
+    "summary": "San Basilio de Cesarea, su hermano san Gregorio de Nisa y su amigo san Gregorio Nacianceno distinguen con rigor entre la única esencia divina y las tres hipóstasis o personas de la Trinidad. Basilio redacta además reglas monásticas influyentes en todo el Oriente cristiano y crea en Cesarea una ciudad hospitalaria para pobres y enfermos.",
+    "tags": ["patristica", "teologia", "monacato", "doctrina-social"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "saint", "ref": "basilio-magno" },
+      { "kind": "father", "ref": "basilio-magno" },
+      { "kind": "saint", "ref": "gregorio-nacianceno" },
+      { "kind": "father", "ref": "gregorio-nacianceno" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Basilio (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070704.html" }
+    ]
+  },
+  {
+    "id": "martin-de-tours-monacato-galia",
+    "era": "padres",
+    "year": 371,
+    "yearEnd": 397,
+    "title": "San Martín de Tours y la evangelización rural de la Galia",
+    "summary": "Antiguo soldado convertido en monje bajo la guía de san Hilario, san Martín funda en Ligugé y Marmoutier las primeras comunidades monásticas de la Galia antes de ser elegido obispo de Tours. Recorre incansablemente las aldeas rurales anunciando el Evangelio, socorriendo a los pobres e intercediendo por la clemencia ante los príncipes.",
+    "tags": ["mision", "monacato", "santos"],
+    "countries": ["fr", "hu"],
+    "links": [
+      { "kind": "saint", "ref": "martin-de-tours" },
+      { "kind": "saint", "ref": "hilario-de-poitiers" }
+    ],
+    "sources": [
+      { "label": "Sulpicio Severo, Vida de san Martín" },
+      { "label": "Enciclopedia Católica: St. Martin of Tours", "url": "https://www.newadvent.org/cathen/09732b.htm" }
+    ]
+  },
+  {
+    "id": "ambrosio-de-milan",
+    "era": "padres",
+    "year": 374,
+    "yearEnd": 397,
+    "title": "Episcopado de san Ambrosio en Milán",
+    "summary": "Aclamado obispo de Milán siendo aún catecúmeno, san Ambrosio se convierte en gran predicador bíblico, compositor de himnos litúrgicos y defensor firme de la libertad moral de la Iglesia ante el poder imperial. Su elocuencia y su caridad pastoral abren el camino a la conversión de san Agustín.",
+    "tags": ["patristica", "liturgia", "iglesia-estado", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "ambrosio-de-milan" },
+      { "kind": "father", "ref": "ambrosio-de-milan" },
+      { "kind": "history", "ref": "conversion-de-agustin" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Ambrosio (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071024.html" }
+    ]
+  },
+  {
+    "id": "damaso-i-y-liturgia-latina",
+    "era": "padres",
+    "year": 374,
+    "yearEnd": 384,
+    "title": "El papa san Dámaso I impulsa el latín litúrgico y los mártires",
+    "summary": "Durante su pontificado, san Dámaso I promueve la transición gradual de la liturgia romana del griego al latín para facilitar la participación del pueblo. También embellece las tumbas de los mártires con inscripciones en verso y encarga a san Jerónimo la revisión de las versiones latinas de la Escritura.",
+    "tags": ["papado", "liturgia", "escritura"],
+    "countries": ["it", "es"],
+    "links": [
+      { "kind": "saint", "ref": "damaso-i" },
+      { "kind": "saint", "ref": "jeronimo-de-estridon" },
+      { "kind": "history", "ref": "jeronimo-y-la-vulgata" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Pope St. Damasus I", "url": "https://www.newadvent.org/cathen/04613a.htm" }
+    ]
+  },
+  {
+    "id": "tesalonica-edicto-cunctos-populos",
+    "era": "padres",
+    "year": 380,
+    "date": "02-27",
+    "title": "Edicto de Tesalónica y cristianismo niceno como fe oficial",
+    "summary": "El 27 de febrero de 380, los emperadores Teodosio I, Graciano y Valentiniano II promulgan el edicto Cunctos populos, que reconoce la fe trinitaria confesada por los obispos de Roma y Alejandría como religión oficial del Imperio. La medida consolida la posición pública del cristianismo niceno, aunque inaugura también complejas tensiones entre poder político y libertad religiosa.",
+    "tags": ["iglesia-estado", "teologia"],
+    "countries": ["gr", "it"],
+    "links": [
+      { "kind": "history", "ref": "edicto-de-milan" },
+      { "kind": "history", "ref": "concilio-de-constantinopla-i" }
+    ],
+    "sources": [
+      { "label": "Código Teodosiano XVI, 1, 2" },
+      { "label": "Enciclopedia Católica: Theodosius I", "url": "https://www.newadvent.org/cathen/14577d.htm" }
+    ]
+  },
+  {
+    "id": "concilio-de-constantinopla-i",
+    "era": "padres",
+    "year": 381,
+    "title": "Primer Concilio Ecuménico de Constantinopla",
+    "summary": "Convocado por Teodosio I y presidido sucesivamente por san Melecio, san Gregorio Nacianceno y Nectario, el segundo concilio ecuménico condena el apolinarismo y a quienes negaban la divinidad del Espíritu Santo. Amplía y completa el Símbolo de Nicea en el Credo niceno-constantinopolitano que la Iglesia proclama en la liturgia.",
+    "tags": ["concilio", "teologia", "liturgia"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "council", "ref": "constantinopla-i" },
+      { "kind": "saint", "ref": "gregorio-nacianceno" },
+      { "kind": "saint", "ref": "damaso-i" }
+    ],
+    "sources": [
+      { "label": "Concilio de Constantinopla I (381), Símbolo y cánones" },
+      { "label": "Catecismo de la Iglesia Católica, nn. 195-196", "url": "https://www.vatican.va/archive/catechism_sp/p1s2_sp.html" }
+    ]
+  },
+  {
+    "id": "jeronimo-y-la-vulgata",
+    "era": "padres",
+    "year": 382,
+    "yearEnd": 405,
+    "title": "San Jerónimo traduce la Biblia latina (Vulgata)",
+    "summary": "Por encargo del papa san Dámaso I, san Jerónimo revisa los Evangelios en latín y luego se establece en Belén para traducir directamente del hebreo y del griego casi toda la Sagrada Escritura. Su versión, conocida como Vulgata, se convirtió durante siglos en el texto bíblico de referencia de la cristiandad occidental.",
+    "tags": ["escritura", "patristica", "cultura", "santos"],
+    "countries": ["it", "ps", "hr"],
+    "links": [
+      { "kind": "saint", "ref": "jeronimo-de-estridon" },
+      { "kind": "father", "ref": "jeronimo-de-estridon" },
+      { "kind": "church-doc", "ref": "spiritus-paraclitus" }
+    ],
+    "sources": [
+      { "label": "Benedicto XV, Encíclica Spiritus Paraclitus (1920)", "url": "https://www.vatican.va/content/benedict-xv/es/encyclicals/documents/hf_ben-xv_enc_15091920_spiritus-paraclitus.html" },
+      { "label": "Benedicto XVI, Audiencia sobre san Jerónimo (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071107.html" }
+    ]
+  },
+  {
+    "id": "conversion-de-agustin",
+    "era": "padres",
+    "year": 386,
+    "yearEnd": 387,
+    "title": "Conversión y bautismo de san Agustín de Hipona",
+    "summary": "Tras años de búsqueda filosófica y de oración perseverante de su madre santa Mónica, el retórico Agustín de Tagaste abraza la fe católica en Milán en 386 al leer las cartas de san Pablo. Recibe el bautismo de manos de san Ambrosio en la Pascua de 387 y narra aquel itinerario espiritual en sus célebres Confesiones.",
+    "tags": ["patristica", "santos", "teologia", "cultura"],
+    "countries": ["it", "dz"],
+    "links": [
+      { "kind": "saint", "ref": "agustin-de-hipona" },
+      { "kind": "father", "ref": "agustin-de-hipona" },
+      { "kind": "saint", "ref": "monica-de-hipona" },
+      { "kind": "work", "ref": "doc.confesiones-agustin" },
+      { "kind": "bible", "ref": "Rm 13,13-14", "label": "Lectura de la conversión" }
+    ],
+    "sources": [
+      { "label": "San Agustín, Confesiones VIII-IX" },
+      { "label": "Benedicto XVI, Audiencia sobre san Agustín (2008)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080109.html" }
+    ]
+  },
+  {
+    "id": "sinodos-africanos-canon-biblico",
+    "era": "padres",
+    "year": 393,
+    "yearEnd": 419,
+    "title": "Sínodos de Hipona y Cartago sobre el canon bíblico",
+    "summary": "Los concilios norteafricanos de Hipona en 393 y de Cartago en 397 y 419, con participación destacada de san Agustín y en comunión con la sede de Roma, fijan la lista completa de libros del Antiguo y del Nuevo Testamento. Este catálogo coincide íntegramente con el canon de setenta y tres libros confirmado después en Florencia y Trento.",
+    "tags": ["escritura", "concilio", "patristica"],
+    "countries": ["dz", "tn"],
+    "links": [
+      { "kind": "saint", "ref": "agustin-de-hipona" },
+      { "kind": "council", "ref": "trento" }
+    ],
+    "sources": [
+      { "label": "Concilio de Hipona (393), canon 36; Concilio de Cartago III (397), canon 47" },
+      { "label": "Enciclopedia Católica: Canon of the Old Testament", "url": "https://www.newadvent.org/cathen/03267a.htm" }
+    ]
+  },
+  {
+    "id": "juan-crisostomo-constantinopla",
+    "era": "padres",
+    "year": 398,
+    "yearEnd": 407,
+    "title": "San Juan Crisóstomo, arzobispo de Constantinopla",
+    "summary": "Célebre por su elocuencia bíblica en Antioquía, san Juan Crisóstomo es llamado a la sede de Constantinopla, donde promueve la reforma del clero, la solidaridad con los indigentes y la sobriedad en la corte. Su rectitud pastoral le valió la hostilidad política y dos destierros, muriendo en el camino del exilio en el año 407.",
+    "tags": ["patristica", "doctrina-social", "santos"],
+    "countries": ["tr", "sy"],
+    "links": [
+      { "kind": "saint", "ref": "juan-crisostomo" },
+      { "kind": "father", "ref": "juan-crisostomo" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Juan Crisóstomo (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070919.html" }
+    ]
+  },
+  {
+    "id": "agustin-ciudad-de-dios-y-gracia",
+    "era": "padres",
+    "year": 413,
+    "yearEnd": 426,
+    "title": "La ciudad de Dios y la doctrina de la gracia en san Agustín",
+    "summary": "Ante el impacto causado por el saqueo de Roma en 410, san Agustín escribe La ciudad de Dios para mostrar que la historia humana se debate entre el amor a Dios y el amor propio. En esos mismos años defiende frente a Pelagio la necesidad absoluta de la gracia de Cristo para la salvación.",
+    "tags": ["teologia", "patristica", "cultura"],
+    "countries": ["dz", "it"],
+    "links": [
+      { "kind": "saint", "ref": "agustin-de-hipona" },
+      { "kind": "father", "ref": "agustin-de-hipona" },
+      { "kind": "work", "ref": "doc.ciudad-de-dios" }
+    ],
+    "sources": [
+      { "label": "San Agustín, La ciudad de Dios" },
+      { "label": "Benedicto XVI, Audiencia sobre san Agustín (2008)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080220.html" }
+    ]
+  },
+  {
+    "id": "concilio-de-efeso",
+    "era": "padres",
+    "year": 431,
+    "date": "06-22",
+    "title": "Concilio de Éfeso y proclamación de María como Madre de Dios",
+    "summary": "Reunido en Éfeso a partir del 22 de junio de 431 con el apoyo de san Cirilo de Alejandría y los legados del papa Celestino I, el tercer concilio ecuménico rechaza las tesis de Nestorio. El sínodo confiesa la unidad personal de Cristo y proclama solemnemente a la Virgen María Theotokos, verdadera Madre de Dios.",
+    "tags": ["concilio", "mariano", "teologia"],
+    "countries": ["tr", "eg"],
+    "links": [
+      { "kind": "council", "ref": "efeso" },
+      { "kind": "saint", "ref": "cirilo-de-alejandria" },
+      { "kind": "father", "ref": "cirilo-de-alejandria" },
+      { "kind": "saint", "ref": "santa-maria-madre-de-dios" }
+    ],
+    "sources": [
+      { "label": "Concilio de Éfeso (431), Actas y cartas de san Cirilo" },
+      { "label": "Catecismo de la Iglesia Católica, n. 466", "url": "https://www.vatican.va/archive/catechism_sp/p122a3p1_sp.html" }
+    ]
+  },
+  {
+    "id": "patricio-evangelizador-de-irlanda",
+    "era": "padres",
+    "year": 432,
+    "yearEnd": 461,
+    "approx": true,
+    "title": "Misión de san Patricio en Irlanda",
+    "summary": "Tras haber padecido cautiverio en su juventud en Irlanda, san Patricio regresa como obispo misionero y anuncia el Evangelio por toda la isla más allá de los límites del Imperio romano. Su predicación da origen a una Iglesia irlandesa profundamente ligada a grandes abadías que más tarde reevangelizarían amplias regiones de Europa.",
+    "tags": ["mision", "monacato", "santos"],
+    "countries": ["ie", "gb"],
+    "links": [
+      { "kind": "saint", "ref": "patricio-de-irlanda" },
+      { "kind": "history", "ref": "columbano-mision-europea" }
+    ],
+    "sources": [
+      { "label": "San Patricio, Confessio" },
+      { "label": "Enciclopedia Católica: St. Patrick", "url": "https://www.newadvent.org/cathen/11554a.htm" }
+    ]
+  },
+  {
+    "id": "basilica-santa-maria-la-mayor",
+    "era": "padres",
+    "year": 432,
+    "yearEnd": 440,
+    "title": "Dedicación de Santa María la Mayor en Roma",
+    "summary": "Inmediatamente después del Concilio de Éfeso, el papa Sixto III edifica y dedica en el monte Esquilino la basílica de Santa María la Mayor, decorada con un gran ciclo de mosaicos cristológicos y marianos. Es el primer santuario mariano de gran escala en Occidente y una de las cuatro basílicas mayores romanas.",
+    "tags": ["mariano", "liturgia", "cultura"],
+    "countries": ["it", "va"],
+    "links": [
+      { "kind": "saint", "ref": "dedicacion-santa-maria-la-mayor" },
+      { "kind": "council", "ref": "efeso" },
+      { "kind": "shrine", "ref": "basilica-santa-maria-mayor" }
+    ],
+    "sources": [
+      { "label": "Liber Pontificalis, Vida de Sixto III" },
+      { "label": "Wikipedia: Basílica de Santa María la Mayor", "url": "https://es.wikipedia.org/wiki/Basílica_de_Santa_María_la_Mayor" }
+    ]
+  },
+  {
+    "id": "concilio-de-calcedonia-y-leon-magno",
+    "era": "padres",
+    "year": 451,
+    "date": "10-08",
+    "title": "Concilio de Calcedonia y el Tomo de san León Magno",
+    "summary": "El cuarto concilio ecuménico inicia sus sesiones en Calcedonia el 8 de octubre de 451 y recibe con aclamación el Tomo a Flaviano enviado por el papa san León Magno. Frente al monofisismo, la definición dogmática confiesa a un solo Cristo en dos naturalezas, divina y humana, sin confusión, sin cambio, sin división y sin separación.",
+    "tags": ["concilio", "teologia", "papado", "patristica"],
+    "countries": ["tr", "it"],
+    "links": [
+      { "kind": "council", "ref": "calcedonia" },
+      { "kind": "saint", "ref": "leon-magno" },
+      { "kind": "father", "ref": "leon-magno" }
+    ],
+    "sources": [
+      { "label": "Concilio de Calcedonia (451), Definición de fe" },
+      { "label": "Catecismo de la Iglesia Católica, n. 467", "url": "https://www.vatican.va/archive/catechism_sp/p122a3p1_sp.html" }
+    ]
+  },
+  {
+    "id": "leon-magno-encuentro-con-atila",
+    "era": "padres",
+    "year": 452,
+    "title": "San León Magno ante Atila y el primado romano",
+    "summary": "Cuando los hunos invaden el norte de Italia en 452, el papa san León I encabeza una embajada imperial ante Atila junto al río Mincio y logra evitar el avance sobre Roma. Su pontificado consolidó la conciencia del primado del obispo de Roma y dejó sermones y cartas de enorme influjo doctrinal y litúrgico.",
+    "tags": ["papado", "iglesia-estado", "patristica"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "leon-magno" },
+      { "kind": "father", "ref": "leon-magno" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san León Magno (2008)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080305.html" }
+    ]
+  },
+  {
+    "id": "bautismo-de-clodoveo",
+    "era": "padres",
+    "year": 496,
+    "approx": true,
+    "title": "Bautismo de Clodoveo, rey de los francos, en Reims",
+    "summary": "Acompañado por la fe perseverante de su esposa santa Clotilde, el rey franco Clodoveo recibe el bautismo en la fe católica de manos del obispo san Remigio en Reims. Al abrazar el cristianismo niceno en lugar del arrianismo de otros pueblos germánicos, sella una alianza duradera entre la monarquía franca y la Iglesia católica.",
+    "tags": ["mision", "iglesia-estado", "cultura"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "history", "ref": "tercer-concilio-de-toledo" }
+    ],
+    "sources": [
+      { "label": "San Gregorio de Tours, Historia de los francos II, 30-31" },
+      { "label": "Enciclopedia Católica: Clovis", "url": "https://www.newadvent.org/cathen/04070a.htm" }
+    ]
+  },
+  {
+    "id": "benito-de-nursia-y-regla",
+    "era": "padres",
+    "year": 529,
+    "approx": true,
+    "title": "San Benito de Nursia funda Montecassino y redacta su Regla",
+    "summary": "Tras años de vida eremítica en Subiaco, san Benito establece la abadía de Montecassino y compone la Regla que equilibra la oración litúrgica del Oficio divino, la lectura orante y el trabajo manual. Con el tiempo, el monacato benedictino se convierte en columna espiritual, educativa y agrícola de la Europa medieval.",
+    "tags": ["monacato", "ordenes", "cultura", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "benito-de-nursia" },
+      { "kind": "saint", "ref": "escolastica" }
+    ],
+    "sources": [
+      { "label": "San Gregorio Magno, Diálogos II; Regla de san Benito" },
+      { "label": "Benedicto XVI, Audiencia sobre san Benito (2008)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080409.html" }
+    ]
+  },
+  {
+    "id": "concilio-de-constantinopla-ii",
+    "era": "padres",
+    "year": 553,
+    "date": "05-05",
+    "title": "Segundo Concilio Ecuménico de Constantinopla",
+    "summary": "El quinto concilio ecuménico se reúne en Constantinopla el 5 de mayo de 553 bajo el emperador Justiniano y termina siendo ratificado por el papa Vigilio. Reafirma las definiciones de Nicea, Constantinopla, Éfeso y Calcedonia, condena los llamados Tres Capítulos e interpreta Calcedonia en plena armonía con san Cirilo de Alejandría.",
+    "tags": ["concilio", "teologia"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "council", "ref": "constantinopla-ii" },
+      { "kind": "council", "ref": "calcedonia" }
+    ],
+    "sources": [
+      { "label": "Concilio de Constantinopla II (553), Cánones" },
+      { "label": "Enciclopedia Católica: Second Council of Constantinople", "url": "https://www.newadvent.org/cathen/04308b.htm" }
+    ]
+  },
+  {
+    "id": "tercer-concilio-de-toledo",
+    "era": "padres",
+    "year": 589,
+    "date": "05-08",
+    "title": "Tercer Concilio de Toledo y conversión del reino visigodo",
+    "summary": "El 8 de mayo de 589, en el Tercer Concilio de Toledo convocado por el rey Recaredo y animado por san Leandro de Sevilla, la monarquía y el pueblo visigodos abandonan el arrianismo y profesan solemnemente la fe católica. Este acontecimiento consolida la unidad espiritual y jurídica de Hispania alrededor de los concilios toledanos.",
+    "tags": ["concilio", "iglesia-estado", "mision"],
+    "countries": ["es"],
+    "links": [
+      { "kind": "saint", "ref": "isidoro-de-sevilla" },
+      { "kind": "history", "ref": "isidoro-de-sevilla-cultura" }
+    ],
+    "sources": [
+      { "label": "Actas del Tercer Concilio de Toledo (589)" },
+      { "label": "Enciclopedia Católica: Toledo", "url": "https://www.newadvent.org/cathen/14755a.htm" }
+    ]
+  },
+  {
+    "id": "gregorio-magno-pontificado",
+    "era": "padres",
+    "year": 590,
+    "yearEnd": 604,
+    "title": "Pontificado de san Gregorio Magno",
+    "summary": "Primer monje elegido obispo de Roma, san Gregorio Magno se llama a sí mismo «siervo de los siervos de Dios» mientras organiza el socorro social en Italia, negocia la paz con los lombardos y ordena la liturgia romana. Su Regla pastoral y sus comentarios bíblicos guiaron durante siglos la espiritualidad y el ministerio episcopal.",
+    "tags": ["papado", "patristica", "liturgia", "santos"],
+    "countries": ["it", "va"],
+    "links": [
+      { "kind": "saint", "ref": "gregorio-magno" },
+      { "kind": "father", "ref": "gregorio-magno" },
+      { "kind": "history", "ref": "mision-de-agustin-a-inglaterra" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Gregorio Magno (2008)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080528.html" }
+    ]
+  },
+  {
+    "id": "mision-de-agustin-a-inglaterra",
+    "era": "padres",
+    "year": 597,
+    "title": "San Agustín de Canterbury y la misión a los anglosajones",
+    "summary": "Enviado por el papa san Gregorio Magno con un grupo de monjes romanos, san Agustín desembarca en Kent en 597 y bautiza al rey Etelberto. Establece la sede arzobispal de Canterbury y adapta con sabiduría pastoral las costumbres locales a la fe cristiana, sentando las bases de la Iglesia en Inglaterra.",
+    "tags": ["mision", "monacato", "santos"],
+    "countries": ["gb", "it"],
+    "links": [
+      { "kind": "saint", "ref": "agustin-de-cantorbery" },
+      { "kind": "saint", "ref": "gregorio-magno" },
+      { "kind": "saint", "ref": "beda-el-venerable" }
+    ],
+    "sources": [
+      { "label": "San Beda el Venerable, Historia eclesiástica del pueblo inglés I, 23-33" },
+      { "label": "Enciclopedia Católica: St. Augustine of Canterbury", "url": "https://www.newadvent.org/cathen/02081a.htm" }
+    ]
+  }
+]

@@ -1,0 +1,738 @@
+[
+  {
+    "id": "bulas-alejandrinas-1493",
+    "era": "america",
+    "year": 1493,
+    "date": "05-04",
+    "title": "Bula Inter caetera y encargo misional en América",
+    "summary": "El 4 de mayo de 1493 el papa Alejandro VI expide la bula Inter caetera tras el primer viaje de Cristóbal Colón, trazando una línea de demarcación en el Atlántico entre Castilla y Portugal. El documento encomienda a los monarcas la misión de enviar varones doctos y temerosos de Dios para instruir en la fe católica a los habitantes de las nuevas tierras, originando el régimen del Patronato regio.",
+    "tags": ["mision", "papado", "iglesia-estado", "america-latina"],
+    "countries": ["es", "pt", "do"],
+    "links": [
+      { "kind": "history", "ref": "primera-misa-la-isabela" },
+      { "kind": "history", "ref": "primeras-diocesis-americanas" }
+    ],
+    "sources": [
+      { "label": "Alejandro VI, Bula Inter caetera (4 de mayo de 1493)" },
+      { "label": "Wikipedia: Bulas alejandrinas", "url": "https://es.wikipedia.org/wiki/Bulas_Alejandrinas" }
+    ]
+  },
+  {
+    "id": "primera-misa-la-isabela",
+    "era": "america",
+    "year": 1494,
+    "date": "01-06",
+    "title": "Primera misa solemne en América en La Isabela",
+    "summary": "En la solemnidad de la Epifanía del 6 de enero de 1494, fray Bernardo Boyl y otros sacerdotes acompañantes celebran la primera misa solemne documentada en suelo americano en La Isabela, costa norte de la actual República Dominicana. Con aquella celebración eucarística da inicio la presencia sacramental y pastoral de la Iglesia en el continente americano.",
+    "tags": ["liturgia", "mision", "america-latina"],
+    "countries": ["do", "es"],
+    "links": [
+      { "kind": "history", "ref": "bulas-alejandrinas-1493" },
+      { "kind": "history", "ref": "primeras-diocesis-americanas" }
+    ],
+    "sources": [
+      { "label": "Fidel González Fernández, Historia de la evangelización de América" },
+      { "label": "Enciclopedia Católica: America", "url": "https://www.newadvent.org/cathen/01409c.htm" }
+    ]
+  },
+  {
+    "id": "primeras-diocesis-americanas",
+    "era": "america",
+    "year": 1511,
+    "date": "08-08",
+    "title": "Erección de las primeras diócesis americanas",
+    "summary": "El 8 de agosto de 1511 el papa Julio II promulga la bula Romanus Pontifex, mediante la cual erige las tres primeras sedes episcopales de América: Santo Domingo y Concepción de la Vega en La Española, y San Juan de Puerto Rico. Quedaron inicialmente como sufragáneas de la arquidiócesis de Sevilla y consolidaron la estructura jerárquica en las Antillas.",
+    "tags": ["mision", "papado", "america-latina"],
+    "countries": ["do", "pr", "es"],
+    "links": [
+      { "kind": "history", "ref": "sermon-antonio-de-montesinos" },
+      { "kind": "history", "ref": "arquidiocesis-americanas-1546" }
+    ],
+    "sources": [
+      { "label": "Julio II, Bula Romanus Pontifex (8 de agosto de 1511)" },
+      { "label": "Wikipedia: Arquidiócesis de Santo Domingo", "url": "https://es.wikipedia.org/wiki/Arquidiócesis_de_Santo_Domingo" }
+    ]
+  },
+  {
+    "id": "sermon-antonio-de-montesinos",
+    "era": "america",
+    "year": 1511,
+    "date": "12-21",
+    "title": "Sermón de Adviento de fray Antonio de Montesinos en defensa de los indígenas",
+    "summary": "El cuarto domingo de Adviento del 21 de diciembre de 1511 en Santo Domingo, el dominico fray Antonio de Montesinos pronuncia en nombre de su comunidad una valiente denuncia contra los abusos de las encomiendas. Al preguntar «¿Estos no son hombres? ¿No tienen ánimas racionales?», inicia la corriente teológica y jurídica en defensa de la dignidad indígena que dio lugar a las Leyes de Burgos.",
+    "tags": ["doctrina-social", "mision", "ordenes", "america-latina"],
+    "countries": ["do", "es"],
+    "links": [
+      { "kind": "history", "ref": "bula-sublimis-deus-1537" },
+      { "kind": "history", "ref": "bartolome-de-las-casas-leyes-nuevas" }
+    ],
+    "sources": [
+      { "label": "Bartolomé de las Casas, Historia de las Indias III, 4" },
+      { "label": "Wikipedia: Antonio de Montesinos", "url": "https://es.wikipedia.org/wiki/Antonio_de_Montesinos" }
+    ]
+  },
+  {
+    "id": "diocesis-carolense-tlaxcala-puebla",
+    "era": "america",
+    "year": 1519,
+    "date": "01-24",
+    "yearEnd": 1525,
+    "title": "Diócesis Carolense y traslado a Tlaxcala-Puebla",
+    "summary": "El 24 de enero de 1519 el papa León X erige la Diócesis Carolense mediante la bula Sacri Apostolatus Ministerio, primer obispado proyectado para las costas mexicanas bajo la guía del dominico fray Julián Garcés. Ante las dificultades de asentamiento en Yucatán, Clemente VII traslada la sede a Tlaxcala en octubre de 1525, pasándose luego a Puebla de los Ángeles en 1543.",
+    "tags": ["mision", "mexico"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "history", "ref": "juan-de-zumarraga-mexico" },
+      { "kind": "history", "ref": "nuestra-senora-de-ocotlan" }
+    ],
+    "sources": [
+      { "label": "León X, Bula Sacri Apostolatus Ministerio (24 de enero de 1519)" },
+      { "label": "Wikipedia: Arquidiócesis de Puebla de los Ángeles", "url": "https://es.wikipedia.org/wiki/Arquidiócesis_de_Puebla_de_los_Ángeles" }
+    ]
+  },
+  {
+    "id": "llegada-pedro-de-gante-1523",
+    "era": "america",
+    "year": 1523,
+    "yearEnd": 1572,
+    "title": "Llegada de fray Pedro de Gante y primeras escuelas indígenas en México",
+    "summary": "En agosto de 1523 desembarcan en Nueva España los tres primeros franciscanos flamencos, entre ellos el hermano lego fray Pedro de Gante, quien aprende la lengua náhuatl en Texcoco y se entrega medio siglo a la educación popular. En la Ciudad de México funda la escuela de San José de los Naturales, enseñando doctrina cristiana, lectura, música, oficios y artes plásticas a miles de jóvenes indígenas.",
+    "tags": ["mision", "cultura", "ordenes", "mexico"],
+    "countries": ["mx", "be"],
+    "links": [
+      { "kind": "history", "ref": "doce-franciscanos-mexico-1524" },
+      { "kind": "history", "ref": "colegio-santa-cruz-tlatelolco" }
+    ],
+    "sources": [
+      { "label": "Fray Pedro de Gante, Cartas al emperador Carlos V" },
+      { "label": "Wikipedia: Pedro de Gante", "url": "https://es.wikipedia.org/wiki/Pedro_de_Gante" }
+    ]
+  },
+  {
+    "id": "doce-franciscanos-mexico-1524",
+    "era": "america",
+    "year": 1524,
+    "date": "05-13",
+    "title": "Llegada de los Doce Franciscanos a Nueva España",
+    "summary": "El 13 de mayo de 1524 llegan a Veracruz los doce frailes menores observantes encabezados por fray Martín de Valencia con facultades pontificias otorgadas por Adriano VI y Clemente VII. Caminando descalzos hasta Tenochtitlan junto con fray Toribio de Benavente «Motolinía», inauguran la evangelización sistemática de Mesoamérica y establecen conventos en México, Texcoco, Tlaxcala y Huejotzingo.",
+    "tags": ["mision", "ordenes", "mexico"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "history", "ref": "llegada-pedro-de-gante-1523" },
+      { "kind": "history", "ref": "llegada-dominicos-y-agustinos-mexico" }
+    ],
+    "sources": [
+      { "label": "Fray Toribio de Benavente Motolinía, Historia de los indios de la Nueva España" },
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" }
+    ]
+  },
+  {
+    "id": "llegada-dominicos-y-agustinos-mexico",
+    "era": "america",
+    "year": 1526,
+    "yearEnd": 1533,
+    "title": "Llegada de dominicos y agustinos a Nueva España",
+    "summary": "A la primera misión franciscana se unen doce frailes de la Orden de Predicadores en 1526, que asumen amplias regiones de México central y Oaxaca, y siete frailes de San Agustín en 1533, destinados especialmente a Michoacán, Hidalgo y Guerrero. Las tres órdenes mendicantes despliegan una extensa red de templos, hospitales y doctrinas en lenguas indígenas.",
+    "tags": ["mision", "ordenes", "mexico"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "history", "ref": "doce-franciscanos-mexico-1524" },
+      { "kind": "history", "ref": "vasco-de-quiroga-michoacan" }
+    ],
+    "sources": [
+      { "label": "Robert Ricard, La conquista espiritual de México" },
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" }
+    ]
+  },
+  {
+    "id": "juan-de-zumarraga-mexico",
+    "era": "america",
+    "year": 1528,
+    "yearEnd": 1548,
+    "title": "Fray Juan de Zumárraga, primer obispo y arzobispo de México",
+    "summary": "El franciscano vasco fray Juan de Zumárraga llega a la Ciudad de México en 1528 como obispo electo y Protector de los Indios, enfrentándose con firmeza a los abusos de la Primera Audiencia. Consagrado obispo en 1533 y elevado a primer arzobispo de México poco antes de morir en 1548, impulsó escuelas, hospitales, la imprenta y la acogida de la devoción guadalupana.",
+    "tags": ["mision", "doctrina-social", "mexico", "mariano"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "history", "ref": "apariciones-guadalupe-1531" },
+      { "kind": "history", "ref": "primera-imprenta-america-mexico" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Juan de Zumárraga", "url": "https://www.newadvent.org/cathen/15767a.htm" }
+    ]
+  },
+  {
+    "id": "apariciones-guadalupe-1531",
+    "era": "america",
+    "year": 1531,
+    "date": "12-12",
+    "title": "Apariciones de Nuestra Señora de Guadalupe a san Juan Diego en el Tepeyac",
+    "summary": "Entre el 9 y el 12 de diciembre de 1531, la Virgen María se aparece en el cerro del Tepeyac al indígena chichimeca san Juan Diego Cuauhtlatoatzin y le pide solicitar al obispo fray Juan de Zumárraga la edificación de un templo. El 12 de diciembre, al desplegar su tilma llena de flores ante el obispo, queda impresa la imagen de Santa María de Guadalupe, corazón espiritual del catolicismo mexicano y latinoamericano.",
+    "tags": ["mariano", "mexico", "santos", "america-latina"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "saint", "ref": "juan-diego" },
+      { "kind": "shrine", "ref": "basilica-de-guadalupe" },
+      { "kind": "shrine", "ref": "capilla-del-cerrito" },
+      { "kind": "history", "ref": "publicacion-nican-mopohua-1649" },
+      { "kind": "history", "ref": "canonizacion-juan-diego-mexico-2002" }
+    ],
+    "sources": [
+      { "label": "Nican Mopohua (Luis Lasso de la Vega, Huei tlamahuiçoltica, 1649)" },
+      { "label": "San Juan Pablo II, Homilía de canonización de san Juan Diego (31 de julio de 2002)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html" }
+    ]
+  },
+  {
+    "id": "colegio-santa-cruz-tlatelolco",
+    "era": "america",
+    "year": 1536,
+    "date": "01-06",
+    "title": "Fundación del Colegio de Santa Cruz de Tlatelolco",
+    "summary": "El 6 de enero de 1536, por impulso de fray Juan de Zumárraga, los franciscanos y el virrey Antonio de Mendoza, se inaugura el Colegio Imperial de Santa Cruz en Santiago Tlatelolco. Destinado a la educación superior de hijos de nobles indígenas en latín, retórica, teología y medicina, formó a sabios trilingües que colaboraron con fray Bernardino de Sahagún.",
+    "tags": ["cultura", "mision", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "llegada-pedro-de-gante-1523" },
+      { "kind": "history", "ref": "sahagun-y-etnografia-nahuatl" }
+    ],
+    "sources": [
+      { "label": "Fray Bernardino de Sahagún, Historia general de las cosas de Nueva España" },
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" }
+    ]
+  },
+  {
+    "id": "bula-sublimis-deus-1537",
+    "era": "america",
+    "year": 1537,
+    "date": "06-02",
+    "title": "Bula Sublimis Deus sobre la libertad y dignidad de los indígenas",
+    "summary": "El 2 de junio de 1537, acogiendo las gestiones del obispo Julián Garcés de Tlaxcala y de los misioneros dominicos en México, el papa Paulo III promulga la bula Sublimis Deus. El documento declara de modo solemne que todos los pueblos indígenas son verdaderos hombres capaces de la fe cristiana y prohíbe privarlos de su libertad o de sus bienes. La sanción de excomunión para quienes lo hicieran se formuló en el breve Pastorale officium, del 29 de mayo, que acompañó a la bula.",
+    "tags": ["magisterio", "doctrina-social", "papado", "america-latina", "mexico"],
+    "countries": ["va", "mx", "pe"],
+    "links": [
+      { "kind": "history", "ref": "sermon-antonio-de-montesinos" },
+      { "kind": "history", "ref": "bartolome-de-las-casas-leyes-nuevas" }
+    ],
+    "sources": [
+      { "label": "Paulo III, Bula Sublimis Deus (2 de junio de 1537)" },
+      { "label": "Enciclopedia Católica: Slavery and Christianity", "url": "https://www.newadvent.org/cathen/14036a.htm" }
+    ]
+  },
+  {
+    "id": "vasco-de-quiroga-michoacan",
+    "era": "america",
+    "year": 1538,
+    "yearEnd": 1565,
+    "title": "Don Vasco de Quiroga en Michoacán y los hospitales-pueblo",
+    "summary": "Oidor convertido en primer obispo efectivo de Michoacán en 1538, don Vasco de Quiroga funda los hospitales-pueblo de Santa Fe en las cercanías de México y en la ribera del lago de Pátzcuaro. En estas comunidades organizó la vida cristiana junto con la enseñanza de oficios artesanales, la atención a enfermos y la propiedad comunitaria en defensa de los purépechas.",
+    "tags": ["doctrina-social", "mision", "cultura", "mexico"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "shrine", "ref": "basilica-nuestra-senora-salud-patzcuaro" },
+      { "kind": "history", "ref": "bula-sublimis-deus-1537" }
+    ],
+    "sources": [
+      { "label": "Vasco de Quiroga, Reglas y ordenanzas para los hospitales de Santa Fe" },
+      { "label": "Wikipedia: Vasco de Quiroga", "url": "https://es.wikipedia.org/wiki/Vasco_de_Quiroga" }
+    ]
+  },
+  {
+    "id": "primera-imprenta-america-mexico",
+    "era": "america",
+    "year": 1539,
+    "title": "Instalación de la primera imprenta de América en México",
+    "summary": "Gracias a las gestiones del obispo fray Juan de Zumárraga y del virrey Antonio de Mendoza ante el impresor sevillano Juan Cromberger, llega a la Ciudad de México en 1539 el tipógrafo Juan Pablos. De sus prensas sale ese mismo año la Breve y más compendiosa doctrina cristiana en lengua mexicana y castellana, primer libro impreso en el continente americano.",
+    "tags": ["cultura", "mision", "mexico"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "history", "ref": "juan-de-zumarraga-mexico" },
+      { "kind": "history", "ref": "sahagun-y-etnografia-nahuatl" }
+    ],
+    "sources": [
+      { "label": "Joaquín García Icazbalceta, Bibliografía mexicana del siglo XVI" },
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" }
+    ]
+  },
+  {
+    "id": "nuestra-senora-de-ocotlan",
+    "era": "america",
+    "year": 1541,
+    "title": "Tradición y santuario de Nuestra Señora de Ocotlán en Tlaxcala",
+    "summary": "Según la tradición tlaxcalteca de 1541, en medio de una mortífera epidemia la Virgen María se aparece al indígena Juan Diego Bernardino en un bosque de ocotes para ofrecer un manantial de agua saludable y una imagen suya venerada desde entonces. El culto a Nuestra Señora de Ocotlán echó hondas raíces entre los pueblos de Tlaxcala y Puebla.",
+    "tags": ["mariano", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "shrine", "ref": "basilica-nuestra-senora-de-ocotlan" },
+      { "kind": "history", "ref": "diocesis-carolense-tlaxcala-puebla" },
+      { "kind": "history", "ref": "apariciones-guadalupe-1531" }
+    ],
+    "sources": [
+      { "label": "Manuel Loayzaga, Historia de la milagrosísima imagen de Nuestra Señora de Ocotlán (1745)" }
+    ]
+  },
+  {
+    "id": "bartolome-de-las-casas-leyes-nuevas",
+    "era": "america",
+    "year": 1542,
+    "yearEnd": 1552,
+    "title": "Fray Bartolomé de las Casas, Leyes Nuevas y controversia de Valladolid",
+    "summary": "Antiguo encomendero convertido tras escuchar a los dominicos de La Española y luego obispo de Chiapas, fray Bartolomé de las Casas promueve las Leyes Nuevas de 1542 que prohíben la esclavitud indígena y limitan las encomiendas. En la Junta de Valladolid de 1550-1551 defendió ante Juan Ginés de Sepúlveda la racionalidad plena de los pueblos originarios y la evangelización exclusivamente pacífica.",
+    "tags": ["doctrina-social", "iglesia-estado", "mexico", "america-latina"],
+    "countries": ["mx", "es", "gt"],
+    "links": [
+      { "kind": "history", "ref": "sermon-antonio-de-montesinos" },
+      { "kind": "history", "ref": "bula-sublimis-deus-1537" }
+    ],
+    "sources": [
+      { "label": "Bartolomé de las Casas, Del único modo de atraer a todos los pueblos a la verdadera religión" },
+      { "label": "Enciclopedia Católica: Bartolomé de las Casas", "url": "https://www.newadvent.org/cathen/03397a.htm" }
+    ]
+  },
+  {
+    "id": "arquidiocesis-americanas-1546",
+    "era": "america",
+    "year": 1546,
+    "date": "02-12",
+    "title": "Creación de las provincias eclesiásticas de Santo Domingo, México y Lima",
+    "summary": "El 12 de febrero de 1546 el papa Paulo III eleva a arquidiócesis metropolitanas las sedes de Santo Domingo, Ciudad de México y Lima, emancipándolas de la jurisdicción de Sevilla. Esta reorganización dio autonomía pastoral a las tres grandes áreas eclesiales de las Indias españolas y permitió convocar concilios provinciales propios en América.",
+    "tags": ["papado", "mision", "mexico", "america-latina"],
+    "countries": ["do", "mx", "pe"],
+    "links": [
+      { "kind": "history", "ref": "primeras-diocesis-americanas" },
+      { "kind": "history", "ref": "concilios-provinciales-mexicanos" },
+      { "kind": "history", "ref": "tercer-concilio-limense" }
+    ],
+    "sources": [
+      { "label": "Paulo III, Bula Super universas orbis ecclesias (12 de febrero de 1546)" }
+    ]
+  },
+  {
+    "id": "jesuitas-en-brasil-anchieta",
+    "era": "america",
+    "year": 1549,
+    "yearEnd": 1597,
+    "title": "Misión jesuítica en Brasil y ministerio de san José de Anchieta",
+    "summary": "En 1549 desembarcan en Bahía los primeros jesuitas encabezados por Manuel da Nóbrega, iniciando la evangelización y organización parroquial en el Brasil portugués. A ellos se suma en 1553 san José de Anchieta, quien redacta la primera gramática de la lengua tupí, funda la escuela de São Paulo de Piratininga y defiende la libertad de los pueblos indígenas.",
+    "tags": ["mision", "ordenes", "america-latina", "santos"],
+    "countries": ["br", "pt", "es"],
+    "links": [
+      { "kind": "saint", "ref": "ignacio-de-loyola" }
+    ],
+    "sources": [
+      { "label": "Francisco, Homilía en la misa de acción de gracias por la canonización de san José de Anchieta (24 de abril de 2014)", "url": "https://www.vatican.va/content/francesco/es/homilies/2014/documents/papa-francesco_20140424_omelia-san-jose-de-anchieta.html" }
+    ]
+  },
+  {
+    "id": "universidades-lima-y-mexico-1551",
+    "era": "america",
+    "year": 1551,
+    "date": "09-21",
+    "title": "Fundación de las universidades de México y de San Marcos en Lima",
+    "summary": "El 21 de septiembre de 1551 nace por real cédula la Real y Pontificia Universidad de México, impulsada por fray Juan de Zumárraga y el virrey Mendoza; unos meses antes, el 12 de mayo, se había expedido la real provisión para crear la Universidad de San Marcos en Lima, por gestión del dominico Tomás de San Martín. Ambas instituciones formaron el clero, los juristas y la cultura cristiana de Hispanoamérica.",
+    "tags": ["cultura", "teologia", "mexico", "america-latina"],
+    "countries": ["mx", "pe", "es"],
+    "links": [
+      { "kind": "history", "ref": "juan-de-zumarraga-mexico" },
+      { "kind": "church-doc", "ref": "ex-corde-ecclesiae" },
+      { "kind": "work", "ref": "doc.comentarios-reales" }
+    ],
+    "sources": [
+      { "label": "Reales provisiones de fundación de Lima (12 de mayo) y México (21 de septiembre de 1551)" },
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" }
+    ]
+  },
+  {
+    "id": "concilios-provinciales-mexicanos",
+    "era": "america",
+    "year": 1555,
+    "yearEnd": 1565,
+    "title": "Primer y Segundo Concilios Provinciales Mexicanos",
+    "summary": "El arzobispo dominico fray Alonso de Montúfar convoca el Primer Concilio Provincial Mexicano en 1555 y el Segundo en 1565 para ordenar la Iglesia novohispana y comenzar la recepción de los decretos de Trento. Estas asambleas regulan la administración de los sacramentos, exigen el conocimiento de las lenguas indígenas a los párrocos y protegen el acceso cristiano de los naturales.",
+    "tags": ["concilio", "mision", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "tercer-concilio-provincial-mexicano" },
+      { "kind": "council", "ref": "trento" }
+    ],
+    "sources": [
+      { "label": "Concilios Provinciales Primero y Segundo de México (edición Lorenzana)" }
+    ]
+  },
+  {
+    "id": "sahagun-y-etnografia-nahuatl",
+    "era": "america",
+    "year": 1558,
+    "yearEnd": 1585,
+    "title": "Fray Bernardino de Sahagún y la catequesis en lenguas originarias",
+    "summary": "Maestro en el Colegio de Santa Cruz de Tlatelolco, el franciscano fray Bernardino de Sahagún compila con informantes y estudiantes nahuas el Códice Florentino para comprender las lenguas y culturas mesoamericanas al servicio de la evangelización. Junto con fray Alonso de Molina y otros lingüistas misioneros produjo diccionarios, sermonarios y catecismos bilingües.",
+    "tags": ["cultura", "mision", "mexico"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "history", "ref": "colegio-santa-cruz-tlatelolco" },
+      { "kind": "history", "ref": "primera-imprenta-america-mexico" }
+    ],
+    "sources": [
+      { "label": "Fray Bernardino de Sahagún, Historia general de las cosas de Nueva España" },
+      { "label": "Enciclopedia Católica: Bernardino de Sahagún", "url": "https://www.newadvent.org/cathen/13325a.htm" }
+    ]
+  },
+  {
+    "id": "tercer-concilio-limense",
+    "era": "america",
+    "year": 1582,
+    "yearEnd": 1583,
+    "title": "Tercer Concilio Limense presidido por santo Toribio de Mogrovejo",
+    "summary": "Convocado y guiado por el arzobispo de Lima santo Toribio de Mogrovejo, el Tercer Concilio Limense reúne a los obispos de Sudamérica entre 1582 y 1583 para aplicar la reforma tridentina en el continente. Con la colaboración de José de Acosta ordenó imprimir en 1584 el Catecismo y Doctrina Cristiana en español, quechua y aimara, primer libro impreso en América del Sur.",
+    "tags": ["concilio", "mision", "america-latina", "santos"],
+    "countries": ["pe", "bo", "ec"],
+    "links": [
+      { "kind": "saint", "ref": "toribio-de-mogrovejo" },
+      { "kind": "council", "ref": "trento" },
+      { "kind": "history", "ref": "tercer-concilio-provincial-mexicano" }
+    ],
+    "sources": [
+      { "label": "Actas del Tercer Concilio Limense (1582-1583)" },
+      { "label": "Enciclopedia Católica: St. Toribio Alfonso Mogrovejo", "url": "https://www.newadvent.org/cathen/14781a.htm" }
+    ]
+  },
+  {
+    "id": "tercer-concilio-provincial-mexicano",
+    "era": "america",
+    "year": 1585,
+    "title": "Tercer Concilio Provincial Mexicano bajo Pedro Moya de Contreras",
+    "summary": "Reunido en la Ciudad de México en 1585 bajo la presidencia del arzobispo Pedro Moya de Contreras y con la asesoría jurídica y teológica del jesuita Juan de la Plaza, el Tercer Concilio Mexicano armonizó las normas locales con el Concilio de Trento y el ejemplo de Lima. Aprobado por Sixto V en 1589, rigió la vida eclesiástica novohispana hasta finales del siglo diecinueve.",
+    "tags": ["concilio", "reforma", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "concilios-provinciales-mexicanos" },
+      { "kind": "history", "ref": "tercer-concilio-limense" }
+    ],
+    "sources": [
+      { "label": "Concilio III Provincial Mexicano (1585)" },
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" }
+    ]
+  },
+  {
+    "id": "francisco-solano-misionero-andino",
+    "era": "america",
+    "year": 1589,
+    "yearEnd": 1610,
+    "title": "San Francisco Solano evangeliza Tucumán, Paraguay y Perú",
+    "summary": "Tras embarcar en 1589 hacia el Virreinato del Perú, el franciscano andaluz san Francisco Solano recorre a pie miles de kilómetros predicando en Tucumán, el Chaco y las provincias andinas. Aprendió diversas lenguas nativas, defendió a los indígenas de las injusticias y acompañó con música de violín y fervor pastoral hasta su muerte en Lima en 1610.",
+    "tags": ["mision", "ordenes", "america-latina", "santos"],
+    "countries": ["pe", "ar", "py", "es"],
+    "links": [
+      { "kind": "saint", "ref": "francisco-solano" },
+      { "kind": "saint", "ref": "toribio-de-mogrovejo" },
+      { "kind": "shrine", "ref": "basilica-san-francisco-lima" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Francis Solanus", "url": "https://www.newadvent.org/cathen/06233a.htm" }
+    ]
+  },
+  {
+    "id": "sebastian-de-aparicio-puebla",
+    "era": "america",
+    "year": 1600,
+    "date": "02-25",
+    "title": "Muerte del beato Sebastián de Aparicio en Puebla",
+    "summary": "Nacido en Galicia y emigrado a México en 1533, el beato Sebastián de Aparicio abrió caminos comerciales hacia Zacatecas y el norte antes de repartir sus bienes e ingresar como hermano lego franciscano a los setenta años. Sirvió con humildad como limosnero del convento de Puebla, donde falleció el 25 de febrero de 1600 en fama de santidad.",
+    "tags": ["santos", "ordenes", "mexico"],
+    "countries": ["mx", "es"],
+    "links": [
+      { "kind": "saint", "ref": "sebastian-de-aparicio" }
+    ],
+    "sources": [
+      { "label": "Wikipedia: Sebastián de Aparicio", "url": "https://es.wikipedia.org/wiki/Sebastián_de_Aparicio" }
+    ]
+  },
+  {
+    "id": "reducciones-guaranies-roque-gonzalez",
+    "era": "america",
+    "year": 1609,
+    "yearEnd": 1628,
+    "title": "Reducciones jesuíticas guaraníes y san Roque González de Santa Cruz",
+    "summary": "En diciembre de 1609 los jesuitas establecen San Ignacio Guazú, iniciando el sistema de las reducciones guaraníes en la cuenca del Paraná y Uruguay para proteger a los indígenas de las incursiones esclavistas y formar comunidades cristianas autónomas. En noviembre de 1628 muere mártir en el Caaró su gran impulsor criollo, san Roque González de Santa Cruz, junto a Alonso Rodríguez y Juan del Castillo.",
+    "tags": ["mision", "doctrina-social", "martirio", "america-latina", "ordenes"],
+    "countries": ["py", "ar", "br"],
+    "links": [
+      { "kind": "history", "ref": "expulsion-jesuitas-1767" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Homilía de canonización de san Roque González y compañeros (1988)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/1988/documents/hf_jp-ii_hom_19880516_asuncion.html" }
+    ]
+  },
+  {
+    "id": "pedro-claver-en-cartagena",
+    "era": "america",
+    "year": 1616,
+    "yearEnd": 1654,
+    "title": "San Luis Beltrán y san Pedro Claver en la evangelización de Nueva Granada",
+    "summary": "Tras la predicación misionera del dominico san Luis Beltrán en las tierras del Caribe colombiano entre 1562 y 1569, el jesuita san Pedro Claver se consagra en Cartagena de Indias desde 1616 como «esclavo de los esclavos para siempre». Durante casi cuarenta años acudió a cada barco negrero para socorrer, defender en su dignidad y bautizar a cientos de miles de africanos esclavizados.",
+    "tags": ["doctrina-social", "mision", "america-latina", "santos"],
+    "countries": ["co", "es"],
+    "links": [
+      { "kind": "saint", "ref": "pedro-claver" },
+      { "kind": "saint", "ref": "luis-beltran" },
+      { "kind": "shrine", "ref": "santuario-san-pedro-claver" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Peter Claver", "url": "https://www.newadvent.org/cathen/11763a.htm" }
+    ]
+  },
+  {
+    "id": "muerte-santa-rosa-de-lima",
+    "era": "america",
+    "year": 1617,
+    "date": "08-24",
+    "title": "Tránsito de santa Rosa de Lima, flor de santidad americana",
+    "summary": "Isabel Flores de Oliva, terciaria dominica que vivió en oración y servicio silencioso a los enfermos e indígenas en su ciudad natal, fallece en Lima el 24 de agosto de 1617 a los treinta y un años. Su fama de caridad y unión mística con Cristo conmovió al Virreinato del Perú y preparó su canonización como primera santa del continente americano.",
+    "tags": ["santos", "ordenes", "america-latina"],
+    "countries": ["pe"],
+    "links": [
+      { "kind": "saint", "ref": "rosa-de-lima" },
+      { "kind": "shrine", "ref": "basilica-convento-santo-domingo-lima" },
+      { "kind": "history", "ref": "canonizacion-rosa-de-lima-1671" },
+      { "kind": "work", "ref": "doc.tradiciones-peruanas-primera-serie" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Rose of Lima", "url": "https://www.newadvent.org/cathen/13192c.htm" }
+    ]
+  },
+  {
+    "id": "santuarios-marianos-jalisco-y-oaxaca",
+    "era": "america",
+    "year": 1623,
+    "yearEnd": 1734,
+    "title": "Santuarios marianos de San Juan de los Lagos, Zapopan y Juquila",
+    "summary": "En diciembre de 1623 la curación milagrosa de una niña ante la pequeña imagen de la Inmaculada Concepción en San Juan de los Lagos impulsa el segundo santuario mariano más visitado de México. Junto con él arraigan Nuestra Señora de Zapopan en Jalisco, cuya romería anual se formaliza en 1734, y Nuestra Señora de Juquila en la sierra chatina de Oaxaca.",
+    "tags": ["mariano", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "shrine", "ref": "catedral-basilica-san-juan-de-los-lagos" },
+      { "kind": "shrine", "ref": "basilica-de-zapopan" },
+      { "kind": "shrine", "ref": "santuario-nuestra-senora-de-juquila" },
+      { "kind": "history", "ref": "apariciones-guadalupe-1531" },
+      { "kind": "history", "ref": "nuestra-senora-de-ocotlan" }
+    ],
+    "sources": [
+      { "label": "Francisco de Florencia, Origen de los dos célebres santuarios de la Nueva Galicia (1694)" },
+      { "label": "UNESCO, La Romería de la Virgen de Zapopan" }
+    ]
+  },
+  {
+    "id": "martin-de-porres-lima",
+    "era": "america",
+    "year": 1639,
+    "date": "11-03",
+    "title": "Muerte de san Martín de Porres en Lima",
+    "summary": "El 3 de noviembre de 1639 fallece en el convento del Rosario de Lima fray Martín de Porres, hermano cooperador dominico hijo de padre español y madre negra liberta. Celebrado por su humildad, vida de oración, cuidado de los enfermos sin distinción racial y fundación de un asilo para huérfanos, fue canonizado por san Juan XXIII en 1962.",
+    "tags": ["santos", "doctrina-social", "ordenes", "america-latina"],
+    "countries": ["pe"],
+    "links": [
+      { "kind": "saint", "ref": "martin-de-porres" },
+      { "kind": "saint", "ref": "rosa-de-lima" },
+      { "kind": "shrine", "ref": "basilica-convento-santo-domingo-lima" }
+    ],
+    "sources": [
+      { "label": "San Juan XXIII, Homilía de canonización de san Martín de Porres (6 de mayo de 1962)", "url": "https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martino-porres.html" }
+    ]
+  },
+  {
+    "id": "martires-norteamericanos-y-kateri",
+    "era": "america",
+    "year": 1642,
+    "yearEnd": 1680,
+    "title": "Mártires de Norteamérica y santa Kateri Tekakwitha",
+    "summary": "Entre 1642 y 1649 los misioneros jesuitas franceses san Juan de Brébeuf, san Isaac Jogues y seis compañeros entregan su vida evangelizando a los pueblos hurones y mohawks en Canadá y el actual estado de Nueva York. Décadas después, en la misma región mohawk abraza la fe bautismal santa Kateri Tekakwitha, primera santa indígena de América del Norte.",
+    "tags": ["martirio", "mision", "santos"],
+    "countries": ["ca", "us", "fr"],
+    "links": [
+      { "kind": "saint", "ref": "juan-de-brebeuf-isaac-jogues-y-companeros" },
+      { "kind": "saint", "ref": "kateri-tekakwitha" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Isaac Jogues", "url": "https://www.newadvent.org/cathen/08420b.htm" },
+      { "label": "Benedicto XVI, Homilía de canonización de santa Kateri Tekakwitha (2012)", "url": "https://www.vatican.va/content/benedict-xvi/es/homilies/2012/documents/hf_ben-xvi_hom_20121021_canonizzazioni.html" }
+    ]
+  },
+  {
+    "id": "mariana-de-quito-y-pedro-betancur",
+    "era": "america",
+    "year": 1645,
+    "yearEnd": 1667,
+    "title": "Santa Mariana de Jesús en Quito y el santo Hermano Pedro en Guatemala",
+    "summary": "En mayo de 1645 fallece en Quito la laica consagrada santa Mariana de Jesús Paredes tras ofrecer su vida por su ciudad asolada por epidemias y terremotos. Poco después, en 1658, el terciario franciscano canario san Pedro de Betancur funda en Antigua Guatemala el Hospital de Belén para convalecientes pobres, dando origen a la Orden de los Betlemitas.",
+    "tags": ["santos", "doctrina-social", "ordenes", "america-latina"],
+    "countries": ["ec", "gt", "es"],
+    "links": [
+      { "kind": "saint", "ref": "mariana-de-jesus-paredes" },
+      { "kind": "saint", "ref": "pedro-de-betancur" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Bl. Mary Anne de Paredes", "url": "https://www.newadvent.org/cathen/09753b.htm" },
+      { "label": "San Juan Pablo II, Homilía de canonización del Hermano Pedro (2002)", "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2002/documents/hf_jp-ii_hom_20020730_canonization-guatemala.html" }
+    ]
+  },
+  {
+    "id": "publicacion-nican-mopohua-1649",
+    "era": "america",
+    "year": 1649,
+    "title": "Publicación del Huei tlamahuiçoltica y del Nican Mopohua en México",
+    "summary": "En 1649 el vicario del santuario del Tepeyac, Luis Lasso de la Vega, imprime en la Ciudad de México el Huei tlamahuiçoltica en lengua náhuatl, un año después de la obra castellana de Miguel Sánchez. Este impreso conserva el Nican Mopohua, narración literaria y teológica de las apariciones de Nuestra Señora de Guadalupe atribuida al sabio indígena Antonio Valeriano.",
+    "tags": ["mariano", "cultura", "mexico"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "history", "ref": "apariciones-guadalupe-1531" },
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "saint", "ref": "juan-diego" }
+    ],
+    "sources": [
+      { "label": "Luis Lasso de la Vega, Huei tlamahuiçoltica (México, 1649)" }
+    ]
+  },
+  {
+    "id": "canonizacion-rosa-de-lima-1671",
+    "era": "america",
+    "year": 1671,
+    "date": "04-12",
+    "title": "Canonización de santa Rosa de Lima, primera santa de América",
+    "summary": "El 12 de abril de 1671 el papa Clemente X canoniza solemnemente en Roma a santa Rosa de Lima, tras haberla beatificado tres años antes y declarado patrona de América, Filipinas e Indias Occidentales. Fue la primera persona nacida en el continente americano inscrita en el catálogo universal de los santos.",
+    "tags": ["santos", "papado", "america-latina"],
+    "countries": ["pe", "va"],
+    "links": [
+      { "kind": "saint", "ref": "rosa-de-lima" },
+      { "kind": "history", "ref": "muerte-santa-rosa-de-lima" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Rose of Lima", "url": "https://www.newadvent.org/cathen/13192c.htm" }
+    ]
+  },
+  {
+    "id": "sor-juana-ines-de-la-cruz",
+    "era": "america",
+    "year": 1669,
+    "yearEnd": 1695,
+    "title": "Sor Juana Inés de la Cruz y las letras barrocas novohispanas",
+    "summary": "Religiosa jerónima en el convento de San Jerónimo de la Ciudad de México desde 1669 hasta su muerte atendiendo a sus hermanas durante la epidemia de 1695, sor Juana Inés de la Cruz reunió una vasta biblioteca y cultivó poesía sagrada, villancicos y teatro sacramental. En su Respuesta a Sor Filotea defendió con agudeza bíblica e intelectual el derecho de las mujeres al estudio.",
+    "tags": ["cultura", "mexico", "ordenes"],
+    "countries": ["mx"],
+    "links": [
+      { "kind": "work", "ref": "doc.poesias-sor-juana" }
+    ],
+    "sources": [
+      { "label": "Sor Juana Inés de la Cruz, Respuesta a Sor Filotea de la Cruz y Obras completas" },
+      { "label": "Wikipedia: Sor Juana Inés de la Cruz", "url": "https://es.wikipedia.org/wiki/Sor_Juana_Inés_de_la_Cruz" }
+    ]
+  },
+  {
+    "id": "colegios-propaganda-fide-mexico",
+    "era": "america",
+    "year": 1683,
+    "yearEnd": 1726,
+    "title": "Colegios apostólicos de Propaganda Fide en Querétaro y Zacatecas",
+    "summary": "En 1683 fray Antonio Linaz funda en la Santa Cruz de Querétaro el primer Colegio Apostólico de Propaganda Fide de América para preparar misioneros hacia el norte novohispano y Centroamérica. En 1707 el venerable fray Antonio Margil de Jesús establece el Colegio de Nuestra Señora de Guadalupe en Zacatecas, foco fecundo de misiones desde Texas hasta Costa Rica.",
+    "tags": ["mision", "ordenes", "mexico"],
+    "countries": ["mx", "us", "gt"],
+    "links": [
+      { "kind": "shrine", "ref": "templo-santa-cruz-queretaro" },
+      { "kind": "history", "ref": "fundacion-propaganda-fide" },
+      { "kind": "history", "ref": "junipero-serra-california" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: College of the Propagation of the Faith", "url": "https://www.newadvent.org/cathen/12456a.htm" },
+      { "label": "Wikipedia: Antonio Margil de Jesús", "url": "https://es.wikipedia.org/wiki/Antonio_Margil_de_Jesús" }
+    ]
+  },
+  {
+    "id": "misiones-eusebio-kino",
+    "era": "america",
+    "year": 1687,
+    "yearEnd": 1711,
+    "title": "Misiones del padre Eusebio Kino en Sonora y Arizona",
+    "summary": "Desde 1687 hasta su muerte en Magdalena de Kino en 1711, el jesuita tirolés Eusebio Francisco Kino funda más de veinte misiones en la Pimería Alta entre Sonora y Arizona, como Nuestra Señora de los Dolores y San Xavier del Bac. Además de catequizar y enseñar agricultura y ganadería, cartografió el noroeste mexicano demostrando por tierra que Baja California es una península.",
+    "tags": ["mision", "cultura", "ordenes", "mexico"],
+    "countries": ["mx", "us", "it"],
+    "links": [
+      { "kind": "history", "ref": "colegios-propaganda-fide-mexico" },
+      { "kind": "history", "ref": "expulsion-jesuitas-1767" }
+    ],
+    "sources": [
+      { "label": "Eusebio Francisco Kino, Favores Celestiales" },
+      { "label": "Enciclopedia Católica: Eusebius Kino", "url": "https://www.newadvent.org/cathen/08660a.htm" }
+    ]
+  },
+  {
+    "id": "patronato-guadalupe-1737-y-1754",
+    "era": "america",
+    "year": 1754,
+    "date": "05-25",
+    "title": "Confirmación pontificia del patronato de Guadalupe sobre Nueva España",
+    "summary": "Tras el juramento de 1737 ante una terrible epidemia en la Ciudad de México y la adhesión unánime de las diócesis novohispanas, el 25 de mayo de 1754 el papa Benedicto XIV expide el breve Non est equidem. Con ella confirma solemnemente a Nuestra Señora de Guadalupe como patrona principal de Nueva España y aprueba misa y oficio propios para el 12 de diciembre.",
+    "tags": ["mariano", "papado", "liturgia", "mexico"],
+    "countries": ["mx", "va"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-de-guadalupe" },
+      { "kind": "shrine", "ref": "antigua-basilica-guadalupe" },
+      { "kind": "history", "ref": "apariciones-guadalupe-1531" },
+      { "kind": "history", "ref": "coronacion-guadalupe-1895" }
+    ],
+    "sources": [
+      { "label": "Benedicto XIV, Breve Non est equidem (25 de mayo de 1754)" },
+      { "label": "Enciclopedia Católica: Shrine of Guadalupe", "url": "https://www.newadvent.org/cathen/07043a.htm" }
+    ]
+  },
+  {
+    "id": "expulsion-jesuitas-1767",
+    "era": "america",
+    "year": 1767,
+    "title": "Expulsión de los jesuitas de España y sus territorios americanos",
+    "summary": "Por pragmática sanción del rey Carlos III ejecutada en 1767, la Compañía de Jesús es expulsada de España, América y Filipinas, interrumpiendo de golpe decenas de colegios universitarios y vastas redes misioneras en Sonora, California y Paraguay. Entre los desterrados mexicanos en Italia sobresalieron humanistas como Francisco Javier Clavijero, Francisco Javier Alegre y Andrés Cavo.",
+    "tags": ["iglesia-estado", "ordenes", "mexico", "america-latina"],
+    "countries": ["mx", "es", "pe", "py"],
+    "links": [
+      { "kind": "history", "ref": "supresion-compania-de-jesus-1773" },
+      { "kind": "history", "ref": "junipero-serra-california" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Suppression of the Jesuits", "url": "https://www.newadvent.org/cathen/14096a.htm" }
+    ]
+  },
+  {
+    "id": "junipero-serra-california",
+    "era": "america",
+    "year": 1769,
+    "date": "07-16",
+    "yearEnd": 1784,
+    "title": "San Junípero Serra funda las misiones de la Alta California",
+    "summary": "Tras años de trabajo pastoral en la Sierra Gorda de Querétaro y en el Colegio de San Fernando de México, el franciscano mallorquín san Junípero Serra funda el 16 de julio de 1769 la misión de San Diego de Alcalá. Hasta su muerte en Carmel en 1784 estableció nueve de las veintiuna misiones californianas y defendió los derechos de los indígenas ante las autoridades militares.",
+    "tags": ["mision", "ordenes", "mexico", "santos"],
+    "countries": ["mx", "us", "es"],
+    "links": [
+      { "kind": "saint", "ref": "junipero-serra" },
+      { "kind": "history", "ref": "colegios-propaganda-fide-mexico" }
+    ],
+    "sources": [
+      { "label": "Francisco, Homilía de canonización de san Junípero Serra (2015)", "url": "https://www.vatican.va/content/francesco/es/homilies/2015/documents/papa-francesco_20150923_usa-omelia-washington-dc.html" }
+    ]
+  },
+  {
+    "id": "iglesia-e-independencias-america",
+    "era": "america",
+    "year": 1810,
+    "yearEnd": 1825,
+    "title": "La Iglesia ante las independencias hispanoamericanas",
+    "summary": "Los movimientos de independencia iniciados entre 1810 y 1824 en Hispanoamérica dividen a obispos y sacerdotes —con figuras insurgentes en México y América del Sur y obispos fieles a la Corona— y dejan vacantes numerosas diócesis al extinguirse de hecho el Patronato regio. Tras la encíclica Etsi iam diu de León XII y la misión Muzi, la Santa Sede entabla gradualmente relaciones directas con las nuevas repúblicas.",
+    "tags": ["iglesia-estado", "mexico", "america-latina", "papado"],
+    "countries": ["mx", "co", "pe", "ar", "cl"],
+    "links": [
+      { "kind": "history", "ref": "leyes-de-reforma-mexico" },
+      { "kind": "history", "ref": "concilio-plenario-america-latina" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Mexico", "url": "https://www.newadvent.org/cathen/10250b.htm" },
+      { "label": "Enciclopedia Católica: Chile", "url": "https://www.newadvent.org/cathen/03660a.htm" }
+    ]
+  }
+]

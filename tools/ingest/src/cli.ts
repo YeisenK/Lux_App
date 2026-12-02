@@ -10,8 +10,12 @@ import { runPrayers } from './prayers';
 import { runHours } from './hours';
 import { runSaints } from './saints';
 import { runFormation } from './formation';
+import { runHistory } from './history';
+import { runFathers } from './fathers';
+import { runShrines } from './shrines';
 import { buildVersification } from './versification/build';
 import { WORKS, WORKS_SPIRITUAL } from './culture/works';
+import { WORKS_FATHERS } from './culture/works-fathers';
 import { runGutenberg } from './culture/gutenberg';
 import { WORKS_GUTENBERG } from './culture/works-gutenberg';
 import { runTorresAmat } from './torres-amat/build';
@@ -37,7 +41,7 @@ async function main() {
   }
   if (cmd === 'culture') {
     const wanted = only?.map((x) => x.trim());
-    const specs = [...WORKS, ...WORKS_SPIRITUAL].filter((w) => !wanted || wanted.includes(w.slug));
+    const specs = [...WORKS, ...WORKS_SPIRITUAL, ...WORKS_FATHERS].filter((w) => !wanted || wanted.includes(w.slug));
     const gspecs = WORKS_GUTENBERG.filter((w) => !wanted || wanted.includes(w.slug));
     if (wanted && specs.length + gspecs.length !== wanted.length) throw new Error('slug desconocido en --only');
     await runCulture(specs);
@@ -62,6 +66,17 @@ async function main() {
   if (cmd === 'formation') {
     const r = runFormation();
     console.log(`[${r.pack.id}] v${r.pack.version}: ${r.pack.documents.length} documentos, ${r.pack.councils.length} concilios, ${r.pack.areas.length} áreas, ${r.pack.itineraries.length} itinerarios`);
+    console.log(`  ${r.file}: ${r.bytes} bytes  sha256=${r.sha256}\n  copia: ${r.webCopy}`);
+    return;
+  }
+  if (cmd === 'history' || cmd === 'fathers' || cmd === 'shrines') {
+    const vi = args.indexOf('--version');
+    const opts = { version: vi >= 0 ? args[vi + 1] : undefined, fetch: args.includes('--fetch') };
+    const r = cmd === 'history' ? await runHistory(opts) : cmd === 'fathers' ? await runFathers(opts) : await runShrines(opts);
+    const p = r.pack;
+    const n = p.kind === 'history' ? `${p.entries.length} entradas` : p.kind === 'fathers' ? `${p.fathers.length} fichas (${p.fathers.filter((f) => f.doctor).length} doctores)` : `${p.shrines.length} santuarios`;
+    console.log(`[${p.id}] v${p.version}: ${n}`);
+    for (const w of r.warnings) console.log(`  aviso: ${w}`);
     console.log(`  ${r.file}: ${r.bytes} bytes  sha256=${r.sha256}\n  copia: ${r.webCopy}`);
     return;
   }

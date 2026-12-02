@@ -1,0 +1,3024 @@
+[
+  {
+    "id": "ambrosio-de-milan",
+    "name": "San Ambrosio de Milán",
+    "fullName": "Aurelio Ambrosio",
+    "born": {
+      "date": "c. 340",
+      "place": "Tréveris (Galia)"
+    },
+    "died": {
+      "date": "4 de abril de 397",
+      "place": "Milán"
+    },
+    "century": 4,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "doctor": {
+      "order": 1,
+      "year": 1298,
+      "date": "1298-03-03",
+      "pope": "Bonifacio VIII (reconocimiento formal en el Liber Sextus)",
+      "source": {
+        "label": "Bonifacio VIII, Liber Sextus III, 22, c. 1 «Gloriosus» (bula «Sacrosanctae», 3-III-1298); orden tradicional de los cuatro grandes Doctores latinos",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Hijo de un alto funcionario imperial en la Galia, Ambrosio siguió la carrera civil y llegó a gobernador de Emilia-Liguria con sede en Milán. En 374, siendo aún catecúmeno, fue aclamado obispo de la ciudad cuando intentaba mediar entre católicos y arrianos, por lo que recibió el bautismo y la ordenación episcopal en pocos días. Se dedicó de inmediato al estudio de la Escritura y de los Padres griegos, convirtiéndose en el gran defensor de la fe nicena en Occidente. Impulsó la liturgia ambrosiana y compuso himnos que el pueblo cantaba para sostener la fe en tiempos de prueba. Su predicación bíblica y su cercanía pastoral guiaron la conversión de san Agustín, a quien bautizó en la Vigilia Pascual de 387. Supo defender con firmeza la libertad de la Iglesia y la moral evangélica incluso frente al poder imperial, sin dejar de atender a los pobres y cautivos.",
+    "ideas": [
+      "Defensa firme de la plena divinidad del Hijo y del Espíritu Santo frente al arrianismo.",
+      "Lectura espiritual y tipológica de la Escritura centrada en Cristo y en la Iglesia.",
+      "Eficacia real de los sacramentos de la iniciación cristiana y de la presencia eucarística.",
+      "Independencia moral de la Iglesia respecto del poder político cuando está en juego la ley de Dios."
+    ],
+    "works": [
+      {
+        "title": "Sobre los misterios",
+        "original": "De mysteriis",
+        "date": "c. 390"
+      },
+      {
+        "title": "Sobre la fe",
+        "original": "De fide ad Gratianum",
+        "date": "378–380"
+      },
+      {
+        "title": "Sobre los deberes de los ministros",
+        "original": "De officiis ministrorum",
+        "date": "c. 388"
+      },
+      {
+        "title": "Hexamerón",
+        "original": "Exameron",
+        "date": "c. 387"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "El mismo Señor Jesús proclama: «Esto es mi cuerpo». Antes de la bendición de las palabras celestiales se nombra otra especie; después de la consagración se significa el Cuerpo.",
+        "work": "Sobre los misterios (De mysteriis)",
+        "ref": "IX, 54",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Ipse clamat Dominus Iesus: Hoc est corpus meum. Ante benedictionem verborum caelestium alia species nominatur, post consecrationem corpus significatur."
+      },
+      {
+        "text": "Recuerda tus pecados para conocer que han sido perdonados; no te jactes como inocente para no agravar la culpa, sino confiesa tu pecado para ser justificado, pues la confesión humilde de los pecados desata las ataduras de la trasgresión.",
+        "work": "Sobre la penitencia (De paenitentia)",
+        "ref": "II, 6, 40",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "saintId": "ambrosio-de-milan",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Ambrose»",
+        "url": "https://www.newadvent.org/cathen/01383c.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Ambrosio de Milán (24-X-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071024.html"
+      }
+    ]
+  },
+  {
+    "id": "agustin-de-hipona",
+    "name": "San Agustín de Hipona",
+    "fullName": "Aurelio Agustín",
+    "born": {
+      "date": "13 de noviembre de 354",
+      "place": "Tagaste (Numidia)"
+    },
+    "died": {
+      "date": "28 de agosto de 430",
+      "place": "Hipona"
+    },
+    "century": 5,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "title": "Doctor de la gracia (Doctor gratiae)",
+    "doctor": {
+      "order": 2,
+      "year": 1298,
+      "date": "1298-03-03",
+      "pope": "Bonifacio VIII (reconocimiento formal en el Liber Sextus)",
+      "source": {
+        "label": "Bonifacio VIII, Liber Sextus III, 22, c. 1 «Gloriosus» (bula «Sacrosanctae», 3-III-1298)",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Nacido en Tagaste de padre pagano y madre cristiana, santa Mónica, Agustín brilló desde joven en la retórica, aunque pasó años buscando la verdad en el maniqueísmo y el escepticismo. En Milán, la predicación de san Ambrosio, la lectura de las cartas de san Pablo y la filosofía neoplatónica prepararon su conversión en el verano de 386. Tras recibir el bautismo en 387, regresó a África, fundó comunidades de vida monástica y en 395 fue consagrado obispo de Hipona, donde ejerció su ministerio hasta su muerte en 430 mientras los vándalos sitiaban la ciudad. Sus escritos abarcan la autobiografía espiritual, la exégesis bíblica, la teología de la Trinidad y una magna teología de la historia. Frente a donatistas y pelagianos defendió la santidad objetiva de los sacramentos y la primacía absoluta de la gracia salvadora de Cristo. Su pensamiento marcó de manera decisiva toda la teología y espiritualidad de Occidente.",
+    "ideas": [
+      "Primacía gratuita de la gracia divina, sin la cual el hombre caído no puede alcanzar la salvación.",
+      "El corazón humano busca a Dios desde su interioridad y solo descansa en Él.",
+      "Distinción de las dos ciudades —la ciudad de Dios y la ciudad terrena— definidas por dos amores.",
+      "Cristo es el verdadero ministro de los sacramentos más allá de la indignidad moral del ministro humano."
+    ],
+    "works": [
+      {
+        "title": "Confesiones",
+        "original": "Confessiones",
+        "date": "c. 397–401",
+        "docId": "doc.confesiones-agustin"
+      },
+      {
+        "title": "La ciudad de Dios",
+        "original": "De civitate Dei",
+        "date": "413–426",
+        "docId": "doc.ciudad-de-dios"
+      },
+      {
+        "title": "Sobre la Trinidad",
+        "original": "De Trinitate",
+        "date": "399–419"
+      },
+      {
+        "title": "Tratados sobre el Evangelio de san Juan",
+        "original": "In Ioannis Evangelium tractatus",
+        "date": "c. 406–420"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Nos hiciste, Señor, para ti, y nuestro corazón está inquieto hasta que descanse en ti.",
+        "work": "Confesiones",
+        "ref": "I, 1, 1",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Fecisti nos ad te et inquietum est cor nostrum, donec requiescat in te."
+      },
+      {
+        "text": "¡Tarde te amé, hermosura tan antigua y tan nueva, tarde te amé! Tú estabas dentro de mí y yo fuera, y por fuera te buscaba.",
+        "work": "Confesiones",
+        "ref": "X, 27, 38",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Sero te amavi, pulchritudo tam antiqua et tam nova, sero te amavi! Et ecce intus eras et ego foris."
+      },
+      {
+        "text": "Ama y haz lo que quieras: si callas, callarás con amor; si gritas, gritarás con amor; si corriges, corregirás con amor; si perdonas, perdonarás con amor.",
+        "work": "Comentario a la primera carta de san Juan (In Epistolam Ioannis ad Parthos)",
+        "ref": "VII, 8",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Dilige, et quod vis fac: sive taceas, dilectione taceas; sive clames, dilectione clames; sive emendes, dilectione emendes; sive parcas, dilectione parcas."
+      }
+    ],
+    "saintId": "agustin-de-hipona",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Augustine of Hippo»",
+        "url": "https://www.newadvent.org/cathen/02084a.htm"
+      },
+      {
+        "label": "Juan Pablo II, carta apostólica «Augustinum Hipponensem» (28-VIII-1986)",
+        "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/1986/documents/hf_jp-ii_apl_26081986_augustinum-hipponensem.html"
+      }
+    ]
+  },
+  {
+    "id": "jeronimo-de-estridon",
+    "name": "San Jerónimo de Estridón",
+    "fullName": "Eusebio Hierónimo Sofronio",
+    "born": {
+      "date": "c. 347",
+      "place": "Estridón (Dalmacia)"
+    },
+    "died": {
+      "date": "30 de septiembre de 420",
+      "place": "Belén"
+    },
+    "century": 5,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "doctor": {
+      "order": 3,
+      "year": 1298,
+      "date": "1298-03-03",
+      "pope": "Bonifacio VIII (reconocimiento formal en el Liber Sextus)",
+      "source": {
+        "label": "Bonifacio VIII, Liber Sextus III, 22, c. 1 «Gloriosus» (bula «Sacrosanctae», 3-III-1298)",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Educado en Roma con los mejores maestros de retórica y gramática, Jerónimo recibió el bautismo en esa ciudad y abrazó pronto una vida de rigor ascético en el desierto de Calcis, en Siria, donde aprendió el hebreo. Ordenado presbítero en Antioquía, colaboró en Roma entre 382 y 385 como secretario del papa san Dámaso I, quien le confió la revisión de las traducciones latinas de los Evangelios y los Salmos. Tras la muerte de Dámaso se estableció en Belén junto a una comunidad monástica promovida por santa Paula y Eustoquio, donde consagró más de treinta años al estudio bíblico. Allí tradujo casi todo el Antiguo Testamento directamente del hebreo y del arameo, obra que dio origen a la Vulgata. Escribió numerosos comentarios a los profetas y a las cartas paulinas, además de un epistolario de gran valor espiritual e histórico. Murió en Belén el 30 de septiembre de 420, venerado como el gran exegeta latino de la antigüedad.",
+    "ideas": [
+      "Centralidad insustituible de la Sagrada Escritura para conocer a Cristo.",
+      "Necesidad de acudir a los textos originales hebreo y griego en la traducción y exégesis bíblica.",
+      "Fecundidad de la vida ascética y de la virginidad consagrada unidas al estudio orante de la Palabra.",
+      "Fidelidad doctrinal a la cátedra de Pedro como piedra de toque de la comunión católica."
+    ],
+    "works": [
+      {
+        "title": "Traducción bíblica latina (Vulgata)",
+        "original": "Biblia Sacra Vulgata",
+        "date": "382–405"
+      },
+      {
+        "title": "Comentarios a Isaías y a los Profetas",
+        "original": "Commentarii in Isaiam",
+        "date": "c. 408–410"
+      },
+      {
+        "title": "Sobre los varones ilustres",
+        "original": "De viris illustribus",
+        "date": "392"
+      },
+      {
+        "title": "Epistolario",
+        "original": "Epistulae",
+        "date": "374–419"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Desconocer las Escrituras es desconocer a Cristo.",
+        "work": "Comentario al profeta Isaías",
+        "ref": "Prólogo (PL 24, 17)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Ignoratio Scripturarum ignoratio Christi est."
+      },
+      {
+        "text": "Lee con mucha frecuencia las divinas Escrituras; más aún, que el libro sagrado nunca caiga de tus manos.",
+        "work": "Epistolario",
+        "ref": "Carta 52 (a Nepociano), 7",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Divinas Scripturas saepius lege, imo nunquam de manibus tuis sacra lectio deponatur."
+      },
+      {
+        "text": "No sigo otro guía que Cristo; por eso me uno en comunión a tu Beatitud, es decir, a la cátedra de Pedro. Sobre esa piedra sé que está edificada la Iglesia.",
+        "work": "Epistolario",
+        "ref": "Carta 15 (al papa Dámaso), 2",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Ego nullum primum nisi Christum sequens, beatitudini tuae, id est cathedrae Petri, communione consocior. Super illam petram aedificatam Ecclesiam scio."
+      }
+    ],
+    "saintId": "jeronimo-de-estridon",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Jerome»",
+        "url": "https://www.newadvent.org/cathen/08341a.htm"
+      },
+      {
+        "label": "Francisco, carta apostólica «Scripturae sacrae affectus» (30-IX-2020)",
+        "url": "https://www.vatican.va/content/francesco/es/apost_letters/documents/papa-francesco-lettera-ap_20200930_scripturae-sacrae-affectus.html"
+      }
+    ]
+  },
+  {
+    "id": "gregorio-magno",
+    "name": "San Gregorio Magno",
+    "fullName": "Gregorio I",
+    "born": {
+      "date": "c. 540",
+      "place": "Roma"
+    },
+    "died": {
+      "date": "12 de marzo de 604",
+      "place": "Roma"
+    },
+    "century": 7,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "doctor": {
+      "order": 4,
+      "year": 1298,
+      "date": "1298-03-03",
+      "pope": "Bonifacio VIII (reconocimiento formal en el Liber Sextus)",
+      "source": {
+        "label": "Bonifacio VIII, Liber Sextus III, 22, c. 1 «Gloriosus» (bula «Sacrosanctae», 3-III-1298)",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Nacido en una familia senatorial romana, Gregorio llegó a prefecto de Roma antes de renunciar al cargo para transformar su casa del monte Celio en un monasterio benedictino. Enviado como apocrisiario a Constantinopla, fue elegido papa en 590 en medio de epidemias, inundaciones y la amenaza lombarda sobre Italia. Se llamó a sí mismo «siervo de los siervos de Dios» y reorganizó la administración del patrimonio papal para socorrer a los pobres y sostener a la ciudad. Envió a san Agustín de Canterbury y a cuarenta monjes para evangelizar a los pueblos anglosajones en 596, impulsando la misión de la Iglesia en el norte de Europa. Su Regla pastoral se convirtió en el manual clásico de espiritualidad y gobierno episcopal en toda la Edad Media, mientras que sus Morales sobre Job y sus homilías nutrieron la lectio divina occidental. Murió el 12 de marzo de 604, dejando una honda huella en la liturgia, el canto y la vida monástica.",
+    "ideas": [
+      "El ministerio pastoral entendido como servicio humilde y cura de las almas («siervo de los siervos de Dios»).",
+      "Equilibrio fecundo entre vida contemplativa y servicio caritativo activo.",
+      "Lectura moral y espiritual de la Escritura que crece a medida que el lector la medita y la vive.",
+      "Evangelización inculturada que purifica y asume lo bueno de los pueblos."
+    ],
+    "works": [
+      {
+        "title": "Regla pastoral",
+        "original": "Regula pastoralis",
+        "date": "c. 591"
+      },
+      {
+        "title": "Morales sobre Job",
+        "original": "Moralia in Iob",
+        "date": "578–595"
+      },
+      {
+        "title": "Diálogos",
+        "original": "Dialogi",
+        "date": "593–594"
+      },
+      {
+        "title": "Homilías sobre los Evangelios",
+        "original": "Homiliae in Evangelia",
+        "date": "590–592"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "La vida del pastor debe superar tanto la conducta del pueblo cuanto suele aventajar la vida del guía a la del rebaño.",
+        "work": "Regla pastoral",
+        "ref": "II, 1",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Sit rector cogitatione mundus, operatione praecipuus... in tantum debet actionem populi vita transire, in quantum distare solet a grege vita pastoris."
+      },
+      {
+        "text": "Las palabras divinas crecen con quien las lee, pues tanto más profundamente se comprenden cuanto más intensamente se aplica a ellas la atención.",
+        "work": "Homilías sobre Ezequiel",
+        "ref": "I, 7, 8",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Divina eloquia cum legente crescunt; nam tanto illa quisque altius intelligit, quanto in eis intentius studuerit."
+      }
+    ],
+    "saintId": "gregorio-magno",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «Pope St. Gregory I»",
+        "url": "https://www.newadvent.org/cathen/06780a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencias generales sobre san Gregorio Magno (28-V y 4-VI-2008)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080528.html"
+      }
+    ]
+  },
+  {
+    "id": "tomas-de-aquino",
+    "name": "Santo Tomás de Aquino",
+    "fullName": "Tommaso d'Aquino",
+    "born": {
+      "date": "c. 1225",
+      "place": "Roccasecca (Lacio)"
+    },
+    "died": {
+      "date": "7 de marzo de 1274",
+      "place": "Abadía de Fossanova"
+    },
+    "century": 13,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor angélico (Doctor angelicus)",
+    "doctor": {
+      "order": 5,
+      "year": 1567,
+      "date": "1567-04-11",
+      "pope": "San Pío V",
+      "source": {
+        "label": "San Pío V, bula «Mirabilis Deus» (11-IV-1567)",
+        "url": "https://www.newadvent.org/cathen/14663b.htm"
+      }
+    },
+    "bio": "Hijo de los condes de Aquino, Tomás recibió su primera formación en la abadía de Montecasino y estudió luego artes en Nápoles, donde ingresó en la Orden de Predicadores pese a la oposición familiar. Discípulo de san Alberto Magno en París y Colonia, alcanzó la cátedra de maestro en teología y enseñó en París, Roma, Orvieto y Nápoles. Supo dialogar con la filosofía aristotélica mostrando que la razón natural y la fe revelada proceden del mismo Dios y no pueden contradecirse. Su obra maestra, la Suma Teológica, organiza con claridad arquitectónica el misterio de Dios, la creación, la vida moral y la redención por Cristo y los sacramentos. Compuso también los oficios eucarísticos del Corpus Christi, incluidos himnos como el Pange lingua y el Adoro te devote. Murió el 7 de marzo de 1274 camino al Concilio de Lyon II y fue el primer Doctor proclamado tras los cuatro grandes Padres latinos.",
+    "ideas": [
+      "Armonía entre fe y razón: la gracia no destruye la naturaleza, sino que la supone y la perfecciona.",
+      "Dios es el Ser mismo subsistente (Ipsum Esse subsistens), cognoscible por la razón mediante cinco vías.",
+      "La caridad es la forma de todas las virtudes y el fin último del obrar moral cristiano.",
+      "Presencia real de Cristo en la Eucaristía explicada mediante la noción de transubstanciación."
+    ],
+    "works": [
+      {
+        "title": "Suma Teológica",
+        "original": "Summa Theologiae",
+        "date": "1266–1273"
+      },
+      {
+        "title": "Suma contra los gentiles",
+        "original": "Summa contra Gentiles",
+        "date": "1259–1265"
+      },
+      {
+        "title": "Sobre el ente y la esencia",
+        "original": "De ente et essentia",
+        "date": "c. 1252"
+      },
+      {
+        "title": "Oficio del Corpus Christi",
+        "original": "Officium de festo Corporis Christi",
+        "date": "1264"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Dado que la gracia no destruye la naturaleza, sino que la perfecciona, conviene que la razón natural sirva a la fe, así como la inclinación natural de la voluntad obedece a la caridad.",
+        "work": "Suma Teológica",
+        "ref": "I, q. 1, a. 8, ad 2",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Cum enim gratia non tollat naturam, sed perficiat, oportet quod naturalis ratio subserviat fidei, sicut et naturalis inclinatio voluntatis obsequitur caritati."
+      },
+      {
+        "text": "Contemplar y transmitir a los demás lo contemplado es más grande que solo contemplar.",
+        "work": "Suma Teológica",
+        "ref": "II-II, q. 188, a. 6, c.",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Maius est contemplari et contemplata aliis tradere quam solum contemplari."
+      },
+      {
+        "text": "El amor de Dios infunde y crea la bondad en las cosas.",
+        "work": "Suma Teológica",
+        "ref": "I, q. 20, a. 2, c.",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Amor Dei est infundens et creans bonitatem in rebus."
+      }
+    ],
+    "saintId": "tomas-de-aquino",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1912), «St. Thomas Aquinas»",
+        "url": "https://www.newadvent.org/cathen/14663b.htm"
+      },
+      {
+        "label": "León XIII, encíclica «Aeterni Patris» (4-VIII-1879)",
+        "url": "https://www.vatican.va/content/leo-xiii/es/encyclicals/documents/hf_l-xiii_enc_04081879_aeterni-patris.html"
+      }
+    ]
+  },
+  {
+    "id": "atanasio-de-alejandria",
+    "name": "San Atanasio de Alejandría",
+    "born": {
+      "date": "c. 296",
+      "place": "Alejandría (Egipto)"
+    },
+    "died": {
+      "date": "2 de mayo de 373",
+      "place": "Alejandría (Egipto)"
+    },
+    "century": 4,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "doctor": {
+      "order": 6,
+      "year": 1568,
+      "date": "1568-07-09",
+      "pope": "San Pío V",
+      "source": {
+        "label": "San Pío V, constitución «Quod a nobis» (9-VII-1568); desempate 1568 por orden cronológico de muerte (†373)",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Formado en la escuela cristiana de Alejandría, Atanasio acompañó como diácono al obispo Alejandro al Concilio de Nicea en 325 y lo sucedió en la sede alejandrina en 328. Durante cuarenta y cinco años de episcopado defendió sin descanso la fe nicena en que el Hijo es consustancial (homoousios) al Padre frente a la crisis arriana. Por su fidelidad sufrió cinco destierros ordenados por emperadores favorables al arrianismo, pasando diecisiete años lejos de su sede, a menudo acogido por los monjes del desierto egipcio. Escribió tratados decisivos sobre la Encarnación y contra los arrianos, así como la Carta festal 39 del año 367, testimonio fundamental sobre el canon de veintisiete libros del Nuevo Testamento. Su Vida de Antonio difundió el ideal del monacato egipcio por todo el mundo romano. Murió en paz en Alejandría el 2 de mayo de 373.",
+    "ideas": [
+      "Solo si Cristo es verdaderamente Dios de la misma sustancia del Padre puede salvar y divinizar al hombre.",
+      "La Encarnación del Verbo restaura en la humanidad la imagen divina borrada por el pecado.",
+      "Fijación temprana del canon completo de veintisiete libros del Nuevo Testamento en la Carta festal 39.",
+      "Estrecha alianza entre la ortodoxia doctrinal y la vida ascética de los monjes del desierto."
+    ],
+    "works": [
+      {
+        "title": "Sobre la encarnación del Verbo",
+        "original": "De incarnatione Verbi",
+        "date": "c. 318–335"
+      },
+      {
+        "title": "Discursos contra los arrianos",
+        "original": "Orationes contra Arianos",
+        "date": "c. 339–345"
+      },
+      {
+        "title": "Vida de Antonio",
+        "original": "Vita Antonii",
+        "date": "c. 357"
+      },
+      {
+        "title": "Cartas a Serapión sobre el Espíritu Santo",
+        "original": "Epistulae ad Serapionem",
+        "date": "c. 358–360"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Pues Él se hizo hombre para que nosotros fuésemos hechos Dios; y se manifestó a sí mismo por medio del cuerpo para que nosotros recibiéramos una idea del Padre invisible.",
+        "work": "Sobre la encarnación del Verbo (De incarnatione Verbi)",
+        "ref": "54, 3",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público",
+        "original": "Αὐτὸς γὰρ ἐνηνθρώπησεν, ἵνα ἡμεῖς θεοποιηθῶμεν."
+      },
+      {
+        "text": "Para este fin vino a nuestro mundo el Verbo de Dios, incorpóreo, incorruptible e inmaterial, aunque tampoco antes estaba lejos de nosotros.",
+        "work": "Sobre la encarnación del Verbo (De incarnatione Verbi)",
+        "ref": "8, 1",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Estas son las fuentes de la salvación, para que el que tiene sed se sacie con las palabras vivas que hay en ellas. Solo en ellas se anuncia la doctrina de la piedad. Que nadie añada a ellas ni quite nada de ellas.",
+        "work": "Carta festal 39",
+        "ref": "Año 367, sección sobre el canon bíblico",
+        "translation": "Traducción propia de Lux a partir del texto griego y copto de dominio público"
+      }
+    ],
+    "saintId": "atanasio-de-alejandria",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Athanasius»",
+        "url": "https://www.newadvent.org/cathen/02035a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Atanasio de Alejandría (20-VI-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070620.html"
+      }
+    ]
+  },
+  {
+    "id": "basilio-magno",
+    "name": "San Basilio Magno",
+    "born": {
+      "date": "c. 330",
+      "place": "Cesarea de Capadocia"
+    },
+    "died": {
+      "date": "1 de enero de 379",
+      "place": "Cesarea de Capadocia"
+    },
+    "century": 4,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "doctor": {
+      "order": 7,
+      "year": 1568,
+      "date": "1568-07-09",
+      "pope": "San Pío V",
+      "source": {
+        "label": "San Pío V, constitución «Quod a nobis» (9-VII-1568); desempate 1568 por orden cronológico de muerte (†379)",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Nacido en una familia cristiana ilustre de Capadocia, hermano de san Gregorio de Nisa y de santa Macrina, Basilio estudió retórica y filosofía en Cesarea, Constantinopla y Atenas junto a san Gregorio Nacianceno. Tras regresar a su tierra, abrazó el ascetismo, visitó a los monjes de Egipto y Siria y organizó una forma cenobítica equilibrada entre oración, trabajo y caridad. Elegido obispo de Cesarea en 370, defendió la unidad trinitaria y compuso el tratado Sobre el Espíritu Santo, demostrando su plena divinidad por la igualdad de gloria en el bautismo y la liturgia. Junto a las puertas de Cesarea levantó la «Basiliada», un gran complejo de hospitales, hospederías y asistencia a enfermos y pobres. Su legislación monástica sigue siendo la base del monacato cristiano en Oriente. Murió agotado por las penitencias y los desvelos pastorales el 1 de enero de 379.",
+    "ideas": [
+      "Igualdad divina del Espíritu Santo con el Padre y el Hijo manifestada en la doxología litúrgica y el bautismo.",
+      "El monacato cenobítico como vida fraterna ordenada al mandamiento del amor y al servicio social.",
+      "Función social de los bienes materiales: el pan que sobra al rico pertenece al hambriento.",
+      "Discernimiento crítico de la cultura clásica griega al servicio de la formación cristiana."
+    ],
+    "works": [
+      {
+        "title": "Sobre el Espíritu Santo",
+        "original": "De Spiritu Sancto",
+        "date": "375"
+      },
+      {
+        "title": "Homilías sobre el Hexamerón",
+        "original": "Homiliae in Hexaemeron",
+        "date": "c. 378"
+      },
+      {
+        "title": "Reglas mayores y menores",
+        "original": "Asceticon (Regulae fusius et brevius tractatae)",
+        "date": "c. 360–375"
+      },
+      {
+        "title": "Discurso a los jóvenes sobre el provecho de las letras griegas",
+        "original": "Ad adolescentes",
+        "date": "c. 370"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "El título propio y peculiar que se le da es el de Espíritu Santo, nombre que conviene especialmente a lo que es enteramente incorpóreo, puramente inmaterial e indivisible.",
+        "work": "Sobre el Espíritu Santo (De Spiritu Sancto)",
+        "ref": "IX, 22",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "basilio-magno",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Basil the Great»",
+        "url": "https://www.newadvent.org/cathen/02330b.htm"
+      },
+      {
+        "label": "Juan Pablo II, carta apostólica «Patres Ecclesiae» (2-I-1980)",
+        "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/1980/documents/hf_jp-ii_apl_02011980_patres-ecclesiae.html"
+      }
+    ]
+  },
+  {
+    "id": "gregorio-nacianceno",
+    "name": "San Gregorio Nacianceno",
+    "born": {
+      "date": "c. 329",
+      "place": "Arianzo (Capadocia)"
+    },
+    "died": {
+      "date": "c. 390",
+      "place": "Arianzo (Capadocia)"
+    },
+    "century": 4,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "title": "El Teólogo",
+    "doctor": {
+      "order": 8,
+      "year": 1568,
+      "date": "1568-07-09",
+      "pope": "San Pío V",
+      "source": {
+        "label": "San Pío V, constitución «Quod a nobis» (9-VII-1568); desempate 1568 por orden cronológico de muerte (†c. 390)",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Hijo del obispo de Nacianzo y de santa Nona, Gregorio recibió una esmerada formación literaria y filosófica en Cesarea, Alejandría y Atenas, donde forjó una profunda amistad con san Basilio. Aunque anhelaba el retiro contemplativo, fue llamado al sacerdocio y luego al episcopado para apoyar la reconstrucción de la fe nicena. En 379 acudió a Constantinopla, donde la comunidad católica apenas conservaba una pequeña capilla, la Anastasis, y predicó allí sus célebres cinco Discursos teológicos sobre la Trinidad y el Espíritu Santo. Presidió brevemente el Concilio de Constantinopla I en 381, aunque renunció a la sede para preservar la concordia entre los obispos y regresó a su retiro de Arianzo. Su obra poética y teológica le valió el título singular de «el Teólogo» en toda la cristiandad oriental. Murió en Arianzo hacia el año 390.",
+    "ideas": [
+      "En Cristo, lo que no es asumido por la Encarnación no es sanado: defensa íntegra de su alma y naturaleza humana.",
+      "Teología trinitaria luminosa basada en las relaciones de paternidad, filiación y procesión del Espíritu Santo.",
+      "La verdadera teología exige purificación interior, oración y reverencia ante el misterio de Dios.",
+      "Vocación contemplativa de la vida sacerdotal expresada en sus discursos apologéticos y poemas."
+    ],
+    "works": [
+      {
+        "title": "Cinco discursos teológicos",
+        "original": "Orationes theologicae (Or. 27–31)",
+        "date": "380"
+      },
+      {
+        "title": "Discurso apologético sobre la huida al Ponto",
+        "original": "Oratio 2 (Apologetica)",
+        "date": "362"
+      },
+      {
+        "title": "Carta 101 a Cledonio",
+        "original": "Epistula 101",
+        "date": "382"
+      },
+      {
+        "title": "Poemas teológicos y autobiográficos",
+        "original": "Carmina",
+        "date": "c. 381–390"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Lo que no es asumido no es curado; pero lo que está unido a Dios, eso mismo es salvado.",
+        "work": "Carta a Cledonio (Epistula 101)",
+        "ref": "101, 32 (PG 37, 181C)",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público",
+        "original": "Τὸ γὰρ ἀπρόσληπτον ἀθεράπευτον· ὃ δὲ ἥνωται τῷ Θεῷ, τοῦτο καὶ σώζεται."
+      },
+      {
+        "text": "No pertenece a cualquiera, amigos, filosofar acerca de Dios; el tema no es tan barato ni tan bajo, ni ante cualquier auditorio ni en todo momento.",
+        "work": "Discursos teológicos",
+        "ref": "Discurso 27 (Primero teológico), 3",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Dios siempre fue, siempre es y siempre será; o mejor aún, Dios siempre es, pues en sí mismo reúne y contiene todo el ser como un piélago infinito de sustancia.",
+        "work": "Discurso sobre la Teofanía",
+        "ref": "Discurso 38, 7",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "gregorio-nacianceno",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Gregory of Nazianzus»",
+        "url": "https://www.newadvent.org/cathen/07010b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencias generales sobre san Gregorio Nacianceno (8 y 22-VIII-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070808.html"
+      }
+    ]
+  },
+  {
+    "id": "juan-crisostomo",
+    "name": "San Juan Crisóstomo",
+    "born": {
+      "date": "c. 347",
+      "place": "Antioquía de Siria"
+    },
+    "died": {
+      "date": "14 de septiembre de 407",
+      "place": "Comana (Ponto)"
+    },
+    "century": 5,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "doctor": {
+      "order": 9,
+      "year": 1568,
+      "date": "1568-07-09",
+      "pope": "San Pío V",
+      "source": {
+        "label": "San Pío V, constitución «Quod a nobis» (9-VII-1568); desempate 1568 por orden cronológico de muerte (†407)",
+        "url": "https://www.newadvent.org/cathen/05075a.htm"
+      }
+    },
+    "bio": "Educado en Antioquía bajo el famoso retórico Libanio, Juan recibió el bautismo de adulto, vivió unos años en ascesis monástica y fue ordenado presbítero en 386. Durante doce años predicó en Antioquía series monumentales de homilías sobre el Génesis, Mateo, Juan y las cartas de san Pablo, ganándose más tarde el sobrenombre de «Crisóstomo» o «boca de oro». En 398 fue consagrado patriarca de Constantinopla, donde reformó el clero, promovió la caridad hacia los enfermos y denunció sin acepción de personas el lujo de la corte y la opresión a los desfavorecidos. Su rectitud le atrajo la hostilidad de la emperatriz Eudoxia y de sectores cortesanos, que lograron deponerlo y desterrarlo en 404. Murió durante el traslado forzoso en Comana del Ponto el 14 de septiembre de 407, pronunciando sus últimas palabras: «Gloria a Dios por todo». Sus escritos combinan exégesis literal antioquena, fervor eucarístico y conciencia social cristiana.",
+    "ideas": [
+      "El sacramento del altar es inseparable del «sacramento del hermano», que es el pobre.",
+      "Exégesis literal e histórica de la Escritura aplicada directamente a la conversión moral de los fieles.",
+      "La familia cristiana entendida como «pequeña Iglesia» donde se ora y se lee el Evangelio.",
+      "Realismo eucarístico: el mismo Cristo que está en la mesa sagrada aguarda en el mendigo a la puerta del templo."
+    ],
+    "works": [
+      {
+        "title": "Homilías sobre el Evangelio de san Mateo",
+        "original": "Homiliae in Matthaeum",
+        "date": "c. 390"
+      },
+      {
+        "title": "Sobre el sacerdocio",
+        "original": "De sacerdotio",
+        "date": "c. 387"
+      },
+      {
+        "title": "Homilías sobre las estatuas",
+        "original": "Homiliae ad populum Antiochenum",
+        "date": "387"
+      },
+      {
+        "title": "Catequesis bautismales",
+        "original": "Catecheses ad illuminandos",
+        "date": "c. 388–390"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "¿Deseas honrar el cuerpo de Cristo? No lo desprecies cuando está desnudo; no lo honres aquí en el templo con telas de seda mientras fuera lo descuidas sufriendo frío y desnudez.",
+        "work": "Homilías sobre el Evangelio de san Mateo",
+        "ref": "Homilía 50, 3 (PG 58, 508)",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "El nombre mismo de Iglesia no es nombre de separación, sino de unidad y de concordia.",
+        "work": "Homilías sobre la Primera Carta a los Corintios",
+        "ref": "Homilía 1, 1 (PG 61, 13)",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Haz de tu casa una iglesia y de tu cofrecillo una tesorería; conviértete en guardián de riquezas sagradas y administrador voluntario de los pobres.",
+        "work": "Homilías sobre la Primera Carta a los Corintios",
+        "ref": "Homilía 43 (sobre 1 Cor 16, 2)",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "juan-crisostomo",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. John Chrysostom»",
+        "url": "https://www.newadvent.org/cathen/08452b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencias generales sobre san Juan Crisóstomo (19 y 26-IX-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070919.html"
+      }
+    ]
+  },
+  {
+    "id": "buenaventura-de-bagnoregio",
+    "name": "San Buenaventura de Bagnoregio",
+    "fullName": "Giovanni di Fidanza",
+    "born": {
+      "date": "c. 1217–1221",
+      "place": "Bagnoregio (Lacio)"
+    },
+    "died": {
+      "date": "15 de julio de 1274",
+      "place": "Lyon"
+    },
+    "century": 13,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor seráfico (Doctor seraphicus)",
+    "doctor": {
+      "order": 10,
+      "year": 1588,
+      "date": "1588-03-14",
+      "pope": "Sixto V",
+      "source": {
+        "label": "Sixto V, bula «Triumphantis Hierusalem» (14-III-1588)",
+        "url": "https://www.newadvent.org/cathen/02648c.htm"
+      }
+    },
+    "bio": "Giovanni di Fidanza ingresó en la Orden de los Hermanos Menores hacia 1243 y estudió teología en la Universidad de París bajo Alejandro de Hales, obteniendo la licencia de maestro junto a santo Tomás de Aquino. Elegido ministro general de los franciscanos en 1257, gobernó la orden durante diecisiete años con equilibrio y redacción de constituciones que armonizaban la pobreza evangélica con el estudio y la predicación. Escribió la Legenda maior de san Francisco y el célebre Itinerario del alma hacia Dios, meditado en el monte Alverna. En su teología, toda la creación es espejo y vestigio de la Trinidad, y la sabiduría alcanza su culmen en la unión afectiva con Cristo crucificado. Nombrado cardenal obispo de Albano por Gregorio X, trabajó intensamente en la preparación del Concilio de Lyon II. Falleció en Lyon el 15 de julio de 1274 durante la celebración del concilio.",
+    "ideas": [
+      "La creación entera es vestigio, imagen o semejanza de Dios que conduce el alma hacia el Creador.",
+      "La teología cristiana integra el rigor intelectual con la unción de la oración y el amor.",
+      "Cristo crucificado es el único mediador y la puerta de la sabiduría mística.",
+      "Todas las artes y ciencias humanas se orientan como servidoras hacia la luz de la Sagrada Escritura."
+    ],
+    "works": [
+      {
+        "title": "Itinerario del alma hacia Dios",
+        "original": "Itinerarium mentis in Deum",
+        "date": "1259"
+      },
+      {
+        "title": "Breviloquio",
+        "original": "Breviloquium",
+        "date": "c. 1257"
+      },
+      {
+        "title": "Leyenda mayor de san Francisco",
+        "original": "Legenda maior sancti Francisci",
+        "date": "1263"
+      },
+      {
+        "title": "Reducción de las artes a la teología",
+        "original": "De reductione artium ad theologiam",
+        "date": "c. 1255"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Nadie crea que le basta la lectura sin la unción, la especulación sin la devoción, la investigación sin el asombro, la observación sin el júbilo, la ciencia sin la caridad, la inteligencia sin la humildad.",
+        "work": "Itinerario del alma hacia Dios (Itinerarium mentis in Deum)",
+        "ref": "Prólogo, 4",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Ne forte credat, quod sibi sufficiat lectio sine unctione, speculatio sine devotione, investigatio sine admiratione, circumspectio sine exsultatione, industria sine pietate, scientia sine caritate, intelligentia sine humilitate."
+      },
+      {
+        "text": "Todas las criaturas de este mundo sensible llevan el espíritu del contemplativo y del sabio hacia el Dios eterno, porque son sombras, ecos y pinturas de aquel Primer Principio.",
+        "work": "Itinerario del alma hacia Dios (Itinerarium mentis in Deum)",
+        "ref": "II, 11",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      },
+      {
+        "text": "No hay otro camino sino por el ardentísimo amor al Crucificado.",
+        "work": "Itinerario del alma hacia Dios (Itinerarium mentis in Deum)",
+        "ref": "Prólogo, 3",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Via autem non est nisi per ardentissimum amorem Crucifixi."
+      }
+    ],
+    "saintId": "buenaventura-de-bagnoregio",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Bonaventure»",
+        "url": "https://www.newadvent.org/cathen/02648c.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencias generales sobre san Buenaventura (3, 10 y 17-III-2010)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100303.html"
+      }
+    ]
+  },
+  {
+    "id": "anselmo-de-canterbury",
+    "name": "San Anselmo de Canterbury",
+    "born": {
+      "date": "c. 1033",
+      "place": "Aosta (Piamonte)"
+    },
+    "died": {
+      "date": "21 de abril de 1109",
+      "place": "Canterbury (Inglaterra)"
+    },
+    "century": 12,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor magnífico (Doctor magnificus)",
+    "doctor": {
+      "order": 11,
+      "year": 1720,
+      "date": "1720-02-03",
+      "pope": "Clemente XI",
+      "source": {
+        "label": "Clemente XI, decreto de proclamación como Doctor de la Iglesia (3-II-1720)",
+        "url": "https://www.newadvent.org/cathen/01546a.htm"
+      }
+    },
+    "bio": "Nacido en Aosta en los Alpes italianos, Anselmo ingresó en la abadía benedictina de Bec en Normandía en 1060, donde fue alumno de Lanfranco, prior y abad desde 1078. En la tranquilidad claustral redactó sus obras filosófico-teológicas fundamentales, como el Monologion y el Proslogion, dando origen al método escolástico de la «fe que busca entender». En 1093 fue elegido arzobispo de Canterbury y defendió con firmeza la libertad de la Iglesia frente a las investiduras reales de Guillermo II y Enrique I, padeciendo dos destierros. Durante el exilio compuso Cur Deus homo, explicando la necesidad y conveniencia de la Encarnación redentora de Cristo. Defendió en el Concilio de Bari la procesión del Espíritu Santo y destacó por su ternura espiritual en sus oraciones y meditaciones. Murió en Canterbury el 21 de abril de 1109.",
+    "ideas": [
+      "La fe que busca la inteligencia (fides quaerens intellectum): creer para comprender, sin reducir el misterio.",
+      "Dios pensado como «aquello mayor que lo cual nada puede pensarse» en el argumento del Proslogion.",
+      "La Encarnación y muerte del Dios-hombre responden gratuitamente al orden de la justicia y del amor.",
+      "Independencia espiritual de los pastores de la Iglesia frente al poder civil."
+    ],
+    "works": [
+      {
+        "title": "Proslogion",
+        "original": "Proslogion",
+        "date": "1077–1078"
+      },
+      {
+        "title": "Monologion",
+        "original": "Monologion",
+        "date": "1076"
+      },
+      {
+        "title": "Por qué Dios se hizo hombre",
+        "original": "Cur Deus homo",
+        "date": "1094–1098"
+      },
+      {
+        "title": "Oraciones y meditaciones",
+        "original": "Orationes sive meditationes",
+        "date": "c. 1070–1104"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "No busco, Señor, penetrar tu profundidad, porque de ningún modo comparo mi inteligencia con ella; pero deseo entender de algún modo tu verdad, que mi corazón cree y ama. Pues no busco entender para creer, sino que creo para entender.",
+        "work": "Proslogion",
+        "ref": "Capítulo 1",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Neque enim quaero intelligere ut credam, sed credo ut intelligam."
+      },
+      {
+        "text": "Creemos que tú eres algo mayor que lo cual nada puede pensarse.",
+        "work": "Proslogion",
+        "ref": "Capítulo 2",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Et quidem credimus te esse aliquid quo nihil maius cogitari possit."
+      }
+    ],
+    "saintId": "anselmo-de-canterbury",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Anselm»",
+        "url": "https://www.newadvent.org/cathen/01546a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Anselmo (23-IX-2009)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090923.html"
+      }
+    ]
+  },
+  {
+    "id": "isidoro-de-sevilla",
+    "name": "San Isidoro de Sevilla",
+    "born": {
+      "date": "c. 560",
+      "place": "Cartagena (Hispania)"
+    },
+    "died": {
+      "date": "4 de abril de 636",
+      "place": "Sevilla"
+    },
+    "century": 7,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "doctor": {
+      "order": 12,
+      "year": 1722,
+      "date": "1722-04-25",
+      "pope": "Inocencio XIII",
+      "source": {
+        "label": "Inocencio XIII, decreto de proclamación como Doctor de la Iglesia (25-IV-1722)",
+        "url": "https://www.newadvent.org/cathen/08186a.htm"
+      }
+    },
+    "bio": "Nacido en una familia hispanorromana profundamente cristiana de Cartagena, Isidoro fue educado por su hermano mayor san Leandro, a quien sucedió hacia el año 600 como arzobispo de Sevilla. Durante casi cuatro décadas impulsó la unidad espiritual y cultural de la Hispania visigoda tras la conversión del rey Recaredo al catolicismo. Presidió el IV Concilio de Toledo en 633, que organizó la formación del clero en escuelas catedralicias y unificó la liturgia hispánica. Su gran enciclopedia en veinte libros, las Etimologías, transmitió a toda la Europa medieval el saber antiguo cristianizado, desde la gramática y el derecho hasta la teología y las ciencias naturales. En sus Sentencias y Sinónimos ofreció síntesis claras de moral cristiana y oración contemplativa. Murió en Sevilla el 4 de abril de 636 tras recibir la penitencia pública en la basílica, considerado el último de los grandes Padres latinos occidentales.",
+    "ideas": [
+      "Diálogo constante con Dios: en la oración hablamos nosotros a Dios y en la lectura espiritual Dios nos habla.",
+      "Transmisión enciclopédica de todo el saber humano y sagrado para la educación cristiana del pueblo y del clero.",
+      "Consolidación conciliar de la disciplina eclesiástica, las escuelas episcopales y la liturgia hispana.",
+      "Valor de la justicia y del bien común como norma del gobernante cristiano."
+    ],
+    "works": [
+      {
+        "title": "Etimologías",
+        "original": "Etymologiae sive Origines",
+        "date": "c. 615–636"
+      },
+      {
+        "title": "Sentencias",
+        "original": "Sententiarum libri tres",
+        "date": "c. 612–615"
+      },
+      {
+        "title": "Sobre los oficios eclesiásticos",
+        "original": "De ecclesiasticis officiis",
+        "date": "c. 598–615"
+      },
+      {
+        "title": "Historia de los godos, vándalos y suevos",
+        "original": "Historia Gothorum",
+        "date": "c. 624"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Quien desee estar siempre con Dios debe orar con frecuencia y leer con frecuencia; pues cuando oramos hablamos nosotros mismos con Dios, y cuando leemos es Dios quien habla con nosotros.",
+        "work": "Sentencias",
+        "ref": "Libro III, Capítulo 8, 2",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Qui vult cum Deo semper esse, frequenter debet orare, frequenter et legere. Nam cum oramus, ipsi cum Deo loquimur; cum vero legimus, Deus nobiscum loquitur."
+      },
+      {
+        "text": "Rey serás si obrares rectamente; si no lo hicieres, no lo serás.",
+        "work": "Etimologías",
+        "ref": "IX, 3, 4",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Rex eris si recte facias, si non facias, non eris."
+      },
+      {
+        "text": "Por las oraciones somos purificados y por las lecturas somos instruidos; ambas cosas son buenas si es posible, y si no lo es, es mejor orar que leer.",
+        "work": "Sentencias",
+        "ref": "Libro III, Capítulo 8, 1",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Orationibus mundamur, lectionibus instruimur; utrumque bonum, si liceat; si non liceat, melius est orare quam legere."
+      }
+    ],
+    "saintId": "isidoro-de-sevilla",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Isidore of Seville»",
+        "url": "https://www.newadvent.org/cathen/08186a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Isidoro de Sevilla (18-VI-2008)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080618.html"
+      }
+    ]
+  },
+  {
+    "id": "pedro-crisologo",
+    "name": "San Pedro Crisólogo",
+    "born": {
+      "date": "c. 380–406",
+      "place": "Imola (Emilia-Romaña)"
+    },
+    "died": {
+      "date": "c. 450",
+      "place": "Imola"
+    },
+    "century": 5,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "doctor": {
+      "order": 13,
+      "year": 1729,
+      "date": "1729-02-19",
+      "pope": "Benedicto XIII",
+      "source": {
+        "label": "Benedicto XIII, decreto de proclamación como Doctor de la Iglesia (10-II-1729)",
+        "url": "https://www.newadvent.org/cathen/11762c.htm"
+      }
+    },
+    "bio": "Natural de Imola y formado por el obispo Cornelio de esa ciudad, Pedro fue elegido arzobispo de Rávena hacia el año 433, cuando la urbe era sede de la corte imperial de Occidente. Se entregó por completo a la predicación breve, incisiva y accesible al pueblo, lo que le valió el apodo posterior de «Crisólogo», palabra de oro. Se conservan cerca de ciento ochenta sermones suyos, sobre todo comentarios a los Evangelios, a las parábolas, al Credo y al Padre Nuestro. Combatió los restos de idolatría pagana y mantuvo correspondencia doctrinal con san León Magno, rechazando la herejía monofisita de Eutiques y recomendando acatar la autoridad del obispo de Roma. Su pastoral subraya la unión inseparable entre la oración, el ayuno y la misericordia práctica con los necesitados. Murió en su ciudad natal hacia el año 450.",
+    "ideas": [
+      "Unidad indivisible entre oración, ayuno y limosna misericordiosa en la vida cristiana.",
+      "Pedagogía bíblica de la homilía breve, clara y encarnada en la vida cotidiana.",
+      "Centralidad de la fe recibida de Pedro como guía segura frente a las disputas cristológicas.",
+      "La misericordia del hombre con su prójimo abre el oído de Dios a la súplica del creyente."
+    ],
+    "works": [
+      {
+        "title": "Colección de Sermones",
+        "original": "Sermones (Collectio Feliciana)",
+        "date": "c. 433–450"
+      },
+      {
+        "title": "Carta a Eutiques",
+        "original": "Epistula ad Eutychen",
+        "date": "449"
+      }
+    ],
+    "quotes": [],
+    "saintId": "pedro-crisologo",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1911), «St. Peter Chrysologus»",
+        "url": "https://www.newadvent.org/cathen/11762c.htm"
+      }
+    ]
+  },
+  {
+    "id": "leon-magno",
+    "name": "San León Magno",
+    "fullName": "León I",
+    "born": {
+      "date": "c. 400",
+      "place": "Toscana"
+    },
+    "died": {
+      "date": "10 de noviembre de 461",
+      "place": "Roma"
+    },
+    "century": 5,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "doctor": {
+      "order": 14,
+      "year": 1754,
+      "date": "1754-10-15",
+      "pope": "Benedicto XIV",
+      "source": {
+        "label": "Benedicto XIV, bula de proclamación como Doctor de la Iglesia (15-X-1754)",
+        "url": "https://www.newadvent.org/cathen/09154b.htm"
+      }
+    },
+    "bio": "Archidiácono influyente de la Iglesia de Roma bajo Celestino I y Sixto III, León fue elegido papa en 440 mientras cumplía una misión diplomática en la Galia. Su pontificado coincidió con el desmoronamiento político del Imperio de Occidente; en 452 salió al encuentro de Atila junto al río Mincio para disuadirlo de marchar sobre Roma, y en 455 intercedió ante Genserico para evitar la matanza de los habitantes. En el plano teológico, su carta dogmática a Flaviano de Constantinopla, el Tomus ad Flavianum de 449, formuló con precisión cristalina la fe en Cristo, una sola persona divina en dos naturalezas íntegras. Cuando fue leída en el Concilio de Calcedonia en 451, los padres conciliares aclamaron: «Pedro ha hablado por boca de León». Sus noventa y seis sermones litúrgicos y su epistolario expresan con majestad la dignidad del bautizado y la presencia viva de Cristo en la liturgia. Murió en Roma el 10 de noviembre de 461.",
+    "ideas": [
+      "Cristo es una única persona en dos naturalezas —divina y humana— sin confusión ni separación.",
+      "El ministerio petrino continúa en el obispo de Roma como garante de la comunión universal.",
+      "La redención confiere al cristiano una dignidad filial inmensa que debe reflejarse en su vida moral.",
+      "Lo que fue visible en nuestro Redentor ha pasado ahora a los sacramentos de la Iglesia."
+    ],
+    "works": [
+      {
+        "title": "Carta dogmática a Flaviano",
+        "original": "Tomus ad Flavianum (Epistula 28)",
+        "date": "449"
+      },
+      {
+        "title": "Sermones sobre el año litúrgico",
+        "original": "Sermones",
+        "date": "440–461"
+      },
+      {
+        "title": "Epistolario",
+        "original": "Epistulae",
+        "date": "440–461"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Reconoce, oh cristiano, tu dignidad y, hecho partícipe de la naturaleza divina, no quieras volver con una conducta indigna a tu antigua bajeza. Recuerda de qué Cabeza y de qué Cuerpo eres miembro.",
+        "work": "Sermones",
+        "ref": "Sermón 21 (Primero sobre la Natividad), 3",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Agnosce, o christiane, dignitatem tuam, et divinae consors factus naturae, noli in veterem vilitatem degeneri conversatione redire."
+      },
+      {
+        "text": "Lo que era visible en nuestro Redentor ha pasado a los sacramentos.",
+        "work": "Sermones",
+        "ref": "Sermón 74 (Sobre la Ascensión, 2), 2",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Quod itaque Redemptoris nostri conspicuum fuit, in sacramenta transivit."
+      },
+      {
+        "text": "Así pues, permaneciendo íntegras las propiedades de una y otra naturaleza y uniéndose ambas en una sola persona, la humildad fue asumida por la majestad, la debilidad por la fuerza, la mortalidad por la eternidad.",
+        "work": "Carta a Flaviano (Tomus ad Flavianum)",
+        "ref": "Epístola 28, 3",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "saintId": "leon-magno",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «Pope St. Leo I (the Great)»",
+        "url": "https://www.newadvent.org/cathen/09154b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san León Magno (5-III-2008)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080305.html"
+      }
+    ]
+  },
+  {
+    "id": "pedro-damian",
+    "name": "San Pedro Damián",
+    "born": {
+      "date": "1007",
+      "place": "Rávena (Italia)"
+    },
+    "died": {
+      "date": "21 de febrero de 1072",
+      "place": "Faenza"
+    },
+    "century": 11,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 15,
+      "year": 1828,
+      "date": "1828-09-27",
+      "pope": "León XII",
+      "source": {
+        "label": "León XII, decreto de proclamación como Doctor de la Iglesia (27-IX-1828)",
+        "url": "https://www.newadvent.org/cathen/11764a.htm"
+      }
+    },
+    "bio": "Huérfano desde niño y maltratado en su infancia, Pedro fue acogido por un hermano sacerdote que le permitió estudiar en Rávena, Faenza y Parma hasta llegar a ser un reputado maestro. Hacia 1035 dejó la cátedra para ingresar en el eremitorio de Fonte Avellana, donde fue elegido prior en 1043 y promovió una intensa vida de oración, estudio y austeridad. Llamado por varios papas para colaborar en la reforma gregoriana, fue nombrado cardenal obispo de Ostia en 1057 y enviado como legado a Milán, Francia y Alemania contra la simonía y el nicolaísmo. En sus escritos meditó sobre la omnipotencia divina, la pureza del clero y la comunión espiritual de toda la Iglesia que reza en el oficio divino. Aunque anhelaba siempre el silencio de su ermita, obedeció al papado hasta sus últimos meses. Murió en Faenza en la noche del 21 al 22 de febrero de 1072 cuando regresaba de una misión de paz en Rávena.",
+    "ideas": [
+      "La reforma moral de la Iglesia exige ante todo la santidad de vida, la pobreza y la castidad del clero.",
+      "Incluso el eremita que ora en la celda está unido vitalmente a toda la Iglesia como miembro de un mismo cuerpo.",
+      "La omnipotencia y sabiduría de Dios trascienden los límites de la necesidad meramente humana.",
+      "Servicio humilde de las ciencias profanas subordinadas a la sabiduría de la cruz."
+    ],
+    "works": [
+      {
+        "title": "Opúsculo «Dominus vobiscum»",
+        "original": "Liber qui appellatur Dominus vobiscum (Epistula 28)",
+        "date": "c. 1050"
+      },
+      {
+        "title": "Sobre la omnipotencia divina",
+        "original": "De divina omnipotentia (Epistula 119)",
+        "date": "1067"
+      },
+      {
+        "title": "Libro Gomorriano",
+        "original": "Liber Gomorrhianus",
+        "date": "c. 1049"
+      },
+      {
+        "title": "Epistolario y sermones",
+        "original": "Epistulae et Sermones",
+        "date": "1043–1072"
+      }
+    ],
+    "quotes": [],
+    "saintId": "pedro-damian",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1911), «St. Peter Damian»",
+        "url": "https://www.newadvent.org/cathen/11764a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Pedro Damián (9-IX-2009)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090909.html"
+      }
+    ]
+  },
+  {
+    "id": "bernardo-de-claraval",
+    "name": "San Bernardo de Claraval",
+    "born": {
+      "date": "1090",
+      "place": "Fontaine-lès-Dijon (Borgoña)"
+    },
+    "died": {
+      "date": "20 de agosto de 1153",
+      "place": "Claraval (Francia)"
+    },
+    "century": 12,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor melifluo (Doctor mellifluus)",
+    "doctor": {
+      "order": 16,
+      "year": 1830,
+      "date": "1830-08-20",
+      "pope": "Pío VIII",
+      "source": {
+        "label": "Pío VIII, decreto de proclamación como Doctor de la Iglesia (20-VIII-1830)",
+        "url": "https://www.newadvent.org/cathen/02498d.htm"
+      }
+    },
+    "bio": "Hijo de una familia noble de Borgoña, Bernardo ingresó en 1112 en el joven monasterio del Císter junto con treinta compañeros, entre ellos varios de sus hermanos. Tres años después fundó la abadía de Claraval, de la que fue abad durante treinta y ocho años y desde donde impulsó decenas de nuevas fundaciones cistercienses en toda Europa. Su predicación vibrante, sus tratados místicos y su devoción mariana le ganaron el título de «Doctor melifluo», boca de miel. A pesar de su amor por el silencio monástico, intervino decisivamente para superar el cisma de Anacleto II en favor de Inocencio II y aconsejó a su antiguo discípulo el papa Eugenio III en el tratado Sobre la consideración. En sus sermones sobre el Cantar de los Cantares y en Sobre el amor a Dios describió el itinerario del alma desde el amor propio hasta amar a Dios únicamente por Él mismo. Murió en Claraval el 20 de agosto de 1153.",
+    "ideas": [
+      "La causa de amar a Dios es el mismo Dios, y la medida de ese amor es amar sin medida.",
+      "María es el acueducto por el cual la gracia de Cristo desciende hacia los creyentes, estrella en las tempestades.",
+      "La humildad es el fundamento del conocimiento propio y de toda ascensión mística hacia Dios.",
+      "Equilibrio en el servicio eclesial: el pastor no debe darse solo a la acción olvidando la oración («vaso» antes que «canal»)."
+    ],
+    "works": [
+      {
+        "title": "Sobre el amor a Dios",
+        "original": "De diligendo Deo",
+        "date": "c. 1126–1141"
+      },
+      {
+        "title": "Sermones sobre el Cantar de los Cantares",
+        "original": "Sermones super Cantica Canticorum",
+        "date": "1135–1153"
+      },
+      {
+        "title": "Sobre la consideración",
+        "original": "De consideratione",
+        "date": "1149–1153"
+      },
+      {
+        "title": "Homilías en alabanza de la Virgen Madre",
+        "original": "Homiliae super Missus est",
+        "date": "c. 1120"
+      }
+    ],
+    "quotes": [],
+    "saintId": "bernardo-de-claraval",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Bernard of Clairvaux»",
+        "url": "https://www.newadvent.org/cathen/02498d.htm"
+      },
+      {
+        "label": "Pío XII, encíclica «Doctor mellifluus» en el VIII centenario de san Bernardo (24-V-1953)",
+        "url": "https://www.vatican.va/content/pius-xii/es/encyclicals/documents/hf_p-xii_enc_24051953_doctor-mellifluus.html"
+      }
+    ]
+  },
+  {
+    "id": "hilario-de-poitiers",
+    "name": "San Hilario de Poitiers",
+    "born": {
+      "date": "c. 315",
+      "place": "Poitiers (Galia)"
+    },
+    "died": {
+      "date": "c. 367",
+      "place": "Poitiers"
+    },
+    "century": 4,
+    "groups": [
+      "doctor",
+      "latino"
+    ],
+    "doctor": {
+      "order": 17,
+      "year": 1851,
+      "date": "1851-05-13",
+      "pope": "Pío IX",
+      "source": {
+        "label": "Pío IX, decreto de proclamación como Doctor de la Iglesia (13-V-1851)",
+        "url": "https://www.newadvent.org/cathen/07349b.htm"
+      }
+    },
+    "bio": "Nacido en una familia culta de Poitiers, Hilario pasó de la filosofía pagana al cristianismo al meditar el Antiguo Testamento y el prólogo del Evangelio de san Juan. Siendo padre de familia, fue elegido obispo de Poitiers hacia el año 350. Al oponerse a las fórmulas arrianas impuestas por Constancio II, fue desterrado a Frigia en 356, donde aprovechó el exilio para profundizar en la teología griega y escribir Sobre la Trinidad y Sobre los sínodos. De regreso a la Galia hacia 360 trabajó incansablemente por reconciliar a los obispos en la fe de Nicea, mereciendo ser llamado «el Atanasio de Occidente». Redactó además el primer comentario latino íntegro a Mateo e himnos litúrgicos. Murió en Poitiers hacia 367.",
+    "ideas": [
+      "Primer gran tratado sistemático en lengua latina sobre el misterio de la Santísima Trinidad.",
+      "Puente teológico entre la tradición griega oriental y la Iglesia latina occidental.",
+      "La inteligencia humana debe someterse con reverencia a la revelación de Dios, sin forzar las palabras sobre su ser.",
+      "Diálogo firme y caritativo con los obispos confundidos para devolverlos a la confesión nicena."
+    ],
+    "works": [
+      {
+        "title": "Sobre la Trinidad",
+        "original": "De Trinitate",
+        "date": "356–360"
+      },
+      {
+        "title": "Sobre los sínodos",
+        "original": "De synodis",
+        "date": "358–359"
+      },
+      {
+        "title": "Comentario al Evangelio de san Mateo",
+        "original": "In Matthaeum",
+        "date": "c. 353–355"
+      },
+      {
+        "title": "Tratados sobre los Salmos",
+        "original": "Tractatus super Psalmos",
+        "date": "c. 364–367"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Cuando se trate de las cosas de Dios, concedamos a Dios el conocimiento de sí mismo y sirvamos a sus palabras con piedad y veneración; pues testigo idóneo de sí mismo es aquel que no es conocido sino por sí propio.",
+        "work": "Sobre la Trinidad (De Trinitate)",
+        "ref": "Libro I, 18",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Cum itaque de rebus Dei erit sermo, concedamus cognitionem sui Deo, dictisque eius pia veneratione famulemur. Idoneus enim sibi testis est, qui nisi per se cognitus non est."
+      },
+      {
+        "text": "El mejor lector es aquel que espera el entendimiento de lo que se dice a partir de lo dicho más bien que imponérselo.",
+        "work": "Sobre la Trinidad (De Trinitate)",
+        "ref": "Libro I, 18",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Optimus enim lector est, qui dictorum intelligentiam exspectet ex dictis potius quam imponat."
+      },
+      {
+        "text": "Los creyentes han hallado siempre su plenitud en aquella divina palabra que nuestros oídos escucharon proclamar en el Evangelio: «Vayan y enseñen a todas las naciones, bautizándolas en el nombre del Padre y del Hijo y del Espíritu Santo».",
+        "work": "Sobre la Trinidad (De Trinitate)",
+        "ref": "Libro II, 1",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "saintId": "hilario-de-poitiers",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Hilary of Poitiers»",
+        "url": "https://www.newadvent.org/cathen/07349b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Hilario de Poitiers (10-X-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071010.html"
+      }
+    ]
+  },
+  {
+    "id": "alfonso-maria-de-ligorio",
+    "name": "San Alfonso María de Ligorio",
+    "born": {
+      "date": "27 de septiembre de 1696",
+      "place": "Marianella (Nápoles)"
+    },
+    "died": {
+      "date": "1 de agosto de 1787",
+      "place": "Pagani (Salerno)"
+    },
+    "century": 18,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor muy celoso (Doctor zelantissimus)",
+    "doctor": {
+      "order": 18,
+      "year": 1871,
+      "date": "1871-03-23",
+      "pope": "Pío IX",
+      "source": {
+        "label": "Pío IX (proclamación del 23-III-1871; breve apostólico del 7-VII-1871)",
+        "url": "https://www.newadvent.org/cathen/01334a.htm"
+      }
+    },
+    "bio": "Brillante abogado napolitano doctorado a los dieciséis años, Alfonso dejó los tribunales en 1723 para servir a los enfermos y más abandonados. Ordenado sacerdote en 1726, fundó en 1732 los redentoristas para predicar misiones populares a los campesinos del sur de Italia. Consagrado obispo de Sant'Agata de' Goti en 1762, gobernó con celo ejemplar hasta que la enfermedad lo obligó a renunciar en 1775. En su célebre Theologia moralis superó tanto el rigorismo jansenista como el laxismo, guiando con misericordia a los confesores. Obras como Las glorias de María, Visitas al Santísimo Sacramento y Del gran medio de la oración nutrieron la piedad católica popular. Murió en Pagani el 1 de agosto de 1787.",
+    "ideas": [
+      "La oración confiada y perseverante es el medio necesario y universal para alcanzar la gracia y la salvación.",
+      "Equilibrio en la teología moral que evita tanto el rigorismo desesperante como el laxismo.",
+      "Centralidad afectiva de la Encarnación, la Pasión y la Eucaristía como pruebas del amor de Cristo.",
+      "Devoción filial a María como madre de misericordia y camino seguro hacia Jesús."
+    ],
+    "works": [
+      {
+        "title": "Teología moral",
+        "original": "Theologia moralis",
+        "date": "1748–1785"
+      },
+      {
+        "title": "Las glorias de María",
+        "original": "Le glorie di Maria",
+        "date": "1750"
+      },
+      {
+        "title": "Visitas al Santísimo Sacramento",
+        "original": "Visite al SS. Sacramento",
+        "date": "1745"
+      },
+      {
+        "title": "Del gran medio de la oración",
+        "original": "Del gran mezzo della preghiera",
+        "date": "1759"
+      }
+    ],
+    "quotes": [],
+    "saintId": "alfonso-maria-de-ligorio",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Alphonsus Liguori»",
+        "url": "https://www.newadvent.org/cathen/01334a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Alfonso María de Ligorio (30-III-2011)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110330.html"
+      }
+    ]
+  },
+  {
+    "id": "francisco-de-sales",
+    "name": "San Francisco de Sales",
+    "born": {
+      "date": "21 de agosto de 1567",
+      "place": "Castillo de Sales (Saboya)"
+    },
+    "died": {
+      "date": "28 de diciembre de 1622",
+      "place": "Lyon"
+    },
+    "century": 17,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 19,
+      "year": 1877,
+      "date": "1877-07-19",
+      "pope": "Pío IX",
+      "source": {
+        "label": "Pío IX, decreto del 19-VII-1877 y breve apostólico «Dives in misericordia» (16-XI-1877)",
+        "url": "https://www.newadvent.org/cathen/06220a.htm"
+      }
+    },
+    "bio": "Primogénito noble saboyano, Francisco se doctoró en derecho en Padua y renunció al porvenir secular para ordenarse sacerdote en 1593. Durante la misión del Chablais atrajo con mansedumbre y hojas impresas a miles de calvinistas a la fe católica. Obispo de Ginebra con sede en Annecy desde 1602, visitó sus parroquias montañosas y renovó la catequesis y la vida del clero. Su Introducción a la vida devota mostró que los laicos están llamados a la santidad en medio del matrimonio y los oficios civiles. Con santa Juana Francisca de Chantal fundó la Visitación en 1610 y culminó su doctrina mística en el Tratado del amor de Dios. Murió en Lyon el 28 de diciembre de 1622.",
+    "ideas": [
+      "Llamada universal a la santidad: la verdadera devoción se adapta a todos los estados de vida, también en el mundo y el matrimonio.",
+      "La dulzura y la paciencia vencen mejor los corazones que la dureza y la polémica agresiva.",
+      "El amor de Dios es la plenitud y el motor interior de la vida cristiana, vivido en lo pequeño de cada día.",
+      "Abandono confiado en la divina Providencia: no pedir nada y no rechazar nada de la mano de Dios."
+    ],
+    "works": [
+      {
+        "title": "Introducción a la vida devota",
+        "original": "Introduction à la vie dévote",
+        "date": "1609"
+      },
+      {
+        "title": "Tratado del amor de Dios",
+        "original": "Traité de l'amour de Dieu",
+        "date": "1616"
+      },
+      {
+        "title": "Las Controversias",
+        "original": "Les Controverses",
+        "date": "1594–1598"
+      },
+      {
+        "title": "Conversaciones espirituales",
+        "original": "Entretiens spirituels",
+        "date": "1610–1622"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Aspiras a la devoción, querida Filotea, porque como cristiana sabes que es una virtud sumamente agradable a la divina Majestad.",
+        "work": "Introducción a la vida devota",
+        "ref": "Parte I, Capítulo 1",
+        "translation": "Traducción propia de Lux a partir del texto francés de dominio público",
+        "original": "Vous aspirez à la dévotion, très chère Philothée, parce qu'étant chrétienne vous savez que c'est une vertu extrêmement agréable à la divine Majesté."
+      },
+      {
+        "text": "La devoción debe practicarse de modo diferente por el caballero, por el artesano, por el criado, por el príncipe, por la viuda, por la doncella y por la mujer casada; es más, su práctica debe acomodarse a las fuerzas, ocupaciones y deberes de cada persona.",
+        "work": "Introducción a la vida devota",
+        "ref": "Parte I, Capítulo 3",
+        "translation": "Traducción propia de Lux a partir del texto francés de dominio público"
+      }
+    ],
+    "saintId": "francisco-de-sales",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1909), «St. Francis de Sales»",
+        "url": "https://www.newadvent.org/cathen/06220a.htm"
+      },
+      {
+        "label": "Francisco, carta apostólica «Totum amoris est» en el IV centenario de la muerte de san Francisco de Sales (28-XII-2022)",
+        "url": "https://www.vatican.va/content/francesco/es/apost_letters/documents/20221228-totum-amoris-est.html"
+      }
+    ]
+  },
+  {
+    "id": "cirilo-de-alejandria",
+    "name": "San Cirilo de Alejandría",
+    "born": {
+      "date": "c. 378",
+      "place": "Alejandría (Egipto)"
+    },
+    "died": {
+      "date": "27 de junio de 444",
+      "place": "Alejandría (Egipto)"
+    },
+    "century": 5,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "title": "Doctor de la Encarnación (Doctor Incarnationis)",
+    "doctor": {
+      "order": 20,
+      "year": 1882,
+      "date": "1882-07-28",
+      "pope": "León XIII",
+      "source": {
+        "label": "León XIII, decreto de la Sagrada Congregación de Ritos (28-VII-1882); desempate por orden alfabético en español",
+        "url": "https://www.newadvent.org/cathen/04592b.htm"
+      }
+    },
+    "bio": "Sobrino del patriarca Teófilo de Alejandría, Cirilo recibió una sólida formación bíblica y teológica antes de suceder a su tío en la sede alejandrina en el año 412. Sus primeros escritos fueron amplios comentarios bíblicos y tratados trinitarios contra el arrianismo tardío, como el Tesoro sobre la Trinidad. A partir de 428 se enfrentó con vigor a Nestorio, patriarca de Constantinopla, quien rechazaba llamar a María Theotokos, «Madre de Dios», y dividía a Cristo en dos sujetos distintos. Con el respaldo del papa san Celestino I, Cirilo presidió el Concilio de Éfeso en 431, que proclamó la unidad personal del Verbo encarnado y el título mariano de Madre de Dios. Posteriormente firmó en 433 la Fórmula de Unión con Juan de Antioquía, mostrando apertura para restaurar la comunión eclesial sin renunciar al dogma. Murió en Alejandría el 27 de junio de 444, venerado como columna de la cristología ortodoxa.",
+    "ideas": [
+      "En Cristo hay un solo sujeto personal: el Verbo eterno hecho carne, por lo cual María es verdaderamente Madre de Dios (Theotokos).",
+      "La Eucaristía comunica la carne vivificante del mismo Hijo de Dios y nos une corporal y espiritualmente a Él.",
+      "La unidad cristiana exige firmeza en la verdad cristológica unida a la caridad que busca fórmulas de reconciliación.",
+      "Todo el Antiguo Testamento prefigura espiritualmente el misterio de Cristo y su Iglesia."
+    ],
+    "works": [
+      {
+        "title": "Cartas dogmáticas a Nestorio",
+        "original": "Epistulae ad Nestorium",
+        "date": "429–430"
+      },
+      {
+        "title": "Sobre la recta fe",
+        "original": "De recta fide",
+        "date": "430"
+      },
+      {
+        "title": "Comentario al Evangelio de san Juan",
+        "original": "Commentarius in Ioannem",
+        "date": "c. 425–428"
+      },
+      {
+        "title": "Tesoro de la santa y consustancial Trinidad",
+        "original": "Thesaurus de sancta et consubstantiali Trinitate",
+        "date": "c. 423"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Si alguien no confiesa que el Emmanuel es verdaderamente Dios y que por ello la santa Virgen es Madre de Dios —pues dio a luz según la carne al Verbo de Dios hecho carne—, sea anatema.",
+        "work": "Tercera carta a Nestorio",
+        "ref": "Anatematismo 1 (PG 77, 120)",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "No decimos que la naturaleza del Verbo, transformándose, se haya hecho carne... sino que el Verbo, habiendo unido consigo según hipóstasis una carne animada por un alma racional, se hizo hombre de modo inefable e incomprensible.",
+        "work": "Segunda carta a Nestorio",
+        "ref": "Epístola 4 (PG 77, 45)",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "cirilo-de-alejandria",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «St. Cyril of Alexandria»",
+        "url": "https://www.newadvent.org/cathen/04592b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Cirilo de Alejandría (3-X-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071003.html"
+      }
+    ]
+  },
+  {
+    "id": "cirilo-de-jerusalen",
+    "name": "San Cirilo de Jerusalén",
+    "born": {
+      "date": "c. 315",
+      "place": "Jerusalén o cercanías"
+    },
+    "died": {
+      "date": "18 de marzo de 386",
+      "place": "Jerusalén"
+    },
+    "century": 4,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "doctor": {
+      "order": 21,
+      "year": 1882,
+      "date": "1882-07-28",
+      "pope": "León XIII",
+      "source": {
+        "label": "León XIII, decreto de la Sagrada Congregación de Ritos (28-VII-1882); desempate por orden alfabético en español",
+        "url": "https://www.newadvent.org/cathen/04595b.htm"
+      }
+    },
+    "bio": "Educado en Jerusalén en la Escritura y los Padres, Cirilo fue ordenado presbítero hacia 343 y elegido obispo de la Ciudad Santa hacia 348 o 350. En la basílica del Santo Sepulcro pronunció ante los catecúmenos que se preparaban para el bautismo sus famosas veinticuatro Catequesis, obra cumbre de la pedagogía sacramental de la Iglesia antigua. Las dieciocho primeras explican el Credo artículo por artículo, mientras que las cinco últimas, llamadas mistagógicas, revelan tras la Vigilia Pascual el sentido profundo del bautismo, la unción con el crisma y la Eucaristía. Por su oposición al arrianismo y a las presiones de Acacio de Cesarea, Cirilo fue desterrado en tres ocasiones, pasando más de dieciséis años lejos de su diócesis. En 381 participó en el Concilio de Constantinopla I, que reconoció su fidelidad ortodoxa. Murió en Jerusalén alrededor del año 386.",
+    "ideas": [
+      "Catequesis mistagógica: los sacramentos se viven primero y se explican después desde la experiencia litúrgica.",
+      "La Iglesia se llama «católica» porque se extiende por todo el orbe, enseña toda la verdad y sana toda clase de pecados.",
+      "Realismo de la Eucaristía: el pan y el vino consagrados son el Cuerpo y la Sangre de Cristo aunque los sentidos perciban pan y vino.",
+      "El agua viva del Espíritu Santo transforma de modo único cada alma según su necesidad."
+    ],
+    "works": [
+      {
+        "title": "Procatequesis y dieciocho Catequesis a los iluminandos",
+        "original": "Catecheses ad illuminandos",
+        "date": "c. 348–350"
+      },
+      {
+        "title": "Cinco Catequesis mistagógicas (atribuidas también a su sucesor Juan II o recogidas de su predicación)",
+        "original": "Catecheses mystagogicae",
+        "date": "c. 350–386"
+      },
+      {
+        "title": "Carta al emperador Constancio",
+        "original": "Epistula ad Constantium",
+        "date": "351"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Porque no podíamos contemplarlo ni gozar de Él tal como era, se hizo lo que nosotros somos para que así pudiéramos gozar de Él.",
+        "work": "Catequesis a los iluminandos",
+        "ref": "Catequesis 12, 13",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público",
+        "original": "Ἐπειδὴ γὰρ οὐκ ἠδυνάμεθα ἀπολαῦσαι αὐτοῦ, οὐδὲ ἰδεῖν ὡς ἦν, γέγονε τὰ ἡμεῖς, ἵνα δυνηθῶμεν ἀπολαῦσαι αὐτοῦ."
+      },
+      {
+        "text": "Se llama Católica porque está difundida por todo el orbe desde un extremo de la tierra hasta el otro, y porque enseña universalmente y sin omisión todos los dogmas que deben llegar al conocimiento de los hombres.",
+        "work": "Catequesis a los iluminandos",
+        "ref": "Catequesis 18, 23",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Participemos con plena certeza como del Cuerpo y de la Sangre de Cristo: pues bajo la figura del pan se te da su Cuerpo y bajo la figura del vino se te da su Sangre.",
+        "work": "Catequesis mistagógicas",
+        "ref": "Catequesis 22 (Mistagógica IV), 3",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "cirilo-de-jerusalen",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1908), «St. Cyril of Jerusalem»",
+        "url": "https://www.newadvent.org/cathen/04595b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Cirilo de Jerusalén (27-VI-2007)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070627.html"
+      }
+    ]
+  },
+  {
+    "id": "juan-damasceno",
+    "name": "San Juan Damasceno",
+    "fullName": "Yuhanna ibn Mansur (Juan de Damasco)",
+    "born": {
+      "date": "c. 675",
+      "place": "Damasco (Siria)"
+    },
+    "died": {
+      "date": "c. 749",
+      "place": "Monasterio de Mar Saba (Judea)"
+    },
+    "century": 8,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "doctor": {
+      "order": 22,
+      "year": 1890,
+      "pope": "León XIII",
+      "source": {
+        "label": "León XIII, declaración como Doctor de la Iglesia (1890)",
+        "url": "https://www.newadvent.org/cathen/08459b.htm"
+      }
+    },
+    "bio": "Nacido en una familia cristiana árabe de Damasco que servía en la corte omeya, Juan recibió una esmerada formación clásica y teológica. Hacia el año 700 dejó su alto cargo civil y se hizo monje en San Sabas, cerca de Jerusalén, donde recibió el presbiterado. Cuando León III prohibió las imágenes sagradas en 726, escribió tres discursos defendiendo los iconos a partir de la Encarnación real del Verbo. Su obra maestra, la Fuente del conocimiento —que incluye la Exposición de la fe ortodoxa—, sintetizó la patrística griega e influyó hondamente en la escolástica medieval. Compuso además himnos litúrgicos pascuales y marianos cantados hasta hoy en Oriente. Murió en San Sabas hacia 749, último gran Padre oriental.",
+    "ideas": [
+      "La Encarnación legitima las imágenes sagradas: porque Dios invisible se hizo visible en la carne, podemos representar a Cristo.",
+      "Distinción precisa entre la adoración (latreia), debida solo a Dios, y la veneración (proskynesis) tributada a las imágenes y santos.",
+      "Síntesis orgánica de la patrística griega sobre la Trinidad, la creación, la cristología y los sacramentos.",
+      "La oración es la elevación del espíritu hacia Dios y la petición de los bienes convenientes."
+    ],
+    "works": [
+      {
+        "title": "Fuente del conocimiento (Exposición de la fe ortodoxa)",
+        "original": "Fons scientiae / De fide orthodoxa",
+        "date": "c. 743"
+      },
+      {
+        "title": "Tres discursos en defensa de las imágenes sagradas",
+        "original": "Orationes de imaginibus tres",
+        "date": "c. 726–730"
+      },
+      {
+        "title": "Canon de Pascua y otros himnos litúrgicos",
+        "original": "Canones liturgici",
+        "date": "siglo VIII"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "A Dios nadie lo ha visto jamás; el Hijo único, que está en el seno del Padre, lo ha dado a conocer. Por consiguiente, la divinidad es inefable e incomprensible.",
+        "work": "Exposición de la fe ortodoxa (De fide orthodoxa)",
+        "ref": "Libro I, Capítulo 1",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "Antes el Dios incorpóreo e invisible no podía ser representado de ningún modo; pero ahora que Dios se ha dejado ver en la carne y ha convivido con los hombres, represento lo que de Dios se ha hecho visible.",
+        "work": "Discursos en defensa de las imágenes sagradas",
+        "ref": "Discurso I, 16",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      },
+      {
+        "text": "No adoro la materia, sino al Creador de la materia, que se hizo materia por mí, aceptó habitar en la materia y por medio de la materia obró mi salvación.",
+        "work": "Discursos en defensa de las imágenes sagradas",
+        "ref": "Discurso I, 16",
+        "translation": "Traducción propia de Lux a partir del texto griego de dominio público"
+      }
+    ],
+    "saintId": "juan-damasceno",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. John Damascene»",
+        "url": "https://www.newadvent.org/cathen/08459b.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Juan Damasceno (6-V-2009)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090506.html"
+      }
+    ]
+  },
+  {
+    "id": "beda-el-venerable",
+    "name": "San Beda el Venerable",
+    "born": {
+      "date": "c. 673",
+      "place": "Monkton (Northumbria, Inglaterra)"
+    },
+    "died": {
+      "date": "25 de mayo de 735",
+      "place": "Jarrow (Inglaterra)"
+    },
+    "century": 8,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 23,
+      "year": 1899,
+      "date": "1899-11-13",
+      "pope": "León XIII",
+      "source": {
+        "label": "León XIII, decreto «Urbis et Orbis» de proclamación como Doctor de la Iglesia (13-XI-1899)",
+        "url": "https://www.newadvent.org/cathen/02384a.htm"
+      }
+    },
+    "bio": "Confiado a los siete años al abad san Benito Biscop en el monasterio de Wearmouth y trasladado luego a la casa hermana de Jarrow, Beda pasó toda su vida en el claustro benedictino de Northumbria. Ordenado diácono a los diecinueve años y sacerdote a los treinta, se entregó a la oración litúrgica, la enseñanza y la investigación en una biblioteca enriquecida con códices traídos de Roma. Comentó casi toda la Sagrada Escritura siguiendo la tradición patrística latina de Agustín, Ambrosio, Jerónimo y Gregorio Magno. En 731 concluyó su obra maestra, la Historia eclesiástica del pueblo de los anglos, modelo de rigor documental que popularizó el cómputo de los años desde el nacimiento de Cristo (Anno Domini). Sus tratados sobre el tiempo y la naturaleza fueron manuales clásicos durante siglos en las escuelas monásticas de Europa. Murió el 25 de mayo de 735 mientras terminaba de dictar su traducción del Evangelio de san Juan.",
+    "ideas": [
+      "La historia eclesiástica narrada con fidelidad documental como espejo de la Providencia que educa en el bien.",
+      "Unión armoniosa entre la oración coral del monje, el estudio bíblico y la enseñanza paciente.",
+      "Transmisión orgánica de la exégesis de los cuatro grandes Padres latinos al mundo germánico y anglosajón.",
+      "Sistematización del cómputo cronológico cristiano a partir de la Encarnación de Cristo."
+    ],
+    "works": [
+      {
+        "title": "Historia eclesiástica del pueblo de los anglos",
+        "original": "Historia ecclesiastica gentis Anglorum",
+        "date": "731"
+      },
+      {
+        "title": "Sobre el cómputo del tiempo",
+        "original": "De temporum ratione",
+        "date": "725"
+      },
+      {
+        "title": "Homilías sobre los Evangelios",
+        "original": "Homiliae evangelii",
+        "date": "c. 720–735"
+      },
+      {
+        "title": "Vida de san Cutberto",
+        "original": "Vita sancti Cuthberti",
+        "date": "c. 721"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Siempre me ha sido dulce aprender, enseñar o escribir en medio de la observancia de la disciplina regular y del cuidado diario de cantar en la iglesia.",
+        "work": "Historia eclesiástica del pueblo de los anglos",
+        "ref": "Libro V, Capítulo 24",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Semper aut discere aut docere aut scribere dulce habui."
+      },
+      {
+        "text": "Si la historia narra cosas buenas de hombres buenos, el oyente atento se anima a imitar lo que es bueno; si refiere males de hombres perversos, el lector piadoso evita lo nocivo y busca con mayor ardor lo digno de Dios.",
+        "work": "Historia eclesiástica del pueblo de los anglos",
+        "ref": "Prefacio",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "saintId": "beda-el-venerable",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «The Venerable Bede»",
+        "url": "https://www.newadvent.org/cathen/02384a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Beda el Venerable (18-II-2009)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090218.html"
+      }
+    ]
+  },
+  {
+    "id": "efren-de-nisibis",
+    "name": "San Efrén de Nísibis",
+    "born": {
+      "date": "c. 306",
+      "place": "Nísibis (Mesopotamia)"
+    },
+    "died": {
+      "date": "9 de junio de 373",
+      "place": "Edesa"
+    },
+    "century": 4,
+    "groups": [
+      "doctor",
+      "sirio"
+    ],
+    "title": "Cítara del Espíritu Santo",
+    "doctor": {
+      "order": 24,
+      "year": 1920,
+      "date": "1920-10-05",
+      "pope": "Benedicto XV",
+      "source": {
+        "label": "Benedicto XV, encíclica «Principi Apostolorum Petro» (5-X-1920)",
+        "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_05101920_principi-apostolorum-petro.html"
+      }
+    },
+    "bio": "Nacido en Nísibis de padres cristianos, Efrén recibió el bautismo de joven y colaboró estrechamente con el obispo san Santiago de Nísibis como diácono y maestro de la escuela cristiana local. Cuando los persas tomaron la ciudad en 363, emigró con muchos fieles a Edesa, donde continuó enseñando, componiendo himnos doctrinales y atendiendo a los enfermos durante una grave hambruna. Frente a las herejías que difundían sus errores mediante canciones populares, Efrén escribió cientos de himnos en verso siríaco para que el pueblo cantara la fe nicena en Cristo, la Trinidad y la Virgen María. Su teología simbólica contempla la creación y la Escritura como dos arpas que entonan la gloria de Dios. Compuso además comentarios bíblicos en prosa sobre el Génesis, el Éxodo y el Diatesarón. Murió en Edesa en junio de 373 tras desgastarse sirviendo a las víctimas de la peste.",
+    "ideas": [
+      "Teología simbólica y poética: Dios se deja entrever en las «vestiduras de palabras» de la Escritura y en los signos de la naturaleza.",
+      "El canto litúrgico popular como vehículo privilegiado para enseñar y proteger la fe ortodoxa.",
+      "Cristo asume en la Encarnación la condición humana para devolver al hombre la vestidura de gloria perdida en el Paraíso.",
+      "Exaltación temprana y lírica de la pureza singular y maternidad divina de María, nueva Eva."
+    ],
+    "works": [
+      {
+        "title": "Himnos sobre el Paraíso",
+        "original": "Hymni de Paradiso",
+        "date": "c. 350–370"
+      },
+      {
+        "title": "Himnos sobre la Natividad",
+        "original": "Hymni de Nativitate",
+        "date": "c. 363–373"
+      },
+      {
+        "title": "Himnos contra las herejías",
+        "original": "Hymni contra haereses",
+        "date": "c. 363–373"
+      },
+      {
+        "title": "Comentario al Diatesarón",
+        "original": "Commentarius in Diatessaron",
+        "date": "c. 363–373"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Bendito el Misericordioso, que vio la espada junto al Paraíso cerrando el camino al Árbol de la Vida, y vino y tomó un cuerpo capaz de sufrir para abrir con la puerta de su costado el camino hacia el Paraíso.",
+        "work": "Himnos sobre la Natividad",
+        "ref": "Himno 8, estrofa 4",
+        "translation": "Traducción propia de Lux a partir de las ediciones en dominio público de los textos siríacos"
+      },
+      {
+        "text": "¡Bendito aquel Niño que hoy alegró a Belén! ¡Bendito el Infante que hoy rejuveneció a la humanidad! ¡Bendito el Bueno que de pronto enriqueció nuestra indigencia!",
+        "work": "Himnos sobre la Natividad",
+        "ref": "Himno 2, 1",
+        "translation": "Traducción propia de Lux a partir de las ediciones en dominio público de los textos siríacos"
+      }
+    ],
+    "saintId": "efren-de-nisibis",
+    "sources": [
+      {
+        "label": "Benedicto XV, encíclica «Principi Apostolorum Petro» (5-X-1920)",
+        "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_05101920_principi-apostolorum-petro.html"
+      },
+      {
+        "label": "Catholic Encyclopedia (1909), «St. Ephraem»",
+        "url": "https://www.newadvent.org/cathen/05498a.htm"
+      }
+    ]
+  },
+  {
+    "id": "pedro-canisio",
+    "name": "San Pedro Canisio",
+    "born": {
+      "date": "8 de mayo de 1521",
+      "place": "Nimega (Países Bajos)"
+    },
+    "died": {
+      "date": "21 de diciembre de 1597",
+      "place": "Friburgo (Suiza)"
+    },
+    "century": 16,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 25,
+      "year": 1925,
+      "date": "1925-05-21",
+      "pope": "Pío XI",
+      "source": {
+        "label": "Pío XI, bula de canonización y proclamación como Doctor de la Iglesia (21-V-1925)",
+        "url": "https://www.newadvent.org/cathen/11756c.htm"
+      }
+    },
+    "bio": "Nacido en Nimega en 1521, Pedro estudió teología y derecho canónico en Colonia antes de encontrarse en Maguncia con san Pedro Fabro y profesar en 1543 como primer neerlandés de la Compañía de Jesús. Enviado a Alemania y Austria en los momentos más críticos de la Reforma protestante, predicó incansablemente, fundó colegios jesuitas en Viena, Praga, Ingolstadt y Augsburgo y participó como teólogo en el Concilio de Trento. Su obra más célebre fueron los tres catecismos graduados —mayor, menor y mínimo— encabezados por la Summa doctrinae christianae de 1555, que ofrecieron una exposición serena, bíblica y patrística de la fe católica. Rechazó la amargura polémica y defendió instruir con mansedumbre y caridad a quienes disentían. Pasó sus últimos diecisiete años en Friburgo de Suiza, donde fundó el colegio de San Miguel y murió el 21 de diciembre de 1597, venerado como segundo apóstol de Alemania.",
+    "ideas": [
+      "La doctrina cristiana gira en torno a la sabiduría de la fe y la justicia obrada por la caridad.",
+      "La defensa de la fe católica debe ejercerse con caridad y mansedumbre, evitando la acritud polémica.",
+      "Renovación pastoral y educativa mediante catecismos claros adaptados a cada edad y estado.",
+      "Estudio directo de los Padres de la Iglesia como testimonio de la continuidad católica."
+    ],
+    "works": [
+      {
+        "title": "Suma de la doctrina cristiana",
+        "original": "Summa doctrinae christianae",
+        "date": "1555"
+      },
+      {
+        "title": "Catecismo menor",
+        "original": "Parvus Catechismus Catholicorum",
+        "date": "1558"
+      },
+      {
+        "title": "Epistolario y Actas",
+        "original": "Beati Petri Canisii Epistulae et Acta",
+        "date": "1541–1597"
+      },
+      {
+        "title": "Notas sobre las lecciones evangélicas",
+        "original": "Commentaria de Verbi Dei corruptelis",
+        "date": "1571–1577"
+      }
+    ],
+    "quotes": [],
+    "saintId": "pedro-canisio",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1911), «Bl. Peter Canisius»",
+        "url": "https://www.newadvent.org/cathen/11756c.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Pedro Canisio (9-II-2011)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110209.html"
+      }
+    ]
+  },
+  {
+    "id": "juan-de-la-cruz",
+    "name": "San Juan de la Cruz",
+    "fullName": "Juan de Yepes Álvarez",
+    "born": {
+      "date": "24 de junio de 1542",
+      "place": "Fontiveros (Ávila)"
+    },
+    "died": {
+      "date": "14 de diciembre de 1591",
+      "place": "Úbeda (Jaén)"
+    },
+    "century": 16,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor místico (Doctor mysticus)",
+    "doctor": {
+      "order": 26,
+      "year": 1926,
+      "date": "1926-08-24",
+      "pope": "Pío XI",
+      "source": {
+        "label": "Pío XI, carta apostólica de proclamación como Doctor de la Iglesia (24-VIII-1926)",
+        "url": "https://www.newadvent.org/cathen/08480a.htm"
+      }
+    },
+    "bio": "Hijo de una familia humilde de Fontiveros, Juan trabajó de joven en el hospital de Medina del Campo y estudió teología en Salamanca tras ingresar en la Orden del Carmen. En 1567 conoció a santa Teresa de Jesús, quien lo invitó a iniciar la reforma de los frailes carmelitas descalzos en Duruelo al año siguiente. Durante los conflictos internos de la reforma fue encarcelado durante casi nueve meses en Toledo en 1577–1578, donde compuso en medio de la oscuridad las primeras estrofas del Cántico espiritual y otros poemas sublimes. Tras evadirse ejerció oficios de gobierno en Andalucía y escribió en prosa sus comentarios teológico-místicos: la Subida del Monte Carmelo, la Noche oscura, el Cántico espiritual y la Llama de amor viva. En ellos describe la purificación de los sentidos y del espíritu mediante la fe, la esperanza y la caridad hasta la unión transformante con Dios. Murió en Úbeda el 14 de diciembre de 1591.",
+    "ideas": [
+      "La «noche oscura» como purificación amorosa por la cual Dios vacía el alma de apegos para unirla consigo.",
+      "Solo la fe desnuda, la esperanza y la caridad son medios proporcionados para unirse con Dios.",
+      "El camino de la unión pasa por el «nada» del desprendimiento hacia el «todo» de Dios.",
+      "En el atardecer de la vida seremos examinados en el amor."
+    ],
+    "works": [
+      {
+        "title": "Poesías",
+        "date": "1577–1591",
+        "docId": "doc.poesias-san-juan-de-la-cruz"
+      },
+      {
+        "title": "Subida del Monte Carmelo",
+        "date": "c. 1578–1585"
+      },
+      {
+        "title": "Noche oscura",
+        "date": "c. 1578–1585"
+      },
+      {
+        "title": "Cántico espiritual y Llama de amor viva",
+        "date": "c. 1578–1586"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Para venir a lo que no sabes, has de ir por donde no sabes. Para venir a poseerlo todo, no quieras poseer algo en nada.",
+        "work": "Subida del Monte Carmelo",
+        "ref": "Libro I, Capítulo 13, 11",
+        "translation": "Texto original en español de dominio público"
+      },
+      {
+        "text": "A la tarde te examinarán en el amor; aprende a amar como Dios quiere ser amado y deja tu condición.",
+        "work": "Dichos de luz y amor",
+        "ref": "Dichos de luz y amor, 60",
+        "translation": "Texto original en español de dominio público"
+      },
+      {
+        "text": "¡Oh noche que guiaste! ¡Oh noche amable más que el alborada! ¡Oh noche que juntaste Amado con amada, amada en el Amado transformada!",
+        "work": "Noche oscura",
+        "ref": "Canción 5",
+        "translation": "Texto original en español de dominio público"
+      }
+    ],
+    "saintId": "juan-de-la-cruz",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. John of the Cross»",
+        "url": "https://www.newadvent.org/cathen/08480a.htm"
+      },
+      {
+        "label": "Juan Pablo II, carta apostólica «Maestro in the Faith» en el IV centenario (14-XII-1990)",
+        "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/1990/documents/hf_jp-ii_apl_19901214_juan-de-la-cruz.html"
+      }
+    ]
+  },
+  {
+    "id": "roberto-belarmino",
+    "name": "San Roberto Belarmino",
+    "born": {
+      "date": "4 de octubre de 1542",
+      "place": "Montepulciano (Toscana)"
+    },
+    "died": {
+      "date": "17 de septiembre de 1621",
+      "place": "Roma"
+    },
+    "century": 17,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 27,
+      "year": 1931,
+      "date": "1931-09-17",
+      "pope": "Pío XI",
+      "source": {
+        "label": "Pío XI, carta decretal «Providentissimus Deus» (17-IX-1931)",
+        "url": "https://www.newadvent.org/cathen/02411d.htm"
+      }
+    },
+    "bio": "Sobrino del papa Marcelo II, Roberto ingresó en la Compañía de Jesús en 1560 y enseñó teología en Lovaina antes de regresar al Colegio Romano para ocupar la cátedra de teología controversista. Fruto de aquellas lecciones fueron sus monumentales Disputaciones sobre las controversias de la fe cristiana, exposición metódica y objetiva de la doctrina católica frente a las objeciones de la Reforma. Nombrado cardenal por Clemente VIII en 1599 y arzobispo de Capua entre 1602 y 1605, dio ejemplo de vida austera, cuidado pastoral y defensa de la potestad espiritual de la Iglesia. Sus dos catecismos —breve y amplio— circularon durante siglos en innumerables lenguas y diócesis. En sus últimos años redactó obras espirituales serenas como La ascensión de la mente a Dios por las escalas de las cosas creadas y El arte de bien morir. Murió en Roma el 17 de septiembre de 1621.",
+    "ideas": [
+      "Eclesiología sistemática que define la Iglesia visible por la profesión de una misma fe, la comunión de los sacramentos y el gobierno legítimo bajo el papa.",
+      "Distinción de la potestad indirecta de la Iglesia sobre lo temporal únicamente en orden a la salvación de las almas.",
+      "Contemplación del Creador a través de las criaturas como escalera espiritual de oración.",
+      "Catequesis clara y precisa accesible a todos los fieles."
+    ],
+    "works": [
+      {
+        "title": "Disputaciones sobre las controversias de la fe cristiana",
+        "original": "Disputationes de controversiis christianae fidei",
+        "date": "1586–1593"
+      },
+      {
+        "title": "Doctrina cristiana breve",
+        "original": "Dottrina cristiana breve",
+        "date": "1597"
+      },
+      {
+        "title": "La ascensión de la mente a Dios",
+        "original": "De ascensione mentis in Deum per scalas rerum creatarum",
+        "date": "1615"
+      },
+      {
+        "title": "El arte de bien morir",
+        "original": "De arte bene moriendi",
+        "date": "1620"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Quien desea morir bien debe vivir bien; ni puede morir mal quien nunca ha vivido mal.",
+        "work": "El arte de bien morir (De arte bene moriendi)",
+        "ref": "Libro I, Capítulo 1",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "saintId": "roberto-belarmino",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «Bl. Robert Bellarmine»",
+        "url": "https://www.newadvent.org/cathen/02411d.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Roberto Belarmino (23-II-2011)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110223.html"
+      }
+    ]
+  },
+  {
+    "id": "alberto-magno",
+    "name": "San Alberto Magno",
+    "born": {
+      "date": "c. 1200",
+      "place": "Lauingen (Suabia)"
+    },
+    "died": {
+      "date": "15 de noviembre de 1280",
+      "place": "Colonia"
+    },
+    "century": 13,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor universal (Doctor universalis)",
+    "doctor": {
+      "order": 28,
+      "year": 1931,
+      "date": "1931-12-16",
+      "pope": "Pío XI",
+      "source": {
+        "label": "Pío XI, carta decretal «In thesauris sapientiae» (16-XII-1931)",
+        "url": "https://www.newadvent.org/cathen/01264a.htm"
+      }
+    },
+    "bio": "Nacido en Lauingen junto al Danubio, Alberto estudió en Padua e ingresó hacia 1223 en la Orden de Predicadores atraído por el beato Jordán de Sajonia. Enseñó teología en varias ciudades alemanas y en la Universidad de París, antes de organizar en 1248 el estudio general dominico de Colonia, donde descubrió y formó el genio de santo Tomás de Aquino. Fue el primero en comentar sistemáticamente toda la filosofía aristotélica y en distinguir el método propio de la observación empírica en las ciencias naturales del método de la filosofía y de la teología. Sirvió además como provincial de Alemania, obispo de Ratisbona entre 1260 y 1262, y pacificador respetado en conflictos cívicos como el de Colonia. En su ancianidad viajó a París en 1277 para defender la memoria y doctrina de su discípulo Tomás. Murió en Colonia el 15 de noviembre de 1280, honrado ya en vida con el título de Doctor universal.",
+    "ideas": [
+      "Autonomía legítima de las ciencias naturales basadas en la observación y la experiencia dentro de la creación divina.",
+      "Recepción crítica de Aristóteles al servicio de la filosofía cristiana y de la teología.",
+      "Armonía entre la contemplación eucarística, la teología mística de raíz dionisiana y el rigor científico.",
+      "Patrono de quienes cultivan las ciencias naturales buscando la verdad del Creador."
+    ],
+    "works": [
+      {
+        "title": "Sobre los vegetales y las plantas",
+        "original": "De vegetabilibus",
+        "date": "c. 1256"
+      },
+      {
+        "title": "Sobre los animales",
+        "original": "De animalibus",
+        "date": "c. 1258–1262"
+      },
+      {
+        "title": "Suma Teológica",
+        "original": "Summa Theologiae de mirabili scientia Dei",
+        "date": "c. 1270–1280"
+      },
+      {
+        "title": "Sobre el cuerpo del Señor",
+        "original": "De corpore Domini",
+        "date": "c. 1268"
+      }
+    ],
+    "quotes": [],
+    "saintId": "alberto-magno",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «Albertus Magnus»",
+        "url": "https://www.newadvent.org/cathen/01264a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Alberto Magno (24-III-2010)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100324.html"
+      }
+    ]
+  },
+  {
+    "id": "antonio-de-padua",
+    "name": "San Antonio de Padua",
+    "fullName": "Fernando Martins de Bulhões",
+    "born": {
+      "date": "c. 1195",
+      "place": "Lisboa"
+    },
+    "died": {
+      "date": "13 de junio de 1231",
+      "place": "Arcella (cerca de Padua)"
+    },
+    "century": 13,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor evangélico (Doctor evangelicus)",
+    "doctor": {
+      "order": 29,
+      "year": 1946,
+      "date": "1946-01-16",
+      "pope": "Pío XII",
+      "source": {
+        "label": "Pío XII, carta apostólica «Exulta, Lusitania felix» (16-I-1946)",
+        "url": "https://www.newadvent.org/cathen/01556a.htm"
+      }
+    },
+    "bio": "Bautizado Fernando en Lisboa, ingresó primero en los canónigos regulares en Coimbra, donde adquirió un hondo dominio de la Escritura. Conmovido por los mártires franciscanos de Marruecos, entró en 1220 en los Hermanos Menores tomando el nombre de Antonio. Tras el capítulo de Asís se reveló como predicador prodigioso y san Francisco le confió enseñar teología a los frailes sin apagar el espíritu de oración. Recorrió el norte de Italia y el sur de Francia combatiendo la usura, reconciliando ciudades y defendiendo a los pobres. Sus Sermones dominicales y festivos forman una suma evangélica tejida con Biblia y Padres. Murió en Arcella, cerca de Padua, el 13 de junio de 1231.",
+    "ideas": [
+      "Coherencia cristiana: la palabra del predicador solo es creíble cuando va respaldada por las obras de la vida.",
+      "Lectura espiritual continua entre Antiguo y Nuevo Testamento centrada en el Evangelio.",
+      "Justicia social evangélica: defensa firme de los pobres frente a la avaricia y la usura.",
+      "Estudio teológico franciscano puesto enteramente al servicio de la oración y la predicación."
+    ],
+    "works": [
+      {
+        "title": "Sermones dominicales",
+        "original": "Sermones dominicales",
+        "date": "c. 1227–1230"
+      },
+      {
+        "title": "Sermones festivos",
+        "original": "Sermones festivi",
+        "date": "c. 1228–1231"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Está vivo el hablar cuando hablan las obras. Cesen, les ruego, las palabras y hablen las obras. Estamos llenos de palabras, pero vacíos de obras, y por eso somos maldecidos por el Señor, porque Él mismo maldijo la higuera en la que no halló fruto sino solo hojas.",
+        "work": "Sermones dominicales y festivos",
+        "ref": "Sermón en el domingo de Pentecostés (Dominica Pentecostes)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Viva loquela, cum loquuntur opera. Cessent, obsecro, verba, loquantur opera. Verbis sumus pleni, sed operibus vacui..."
+      },
+      {
+        "text": "El hombre lleno del Espíritu Santo habla en diversas lenguas. Las diversas lenguas son los diversos testimonios acerca de Cristo, a saber: la humildad, la pobreza, la paciencia y la obediencia; hablamos en ellas cuando las mostramos en nosotros mismos a los demás.",
+        "work": "Sermones dominicales y festivos",
+        "ref": "Sermón en el domingo de Pentecostés (Dominica Pentecostes)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Homo plenus Spiritu Sancto variis linguis loquitur. Variae linguae sunt varia de Christo testimonia, utpote humilitas, paupertas, patientia et oboedientia..."
+      },
+      {
+        "text": "La caridad es el alma de la fe, la hace vivir; sin el amor, la fe muere.",
+        "work": "Sermones dominicales y festivos",
+        "ref": "Sermones II (ed. Messaggero, p. 37; citado por Benedicto XVI, 10-II-2010)",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público"
+      }
+    ],
+    "saintId": "antonio-de-padua",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1907), «St. Anthony of Padua»",
+        "url": "https://www.newadvent.org/cathen/01556a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Antonio de Padua (10-II-2010)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100210.html"
+      }
+    ]
+  },
+  {
+    "id": "lorenzo-de-brindis",
+    "name": "San Lorenzo de Brindis",
+    "fullName": "Giulio Cesare Russo",
+    "born": {
+      "date": "22 de julio de 1559",
+      "place": "Brindisi (Apulia)"
+    },
+    "died": {
+      "date": "22 de julio de 1619",
+      "place": "Lisboa"
+    },
+    "century": 17,
+    "groups": [
+      "doctor"
+    ],
+    "title": "Doctor apostólico (Doctor apostolicus)",
+    "doctor": {
+      "order": 30,
+      "year": 1959,
+      "date": "1959-03-19",
+      "pope": "San Juan XXIII",
+      "source": {
+        "label": "San Juan XXIII, breve apostólico «Celsitudo ex humilitate» (19-III-1959)",
+        "url": "https://www.newadvent.org/cathen/09359a.htm"
+      }
+    },
+    "bio": "Giulio Cesare Russo ingresó a los dieciséis años en los capuchinos de Verona y estudió en Padua, destacando por su memoria prodigiosa y su dominio de las lenguas bíblicas, incluido el hebreo, además de varios idiomas modernos. Predicó en gran parte de Europa, desde Roma —donde dialogó con comunidades judías en hebreo— hasta Viena, Praga y España. Elegido ministro general de los capuchinos en 1602, impulsó el estudio bíblico y la observancia espiritual, y sirvió como enviado diplomático de paz entre cortes europeas. Sus obras escritas recogen extensos ciclos de predicación bíblica y su célebre Mariale, ochenta y cuatro sermones dedicados a la Virgen María, en los que subraya su Inmaculada Concepción y su cooperación en la obra redentora de Cristo. Murió en Lisboa el 22 de julio de 1619 mientras cumplía una misión ante el rey Felipe III en favor de los súbditos de Nápoles.",
+    "ideas": [
+      "La Palabra de Dios es luz para la inteligencia y fuego para la voluntad que nutre y defiende al hombre interior.",
+      "Mariología bíblica centrada en la Inmaculada Concepción y en la cooperación materna de María en la redención.",
+      "Conocimiento directo de las lenguas originales de la Escritura como cimiento de la predicación católica.",
+      "Diplomacia cristiana ejercida como servicio pacificador en nombre del Evangelio."
+    ],
+    "works": [
+      {
+        "title": "Mariale (Sermones sobre la Virgen María)",
+        "original": "Mariale",
+        "date": "c. 1600–1618"
+      },
+      {
+        "title": "Sermones de Cuaresma",
+        "original": "Quadragesimale",
+        "date": "c. 1595–1615"
+      },
+      {
+        "title": "Sermones de Adviento",
+        "original": "Adventus",
+        "date": "c. 1595–1615"
+      },
+      {
+        "title": "Explanatio in Genesim",
+        "original": "Explanatio in Genesim",
+        "date": "c. 1600–1615"
+      }
+    ],
+    "quotes": [],
+    "saintId": "lorenzo-de-brindis",
+    "sources": [
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Lorenzo da Brindisi»",
+        "url": "https://www.newadvent.org/cathen/09359a.htm"
+      },
+      {
+        "label": "Benedicto XVI, audiencia general sobre san Lorenzo de Brindis (23-III-2011)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110323.html"
+      }
+    ]
+  },
+  {
+    "id": "teresa-de-jesus",
+    "name": "Santa Teresa de Jesús",
+    "fullName": "Teresa de Cepeda y Ahumada",
+    "born": {
+      "date": "28 de marzo de 1515",
+      "place": "Ávila (España)"
+    },
+    "died": {
+      "date": "4 de octubre de 1582",
+      "place": "Alba de Tormes (Salamanca)"
+    },
+    "century": 16,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 31,
+      "year": 1970,
+      "date": "1970-09-27",
+      "pope": "San Pablo VI",
+      "source": {
+        "label": "San Pablo VI, homilía de proclamación como Doctora de la Iglesia (27-IX-1970)",
+        "url": "https://www.vatican.va/content/paul-vi/es/homilies/1970/documents/hf_p-vi_hom_19700927.html"
+      }
+    },
+    "bio": "Nacida en Ávila en 1515, Teresa ingresó en el Carmelo de la Encarnación en 1535 y vivió años de tibieza hasta experimentar una honda conversión ante Cristo llagado en 1554. Fundó en 1562 el convento de San José en Ávila y, junto a san Juan de la Cruz, extendió la reforma descalza por España en pobreza y oración. Por obediencia escribió el Libro de la vida, Camino de perfección, Fundaciones y Las moradas del castillo interior. En ellas definió la oración como trato de amistad con Cristo y mostró el camino hacia el matrimonio espiritual sin separar nunca la mística de la humildad y el servicio al prójimo. Murió en Alba de Tormes en octubre de 1582 y fue la primera mujer proclamada Doctora de la Iglesia.",
+    "ideas": [
+      "La oración mental es «tratar de amistad» estando muchas veces a solas con quien sabemos nos ama.",
+      "La unión mística se mide por la humildad verdadera y por el amor concreto al prójimo («obras quiere el Señor»).",
+      "La humanidad santísima de Jesucristo es la puerta permanente y el centro de toda vida espiritual.",
+      "La reforma de la Iglesia nace de comunidades fraternas que oran por la Iglesia entera."
+    ],
+    "works": [
+      {
+        "title": "Libro de la vida",
+        "date": "1562–1565",
+        "docId": "doc.libro-de-la-vida-teresa"
+      },
+      {
+        "title": "Exclamaciones del alma a Dios",
+        "date": "1569",
+        "docId": "doc.exclamaciones-teresa"
+      },
+      {
+        "title": "Poesías",
+        "date": "siglo XVI",
+        "docId": "doc.poesias-santa-teresa"
+      },
+      {
+        "title": "Las moradas (Castillo interior)",
+        "date": "1577"
+      },
+      {
+        "title": "Camino de perfección",
+        "date": "1566"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "No es otra cosa oración mental, a mi parecer, sino tratar de amistad, estando muchas veces tratando a solas con quien sabemos nos ama.",
+        "work": "Libro de la vida",
+        "ref": "cap. 8, §7 (trad. Peers)",
+        "translation": "Texto original en español de dominio público"
+      },
+      {
+        "text": "Esto quiere el Señor: obras; y que si ves una enferma a quien puedes dar algún alivio, no se te dé nada perder esa devoción y te compadezcas de ella.",
+        "work": "Las moradas (Castillo interior)",
+        "ref": "Quintas moradas, Capítulo 3, 11",
+        "translation": "Texto original en español de dominio público"
+      }
+    ],
+    "saintId": "teresa-de-jesus",
+    "sources": [
+      {
+        "label": "San Pablo VI, homilía en la proclamación de santa Teresa de Jesús como Doctora de la Iglesia (27-IX-1970)",
+        "url": "https://www.vatican.va/content/paul-vi/es/homilies/1970/documents/hf_p-vi_hom_19700927.html"
+      },
+      {
+        "label": "Catholic Encyclopedia (1912), «St. Teresa of Avila»",
+        "url": "https://www.newadvent.org/cathen/14515b.htm"
+      }
+    ]
+  },
+  {
+    "id": "catalina-de-siena",
+    "name": "Santa Catalina de Siena",
+    "fullName": "Caterina Benincasa",
+    "born": {
+      "date": "25 de marzo de 1347",
+      "place": "Siena (Toscana)"
+    },
+    "died": {
+      "date": "29 de abril de 1380",
+      "place": "Roma"
+    },
+    "century": 14,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 32,
+      "year": 1970,
+      "date": "1970-10-04",
+      "pope": "San Pablo VI",
+      "source": {
+        "label": "San Pablo VI, homilía de proclamación como Doctora de la Iglesia (4-X-1970)",
+        "url": "https://www.vatican.va/content/paul-vi/pt/homilies/1970/documents/hf_p-vi_hom_19701003.html"
+      }
+    },
+    "bio": "Hija penúltima de una familia numerosa de Siena, Catalina se consagró a Dios muy joven e ingresó entre las terciarias dominicas viviendo el silencio en la casa paterna. Llamada luego a servir a pobres, apestados y encarcelados, congregó una familia espiritual de discípulos laicos y consagrados. Viajó a Aviñón en 1376 para rogar al papa Gregorio XI el retorno a Roma y trabajó incansablemente por la unidad durante el Cisma de Occidente. Dictó El Diálogo de la Divina Providencia y más de trescientas ochenta cartas centradas en la celda del conocimiento propio y la sangre redentora de Cristo. Murió en Roma el 29 de abril de 1380.",
+    "ideas": [
+      "El alma debe habitar la «celda del conocimiento de sí mismo y del conocimiento de Dios» para no caer ni en soberbia ni en desesperación.",
+      "Cristo crucificado es el puente tendido por el Padre para pasar del mundo a la vida eterna.",
+      "Amor filial inquebrantable a la Iglesia y al «dulce Cristo en la tierra» unido a una franqueza valiente para pedir su reforma.",
+      "La caridad verdadera hacia Dios se verifica sirviendo al prójimo concreto."
+    ],
+    "works": [
+      {
+        "title": "El Diálogo de la Divina Providencia",
+        "original": "Dialogo della Divina Provvidenza",
+        "date": "1377–1378"
+      },
+      {
+        "title": "Cartas",
+        "original": "Lettere",
+        "date": "c. 1365–1380"
+      },
+      {
+        "title": "Oraciones",
+        "original": "Orazioni",
+        "date": "1376–1380"
+      }
+    ],
+    "quotes": [],
+    "saintId": "catalina-de-siena",
+    "sources": [
+      {
+        "label": "San Pablo VI, homilía en la proclamación de santa Catalina de Siena como Doctora de la Iglesia (4-X-1970)",
+        "url": "https://www.vatican.va/content/paul-vi/pt/homilies/1970/documents/hf_p-vi_hom_19701003.html"
+      },
+      {
+        "label": "Catholic Encyclopedia (1908), «St. Catherine of Siena»",
+        "url": "https://www.newadvent.org/cathen/03447a.htm"
+      }
+    ]
+  },
+  {
+    "id": "teresa-del-nino-jesus",
+    "name": "Santa Teresa del Niño Jesús",
+    "fullName": "Marie-Françoise-Thérèse Martin",
+    "born": {
+      "date": "2 de enero de 1873",
+      "place": "Alençon (Francia)"
+    },
+    "died": {
+      "date": "30 de septiembre de 1897",
+      "place": "Lisieux (Normandía)"
+    },
+    "century": 19,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 33,
+      "year": 1997,
+      "date": "1997-10-19",
+      "pope": "San Juan Pablo II",
+      "source": {
+        "label": "San Juan Pablo II, carta apostólica «Divini Amoris scientia» (19-X-1997)",
+        "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html"
+      }
+    },
+    "bio": "Hija menor de san Luis Martin y santa Celia Guérin, Teresa entró a los quince años en el Carmelo de Lisieux para orar por los sacerdotes y los pecadores. En la sencillez del claustro descubrió su «caminito» de infancia espiritual, fundado en la confianza absoluta en el Amor misericordioso. Por obediencia escribió tres manuscritos autobiográficos publicados como Historia de un alma, donde descubrió su vocación definitiva: ser el amor en el corazón de la Iglesia. En sus últimos dieciocho meses atravesó una oscura prueba de fe ofrecida por los incrédulos mientras padecía tuberculosis. Murió el 30 de septiembre de 1897 y fue proclamada Doctora en 1997.",
+    "ideas": [
+      "El «caminito» de la infancia espiritual: abandonarse en los brazos de Dios como niño pequeño, reconociendo la propia pequeñez.",
+      "El Amor como vocación central que da vida a todos los demás miembros y carismas de la Iglesia.",
+      "La santidad vivida en las cosas ordinarias y ocultas hechas con gran amor.",
+      "Fecundidad misionera de la vida contemplativa y solidaridad espiritual con quienes sufren la duda de la fe."
+    ],
+    "works": [
+      {
+        "title": "Historia de un alma (Manuscritos autobiográficos A, B y C)",
+        "original": "Histoire d'une âme",
+        "date": "1895–1897",
+        "docId": "doc.historia-de-un-alma"
+      },
+      {
+        "title": "Cartas",
+        "original": "Correspondance générale",
+        "date": "1877–1897"
+      },
+      {
+        "title": "Poesías",
+        "original": "Poésies",
+        "date": "1893–1897"
+      },
+      {
+        "title": "Acto de ofrenda al Amor misericordioso",
+        "original": "Acte d'offrande à l'Amour miséricordieux",
+        "date": "1895"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Comprendí que solo el Amor hacía obrar a los miembros de la Iglesia, que si el Amor llegase a apagarse, los Apóstoles no anunciarían ya el Evangelio y los Mártires rehusarían derramar su sangre... ¡En el corazón de la Iglesia, mi Madre, yo seré el Amor!",
+        "work": "Manuscrito B (Historia de un alma)",
+        "ref": "Ms B, fol. 3v",
+        "translation": "Traducción propia de Lux a partir del texto francés de dominio público",
+        "original": "Dans le cœur de l'Église, ma Mère, je serai l'Amour!"
+      },
+      {
+        "text": "Para mí la oración es un impulso del corazón, una sencilla mirada lanzada hacia el cielo, un grito de gratitud y de amor tanto en medio de la prueba como en medio de la alegría.",
+        "work": "Manuscrito C (Historia de un alma)",
+        "ref": "Ms C, fol. 25r",
+        "translation": "Traducción propia de Lux a partir del texto francés de dominio público",
+        "original": "Pour moi, la prière, c'est un élan du cœur, c'est un simple regard jeté vers le Ciel..."
+      }
+    ],
+    "saintId": "teresa-del-nino-jesus",
+    "sources": [
+      {
+        "label": "San Juan Pablo II, carta apostólica «Divini Amoris scientia» (19-X-1997)",
+        "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html"
+      },
+      {
+        "label": "Francisco, exhortación apostólica «C'est la confiance» (15-X-2023)",
+        "url": "https://www.vatican.va/content/francesco/es/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html"
+      }
+    ]
+  },
+  {
+    "id": "juan-de-avila",
+    "name": "San Juan de Ávila",
+    "born": {
+      "date": "6 de enero de 1499 o 1500",
+      "place": "Almodóvar del Campo (Ciudad Real)"
+    },
+    "died": {
+      "date": "10 de mayo de 1569",
+      "place": "Montilla (Córdoba)"
+    },
+    "century": 16,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 34,
+      "year": 2012,
+      "date": "2012-10-07",
+      "pope": "Benedicto XVI",
+      "source": {
+        "label": "Benedicto XVI, carta apostólica de proclamación (7-X-2012); desempate 2012 por orden de la fórmula pontificia",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/apost_letters/documents/hf_ben-xvi_apl_20121007_giovanni-avila.html"
+      }
+    },
+    "bio": "Nacido en Almodóvar del Campo hacia 1500, Juan estudió en Salamanca y Alcalá antes de ordenarse sacerdote en 1526 y repartir su herencia a los pobres. Retenido en Sevilla cuando esperaba embarcar hacia América, predicó durante cuatro décadas por toda Andalucía. Tras sufrir prisión inquisitorial entre 1531 y 1533 —de la que salió absuelto—, fundó colegios y la Universidad de Baeza y redactó Memoriales para el Concilio de Trento. Aconsejó a santa Teresa, san Juan de Dios y san Francisco de Borja, y expuso en Audi, filia y su Epistolario la filiación adoptiva en Cristo y la santidad sacerdotal. Murió en Montilla el 10 de mayo de 1569.",
+    "ideas": [
+      "Centralidad de la redención gratuita de Cristo: la misericordia de Dios supera siempre el pecado humano.",
+      "Renovación del sacerdocio diocesano mediante la formación intelectual, la oración y el celo pastoral.",
+      "Llamada universal a la santidad vivida en la vida cotidiana, anticipando la eclesiología del Concilio de Trento y del Vaticano II.",
+      "Combate espiritual frente a los engaños del mundo, la carne y el demonio sostenido en la escucha de la Palabra."
+    ],
+    "works": [
+      {
+        "title": "Audi, filia (Avisos y reglas cristianas)",
+        "date": "1556 / 1574"
+      },
+      {
+        "title": "Epistolario espiritual",
+        "date": "1578 (póstumo)"
+      },
+      {
+        "title": "Memoriales para el Concilio de Trento",
+        "date": "1551 / 1561"
+      },
+      {
+        "title": "Tratado del amor de Dios",
+        "date": "c. 1545"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Estas palabras, devota esposa de Jesucristo, dice el profeta David —o por mejor decir, Dios en él— a la Iglesia cristiana, amonestándole lo que debe hacer para que el gran rey Jesucristo la ame, de lo cual a ella se le siguen todos los bienes.",
+        "work": "Audi, filia",
+        "ref": "Proemio (antes del cap. I)",
+        "translation": "Texto original en español de dominio público"
+      }
+    ],
+    "saintId": "juan-de-avila",
+    "sources": [
+      {
+        "label": "Benedicto XVI, carta apostólica de proclamación de san Juan de Ávila como Doctor de la Iglesia (7-X-2012)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/apost_letters/documents/hf_ben-xvi_apl_20121007_giovanni-avila.html"
+      },
+      {
+        "label": "Catholic Encyclopedia (1910), «Bl. John of Avila»",
+        "url": "https://www.newadvent.org/cathen/08469a.htm"
+      }
+    ]
+  },
+  {
+    "id": "hildegarda-de-bingen",
+    "name": "Santa Hildegarda de Bingen",
+    "born": {
+      "date": "1098",
+      "place": "Bermersheim (Renania)"
+    },
+    "died": {
+      "date": "17 de septiembre de 1179",
+      "place": "Rupertsberg (cerca de Bingen)"
+    },
+    "century": 12,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 35,
+      "year": 2012,
+      "date": "2012-10-07",
+      "pope": "Benedicto XVI",
+      "source": {
+        "label": "Benedicto XVI, carta apostólica de proclamación (7-X-2012); desempate 2012 por orden de la fórmula pontificia",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20121007_ildegarda-bingen.html"
+      }
+    },
+    "bio": "Décima hija de una familia noble de Renania, Hildegarda fue confiada a los ocho años a la reclusa benedictina Jutta de Sponheim en Disibodenberg, a quien sucedió como maestra en 1136. Aunque experimentaba visiones desde la infancia, guardó silencio hasta que en 1141 recibió el mandato interior de escribir lo que veía y oía, obra alentada por san Bernardo de Claraval y aprobada por el papa Eugenio III en el Sínodo de Tréveris. Fundó dos monasterios femeninos en Rupertsberg y Eibingen y emprendió valientes viajes de predicación por el Rin y el Meno exhortando a la reforma moral del clero y del pueblo. Su trilogía teológico-visionaria —Scivias, Libro de los méritos de la vida y Libro de las obras divinas— une cosmología, historia de la salvación y liturgia. Compuso además más de setenta cantos litúrgicos reunidos en la Symphonia y tratados médicos y naturalistas sobre la creación. Murió en Rupertsberg el 17 de septiembre de 1179.",
+    "ideas": [
+      "La «viriditas» (verdor vital): la gracia del Espíritu Santo fecunda toda la creación y el alma humana.",
+      "Unidad armónica entre el cosmos, el cuerpo humano y la historia de la salvación centrada en la Encarnación.",
+      "La música litúrgica como recuerdo vivo de la armonía paradisíaca y alabanza de toda la creación.",
+      "Responsabilidad profética en la Iglesia para llamar a la conversión y fidelidad moral."
+    ],
+    "works": [
+      {
+        "title": "Conoce los caminos (Scivias)",
+        "original": "Scivias",
+        "date": "1141–1151"
+      },
+      {
+        "title": "Libro de las obras divinas",
+        "original": "Liber divinorum operum",
+        "date": "1163–1174"
+      },
+      {
+        "title": "Libro de los méritos de la vida",
+        "original": "Liber vitae meritorum",
+        "date": "1158–1163"
+      },
+      {
+        "title": "Sinfonía de la armonía de las revelaciones celestiales",
+        "original": "Symphonia harmoniae caelestium revelationum",
+        "date": "c. 1140–1160"
+      }
+    ],
+    "quotes": [],
+    "saintId": "hildegarda-de-bingen",
+    "sources": [
+      {
+        "label": "Benedicto XVI, carta apostólica de proclamación de santa Hildegarda de Bingen (7-X-2012)",
+        "url": "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20121007_ildegarda-bingen.html"
+      },
+      {
+        "label": "Benedicto XVI, audiencias generales sobre santa Hildegarda de Bingen (1 y 8-IX-2010)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2010/documents/hf_ben-xvi_aud_20100908.html"
+      }
+    ]
+  },
+  {
+    "id": "gregorio-de-narek",
+    "name": "San Gregorio de Narek",
+    "fullName": "Grigor Narekatsi",
+    "born": {
+      "date": "c. 950",
+      "place": "Andzevatsik (Vaspurakán, Armenia)"
+    },
+    "died": {
+      "date": "c. 1003–1005",
+      "place": "Monasterio de Narek (Armenia)"
+    },
+    "century": 11,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 36,
+      "year": 2015,
+      "date": "2015-04-12",
+      "pope": "Francisco",
+      "source": {
+        "label": "Francisco, proclamación como Doctor de la Iglesia (12-IV-2015) y decreto de inscripción en el Calendario Romano General (25-I-2021)",
+        "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html"
+      }
+    },
+    "bio": "Hijo del obispo Khosrov de Andzevatsik y educado desde niño en el monasterio de Narek junto al lago de Van, Gregorio fue monje, sacerdote, exegeta y poeta. Pasó casi toda su vida en aquel claustro armenio como maestro de oración y teología orante. Su obra maestra, el Libro de las Lamentaciones o «Narek», reúne noventa y cinco plegarias líricas concebidas como «conversación con Dios desde lo profundo del corazón». En ellas asume ante Dios el pecado humano con compunción confiada en la misericordia de Cristo y en la intercesión de la Virgen María. Murió hacia 1003–1005 y el papa Francisco lo proclamó Doctor de la Iglesia en 2015.",
+    "ideas": [
+      "La teología como diálogo suplicante («conversación con Dios desde lo hondo del corazón») ante la misericordia divina.",
+      "Conciencia lúcida de la miseria humana unida a una confianza invencible en el perdón salvador de Cristo.",
+      "Solidaridad penitencial: el creyente intercede ante Dios asumiendo las faltas de toda la humanidad.",
+      "Veneración ardiente de la Santísima Virgen María como madre compasiva y puerto de salvación."
+    ],
+    "works": [
+      {
+        "title": "Libro de las Lamentaciones (Narek)",
+        "original": "Matean oghbergut'ean",
+        "date": "c. 1001–1003"
+      },
+      {
+        "title": "Comentario al Cantar de los Cantares",
+        "original": "Meknut'iwn Erg Ergots'oy",
+        "date": "977"
+      },
+      {
+        "title": "Panegíricos e himnos litúrgicos (Tagher)",
+        "original": "Tagher",
+        "date": "siglo X"
+      }
+    ],
+    "quotes": [],
+    "saintId": "gregorio-de-narek",
+    "sources": [
+      {
+        "label": "Congregación para el Culto Divino, decreto de inscripción de san Gregorio de Narek (25-I-2021)",
+        "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html"
+      },
+      {
+        "label": "Francisco, mensaje en el centenario armenio y proclamación de san Gregorio de Narek (12-IV-2015)",
+        "url": "https://www.vatican.va/content/francesco/es/messages/pont-messages/2015/documents/papa-francesco_20150412_messaggio-armeni.html"
+      }
+    ]
+  },
+  {
+    "id": "ireneo-de-lyon",
+    "name": "San Ireneo de Lyon",
+    "born": {
+      "date": "c. 130–140",
+      "place": "Asia Menor (Esmirna)"
+    },
+    "died": {
+      "date": "c. 202",
+      "place": "Lyon (Galia)"
+    },
+    "century": 2,
+    "groups": [
+      "doctor",
+      "griego"
+    ],
+    "title": "Doctor de la unidad (Doctor unitatis)",
+    "doctor": {
+      "order": 37,
+      "year": 2022,
+      "date": "2022-01-21",
+      "pope": "Francisco",
+      "source": {
+        "label": "Francisco, decreto por el que se confiere a san Ireneo el título de Doctor de la Iglesia «Doctor unitatis» (21-I-2022)",
+        "url": "https://www.vatican.va/content/francesco/es/events/event.dir.html/content/vaticanevents/es/2022/1/21/decreto-santireneo.html"
+      }
+    },
+    "bio": "Formado en Asia Menor bajo la enseñanza directa de san Policarpo de Esmirna, discípulo del apóstol Juan, Ireneo emigró a las Galias y sirvió como presbítero en Lyon. Tras sobrevivir a la persecución de 177 mientras llevaba una carta de los confesores lioneses a Roma, fue elegido obispo de Lyon sucediendo al mártir san Potino. Su obra principal, Contra las herejías (Adversus haereses), refutó con lucidez el dualismo gnóstico defendiendo la bondad de la creación material, la unidad entre ambos Testamentos y la encarnación real del Hijo de Dios. Formuló el criterio eclesial de la sucesión apostólica, apelando a la autoridad y comunión de la Iglesia de Roma, y expuso la teología de la recapitulación de todas las cosas en Cristo. Por haber tendido un puente doctrinal y espiritual entre Oriente y Occidente, el papa Francisco lo proclamó Doctor de la Iglesia en 2022 con el título de Doctor unitatis. Murió en Lyon hacia el año 202.",
+    "ideas": [
+      "La gloria de Dios es el hombre plenamente vivo, cuya vida consiste en la visión de Dios.",
+      "Recapitulación: Cristo asume toda la historia humana para reunir en sí todas las cosas y sanar la desobediencia de Adán.",
+      "La regla de la fe se custodia mediante la sucesión ininterrumpida de los obispos en comunión con la Iglesia de Roma.",
+      "María es la nueva Eva cuya obediencia desata el nudo de la desobediencia de Eva."
+    ],
+    "works": [
+      {
+        "title": "Contra las herejías",
+        "original": "Adversus haereses",
+        "date": "c. 180"
+      },
+      {
+        "title": "Demostración de la predicación apostólica",
+        "original": "Demonstratio apostolicae praedicationis",
+        "date": "c. 190"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Pues la gloria de Dios es el hombre viviente, y la vida del hombre es la visión de Dios.",
+        "work": "Contra las herejías (Adversus haereses)",
+        "ref": "Libro IV, 20, 7",
+        "translation": "Traducción propia de Lux a partir del texto latino y griego de dominio público",
+        "original": "Gloria enim Dei vivens homo, vita autem hominis visio Dei."
+      },
+      {
+        "text": "Donde está la Iglesia, allí está también el Espíritu de Dios; y donde está el Espíritu de Dios, allí está la Iglesia y toda gracia; y el Espíritu es la verdad.",
+        "work": "Contra las herejías (Adversus haereses)",
+        "ref": "Libro III, 24, 1",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Ubi enim Ecclesia, ibi et Spiritus Dei; et ubi Spiritus Dei, illic Ecclesia et omnis gratia."
+      },
+      {
+        "text": "Con esta Iglesia [de Roma], por razón de su más potente principalidad, es necesario que concuerde toda Iglesia, es decir, los fieles de todas partes, porque en ella se ha conservado siempre por quienes son de todas partes la tradición que viene de los apóstoles.",
+        "work": "Contra las herejías (Adversus haereses)",
+        "ref": "Libro III, 3, 2",
+        "translation": "Traducción propia de Lux a partir del texto latino de dominio público",
+        "original": "Ad hanc enim Ecclesiam propter potentiorem principalitatem necesse est omnem convenire Ecclesiam, hoc est eos qui sunt undique fideles, in qua semper ab his, qui sunt undique, conservata est ea quae est ab Apostolis traditio."
+      }
+    ],
+    "saintId": "ireneo-de-lyon",
+    "sources": [
+      {
+        "label": "Francisco, decreto de proclamación de san Ireneo de Lyon como Doctor de la Iglesia «Doctor unitatis» (21-I-2022)",
+        "url": "https://www.vatican.va/content/francesco/es/events/event.dir.html/content/vaticanevents/es/2022/1/21/decreto-santireneo.html"
+      },
+      {
+        "label": "Catholic Encyclopedia (1910), «St. Irenaeus»",
+        "url": "https://www.newadvent.org/cathen/08130b.htm"
+      }
+    ]
+  },
+  {
+    "id": "john-henry-newman",
+    "name": "San John Henry Newman",
+    "fullName": "John Henry Newman",
+    "born": {
+      "date": "21 de febrero de 1801",
+      "place": "Londres"
+    },
+    "died": {
+      "date": "11 de agosto de 1890",
+      "place": "Edgbaston (Birmingham)"
+    },
+    "century": 19,
+    "groups": [
+      "doctor"
+    ],
+    "doctor": {
+      "order": 38,
+      "year": 2025,
+      "date": "2025-11-01",
+      "pope": "León XIV",
+      "source": {
+        "label": "León XIV, proclamación de san John Henry Newman como Doctor de la Iglesia y patrono de la Universidad Urbaniana (1-XI-2025); decreto del Dicasterio para el Culto Divino (9-XI-2025)",
+        "url": "https://www.vatican.va/content/leo-xiv/en/letters/2025/documents/20251101-chirografo-newman-patrono.html"
+      }
+    },
+    "bio": "Formado en Oxford y ordenado ministro anglicano en 1824, Newman lideró el Movimiento de Oxford para recuperar el sentido patrístico y sacramental de la fe. Al estudiar a los Padres comprendió que la Iglesia católica era la heredera viva de la antigüedad y fue recibido en plena comunión en 1845. Ordenado sacerdote en Roma en 1847, fundó el Oratorio en Inglaterra y organizó la Universidad Católica de Dublín. Sus obras profundizaron en el desarrollo de la doctrina, la primacía de la conciencia moral y el asentimiento de la fe. Creado cardenal por León XIII en 1879, murió en 1890 y fue proclamado Doctor de la Iglesia por el papa León XIV el 1 de noviembre de 2025.",
+    "ideas": [
+      "Desarrollo homogéneo de la doctrina cristiana: la verdad revelada crece en comprensión permaneciendo fiel a su identidad original.",
+      "La conciencia moral es la voz interior de Dios en el alma, anterior y fundamento de toda obediencia legítima.",
+      "Armonía entre educación universitaria integral, búsqueda de la verdad y teología.",
+      "Corresponsabilidad de los fieles laicos en el testimonio y custodia de la fe (sensus fidelium)."
+    ],
+    "works": [
+      {
+        "title": "Apologia pro vita sua",
+        "original": "Apologia pro vita sua",
+        "date": "1864"
+      },
+      {
+        "title": "Ensayo sobre el desarrollo de la doctrina cristiana",
+        "original": "An Essay on the Development of Christian Doctrine",
+        "date": "1845"
+      },
+      {
+        "title": "La idea de una universidad",
+        "original": "The Idea of a University",
+        "date": "1852"
+      },
+      {
+        "title": "Ensayo en ayuda de una gramática del asentimiento",
+        "original": "An Essay in Aid of a Grammar of Assent",
+        "date": "1870"
+      },
+      {
+        "title": "Invocación a la divina luz (Pillar of the Cloud / Lead, Kindly Light)",
+        "original": "Lead, Kindly Light",
+        "date": "1833",
+        "docId": "doc.invocacion-a-la-divina-luz"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Aquí abajo vivir es cambiar, y ser perfecto es haber cambiado muchas veces.",
+        "work": "Ensayo sobre el desarrollo de la doctrina cristiana",
+        "ref": "Capítulo 1, Sección 1",
+        "translation": "Traducción propia de Lux a partir del texto inglés de dominio público",
+        "original": "Here below to live is to change, and to be perfect is to have changed often."
+      },
+      {
+        "text": "Ciertamente, si me viera obligado a incluir la religión en los brindis de sobremesa, bebería por el Papa, con mucho gusto; pero primero por la Conciencia, y después por el Papa.",
+        "work": "Carta al Duque de Norfolk (A Letter Addressed to His Grace the Duke of Norfolk)",
+        "ref": "Sección 5 (Sobre la conciencia)",
+        "translation": "Traducción propia de Lux a partir del texto inglés de dominio público",
+        "original": "I shall drink—to the Pope, if you please,—still, to Conscience first, and to the Pope afterwards."
+      },
+      {
+        "text": "Dios me ha creado para prestarle algún servicio determinado; me ha confiado una obra que no ha confiado a otro. Tengo mi misión.",
+        "work": "Meditaciones y devociones (Meditations and Devotions)",
+        "ref": "Meditación sobre la esperanza en Dios creador (7-III-1848)",
+        "translation": "Traducción propia de Lux a partir del texto inglés de dominio público",
+        "original": "God has created me to do Him some definite service. He has committed some work to me which He has not committed to another. I have my mission."
+      }
+    ],
+    "saintId": "john-henry-newman",
+    "sources": [
+      {
+        "label": "León XIV, quirógrafo de nombramiento como patrono de la Universidad Urbaniana y proclamación como Doctor de la Iglesia (1-XI-2025)",
+        "url": "https://www.vatican.va/content/leo-xiv/en/letters/2025/documents/20251101-chirografo-newman-patrono.html"
+      },
+      {
+        "label": "Dicasterio para el Culto Divino, decreto de inscripción en el Calendario Romano General (9-XI-2025)",
+        "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/02/03/260203a.html"
+      },
+      {
+        "label": "Catholic Encyclopedia (1911), «John Henry Newman»",
+        "url": "https://www.newadvent.org/cathen/10794a.htm"
+      }
+    ]
+  }
+]

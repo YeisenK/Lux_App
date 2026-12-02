@@ -32,13 +32,16 @@ const SIMPLE_MAIN: { id: Dest; href: string; label: string; Icon: Icon }[] = [
  * Pantallas que llegan en otras olas del plan Lux (docs/PLAN_LUX.md). Se activan (true) cuando la ruta existe;
  * mientras tanto no se enlazan. Ola 1: /calendario (L2). Ola 3: /formacion, /galeria.
  */
-export const ROUTE_READY: Record<string, boolean> = { '/calendario/': true, '/formacion/': true, '/galeria/': true };
+export const ROUTE_READY: Record<string, boolean> = { '/calendario/': true, '/formacion/': true, '/galeria/': true, '/historia/': true, '/padres/': true, '/santuarios/': true };
 
 /** Accesos secundarios solo en la barra lateral de escritorio. */
 const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
   { href: '/hoy/', label: 'Hoy', Icon: () => <SunIcon /> },
   { href: '/calendario/', label: 'Calendario', Icon: () => <SunIcon /> },
   { href: '/galeria/', label: 'Galería', Icon: () => <LibraryIcon /> },
+  { href: '/historia/', label: 'Historia de la Iglesia', Icon: () => <LibraryIcon /> },
+  { href: '/padres/', label: 'Padres y Doctores', Icon: () => <LibraryIcon /> },
+  { href: '/santuarios/', label: 'Santuarios', Icon: () => <SunIcon /> },
   { href: '/buscar/', label: 'Buscar', Icon: () => <SearchIcon /> },
   { href: '/comparar/', label: 'Comparar', Icon: () => <ColumnsIcon /> },
   { href: '/marcadores/', label: 'Marcadores', Icon: () => <BookmarkIcon /> },
@@ -51,7 +54,7 @@ const GROUPS: Record<Dest, string[]> = {
   inicio: ['/hoy', '/calendario', '/santo', '/santos'],
   orar: ['/orar', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
   biblia: ['/leer', '/comparar', '/buscar'],
-  biblioteca: ['/biblioteca', '/documento', '/libro', '/importar', '/formacion', '/galeria'],
+  biblioteca: ['/biblioteca', '/documento', '/libro', '/importar', '/formacion', '/galeria', '/historia', '/padres', '/santuarios'],
   mas: ['/mas', '/favoritos', '/marcadores', '/diario', '/ajustes', '/descargas', '/fuentes'],
 };
 

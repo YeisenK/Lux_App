@@ -71,6 +71,12 @@ export default function Page() {
         </>
       )}
 
+      <h2 className="mb-3 mt-10 font-display text-[1.15rem]">Historia, Padres y santuarios</h2>
+      <section className="card-soft space-y-3 text-sm text-muted" data-testid="reference-sources">
+        <p><strong className="text-fg">Historia de la Iglesia y Padres y Doctores:</strong> textos propios de Lux (CC BY-SA 4.0), redactados a partir de fuentes verificables que se citan en cada ficha: documentos de vatican.va, la Enciclopedia Católica de 1913 (dominio público, newadvent.org) y Wikipedia como apoyo. Las citas de los Padres se comprobaron en sus obras; las que no se pudieron localizar no se incluyen. Los retratos son de dominio público (Wikimedia Commons), con su autor en cada ficha.</p>
+        <p><strong className="text-fg">Santuarios:</strong> datos de <a className="text-accent underline" href="https://www.wikidata.org" target="_blank" rel="noreferrer noopener">Wikidata</a> (CC0) revisados a mano; descripciones propias (CC BY-SA 4.0). Las fotos se cargan desde Wikimedia Commons solo con conexión, con su autor y licencia. El mapa usa teselas de <a className="text-accent underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer noopener">© colaboradores de OpenStreetMap</a> (ODbL). No se publican horarios ni teléfonos: consulta siempre la web o la parroquia de cada santuario. Tu ubicación solo se usa en el dispositivo, al pulsar «Cerca de mí».</p>
+      </section>
+
       <h2 className="mb-3 mt-10 font-display text-[1.15rem]">Leccionario de la Misa</h2>
       <section className="card-soft" data-testid="lectionary-source">
         <p className="font-display text-[1.1rem]">Referencias de las lecturas: Evangelizo.org</p>

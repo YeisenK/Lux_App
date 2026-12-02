@@ -9,6 +9,7 @@ export const AUTHORITY_LABEL: Record<Authority, string> = {
   theological_opinion: 'Opinión teológica',
   academic_hypothesis: 'Hipótesis académica',
   literary: 'Obra literaria',
+  reference: 'Obra de consulta',
   personal: 'Personal',
 };
 

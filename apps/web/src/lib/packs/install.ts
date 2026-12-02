@@ -44,7 +44,7 @@ export function entryFromPack(pack: ContentPack, bytes: number, sha256: string):
     bytes,
     sha256,
     authority: bible ? 'scripture' : m.authority,
-    ...(bible ? { collection: 'Biblias' } : pack.kind === 'daily' ? { collection: 'Versículo del día' } : pack.kind === 'prayers' ? { collection: 'Oraciones' } : pack.kind === 'audio' ? { collection: 'Voces de oración' } : pack.kind === 'saints' ? { collection: 'Santoral' } : pack.kind === 'hours' ? { collection: 'Oración de las Horas' } : pack.kind === 'formation' ? { collection: 'Formación' } : m.collection ? { collection: m.collection } : {}),
+    ...(bible ? { collection: 'Biblias' } : pack.kind === 'daily' ? { collection: 'Versículo del día' } : pack.kind === 'prayers' ? { collection: 'Oraciones' } : pack.kind === 'audio' ? { collection: 'Voces de oración' } : pack.kind === 'saints' ? { collection: 'Santoral' } : pack.kind === 'hours' ? { collection: 'Oración de las Horas' } : pack.kind === 'formation' ? { collection: 'Formación' } : pack.kind === 'history' ? { collection: 'Historia de la Iglesia' } : pack.kind === 'fathers' ? { collection: 'Padres de la Iglesia' } : pack.kind === 'shrines' ? { collection: 'Santuarios' } : m.collection ? { collection: m.collection } : {}),
     ...(m.description ? { description: m.description } : {}),
     ...(b?.translationStatus ? { translationStatus: b.translationStatus } : {}),
     ...(b?.ecclesiasticalApproval !== undefined ? { ecclesiasticalApproval: b.ecclesiasticalApproval } : {}),
@@ -136,6 +136,12 @@ export async function installPack(
     });
   } else if (pack.kind === 'formation') {
     // Igual que `hours`: el paquete se guarda en la tabla de paquetes de contenido; `loadFormation` lo lee por su kind.
+    await db.transaction('rw', [db.installedPacks, db.prayerPacks], async () => {
+      await db.prayerPacks.put({ id: pack.id, pack: pack as never });
+      await db.installedPacks.put(rec);
+    });
+  } else if (pack.kind === 'history' || pack.kind === 'fathers' || pack.kind === 'shrines') {
+    // Paquetes de consulta (Historia, Padres, Santuarios): se guardan enteros, como Formación
     await db.transaction('rw', [db.installedPacks, db.prayerPacks], async () => {
       await db.prayerPacks.put({ id: pack.id, pack: pack as never });
       await db.installedPacks.put(rec);

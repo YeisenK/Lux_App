@@ -36,6 +36,14 @@ export default function Page() {
         </ListGroup>
       </Section>
 
+      <Section title="Historia y lugares">
+        <ListGroup>
+          <ListRow title="Historia de la Iglesia" detail="Desde Pentecostés hasta hoy, con América y México" href="/historia/" />
+          <ListRow title="Padres y Doctores de la Iglesia" detail="Vidas, obras y citas verificadas" href="/padres/" />
+          <ListRow title="Santuarios" detail="Mapa de basílicas, catedrales y lugares de peregrinación" href="/santuarios/" />
+        </ListGroup>
+      </Section>
+
       <Section title="Contenido">
         <ListGroup>
           <ListRow title="Descargas" detail="Biblias, obras y paquetes" href="/descargas/" />

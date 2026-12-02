@@ -1,0 +1,77 @@
+import type { HistoryPack } from '@bc/shared';
+
+export function sampleHistoryPack(version = '2026.12.02'): HistoryPack {
+  return {
+    format: 1,
+    kind: 'history',
+    id: 'history.es',
+    version,
+    meta: {
+      title: 'Historia de la Iglesia',
+      authority: 'reference',
+      language: 'es',
+      source: { name: 'Lux', license: 'CC BY-SA 4.0', provenanceUrl: 'https://example.org/', retrievedAt: '2026-12-02T00:00:00Z' },
+    },
+    eras: [
+      { id: 'apostolica', title: 'Época apostólica', from: 30, to: 100, intro: 'De Pentecostés a la muerte del último apóstol.' },
+      { id: 'padres', title: 'Iglesia imperial y Padres', from: 313, to: 604, intro: 'Los grandes concilios y los Padres.' },
+      { id: 'america', title: 'Evangelización de América', from: 1492, to: 1810, intro: 'Misioneros y primeras diócesis.' },
+    ],
+    entries: [
+      {
+        id: 'apariciones-guadalupe-1531',
+        era: 'america',
+        year: 1531,
+        date: '12-12',
+        title: 'Apariciones de Santa María de Guadalupe',
+        summary: 'En el Tepeyac, la Virgen se manifiesta a san Juan Diego. Su mensaje cambia la evangelización de México.',
+        tags: ['mariano', 'mexico', 'america-latina'],
+        countries: ['mx'],
+        links: [
+          { kind: 'saint', ref: 'juan-diego' },
+          { kind: 'shrine', ref: 'basilica-de-guadalupe' },
+          { kind: 'father', ref: 'agustin-de-hipona' },
+          { kind: 'council', ref: 'concilio-de-trento' },
+          { kind: 'bible', ref: 'Jn 2,1-11' },
+          { kind: 'history', ref: 'concilio-de-nicea-i' },
+        ],
+        sources: [{ label: 'Nican Mopohua' }, { label: 'Vatican.va', url: 'https://www.vatican.va/' }],
+      },
+      {
+        id: 'concilio-de-nicea-i',
+        era: 'padres',
+        year: 325,
+        date: '05-20',
+        title: 'Primer Concilio de Nicea',
+        summary: 'Se define la divinidad del Hijo y se redacta el credo niceno.',
+        tags: ['concilio', 'teologia'],
+        countries: ['tr'],
+        links: [],
+        sources: [{ label: 'Enciclopedia Católica', url: 'https://www.newadvent.org/cathen/11044a.htm' }],
+      },
+      {
+        id: 'pentecostes',
+        era: 'apostolica',
+        year: 30,
+        approx: true,
+        title: 'Pentecostés y nacimiento de la Iglesia',
+        summary: 'El Espíritu Santo desciende sobre los apóstoles reunidos en Jerusalén.',
+        tags: ['escritura', 'mision'],
+        links: [{ kind: 'bible', ref: 'Hch 2,1-13' }],
+        sources: [{ label: 'Hechos de los Apóstoles' }],
+      },
+      {
+        id: 'misa-del-12-de-diciembre-2',
+        era: 'america',
+        year: 1754,
+        date: '12-12',
+        title: 'Confirmación del patronato guadalupano',
+        summary: 'El papa Benedicto XIV confirma el patronato.',
+        tags: ['mariano', 'papado'],
+        countries: ['mx'],
+        links: [],
+        sources: [{ label: 'Breve Non est equidem' }],
+      },
+    ],
+  };
+}

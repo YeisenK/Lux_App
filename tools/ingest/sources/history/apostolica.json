@@ -1,0 +1,395 @@
+[
+  {
+    "id": "pentecostes-iglesia",
+    "era": "apostolica",
+    "year": 30,
+    "approx": true,
+    "title": "Pentecostés y nacimiento público de la Iglesia",
+    "summary": "Cincuenta días después de la Pascua, el Espíritu Santo desciende sobre los apóstoles reunidos con María en Jerusalén. La predicación de san Pedro suscita las primeras conversiones y da inicio visible a la comunidad cristiana, que se extiende más allá de Judea hacia las naciones.",
+    "tags": ["mision", "liturgia", "escritura"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 2,1-41", "label": "Pentecostés en Jerusalén" },
+      { "kind": "saint", "ref": "pedro-apostol", "label": "San Pedro, apóstol" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 2,1-41" },
+      { "label": "Catecismo de la Iglesia Católica, nn. 731-732" }
+    ]
+  },
+  {
+    "id": "primera-comunidad-y-diaconos",
+    "era": "apostolica",
+    "year": 33,
+    "approx": true,
+    "title": "Primera comunidad cristiana e institución de los siete diáconos",
+    "summary": "Los discípulos de Jerusalén perseveran en la enseñanza de los apóstoles, la comunión fraterna, la fracción del pan y las oraciones. Para atender con equidad a las viudas de lengua griega, los apóstoles eligen e imponen las manos a siete varones, origen del ministerio diaconal.",
+    "tags": ["liturgia", "escritura", "doctrina-social"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 2,42-47", "label": "Vida de la primera comunidad" },
+      { "kind": "bible", "ref": "Hch 6,1-6", "label": "Elección de los Siete" },
+      { "kind": "saint", "ref": "esteban-protomartir" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 2,42-47; 6,1-6" },
+      { "label": "Catecismo de la Iglesia Católica, nn. 1569-1571" }
+    ]
+  },
+  {
+    "id": "martirio-de-esteban",
+    "era": "apostolica",
+    "year": 34,
+    "approx": true,
+    "title": "Martirio de san Esteban y dispersión misionera",
+    "summary": "El diácono Esteban es juzgado ante el sanedrín y muere apedreado fuera de Jerusalén mientras perdona a sus perseguidores, convirtiéndose en el primer mártir cristiano. La persecución subsiguiente dispersa a los creyentes por Judea y Samaria, llevando el Evangelio fuera de la ciudad santa.",
+    "tags": ["martirio", "mision", "santos"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 7,54-60", "label": "Martirio de Esteban" },
+      { "kind": "saint", "ref": "esteban-protomartir" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 7,54-8,4" },
+      { "label": "Enciclopedia Católica: Saint Stephen", "url": "https://www.newadvent.org/cathen/14286b.htm" }
+    ]
+  },
+  {
+    "id": "conversion-de-pablo",
+    "era": "apostolica",
+    "year": 35,
+    "approx": true,
+    "title": "Conversión de san Pablo camino a Damasco",
+    "summary": "Saulo de Tarso, perseguidor celoso de los creyentes, tiene un encuentro con Cristo resucitado cerca de Damasco que transforma radicalmente su vida. Bautizado por Ananías, pasa a ser el apóstol de los gentiles y uno de los principales teólogos del cristianismo naciente.",
+    "tags": ["mision", "santos", "teologia"],
+    "countries": ["sy", "tr"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 9,1-19", "label": "Vocación de Saulo" },
+      { "kind": "saint", "ref": "pablo-de-tarso" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 9,1-19; Gálatas 1,11-17" },
+      { "label": "Enciclopedia Católica: St. Paul", "url": "https://www.newadvent.org/cathen/11567b.htm" }
+    ]
+  },
+  {
+    "id": "iglesia-de-antioquia",
+    "era": "apostolica",
+    "year": 40,
+    "approx": true,
+    "title": "Comunidad de Antioquía y el nombre de «cristianos»",
+    "summary": "Predicadores procedentes de Chipre y Cirene anuncian al Señor Jesús a los griegos de Antioquía de Siria, con el apoyo posterior de Bernabé y Pablo. En esa ciudad cosmopolita los discípulos reciben por primera vez el nombre de cristianos, y desde allí partirán las grandes misiones.",
+    "tags": ["mision", "cultura"],
+    "countries": ["tr", "sy"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 11,19-26", "label": "Antioquía de Siria" },
+      { "kind": "saint", "ref": "bernabe-apostol" },
+      { "kind": "saint", "ref": "pablo-de-tarso" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 11,19-26" },
+      { "label": "Enciclopedia Católica: Antioch", "url": "https://www.newadvent.org/cathen/01567a.htm" }
+    ]
+  },
+  {
+    "id": "martirio-de-santiago-mayor",
+    "era": "apostolica",
+    "year": 44,
+    "title": "Martirio de Santiago el Mayor en Jerusalén",
+    "summary": "El rey Herodes Agripa I manda pasar a espada al apóstol Santiago, hijo de Zebedeo y hermano de Juan, convirtiéndolo en el primero de los Doce en morir mártir. El mismo gobernante encarcela a san Pedro, quien tras ser liberado sale de Jerusalén hacia otros lugares.",
+    "tags": ["martirio", "santos"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 12,1-19", "label": "Muerte de Santiago y liberación de Pedro" },
+      { "kind": "saint", "ref": "santiago-apostol" },
+      { "kind": "saint", "ref": "pedro-apostol" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 12,1-19" },
+      { "label": "Enciclopedia Católica: St. James the Greater", "url": "https://www.newadvent.org/cathen/08279b.htm" }
+    ]
+  },
+  {
+    "id": "primer-viaje-misionero-pablo",
+    "era": "apostolica",
+    "year": 45,
+    "yearEnd": 49,
+    "approx": true,
+    "title": "Primer viaje apostólico de san Pablo y san Bernabé",
+    "summary": "Enviados por la Iglesia de Antioquía, Pablo y Bernabé recorren la isla de Chipre y varias ciudades de Anatolia como Antioquía de Pisidia, Iconio, Listra y Derbe. Fundan iglesias locales con presbíteros propios y abren decididamente las puertas de la fe a los gentiles.",
+    "tags": ["mision", "santos"],
+    "countries": ["cy", "tr"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 13,1-14,28", "label": "Primer viaje misionero" },
+      { "kind": "saint", "ref": "pablo-de-tarso" },
+      { "kind": "saint", "ref": "bernabe-apostol" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 13,1-14,28" },
+      { "label": "Enciclopedia Católica: St. Barnabas", "url": "https://www.newadvent.org/cathen/02300a.htm" }
+    ]
+  },
+  {
+    "id": "concilio-de-jerusalen",
+    "era": "apostolica",
+    "year": 49,
+    "approx": true,
+    "title": "Concilio apostólico de Jerusalén",
+    "summary": "Los apóstoles y presbíteros se reúnen en Jerusalén para discernir si los gentiles bautizados debían someterse a la circuncisión y a la ley mosaica. Con las intervenciones de Pedro y Santiago, la asamblea decide acogerlos libres de la circuncisión, salvando la unidad eclesial y universalizando la misión.",
+    "tags": ["concilio", "mision", "escritura"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 15,1-29", "label": "Asamblea de Jerusalén" },
+      { "kind": "bible", "ref": "Ga 2,1-10", "label": "Testimonio de Pablo" },
+      { "kind": "saint", "ref": "pedro-apostol" },
+      { "kind": "saint", "ref": "santiago-el-menor" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 15,1-29; Gálatas 2,1-10" },
+      { "label": "Enciclopedia Católica: Jerusalem (Before A.D. 71)", "url": "https://www.newadvent.org/cathen/08344a.htm" }
+    ]
+  },
+  {
+    "id": "segundo-viaje-misionero-pablo",
+    "era": "apostolica",
+    "year": 49,
+    "yearEnd": 52,
+    "approx": true,
+    "title": "El Evangelio entra en Europa durante el segundo viaje de Pablo",
+    "summary": "Acompañado por Silas y Timoteo, Pablo cruza de Asia Menor a Macedonia y funda comunidades en Filipos, Tesalónica, Berea, Atenas y Corinto. Durante su estancia en Corinto redacta las cartas a los Tesalonicenses, considerados los escritos más antiguos del Nuevo Testamento.",
+    "tags": ["mision", "escritura"],
+    "countries": ["gr", "tr"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 16,6-18,18", "label": "Misión en Macedonia y Acaya" },
+      { "kind": "bible", "ref": "1 Ts 1,1-10", "label": "Primera Carta a los Tesalonicenses" },
+      { "kind": "saint", "ref": "timoteo" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 16,6-18,18" },
+      { "label": "Benedicto XVI, Catequesis sobre san Pablo apóstol (2008-2009)" }
+    ]
+  },
+  {
+    "id": "tercer-viaje-y-grandes-epistolas",
+    "era": "apostolica",
+    "year": 53,
+    "yearEnd": 58,
+    "approx": true,
+    "title": "Ministerio en Éfeso y grandes cartas paulinas",
+    "summary": "Durante más de dos años san Pablo enseña en Éfeso, irradiando la predicación cristiana por toda la provincia romana de Asia. En este período escribe las epístolas a los Corintios, a los Gálatas y a los Romanos, donde expone la justificación por la fe y la vida en el Espíritu.",
+    "tags": ["escritura", "teologia", "mision"],
+    "countries": ["tr", "gr"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 19,1-20,38", "label": "Éfeso y despedida en Mileto" },
+      { "kind": "bible", "ref": "Rm 1,1-17", "label": "Carta a los Romanos" },
+      { "kind": "saint", "ref": "pablo-de-tarso" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 19,1-20,38" },
+      { "label": "Enciclopedia Católica: Epistles of St. Paul", "url": "https://www.newadvent.org/cathen/11567b.htm" }
+    ]
+  },
+  {
+    "id": "cautividad-de-pablo-en-roma",
+    "era": "apostolica",
+    "year": 60,
+    "yearEnd": 63,
+    "approx": true,
+    "title": "Llegada y predicación de Pablo cautivo en Roma",
+    "summary": "Tras apelar al César en Cesarea, Pablo arriba a Roma hacia el año 60 y permanece bajo custodia domiciliaria predicando con libertad el Reino de Dios. De este tiempo proceden las llamadas cartas de la cautividad a Filipenses, Colosenses, Efesios y Filemón.",
+    "tags": ["mision", "escritura"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "bible", "ref": "Hch 28,16-31", "label": "Pablo en Roma" },
+      { "kind": "bible", "ref": "Flp 1,12-26", "label": "Carta desde la prisión" },
+      { "kind": "saint", "ref": "pablo-de-tarso" }
+    ],
+    "sources": [
+      { "label": "Hechos de los Apóstoles 28,16-31" },
+      { "label": "Pontificia Comisión Bíblica y notas históricas de Hechos" }
+    ]
+  },
+  {
+    "id": "martirio-santiago-el-menor",
+    "era": "apostolica",
+    "year": 62,
+    "title": "Martirio de Santiago el Menor en Jerusalén",
+    "summary": "Durante la vacante del procurador romano en Judea, el sumo sacerdote Anás II hace apedrear a Santiago, llamado el hermano del Señor y obispo de Jerusalén. El historiador judío Flavio Josefo y la tradición recogida por Eusebio de Cesarea atestiguan su prestigio moral y su muerte.",
+    "tags": ["martirio", "santos"],
+    "countries": ["il"],
+    "links": [
+      { "kind": "saint", "ref": "santiago-el-menor" },
+      { "kind": "bible", "ref": "St 1,1-12", "label": "Carta de Santiago" }
+    ],
+    "sources": [
+      { "label": "Flavio Josefo, Antigüedades judías XX, 9, 1" },
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica II, 23" }
+    ]
+  },
+  {
+    "id": "persecucion-de-neron-en-roma",
+    "era": "apostolica",
+    "year": 64,
+    "title": "Persecución de Nerón y protomártires de Roma",
+    "summary": "Tras el gran incendio de Roma en julio de 64, el emperador Nerón acusa falsamente a los cristianos y ordena ejecuciones públicas en los jardines vaticanos y el circo. El testimonio de Tácito confirma la presencia de una multitud cristiana en la capital y la crueldad del primer acoso imperial.",
+    "tags": ["martirio", "iglesia-estado", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "protomartires-de-roma" },
+      { "kind": "history", "ref": "martirio-pedro-y-pablo" }
+    ],
+    "sources": [
+      { "label": "Tácito, Anales XV, 44" },
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica II, 25" }
+    ]
+  },
+  {
+    "id": "martirio-pedro-y-pablo",
+    "era": "apostolica",
+    "year": 67,
+    "approx": true,
+    "title": "Martirio de los apóstoles Pedro y Pablo en Roma",
+    "summary": "En los últimos años del reinado de Nerón, san Pedro es crucificado en la colina del Vaticano y san Pablo es decapitado junto a la Vía Ostiense, en virtud de su ciudadanía romana. La presencia de sus sepulcros consolidó a la Iglesia de Roma como sede apostólica de referencia.",
+    "tags": ["martirio", "papado", "santos"],
+    "countries": ["it", "va"],
+    "links": [
+      { "kind": "saint", "ref": "pedro-apostol" },
+      { "kind": "saint", "ref": "pablo-de-tarso" },
+      { "kind": "shrine", "ref": "basilica-san-pedro-vaticano" },
+      { "kind": "shrine", "ref": "basilica-san-pablo-extramuros" },
+      { "kind": "history", "ref": "persecucion-de-neron-en-roma" }
+    ],
+    "sources": [
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica II, 25" },
+      { "label": "Catecismo de la Iglesia Católica, nn. 881-882" }
+    ]
+  },
+  {
+    "id": "evangelios-sinopticos",
+    "era": "apostolica",
+    "year": 68,
+    "yearEnd": 85,
+    "approx": true,
+    "title": "Redacción de los Evangelios sinópticos",
+    "summary": "Desaparecidos los testigos de la primera generación, la predicación apostólica queda fijada por escrito en los Evangelios según san Marcos, san Mateo y san Lucas. Estas obras preservan las palabras, los signos, la pasión y la resurrección de Jesucristo para las nuevas comunidades de todo el Mediterráneo.",
+    "tags": ["escritura", "cultura"],
+    "countries": ["il", "sy", "it"],
+    "links": [
+      { "kind": "saint", "ref": "marcos-evangelista" },
+      { "kind": "saint", "ref": "mateo-apostol" },
+      { "kind": "saint", "ref": "lucas-evangelista" },
+      { "kind": "bible", "ref": "Lc 1,1-4", "label": "Prólogo de Lucas" }
+    ],
+    "sources": [
+      { "label": "Concilio Vaticano II, Dei Verbum, n. 19", "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_sp.html" }
+    ]
+  },
+  {
+    "id": "caida-del-templo-de-jerusalen",
+    "era": "apostolica",
+    "year": 70,
+    "title": "Destrucción de Jerusalén y del Templo",
+    "summary": "Las legiones romanas al mando de Tito toman Jerusalén e incendian el Templo en el año 70, poniendo fin al culto sacrificial antiguo. Los cristianos jerosolimitanos habían partido antes hacia Pella, al otro lado del Jordán, mientras la Iglesia consolidaba su identidad propia en el mundo grecorromano.",
+    "tags": ["cultura", "iglesia-estado"],
+    "countries": ["il", "jo"],
+    "links": [
+      { "kind": "bible", "ref": "Lc 21,20-24", "label": "Anuncio sobre Jerusalén" },
+      { "kind": "history", "ref": "concilio-de-jerusalen" }
+    ],
+    "sources": [
+      { "label": "Flavio Josefo, La guerra de los judíos VI" },
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica III, 5" }
+    ]
+  },
+  {
+    "id": "composicion-de-la-didache",
+    "era": "apostolica",
+    "year": 80,
+    "approx": true,
+    "title": "Composición de la Didaché",
+    "summary": "Escrita en el ámbito sirio hacia finales del siglo primero, la Doctrina de los doce apóstoles es el tratado catequético y disciplinar cristiano más antiguo fuera del Nuevo Testamento. Contiene la enseñanza de los dos caminos, instrucciones sobre el bautismo y el ayuno, y oraciones eucarísticas primitivas.",
+    "tags": ["liturgia", "patristica", "teologia"],
+    "countries": ["sy"],
+    "links": [
+      { "kind": "history", "ref": "carta-clemente-romano" }
+    ],
+    "sources": [
+      { "label": "Didaché (edición crítica de Padres Apostólicos)" },
+      { "label": "Enciclopedia Católica: Didache", "url": "https://www.newadvent.org/cathen/04779a.htm" }
+    ]
+  },
+  {
+    "id": "escritos-joanicos-y-apocalipsis",
+    "era": "apostolica",
+    "year": 90,
+    "yearEnd": 100,
+    "approx": true,
+    "title": "Evangelio de san Juan y libro del Apocalipsis",
+    "summary": "En el entorno de las Iglesias de Asia Menor maduran el cuarto Evangelio, las tres cartas de Juan y el Apocalipsis. Estos escritos ofrecen una cristología luminosa sobre el Verbo encarnado y sostienen la esperanza de las comunidades probadas ante la idolatría del poder imperial.",
+    "tags": ["escritura", "teologia"],
+    "countries": ["tr", "gr"],
+    "links": [
+      { "kind": "saint", "ref": "juan-evangelista" },
+      { "kind": "bible", "ref": "Jn 1,1-18", "label": "Prólogo de san Juan" },
+      { "kind": "bible", "ref": "Ap 1,9-19", "label": "Visión de Patmos" }
+    ],
+    "sources": [
+      { "label": "San Ireneo de Lyon, Adversus Haereses III, 1, 1; V, 30, 3" },
+      { "label": "Enciclopedia Católica: Gospel of Saint John", "url": "https://www.newadvent.org/cathen/08438a.htm" }
+    ]
+  },
+  {
+    "id": "persecucion-de-domiciano",
+    "era": "apostolica",
+    "year": 95,
+    "approx": true,
+    "title": "Persecución bajo el emperador Domiciano",
+    "summary": "Hacia el final de su reinado, Domiciano exige honores divinos y persigue a cristianos tanto en Roma como en las provincias orientales, incluido el cónsul Flavio Clemente. Según la tradición patrística, el apóstol san Juan fue desterrado en ese tiempo a la isla de Patmos.",
+    "tags": ["martirio", "iglesia-estado"],
+    "countries": ["it", "gr", "tr"],
+    "links": [
+      { "kind": "saint", "ref": "juan-evangelista" },
+      { "kind": "history", "ref": "escritos-joanicos-y-apocalipsis" }
+    ],
+    "sources": [
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica III, 17-20" },
+      { "label": "Enciclopedia Católica: Domitian", "url": "https://www.newadvent.org/cathen/05114b.htm" }
+    ]
+  },
+  {
+    "id": "carta-clemente-romano",
+    "era": "apostolica",
+    "year": 96,
+    "approx": true,
+    "title": "Carta de san Clemente Romano a los Corintios",
+    "summary": "Ante una grave división interna en la comunidad de Corinto, la Iglesia de Roma escribe por medio de su obispo san Clemente I para restablecer la paz y la caridad. La epístola constituye un testimonio temprano de la sucesión apostólica de los obispos y de la solicitud de Roma por otras Iglesias.",
+    "tags": ["papado", "patristica", "teologia"],
+    "countries": ["it", "gr"],
+    "links": [
+      { "kind": "saint", "ref": "clemente-i" },
+      { "kind": "father", "ref": "clemente-i" }
+    ],
+    "sources": [
+      { "label": "San Clemente Romano, Primera Carta a los Corintios" },
+      { "label": "Benedicto XVI, Audiencia sobre san Clemente Romano (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070307.html" }
+    ]
+  },
+  {
+    "id": "muerte-del-apostol-juan",
+    "era": "apostolica",
+    "year": 100,
+    "approx": true,
+    "title": "Muerte de san Juan en Éfeso y fin de la edad apostólica",
+    "summary": "El apóstol san Juan muere en Éfeso hacia el comienzo del reinado de Trajano, tras haber sido testigo ocular de la vida del Señor y guía de las Iglesias de Asia. Con el fallecimiento del último de los Doce concluye la era apostólica y queda cerrado el depósito de la Revelación pública.",
+    "tags": ["escritura", "santos", "teologia"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "saint", "ref": "juan-evangelista" },
+      { "kind": "bible", "ref": "Jn 21,20-25", "label": "Testimonio del discípulo amado" }
+    ],
+    "sources": [
+      { "label": "San Ireneo de Lyon, Adversus Haereses II, 22, 5; III, 3, 4" },
+      { "label": "Catecismo de la Iglesia Católica, n. 66" }
+    ]
+  }
+]

@@ -10,3 +10,6 @@ export * from './rosary-latin';
 export * from './saints';
 export * from './formation';
 export * from './hours';
+export * from './history';
+export * from './fathers';
+export * from './shrines';

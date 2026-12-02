@@ -1,0 +1,445 @@
+[
+  {
+    "id": "martirio-ignacio-de-antioquia",
+    "era": "persecuciones",
+    "year": 107,
+    "approx": true,
+    "title": "Cartas y martirio de san Ignacio de Antioquía",
+    "summary": "Conducido prisionero desde Siria hasta Roma bajo el emperador Trajano, el obispo san Ignacio escribe siete cartas a diversas Iglesias y a san Policarpo. En estos textos aparece por primera vez la expresión «Iglesia católica», se destaca la unidad en torno al obispo y se expresa el deseo de entregarse a Cristo en el martirio.",
+    "tags": ["martirio", "patristica", "santos"],
+    "countries": ["sy", "tr", "it"],
+    "links": [
+      { "kind": "saint", "ref": "ignacio-de-antioquia" },
+      { "kind": "saint", "ref": "policarpo-de-esmirna" }
+    ],
+    "sources": [
+      { "label": "San Ignacio de Antioquía, Cartas a los Romanos y a los Esmirniotas" },
+      { "label": "Benedicto XVI, Audiencia sobre san Ignacio de Antioquía (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070314.html" }
+    ]
+  },
+  {
+    "id": "rescripto-de-trajano-a-plinio",
+    "era": "persecuciones",
+    "year": 112,
+    "title": "Correspondencia entre Plinio el Joven y Trajano",
+    "summary": "Desde Bitinia, el gobernador Plinio el Joven consulta al emperador Trajano sobre cómo proceder ante las denuncias contra cristianos y describe sus asambleas de oración antes del alba. Trajano responde que no debe buscarse a los cristianos de oficio, pero que quienes sean denunciados formalmente y no renieguen de Cristo han de ser castigados.",
+    "tags": ["iglesia-estado", "martirio"],
+    "countries": ["tr", "it"],
+    "links": [
+      { "kind": "history", "ref": "martirio-ignacio-de-antioquia" }
+    ],
+    "sources": [
+      { "label": "Plinio el Joven, Epístolas X, 96-97" },
+      { "label": "Enciclopedia Católica: Trajan", "url": "https://www.newadvent.org/cathen/15015a.htm" }
+    ]
+  },
+  {
+    "id": "primeros-apologistas-cristianos",
+    "era": "persecuciones",
+    "year": 125,
+    "approx": true,
+    "title": "Primeras apologías de Cuadrato y Arístides de Atenas",
+    "summary": "Ante las calumnias paganas y la incomprensión jurídica, pensadores cristianos como Cuadrato y el filósofo ateniense Arístides presentan defensas razonadas de la fe al emperador Adriano. Con estas obras nace la literatura apologética, que busca mostrar la rectitud moral de los cristianos y la razonabilidad del Evangelio.",
+    "tags": ["patristica", "cultura", "teologia"],
+    "countries": ["gr"],
+    "links": [
+      { "kind": "history", "ref": "apologias-de-justino-martir" }
+    ],
+    "sources": [
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica IV, 3" },
+      { "label": "Enciclopedia Católica: Apologetics", "url": "https://www.newadvent.org/cathen/01618a.htm" }
+    ]
+  },
+  {
+    "id": "pastor-de-hermas-y-diogneto",
+    "era": "persecuciones",
+    "year": 140,
+    "approx": true,
+    "title": "El Pastor de Hermas y la Carta a Diogneto",
+    "summary": "Durante la primera mitad del siglo segundo circulan obras de gran estima pastoral como el Pastor de Hermas, centrado en la conversión y la penitencia tras el bautismo. De un tiempo cercano procede la Carta a Diogneto, joya literaria que presenta a los cristianos como el alma que sostiene al mundo sin separarse de él.",
+    "tags": ["patristica", "teologia", "cultura"],
+    "countries": ["it", "eg"],
+    "links": [
+      { "kind": "history", "ref": "composicion-de-la-didache" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre los Padres apostólicos" },
+      { "label": "Enciclopedia Católica: Pastor of Hermas", "url": "https://www.newadvent.org/cathen/07268b.htm" }
+    ]
+  },
+  {
+    "id": "crisis-marcionita-y-gnostica",
+    "era": "persecuciones",
+    "year": 144,
+    "approx": true,
+    "title": "Ruptura de Marción y desafío gnóstico",
+    "summary": "Marción rompe con la Iglesia de Roma al rechazar el Antiguo Testamento y mutilar los escritos apostólicos, mientras diversas escuelas gnósticas oponen el Dios creador al Padre de Jesús. Frente a esta crisis doctrinal, las Iglesias custodian con rigor la regla de la fe y delimitan con mayor claridad el canon bíblico.",
+    "tags": ["teologia", "escritura"],
+    "countries": ["it", "tr"],
+    "links": [
+      { "kind": "history", "ref": "ireneo-de-lyon-contra-herejias" },
+      { "kind": "history", "ref": "canon-muratoriano" }
+    ],
+    "sources": [
+      { "label": "San Ireneo de Lyon, Adversus Haereses I, 27" },
+      { "label": "Enciclopedia Católica: Marcionites", "url": "https://www.newadvent.org/cathen/09645c.htm" }
+    ]
+  },
+  {
+    "id": "martirio-de-policarpo",
+    "era": "persecuciones",
+    "year": 155,
+    "approx": true,
+    "date": "02-23",
+    "title": "Martirio de san Policarpo en Esmirna",
+    "summary": "El anciano obispo de Esmirna, discípulo del apóstol Juan según san Ireneo, confiesa ante el procónsul que lleva ochenta y seis años sirviendo a Cristo y es condenado a la hoguera. La carta en que su comunidad narra los hechos es el acta martirial más antigua conservada y muestra la veneración de los restos de los mártires.",
+    "tags": ["martirio", "patristica", "santos"],
+    "countries": ["tr"],
+    "links": [
+      { "kind": "saint", "ref": "policarpo-de-esmirna" },
+      { "kind": "saint", "ref": "ireneo-de-lyon" }
+    ],
+    "sources": [
+      { "label": "Martirio de san Policarpo, XXI" },
+      { "label": "Enciclopedia Católica: St. Polycarp", "url": "https://www.newadvent.org/cathen/12219b.htm" }
+    ]
+  },
+  {
+    "id": "apologias-de-justino-martir",
+    "era": "persecuciones",
+    "year": 155,
+    "approx": true,
+    "title": "Apologías de san Justino y testimonio de la Eucaristía",
+    "summary": "Convertido tras buscar la verdad en varias escuelas filosóficas, el laico san Justino abre una escuela cristiana en Roma y dirige sus Apologías al emperador Antonino Pío. En su Primera Apología describe con precisión el rito dominical de las lecturas, la homilía, la plegaria eucarística y la colecta para los necesitados.",
+    "tags": ["patristica", "liturgia", "teologia"],
+    "countries": ["it", "ps"],
+    "links": [
+      { "kind": "saint", "ref": "justino-martir" }
+    ],
+    "sources": [
+      { "label": "San Justino, Primera Apología, 65-67" },
+      { "label": "Catecismo de la Iglesia Católica, n. 1345", "url": "https://www.vatican.va/archive/catechism_sp/p2s2c1a3_sp.html" }
+    ]
+  },
+  {
+    "id": "martirio-justino-en-roma",
+    "era": "persecuciones",
+    "year": 165,
+    "approx": true,
+    "title": "Martirio de san Justino y sus compañeros en Roma",
+    "summary": "Bajo el reinado de Marco Aurelio, san Justino y seis discípulos suyos, incluida Carito, son interrogados por el prefecto Junio Rústico en Roma. Al negarse a ofrecer sacrificios a los dioses y profesar públicamente su fe cristiana, son azotados y decapitados según constan las actas judiciales del proceso.",
+    "tags": ["martirio", "santos", "patristica"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "justino-martir" },
+      { "kind": "history", "ref": "apologias-de-justino-martir" }
+    ],
+    "sources": [
+      { "label": "Actas del martirio de san Justino y compañeros" },
+      { "label": "Benedicto XVI, Audiencia sobre san Justino (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070321.html" }
+    ]
+  },
+  {
+    "id": "catacumbas-cristianas-de-roma",
+    "era": "persecuciones",
+    "year": 170,
+    "yearEnd": 300,
+    "approx": true,
+    "title": "Desarrollo de las catacumbas y del arte cristiano primitivo",
+    "summary": "Las comunidades romanas excavan extensas galerías subterráneas a lo largo de las vías consulares para enterrar dignamente a sus difuntos y honrar a los mártires. En esos recintos surgen los primeros frescos cristianos con símbolos del Buen Pastor, el pez, el bautismo y escenas de salvación bíblica.",
+    "tags": ["cultura", "liturgia", "martirio"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "history", "ref": "calixto-i-y-penitencia" }
+    ],
+    "sources": [
+      { "label": "Pontificia Comisión de Arqueología Sacra: Las catacumbas cristianas", "url": "https://www.vatican.va/roman_curia/pontifical_commissions/archeo/index_sp.htm" },
+      { "label": "Enciclopedia Católica: Roman Catacombs", "url": "https://www.newadvent.org/cathen/03417b.htm" }
+    ]
+  },
+  {
+    "id": "martires-de-lyon-y-vienne",
+    "era": "persecuciones",
+    "year": 177,
+    "title": "Mártires de Lyon y Vienne en la Galia",
+    "summary": "Una violenta persecución estalla en las ciudades galas de Lyon y Vienne durante el gobierno de Marco Aurelio. Cuarenta y ocho cristianos de distintas condiciones sociales, entre ellos el anciano obispo Potino y la joven esclava santa Blandina, sufren torturas y muerte en el anfiteatro manteniendo intacta su fe.",
+    "tags": ["martirio", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "ireneo-de-lyon" },
+      { "kind": "history", "ref": "ireneo-de-lyon-contra-herejias" }
+    ],
+    "sources": [
+      { "label": "Carta de las Iglesias de Vienne y Lyon en Eusebio, Historia Eclesiástica V, 1-2" },
+      { "label": "Wikipedia: Mártires de Lyon", "url": "https://es.wikipedia.org/wiki/Mártires_de_Lyon" }
+    ]
+  },
+  {
+    "id": "ireneo-de-lyon-contra-herejias",
+    "era": "persecuciones",
+    "year": 180,
+    "approx": true,
+    "title": "San Ireneo de Lyon redacta Adversus Haereses",
+    "summary": "Sucesor del mártir Potino en la sede de Lyon, san Ireneo refuta sistemáticamente los sistemas gnósticos en sus cinco libros Contra las herejías. Subraya la unidad de la historia de la salvación, la recapitulación de todas las cosas en Cristo y la sucesión apostólica de la Iglesia de Roma como criterio de comunión.",
+    "tags": ["patristica", "teologia", "santos"],
+    "countries": ["fr", "tr"],
+    "links": [
+      { "kind": "saint", "ref": "ireneo-de-lyon" },
+      { "kind": "father", "ref": "ireneo-de-lyon" },
+      { "kind": "history", "ref": "ireneo-doctor-de-la-iglesia" }
+    ],
+    "sources": [
+      { "label": "San Ireneo de Lyon, Adversus Haereses III, 3" },
+      { "label": "Benedicto XVI, Audiencia sobre san Ireneo (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070328.html" }
+    ]
+  },
+  {
+    "id": "escuela-catequetica-de-alejandria",
+    "era": "persecuciones",
+    "year": 185,
+    "approx": true,
+    "title": "Florecimiento de la escuela catequética de Alejandría",
+    "summary": "Bajo la guía de Panteno y luego de Clemente de Alejandría, el Didaskaleion alejandrino forma a los catecúmenos y cultiva el diálogo profundo entre la Escritura y la filosofía griega. De este centro teológico brotarán la exégesis espiritual y algunos de los maestros más influyentes de la Antigüedad cristiana.",
+    "tags": ["patristica", "teologia", "cultura"],
+    "countries": ["eg"],
+    "links": [
+      { "kind": "history", "ref": "origenes-y-teologia-alejandrina" }
+    ],
+    "sources": [
+      { "label": "Eusebio de Cesarea, Historia Eclesiástica V, 10; VI, 6" },
+      { "label": "Benedicto XVI, Audiencia sobre Clemente de Alejandría (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070418.html" }
+    ]
+  },
+  {
+    "id": "canon-muratoriano",
+    "era": "persecuciones",
+    "year": 190,
+    "approx": true,
+    "title": "El Fragmento Muratoriano y el discernimiento del canon bíblico",
+    "summary": "Un catálogo latino procedente de la tradición romana de finales del siglo segundo enumera los Evangelios, los Hechos y las cartas apostólicas recibidas para la lectura litúrgica en la Iglesia. El texto testimonia el rechazo de los escritos apócrifos heréticos y el acuerdo básico sobre el núcleo del Nuevo Testamento.",
+    "tags": ["escritura", "patristica", "liturgia"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "history", "ref": "crisis-marcionita-y-gnostica" }
+    ],
+    "sources": [
+      { "label": "Fragmento Muratoriano (Biblioteca Ambrosiana)" },
+      { "label": "Enciclopedia Católica: Muratorian Canon", "url": "https://www.newadvent.org/cathen/10642a.htm" }
+    ]
+  },
+  {
+    "id": "tertuliano-apologetica-latina",
+    "era": "persecuciones",
+    "year": 197,
+    "approx": true,
+    "title": "Tertuliano inaugura la teología latina en Cartago",
+    "summary": "El abogado norteafricano Tertuliano escribe su Apologeticum y tratados doctrinales que forjan el lenguaje teológico cristiano en latín, acuñando fórmulas sobre la Trinidad y las dos naturalezas de Cristo. Aunque al final de su vida se adhirió al rigorismo montanista, sus escritos marcaron hondamente a Occidente.",
+    "tags": ["patristica", "teologia", "cultura"],
+    "countries": ["tn"],
+    "links": [
+      { "kind": "history", "ref": "cipriano-unidad-de-la-iglesia" }
+    ],
+    "sources": [
+      { "label": "Tertuliano, Apologeticum" },
+      { "label": "Benedicto XVI, Audiencia sobre Tertuliano (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070530.html" }
+    ]
+  },
+  {
+    "id": "martirio-perpetua-y-felicidad",
+    "era": "persecuciones",
+    "year": 203,
+    "date": "03-07",
+    "title": "Martirio de santas Perpetua y Felicidad en Cartago",
+    "summary": "Durante la persecución de Septimio Severo, la joven noble Vibia Perpetua, la esclava encinta Felicidad y otros catecúmenos son arrestados en Cartago y entregados a las fieras en el anfiteatro. La Pasión que relata su martirio incluye el testimonio directo escrito en prisión por la propia Perpetua.",
+    "tags": ["martirio", "santos"],
+    "countries": ["tn"],
+    "links": [
+      { "kind": "saint", "ref": "perpetua-y-felicidad" }
+    ],
+    "sources": [
+      { "label": "Pasión de las santas Perpetua y Felicidad" },
+      { "label": "Enciclopedia Católica: Sts. Felicitas and Perpetua", "url": "https://www.newadvent.org/cathen/06029a.htm" }
+    ]
+  },
+  {
+    "id": "tradicion-apostolica-liturgia",
+    "era": "persecuciones",
+    "year": 215,
+    "approx": true,
+    "title": "La Tradición Apostólica y el orden litúrgico temprano",
+    "summary": "Compilada en el entorno romano de inicios del siglo tercero y atribuida tradicionalmente a Hipólito, la Tradición Apostólica transmite antiguas oraciones de ordenación de obispos, presbíteros y diáconos. También conserva un modelo temprano de anáfora eucarística y normas detalladas para el catecumenado y el bautismo.",
+    "tags": ["liturgia", "patristica"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "ponciano-e-hipolito" }
+    ],
+    "sources": [
+      { "label": "Tradición Apostólica (edición crítica)" },
+      { "label": "Catecismo de la Iglesia Católica, n. 1586", "url": "https://www.vatican.va/archive/catechism_sp/p2s2c3a6_sp.html" }
+    ]
+  },
+  {
+    "id": "calixto-i-y-penitencia",
+    "era": "persecuciones",
+    "year": 217,
+    "yearEnd": 222,
+    "title": "Pontificado de san Calixto I y disciplina penitencial",
+    "summary": "Tras administrar el primer cementerio oficial de la Iglesia en la Vía Apia, san Calixto I es elegido obispo de Roma y defiende la potestad de perdonar pecados graves tras una penitencia pública. Su postura pastoral fue combatida por sectores rigoristas como Hipólito, quien más tarde se reconcilió con la Iglesia antes del martirio.",
+    "tags": ["papado", "teologia", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "calixto-i" },
+      { "kind": "saint", "ref": "ponciano-e-hipolito" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Pope St. Callistus I", "url": "https://www.newadvent.org/cathen/03183d.htm" }
+    ]
+  },
+  {
+    "id": "origenes-y-teologia-alejandrina",
+    "era": "persecuciones",
+    "year": 230,
+    "yearEnd": 250,
+    "approx": true,
+    "title": "Orígenes impulsa la exégesis bíblica y la teología sistemática",
+    "summary": "En Alejandría y después en Cesarea de Palestina, Orígenes elabora la monumental Hexapla para comparar las versiones bíblicas y compone la primera gran síntesis doctrinal cristiana en Peri Archon. Tras sufrir torturas en la persecución de Decio, legó una profunda tradición de lectura espiritual de la Escritura.",
+    "tags": ["patristica", "escritura", "teologia"],
+    "countries": ["eg", "il"],
+    "links": [
+      { "kind": "history", "ref": "escuela-catequetica-de-alejandria" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre Orígenes (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070425.html" },
+      { "label": "Enciclopedia Católica: Origen and Origenism", "url": "https://www.newadvent.org/cathen/11306b.htm" }
+    ]
+  },
+  {
+    "id": "persecucion-de-decio",
+    "era": "persecuciones",
+    "year": 250,
+    "date": "01-20",
+    "title": "Persecución universal de Decio y martirio del papa san Fabián",
+    "summary": "El emperador Decio promulga el primer edicto que obliga a todos los habitantes del Imperio a ofrecer sacrificios a los dioses y obtener un certificado oficial. Numerosos cristianos entregan la vida, empezando por el papa san Fabián el 20 de enero de 250, mientras muchos otros caen bajo presión dando origen a la cuestión de los lapsi.",
+    "tags": ["martirio", "iglesia-estado", "papado"],
+    "countries": ["it", "tn", "eg"],
+    "links": [
+      { "kind": "saint", "ref": "fabian-papa" },
+      { "kind": "history", "ref": "cipriano-unidad-de-la-iglesia" }
+    ],
+    "sources": [
+      { "label": "San Cipriano de Cartago, Epístolas IX y XXX" },
+      { "label": "Enciclopedia Católica: Pope St. Fabian", "url": "https://www.newadvent.org/cathen/05742d.htm" }
+    ]
+  },
+  {
+    "id": "cipriano-unidad-de-la-iglesia",
+    "era": "persecuciones",
+    "year": 251,
+    "approx": true,
+    "title": "San Cipriano de Cartago y la reconciliación de los lapsi",
+    "summary": "En medio del debate suscitado tras la persecución de Decio, san Cipriano redacta Sobre la unidad de la Iglesia católica y preside concilios en África en sintonía con el papa san Cornelio. Frente al cisma rigorista de Novaciano, defiende la reconciliación de los arrepentidos y la unidad colegial del episcopado.",
+    "tags": ["patristica", "teologia", "santos"],
+    "countries": ["tn", "it"],
+    "links": [
+      { "kind": "saint", "ref": "cipriano-de-cartago" },
+      { "kind": "saint", "ref": "cornelio-papa" }
+    ],
+    "sources": [
+      { "label": "San Cipriano de Cartago, De catholicae Ecclesiae unitate" },
+      { "label": "Benedicto XVI, Audiencia sobre san Cipriano (2007)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070606.html" }
+    ]
+  },
+  {
+    "id": "martirio-san-lorenzo-y-sixto-ii",
+    "era": "persecuciones",
+    "year": 258,
+    "date": "08-10",
+    "title": "Martirio del papa Sixto II y del diácono san Lorenzo",
+    "summary": "Durante la persecución de Valeriano contra el clero y los bienes eclesiásticos, el papa san Sixto II es arrestado en un cementerio romano y ejecutado junto a cuatro diáconos el 6 de agosto. Cuatro días después, el 10 de agosto de 258, sufre el martirio el archidiácono san Lorenzo tras repartir los bienes de la Iglesia entre los pobres.",
+    "tags": ["martirio", "santos", "papado"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "lorenzo-de-roma" },
+      { "kind": "saint", "ref": "sixto-ii-y-companeros" },
+      { "kind": "shrine", "ref": "basilica-san-lorenzo-extramuros" }
+    ],
+    "sources": [
+      { "label": "San Cipriano, Epístola LXXX; san Ambrosio, De officiis I, 41" },
+      { "label": "Enciclopedia Católica: St. Lawrence", "url": "https://www.newadvent.org/cathen/09089a.htm" }
+    ]
+  },
+  {
+    "id": "martirio-cipriano-de-cartago",
+    "era": "persecuciones",
+    "year": 258,
+    "date": "09-14",
+    "title": "Martirio de san Cipriano en Cartago",
+    "summary": "Al negarse a ofrecer sacrificios por mandato de los edictos de Valeriano, san Cipriano es condenado a morir por la espada en las afueras de Cartago el 14 de septiembre de 258. Sus actas proconsulares registran la serenidad con que aceptó la sentencia, convirtiéndose en el primer obispo mártir documentado del África romana.",
+    "tags": ["martirio", "santos", "patristica"],
+    "countries": ["tn"],
+    "links": [
+      { "kind": "saint", "ref": "cipriano-de-cartago" }
+    ],
+    "sources": [
+      { "label": "Acta proconsularia sancti Cypriani" },
+      { "label": "Enciclopedia Católica: St. Cyprian of Carthage", "url": "https://www.newadvent.org/cathen/04583b.htm" }
+    ]
+  },
+  {
+    "id": "gran-persecucion-de-diocleciano",
+    "era": "persecuciones",
+    "year": 303,
+    "date": "02-24",
+    "yearEnd": 311,
+    "title": "Gran persecución de Diocleciano y últimos mártires romanos",
+    "summary": "El 24 de febrero de 303 Diocleciano promulga en Nicomedia el primero de cuatro edictos que ordenan derribar templos, quemar las Escrituras y forzar a los cristianos a sacrificar. La represión, especialmente sangrienta en Oriente y África, produce innumerables mártires venerados en toda la Iglesia, como santa Inés, san Sebastián, santa Lucía y san Vicente.",
+    "tags": ["martirio", "iglesia-estado", "santos"],
+    "countries": ["tr", "it", "es"],
+    "links": [
+      { "kind": "saint", "ref": "vicente-de-zaragoza" },
+      { "kind": "saint", "ref": "ines-de-roma" },
+      { "kind": "saint", "ref": "lucia-de-siracusa" },
+      { "kind": "saint", "ref": "sebastian" }
+    ],
+    "sources": [
+      { "label": "Lactancio, De mortibus persecutorum 12-15; Eusebio, Historia Eclesiástica VIII" },
+      { "label": "Enciclopedia Católica: Diocletian", "url": "https://www.newadvent.org/cathen/05007b.htm" }
+    ]
+  },
+  {
+    "id": "edicto-de-galerio",
+    "era": "persecuciones",
+    "year": 311,
+    "date": "04-30",
+    "title": "Edicto de tolerancia de Galerio en Serdica",
+    "summary": "Gravemente enfermo, el emperador Galerio reconoce el fracaso de la persecución y promulga el 30 de abril de 311 en Serdica un edicto que permite de nuevo la existencia legal de los cristianos y sus asambleas. El texto pide a los fieles orar por la salud del emperador y la estabilidad del Estado romano.",
+    "tags": ["iglesia-estado"],
+    "countries": ["bg", "tr"],
+    "links": [
+      { "kind": "history", "ref": "gran-persecucion-de-diocleciano" },
+      { "kind": "history", "ref": "edicto-de-milan" }
+    ],
+    "sources": [
+      { "label": "Lactancio, De mortibus persecutorum 34; Eusebio, Historia Eclesiástica VIII, 17" },
+      { "label": "Enciclopedia Católica: Galerius", "url": "https://www.newadvent.org/cathen/06341a.htm" }
+    ]
+  },
+  {
+    "id": "edicto-de-milan",
+    "era": "persecuciones",
+    "year": 313,
+    "date": "06-13",
+    "title": "Edicto de Milán y libertad religiosa en el Imperio",
+    "summary": "Acordado en Milán por Constantino y Licinio y publicado en Nicomedia el 13 de junio de 313, el edicto concede plena libertad de culto a los cristianos y a todas las religiones del Imperio. Además ordena restituir sin demora los templos y bienes confiscados a las comunidades cristianas, poniendo fin definitivo a la era de las persecuciones romanas.",
+    "tags": ["iglesia-estado", "cultura"],
+    "countries": ["it", "tr"],
+    "links": [
+      { "kind": "history", "ref": "edicto-de-galerio" },
+      { "kind": "history", "ref": "concilio-de-nicea-i" }
+    ],
+    "sources": [
+      { "label": "Lactancio, De mortibus persecutorum 48; Eusebio, Historia Eclesiástica X, 5" },
+      { "label": "Enciclopedia Católica: Constantine the Great", "url": "https://www.newadvent.org/cathen/04295c.htm" }
+    ]
+  }
+]

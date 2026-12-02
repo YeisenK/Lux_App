@@ -28,7 +28,7 @@ function languageName(code?: string): string {
     return code;
   }
 }
-const KIND_LABEL = { bible: 'Biblias', document: 'Documentos', daily: 'Versículo del día', prayers: 'Oraciones', audio: 'Voces de oración', saints: 'Santoral', formation: 'Formación', hours: 'Oración de las Horas' } as const;
+const KIND_LABEL = { bible: 'Biblias', document: 'Documentos', daily: 'Versículo del día', prayers: 'Oraciones', audio: 'Voces de oración', saints: 'Santoral', formation: 'Formación', hours: 'Oración de las Horas', history: 'Historia de la Iglesia', fathers: 'Padres de la Iglesia', shrines: 'Santuarios' } as const;
 
 export default function Page() {
   const qc = useQueryClient();

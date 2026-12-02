@@ -1,0 +1,543 @@
+[
+  {
+    "id": "tesis-de-lutero-1517",
+    "era": "reforma",
+    "year": 1517,
+    "date": "10-31",
+    "title": "Las noventa y cinco tesis de Martín Lutero",
+    "summary": "El 31 de octubre de 1517 el agustino Martín Lutero difunde en Wittenberg noventa y cinco tesis académicas cuestionando las indulgencias y la autoridad papal sobre el purgatorio. Aunque comenzó como una disputa teológica local, la imprenta propagó velozmente sus escritos y desencadenó la ruptura de la Reforma protestante en Europa.",
+    "tags": ["reforma", "teologia", "papado"],
+    "countries": ["de"],
+    "links": [
+      { "kind": "history", "ref": "concilio-de-letran-v" },
+      { "kind": "history", "ref": "dieta-de-worms-1521" },
+      { "kind": "history", "ref": "declaracion-justificacion-1999" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Martin Luther", "url": "https://www.newadvent.org/cathen/09438b.htm" }
+    ]
+  },
+  {
+    "id": "dieta-de-worms-1521",
+    "era": "reforma",
+    "year": 1521,
+    "date": "04-18",
+    "title": "Dieta de Worms y ruptura doctrinal con Roma",
+    "summary": "Tras la bula Exsurge Domine de León X que censuraba cuarenta y un proposiciones de Lutero, el reformador comparece ante el emperador Carlos V el 18 de abril de 1521 en Worms. Su negativa a retractarse si no era convencido por la Escritura y la razón condujo al Edicto de Worms y a la fractura confesional de Alemania.",
+    "tags": ["reforma", "iglesia-estado", "teologia"],
+    "countries": ["de"],
+    "links": [
+      { "kind": "history", "ref": "tesis-de-lutero-1517" },
+      { "kind": "history", "ref": "confesion-de-augsburgo" }
+    ],
+    "sources": [
+      { "label": "Wikipedia: Dieta de Worms", "url": "https://es.wikipedia.org/wiki/Dieta_de_Worms" }
+    ]
+  },
+  {
+    "id": "nuevas-ordenes-teatinos-capuchinos",
+    "era": "reforma",
+    "year": 1524,
+    "yearEnd": 1528,
+    "title": "Teatinos, capuchinos y órdenes de renovación católica",
+    "summary": "Antes incluso del Concilio de Trento brotan movimientos de reforma interior en Italia: san Cayetano de Thiene funda los clérigos regulares teatinos en 1524 para renovar el clero, y en 1528 se aprueban los frailes menores capuchinos que retornan a la austeridad franciscana. A ellos se suman barnabitas, somascos y ursulinas en la educación y la caridad.",
+    "tags": ["ordenes", "reforma", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "cayetano-de-thiene" },
+      { "kind": "saint", "ref": "antonio-maria-zaccaria" },
+      { "kind": "saint", "ref": "jeronimo-emiliani" },
+      { "kind": "saint", "ref": "angela-merici" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Cajetan", "url": "https://www.newadvent.org/cathen/03145a.htm" },
+      { "label": "Enciclopedia Católica: Capuchin Friars Minor", "url": "https://www.newadvent.org/cathen/03320b.htm" }
+    ]
+  },
+  {
+    "id": "confesion-de-augsburgo",
+    "era": "reforma",
+    "year": 1530,
+    "date": "06-25",
+    "title": "Presentación de la Confesión de Augsburgo",
+    "summary": "El 25 de junio de 1530, Felipe Melanchthon lee ante el emperador Carlos V la Confesión de Augsburgo, síntesis doctrinal del luteranismo que subraya la justificación por la fe sola y critica diversas prácticas eclesiásticas. Aunque se redactó con tono conciliador, las diferencias sobre sacramentos, ministerio y autoridad papal consolidaron las Iglesias luteranas.",
+    "tags": ["reforma", "teologia", "ecumenismo"],
+    "countries": ["de"],
+    "links": [
+      { "kind": "history", "ref": "dieta-de-worms-1521" },
+      { "kind": "history", "ref": "paz-de-augsburgo" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Augsburg", "url": "https://www.newadvent.org/cathen/02073b.htm" }
+    ]
+  },
+  {
+    "id": "cisma-ingles-acta-supremacia",
+    "era": "reforma",
+    "year": 1534,
+    "title": "Cisma inglés y Acta de Supremacía de Enrique VIII",
+    "summary": "Al rechazar el papa Clemente VII la anulación del matrimonio entre Enrique VIII y Catalina de Aragón, el Parlamento inglés aprueba en 1534 el Acta de Supremacía declarando al rey jefe supremo de la Iglesia en Inglaterra. Sigue la disolución de los monasterios y la persecución de quienes mantienen la comunión con el obispo de Roma.",
+    "tags": ["iglesia-estado", "reforma", "papado"],
+    "countries": ["gb"],
+    "links": [
+      { "kind": "history", "ref": "martirio-juan-fisher-y-tomas-moro" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Henry VIII", "url": "https://www.newadvent.org/cathen/07222a.htm" }
+    ]
+  },
+  {
+    "id": "martirio-juan-fisher-y-tomas-moro",
+    "era": "reforma",
+    "year": 1535,
+    "date": "07-06",
+    "title": "Martirio de san Juan Fisher y santo Tomás Moro en Londres",
+    "summary": "Por negarse a prestar juramento al Acta de Supremacía que negaba la autoridad espiritual del papa, el obispo san Juan Fisher es decapitado el 22 de junio de 1535 y el humanista y excanciller santo Tomás Moro el 6 de julio del mismo año. Ambos testigos defendieron la primacía de la conciencia formada y la unidad de la Iglesia universal.",
+    "tags": ["martirio", "iglesia-estado", "santos"],
+    "countries": ["gb"],
+    "links": [
+      { "kind": "saint", "ref": "tomas-moro" },
+      { "kind": "saint", "ref": "juan-fisher" },
+      { "kind": "history", "ref": "cisma-ingles-acta-supremacia" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Carta apostólica proclamando a Tomás Moro patrono de los gobernantes (2000)", "url": "https://www.vatican.va/content/john-paul-ii/es/motu_proprio/documents/hf_jp-ii_motu-proprio_20001031_thomas-more.html" }
+    ]
+  },
+  {
+    "id": "calvino-y-reforma-en-ginebra",
+    "era": "reforma",
+    "year": 1536,
+    "yearEnd": 1564,
+    "title": "Juan Calvino y la expansión de la Reforma calvinista",
+    "summary": "En 1536 el teólogo francés Juan Calvino publica la primera edición de su Institución de la religión cristiana e inicia poco después la reorganización religiosa y moral de Ginebra. Sus enseñanzas sobre la soberanía divina, la predestinación y el gobierno presbiteriano se extienden hacia Francia, Países Bajos, Escocia y parte de Europa central.",
+    "tags": ["reforma", "teologia"],
+    "countries": ["ch", "fr", "nl"],
+    "links": [
+      { "kind": "history", "ref": "concilio-de-trento-apertura" },
+      { "kind": "history", "ref": "edicto-de-nantes" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: John Calvin", "url": "https://www.newadvent.org/cathen/03195b.htm" }
+    ]
+  },
+  {
+    "id": "juan-de-dios-y-hospitalidad",
+    "era": "reforma",
+    "year": 1539,
+    "yearEnd": 1550,
+    "title": "San Juan de Dios y la renovación hospitalaria en Granada",
+    "summary": "Tras experimentar una profunda conversión predicada por san Juan de Ávila, el portugués san Juan de Dios funda en Granada hacia 1539 un hospital modelo para enfermos pobres, marginados y dementes. Su ejemplo dio nacimiento a la Orden Hospitalaria de San Juan de Dios, seguida después por los ministros de los enfermos de san Camilo de Lelis.",
+    "tags": ["ordenes", "doctrina-social", "santos"],
+    "countries": ["es", "pt", "it"],
+    "links": [
+      { "kind": "saint", "ref": "juan-de-dios" },
+      { "kind": "saint", "ref": "juan-de-avila" },
+      { "kind": "saint", "ref": "camilo-de-lelis" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. John of God", "url": "https://www.newadvent.org/cathen/08472c.htm" }
+    ]
+  },
+  {
+    "id": "fundacion-compania-de-jesus",
+    "era": "reforma",
+    "year": 1540,
+    "date": "09-27",
+    "title": "Aprobación de la Compañía de Jesús fundada por san Ignacio de Loyola",
+    "summary": "El 27 de septiembre de 1540 el papa Paulo III aprueba mediante la bula Regimini militantis Ecclesiae la Compañía de Jesús, nacida en torno a san Ignacio de Loyola y sus primeros compañeros de París. Con los Ejercicios Espirituales, una sólida formación intelectual y voto especial de obediencia misionera al papa, los jesuitas impulsaron la renovación católica y las misiones mundiales.",
+    "tags": ["ordenes", "reforma", "mision", "santos"],
+    "countries": ["es", "fr", "it"],
+    "links": [
+      { "kind": "saint", "ref": "ignacio-de-loyola" },
+      { "kind": "saint", "ref": "francisco-javier" },
+      { "kind": "shrine", "ref": "santuario-de-loyola" },
+      { "kind": "history", "ref": "francisco-javier-india-japon" }
+    ],
+    "sources": [
+      { "label": "Bula Regimini militantis Ecclesiae (27 de septiembre de 1540)" },
+      { "label": "Enciclopedia Católica: Society of Jesus", "url": "https://www.newadvent.org/cathen/14081a.htm" }
+    ]
+  },
+  {
+    "id": "francisco-javier-india-japon",
+    "era": "reforma",
+    "year": 1542,
+    "yearEnd": 1552,
+    "title": "Misiones de san Francisco Javier en la India y Japón",
+    "summary": "Uno de los primeros compañeros de san Ignacio, san Francisco Javier desembarca en Goa en 1542 y evangeliza las costas de la India, las Molucas y Malaca, antes de llegar a Kagoshima en Japón en agosto de 1549. Muere en la isla de Sanción en 1552 frente a las costas de China, dejando comunidades cristianas vivas en Oriente.",
+    "tags": ["mision", "ordenes", "santos"],
+    "countries": ["es", "in", "jp", "cn"],
+    "links": [
+      { "kind": "saint", "ref": "francisco-javier" },
+      { "kind": "saint", "ref": "ignacio-de-loyola" },
+      { "kind": "history", "ref": "martires-de-nagasaki-1597" }
+    ],
+    "sources": [
+      { "label": "Cartas de san Francisco Javier" },
+      { "label": "Enciclopedia Católica: St. Francis Xavier", "url": "https://www.newadvent.org/cathen/06233b.htm" }
+    ]
+  },
+  {
+    "id": "concilio-de-trento-apertura",
+    "era": "reforma",
+    "year": 1545,
+    "date": "12-13",
+    "title": "Apertura del Concilio de Trento",
+    "summary": "Tras largos aplazamientos políticos y militares, el papa Paulo III inaugura el 13 de diciembre de 1545 el decimonoveno concilio ecuménico en la ciudad de Trento. En sus primeras etapas el concilio precisa la relación entre Escritura y Tradición, confirma el canon bíblico completo y expone la doctrina católica sobre el pecado original y la justificación.",
+    "tags": ["concilio", "reforma", "teologia", "escritura"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "council", "ref": "trento" },
+      { "kind": "history", "ref": "concilio-de-trento-clausura" }
+    ],
+    "sources": [
+      { "label": "Concilio de Trento, Sesiones I-VI (1545-1547)" },
+      { "label": "Enciclopedia Católica: Council of Trent", "url": "https://www.newadvent.org/cathen/15030c.htm" }
+    ]
+  },
+  {
+    "id": "paz-de-augsburgo",
+    "era": "reforma",
+    "year": 1555,
+    "date": "09-25",
+    "title": "Paz de Augsburgo en el Sacro Imperio",
+    "summary": "El 25 de septiembre de 1555 la dieta reunida en Augsburgo sella un acuerdo jurídico entre el emperador y los príncipes alemanes católicos y luteranos. Consagra el principio de que la confesión religiosa de cada territorio sigue la elegida por su gobernante, reconociendo por primera vez un estatus legal estable al luteranismo junto al catolicismo.",
+    "tags": ["iglesia-estado", "reforma"],
+    "countries": ["de"],
+    "links": [
+      { "kind": "history", "ref": "confesion-de-augsburgo" },
+      { "kind": "history", "ref": "paz-de-westfalia" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Augsburg", "url": "https://www.newadvent.org/cathen/02073b.htm" }
+    ]
+  },
+  {
+    "id": "pedro-canisio-catecismos-alemania",
+    "era": "reforma",
+    "year": 1555,
+    "yearEnd": 1597,
+    "title": "San Pedro Canisio y la catequesis en Europa central",
+    "summary": "Primer jesuita neerlandés, san Pedro Canisio recorre Alemania, Austria y Suiza predicando, fundando colegios universitarios y formando sacerdotes. Su célebre Suma de la doctrina cristiana de 1555, redactada en versiones graduadas por edades, sostuvo la fe católica en Europa central y le valió el título de Doctor de la Iglesia.",
+    "tags": ["reforma", "teologia", "ordenes", "santos"],
+    "countries": ["nl", "de", "ch", "at"],
+    "links": [
+      { "kind": "saint", "ref": "pedro-canisio" },
+      { "kind": "father", "ref": "pedro-canisio" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Peter Canisius", "url": "https://www.newadvent.org/cathen/11756c.htm" }
+    ]
+  },
+  {
+    "id": "teresa-de-jesus-reforma-carmelo",
+    "era": "reforma",
+    "year": 1562,
+    "date": "08-24",
+    "yearEnd": 1582,
+    "title": "Santa Teresa de Jesús y la reforma del Carmelo descalzo",
+    "summary": "El 24 de agosto de 1562 santa Teresa de Jesús funda el pequeño monasterio de San José de Ávila, iniciando la rama descalza del Carmelo centrada en la oración mental, la pobreza y la fraternidad. Sus obras autobiográficas y místicas y su colaboración con san Juan de la Cruz enriquecieron profundamente la espiritualidad católica.",
+    "tags": ["ordenes", "reforma", "cultura", "santos"],
+    "countries": ["es"],
+    "links": [
+      { "kind": "saint", "ref": "teresa-de-jesus" },
+      { "kind": "father", "ref": "teresa-de-jesus" },
+      { "kind": "saint", "ref": "juan-de-la-cruz" },
+      { "kind": "shrine", "ref": "convento-santa-teresa-avila" },
+      { "kind": "work", "ref": "doc.libro-de-la-vida-teresa" },
+      { "kind": "work", "ref": "doc.exclamaciones-teresa" }
+    ],
+    "sources": [
+      { "label": "Santa Teresa de Jesús, Libro de las Fundaciones y Libro de la Vida" },
+      { "label": "Benedicto XVI, Audiencia sobre santa Teresa de Jesús (2011)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110202.html" }
+    ]
+  },
+  {
+    "id": "concilio-de-trento-clausura",
+    "era": "reforma",
+    "year": 1563,
+    "date": "12-04",
+    "title": "Clausura del Concilio de Trento y creación de los seminarios",
+    "summary": "Bajo el pontificado de Pío IV y tras veinticinco sesiones, el Concilio de Trento concluye el 4 de diciembre de 1563 habiendo definido los siete sacramentos, la doctrina de la Eucaristía y el ministerio ordenado. En el plano pastoral obligó a la residencia episcopal, instituyó los seminarios diocesanos para formar al clero e impulsó la reforma litúrgica.",
+    "tags": ["concilio", "reforma", "liturgia", "teologia"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "council", "ref": "trento" },
+      { "kind": "history", "ref": "concilio-de-trento-apertura" },
+      { "kind": "history", "ref": "pio-v-catecismo-y-misal" }
+    ],
+    "sources": [
+      { "label": "Concilio de Trento, Sesiones XXII-XXV (1562-1563)" },
+      { "label": "Enciclopedia Católica: Council of Trent", "url": "https://www.newadvent.org/cathen/15030c.htm" }
+    ]
+  },
+  {
+    "id": "carlos-borromeo-reforma-milan",
+    "era": "reforma",
+    "year": 1564,
+    "yearEnd": 1584,
+    "title": "San Carlos Borromeo aplica la reforma tridentina en Milán",
+    "summary": "Sobrino del papa Pío IV y secretario clave en la etapa final de Trento, san Carlos Borromeo asume personalmente el gobierno pastoral de la arquidiócesis de Milán en 1565. Funda seminarios, celebra sínodos provinciales, visita cada parroquia de su territorio y asiste en primera persona a los enfermos durante la peste de 1576.",
+    "tags": ["reforma", "santos", "doctrina-social"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "carlos-borromeo" },
+      { "kind": "council", "ref": "trento" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Charles Borromeo", "url": "https://www.newadvent.org/cathen/03619a.htm" }
+    ]
+  },
+  {
+    "id": "juan-de-la-cruz-carmelo-mistico",
+    "era": "reforma",
+    "year": 1568,
+    "yearEnd": 1591,
+    "title": "San Juan de la Cruz, cofundador de los carmelitas descalzos",
+    "summary": "En noviembre de 1568 san Juan de la Cruz inaugura en Duruelo la primera casa masculina del Carmelo descalzo conforme al ideal de santa Teresa de Jesús. En medio de incomprensiones e incluso prisión, compuso el Cántico espiritual, la Subida del Monte Carmelo y la Noche oscura, cumbres de la mística y de la poesía española.",
+    "tags": ["ordenes", "teologia", "cultura", "santos"],
+    "countries": ["es"],
+    "links": [
+      { "kind": "saint", "ref": "juan-de-la-cruz" },
+      { "kind": "father", "ref": "juan-de-la-cruz" },
+      { "kind": "work", "ref": "doc.poesias-san-juan-de-la-cruz" }
+    ],
+    "sources": [
+      { "label": "San Juan Pablo II, Carta apostólica Maestro en la fe (1990)", "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/1990/documents/hf_jp-ii_apl_19901214_juan-de-la-cruz.html" }
+    ]
+  },
+  {
+    "id": "pio-v-catecismo-y-misal",
+    "era": "reforma",
+    "year": 1570,
+    "date": "07-14",
+    "title": "San Pío V promulga el Catecismo, el Breviario y el Misal Romano",
+    "summary": "Dando cumplimiento a los encargos de Trento, el papa dominico san Pío V publica el Catecismo Romano para párrocos en 1566, el Breviario en 1568 y, el 14 de julio de 1570 mediante la bula Quo primum, el Misal Romano unificado. Esta codificación litúrgica garantizó la unidad y pureza doctrinal del rito romano durante cuatro siglos.",
+    "tags": ["liturgia", "papado", "reforma", "santos"],
+    "countries": ["it", "va"],
+    "links": [
+      { "kind": "saint", "ref": "pio-v" },
+      { "kind": "council", "ref": "trento" },
+      { "kind": "history", "ref": "concilio-de-trento-clausura" }
+    ],
+    "sources": [
+      { "label": "San Pío V, Bula Quo primum tempore (14 de julio de 1570)" },
+      { "label": "Enciclopedia Católica: Pope St. Pius V", "url": "https://www.newadvent.org/cathen/12130a.htm" }
+    ]
+  },
+  {
+    "id": "batalla-de-lepanto-y-rosario",
+    "era": "reforma",
+    "year": 1571,
+    "date": "10-07",
+    "title": "Batalla de Lepanto y fiesta de Nuestra Señora del Rosario",
+    "summary": "El 7 de octubre de 1571 la flota de la Liga Santa impulsada por san Pío V detiene en el golfo de Lepanto el avance naval otomano sobre el Mediterráneo occidental. Atribuyendo la victoria a la intercesión de María implorada en el rezo del Rosario, el papa instituyó la conmemoración de Nuestra Señora de la Victoria, hoy fiesta del Rosario.",
+    "tags": ["mariano", "iglesia-estado", "liturgia"],
+    "countries": ["gr", "it", "es"],
+    "links": [
+      { "kind": "saint", "ref": "nuestra-senora-del-rosario" },
+      { "kind": "saint", "ref": "pio-v" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Lepanto", "url": "https://www.newadvent.org/cathen/09181b.htm" },
+      { "label": "Enciclopedia Católica: Feast of the Holy Rosary", "url": "https://www.newadvent.org/cathen/13189a.htm" }
+    ]
+  },
+  {
+    "id": "felipe-neri-y-el-oratorio",
+    "era": "reforma",
+    "year": 1575,
+    "date": "07-15",
+    "title": "San Felipe Neri y erección de la Congregación del Oratorio",
+    "summary": "Apóstol cercano de la Roma del siglo decimosexto, san Felipe Neri reúne a laicos y sacerdotes para rezar, cantar laudes polifónicos, leer vidas de santos y atender a los peregrinos enfermos. El 15 de julio de 1575 el papa Gregorio XIII erige formalmente la Congregación del Oratorio, modelo de fraternidad sacerdotal secular sin votos religiosos.",
+    "tags": ["ordenes", "reforma", "cultura", "santos"],
+    "countries": ["it"],
+    "links": [
+      { "kind": "saint", "ref": "felipe-neri" },
+      { "kind": "saint", "ref": "john-henry-newman" }
+    ],
+    "sources": [
+      { "label": "Gregorio XIII, Bula Copiosus in misericordia (15 de julio de 1575)" },
+      { "label": "Enciclopedia Católica: St. Philip Neri", "url": "https://www.newadvent.org/cathen/12018b.htm" }
+    ]
+  },
+  {
+    "id": "roberto-belarmino-controversias",
+    "era": "reforma",
+    "year": 1576,
+    "yearEnd": 1621,
+    "title": "San Roberto Belarmino, teólogo del Colegio Romano",
+    "summary": "Jesuita y cardenal, san Roberto Belarmino enseña en Lovaina y en el Colegio Romano, redactando las célebres Disputaciones sobre las controversias de la fe cristiana frente a las objeciones protestantes. Participó en la revisión de la Vulgata Clementina, compuso un difundido catecismo y distinguió el poder espiritual papal de la esfera civil.",
+    "tags": ["teologia", "reforma", "santos"],
+    "countries": ["it", "be"],
+    "links": [
+      { "kind": "saint", "ref": "roberto-belarmino" },
+      { "kind": "father", "ref": "roberto-belarmino" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Audiencia sobre san Roberto Belarmino (2011)", "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110223.html" }
+    ]
+  },
+  {
+    "id": "reforma-calendario-gregoriano",
+    "era": "reforma",
+    "year": 1582,
+    "date": "02-24",
+    "title": "Reforma del calendario gregoriano por Gregorio XIII",
+    "summary": "El 24 de febrero de 1582, con la bula Inter gravissimas preparada por el médico Luigi Lilio y el astrónomo jesuita Cristóbal Clavio, Gregorio XIII corrige el desfase acumulado por el calendario juliano. Al suprimir diez días en octubre de 1582 y ajustar la regla de los años bisiestos, el equinoccio volvió al 21 de marzo para fijar con exactitud la Pascua cristiana.",
+    "tags": ["liturgia", "cultura", "papado"],
+    "countries": ["va", "it"],
+    "links": [
+      { "kind": "council", "ref": "trento" }
+    ],
+    "sources": [
+      { "label": "Gregorio XIII, Bula Inter gravissimas (24 de febrero de 1582)" },
+      { "label": "Enciclopedia Católica: Reform of the Calendar", "url": "https://www.newadvent.org/cathen/03168a.htm" }
+    ]
+  },
+  {
+    "id": "matteo-ricci-mision-china",
+    "era": "reforma",
+    "year": 1583,
+    "yearEnd": 1610,
+    "title": "El jesuita Matteo Ricci lleva el Evangelio y la ciencia a China",
+    "summary": "Establecido en China desde 1583 y llegado a la corte imperial de Pekín en 1601, el misionero jesuita Matteo Ricci domina el chino clásico, dialoga con los letrados confucianos y comparte conocimientos de astronomía y cartografía. Redactó catecismos inculturados como el Verdadero sentido del Señor del Cielo buscando expresar la fe católica en diálogo con la cultura china.",
+    "tags": ["mision", "cultura", "ordenes"],
+    "countries": ["cn", "it"],
+    "links": [
+      { "kind": "saint", "ref": "francisco-javier" },
+      { "kind": "history", "ref": "fundacion-propaganda-fide" }
+    ],
+    "sources": [
+      { "label": "Benedicto XVI, Discurso a los peregrinos de las Marcas en el IV centenario de la muerte de Matteo Ricci (29 de mayo de 2010)", "url": "https://www.vatican.va/content/benedict-xvi/es/speeches/2010/may/documents/hf_ben-xvi_spe_20100529_matteo-ricci.html" }
+    ]
+  },
+  {
+    "id": "union-de-brest-y-josafat",
+    "era": "reforma",
+    "year": 1596,
+    "yearEnd": 1623,
+    "title": "Unión de Brest y testimonio de san Josafat Kuncewicz",
+    "summary": "En 1596 obispos rutenos de la Mancomunidad Polaco-Lituana restablecen la comunión plena con Roma en Brest conservando su liturgia bizantino-eslava y sus tradiciones orientales. San Josafat Kuncewicz trabajó incansablemente por la unidad y la reforma pastoral de esa Iglesia greco-católica hasta morir mártir en Vitebsk en 1623.",
+    "tags": ["ecumenismo", "martirio", "santos"],
+    "countries": ["ua", "by", "pl"],
+    "links": [
+      { "kind": "saint", "ref": "josafat-kuncewicz" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Union of Brest", "url": "https://www.newadvent.org/cathen/15130a.htm" },
+      { "label": "Enciclopedia Católica: St. Josaphat Kuncewicz", "url": "https://www.newadvent.org/cathen/08503b.htm" }
+    ]
+  },
+  {
+    "id": "martires-de-nagasaki-1597",
+    "era": "reforma",
+    "year": 1597,
+    "date": "02-05",
+    "title": "Martirio de san Pablo Miki, san Felipe de Jesús y compañeros en Nagasaki",
+    "summary": "El 5 de febrero de 1597 veintiséis cristianos —seis frailes franciscanos, tres jesuitas japoneses encabezados por san Pablo Miki y diecisiete laicos japoneses, incluidos niños— son crucificados en la colina de Nishizaka en Nagasaki. Entre ellos entregó la vida el franciscano novohispano san Felipe de Jesús, primer mártir y santo nacido en la Ciudad de México.",
+    "tags": ["martirio", "mision", "mexico", "santos"],
+    "countries": ["jp", "mx", "es"],
+    "links": [
+      { "kind": "saint", "ref": "pablo-miki-y-companeros" },
+      { "kind": "saint", "ref": "felipe-de-jesus" },
+      { "kind": "saint", "ref": "zuniga-flores" },
+      { "kind": "saint", "ref": "bartolome-gutierrez" },
+      { "kind": "shrine", "ref": "iglesia-oura-nagasaki" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: Japanese Martyrs", "url": "https://www.newadvent.org/cathen/09744a.htm" },
+      { "label": "CEM, Calendario litúrgico propio de México: San Felipe de Jesús" }
+    ]
+  },
+  {
+    "id": "edicto-de-nantes",
+    "era": "reforma",
+    "year": 1598,
+    "date": "04-13",
+    "title": "Edicto de Nantes y pacificación de Francia",
+    "summary": "Tras décadas de cruentas guerras de religión entre católicos y hugonotes, el rey Enrique IV de Francia promulga el 13 de abril de 1598 el Edicto de Nantes. Aunque mantiene el catolicismo como religión oficial del reino, concede a los protestantes libertad de conciencia, culto en lugares designados e igualdad de derechos civiles.",
+    "tags": ["iglesia-estado", "reforma"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "history", "ref": "calvino-y-reforma-en-ginebra" }
+    ],
+    "sources": [
+      { "label": "Wikipedia: Edicto de Nantes", "url": "https://es.wikipedia.org/wiki/Edicto_de_Nantes" }
+    ]
+  },
+  {
+    "id": "francisco-de-sales-y-juana-de-chantal",
+    "era": "reforma",
+    "year": 1610,
+    "date": "06-06",
+    "title": "San Francisco de Sales y santa Juana de Chantal fundan la Visitación",
+    "summary": "Obispo de Ginebra residente en Annecy, san Francisco de Sales publica en 1609 la Introducción a la vida devota mostrando que la santidad es accesible a los laicos en medio de sus deberes ordinarios. El 6 de junio de 1610 funda junto con santa Juana Francisca de Chantal la Orden de la Visitación de Santa María, abierta a mujeres de salud frágil y viudas.",
+    "tags": ["ordenes", "teologia", "reforma", "santos"],
+    "countries": ["fr", "ch"],
+    "links": [
+      { "kind": "saint", "ref": "francisco-de-sales" },
+      { "kind": "father", "ref": "francisco-de-sales" },
+      { "kind": "saint", "ref": "juana-francisca-de-chantal" },
+      { "kind": "saint", "ref": "lorenzo-de-brindis" }
+    ],
+    "sources": [
+      { "label": "Francisco, Carta apostólica Totum amoris est sobre san Francisco de Sales (2022)", "url": "https://www.vatican.va/content/francesco/es/apost_letters/documents/20221228-totum-amoris-est.html" }
+    ]
+  },
+  {
+    "id": "fundacion-propaganda-fide",
+    "era": "reforma",
+    "year": 1622,
+    "date": "06-22",
+    "title": "Gregorio XV funda la Congregación de Propaganda Fide",
+    "summary": "El 22 de junio de 1622, mediante la bula Inscrutabili divinae providentiae, el papa Gregorio XV instituye la Sagrada Congregación de Propaganda Fide para coordinar la evangelización mundial. Su creación buscó liberar las misiones de la dependencia exclusiva de los patronatos coloniales e impulsar la formación de clero autóctono en Asia, África y América.",
+    "tags": ["mision", "papado", "reforma"],
+    "countries": ["va", "it"],
+    "links": [
+      { "kind": "saint", "ref": "fidel-de-sigmaringa" },
+      { "kind": "history", "ref": "matteo-ricci-mision-china" },
+      { "kind": "history", "ref": "colegios-propaganda-fide-mexico" }
+    ],
+    "sources": [
+      { "label": "Gregorio XV, Bula Inscrutabili divinae providentiae (22 de junio de 1622)" },
+      { "label": "Enciclopedia Católica: Sacred Congregation of Propaganda", "url": "https://www.newadvent.org/cathen/12456a.htm" }
+    ]
+  },
+  {
+    "id": "vicente-de-paul-y-luisa-de-marillac",
+    "era": "reforma",
+    "year": 1633,
+    "date": "11-29",
+    "title": "San Vicente de Paúl y santa Luisa de Marillac fundan las Hijas de la Caridad",
+    "summary": "Tras fundar las Cofradías de la Caridad y la Congregación de la Misión en 1625 para evangelizar los campos y formar al clero en Francia, san Vicente de Paúl une esfuerzos con santa Luisa de Marillac. El 29 de noviembre de 1633 ambos dan origen a las Hijas de la Caridad, mujeres consagradas que salen de la clausura para servir directamente a enfermos, huérfanos y pobres.",
+    "tags": ["doctrina-social", "ordenes", "mision", "santos"],
+    "countries": ["fr"],
+    "links": [
+      { "kind": "saint", "ref": "vicente-de-paul" },
+      { "kind": "saint", "ref": "luisa-de-marillac" },
+      { "kind": "saint", "ref": "jose-de-calasanz" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: St. Vincent de Paul", "url": "https://www.newadvent.org/cathen/15434c.htm" },
+      { "label": "Enciclopedia Católica: Sisters of Charity of St. Vincent de Paul", "url": "https://www.newadvent.org/cathen/03605a.htm" }
+    ]
+  },
+  {
+    "id": "paz-de-westfalia",
+    "era": "reforma",
+    "year": 1648,
+    "date": "10-24",
+    "title": "Paz de Westfalia y fin de la guerra de los Treinta Años",
+    "summary": "Los tratados firmados en Münster y Osnabrück el 24 de octubre de 1648 ponen fin a la devastadora guerra de los Treinta Años en el corazón de Europa. Extienden la paridad jurídica al calvinismo junto al catolicismo y al luteranismo, consolidan el sistema de Estados soberanos y cierran la época de las grandes guerras confesionales europeas.",
+    "tags": ["iglesia-estado", "reforma"],
+    "countries": ["de", "nl", "fr"],
+    "links": [
+      { "kind": "history", "ref": "paz-de-augsburgo" }
+    ],
+    "sources": [
+      { "label": "Enciclopedia Católica: The Thirty Years War", "url": "https://www.newadvent.org/cathen/14648b.htm" }
+    ]
+  }
+]
