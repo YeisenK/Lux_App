@@ -7,13 +7,13 @@
     {
       "id": "audio.oraciones.fraile",
       "kind": "audio",
-      "version": "2026.11.22",
+      "version": "2026.12.01",
       "title": "Voz de oración: Fraile",
-      "description": "Oraciones, misterios del Rosario y pasajes leídos con la voz «Fraile». Voz de hombre de unos 55 años, fraile. Timbre suave y grave. Tono sereno y bondadoso, habla despacio. Habla con naturalidad y calma, con la entonación normal de una conversación, sin exagerar ni dramatizar. Hablante nativo de español, acento latinoamericano neutro, sin ningún acento extranjero.",
+      "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Fraile». Voz de hombre de unos 55 años, fraile. Timbre suave y grave. Tono sereno y bondadoso, habla despacio. Habla con naturalidad y calma, con la entonación normal de una conversación, sin exagerar ni dramatizar. Hablante nativo de español, acento latinoamericano neutro, sin ningún acento extranjero.",
       "language": "es",
       "url": "packs/audio.oraciones.fraile.json.gz",
-      "bytes": 10410349,
-      "sha256": "4d542af4fd8eb87e6836126416e550d0f1d76bd2da5ba14263a2dcdbb87f8479",
+      "bytes": 14275086,
+      "sha256": "2cab22226e4367764a21eea05fd2c8d68b0cb3d400b9258cd4f5e87b5acaff54",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -21,20 +21,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-11-22T00:00:00.000Z",
+        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.helena",
       "kind": "audio",
-      "version": "2026.11.22",
+      "version": "2026.12.01",
       "title": "Voz de oración: Helena",
-      "description": "Oraciones, misterios del Rosario y pasajes leídos con la voz «Helena». Voz de mujer de unos cincuenta y cinco años en apariencia, emperatriz. Contralto cálida, suave, un poco susurrante. Tono maternal y elegante. Habla con ligereza de cosas pequeñas, de plantas, de comida, de recuerdos de sus hijos, y con esa charla tapa su preocupación. Cuando algo le importa de verdad se calla un momento y luego dice una frase corta, baja y certera. Nunca es brusca. Acento latinoamericano neutro.",
+      "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Helena». Voz de mujer de unos cincuenta y cinco años en apariencia, emperatriz. Contralto cálida, suave, un poco susurrante. Tono maternal y elegante. Habla con ligereza de cosas pequeñas, de plantas, de comida, de recuerdos de sus hijos, y con esa charla tapa su preocupación. Cuando algo le importa de verdad se calla un momento y luego dice una frase corta, baja y certera. Nunca es brusca. Acento latinoamericano neutro.",
       "language": "es",
       "url": "packs/audio.oraciones.helena.json.gz",
-      "bytes": 10980492,
-      "sha256": "5f6fe44bb04126158e4f6c5b8803f6e93f4cf8cf1fdb4851ca643809fb84f05c",
+      "bytes": 14919451,
+      "sha256": "0ddcbf0c848a7da56927c64d1ef00bd768961b2d5c9ba5b64dcb8b655ea3fb57",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -42,20 +42,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-11-22T00:00:00.000Z",
+        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.micael",
       "kind": "audio",
-      "version": "2026.11.22",
+      "version": "2026.12.01",
       "title": "Voz de oración: Micael",
-      "description": "Oraciones, misterios del Rosario y pasajes leídos con la voz «Micael». Young man, about 28, firm low-medium voice, serious and grounded, short sentences, calm courage, quiet authority, little ornament. Neutral Latin American Spanish.",
+      "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Micael». Young man, about 28, firm low-medium voice, serious and grounded, short sentences, calm courage, quiet authority, little ornament. Neutral Latin American Spanish.",
       "language": "es",
       "url": "packs/audio.oraciones.micael.json.gz",
-      "bytes": 10490141,
-      "sha256": "d4fba16103a98429737c9606638e8e331dbab39cda70e29a15d71bb4ae260a75",
+      "bytes": 14308400,
+      "sha256": "31c687c03b133e5bc29c37d24039241561602d5f264a7bf7d42f6aa9d8cf14d8",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -63,20 +63,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-11-22T00:00:00.000Z",
+        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.narrador",
       "kind": "audio",
-      "version": "2026.11.22",
+      "version": "2026.12.01",
       "title": "Voz de oración: Narrador (hombre)",
-      "description": "Oraciones, misterios del Rosario y pasajes leídos con la voz «Narrador (hombre)». Narrador de audiolibros, hombre de unos 40 años, voz grave, cálida y resonante, español latinoamericano neutro, dicción impecable, ritmo pausado y envolvente.",
+      "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Narrador (hombre)». Narrador de audiolibros, hombre de unos 40 años, voz grave, cálida y resonante, español latinoamericano neutro, dicción impecable, ritmo pausado y envolvente.",
       "language": "es",
       "url": "packs/audio.oraciones.narrador.json.gz",
-      "bytes": 10622209,
-      "sha256": "649b73e4da5cc13085f32b65fe1b3cf91674675b3559c302e217c10365ca2acd",
+      "bytes": 14485061,
+      "sha256": "c7934d0003f9f649ee362dc75d40b614c4a41c03bcd1956428dc8da55a310fba",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -84,7 +84,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-11-22T00:00:00.000Z",
+        "retrievedAt": "2026-12-01-1T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
