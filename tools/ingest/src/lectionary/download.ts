@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { RAW_DIR } from '../paths';
 
 export const EVANGELIZO_DIR = join(RAW_DIR, 'evangelizo');
-const UA = 'LibreBiblia-ingest/0.1 (+https://github.com/YeisenK/Libre_Biblia)';
+const UA = 'LibreBiblia-ingest/0.1 (+https://github.com/YeisenK/Lux_App)';
 const MIN_GAP_MS = 1000;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

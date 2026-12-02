@@ -96,7 +96,7 @@ Jesús, tú buscaste al Padre antes de que amaneciera. Enséñame a darle el pri
 - Relacionadas: Ga 4,6; Jn 14,26
 
 ### Contexto
-En el capítulo 8 de la carta a los Romanos, Pablo explica la vida del cristiano guiada por el Espíritu Santo, en medio de la debilidad y la espera de la plenitud. Escribe a una comunidad que no conocía personalmente.
+En el capítulo 8 de la carta a los Romanos, Pablo explica la vida del cristiano guiada por el Espíritu Santo, en medio de la debilidad y la espera de la plenitud. Escribe a una comunidad que todavía no había visitado.
 
 ### Reflexión
 A veces no sabes qué pedir ni cómo rezar. Pablo no lo considera un fracaso, sino una ocasión: el Espíritu viene en ayuda de tu debilidad y ora dentro de ti con gemidos que no necesitan palabras. Dios, que conoce el corazón, entiende ese lenguaje. Esto libera de la idea de que rezar bien consiste en hablar bien. En los días de cansancio, de dolor o de confusión, tu silencio también puede ser oración, si lo entregas. No estás solo ante Dios: Él mismo pone en ti el deseo de buscarle y lo sostiene con su presencia.
@@ -207,7 +207,7 @@ Padre misericordioso, tú has tenido paciencia conmigo más veces de las que rec
 La sexta bienaventuranza promete ver a Dios a los limpios de corazón. En el lenguaje bíblico, el corazón es el centro de la persona: donde se piensa, se decide y se ama.
 
 ### Reflexión
-Tener el corazón limpio no es no haber fallado nunca, sino tener un corazón sin doblez, que busca a Dios de manera honesta. Es una limpieza de intenciones: hacer el bien sin segundas intenciones, hablar sin manipular, amar sin utilizar. Jesús promete que quien vive así verá a Dios, y hay un anticipo ya en esta vida: se le reconoce en el rostro de los demás, en los acontecimientos y en la belleza. Hoy puedes pedir ese don con sencillez. No hace falta esperar a ser perfecto; basta desear que tus motivos sean más claros y que tus actos coincidan con lo que dices creer.
+Tener el corazón limpio no es no haber fallado nunca, sino tener un corazón sin doblez, que busca a Dios de manera honesta. Es una limpieza de intenciones: hacer el bien sin segundas intenciones, hablar sin manipular, amar sin utilizar. Jesús promete que quien vive así verá a Dios, y hay un anticipo ya en esta vida: se le reconoce en el rostro de los demás, en los acontecimientos y en la belleza. Pide ese don con sencillez. No hace falta esperar a ser perfecto; basta desear que tus motivos sean más claros y que tus actos coincidan con lo que dices creer.
 
 ### Para meditar
 1. ¿Qué intención poco limpia descubro en algo que hago a menudo?
@@ -333,7 +333,7 @@ Dios misericordioso, perdóname como yo quiero perdonar. Dame un corazón capaz 
 Es la última petición del Padrenuestro en Mateo. Pide a Dios que no nos deje caer en la prueba y que nos libre del mal. Conecta con la oración de Jesús en Getsemaní.
 
 ### Reflexión
-Esta petición es una confesión de debilidad: sabemos que solos no podemos con todo. No pedimos no tener pruebas, sino no caer en ellas. Dios no tienta a nadie, pero puede acompañarnos cuando atravesamos momentos difíciles. Es una oración de vigilancia y confianza a la vez. Cada uno conoce las circunstancias donde le cuesta más mantenerse fiel: un ambiente, una costumbre, una persona. Hoy puedes nombrarlas ante Dios sin vergüenza. Pedir ayuda a tiempo, evitar ciertas ocasiones y apoyarte en la comunidad forman parte de ese «líbranos» que Jesús nos enseñó.
+Esta petición es una confesión de debilidad: sabemos que solos no podemos con todo. No pedimos no tener pruebas, sino no caer en ellas. Dios no tienta a nadie, pero puede acompañarnos cuando atravesamos momentos difíciles. Es una oración de vigilancia y confianza a la vez. Cada uno conoce las circunstancias donde le cuesta más mantenerse fiel: un ambiente, una costumbre, una persona. Nómbralas ante Dios sin vergüenza. Pedir ayuda a tiempo, evitar ciertas ocasiones y apoyarte en la comunidad forman parte de ese «líbranos» que Jesús nos enseñó.
 
 ### Para meditar
 1. ¿Cuáles son mis momentos de mayor fragilidad?
@@ -468,7 +468,7 @@ De Joaquín y Ana sabemos poco con certeza, y quizá por eso representan a tanto
 ### Oración
 Dios de nuestros padres, gracias por quienes me enseñaron a creer. Bendice a los abuelos y a quienes cuidan la fe en silencio. Haz que yo también transmita lo que he recibido con sencillez y con amor. Amén.
 
-## 07-27 · Venid y veréis
+## 07-27 · Vengan y vean
 - Tema: Discípulos y amigos de Jesús
 - Cita: Jn 1,35-39
 - Relacionadas: Jn 1,43-46; Mc 3,13-14
@@ -477,7 +477,7 @@ Dios de nuestros padres, gracias por quienes me enseñaron a creer. Bendice a lo
 Al comienzo del evangelio de Juan, dos discípulos de Juan el Bautista siguen a Jesús después de que el Bautista lo señale como el Cordero de Dios. Jesús se vuelve y les pregunta qué buscan.
 
 ### Reflexión
-La primera palabra de Jesús en este evangelio es una pregunta: qué buscáis. Los dos discípulos no saben bien qué responder; solo preguntan dónde vive. Y Jesús les propone venir y verlo. La fe empieza con una búsqueda inquieta y con un encuentro, no con un discurso. Se quedaron con él aquel día, y Juan recuerda incluso la hora. Hay encuentros con Jesús que uno nunca olvida, y otros más discretos que van tejiendo una amistad. ¿Qué buscas tú hoy, de verdad? Él te hace la misma pregunta y te invita a quedarte un rato en su casa.
+La primera palabra de Jesús en este evangelio es una pregunta: qué buscan. Los dos discípulos no saben bien qué responder; solo preguntan dónde vive. Y Jesús les propone venir y verlo. La fe empieza con una búsqueda inquieta y con un encuentro, no con un discurso. Se quedaron con él aquel día, y Juan recuerda incluso la hora. Hay encuentros con Jesús que uno nunca olvida, y otros más discretos que van tejiendo una amistad. ¿Qué buscas tú hoy, de verdad? Él te hace la misma pregunta y te invita a quedarte un rato en su casa.
 
 ### Para meditar
 1. ¿Qué estoy buscando realmente en este momento de mi vida?
@@ -488,14 +488,14 @@ Maestro, ¿dónde vives? Quiero conocerte más. Ayúdame a poner nombre a lo que
 
 ## 07-28 · Lavar los pies
 - Tema: Discípulos y amigos de Jesús
-- Cita: Jn 13,4-5
+- Cita: Jn 13,4-8
 - Relacionadas: Lc 22,27; Flp 2,5-7
 
 ### Contexto
 Durante la Última Cena, Jesús se levanta de la mesa, se ciñe una toalla y lava los pies de sus discípulos, tarea reservada a los criados. Es el gesto que Juan elige para presentar el sentido de su entrega.
 
 ### Reflexión
-Jesús, a quien llaman Maestro y Señor, se arrodilla ante sus discípulos. Lava incluso los pies de quien lo va a entregar. Este gesto desconcierta a Pedro, porque rompe sus esquemas sobre quién sirve y quién es servido. Ser amigo de Jesús implica entrar en esa lógica. Servir no siempre es glorioso: a veces consiste en tareas ocultas, repetitivas, en atender a alguien que no lo agradecerá. Puedes preguntarte hoy qué pies te toca lavar: en casa, en el trabajo, en la comunidad. Y también dejarte lavar por él, porque eso exige humildad.
+Jesús, a quien llaman Maestro y Señor, se arrodilla ante sus discípulos. Lava también los pies de quien pronto lo entregará. Este gesto desconcierta a Pedro, porque rompe sus esquemas sobre quién sirve y quién es servido. Ser amigo de Jesús implica entrar en esa lógica. Servir no siempre es glorioso: a veces consiste en tareas ocultas, repetitivas, en atender a alguien que no lo agradecerá. Puedes preguntarte hoy qué pies te toca lavar: en casa, en el trabajo, en la comunidad. Y también dejarte lavar por él, porque eso exige humildad.
 
 ### Para meditar
 1. ¿Qué servicio concreto me cuesta más ofrecer?
@@ -504,7 +504,7 @@ Jesús, a quien llaman Maestro y Señor, se arrodilla ante sus discípulos. Lava
 ### Oración
 Jesús, que te hiciste siervo por amor, enséñame a servir sin esperar aplausos. Lava mis egoísmos y dame un corazón dispuesto a arrodillarse ante el hermano. Que mi vida sea una toalla ceñida para el bien de los demás. Amén.
 
-## 07-29 · No andéis agobiados
+## 07-29 · No se agobien
 - Tema: La confianza en la Providencia
 - Cita: Mt 6,25-27
 - Relacionadas: Flp 4,6-7; Sal 55,22
@@ -540,7 +540,7 @@ El peregrino mira los montes, un paisaje que podía ser hermoso pero también pe
 ### Oración
 Señor, tú que hiciste el cielo y la tierra, mi auxilio viene de ti. Cuando el camino me asuste y la preocupación no me deje dormir, recuérdame que tú no te duermes. Guarda mis pasos y dame una confianza serena. Amén.
 
-## 07-31 · Buscad primero el Reino
+## 07-31 · Busquen primero el Reino
 - Tema: La confianza en la Providencia
 - Cita: Mt 6,31-34
 - Relacionadas: Lc 12,29-31; Sal 37,5
@@ -558,7 +558,7 @@ Después de decir que no nos agobiemos, Jesús propone un orden de prioridades: 
 ### Oración
 Padre, que lo primero en mi vida sea tu Reino. Ordena mis deseos y mis tareas según tu voluntad. Dame la sencillez de vivir un día cada vez, confiando en que tú me acompañarás mañana también. Amén.
 
-## 08-01 · Valéis más que muchos gorriones
+## 08-01 · Valen más que muchos gorriones
 - Tema: La confianza en la Providencia
 - Cita: Lc 12,6-7
 - Relacionadas: Is 49,15-16; Mt 10,29-31
@@ -567,7 +567,7 @@ Padre, que lo primero en mi vida sea tu Reino. Ordena mis deseos y mis tareas se
 Jesús enseña a sus discípulos, ante una multitud, a no tener miedo de quienes pueden hacer daño al cuerpo. Les asegura que Dios cuida hasta de las criaturas más insignificantes.
 
 ### Reflexión
-Cinco gorriones se vendían por poco dinero, y sin embargo ninguno es olvidado por Dios. Jesús añade algo casi increíble: hasta los cabellos de tu cabeza están contados. No es una curiosidad pintoresca, sino una forma de decir que cada detalle de tu vida importa a Dios. Tu sufrimiento, tus pequeñas alegrías y tus preocupaciones no pasan desapercibidos. A veces te sientes anónimo, como uno más. Estas palabras te devuelven tu valor: eres conocido, y mucho. Si Dios no se olvida de un gorrión, ¿cómo se va a olvidar de ti? Hoy puedes descansar en esa mirada.
+Cinco gorriones se vendían por poco dinero, y sin embargo ninguno es olvidado por Dios. Jesús añade algo casi increíble: hasta los cabellos de tu cabeza están contados. No es una curiosidad pintoresca, sino una forma de decir que cada detalle de tu vida importa a Dios. Tu sufrimiento, tus pequeñas alegrías y tus preocupaciones no pasan desapercibidos. A veces te sientes anónimo, como uno más. Estas palabras te devuelven tu valor: eres conocido, y mucho. Si Dios no se olvida de un gorrión, ¿cómo se va a olvidar de ti? Descansa hoy en esa mirada.
 
 ### Para meditar
 1. ¿En qué momentos me siento insignificante o invisible?
@@ -684,7 +684,7 @@ Moisés representa la Ley y Elías a los profetas; ambos hablan con Jesús de su
 ### Oración
 Señor, gracias por los momentos de consuelo. Enséñame a recibirlos sin aferrarme a ellos y a seguirte también cuando el camino sea duro. Que lo que he visto de ti me sostenga en las tareas de cada día. Amén.
 
-## 08-08 · Escuchadlo
+## 08-08 · Escúchenlo
 - Tema: La Transfiguración: la gloria escondida
 - Cita: Lc 9,34-36
 - Relacionadas: Mc 9,7; Jn 10,27
@@ -693,7 +693,7 @@ Señor, gracias por los momentos de consuelo. Enséñame a recibirlos sin aferra
 Mientras Pedro aún habla, una nube los cubre y los discípulos se asustan. Desde la nube se oye la voz del Padre, que identifica a Jesús y pide que se le escuche. Después Jesús queda solo.
 
 ### Reflexión
-En medio de la nube y el miedo, la indicación del Padre es una sola: escuchadlo. Moisés y Elías desaparecen, y queda solo Jesús. No es que la Ley y los profetas pierdan valor, sino que encuentran en él su plenitud. Hoy hay muchas voces que quieren orientarte: opiniones, noticias, modas, tus propios miedos. Esta palabra te invita a darle a Jesús un lugar especial entre todas. Escucharle significa leer su Palabra, ponerte ante él en silencio y atender a lo que dice en la Iglesia y en la conciencia. Y escuchar de verdad lleva a cambiar.
+En medio de la nube y el miedo, la indicación del Padre es una sola: escúchenlo. Moisés y Elías desaparecen, y queda solo Jesús. No es que la Ley y los profetas pierdan valor, sino que encuentran en él su plenitud. Hoy hay muchas voces que quieren orientarte: opiniones, noticias, modas, tus propios miedos. Esta palabra te invita a darle a Jesús un lugar especial entre todas. Escucharle significa leer su Palabra, ponerte ante él en silencio y atender a lo que dice en la Iglesia y en la conciencia. Y escuchar de verdad lleva a cambiar.
 
 ### Para meditar
 1. ¿Qué voces pesan más en mis decisiones?
@@ -702,7 +702,7 @@ En medio de la nube y el miedo, la indicación del Padre es una sola: escuchadlo
 ### Oración
 Padre, tú me pides que escuche a tu Hijo. Calma las voces que me confunden y dame la gracia de atender a su Palabra. Que lo que escuche en la oración se vea después en mis obras. Amén.
 
-## 08-09 · Levantaos, no temáis
+## 08-09 · Levántense, no teman
 - Tema: La Transfiguración: la gloria escondida
 - Cita: Mt 17,6-8
 - Relacionadas: Jn 6,20; Is 41,10
@@ -729,7 +729,7 @@ Jesús, tócame como tocaste a tus discípulos y dime que no tema. Levántame de
 Pablo escribe a la comunidad de Corinto, con la que tuvo relaciones difíciles, y defiende su ministerio. Reconoce su propia debilidad y afirma que la fuerza viene de Dios.
 
 ### Reflexión
-Pablo compara el Evangelio con un tesoro guardado en vasijas de barro. El barro es frágil, se rompe y se agrieta, y precisamente por eso queda claro que el poder no viene de nosotros. Dios no espera que seas perfecto para mostrar su luz; la deja brillar a través de tus límites. Puede que te avergüences de tus fallos o de tus carencias y pienses que no puedes ser testigo de nada. Esta palabra te dice lo contrario: tu fragilidad no estorba. Lo que importa es que lo que llevas dentro sea auténtico. Hoy puedes aceptar tu barro con paz y dejar que la luz pase.
+Pablo compara el Evangelio con un tesoro guardado en vasijas de barro. El barro es frágil, se rompe y se agrieta, y precisamente por eso queda claro que el poder no viene de nosotros. Dios no espera que seas perfecto para mostrar su luz; la deja brillar a través de tus límites. Puede que te avergüences de tus fallos o de tus carencias y pienses que no puedes ser testigo de nada. Esta palabra te dice lo contrario: tu fragilidad no estorba. Lo que importa es que lo que llevas dentro sea auténtico. Acepta tu barro con paz y deja que la luz pase.
 
 ### Para meditar
 1. ¿Qué limitación mía me impide sentirme útil a Dios?
@@ -819,7 +819,7 @@ Dios de los vivos, tú vences a la muerte y transformas lo frágil en gloria. M�
 Pablo defiende ante los corintios la resurrección de los muertos, que algunos ponían en duda. Afirma que Cristo ha resucitado como primicia, y que en él todos recibirán la vida. La Iglesia lee este pasaje en la fiesta de la Asunción.
 
 ### Reflexión
-La Iglesia cree que María, al terminar su vida terrena, fue llevada en cuerpo y alma a la gloria del cielo. Es la primera que comparte plenamente la victoria de su Hijo. Pablo dice que Cristo es el primero entre los que resucitan, y que los demás lo seguirán. Lo que celebramos hoy es una promesa para todos: la muerte no tiene la última palabra y el cuerpo humano también está destinado a la plenitud. Esto da otro sentido a la enfermedad, al envejecimiento y a la despedida de nuestros seres queridos. Hoy puedes alegrarte con María y renovar tu esperanza.
+La Iglesia cree que María, al terminar su vida terrena, fue llevada en cuerpo y alma a la gloria del cielo. Es la primera que comparte plenamente la victoria de su Hijo. Pablo dice que Cristo es el primero entre los que resucitan, y que los demás lo seguirán. Lo que celebramos hoy es una promesa para todos: la muerte no tiene la última palabra y el cuerpo humano también está destinado a la plenitud. Esto da otro sentido a la enfermedad, al envejecimiento y a la despedida de nuestros seres queridos. Alégrate hoy con María y renueva tu esperanza.
 
 ### Para meditar
 1. ¿Qué pensamientos me despierta la idea de la resurrección del cuerpo?
@@ -855,7 +855,7 @@ Señor, tú nos has hecho para el cielo. Que esa esperanza dé sentido a mis dí
 Durante la Última Cena, Jesús anuncia su partida y ve la tristeza de sus discípulos. Para consolarlos, les dice que no se turben, que va a preparar un lugar para ellos y que volverá a llevarlos consigo.
 
 ### Reflexión
-Jesús habla en un momento de despedida y no promete eliminar la tristeza, sino darle un horizonte. Su partida no es un abandono: va a preparar un lugar. La imagen es doméstica: una casa con muchas habitaciones, y hay sitio para ti. Cuando alguien querido muere o cuando estás agotado, esta palabra consuela. Y también se lee hacia atrás: si Jesús prepara un lugar, tu vida actual es el camino hacia ese hogar. No tienes que ganarte un puesto; hay que aceptar la invitación. Hoy puedes mantener el corazón sereno, porque alguien te espera con los brazos abiertos.
+Jesús habla en un momento de despedida y no promete eliminar la tristeza, sino darle un horizonte. Su partida no es un abandono: va a preparar un lugar. La imagen es doméstica: una casa con muchas habitaciones, y hay sitio para ti. Cuando alguien querido muere o cuando estás agotado, esta palabra consuela. Y también se lee hacia atrás: si Jesús prepara un lugar, tu vida actual es el camino hacia ese hogar. No tienes que ganarte un puesto; hay que aceptar la invitación. Mantén el corazón sereno, porque alguien te espera con los brazos abiertos.
 
 ### Para meditar
 1. ¿Qué turbación llevo en el corazón y qué consuelo necesito?
@@ -873,7 +873,7 @@ Jesús, tú has ido a prepararme un lugar. Calma mi corazón turbado y sostén m
 Juan escribe a una comunidad que se pregunta quiénes son realmente. Este pasaje habla de la identidad de los creyentes como hijos de Dios y de lo que todavía no se ha manifestado. La esperanza de ver a Dios cierra la idea.
 
 ### Reflexión
-Juan empieza con un asombro: mirad qué amor nos ha dado el Padre, hasta llamarnos hijos y serlo de verdad. Y a continuación reconoce con honestidad que aún no está a la vista lo que seremos. Vivimos entre un «ya» y un «todavía no». Esa tensión es la del camino cristiano: ya eres hijo, pero tu plenitud está por llegar. La Asunción de María muestra esa esperanza hecha realidad en una persona. El texto añade una consecuencia práctica: quien espera de verdad se va purificando, no por miedo sino porque se prepara para un encuentro. Tu destino no es desaparecer, sino ver a Dios tal como es.
+Juan empieza con un asombro: miren qué amor nos ha dado el Padre, hasta llamarnos hijos y serlo de verdad. Y a continuación reconoce con honestidad que aún no está a la vista lo que seremos. Vivimos entre un «ya» y un «todavía no». Esa tensión es la del camino cristiano: ya eres hijo, pero tu plenitud está por llegar. La Asunción de María muestra esa esperanza hecha realidad en una persona. El texto añade una consecuencia práctica: quien espera de verdad se va purificando, no por miedo sino porque se prepara para un encuentro. Tu destino no es desaparecer, sino ver a Dios tal como es.
 
 ### Para meditar
 1. ¿Vives tu esperanza del cielo como algo real o más bien lejano?
@@ -963,7 +963,7 @@ Santa María, Reina y Madre, tú que te llamaste esclava del Señor, enséñame 
 Santiago escribe a comunidades cristianas dispersas y les advierte sobre las rivalidades y la mundanidad. En este pasaje, tras reprocharles sus luchas internas, les propone acercarse a Dios con humildad.
 
 ### Reflexión
-Santiago recoge una enseñanza de los Proverbios: Dios se opone a los soberbios y da su gracia a los humildes. No es una amenaza, sino una constatación: quien cree que no necesita nada cierra su mano ante el don. En cambio, quien se reconoce necesitado puede recibir. Después enumera una serie de actitudes: someteos, acercaos, purificad el corazón, lamentaos. Es un camino de regreso. Y la promesa final es tierna: humillaos delante del Señor y él os levantará. No lo hará de golpe ni por mérito, sino por gracia. Hoy puedes acercarte a Dios con sinceridad, sin excusas.
+Santiago recoge una enseñanza de los Proverbios: Dios se opone a los soberbios y da su gracia a los humildes. No es una amenaza, sino una constatación: quien cree que no necesita nada cierra su mano ante el don. En cambio, quien se reconoce necesitado puede recibir. Después enumera una serie de actitudes: sométanse, acérquense, purifiquen el corazón, laméntense. Es un camino de regreso. Y la promesa final es tierna: humíllense delante del Señor y él los levantará. No lo hará de golpe ni por mérito, sino por gracia. Acércate a Dios con sinceridad, sin excusas.
 
 ### Para meditar
 1. ¿En qué aspectos de mi vida actúo como si no necesitara ayuda?
@@ -1017,7 +1017,7 @@ Señor, enséñame a servir sin llevar cuentas. Que mi alegría esté en cumplir
 En los primeros capítulos de Proverbios, la Sabiduría aparece personificada. Aquí se presenta como una mujer que ha construido su casa, preparado un banquete y envía a sus criadas a invitar a los ingenuos.
 
 ### Reflexión
-La Sabiduría no se impone: invita. Prepara la mesa, mezcla el vino y llama desde lo alto de la ciudad. Su invitación es para los inexpertos, los que aún no saben. Aquí la sabiduría no es sinónimo de erudición, sino de saber vivir según Dios. Los cristianos hemos visto en ella un anuncio de Cristo y de la Eucaristía. Aceptar la invitación implica dejar la ingenuidad de vivir sin rumbo y comenzar a caminar por la senda de la inteligencia. Quizá hoy te toca aceptar una invitación a pensar, a rezar o a revisar algo que has dado por supuesto.
+La Sabiduría no se impone: invita. Prepara la mesa, mezcla el vino y llama desde lo alto de la ciudad. Su invitación es para los inexpertos, los que aún no saben. Aquí la sabiduría no es sinónimo de erudición, sino de saber vivir según Dios. La tradición cristiana ha visto en ella un anuncio de Cristo y de la Eucaristía. Aceptar la invitación implica dejar la ingenuidad de vivir sin rumbo y comenzar a caminar por la senda de la inteligencia. Quizá hoy te toca aceptar una invitación a pensar, a rezar o a revisar algo que has dado por supuesto.
 
 ### Para meditar
 1. ¿Qué decisión de mi vida necesita más sabiduría que prisa?
@@ -1107,7 +1107,7 @@ Dios de toda sabiduría, tú conoces el camino que yo ignoro. Acepto mis límite
 Es la parábola con la que Jesús cierra el Sermón del Monte. Compara a quien escucha sus palabras y las pone en práctica con un hombre prudente que construye su casa sobre roca, frente a quien lo hace sobre arena.
 
 ### Reflexión
-Las dos casas parecen iguales hasta que llegan la lluvia, los ríos y el viento. Lo que las distingue está en los cimientos, que no se ven. Jesús dice que el sabio no es quien más sabe, sino quien escucha y practica. Muchas veces conocemos lo que sería bueno y no lo ponemos por obra. El Evangelio solo se vuelve cimiento cuando se traduce en decisiones concretas: perdonar, ser honesto, dedicar tiempo. Piensa en alguna palabra del Evangelio que has escuchado muchas veces y todavía no has aplicado. Hoy puedes dar un paso pequeño para empezar a construir.
+Las dos casas parecen iguales hasta que llegan la lluvia, los ríos y el viento. Lo que las distingue está en los cimientos, que no se ven. Jesús dice que el sabio no es quien más sabe, sino quien escucha y practica. Muchas veces conocemos lo que sería bueno y no lo ponemos por obra. El Evangelio solo se vuelve cimiento cuando se traduce en decisiones concretas: perdonar, ser honesto, dedicar tiempo. Piensa en alguna palabra del Evangelio que has escuchado muchas veces y todavía no has aplicado. Da hoy un paso pequeño para empezar a construir.
 
 ### Para meditar
 1. ¿Qué enseñanza de Jesús conozco bien pero aplico poco?
@@ -1143,7 +1143,7 @@ Jesús, tú creciste en silencio y a su tiempo. Dame paciencia con mi proceso y 
 En el segundo relato de la creación, Dios forma a la mujer a partir de una costilla del hombre y se la presenta. El hombre la reconoce con alegría, y el narrador concluye con una afirmación sobre el matrimonio.
 
 ### Reflexión
-El relato no busca explicar la biología, sino decir algo sobre el amor humano: el hombre y la mujer están hechos el uno para el otro, y su unión forma una nueva familia. La primera reacción del hombre es de alegría y de reconocimiento. Después de haber estado solo, encuentra a alguien que le corresponde. La Biblia empieza la historia de la humanidad con una relación, no con un individuo aislado. Para quienes están casados, este texto es una invitación a renovar el asombro inicial; para los solteros, a valorar las relaciones que dan vida. Hoy puedes agradecer a alguien con quien compartes tu camino.
+El relato no busca explicar la biología, sino decir algo sobre el amor humano: el hombre y la mujer están hechos el uno para el otro, y su unión forma una nueva familia. La primera reacción del hombre es de alegría y de reconocimiento. Después de haber estado solo, encuentra a alguien que le corresponde. La Biblia empieza la historia de la humanidad con una relación, no con un individuo aislado. Para quienes están casados, este texto es una invitación a renovar el asombro inicial; para los solteros, a valorar las relaciones que dan vida. Agradece hoy a alguien con quien compartes tu camino.
 
 ### Para meditar
 1. ¿A quién tengo cerca que es regalo de Dios para mí?
@@ -1215,7 +1215,7 @@ Dios fiel, gracias por quienes han permanecido a mi lado. Enséñame a ser leal 
 El libro del Eclesiástico (Sirácida) reúne consejos de sabiduría para la vida diaria. Esta sección está dedicada a la relación entre padres e hijos y recuerda el mandamiento de honrar a los padres.
 
 ### Reflexión
-El sabio presenta el respeto a los padres como una fuente de bendición: quien los honra encuentra alegría en sus hijos y es escuchado en la oración. No es una exigencia de sumisión ciega, sino un reconocimiento de la deuda de vida. Honrar a los padres puede significar, según la etapa, obedecerlos, escucharlos, visitarlos o cuidarlos cuando envejecen. Para algunos es un camino sencillo; para otros implica perdón y paciencia. Piensa en tus padres, vivos o difuntos, y en lo que te dieron, aunque fuera imperfecto. Hoy puedes hacer un gesto concreto: una llamada, un rato de compañía, una oración por ellos.
+El sabio presenta el respeto a los padres como una fuente de bendición: quien los honra encuentra alegría en sus hijos y es escuchado en la oración. No es una exigencia de sumisión ciega, sino un reconocimiento de la deuda de vida. Honrar a los padres puede significar, según la etapa, obedecerlos, escucharlos, visitarlos o cuidarlos cuando envejecen. Para algunos es un camino sencillo; para otros implica perdón y paciencia. Piensa en tus padres, vivos o difuntos, y en lo que te dieron, aunque fuera imperfecto. Haz hoy un gesto concreto: una llamada, un rato de compañía, una oración por ellos.
 
 ### Para meditar
 1. ¿Qué gesto podría tener hoy con mis padres o con mis mayores?
@@ -1242,7 +1242,7 @@ Jesús no desprecia a su familia; la amplía. Dice que quienes cumplen la volunt
 ### Oración
 Jesús, tú has hecho de nosotros una familia. Enséñame a vivir como hermano de quienes cumplen la voluntad del Padre, y a abrir mi corazón y mi casa a quien lo necesite. Que mi familia sea un reflejo de la tuya. Amén.
 
-## 09-08 · Bendita eres entre todas las mujeres
+## 09-08 · Natividad de la Virgen María
 - Tema: La familia
 - Cita: Jdt 13,18-20
 - Relacionadas: Lc 1,42; Lc 1,48
@@ -1258,7 +1258,7 @@ La Iglesia lee estas palabras de Ozías a Judit pensando en María, en la fiesta
 2. ¿Qué ha ido preparando Dios en tu vida con paciencia?
 
 ### Oración
-Señor Dios, creador del cielo y de la tierra, te bendigo por María, a quien preparaste desde su nacimiento para ser madre de tu Hijo. Gracias porque cuentas con la gente sencilla. Haz que también yo me deje preparar por ti para lo que me pidas. Amén.
+Señor Dios, creador del cielo y de la tierra, te bendigo por María, a quien preparaste para ser madre de tu Hijo. Gracias porque cuentas con la gente sencilla. Haz que también yo me deje preparar por ti para lo que me pidas. Amén.
 
 ## 09-09 · Toma tu cruz cada día
 - Tema: La Cruz gloriosa y el sufrimiento
@@ -1305,7 +1305,7 @@ Señor Jesús, siervo sufriente, tú conoces el dolor humano. Quédate conmigo c
 Pablo, que ha enumerado antes sus pruebas por el Evangelio, escribe a los corintios para explicar por qué no pierde el ánimo. Contrasta lo visible y pasajero con lo invisible y eterno.
 
 ### Reflexión
-Pablo reconoce que su cuerpo se va deteriorando, pero afirma que su interior se renueva día a día. No niega el sufrimiento, lo llama pasajero y ligero en comparación con la gloria que viene. Es fácil leerlo como una minimización del dolor, y no lo es: Pablo había sido azotado, encarcelado y naufragado. Habla desde la experiencia de que Dios sostiene. Si estás cansado o enfermo, esta palabra no pretende quitar el peso, sino dar un horizonte. Hoy puedes cuidarte, pedir ayuda y a la vez mantener la mirada en lo que no se ve, pero que sostiene.
+Pablo reconoce que su cuerpo se va deteriorando, pero afirma que su interior se renueva día a día. No niega el sufrimiento, lo llama pasajero y ligero en comparación con la gloria que viene. Es fácil leerlo como una minimización del dolor, y no lo es: Pablo había sido azotado, encarcelado y había sufrido naufragios. Habla desde la experiencia de que Dios sostiene. Si estás cansado o enfermo, esta palabra no pretende quitar el peso, sino dar un horizonte. Hoy puedes cuidarte, pedir ayuda y a la vez mantener la mirada en lo que no se ve, pero que sostiene.
 
 ### Para meditar
 1. ¿Qué parte de mi vida se desgasta y qué parte se renueva?
@@ -1395,7 +1395,7 @@ Santa María, Madre dolorosa, tú permaneciste junto a la cruz. Acompáñame en 
 El profeta Amós, pastor de Judá enviado al reino del norte, denuncia en nombre de Dios a un pueblo que mantenía el culto mientras oprimía a los pobres. Habla con dureza porque el culto sin justicia es vacío.
 
 ### Reflexión
-Dios dice que odia las fiestas y que no soporta los cantos de quienes viven en la injusticia. No rechaza el culto en sí, sino el culto desconectado de la vida. Pide que la justicia fluya como un torrente que no se seca. Esta palabra es incómoda porque no deja separar la oración de la manera de tratar a los demás: cómo pagas, cómo hablas, cómo cuidas a quien depende de ti. No hace falta ser un gran reformador para vivir esto: empieza por la honestidad en lo pequeño. Hoy puedes revisar si tu fe se refleja en algún gesto concreto de justicia hacia quien está cerca.
+Dios dice que odia las fiestas y que no soporta los cantos de quienes viven en la injusticia. No rechaza el culto en sí, sino el culto desconectado de la vida. Pide que la justicia fluya como un torrente que no se seca. Esta palabra es incómoda porque no deja separar la oración de la manera de tratar a los demás: cómo pagas, cómo hablas, cómo cuidas a quien depende de ti. No hace falta ser un gran reformador para vivir esto: empieza por la honestidad en lo pequeño. Revisa si tu fe se refleja en algún gesto concreto de justicia hacia quien está cerca.
 
 ### Para meditar
 1. ¿Mi vida de fe se nota en mi trato con los demás?
@@ -1449,7 +1449,7 @@ Señor, tú nos invitas a tu mesa sin pedirnos nada a cambio. Libérame de la co
 La carta de Santiago critica una práctica en las asambleas cristianas: dar mejor lugar al que llega con ropa elegante y relegar al pobre. El apóstol lo considera incompatible con la fe en Cristo.
 
 ### Reflexión
-Santiago describe una escena cotidiana: entran dos personas a la reunión, una bien vestida y otra pobre, y la comunidad las trata de manera distinta. Parece algo menor, pero revela un corazón dividido. La fe en Cristo glorioso no puede convivir con el favoritismo, porque Dios no mira las apariencias. Esto afecta a nuestras comunidades, pero también a nuestros gestos diarios: a quién saludamos, a quién escuchamos, a quién damos prioridad. Examinar nuestras preferencias es incómodo, pero necesario. Hoy puedes observar, con honestidad, si tratas igual a todos o si tus actitudes se ajustan según lo que esperas recibir.
+Santiago describe una escena cotidiana: entran dos personas a la reunión, una bien vestida y otra pobre, y la comunidad las trata de manera distinta. Parece algo menor, pero revela un corazón dividido. La fe en Cristo glorioso no puede convivir con el favoritismo, porque Dios no mira las apariencias. Esto afecta a nuestras comunidades, pero también a nuestros gestos diarios: a quién saludamos, a quién escuchamos, a quién damos prioridad. Examinar nuestras preferencias es incómodo, pero necesario. Observa con honestidad si tratas igual a todos o si tus actitudes se ajustan según lo que esperas recibir.
 
 ### Para meditar
 1. ¿A quién trato con menos atención sin darme cuenta?
@@ -1464,7 +1464,7 @@ Señor, tú no miras las apariencias. Purifica mi mirada y líbrame de los favor
 - Relacionadas: Dt 15,7-8; Mt 6,16-18
 
 ### Contexto
-Un profeta posterior al exilio, que se atribuye a Isaías, responde a quienes se quejan de que Dios no ve sus ayunos. Dios les dice que el ayuno que le agrada va acompañado de justicia hacia los demás.
+En esta parte del libro de Isaías, el profeta responde a quienes se quejan de que Dios no ve sus ayunos. Dios les dice que el ayuno que le agrada va acompañado de justicia hacia los demás.
 
 ### Reflexión
 El pasaje enumera lo que Dios espera: romper cadenas injustas, liberar a los oprimidos, compartir el pan con el hambriento, acoger al pobre sin techo, vestir al desnudo. No contrapone ayuno y compasión: pide que el ayuno se traduzca en obras. Y promete que entonces la luz brillará como la aurora y la salud brotará pronto. Es una promesa de renovación para quien se abre a los demás. A veces buscamos una espiritualidad centrada en nuestro bienestar. Este texto la amplía: la mejor manera de acercarse a Dios pasa por quienes están a nuestro lado y necesitan algo que podemos darles.
@@ -1503,7 +1503,7 @@ Jesús, tú viniste a anunciar la buena noticia a los pobres. Hazme instrumento 
 Zaqueo, jefe de recaudadores y hombre rico, había subido a un árbol para ver a Jesús. Jesús lo llamó y se hospedó en su casa, para escándalo de muchos. En ese momento Zaqueo se pone en pie y habla.
 
 ### Reflexión
-Nadie le exigió nada a Zaqueo. Fue el encuentro con Jesús lo que lo movió a repartir la mitad de sus bienes a los pobres y a devolver cuatro veces lo que había defraudado. La conversión auténtica produce justicia. Y no empieza con una condena, sino con haber sido mirado y acogido. Jesús declara que hoy ha llegado la salvación a esa casa. Quizá hay algo en tu vida que sientas como deuda: dinero, tiempo, una reparación pendiente. Un encuentro verdadero con el Señor suele despertar esa generosidad. Hoy puedes pedir la gracia de la libertad que Zaqueo descubrió.
+Nadie le exigió nada a Zaqueo. Fue el encuentro con Jesús lo que lo movió a repartir la mitad de sus bienes a los pobres y a devolver cuatro veces lo que había defraudado. La conversión auténtica produce justicia. Y no empieza con una condena, sino con haber sido mirado y acogido. Jesús declara que hoy ha llegado la salvación a esa casa. Quizá hay algo en tu vida que sientas como deuda: dinero, tiempo, una reparación pendiente. Un encuentro verdadero con el Señor suele despertar esa generosidad. Pide la gracia de la libertad que Zaqueo descubrió.
 
 ### Para meditar
 1. ¿Hay alguna reparación o deuda pendiente que me pide mi conciencia?
@@ -1557,7 +1557,7 @@ Dios altísimo, tú eres mi refugio. Gracias por los ángeles que me cuidan. Que
 El rey Herodes encarcela a Pedro tras haber matado a Santiago. La noche antes del juicio, Pedro duerme entre dos soldados, encadenado, mientras la comunidad reza por él. Un ángel lo despierta y lo saca de la cárcel.
 
 ### Reflexión
-Pedro estaba tan sereno que durmió la noche antes de su posible muerte. El ángel tiene que golpearle para despertarlo y lo guía paso a paso: levántate, ponte el cinturón, las sandalias. Pedro cree que es un sueño, hasta que se encuentra en la calle. A veces la ayuda de Dios llega de forma tan sorprendente que no la reconocemos de inmediato. Mientras tanto, la Iglesia rezaba por él: la oración comunitaria sostiene. Quizá hoy alguien necesita que reces por él, y tú necesitas esa oración de otros. Dios libera de maneras que no siempre controlamos ni preveemos.
+Pedro estaba tan sereno que durmió la noche antes de su posible muerte. El ángel tiene que tocarle el costado para despertarlo y lo guía paso a paso: levántate, ponte el cinturón, las sandalias. Pedro cree que es un sueño, hasta que se encuentra en la calle. A veces la ayuda de Dios llega de forma tan sorprendente que no la reconocemos de inmediato. Mientras tanto, la Iglesia rezaba por él: la oración comunitaria sostiene. Quizá hoy alguien necesita que reces por él, y tú necesitas esa oración de otros. Dios libera de maneras que no siempre controlamos ni prevemos.
 
 ### Para meditar
 1. ¿Por quién podría rezar hoy con más insistencia?
@@ -1575,7 +1575,7 @@ Señor, tú libraste a Pedro de la cárcel. Libérame de mis cadenas y enséñam
 Jacob huye de su hermano Esaú tras haberlo engañado. Una noche, en un lugar solitario, duerme con una piedra por almohada y sueña con una escalera que une el cielo y la tierra, por la que suben y bajan ángeles.
 
 ### Reflexión
-Jacob está solo, asustado y con culpa. No hace nada para merecer esta visión, pero Dios se le aparece y le renueva su promesa. Despierta diciendo que no sabía que el Señor estaba en aquel lugar. Con frecuencia Dios está más cerca de lo que creemos, incluso en nuestros momentos más oscuros. Los ángeles que suben y bajan indican comunicación entre cielo y tierra, que los cristianos vemos cumplida en Cristo. Quizá estés en un lugar poco acogedor de tu vida: allí también puede abrirse el cielo. Hoy puedes mirar tu situación y preguntarte dónde puede estar Dios sin que lo hayas notado.
+Jacob está solo, asustado y con culpa. No hace nada para merecer esta visión, pero Dios se le aparece y le renueva su promesa. Despierta diciendo que no sabía que el Señor estaba en aquel lugar. Con frecuencia Dios está más cerca de lo que creemos, incluso en nuestros momentos más oscuros. Los ángeles que suben y bajan indican comunicación entre cielo y tierra, que los cristianos vemos cumplida en Cristo. Quizá estés en un lugar poco acogedor de tu vida: allí también puede abrirse el cielo. Mira tu situación y pregúntate dónde puede estar Dios sin que lo hayas notado.
 
 ### Para meditar
 1. ¿En qué lugar difícil de mi vida podría estar Dios sin que lo haya notado?

@@ -306,7 +306,7 @@ export function buildPrayersPack(src: PrayerSources, version: string = PRAYERS_V
         name: 'Libre Biblia — paquete oficial de oraciones (recopilación y textos propios)',
         license: 'CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
-        provenanceUrl: 'https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/prayers',
+        provenanceUrl: 'https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers',
         retrievedAt,
         notes: 'Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial.',
       },

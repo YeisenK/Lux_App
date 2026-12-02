@@ -1,6 +1,6 @@
 # Repositorio de contenido
 
-Carpeta publicada (jsDelivr: `https://cdn.jsdelivr.net/gh/YeisenK/Libre_Biblia@main/content/catalog.json`) de la que la app descarga paquetes opcionales. Cualquiera puede publicar su propio repositorio con este formato y añadir su URL de `catalog.json` en la app.
+Carpeta publicada (jsDelivr: `https://cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/catalog.json`) de la que la app descarga paquetes opcionales. Cualquiera puede publicar su propio repositorio con este formato y añadir su URL de `catalog.json` en la app.
 
 ## Estructura
 

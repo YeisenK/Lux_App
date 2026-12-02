@@ -39,6 +39,7 @@ export function Welcome() {
   const running = st.phase !== 'done';
   const rows: { title: string; detail: string; state: ItemState | 'static' }[] = [
     { title: 'Biblias en español y latín', detail: 'Biblia libre Latinoamericana (completa), Scío de San Miguel (Nuevo Testamento) y Vulgata latina.', state: stateOf(st.items, ['bible.BLL', 'bible.SCIO', 'bible.VULG']) },
+    { title: 'Versículo del día', detail: 'Un pasaje para cada día del año, con reflexión, preguntas y oración.', state: stateOf(st.items, ['daily.ciclo-tematico']) },
     { title: 'Devocionario', detail: 'Unas 150 oraciones, 60 novenas, letanías, coronillas, el Rosario, Vía Crucis y rutinas para el día.', state: 'static' },
     { title: 'Santoral y calendario', detail: 'Más de 250 santos con su biografía y el calendario litúrgico de México.', state: 'static' },
     { title: 'Oración de las Horas', detail: 'Laudes, Vísperas, Completas y las demás horas, con textos de dominio público.', state: 'static' },

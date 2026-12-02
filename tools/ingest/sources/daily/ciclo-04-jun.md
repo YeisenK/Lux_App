@@ -6,7 +6,7 @@
 - Relacionadas: 1 P 2,24; Sal 22,1-2
 
 ### Contexto
-Es parte del cuarto canto del Siervo del Señor, en la segunda parte del libro de Isaías. Un grupo que habla en primera persona reconoce, con asombro, que aquel hombre despreciado sufría por ellos. La Iglesia ha leído desde siempre estas líneas a la luz de la pasión de Jesús.
+Es parte del cuarto canto del Siervo del Señor, en la segunda parte del libro de Isaías. Un grupo que habla en primera persona reconoce, con asombro, que aquel hombre despreciado sufría por ellos. La Iglesia ha leído desde los primeros siglos estas líneas a la luz de la pasión de Jesús.
 
 ### Reflexión
 Hay dolores que no elegimos y otros que causamos nosotros. El profeta describe a alguien que no se aparta de ninguno de los dos: toma sobre sí la enfermedad, el desprecio y la culpa de los demás. Nadie se lo pidió; lo hizo por amor. Al comenzar este tiempo mirando la Cruz, no hace falta entenderlo todo. Basta quedarse un momento ante esa figura y reconocer que no estás solo con tu carga, que alguien ya pasó por ahí antes que tú y sigue acompañándote en lo que más pesa.
@@ -96,7 +96,7 @@ Señor, tú me amaste y te entregaste por mí. Quédate a vivir en mi corazón y
 - Relacionadas: Mc 1,1; Mt 27,54
 
 ### Contexto
-Es el final del evangelio de Marcos. Jesús expira con un grito fuerte, el velo del Templo se rasga de arriba abajo y un soldado romano, que lo ha visto morir, hace la primera confesión de fe después de la muerte de Jesús.
+Es el desenlace de la pasión en el evangelio de Marcos. Jesús expira con un grito fuerte, el velo del Templo se rasga de arriba abajo y un soldado romano, que lo ha visto morir, hace la primera confesión de fe después de la muerte de Jesús.
 
 ### Reflexión
 Resulta llamativo quién reconoce a Jesús: no un discípulo ni un sacerdote, sino un soldado que se limitó a mirar cómo moría. No hubo milagros espectaculares; lo que lo convenció fue la manera de morir. A veces nuestra fe más creíble no es la de las palabras, sino la de cómo afrontamos lo difícil: una enfermedad, una pérdida, una injusticia. Otros nos miran, aunque no lo sepamos. Y quizá también tú necesites mirar más despacio a Cristo en la cruz, hasta que algo en ti diga lo que dijo aquel hombre.
@@ -144,7 +144,7 @@ Las mujeres van al sepulcro sin esperar nada nuevo: van a cumplir con el duelo. 
 ### Oración
 Señor resucitado, abre las tumbas de mi desánimo. Enséñame a mirar de nuevo lo que doy por perdido y a creer que tú puedes hacerlo vivir. Que la alegría de tu Pascua llegue a mi casa. Amén.
 
-## 04-09 · María, la llamó por su nombre
+## 04-09 · Jesús la llamó por su nombre
 - Tema: La Resurrección
 - Cita: Jn 20,11-16
 - Relacionadas: Jn 10,3; Is 43,1
@@ -160,9 +160,9 @@ Ella tenía a Jesús delante y no lo veía, porque lloraba y buscaba a un muerto
 2. ¿Qué sientes al pensar que Jesús pronuncia tu nombre con ternura?
 
 ### Oración
-Señor resucitado, llámame por mi nombre cuando mis lágrimas no me dejen verte. Quiero reconocer tu voz y responderte con todo mi corazón. Quédate conmigo hoy. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor resucitado, llámame por mi nombre cuando mis lágrimas no me dejen verte. Quiero reconocer tu voz y responderte con todo mi corazón. Quédate conmigo hoy y que mi alegría de verte sea sencilla y verdadera. Amén.
 
-## 04-10 · Lo que recibí y os transmito
+## 04-10 · Lo que recibí y les transmito
 - Tema: La Resurrección
 - Cita: 1 Co 15,3-8
 - Relacionadas: Hch 10,40-41; Lc 24,34
@@ -216,16 +216,16 @@ Tomás tiene mala fama por dudar, pero hay algo admirable en su honestidad: no f
 ### Oración
 Señor mío y Dios mío, creo, pero aumenta mi fe. Acoge mis dudas sin enfadarte y muéstrame tus heridas, que son mi esperanza. Que yo crea y viva sin ver. Amén.
 
-## 04-13 · Caminar en una vida nueva
+## 04-13 · Vivos para Dios
 - Tema: La Resurrección
-- Cita: Rm 6,3-5
+- Cita: Rm 6,8-11
 - Relacionadas: Col 2,12; 2 Co 5,17
 
 ### Contexto
-En la carta a los romanos, Pablo acaba de decir que donde abundó el pecado sobreabundó la gracia, y se pregunta si eso nos autoriza a seguir pecando. Responde con el bautismo: quien se sumerge en Cristo participa de su muerte y, con él, de su resurrección.
+En la carta a los romanos, Pablo acaba de explicar que el bautismo nos hace participar de la muerte de Cristo. Ahora da el paso siguiente: si hemos muerto con Cristo, también viviremos con él. Cristo resucitado ya no muere más, y los suyos han de considerarse muertos al pecado y vivos para Dios.
 
 ### Reflexión
-Pablo usa una imagen fuerte: en el bautismo algo muere y algo nace. No es una metáfora decorativa; habla de un cambio real, que nos pide caminar de otra manera. Eso no significa que ya no luches con tus defectos, sino que no luchas desde cero ni solo: la vida del Resucitado ya corre por ti. En la Pascua tiene sentido recordar tu bautismo. Quizá no recuerdes ese día, pero Dios sí lo recuerda, y desde entonces te llama hijo suyo. Hoy puedes dar un paso, aunque sea pequeño, en esa vida nueva.
+Pablo no se queda en la muerte: su verbo final es vivir. Cristo resucitó para no morir más, y esa vida es la que comparte contigo. Fíjate en la expresión «vivos para Dios»: no se trata solo de evitar el mal, sino de orientar la existencia hacia Alguien. Eso no significa que ya no luches con tus defectos, sino que no luchas desde cero ni solo: la vida del Resucitado ya corre por ti. En la Pascua tiene sentido recordar tu bautismo. Quizá no recuerdes ese día, pero Dios sí, y desde entonces te llama hijo suyo. Hoy puedes dar un paso, aunque sea pequeño, en esa vida nueva.
 
 ### Para meditar
 1. ¿Qué hábito o actitud antigua te gustaría dejar atrás esta Pascua?
@@ -342,7 +342,7 @@ Los discípulos todavía piensan en pequeño: un reino político, una fecha. Jes
 ### Oración
 Espíritu Santo, dame la fuerza que prometió Jesús. Que no me distraiga con preguntas que no me corresponden y que empiece a ser testigo donde estoy, con humildad y constancia. Amén.
 
-## 04-20 · Yo estoy con vosotros
+## 04-20 · Yo estoy con ustedes
 - Tema: Testigos del Resucitado
 - Cita: Mt 28,16-20
 - Relacionadas: Mt 1,23; Is 41,10
@@ -351,16 +351,16 @@ Espíritu Santo, dame la fuerza que prometió Jesús. Que no me distraiga con pr
 Es el final del evangelio de Mateo. Los once discípulos van a Galilea, al monte donde Jesús les había citado. Al verlo, unos se postran y otros dudan. Él les confía hacer discípulos a todos los pueblos, bautizar y enseñar, y les promete su presencia todos los días hasta el fin del mundo.
 
 ### Reflexión
-El texto no oculta que algunos dudaban, y precisamente a esos, con sus dudas, Jesús les confía la misión. No espera discípulos perfectos. Y la misión no termina con una orden, sino con una promesa: yo estoy con vosotros. Todo el evangelio de Mateo empieza con «Dios con nosotros» y acaba con «yo estoy con vosotros». Es el marco de toda tarea cristiana. Cuando hoy te pese una responsabilidad, recuerda que no vas solo; puede que dudes, pero él ha prometido quedarse.
+El texto no oculta que algunos dudaban, y precisamente a esos, con sus dudas, Jesús les confía la misión. No espera discípulos perfectos. Y la misión no termina con una orden, sino con una promesa: yo estoy con ustedes. Todo el evangelio de Mateo empieza con «Dios con nosotros» y acaba con «yo estoy con ustedes». Es el marco de toda tarea cristiana. Cuando hoy te pese una responsabilidad, recuerda que no vas solo; puede que dudes, pero él ha prometido quedarse.
 
 ### Para meditar
 1. ¿Qué duda te acompaña a la hora de hablar o actuar como cristiano?
 2. ¿En qué tarea de hoy necesitas recordar que no estás solo?
 
 ### Oración
-Señor Jesús, tú me envías con mis dudas y tropiezos. Gracias porque prometes acompañarme todos los días. Hazme confiar en tu presencia más que en mis fuerzas. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor Jesús, tú me envías con mis dudas y tropiezos. Gracias porque prometes acompañarme todos los días. Hazme confiar en tu presencia más que en mis fuerzas. Que tu promesa me sostenga cuando dude y me ponga en camino. Amén.
 
-## 04-21 · Razón de vuestra esperanza
+## 04-21 · La razón de nuestra esperanza
 - Tema: Testigos del Resucitado
 - Cita: 1 P 3,15-16
 - Relacionadas: Col 4,5-6; Hch 26,24-25
@@ -412,7 +412,7 @@ Este salmo no promete una vida sin valles oscuros: los menciona. Lo que dice es 
 2. ¿En qué te cuesta dejarte conducir?
 
 ### Oración
-Señor, tú eres mi pastor. Llévame a descansar cuando esté agotado y camina a mi lado cuando tenga miedo. Que no tema el mal, porque tú estás conmigo. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor, tú eres mi pastor. Llévame a descansar cuando esté agotado y camina a mi lado cuando tenga miedo. Que no tema el mal, porque tú estás conmigo. Guíame por sendas de justicia y dame tu paz. Amén.
 
 ## 04-24 · Buscaré a la oveja perdida
 - Tema: El Buen Pastor
@@ -484,7 +484,7 @@ En una misma frase aparecen un brazo que domina y un brazo que acuna. La fuerza 
 2. ¿Dónde tienes poder o influencia y cómo lo usas con quienes son frágiles?
 
 ### Oración
-Señor, tu brazo me sostiene y me sostiene con ternura. Enséñame a descansar en ti y a usar cualquier fuerza que tenga para cuidar de los más débiles. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor, tu brazo me sostiene y a la vez me acuna. Enséñame a descansar en ti y a usar cualquier fuerza que tenga para cuidar de los más débiles. Amén.
 
 ## 04-28 · Nadie las arrebatará
 - Tema: El Buen Pastor
@@ -520,7 +520,7 @@ Antes de cualquier caída, el ser humano ya tenía algo que hacer. Trabajar es p
 2. ¿Qué podrías cuidar mejor hoy: personas, cosas, el entorno?
 
 ### Oración
-Padre creador, gracias por confiarme una tarea en tu obra. Que mi trabajo de hoy sea cuidadoso y honrado, y que lo ofrezca como un modo de alabarte. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Padre creador, gracias por confiarme una tarea en tu obra. Que mi trabajo de hoy sea cuidadoso y honrado, y que lo ofrezca como un modo de alabarte. Dame manos laboriosas y un corazón agradecido. Amén.
 
 ## 04-30 · Trabajad de corazón, como para el Señor
 - Tema: El trabajo y la dignidad humana
@@ -556,7 +556,7 @@ Los nazarenos no esperaban nada extraordinario de alguien tan familiar: el hijo 
 2. ¿A qué trabajador, a quien nadie agradece, podrías darle las gracias hoy?
 
 ### Oración
-San José, tú trabajaste con tus manos y enseñaste a Jesús un oficio. Ruega por todos los que buscan empleo y por quienes trabajan en condiciones duras. Que nuestro esfuerzo diario sea digno y esté lleno de Dios. Amén.
+San José, tú trabajaste con tus manos y Jesús creció a tu lado. Ruega por todos los que buscan empleo y por quienes trabajan en condiciones duras. Que nuestro esfuerzo diario sea digno y esté lleno de Dios. Amén.
 
 ## 05-02 · Comer del propio trabajo
 - Tema: El trabajo y la dignidad humana
@@ -600,7 +600,7 @@ Señor, bendice el trabajo de mis manos y la mesa de mi casa. Ayúdame a poner c
 - Relacionadas: Mc 2,27; Dt 5,12-15
 
 ### Contexto
-Es el cuarto de los Diez Mandamientos, dado a Moisés en el Sinaí. Ordena santificar el sábado: seis días se trabaja, pero el séptimo es para el Señor, y nadie debe trabajar ese día: ni el hijo, ni el siervo, ni el extranjero, ni los animales. Se funda en que Dios mismo descansó tras la creación.
+Es el mandamiento del sábado, en las Diez Palabras dadas a Moisés en el Sinaí. Ordena santificar el sábado: seis días se trabaja, pero el séptimo es para el Señor, y nadie debe trabajar ese día: ni el hijo, ni el siervo, ni el extranjero, ni los animales. Se funda en que Dios mismo descansó tras la creación.
 
 ### Reflexión
 El descanso aparece en el corazón de la ley como un mandato, no como un lujo. Es sorprendente que incluya a los siervos y al extranjero: nadie, por su condición, queda sin descanso. Descansar es reconocer que no eres imprescindible, que el mundo no se hunde si paras, y que tu valor no depende de lo que produces. Un día de pausa, pensado para Dios y para los tuyos, es una forma de libertad. Si todo tu tiempo está lleno, quizá no es que tengas mucho que hacer, sino que te cuesta confiar.
@@ -639,7 +639,7 @@ Señor, tú sales a buscar a quienes nadie llama. Dame la certeza de que cuentas
 Lucas relata el nacimiento de Jesús en pocas líneas, en el contexto del censo que obliga a José y a María a viajar a Belén. Todo es sobrio: un parto, unos pañales, un pesebre. A continuación llegan los pastores.
 
 ### Reflexión
-María aparece aquí como madre, con todo lo que eso implica: dar a luz, envolver, acunar. Lucas no embellece nada; hay un pesebre porque no había sitio. En la semana en que se recuerda a María como Madre de la Iglesia, este detalle sugiere que la maternidad de la Iglesia empieza así, con el cuidado sencillo de lo frágil. Una madre no busca titulares: está pendiente de quien la necesita. Mirándola, puedes preguntarte cómo cuidas tú de quienes dependen de ti, en casa, en tu comunidad, en el trabajo: con atención concreta o con prisas. Hoy elige a una persona frágil y dale tu tiempo sin mirar el reloj.
+María aparece aquí como madre, con todo lo que eso implica: dar a luz, envolver, acunar. Lucas no embellece nada; hay un pesebre porque no había sitio. En estos días dedicados a María como Madre de la Iglesia, este detalle sugiere que la maternidad de la Iglesia empieza así, con el cuidado sencillo de lo frágil. Una madre no busca titulares: está pendiente de quien la necesita. Mirándola, puedes preguntarte cómo cuidas tú de quienes dependen de ti, en casa, en tu comunidad, en el trabajo: con atención concreta o con prisas. Hoy elige a una persona frágil y dale tu tiempo sin mirar el reloj.
 
 ### Para meditar
 1. ¿Quién depende de ti hoy, aunque sea de manera pequeña?
@@ -648,7 +648,7 @@ María aparece aquí como madre, con todo lo que eso implica: dar a luz, envolve
 ### Oración
 Dios y Padre, tu Hijo quiso nacer de una madre y ser acunado con manos humanas. Por intercesión de María, enséñame a cuidar con ternura de los frágiles. Que tu Iglesia sepa acoger como una madre y que yo aprenda a dar tiempo y atención a quienes me necesitan. Amén.
 
-## 05-07 · Haced lo que él os diga
+## 05-07 · Hagan lo que él les diga
 - Tema: María, Madre de la Iglesia
 - Cita: Jn 2,1-5
 - Relacionadas: Jn 19,26-27; Gn 41,55
@@ -657,7 +657,7 @@ Dios y Padre, tu Hijo quiso nacer de una madre y ser acunado con manos humanas. 
 Jesús y sus discípulos están invitados a una boda en Caná de Galilea. Se acaba el vino. María se da cuenta y se lo hace saber a Jesús. Tras una respuesta de él que parece distante, ella dice a los sirvientes que hagan lo que él les diga.
 
 ### Reflexión
-María ve la necesidad antes que nadie, y no hace un discurso: se lo cuenta a Jesús. Es el modelo de la oración de intercesión, que expone una situación sin dictar la solución. Y luego se vuelve hacia los demás con la frase que resume su misión: haced lo que él os diga. Toda su maternidad espiritual apunta hacia su Hijo. Si le confías hoy una necesidad, ya sea pequeña, como un vino que falta, o grande, como un hijo que sufre, ella la presentará con delicadeza, y a ti te dirá lo mismo: fíate de él.
+María ve la necesidad antes que nadie, y no hace un discurso: se lo cuenta a Jesús. Es el modelo de la oración de intercesión, que expone una situación sin dictar la solución. Y luego se vuelve hacia los demás con la frase que resume su misión: hagan lo que él les diga. Toda su maternidad espiritual apunta hacia su Hijo. Si le confías hoy una necesidad, ya sea pequeña, como un vino que falta, o grande, como un hijo que sufre, ella la presentará con delicadeza, y a ti te dirá lo mismo: fíate de él.
 
 ### Para meditar
 1. ¿Qué «falta de vino» en tu vida o en tu familia puedes presentar hoy a Jesús por medio de María?
@@ -682,7 +682,7 @@ En los Hechos, María aparece solo una vez, y está rezando con los demás. No d
 2. ¿Qué esperas del Espíritu Santo en esta etapa de tu vida?
 
 ### Oración
-María, madre de la Iglesia, reúnenos en oración como en aquella sala de Jerusalén. Haz que perseveremos unidos y abiertos al Espíritu, aun cuando no sepamos qué viene. Quédate conmigo hoy y todos los días de mi vida. Amén.
+María, madre de la Iglesia, reúnenos en oración como en aquella sala de Jerusalén. Haz que perseveremos unidos y abiertos al Espíritu, aun cuando no sepamos qué viene. Haz de nuestra espera una oración confiada. Amén.
 
 ## 05-09 · Meditaba todo en su corazón
 - Tema: María, Madre de la Iglesia
@@ -711,7 +711,7 @@ María, tú guardabas todo en tu corazón. Enséñame a esperar con paciencia el
 Mientras Jesús habla a la multitud, una mujer del grupo alza la voz y bendice el vientre que lo llevó y los pechos que lo criaron. Jesús le responde que son aún más dichosos los que escuchan la palabra de Dios y la guardan.
 
 ### Reflexión
-A primera vista parece que Jesús corrige a esa mujer y resta importancia a su madre. Pero la tradición de la Iglesia ve aquí el mayor elogio de María: ella es la primera que escuchó la Palabra y la guardó, antes incluso de llevarla en su seno. Su grandeza no está solo en el parentesco, sino en su fe. Y esa dicha se nos ofrece a todos. Tú también puedes ser madre o padre de la Palabra, dejándola crecer en ti. No hace falta ser extraordinario, solo estar dispuesto a escuchar y a poner en práctica.
+A primera vista parece que Jesús corrige a esa mujer y resta importancia a su madre. Pero una lectura tradicional ve aquí un gran elogio de María: ella es la primera que escuchó la Palabra y la guardó, antes incluso de llevarla en su seno. Su grandeza no está solo en el parentesco, sino en su fe. Y esa dicha se nos ofrece a todos. Tú también puedes ser madre o padre de la Palabra, dejándola crecer en ti. No hace falta ser extraordinario, solo estar dispuesto a escuchar y a poner en práctica.
 
 ### Para meditar
 1. ¿Cuánto espacio das a la Palabra de Dios en tu semana?
@@ -880,7 +880,7 @@ Fíjate en las imágenes: raíces y edificio, algo que crece desde abajo y algo 
 2. ¿Por qué tres cosas podrías dar gracias hoy?
 
 ### Oración
-Señor Jesús, que mi vida esté arraigada en ti y construida sobre tu Palabra. Dame un corazón agradecido que reconozca cada día lo que he recibido de ti. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor Jesús, que mi vida esté arraigada en ti y construida sobre tu Palabra. Dame un corazón agradecido que reconozca cada día lo que he recibido de ti. Que mis raíces se hundan en tu amor. Amén.
 
 ## 05-20 · Un viento recio y lenguas de fuego
 - Tema: El Espíritu Santo
@@ -898,9 +898,9 @@ Los discípulos que estaban encerrados por miedo salen a la calle hablando. El E
 2. ¿Qué don del Espíritu necesitas más hoy?
 
 ### Oración
-Ven, Espíritu Santo, y llena mi corazón. Sopla sobre mis miedos, enciende mi fe y hazme hablar y vivir de modo que otros puedan comprender tu amor. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Ven, Espíritu Santo, y llena mi corazón. Sopla sobre mis miedos, enciende mi fe y hazme hablar y vivir de modo que otros puedan comprender tu amor. Haz de mí un testigo valiente de tu amor. Amén.
 
-## 05-21 · La paz os dejo
+## 05-21 · La paz les dejo
 - Tema: El Espíritu Santo
 - Cita: Jn 14,25-27
 - Relacionadas: Flp 4,6-7; Jn 16,33
@@ -916,7 +916,7 @@ Jesús se va y deja dos regalos: el Espíritu y la paz. Dice que su paz no es co
 2. ¿Dónde buscas habitualmente la paz y dónde la encuentras de verdad?
 
 ### Oración
-Espíritu Santo, recuérdame las palabras de Jesús en mis momentos de turbación. Dame tu paz, que no depende de que todo salga bien, y calma mi corazón. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Espíritu Santo, recuérdame las palabras de Jesús en mis momentos de turbación. Dame tu paz, que no depende de que todo salga bien, y calma mi corazón. Que tu paz llegue también a los que me rodean. Amén.
 
 ## 05-22 · Hijos y no esclavos
 - Tema: El Espíritu Santo
@@ -981,7 +981,7 @@ Espíritu de verdad, guíame paso a paso. Dame humildad para aceptar lo que toda
 Ezequiel profetiza a los exiliados, desanimados y dispersos. Dios promete reunirlos y purificarlos. Les dará un corazón nuevo y un espíritu nuevo, quitará de su carne el corazón de piedra y pondrá un corazón de carne, y pondrá su Espíritu dentro de ellos para que sigan sus mandamientos.
 
 ### Reflexión
-Un corazón de piedra es el que ya no se conmueve: ni ante el dolor ajeno ni ante la presencia de Dios. Todos conocemos épocas así, de dureza o indiferencia. El profeta no ordena «ablanda tu corazón»; promete que Dios lo hará: yo os daré. El cambio profundo no es obra de nuestro esfuerzo, sino un regalo. Lo nuestro es consentir. Quizá hoy puedas ponerte en la actitud sencilla de abrir las manos y pedir lo que no te puedes dar: ese corazón capaz de sentir, de perdonar y de amar de nuevo.
+Un corazón de piedra es el que ya no se conmueve: ni ante el dolor ajeno ni ante la presencia de Dios. Todos conocemos épocas así, de dureza o indiferencia. El profeta no ordena «ablanda tu corazón»; promete que Dios lo hará: yo les daré. El cambio profundo no es obra de nuestro esfuerzo, sino un regalo. Lo nuestro es consentir. Quizá hoy puedas ponerte en la actitud sencilla de abrir las manos y pedir lo que no te puedes dar: ese corazón capaz de sentir, de perdonar y de amar de nuevo.
 
 ### Para meditar
 1. ¿En qué zona de tu vida notas el corazón endurecido?
@@ -1042,7 +1042,7 @@ La unidad que Pablo describe no es uniformidad ni ausencia de tensiones. Reconoc
 2. ¿Qué virtud de las tres, humildad, mansedumbre o paciencia, necesitas más?
 
 ### Oración
-Señor, haz de nosotros un solo cuerpo. Dame humildad para ceder, paciencia para soportar y paz para reconciliar, y que mis palabras construyan unidad en tu Iglesia. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor, haz de nosotros un solo cuerpo. Dame humildad para ceder, paciencia para soportar y paz para reconciliar, y que mis palabras construyan unidad en tu Iglesia. Que tu Espíritu nos mantenga unidos. Amén.
 
 ## 05-29 · Muchos miembros, un solo cuerpo
 - Tema: La Iglesia, pueblo de Dios
@@ -1062,23 +1062,23 @@ Un cuerpo en el que todos fueran ojos no podría caminar. Esa obviedad nos desco
 ### Oración
 Cristo, cabeza del cuerpo, gracias por darme un lugar en tu Iglesia. Que sepa valorar a los distintos miembros y entregar con alegría lo que me toca, sin envidia ni desprecio. Amén.
 
-## 05-30 · Sobre esta roca
+## 05-30 · Donde dos o tres se reúnen
 - Tema: La Iglesia, pueblo de Dios
-- Cita: Mt 16,17-19
-- Relacionadas: Jn 1,42; Lc 22,31-32
+- Cita: Mt 18,19-20
+- Relacionadas: Hch 1,14; Sal 133,1
 
 ### Contexto
-En Cesarea de Filipo, Jesús pregunta a sus discípulos quién dicen que es, y Pedro confiesa que es el Mesías, el Hijo de Dios vivo. Jesús lo declara bienaventurado, porque eso se lo ha revelado el Padre, y le dice que sobre esa piedra edificará su Iglesia, que las puertas del abismo no la vencerán y que le dará las llaves del reino.
+Estas palabras de Jesús pertenecen al discurso sobre la vida de la comunidad, en el evangelio de Mateo. Tras hablar de la corrección fraterna, promete que si dos se ponen de acuerdo para pedir algo al Padre, él lo concederá, y que donde dos o tres se reúnen en su nombre, allí está él en medio de ellos.
 
 ### Reflexión
-Pedro es débil y lo sabremos pronto: unos versículos después Jesús le llamará estorbo, y más tarde lo negará. Y sin embargo es sobre él que Jesús edifica. La Iglesia no se funda en la perfección de sus miembros, sino en la fe confesada y en la promesa de Cristo. Eso consuela cuando ves sus fallos, y los verás. Jesús dice «mi Iglesia»: es suya, no nuestra. Y promete que no será vencida. Esta certeza no excusa nuestros pecados, pero nos permite amar a la Iglesia con realismo y sin desesperar.
+Jesús no habla aquí de grandes multitudes ni de estructuras, sino de dos o tres. La Iglesia es primero eso: personas reunidas en su nombre, y él en medio. Esto cambia el valor de lo pequeño: un grupo de oración, una familia que reza junta, dos amigos que se ponen de acuerdo para pedir por alguien. Tampoco promete que todo se conceda como lo imaginamos, sino que el Padre escucha a quienes piden unidos en el nombre de Jesús. Quizá hoy te toque dejar de rezar a solas y buscar a alguien con quien compartir una necesidad. Y cuando veas los fallos de la Iglesia, recuerda que Cristo prometió estar donde ella se reúne.
 
 ### Para meditar
-1. ¿Cómo respondes tú hoy a la pregunta de Jesús: «¿quién dices que soy yo?»?
+1. ¿Con quién podrías ponerte de acuerdo para rezar por una necesidad concreta?
 2. ¿Cómo amas a la Iglesia cuando ves en ella fallos humanos?
 
 ### Oración
-Señor Jesús, tú edificas tu Iglesia sobre la fe de hombres frágiles. Haz que la ame con realismo y fidelidad, y que mi confesión de que eres el Hijo de Dios sea sincera. Amén.
+Señor Jesús, tú prometes estar donde dos o tres se reúnen en tu nombre. Haz que ame a tu Iglesia con realismo y fidelidad, y que busque a otros para rezar y escucharte juntos. Que nuestra unión sea lugar de tu presencia. Amén.
 
 ## 05-31 · La Visitación
 - Tema: La Iglesia, pueblo de Dios
@@ -1089,7 +1089,7 @@ Señor Jesús, tú edificas tu Iglesia sobre la fe de hombres frágiles. Haz que
 Tras la Anunciación, María se pone en camino con prontitud hacia la región montañosa de Judea, a casa de su pariente Isabel, que también espera un hijo. Cuando María la saluda, el niño salta en el seno de Isabel, que queda llena del Espíritu Santo y exclama que es bendita entre las mujeres y que no sabe cómo merece su visita.
 
 ### Reflexión
-María acaba de recibir la noticia más grande de la historia y su primera reacción es ir a servir a una prima mayor que la necesita. Va deprisa, no por ansiedad, sino por la urgencia del amor. Cuando llega, su sola presencia llena de alegría y de Espíritu. Llevar a Cristo dentro hace que los encuentros se vuelvan visitas de Dios. Quizá hoy alguien espera tu visita, tu llamada, tu compañía. No hace falta que sea larga; basta que vayas con el corazón lleno de Cristo, como ella.
+María acaba de recibir la noticia más grande de la historia y su primera reacción es ir a servir a una pariente mayor que la necesita. Va deprisa, no por ansiedad, sino por la urgencia del amor. Cuando llega, su sola presencia llena de alegría y de Espíritu. Llevar a Cristo dentro hace que los encuentros se vuelvan visitas de Dios. Quizá hoy alguien espera tu visita, tu llamada, tu compañía. No hace falta que sea larga; basta que vayas con el corazón lleno de Cristo, como ella.
 
 ### Para meditar
 1. ¿A quién podrías visitar o llamar hoy para acompañarle?
@@ -1143,7 +1143,7 @@ Señor, gracias porque en ti ya no soy extranjero. Haz de mí una piedra viva, f
 Es parte del discurso del pan de vida en Cafarnaún, tras la multiplicación de los panes. Jesús se declara el pan de vida y recuerda que los padres comieron el maná en el desierto y murieron. Él es el pan vivo bajado del cielo: quien lo coma vivirá para siempre, y ese pan es su carne, entregada para la vida del mundo.
 
 ### Reflexión
-Jesús parte de una necesidad humana básica, el hambre, y se ofrece como respuesta. No es una idea ni un consejo: es pan para comer. El maná alimentaba el cuerpo por un día; él promete una vida que no termina. Para los oyentes fue un escándalo, y no pocos se marcharon. Hoy también hay quien lo encuentra difícil. Pero la Iglesia ha entendido siempre que esto no es un símbolo: es la entrega real de Cristo. Cuando comulgues, no lo hagas por costumbre. Acércate con hambre, la de quien sabe que no puede vivir solo de lo que tiene.
+Jesús parte de una necesidad humana básica, el hambre, y se ofrece como respuesta. No es una idea ni un consejo: es pan para comer. El maná alimentaba el cuerpo por un día; él promete una vida que no termina. Para los oyentes fue un escándalo, y no pocos se marcharon. Hoy también hay quien lo encuentra difícil. Pero la fe de la Iglesia enseña que esto no es solo un símbolo: es la entrega real de Cristo. Cuando comulgues, no lo hagas por costumbre. Acércate con hambre, la de quien sabe que no puede vivir solo de lo que tiene.
 
 ### Para meditar
 1. ¿Con qué hambre te acercas a la Eucaristía?
@@ -1179,10 +1179,10 @@ Jesús, pan del cielo, tú sacias el hambre que ninguna otra cosa llena. Danos s
 Es la última cena de Jesús con sus discípulos, la noche antes de su pasión. Toma pan, da gracias, lo parte y lo da diciendo que es su cuerpo entregado por ellos, y les pide hacerlo en memoria suya. Del mismo modo, después de cenar, toma el cáliz y habla de la nueva alianza en su sangre derramada por ellos.
 
 ### Reflexión
-Jesús sabe que le queda poco tiempo y elige quedarse de un modo concreto: en un pan y una copa. No deja un libro ni una institución abstracta, sino un gesto que se pueda repetir. «En memoria mía» no es recordar como se recuerda a un ausente, sino hacer presente. Cada misa es ese mismo gesto. Y la expresión «entregado por vosotros» incluye el «por ti». Cuando asistas hoy o la próxima vez a la Eucaristía, intenta escuchar esas palabras como dirigidas a ti, personalmente, como quien recibe un regalo de despedida que no es despedida.
+Jesús sabe que le queda poco tiempo y elige quedarse de un modo concreto: en un pan y una copa. No deja un libro ni una institución abstracta, sino un gesto que se pueda repetir. «En memoria mía» no es recordar como se recuerda a un ausente, sino hacer presente. Cada misa es ese mismo gesto. Y la expresión «entregado por ustedes» incluye el «por ti». Cuando asistas hoy o la próxima vez a la Eucaristía, intenta escuchar esas palabras como dirigidas a ti, personalmente, como quien recibe un regalo de despedida que no es despedida.
 
 ### Para meditar
-1. ¿Qué cambia cuando escuchas «entregado por vosotros» como dirigido a ti?
+1. ¿Qué cambia cuando escuchas «entregado por ustedes» como dirigido a ti?
 2. ¿Qué puedes hacer para preparar mejor tu próxima participación en la misa?
 
 ### Oración
@@ -1276,7 +1276,7 @@ Es una de las pocas veces que Jesús habla de su propio corazón: manso y humild
 2. ¿Qué carga estás llevando que no te toca llevar solo?
 
 ### Oración
-Jesús, manso y humilde de corazón, vengo a ti cansado. Alíviame con tu presencia, enséñame tu mansedumbre y hazme llevar con paz la carga que me corresponde. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Jesús, manso y humilde de corazón, vengo a ti cansado. Alíviame con tu presencia, enséñame tu mansedumbre y hazme llevar con paz la carga que me corresponde. Que descanse en ti y aprenda de tu corazón. Amén.
 
 ## 06-11 · Del costado, sangre y agua
 - Tema: El Sagrado Corazón: el amor de Dios
@@ -1287,7 +1287,7 @@ Jesús, manso y humilde de corazón, vengo a ti cansado. Alíviame con tu presen
 Los soldados van a quebrar las piernas de los crucificados para acelerar su muerte, pero al llegar a Jesús ven que ya ha muerto y no se las quiebran. Uno de ellos le atraviesa el costado con una lanza y al instante sale sangre y agua. El evangelista afirma que lo ha visto y que su testimonio es verdadero.
 
 ### Reflexión
-Juan insiste en que fue testigo ocupado en un detalle que podría parecer macabro. ¿Por qué? Porque ve en él un signo: de ese costado abierto fluye vida. La Iglesia ha visto allí el nacimiento de los sacramentos, y la devoción al Corazón de Jesús contempla ese costado como la puerta abierta del amor. Un corazón traspasado no es un corazón cerrado. Dios no se protege de nosotros: se deja herir y sigue dando. Es una imagen para quien teme mostrar su vulnerabilidad: Cristo lo hizo primero, y de su herida salió vida.
+Juan insiste en que fue testigo de un detalle que podría parecer macabro. ¿Por qué? Porque ve en él un signo: de ese costado abierto fluye vida. La Iglesia ha visto allí el nacimiento de los sacramentos, y la devoción al Corazón de Jesús contempla ese costado como la puerta abierta del amor. Un corazón traspasado no es un corazón cerrado. Dios no se protege de nosotros: se deja herir y sigue dando. Es una imagen para quien teme mostrar su vulnerabilidad: Cristo lo hizo primero, y de su herida salió vida.
 
 ### Para meditar
 1. ¿Qué te cuesta mostrar de ti por miedo a ser herido?
@@ -1323,14 +1323,14 @@ Padre, tú me enseñaste a andar y me tomaste en brazos aunque no lo reconociera
 La primera carta de Juan invita a los creyentes a amarse unos a otros, porque el amor viene de Dios. Quien ama ha nacido de Dios y lo conoce; quien no ama no ha conocido a Dios, porque Dios es amor. Su amor se ha manifestado enviando a su Hijo único, para que vivamos por él. No es que nosotros hayamos amado primero, sino que él nos amó.
 
 ### Reflexión
-La afirmación «Dios es amor» es la más breve y más honda de toda la Escritura. Y Juan la concreta: el amor no es que nosotros amáramos a Dios, sino que él nos amó primero y envió a su Hijo. La iniciativa es suya. Esto cambia la pregunta de nuestra vida espiritual: no tanto «¿cuánto amo yo a Dios?», sino «¿me dejo amar?». Y solo desde ahí podemos amar a los demás de verdad. El Sagrado Corazón de Jesús es ese amor hecho carne. Hoy contempla algo concreto en que lo hayas experimentado, y agradécelo.
+La afirmación «Dios es amor» es una de las más breves y más hondas de toda la Escritura. Y Juan la concreta: el amor no es que nosotros amáramos a Dios, sino que él nos amó primero y envió a su Hijo. La iniciativa es suya. Esto cambia la pregunta de nuestra vida espiritual: no tanto «¿cuánto amo yo a Dios?», sino «¿me dejo amar?». Y solo desde ahí podemos amar a los demás de verdad. El Sagrado Corazón de Jesús es ese amor hecho carne. Hoy contempla algo concreto en que lo hayas experimentado, y agradécelo.
 
 ### Para meditar
 1. ¿Cuándo has experimentado con claridad que Dios te amaba primero?
 2. ¿Cómo puedes transmitir hoy a alguien ese amor que recibes?
 
 ### Oración
-Dios, tú eres amor. Gracias por amarme primero. Que me deje amar por ti y que aprenda a amar a los demás con tu misma generosidad. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Dios, tú eres amor. Gracias por amarme primero. Que me deje amar por ti y que aprenda a amar a los demás con tu misma generosidad. Haz que mi vida sea un reflejo de tu amor. Amén.
 
 ## 06-14 · Anchura, longitud, altura y profundidad
 - Tema: El Sagrado Corazón: el amor de Dios
@@ -1350,7 +1350,7 @@ Pablo pide algo paradójico: conocer lo que supera todo conocimiento. No es acum
 ### Oración
 Padre, fortalece mi hombre interior y haz que Cristo habite en mi corazón. Dame comprender con todos los santos la inmensidad de su amor, y llena mi vida de tu plenitud. Amén.
 
-## 06-15 · Te llevo tatuada en las palmas
+## 06-15 · Grabada en las palmas de sus manos
 - Tema: El Sagrado Corazón: el amor de Dios
 - Cita: Is 49,14-16
 - Relacionadas: Is 43,4; Sal 139,1-4
@@ -1384,7 +1384,7 @@ Una sola frase, y es una de las más hermosas de la Biblia: te he amado con amor
 2. ¿Qué cambia en tu día si crees que ese amor es eterno?
 
 ### Oración
-Dios mío, gracias por amarme con amor eterno. Que esta verdad calme mis miedos y mis culpas, y que a partir de ella viva con libertad y confianza. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Dios mío, gracias por amarme con amor eterno. Que esta verdad calme mis miedos y mis culpas, y que a partir de ella viva con libertad y confianza. Que tu amor eterno sea mi descanso. Amén.
 
 ## 06-17 · Lámpara para mis pasos
 - Tema: La Palabra de Dios
@@ -1422,7 +1422,7 @@ Estas líneas pueden asustar: una Palabra que ve todo lo que escondemos. Pero co
 ### Oración
 Señor, tu Palabra es viva y eficaz. Muéstrame con verdad lo que hay en mi corazón y sana lo que no sé ver. Que no me defienda de ti, sino que me deje transformar. Amén.
 
-## 06-19 · No solo de pan
+## 06-19 · Toda palabra que sale de su boca
 - Tema: La Palabra de Dios
 - Cita: Dt 8,3
 - Relacionadas: Mt 4,4; Am 8,11
@@ -1438,7 +1438,7 @@ Jesús citará esta frase en el desierto para responder al tentador. Es una afir
 2. ¿Qué lugar ocupa la Palabra en tu alimentación diaria?
 
 ### Oración
-Señor, alimenta mi alma con tu Palabra. Enséñame a reconocer mi hambre más profunda y a buscar en ti lo que ninguna otra cosa puede darme. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor, alimenta mi alma con tu Palabra. Enséñame a reconocer mi hambre más profunda y a buscar en ti lo que ninguna otra cosa puede darme. Sacia mi hambre con lo que de verdad me da vida. Amén.
 
 ## 06-20 · La semilla en buena tierra
 - Tema: La Palabra de Dios
@@ -1474,7 +1474,7 @@ Hay una gran confianza en esta imagen: la palabra de Dios siempre hace algo. Pue
 2. ¿Qué siembra paciente, hacia alguien, necesitas seguir cuidando?
 
 ### Oración
-Señor, tu Palabra no vuelve vacía. Dame paciencia para esperar su fruto en mí y en los demás, y fe para sembrar sin ver resultados inmediatos. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor, tu Palabra no vuelve vacía. Dame paciencia para esperar su fruto en mí y en los demás, y fe para sembrar sin ver resultados inmediatos. Que tu Palabra dé fruto en mi vida. Amén.
 
 ## 06-22 · Toda la Escritura
 - Tema: La Palabra de Dios
@@ -1575,7 +1575,7 @@ Señor, tú cambias los corazones y para ello cuentas con personas sencillas. Da
 Pablo cuenta a los corintios que le fue dado un aguijón en la carne, un mensajero de Satanás que lo abofetea para que no se engría. Tres veces pidió al Señor que se lo quitara, y la respuesta fue que su gracia le basta, pues su poder se manifiesta en la debilidad. Por eso Pablo se gloría en sus flaquezas.
 
 ### Reflexión
-Pablo no sabemos qué era ese aguijón, y quizá es mejor así, porque cada uno puede ponerle nombre a lo suyo: una enfermedad, un carácter, una limitación. Pidió ser liberado y la respuesta no fue el alivio, sino una promesa. Dios no siempre quita el obstáculo; a veces da fuerza para vivir con él. Y descubre algo paradójico: cuando soy débil, entonces soy fuerte, porque deja de apoyarse en sí mismo. Esto no justifica pasividad ante el mal evitable, pero consuela en lo inevitable. ¿Cuál es tu aguijón y qué te dice el Señor desde ahí?
+De Pablo no sabemos qué era ese aguijón, y quizá es mejor así, porque cada uno puede ponerle nombre a lo suyo: una enfermedad, un carácter, una limitación. Pidió ser liberado y la respuesta no fue el alivio, sino una promesa. Dios no siempre quita el obstáculo; a veces da fuerza para vivir con él. Y descubre algo paradójico: cuando soy débil, entonces soy fuerte, porque deja de apoyarse en sí mismo. Esto no justifica pasividad ante el mal evitable, pero consuela en lo inevitable. ¿Cuál es tu aguijón y qué te dice el Señor desde ahí?
 
 ### Para meditar
 1. ¿Cuál es tu «aguijón» y cómo has reaccionado ante él?
@@ -1611,7 +1611,7 @@ Señor, gracias por quienes me anunciaron tu nombre. Haz que mis pies se pongan 
 Pablo escribe a Timoteo desde su última prisión, sabiendo que su muerte está cerca. Se ve ya como una libación que se derrama; ha combatido el buen combate, ha concluido su carrera y ha guardado la fe. Espera la corona de justicia que el Señor, justo juez, le dará, y también a todos los que aguardan con amor su venida.
 
 ### Reflexión
-Hoy recordamos a las dos columnas de la Iglesia, Pedro y Pablo, tan distintos: el pescador de Galilea y el estudioso perseguidor; ambos acabaron entregando la vida en Roma. Aquí Pablo mira su vida al final y la ve con serenidad: no sin errores, pero con un balance de fidelidad. «He guardado la fe» no es presunción, es gratitud. Qué hermoso sería poder decir algo parecido al final de la propia carrera. No hace falta una vida brillante, sino fiel. Hoy puedes pedir la gracia de la perseverancia, para seguir corriendo con alegría hasta la meta.
+Hoy recordamos a las dos columnas de la Iglesia, Pedro y Pablo, tan distintos: el pescador de Galilea y el estudioso perseguidor; según la tradición, ambos acabaron entregando la vida en Roma. Aquí Pablo mira su vida al final y la ve con serenidad: no sin errores, pero con un balance de fidelidad. «He guardado la fe» no es presunción, es gratitud. Qué hermoso sería poder decir algo parecido al final de la propia carrera. No hace falta una vida brillante, sino fiel. Hoy puedes pedir la gracia de la perseverancia, para seguir corriendo con alegría hasta la meta.
 
 ### Para meditar
 1. Si miraras tu vida desde el final, ¿qué te gustaría haber guardado?
@@ -1636,4 +1636,4 @@ El orden del relato es instructivo: primero el encuentro con la santidad de Dios
 2. ¿Qué experiencia de perdón te ha hecho más disponible para servir?
 
 ### Oración
-Señor, purifica mis labios y mi corazón, y envíame adonde tú quieras. Con mis miedos y mi pobreza, pero confiando en tu gracia, te digo hoy: aquí estoy. Quédate conmigo hoy y todos los días de mi vida. Amén.
+Señor, purifica mis labios y mi corazón, y envíame adonde tú quieras. Con mis miedos y mi pobreza, pero confiando en tu gracia, te digo hoy: aquí estoy. Úsame para llevar tu consuelo a los demás. Amén.

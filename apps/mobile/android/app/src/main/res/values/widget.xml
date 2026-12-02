@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="luxWidgetBg">#F20B0B12</color>
+    <color name="luxWidgetLine">#33E2B866</color>
+    <color name="luxWidgetGold">#E2B866</color>
+    <color name="luxWidgetText">#F3EEE4</color>
+    <color name="luxWidgetMuted">#A8A2B4</color>
+    <string name="widget_verse_label">Versículo del día</string>
+    <string name="widget_verse_description">Un versículo de la Biblia cada día, sin conexión.</string>
+    <string name="widget_verse_fallback_text">Yo soy la luz del mundo; el que me sigue no caminará en tinieblas, sino que tendrá la luz de la vida.</string>
+    <string name="widget_verse_fallback_ref">Juan 8,12</string>
+</resources>

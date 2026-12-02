@@ -79,7 +79,7 @@ export function buildHoursPack(s: HoursSources, version: string = HOURS_VERSION)
         name: 'Lux: estructura de la Liturgia de las Horas con textos de dominio público',
         license: 'Distribución del salterio y tablas: datos de hecho (no protegidos). Himnos y colectas latinos: dominio público. Traducciones, invocaciones y rótulos: Composición de Lux, CC BY-SA 4.0. No contiene el texto oficial de la Liturgia de las Horas.',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        provenanceUrl: 'https://github.com/YeisenK/Libre_Biblia/blob/main/docs/HORAS.md',
+        provenanceUrl: 'https://github.com/YeisenK/Lux_App/blob/main/docs/HORAS.md',
         retrievedAt: `${version.replace(/\./g, '-')}T00:00:00.000Z`,
         notes: 'Ver docs/HORAS.md y docs/SOURCES_AND_LICENSES.md.',
       },

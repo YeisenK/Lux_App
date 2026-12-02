@@ -14,6 +14,7 @@ export const BUNDLED = [
   { id: 'bible.BLL', group: 'bible' },
   { id: 'bible.SCIO', group: 'bible' },
   { id: 'bible.VULG', group: 'bible' },
+  { id: 'daily.ciclo-tematico', group: 'daily' },
   { id: 'audio.oraciones.fraile', group: 'voice' },
 ];
 

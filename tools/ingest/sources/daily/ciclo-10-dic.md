@@ -27,7 +27,7 @@ Señor, me hiciste a tu imagen y me confiaste tu obra. Enséñame a ejercer ese 
 Jesús habla a sus discípulos sobre quién es el más grande en el Reino y pone en medio a un niño. En este versículo advierte contra despreciar a los pequeños. Después cuenta la parábola de la oveja perdida, que expresa la misma preocupación del Padre por cada uno.
 
 ### Reflexión
-Jesús no describe a los ángeles con detalle; solo dice algo sorprendente: los pequeños tienen quien vela por ellos y ese cuidado está unido directamente al Padre. La tradición de la Iglesia ha visto en esto la presencia de un ángel que acompaña a cada persona. Más que curiosidad sobre cómo son, te interesa lo que implica: nadie es insignificante, ni tú ni la persona que a menudo pasa inadvertida a tu lado. Si el cielo se ocupa de los pequeños, tu manera de tratarlos queda también bajo esa mirada. Hoy puedes agradecer una compañía que no ves y tratar con más respeto a quien nadie atiende.
+Jesús no describe a los ángeles con detalle; solo dice algo sorprendente: los pequeños tienen quien vela por ellos y ese cuidado está unido directamente al Padre. La tradición de la Iglesia ha visto en esto la presencia de un ángel que acompaña a cada persona. Más que curiosidad sobre cómo son, te interesa lo que implica: nadie es insignificante, ni tú ni la persona que a menudo pasa inadvertida a tu lado. Si el cielo se ocupa de los pequeños, tu manera de tratarlos queda también bajo esa mirada. Agradece hoy una compañía que no ves y trata con más respeto a quien nadie atiende.
 
 ### Para meditar
 1. ¿A quién consideras «pequeño» o poco importante en tu entorno?
@@ -37,16 +37,16 @@ Jesús no describe a los ángeles con detalle; solo dice algo sorprendente: los 
 ### Oración
 Dios Padre, te doy gracias por los ángeles que envías a cuidar de tus hijos. Haz que confíe en tu compañía silenciosa y que no desprecie a nadie, sobre todo a los más pequeños. Guíame hoy por el camino que tú quieres. Amén.
 
-## 10-03 · Mirad las aves del cielo
+## 10-03 · Miren las aves del cielo
 - Tema: La creación y su cuidado
 - Cita: Mt 6,26-29
 - Relacionadas: Sal 147,8-9; Lc 12,24
 
 ### Contexto
-Estamos en el Sermón de la Montaña, en medio de las palabras de Jesús sobre el afán por la comida y el vestido. Él habla a la multitud y a sus discípulos. Acaba de decir que nadie puede servir a dos señores, y de ahí saca la invitación a no vivir agobiados.
+Estamos en el Sermón del Monte, en medio de las palabras de Jesús sobre el afán por la comida y el vestido. Él habla a la multitud y a sus discípulos. Acaba de decir que nadie puede servir a dos señores, y de ahí saca la invitación a no vivir agobiados.
 
 ### Reflexión
-Jesús te manda mirar algo muy sencillo: pájaros que no almacenan y flores que no se preocupan de su ropa. No elogia la pereza, sino que señala una verdad: la creación entera es sostenida por un Padre atento. Observar la naturaleza con calma puede curar un poco la ansiedad, porque recuerda que no todo depende de ti. Además, si Dios cuida a las aves y viste la hierba, ¿cómo no va a cuidar de quien lleva su imagen? Hoy puedes detenerte un momento ante una planta o un ave y dejar que te enseñe a confiar y a respetar lo que Dios sostiene.
+Jesús te manda mirar algo muy sencillo: pájaros que no almacenan y flores que no se preocupan de su ropa. No elogia la pereza, sino que señala una verdad: la creación entera es sostenida por un Padre atento. Observar la naturaleza con calma puede curar un poco la ansiedad, porque recuerda que no todo depende de ti. Además, si Dios cuida a las aves y viste la hierba, ¿cómo no va a cuidar de quien lleva su imagen? Detente hoy un momento ante una planta o un ave y deja que te enseñe a confiar y a respetar lo que Dios sostiene.
 
 ### Para meditar
 1. ¿Qué preocupación de hoy podrías poner en manos del Padre?
@@ -81,7 +81,7 @@ Señor Jesús, manso y humilde de corazón, a ti vengo con mi cansancio. Enséñ
 - Relacionadas: Gn 1,31; Rm 8,19-22
 
 ### Contexto
-Después del diluvio, Dios habla a Noé y a sus hijos al salir del arca. Es la primera alianza que menciona expresamente la Biblia. El pasaje incluye a los animales como destinatarios del pacto, junto con las personas.
+Después del diluvio, Dios habla a Noé y a sus hijos al salir del arca. Es la alianza de Dios con Noé, que se extiende a todo lo que vive. El pasaje incluye a los animales como destinatarios del pacto, junto con las personas.
 
 ### Reflexión
 Es fácil pensar que la creación es un fondo sobre el que transcurre la historia humana. Este texto lo desmiente. Cuando Dios establece su alianza tras el diluvio, la dirige a Noé y a su descendencia, pero también a todo ser viviente que salió del arca: aves, ganado, fieras. Si Dios los incluye en su promesa, no son meros recursos a tu disposición. Cuidar la tierra, no malgastar, respetar a los animales no es un añadido de moda a la fe, sino compartir el cuidado de quien es fiel a todo lo que vive. Elige hoy un gesto concreto, aunque sea pequeño, para hacerlo.
@@ -102,7 +102,7 @@ Señor, tú estableciste tu alianza no solo con las personas sino con todo lo qu
 Pablo, en la carta a los Romanos, ha hablado de la vida en el Espíritu y de ser hijos de Dios. Aquí amplía la mirada: no solo los creyentes, también el mundo creado participa de la espera. Tras este texto vendrá la afirmación de que el Espíritu intercede por nosotros.
 
 ### Reflexión
-Pablo da a la creación una voz: gime como una mujer de parto, aguarda ser liberada de la fragilidad. Eso significa que el destino del mundo no es indiferente a la fe; está ligado al de los hijos de Dios. Tu esperanza no se reduce a ti: abarca los bosques, los ríos, los animales y la tierra que habitas. Y si todo eso espera la redención, el modo en que lo tratas ahora tiene relación con la promesa. No puedes arreglarlo todo, pero sí vivir como quien anticipa ese día, con respeto, sobriedad y gratitud. Hoy puedes elegir un gesto que cuide en lugar de dañar.
+Pablo da a la creación una voz: gime como una mujer de parto, aguarda ser liberada de la fragilidad. Eso significa que el destino del mundo no es indiferente a la fe; está ligado al de los hijos de Dios. Tu esperanza no se reduce a ti: abarca los bosques, los ríos, los animales y la tierra que habitas. Y si todo eso espera la redención, el modo en que lo tratas ahora tiene relación con la promesa. No puedes arreglarlo todo, pero sí vivir como quien anticipa ese día, con respeto, sobriedad y gratitud. Busca hoy un gesto que cuide en lugar de dañar.
 
 ### Para meditar
 1. ¿Qué te dice que la creación «espere» junto contigo?
@@ -121,7 +121,7 @@ Dios de toda la creación, tú prometes un mundo nuevo y liberado. Ayúdame a es
 En Belén, los pastores han recibido el anuncio del ángel y van a ver al niño. Lucas cuenta lo que encuentran y cómo reaccionan los presentes. El versículo final se fija en María, que no habla pero guarda todo en su corazón.
 
 ### Reflexión
-El Rosario no es una repetición mecánica sino una manera de quedarte al lado de María mientras ella guarda lo que ha vivido. Lucas dice que los pastores cuentan lo visto y que todos se admiran; María, en cambio, conserva y medita. Es una actitud que puedes aprender: no apresurarte a explicarlo todo, sino dejar que los misterios de Jesús se asienten dentro. Las avemarías son el fondo suave sobre el que la mente y el corazón contemplan escenas del Evangelio. Hoy puedes intentar rezar un misterio despacio, fijándote en una sola imagen y pidiendo a María que te enseñe a mirarla como ella.
+El Rosario no es una repetición mecánica sino una manera de quedarte al lado de María mientras ella guarda lo que ha vivido. Lucas dice que los pastores cuentan lo visto y que todos se admiran; María, en cambio, conserva y medita. Es una actitud que puedes aprender: no apresurarte a explicarlo todo, sino dejar que los misterios de Jesús se asienten dentro. Las avemarías son el fondo suave sobre el que la mente y el corazón contemplan escenas del Evangelio. Intenta rezar hoy un misterio despacio, fijándote en una sola imagen y pidiendo a María que te enseñe a mirarla como ella.
 
 ### Para meditar
 1. ¿Qué escena de la vida de Jesús te resulta más cercana hoy?
@@ -137,7 +137,7 @@ Santa María, tú guardabas en tu corazón todo lo que Jesús vivía. Enséñame
 - Relacionadas: Lc 2,46-47; Mt 28,20
 
 ### Contexto
-Lucas cuenta el único episodio de la infancia de Jesús posterior al nacimiento. Cada año la familia subía a Jerusalén por la Pascua. Aquí describe la ida, el regreso y el momento en que descubren que el niño no está con ellos.
+Lucas cuenta el único episodio de la infancia de Jesús entre su presentación en el templo y su vida pública. Cada año la familia subía a Jerusalén por la Pascua. Aquí describe la ida, el regreso y el momento en que descubren que el niño no está con ellos.
 
 ### Reflexión
 Es uno de los misterios gozosos, aunque lo que ocurre es un susto. José y María caminan un día entero suponiendo que Jesús va con el grupo. No hay un descuido grave: era normal que los niños fueran con parientes y conocidos. Solo cuando buscan y no lo encuentran, vuelven. La escena enseña algo sobre la vida de fe: a veces uno supone que Jesús sigue en su compañía, por costumbre, y descubre que se ha quedado atrás. Entonces hay que volver al lugar donde se le ve con claridad. Pregúntate hoy en qué momento diste por supuesta su presencia y dejaste de buscarlo, y regresa allí con humildad.
@@ -149,7 +149,7 @@ Es uno de los misterios gozosos, aunque lo que ocurre es un susto. José y Marí
 ### Oración
 Jesús, a veces camino contigo por costumbre y no me doy cuenta de que me he quedado sin tu cercanía. Dame la inquietud sana de buscarte. Enséñame a volver al lugar de tu Palabra y de la oración, y a encontrarte de nuevo con alegría. Amén.
 
-## 10-09 · Haced lo que él os diga
+## 10-09 · Hagan lo que él les diga
 - Tema: El Rosario: contemplar con María
 - Cita: Jn 2,3-5
 - Relacionadas: Jn 2,1-2; Sal 34,8
@@ -177,7 +177,7 @@ Santa María, tú viste la necesidad y la pusiste ante tu Hijo. Enséñame a con
 Después de la última cena, Jesús va con sus discípulos al huerto de Getsemaní. Deja a la mayoría y lleva consigo a Pedro, Santiago y Juan. Poco después llegará Judas con los que vienen a arrestarlo.
 
 ### Reflexión
-Jesús, que ha sanado y enseñado con tanta firmeza, aquí confiesa estar triste hasta la muerte y pide compañía. No oculta su angustia: la pone delante del Padre con una petición honesta, que pase el cáliz. Y a la vez se abandona: que no se haga su voluntad sino la del Padre. Rezar los misterios dolorosos es entrar en esa hora. Te muestra que puedes decirle a Dios lo que te asusta sin dejar de confiar en él. Y te recuerda que Jesús sabe lo que es temer. Hoy puedes llevar a la oración algo que te pesa y quedarte un momento con él, sin prisa.
+Jesús, que ha sanado y enseñado con tanta firmeza, aquí confiesa estar triste hasta la muerte y pide compañía. No oculta su angustia: la pone delante del Padre con una petición honesta, que pase el cáliz. Y a la vez se abandona: que no se haga su voluntad sino la del Padre. Rezar los misterios dolorosos es entrar en esa hora. Te muestra que puedes decirle a Dios lo que te asusta sin dejar de confiar en él. Y te recuerda que Jesús sabe lo que es temer. Lleva hoy a la oración algo que te pesa y quédate un momento con él, sin prisa.
 
 ### Para meditar
 1. ¿Qué miedo o tristeza no te has atrevido a decir a Dios con franqueza?
@@ -205,25 +205,25 @@ María y José llevan a su hijo al templo como hacían todas las familias, con l
 ### Oración
 Dios Padre, María y José te presentaron a Jesús con la sencillez de los pobres. Yo te presento hoy lo que más quiero y lo que más me preocupa. Recíbelo, cuídalo y enséñame a confiar sin aferrarme. Que sepa ofrecerte lo poco que tengo con corazón agradecido. Amén.
 
-## 10-12 · Columna en el templo de mi Dios
+## 10-12 · Nuestra Señora del Pilar
 - Tema: El Rosario: contemplar con María
-- Cita: Ap 3,11-12
-- Relacionadas: 1 Tm 3,15; Lc 1,38
+- Cita: 1 Cr 16,1-2
+- Relacionadas: Lc 1,39-43; 1 Tm 3,15
 
 ### Contexto
-El Apocalipsis empieza con siete cartas a comunidades cristianas de Asia Menor. Esta se dirige a la de Filadelfia, una Iglesia de pocas fuerzas pero fiel. El Señor la anima a conservar lo que tiene y promete una recompensa a quien resista.
+David traslada el arca de la alianza a Jerusalén y la coloca en la tienda que había preparado para ella. El pueblo celebra con sacrificios y David lo bendice en el nombre del Señor.
 
 ### Reflexión
-Hoy se recuerda en España a la Virgen del Pilar. Según una antigua tradición, María animó al apóstol Santiago en Zaragoza cuando su misión parecía no dar fruto. Esa imagen de algo firme se une a la promesa que el Apocalipsis hace a una comunidad pequeña y cansada: quien resista será como una columna en el templo de Dios. No se trata de dureza, sino de estabilidad: ser alguien en quien otros pueden apoyarse. María lo fue para los primeros discípulos. Pregúntate en quién te apoyas cuando todo se mueve y a quién podrías servir tú de apoyo con la firmeza serena de tu fe.
+Hoy se recuerda a la Virgen del Pilar. Según una antigua tradición piadosa, que no está en la Escritura, María animó al apóstol Santiago en Zaragoza cuando su misión parecía no dar fruto. Los cristianos han visto en el arca de la alianza una imagen de María: así como el arca guardaba la presencia de Dios en medio de su pueblo, ella llevó en su seno a Jesús. David no guarda el arca para sí; la pone en el centro y bendice a todos. María tampoco retiene a su Hijo: lo entrega. Pregúntate qué lugar ocupa Dios en el centro de tu vida y a quién puedes llevarle hoy su bendición.
 
 ### Para meditar
-1. ¿En quién o en qué te apoyas cuando todo se tambalea?
-2. ¿A quién puedes servir hoy de apoyo con tu fidelidad tranquila?
+1. ¿Qué ocupa hoy el centro de tu vida?
+2. ¿A quién podrías llevar la presencia de Dios con un gesto sencillo?
 
 ### Oración
-Señor, tú alientas a los pequeños y fieles y les prometes un lugar firme en tu casa. Por intercesión de María, columna de los primeros discípulos, dame constancia cuando flaquee mi ánimo. Haz que mi fe sea apoyo para quienes me rodean. Amén.
+Señor, que quisiste habitar en medio de tu pueblo, gracias por María, arca de la nueva alianza, que nos trajo a tu Hijo. Por su intercesión, dame una fe firme como un pilar y hazme portador de tu bendición para quienes me rodean. Amén.
 
-## 10-13 · ¿Qué hacéis mirando al cielo?
+## 10-13 · ¿Qué hacen mirando al cielo?
 - Tema: El Rosario: contemplar con María
 - Cita: Hch 1,9-11
 - Relacionadas: Lc 24,50-53; Mt 28,20
@@ -232,7 +232,7 @@ Señor, tú alientas a los pequeños y fieles y les prometes un lugar firme en t
 Lucas cuenta aquí la despedida de Jesús, al final de su evangelio y al comienzo de los Hechos. Los discípulos acaban de recibir el encargo de ser testigos. Dos hombres vestidos de blanco les hablan mientras una nube oculta a Jesús.
 
 ### Reflexión
-La Ascensión es uno de los misterios gloriosos del Rosario. Los discípulos se quedan con la mirada fija en el cielo, y los dos hombres de blanco les hacen una pregunta casi práctica: ¿por qué seguís ahí mirando? No los regañan por querer ver; los devuelven a la tierra, porque tienen una misión que empieza en Jerusalén y llega hasta los confines. La esperanza cristiana no es evasión. Cristo ha subido, pero te ha dejado una tarea, y volverá. Contemplar los misterios con María no te aparta del mundo: te vuelve más atento a él. Pregúntate qué estás mirando hoy tan fijamente que te impide ponerte en marcha.
+La Ascensión es uno de los misterios gloriosos del Rosario. Los discípulos se quedan con la mirada fija en el cielo, y los dos hombres de blanco les hacen una pregunta casi práctica: ¿por qué siguen ahí mirando? No los regañan por querer ver; los devuelven a la tierra, porque tienen una misión que empieza en Jerusalén y llega hasta los confines. La esperanza cristiana no es evasión. Cristo ha subido, pero te ha dejado una tarea, y volverá. Contemplar los misterios con María no te aparta del mundo: te vuelve más atento a él. Pregúntate qué estás mirando hoy tan fijamente que te impide ponerte en marcha.
 
 ### Para meditar
 1. ¿Qué te mantiene parado mirando al cielo cuando hay algo que hacer aquí?
@@ -250,7 +250,7 @@ Señor Jesús, subiste al cielo sin dejarnos solos: nos confiaste tu misión y p
 La carta a los Hebreos anima a una comunidad cansada a perseverar. En el capítulo 11 hace un recorrido por los creyentes del Antiguo Testamento. Estos tres versículos abren la galería con una descripción de la fe y una referencia a la creación.
 
 ### Reflexión
-El autor no define la fe con teorías, sino como una seguridad firme respecto a lo que se espera y una convicción sobre lo que no se ve. Es confianza más que evidencia. Y lo ilustra con un ejemplo básico: creemos que el universo fue formado por la palabra de Dios, aunque nadie estuvo allí para verlo. Tu fe no te quita las preguntas, pero te permite caminar apoyado en una promesa. Es lo que hicieron los antiguos y lo que haces tú cuando perdonas, esperas o sirves sin ver resultados. Hoy puedes pensar en qué cosas concretas confías por fe y cómo sostienes esa confianza en la oración.
+El autor no define la fe con teorías, sino como una seguridad firme respecto a lo que se espera y una convicción sobre lo que no se ve. Es confianza más que evidencia. Y lo ilustra con un ejemplo básico: creemos que el universo fue formado por la palabra de Dios, aunque nadie estuvo allí para verlo. Tu fe no te quita las preguntas, pero te permite caminar apoyado en una promesa. Es lo que hicieron los antiguos y lo que haces tú cuando perdonas, esperas o sirves sin ver resultados. Repasa hoy en qué cosas concretas confías por fe y cómo sostienes esa confianza en la oración.
 
 ### Para meditar
 1. ¿En qué situación actual necesitas confiar sin ver?
@@ -288,7 +288,7 @@ Señor, mi corazón te busca y quiere ver tu rostro. No me ocultes tu presencia 
 Jesús baja del monte y encuentra a los discípulos discutiendo ante un padre que trae a su hijo enfermo. El padre le dice a Jesús: «si puedes algo, ayúdanos». Estos versículos son la respuesta de Jesús y la reacción inmediata del hombre.
 
 ### Reflexión
-El padre llega con una fe a medias: ha visto fracasar a los discípulos y duda. Jesús le devuelve la frase: todo es posible para quien cree. Y el hombre, en vez de fingir seguridad, dice algo muy humano: creo, pero ayúdame en lo que me falta. Es una oración que puedes hacer tuya. No necesitas una fe perfecta para acercarte; basta ser honesto. Jesús no reprocha la duda, la acoge y actúa. A veces creemos que nuestra poca fe estorba, pero puede ser el punto donde Dios entra. Hoy puedes decirle sin rodeos lo que te cuesta creer y pedirle que te ayude en eso.
+El padre llega con una fe a medias: ha visto fracasar a los discípulos y duda. Jesús le devuelve la frase: todo es posible para quien cree. Y el hombre, en vez de fingir seguridad, dice algo muy humano: creo, pero ayúdame en lo que me falta. Es una oración que puedes hacer tuya. No necesitas una fe perfecta para acercarte; basta ser honesto. Jesús no reprocha la duda, la acoge y actúa. A veces creemos que nuestra poca fe estorba, pero puede ser el punto donde Dios entra. Dile sin rodeos lo que te cuesta creer y pídele que te ayude en eso.
 
 ### Para meditar
 1. ¿En qué área de tu vida te falta confianza?
@@ -345,7 +345,7 @@ Señor, no soy digno de que entres en mi casa, pero una palabra tuya basta para 
 Pablo reflexiona en la carta a los Romanos sobre su pueblo, Israel, y sobre la acogida del Evangelio. Hace una serie de preguntas encadenadas: invocar, creer, oír, anunciar. Termina diciendo qué es lo que despierta la fe.
 
 ### Reflexión
-Pablo sigue una cadena sencilla: para invocar a Dios hay que creer, para creer hay que haber oído, para oír alguien tiene que anunciar. La fe no se fabrica en soledad: llega por alguien que te habló de Jesús, una madre, un catequista, un amigo. Y se mantiene escuchando su Palabra. Eso significa que tu fe necesita alimento: la Escritura, la liturgia, el testimonio de otros. También significa que tú puedes ser eslabón de esa cadena para alguien. Hoy puedes recordar con gratitud a quienes te hablaron de Dios y preguntarte a quién podrías transmitirle algo de lo que has recibido.
+Pablo sigue una cadena sencilla: para invocar a Dios hay que creer, para creer hay que haber oído, para oír alguien tiene que anunciar. La fe no se fabrica en soledad: llega por alguien que te habló de Jesús, una madre, un catequista, un amigo. Y se mantiene escuchando su Palabra. Eso significa que tu fe necesita alimento: la Escritura, la liturgia, el testimonio de otros. También significa que tú puedes ser eslabón de esa cadena para alguien. Recuerda con gratitud a quienes te hablaron de Dios y pregúntate a quién podrías transmitirle algo de lo que has recibido.
 
 ### Para meditar
 1. ¿Quién te transmitió la fe? ¿Se lo has agradecido?
@@ -374,7 +374,7 @@ La respuesta de Dios a Habacuc no resuelve de inmediato el problema: pide escrib
 ### Oración
 Señor, tú me pides esperar sin cansarme. Dame constancia cuando tarden tus respuestas y no dejes que me llene de amargura. Que viva de mi fidelidad a ti, confiado en que tu promesa se cumplirá a su tiempo. Amén.
 
-## 10-21 · Id y haced discípulos
+## 10-21 · Vayan y hagan discípulos
 - Tema: La misión
 - Cita: Mt 28,18-20
 - Relacionadas: Mc 16,15; Hch 1,8
@@ -383,7 +383,7 @@ Señor, tú me pides esperar sin cansarme. Dame constancia cuando tarden tus res
 Es el final del Evangelio de Mateo. Los once discípulos han ido a un monte de Galilea, como Jesús había indicado. Allí lo ven resucitado; algunos dudan. Estas son sus últimas palabras en este Evangelio.
 
 ### Reflexión
-Jesús comienza por afirmar que tiene toda autoridad, y solo después envía. La misión no se apoya en tus fuerzas sino en su poder. Les manda hacer discípulos de todos los pueblos, bautizar y enseñar. Y termina con la promesa que lo sostiene todo: estará con ellos cada día hasta el fin del mundo. No eres un enviado abandonado. Quizá no te toca viajar lejos; puede que tu misión sea tu familia, tu trabajo o tu barrio. Hoy puedes preguntarte a quién te envía Jesús ahora, con qué palabras y gestos, y recordar que él va contigo en cada paso.
+Jesús comienza por afirmar que tiene toda autoridad, y solo después envía. La misión no se apoya en tus fuerzas sino en su poder. Les manda hacer discípulos de todos los pueblos, bautizar y enseñar. Y termina con la promesa que lo sostiene todo: estará con ellos cada día hasta el fin del mundo. No eres un enviado abandonado. Quizá no te toca viajar lejos; puede que tu misión sea tu familia, tu trabajo o tu barrio. Pregúntate a quién te envía Jesús ahora, con qué palabras y gestos, y recuerda que él va contigo en cada paso.
 
 ### Para meditar
 1. ¿Dónde te está enviando Jesús hoy?
@@ -418,10 +418,10 @@ Señor, tú conoces mis límites y también mi deseo de servirte. Purifícame y 
 - Relacionadas: Mt 9,37-38; Sal 126,5-6
 
 ### Contexto
-Jesús ha decidido subir a Jerusalén. Antes designa a otros setenta y dos discípulos y los envía por delante de dos en dos a los lugares adonde él iba a ir. Estas son las primeras instrucciones que les da.
+Jesús ha decidido subir a Jerusalén. Antes designa a otros setenta discípulos y los envía por delante de dos en dos a los lugares adonde él iba a ir. Estas son las primeras instrucciones que les da.
 
 ### Reflexión
-Jesús no manda a sus discípulos en solitario sino por parejas: la misión se vive en comunión y mutuo apoyo. Les dice que la cosecha es grande y los obreros pocos, y que lo primero es pedir al dueño que envíe más. Es decir, antes de actuar, orar. Pero también los envía, y avisa con franqueza que van como corderos en medio de lobos. No les promete una misión fácil, sino su presencia. Hoy puedes preguntarte con quién compartes tu misión y rezar por quienes anuncian el Evangelio. Y admitir con humildad que eres uno de esos obreros que el dueño de la mies puede enviar.
+Jesús no manda a sus discípulos en solitario sino por parejas: la misión se vive en comunión y mutuo apoyo. Les dice que la cosecha es grande y los obreros pocos, y que lo primero es pedir al dueño que envíe más. Es decir, antes de actuar, orar. Pero también los envía, y avisa con franqueza que van como corderos en medio de lobos. No les promete una misión fácil, sino su presencia. Considera con quién compartes tu misión y reza por quienes anuncian el Evangelio. Y admitir con humildad que eres uno de esos obreros que el dueño de la mies puede enviar.
 
 ### Para meditar
 1. ¿Con quién compartes la tarea de vivir y anunciar el Evangelio?
@@ -440,7 +440,7 @@ Señor de la mies, mira cuánto trabajo hay y qué pocos obreros. Envía a tu Ig
 Pablo escribe a los corintios y defiende su manera de ejercer el apostolado, sin cobrar de ellos. Explica que no se gloría de predicar, porque es una tarea que le ha sido encomendada. Estos versículos expresan con fuerza su convicción personal.
 
 ### Reflexión
-Pablo no habla de la misión como un mérito sino como una necesidad interior: sería desdichado si no anunciara el Evangelio. Si lo hace por propia iniciativa, tendría una recompensa; si es por encargo, es una responsabilidad. En ambos casos, lo vive como un don que no puede callar. Tal vez no sientas esa urgencia de la misma manera, pero puedes pedirla. Quien ha encontrado a Cristo y ha sido sanado por él quiere compartir. Hoy puedes preguntarte qué te impide hablar de lo que Dios hace contigo, y si tu fe es algo que guardas como un tesoro privado o que ofreces con gozo.
+Pablo no habla de la misión como un mérito sino como una necesidad interior: sería desdichado si no anunciara el Evangelio. Si lo hace por propia iniciativa, tendría una recompensa; si es por encargo, es una responsabilidad. En ambos casos, lo vive como un don que no puede callar. Tal vez no sientas esa urgencia de la misma manera, pero puedes pedirla. Quien ha encontrado a Cristo y ha sido sanado por él quiere compartir. Pregúntate qué te impide hablar de lo que Dios hace contigo, y si tu fe es algo que guardas como un tesoro privado o que ofreces con gozo.
 
 ### Para meditar
 1. ¿Sientes alguna vez el deseo de compartir tu fe?
@@ -450,7 +450,7 @@ Pablo no habla de la misión como un mérito sino como una necesidad interior: s
 ### Oración
 Señor, tú has encendido en mí una luz. No permitas que la esconda por miedo o comodidad. Dame el celo de Pablo, la alegría de compartir tu Evangelio y la prudencia para hacerlo con respeto y amor. Amén.
 
-## 10-25 · Seréis mis testigos
+## 10-25 · Serán mis testigos
 - Tema: La misión
 - Cita: Hch 1,8
 - Relacionadas: Lc 24,48-49; Hch 2,4
@@ -478,7 +478,7 @@ Espíritu Santo, tú que fortaleciste a los apóstoles, dame tu fuerza para ser 
 Jonás ya había intentado huir de la misión que Dios le encomendó, y acabó en el vientre de un gran pez. Ahora Dios lo llama por segunda vez. Los versículos cuentan su viaje a Nínive y la reacción inesperada de sus habitantes.
 
 ### Reflexión
-Dios no se rinde: vuelve a llamar a Jonás, y esta vez el profeta obedece. Lo que predica es poco: una advertencia breve, sin discursos elaborados. Y sin embargo la gente de Nínive, una ciudad grande y lejana a Israel, cree en Dios y hace penitencia. A veces piensas que tu testimonio es demasiado pobre para tener efecto, o que ciertas personas jamás cambiarán. Este relato te enseña lo contrario: Dios puede mover corazones con palabras pequeñas. Y también te muestra que, aun después de huir, puedes recibir una segunda oportunidad. Hoy puedes agradecer que Dios vuelva a llamarte y preguntarte qué te pide ahora.
+Dios no se rinde: vuelve a llamar a Jonás, y esta vez el profeta obedece. Lo que predica es poco: una advertencia breve, sin discursos elaborados. Y sin embargo la gente de Nínive, una ciudad grande y lejana a Israel, cree en Dios y hace penitencia. A veces piensas que tu testimonio es demasiado pobre para tener efecto, o que ciertas personas jamás cambiarán. Este relato te enseña lo contrario: Dios puede mover corazones con palabras pequeñas. Y también te muestra que, aun después de huir, puedes recibir una segunda oportunidad. Agradece que Dios vuelva a llamarte y pregúntale qué te pide ahora.
 
 ### Para meditar
 1. ¿De qué misión has huido alguna vez?
@@ -497,7 +497,7 @@ Dios paciente, tú me llamas de nuevo aunque haya huido. Dame un corazón obedie
 Pablo explica a los corintios que quien está en Cristo es una criatura nueva. Todo viene de Dios, que nos reconcilió consigo. Estos versículos extraen la consecuencia: los creyentes reciben el encargo de anunciar esa reconciliación.
 
 ### Reflexión
-Pablo usa una imagen precisa: eres embajador, alguien que habla en nombre de otro. Y el mensaje que llevas es una invitación a reconciliarse con Dios. Pero ese mensaje no es solo palabras: se anuncia con tu manera de tratar a los demás, perdonando y buscando la paz. Antes de invitar a otros, tú has sido reconciliado primero; has recibido el perdón sin merecerlo. Hoy puedes preguntarte con quién tienes una relación rota y qué paso pequeño podrías dar. Ser embajador de la reconciliación comienza en casa, con quien más cerca está. Y cuando falten fuerzas, recuerda que es Dios quien por ti ruega.
+Pablo usa una imagen precisa: eres embajador, alguien que habla en nombre de otro. Y el mensaje que llevas es una invitación a reconciliarse con Dios. Pero ese mensaje no es solo palabras: se anuncia con tu manera de tratar a los demás, perdonando y buscando la paz. Antes de invitar a otros, tú has sido reconciliado primero; has recibido el perdón sin merecerlo. Piensa con quién tienes una relación rota y qué paso pequeño podrías dar. Ser embajador de la reconciliación comienza en casa, con quien más cerca está. Y cuando falten fuerzas, recuerda que es Dios quien por ti ruega.
 
 ### Para meditar
 1. ¿Con quién necesitas reconciliarte?
@@ -526,7 +526,7 @@ Pablo dice algo que cambia la manera de entender la santidad: Dios te eligió en
 ### Oración
 Padre, tú me elegiste en Cristo para ser santo en el amor. Hazme descubrir que soy tu hijo y vivir como tal. Que cada gesto mío, aun el más pequeño, refleje un poco de tu bondad. Amén.
 
-## 10-29 · Sed santos
+## 10-29 · Sean santos
 - Tema: La santidad y la comunión de los santos
 - Cita: 1 P 1,15-16
 - Relacionadas: Lv 11,44; Mt 5,48
@@ -535,7 +535,7 @@ Padre, tú me elegiste en Cristo para ser santo en el amor. Hazme descubrir que 
 La primera carta de Pedro se dirige a cristianos dispersos y minoritarios. Tras recordarles la esperanza de la salvación, les pide una vida coherente. Estos versículos citan una frase del Antiguo Testamento para fundamentar la exhortación.
 
 ### Reflexión
-Pedro cita la antigua llamada de Dios a su pueblo: sed santos porque yo soy santo. La santidad no es una invención moral, sino participar de la vida de Dios. Y se vive en toda la conducta: no solo en la iglesia, también en el trabajo, la familia y las decisiones diarias. Eso suena exigente, pero el mismo Pedro ha dicho antes que el que te llamó es santo y que te sostiene. No se trata de ser perfecto a fuerza de voluntad sino de dejar que Dios te transforme. Hoy puedes escoger un área de tu conducta donde quieres ser más fiel y presentársela a él con sinceridad.
+Pedro cita la antigua llamada de Dios a su pueblo: sean santos porque yo soy santo. La santidad no es una invención moral, sino participar de la vida de Dios. Y se vive en toda la conducta: no solo en la iglesia, también en el trabajo, la familia y las decisiones diarias. Eso suena exigente, pero el mismo Pedro ha dicho antes que el que te llamó es santo y que te sostiene. No se trata de ser perfecto a fuerza de voluntad sino de dejar que Dios te transforme. Escoge un área de tu conducta donde quieres ser más fiel y preséntasela a él con sinceridad.
 
 ### Para meditar
 1. ¿En qué área de tu conducta cotidiana te cuesta más ser coherente?
@@ -551,10 +551,10 @@ Dios santo, tú me llamas a vivir como tu hijo. No dejes que me conforme con una
 - Relacionadas: Is 58,8-10; Flp 2,15
 
 ### Contexto
-En el Sermón de la Montaña, Jesús acaba de proclamar las bienaventuranzas y ha dicho a sus discípulos que son la sal de la tierra. Ahora usa otra imagen: la luz. Después hablará de cómo cumple él la Ley.
+En el Sermón del Monte, Jesús acaba de proclamar las bienaventuranzas y ha dicho a sus discípulos que son la sal de la tierra. Ahora usa otra imagen: la luz. Después hablará de cómo cumple él la Ley.
 
 ### Reflexión
-Jesús dice «vosotros sois la luz del mundo», no «debéis ser». La luz alumbra por naturaleza; lo absurdo sería taparla. Eso significa que tu vida, con sus gestos concretos, ya está iluminando a alguien, para bien o para mal. Y el fin no es que te admiren, sino que vean tus buenas obras y den gloria al Padre. La santidad, vista así, es transparencia: dejar que Dios brille a través de lo ordinario. No hace falta impresionar a nadie, basta ser coherente. Hoy puedes mirar qué actitud tuya podría estar ocultando esa luz, como el cansancio, la queja o el orgullo, y pedir ayuda.
+Jesús dice «ustedes son la luz del mundo», no «deben ser». La luz alumbra por naturaleza; lo absurdo sería taparla. Eso significa que tu vida, con sus gestos concretos, ya está iluminando a alguien, para bien o para mal. Y el fin no es que te admiren, sino que vean tus buenas obras y den gloria al Padre. La santidad, vista así, es transparencia: dejar que Dios brille a través de lo ordinario. No hace falta impresionar a nadie, basta ser coherente. Mira qué actitud tuya podría estar ocultando esa luz, como el cansancio, la queja o el orgullo, y pide ayuda.
 
 ### Para meditar
 1. ¿Qué gesto tuyo ha podido iluminar a alguien últimamente?
@@ -619,7 +619,7 @@ El autor reconoce lo que ven los ojos: los justos parecen haber muerto y su part
 3. ¿Qué significa para ti afirmar que están «en manos de Dios»?
 
 ### Oración
-Señor, tú tienes en tus manos a los que han muerto. Acoge a mis seres queridos en tu paz y perdona lo que necesitaron ser perdonado. Consuela a quienes los lloramos y fortalece nuestra esperanza en la vida que no acaba. Amén.
+Señor, tú tienes en tus manos a los que han muerto. Acoge a mis seres queridos en tu paz y perdónales lo que necesitaron ser perdonados. Consuela a quienes los lloramos y fortalece nuestra esperanza en la vida que no acaba. Amén.
 
 ## 11-03 · Un solo cuerpo
 - Tema: La santidad y la comunión de los santos
@@ -630,7 +630,7 @@ Señor, tú tienes en tus manos a los que han muerto. Acoge a mis seres queridos
 En la primera carta a los corintios, Pablo compara la comunidad con un cuerpo de muchos miembros. Esto responde a divisiones y envidias entre quienes se sentían más importantes. Estos versículos concluyen la comparación con una idea sobre el sufrimiento y la alegría compartidos.
 
 ### Reflexión
-Pablo afirma que Dios organizó el cuerpo dando más honor a las partes que parecían menos honrosas, para evitar divisiones. Y saca una consecuencia práctica: si un miembro sufre, todos sufren; si uno es honrado, todos se alegran. Eso es la comunión de los santos: estar tan unidos que tu bien y tu dolor llegan a los demás. No hay fe privada que no afecte al conjunto. Hoy puedes pensar en quién de tu comunidad está sufriendo y hacerlo tuyo con una oración o una visita, y en quién merece una alegría compartida. La unidad se construye en gestos concretos de atención al que está al lado.
+Pablo afirma que Dios organizó el cuerpo dando más honor a las partes que parecían menos honrosas, para evitar divisiones. Y saca una consecuencia práctica: si un miembro sufre, todos sufren; si uno es honrado, todos se alegran. Eso es la comunión de los santos: estar tan unidos que tu bien y tu dolor llegan a los demás. No hay fe privada que no afecte al conjunto. Piensa en quién de tu comunidad está sufriendo y hazlo tuyo con una oración o una visita, y en quién merece una alegría compartida. La unidad se construye en gestos concretos de atención al que está al lado.
 
 ### Para meditar
 1. ¿Quién sufre cerca de ti y no has acompañado todavía?
@@ -643,13 +643,13 @@ Señor, tú nos has unido en un solo cuerpo. Enséñame a compartir el dolor y l
 ## 11-04 · Enséñanos a contar nuestros días
 - Tema: La muerte y la vida eterna
 - Cita: Sal 90,10-12
-- Relacionadas: Sal 39,4-5; Stg 4,14
+- Relacionadas: Sal 39,4-5; St 4,14
 
 ### Contexto
 El Salmo 90 se atribuye a Moisés y reflexiona sobre la fragilidad humana frente a la eternidad de Dios. Estos versículos hablan de la brevedad de la vida y terminan con una petición de sabiduría. Después, el salmo pide al Señor que vuelva y se compadezca.
 
 ### Reflexión
-El salmista no esconde lo breve que es la vida: unos setenta u ochenta años, la mayoría de fatiga y pena, y todo pasa deprisa. No lo dice para deprimirte sino para educarte. La petición central es que Dios nos enseñe a contar nuestros días y así adquirir un corazón sensato. Contar los días no es obsesionarse con el final, sino valorar el tiempo como don. Cuando recuerdas que es limitado, eliges mejor: qué decir, qué perdonar, a quién visitar. Hoy puedes preguntarte qué estás dejando para después que no debería esperar, y dar un paso hacia ello.
+El salmista no esconde lo breve que es la vida: unos setenta u ochenta años, la mayoría de fatiga y pena, y todo pasa deprisa. No lo dice para deprimirte sino para educarte. La petición central es que Dios nos enseñe a contar nuestros días y así adquirir un corazón sensato. Contar los días no es obsesionarse con el final, sino valorar el tiempo como don. Cuando recuerdas que es limitado, eliges mejor: qué decir, qué perdonar, a quién visitar. Pregúntate qué estás dejando para después que no debería esperar, y da un paso hacia ello.
 
 ### Para meditar
 1. ¿Qué cosa importante has estado postergando?
@@ -683,10 +683,10 @@ Cristo Jesús, tú eres Señor de los vivos y de los muertos. Pongo en tus manos
 - Relacionadas: Hch 7,59; Jn 19,30
 
 ### Contexto
-Lucas describe la muerte de Jesús en medio de signos: oscuridad sobre la tierra y el velo del templo rasgado. A diferencia de otros evangelios, su última palabra es una oración de confianza. Son palabras tomadas de un salmo que se rezaba por la noche.
+Lucas describe la muerte de Jesús en medio de signos: oscuridad sobre la tierra y el velo del templo rasgado. A diferencia de otros evangelios, su última palabra es una oración de confianza. Son palabras tomadas del Salmo 31.
 
 ### Reflexión
-Entre las tinieblas del mediodía y el velo rasgado, Lucas coloca una frase de entrega: Padre, en tus manos encomiendo mi espíritu. No es un grito de desesperación, sino una oración tomada de un salmo que Jesús había rezado muchas veces. Al morir lo hace como vivió, dirigiéndose al Padre. En noviembre, cuando se piensa más en los que han partido y en la propia muerte, esa frase es un modelo de cierre. No pide explicaciones ni evita el dolor: entrega. Puedes aprenderla ahora para repetirla en cualquier noche difícil o ante una preocupación sin salida. Pocas oraciones son tan breves y sostienen tanto.
+Entre las tinieblas del mediodía y el velo rasgado, Lucas coloca una frase de entrega: Padre, en tus manos encomiendo mi espíritu. No es un grito de desesperación, sino una oración tomada de un salmo. Al morir lo hace como vivió, dirigiéndose al Padre. En noviembre, cuando se piensa más en los que han partido y en la propia muerte, esa frase es un modelo de cierre. No pide explicaciones ni evita el dolor: entrega. Puedes aprenderla ahora para repetirla en cualquier noche difícil o ante una preocupación sin salida. Pocas oraciones son tan breves y sostienen tanto.
 
 ### Para meditar
 1. ¿Qué situación tuya necesitas poner hoy en manos del Padre?
@@ -742,7 +742,7 @@ Dios de la vida, tú has resucitado a Jesús y nos prometes lo mismo a los que c
 Pablo, en la primera carta a los corintios, corrige las divisiones de la comunidad y recuerda que los ministros son colaboradores de Dios. Presenta a la comunidad como edificio de Dios. Estos versículos añaden la imagen del templo y una advertencia sobre dañarlo.
 
 ### Reflexión
-Hoy la Iglesia celebra la dedicación de la basílica de Letrán, catedral del papa, y recuerda que los templos de piedra remiten a otro templo: vosotros sois santuario de Dios y el Espíritu habita en vosotros. Pablo se lo dice a toda la comunidad, y por extensión a cada creyente. Cuidar un templo es cuidar a las personas que lo forman: no dividir, no dañar, no despreciar. Y también cuidar el propio cuerpo y el propio ánimo como lugar donde Dios mora. Hoy puedes dar gracias por tu parroquia y preguntarte qué haces para que sea casa unida, y cómo tratas a quienes comparten tu comunidad.
+Hoy la Iglesia celebra la dedicación de la basílica de Letrán, catedral del papa, y recuerda que los templos de piedra remiten a otro templo: ustedes son santuario de Dios y el Espíritu habita en ustedes. Pablo se lo dice a toda la comunidad, y por extensión a cada creyente. Cuidar un templo es cuidar a las personas que lo forman: no dividir, no dañar, no despreciar. Y también cuidar el propio cuerpo y el propio ánimo como lugar donde Dios mora. Da gracias por tu parroquia y pregúntate qué haces para que sea casa unida, y cómo tratas a quienes comparten tu comunidad.
 
 ### Para meditar
 1. ¿Qué haces para cuidar tu iglesia o tu parroquia?
@@ -780,7 +780,7 @@ Dios que vienes a morar entre nosotros, seca nuestras lágrimas y renueva todas 
 Pablo, en la carta a los Romanos, acaba de explicar que somos justificados por la fe y tenemos paz con Dios. A continuación habla de cómo vivir las pruebas. Estos versículos describen un proceso que va desde la tribulación hasta la esperanza.
 
 ### Reflexión
-Pablo propone una cadena inesperada: la tribulación produce paciencia, la paciencia firmeza probada, y la firmeza probada, esperanza. No dice que el sufrimiento sea bueno en sí mismo, sino que Dios puede sacar de él un fruto. Y lo que sostiene todo no es tu capacidad de aguantar, sino el amor de Dios derramado en tu corazón por el Espíritu. Por eso la esperanza no defrauda: no depende de tu estado de ánimo. Hoy puedes mirar una dificultad actual y preguntarte qué te está enseñando, sin forzar respuestas. Y pedir a Dios que te recuerde, en medio de ella, que su amor te ha sido dado.
+Pablo propone una cadena inesperada: la tribulación produce paciencia, la paciencia firmeza probada, y la firmeza probada, esperanza. No dice que el sufrimiento sea bueno en sí mismo, sino que Dios puede sacar de él un fruto. Y lo que sostiene todo no es tu capacidad de aguantar, sino el amor de Dios derramado en tu corazón por el Espíritu. Por eso la esperanza no defrauda: no depende de tu estado de ánimo. Mira una dificultad actual y pregúntate qué te está enseñando, sin forzar respuestas. Y pedir a Dios que te recuerde, en medio de ella, que su amor te ha sido dado.
 
 ### Para meditar
 1. ¿Qué prueba actual te está enseñando paciencia?
@@ -799,7 +799,7 @@ Dios de esperanza, en medio de mis pruebas derrama tu amor en mi corazón. Dame 
 El Salmo 130 es uno de los «salmos de las subidas» y un clamor desde lo profundo. El orante pide perdón y misericordia. Estos versículos expresan la confianza con la que espera la respuesta de Dios.
 
 ### Reflexión
-El salmista dice que espera al Señor y que su alma espera su palabra, más que los centinelas esperan la aurora. Quien ha pasado la noche de guardia sabe cuánto se anhela que amanezca. Es una espera activa, vigilante y confiada: no sabe cuándo llegará, pero sabe que llegará. Tu esperanza cristiana tiene esa forma: no es optimismo ingenuo, es fidelidad en la oscuridad hasta que salga la luz. Hay situaciones en que lo único que puedes hacer es esperar y orar. No lo hagas con resignación sino con expectación. Hoy puedes repetir despacio estas palabras como una oración mientras aguardas lo que todavía no ves.
+El salmista dice que espera al Señor y que su alma espera su palabra, más que los centinelas esperan la aurora. Quien ha pasado la noche de guardia sabe cuánto se anhela que amanezca. Es una espera activa, vigilante y confiada: no sabe cuándo llegará, pero sabe que llegará. Tu esperanza cristiana tiene esa forma: no es optimismo ingenuo, es fidelidad en la oscuridad hasta que salga la luz. Hay situaciones en que lo único que puedes hacer es esperar y orar. No lo hagas con resignación sino con expectación. Repite despacio estas palabras como una oración mientras aguardas lo que todavía no ves.
 
 ### Para meditar
 1. ¿Qué «noche» estás atravesando y esperas que acabe?
@@ -837,7 +837,7 @@ Señor, tu misericordia no se agota y se renueva cada mañana. Hazme recordar lo
 Pablo ha hablado de la creación que gime y de los creyentes que, teniendo ya las primicias del Espíritu, aguardan la plenitud. Estos versículos explican qué es esperar. A continuación dirá que el Espíritu viene en ayuda de nuestra debilidad.
 
 ### Reflexión
-Pablo afirma que fuimos salvados en esperanza, y añade una verdad evidente: la esperanza que se ve ya no es esperanza. Esperar lo que aún no tienes implica tiempo, y por eso exige paciencia. Vivir como cristiano es estar entre el ya y el todavía no: has recibido mucho, pero queda más por llegar. Eso explica por qué a veces sientes tensión, impaciencia o cansancio. No es señal de que Dios te haya fallado, sino de que caminas hacia algo que él prepara. Hoy puedes ofrecer a Dios tu impaciencia y pedirle la paciencia activa de quien aguarda sin perder el ánimo, haciendo bien lo que le toca ahora.
+Pablo afirma que fuimos salvados en esperanza, y añade una verdad evidente: la esperanza que se ve ya no es esperanza. Esperar lo que aún no tienes implica tiempo, y por eso exige paciencia. Vivir como cristiano es estar entre el ya y el todavía no: has recibido mucho, pero queda más por llegar. Eso explica por qué a veces sientes tensión, impaciencia o cansancio. No es señal de que Dios te haya fallado, sino de que caminas hacia algo que él prepara. Ofrece a Dios tu impaciencia y pídele la paciencia activa de quien aguarda sin perder el ánimo, haciendo bien lo que le toca ahora.
 
 ### Para meditar
 1. ¿Qué esperas aún que todavía no ves?
@@ -875,7 +875,7 @@ Dios de paz, tú tienes designios de bien para mí. Cuando mi futuro me asuste, 
 La carta a los Hebreos exhorta a la perseverancia y recuerda la promesa que Dios hizo a Abraham, confirmada con juramento. Estos versículos explican por qué podemos confiar en ella. La imagen del ancla anticipa la entrada de Cristo como sumo sacerdote al santuario.
 
 ### Reflexión
-El autor dice que en la promesa de Dios hay dos realidades inmutables, su palabra y su juramento, en las que es imposible que mienta. Por eso quienes buscan refugio en él tienen un gran estímulo para aferrarse a la esperanza. Y la llama ancla del alma, segura y firme, que penetra hasta el interior del santuario. Un ancla no evita la tormenta, pero impide que el barco sea arrastrado. Tu esperanza funciona así: te sostiene mientras todo se mueve. Y está sujeta no a algo de aquí, sino al lugar donde Jesús ya ha entrado. Hoy puedes pensar qué tormenta te sacude y recordar dónde está tu ancla.
+El autor dice que en la promesa de Dios hay dos realidades inmutables, su palabra y su juramento, en las que es imposible que mienta. Por eso quienes buscan refugio en él tienen un gran estímulo para aferrarse a la esperanza. Y la llama ancla del alma, segura y firme, que penetra hasta el interior del santuario. Un ancla no evita la tormenta, pero impide que el barco sea arrastrado. Tu esperanza funciona así: te sostiene mientras todo se mueve. Y está sujeta no a algo de aquí, sino al lugar donde Jesús ya ha entrado. Nombra la tormenta que te sacude y recuerda dónde está tu ancla.
 
 ### Para meditar
 1. ¿Qué tormenta te agita actualmente?
@@ -910,7 +910,7 @@ Bendito seas, Dios y Padre, porque por tu misericordia nos has dado una esperanz
 - Relacionadas: Jn 6,15; Is 9,6-7
 
 ### Contexto
-Jesús ha sido arrestado y llevado ante Pilato, el gobernador romano. Los jefes judíos lo acusan de pretender ser rey. Pilato lo interroga a solas y se desarrolla este diálogo antes de su condena.
+Jesús ha sido arrestado y llevado ante Pilato, el gobernador romano. Los jefes judíos lo han entregado a la autoridad romana. Pilato lo interroga a solas y se desarrolla este diálogo antes de su condena.
 
 ### Reflexión
 Pilato pregunta si es rey de los judíos; Jesús, en lugar de responder en seco, devuelve la pregunta para saber de dónde viene. Luego declara que su reino no es de este mundo, no se sostiene con ejércitos ni con la fuerza. Es un reino de verdad: ha venido para dar testimonio de ella y quien está de su parte escucha su voz. Esto te interpela porque Cristo reina no imponiéndose sino invitando. Su autoridad se ejerce desde la cruz y el servicio. Hoy puedes preguntarte a quién obedece realmente tu vida, qué «reinos» pequeños te dominan, y si estás dispuesto a escuchar su voz cuando contradice tus comodidades.
@@ -932,7 +932,7 @@ Cristo, Rey de la verdad, tu reino no se impone con violencia sino con amor. Rei
 Pablo escribe a los colosenses, amenazados por enseñanzas que rebajaban el lugar de Cristo. Después de dar gracias a Dios por ellos, introduce un himno sobre quién es el Hijo. Estos versículos cantan su relación con la creación y con la Iglesia.
 
 ### Reflexión
-El himno afirma que Cristo es imagen del Dios invisible y que todo fue creado por él y para él. No es un añadido al universo, sino su sentido. Y además es cabeza del cuerpo, que es la Iglesia, y primero en resucitar de entre los muertos, para tener en todo el primado. Esto significa que no hay ámbito de tu vida que quede fuera de su señorío: ni el trabajo, ni los afectos, ni el tiempo libre. Reconocerlo como Rey no te empequeñece, te sitúa en verdad. Hoy puedes ofrecerle un campo de tu vida donde todavía actúas como si no fuera tuyo.
+El himno afirma que Cristo es imagen del Dios invisible y que todo fue creado por él y para él. No es un añadido al universo, sino su sentido. Y además es cabeza del cuerpo, que es la Iglesia, y primero en resucitar de entre los muertos, para tener en todo el primado. Esto significa que no hay ámbito de tu vida que quede fuera de su señorío: ni el trabajo, ni los afectos, ni el tiempo libre. Reconocerlo como Rey no te empequeñece, te sitúa en verdad. Ofrécele un campo de tu vida donde todavía actúas como si no fuera tuyo.
 
 ### Para meditar
 1. ¿Qué área de tu vida reservas para ti y no has dejado en manos de Cristo?
@@ -951,7 +951,7 @@ Señor Jesucristo, imagen del Dios invisible, todo existe por ti y para ti. Ocup
 El libro de Daniel narra una visión nocturna de bestias que representan imperios y de un tribunal celeste. Estos versículos siguen al juicio sobre las bestias. Daniel contempla a un personaje que llega con las nubes.
 
 ### Reflexión
-Frente a los reinos sucesivos de la historia, brutales y pasajeros, Daniel ve a alguien con aspecto de hombre llegar con las nubes del cielo y presentarse ante el Anciano. Recibe dominio, gloria y reino, y todos los pueblos le sirven. Su poder no pasará y su reino no será destruido. Los cristianos hemos reconocido en esta figura a Jesús, quien se aplicó el título «Hijo del hombre». Esta imagen te recuerda que, aunque los poderes del mundo parezcan fuertes, no tienen la última palabra. Hoy puedes poner en perspectiva lo que te inquieta de la actualidad: el Rey que no pasa ya está en camino y sostiene la historia.
+Frente a los reinos sucesivos de la historia, brutales y pasajeros, Daniel ve a alguien con aspecto de hombre llegar con las nubes del cielo y presentarse ante el Anciano. Recibe dominio, gloria y reino, y todos los pueblos le sirven. Su poder no pasará y su reino no será destruido. Los cristianos hemos reconocido en esta figura a Jesús, quien se aplicó el título «Hijo del hombre». Esta imagen te recuerda que, aunque los poderes del mundo parezcan fuertes, no tienen la última palabra. Pon en perspectiva lo que te inquieta de la actualidad: el Rey que no pasa ya está en camino y sostiene la historia.
 
 ### Para meditar
 1. ¿Qué poder humano te produce más miedo o desánimo?
@@ -961,7 +961,7 @@ Frente a los reinos sucesivos de la historia, brutales y pasajeros, Daniel ve a 
 ### Oración
 Señor de la historia, tú tienes un reino que no pasa. Cuando los poderes de este mundo me inquieten, recuérdame que tú eres quien gobierna. Que viva sirviéndote y que mi esperanza esté en tu venida gloriosa. Amén.
 
-## 11-21 · Alzad, puertas
+## 11-21 · Levanten, puertas
 - Tema: Cristo Rey
 - Cita: Sal 24,7-10
 - Relacionadas: Sal 47,7-8; Ap 19,16
@@ -980,16 +980,16 @@ El salmo imagina unas puertas antiguas a las que se ordena alzar sus dinteles pa
 ### Oración
 Rey de la gloria, entra en mi vida. Abre las puertas que he cerrado por temor y haz de mi corazón un lugar para ti. Reina en mi casa, en mis decisiones y en mis afectos, y que tu presencia me llene de paz. Amén.
 
-## 11-22 · Lo que hicisteis a uno de estos pequeños
+## 11-22 · Lo que hicieron con uno de estos pequeños
 - Tema: Cristo Rey
 - Cita: Mt 25,35-40
 - Relacionadas: Is 58,7; St 2,15-16
 
 ### Contexto
-Es la última enseñanza pública de Jesús en Mateo antes de la pasión. Describe un juicio final en el que el Rey separa a unos de otros. Estos versículos recogen las palabras dirigidas a los de su derecha y su pregunta de asombro.
+Es la última gran enseñanza de Jesús en Mateo antes de la pasión. Describe un juicio final en el que el Rey separa a unos de otros. Estos versículos recogen las palabras dirigidas a los de su derecha y su pregunta de asombro.
 
 ### Reflexión
-El Rey no pregunta por títulos ni por ideas, sino por gestos muy concretos: dar de comer, de beber, acoger, vestir, visitar. Y los justos se sorprenden porque no sabían que lo hacían por él. La respuesta es clara: cada vez que lo hicisteis con uno de mis hermanos más pequeños, conmigo lo hicisteis. Eso quiere decir que Cristo reina de modo misterioso en los necesitados y que el servicio a ellos es servicio a él. No hace falta salir lejos para encontrar a alguien que tiene hambre, soledad o enfermedad. Hoy puedes identificar a una persona concreta que cuenta contigo y darle algo, aunque sea tu tiempo.
+El Rey no pregunta por títulos ni por ideas, sino por gestos muy concretos: dar de comer, de beber, acoger, vestir, visitar. Y los justos se sorprenden porque no sabían que lo hacían por él. La respuesta es clara: cada vez que lo hicieron con uno de mis hermanos más pequeños, conmigo lo hicieron. Eso quiere decir que Cristo se identifica con los necesitados y que el servicio a ellos es servicio a él. No hace falta salir lejos para encontrar a alguien que tiene hambre, soledad o enfermedad. Identifica a una persona concreta que cuenta contigo y dale algo, aunque sea tu tiempo.
 
 ### Para meditar
 1. ¿A quién tienes cerca que tenga hambre, sed o soledad?
@@ -999,7 +999,7 @@ El Rey no pregunta por títulos ni por ideas, sino por gestos muy concretos: dar
 ### Oración
 Jesús, Rey que te escondes en los pobres, abre mis ojos para reconocerte. Dame un corazón sensible y manos dispuestas para servir a los necesitados. Que no pase de largo ante quien sufre y que te encuentre en cada hermano. Amén.
 
-## 11-23 · Todo labio proclame: Jesucristo es Señor
+## 11-23 · Toda lengua proclame: Jesucristo es Señor
 - Tema: Cristo Rey
 - Cita: Flp 2,9-11
 - Relacionadas: Rm 14,11; Hch 2,36
@@ -1037,8 +1037,8 @@ Lo primero que se pide para el rey no es poder ni riqueza, sino la justicia de D
 ### Oración
 Dios justo, concede a quienes gobiernan tu rectitud y haz que defiendan a los pobres. Enséñame a vivir con justicia en mis tratos y a ponerme del lado de los humildes. Que tu Reino de paz y verdad crezca entre nosotros. Amén.
 
-## 11-25 · Velad
-- Tema: Velad: la venida del Señor
+## 11-25 · Velen
+- Tema: Estén en vela: la venida del Señor
 - Cita: Mc 13,33-37
 - Relacionadas: Mt 25,13; 1 Ts 5,6
 
@@ -1046,7 +1046,7 @@ Dios justo, concede a quienes gobiernan tu rectitud y haz que defiendan a los po
 Jesús, en el monte de los Olivos, ha hablado a sus discípulos sobre el fin del Templo y los signos del tiempo. Termina el discurso con una exhortación. Estos versículos presentan la parábola del portero y el dueño de la casa.
 
 ### Reflexión
-Jesús usa una imagen cotidiana: un hombre se va de viaje, deja la casa a sus siervos, encarga a cada uno su tarea y manda al portero que vele. No saben cuándo volverá: por la tarde, a medianoche, al canto del gallo o de madrugada. Lo que se pide no es adivinar fechas sino estar despiertos. Eso no significa vivir en angustia, sino hacer con atención lo que se te ha confiado y no adormecerte en la rutina. El Adviento que se acerca es un tiempo de ese tipo de vigilancia. Hoy puedes preguntarte qué te adormece espiritualmente y qué tarea concreta te ha encomendado Jesús que no estás cumpliendo.
+Jesús usa una imagen cotidiana: un hombre se va de viaje, deja la casa a sus siervos, encarga a cada uno su tarea y manda al portero que vele. No saben cuándo volverá: por la tarde, a medianoche, al canto del gallo o de madrugada. Lo que se pide no es adivinar fechas sino estar despiertos. Eso no significa vivir en angustia, sino hacer con atención lo que se te ha confiado y no adormecerte en la rutina. El Adviento que se acerca es un tiempo de ese tipo de vigilancia. Pregúntate qué te adormece espiritualmente y qué tarea concreta te ha encomendado Jesús que no estás cumpliendo.
 
 ### Para meditar
 1. ¿Qué te adormece espiritualmente?
@@ -1056,8 +1056,8 @@ Jesús usa una imagen cotidiana: un hombre se va de viaje, deja la casa a sus si
 ### Oración
 Señor, me pides que vele porque no sé cuándo vendrás. Despierta mi atención y líbrame de la rutina que adormece. Que haga con fidelidad lo que me has encomendado y que te reciba con alegría cuando llegues. Amén.
 
-## 11-26 · A la hora que menos pensáis
-- Tema: Velad: la venida del Señor
+## 11-26 · A la hora que menos piensan
+- Tema: Estén en vela: la venida del Señor
 - Cita: Mt 24,42-44
 - Relacionadas: 1 Ts 5,2; Lc 12,39-40
 
@@ -1065,7 +1065,7 @@ Señor, me pides que vele porque no sé cuándo vendrás. Despierta mi atención
 Jesús continúa su discurso sobre el final de los tiempos. Tras describir las señales, subraya que nadie conoce el día ni la hora. Estos versículos usan una comparación doméstica para exhortar a la vigilancia.
 
 ### Reflexión
-Jesús recurre a una imagen casi cómica: si el dueño de casa supiera a qué hora llega el ladrón, velaría. Con ello no compara al Señor con un ladrón, sino que subraya lo imprevisible de su venida. Por eso repite: estad preparados, porque el Hijo del hombre vendrá cuando menos lo penséis. Estar preparado no significa vivir con miedo ni cambiar de vida solo por si acaso, sino vivir cada día de modo que la llegada del Señor no te sorprenda con cuentas pendientes. Hoy puedes revisar con calma si hay algo que prefieres no tener a la vista —una reconciliación, una promesa— y dar un paso hacia ello.
+Jesús recurre a una imagen casi cómica: si el dueño de casa supiera a qué hora llega el ladrón, velaría. Con ello no compara al Señor con un ladrón, sino que subraya lo imprevisible de su venida. Por eso repite: estén preparados, porque el Hijo del hombre vendrá cuando menos lo piensen. Estar preparado no significa vivir con miedo ni cambiar de vida solo por si acaso, sino vivir cada día de modo que la llegada del Señor no te sorprenda con cuentas pendientes. Revisa con calma si hay algo que prefieres no tener a la vista —una reconciliación, una promesa— y da un paso hacia ello.
 
 ### Para meditar
 1. ¿Qué cuenta pendiente tienes con Dios o con alguien?
@@ -1076,7 +1076,7 @@ Jesús recurre a una imagen casi cómica: si el dueño de casa supiera a qué ho
 Señor, tú vienes cuando menos lo pienso. Haz que viva cada día preparado, sin miedo y sin dejar para mañana lo que debo hacer hoy. Que tu llegada me encuentre con el corazón limpio y las manos ocupadas en el bien. Amén.
 
 ## 11-27 · Aceite en las lámparas
-- Tema: Velad: la venida del Señor
+- Tema: Estén en vela: la venida del Señor
 - Cita: Mt 25,6-10
 - Relacionadas: Mt 25,1-5; Lc 12,35
 
@@ -1084,7 +1084,7 @@ Señor, tú vienes cuando menos lo pienso. Haz que viva cada día preparado, sin
 Jesús cuenta la parábola de diez jóvenes que esperan al esposo con sus lámparas. Cinco eran necias y cinco prudentes; todas se durmieron mientras tardaba. Estos versículos narran la llegada del novio a medianoche y lo que ocurre entonces.
 
 ### Reflexión
-A medianoche se oye el grito: ya viene el esposo. Todas se levantan, pero las lámparas de las necias se apagan porque no tienen aceite de reserva. Piden a las otras, que no pueden darles, y cuando vuelven con el aceite la puerta ya está cerrada. La parábola no habla de egoísmo de las prudentes, sino de lo que no se puede improvisar ni delegar: tu relación personal con Dios, tu vida interior. Nadie puede esperar al Señor por ti. El aceite de reserva es lo que vas acumulando en el día a día: oración, fidelidad, obras de amor. Hoy puedes preguntarte cuánto aceite estás guardando y cómo cuidar ese tiempo para él.
+A medianoche se oye el grito: ya viene el esposo. Todas se levantan, pero las lámparas de las necias se apagan porque no tienen aceite de reserva. Piden a las otras, que no pueden darles, y cuando vuelven con el aceite la puerta ya está cerrada. La parábola no habla de egoísmo de las prudentes, sino de lo que no se puede improvisar ni delegar: tu relación personal con Dios, tu vida interior. Nadie puede esperar al Señor por ti. El aceite de reserva es lo que vas acumulando en el día a día: oración, fidelidad, obras de amor. Mira cuánto aceite estás guardando y cómo cuidar ese tiempo para él.
 
 ### Para meditar
 1. ¿Qué «aceite» estás guardando en tu vida interior?
@@ -1094,8 +1094,8 @@ A medianoche se oye el grito: ya viene el esposo. Todas se levantan, pero las l�
 ### Oración
 Señor, quiero estar preparado cuando vengas. Ayúdame a alimentar mi lámpara con oración, fidelidad y amor, sin dejarlo todo para el último momento. Que tu llegada me encuentre despierto y con el corazón encendido. Amén.
 
-## 11-28 · Estad despiertos en todo tiempo
-- Tema: Velad: la venida del Señor
+## 11-28 · Estén despiertos en todo tiempo
+- Tema: Estén en vela: la venida del Señor
 - Cita: Lc 21,34-36
 - Relacionadas: 1 P 4,7; Ef 6,18
 
@@ -1114,7 +1114,7 @@ Jesús no lanza amenazas sino un aviso sensato: cuidado con que el corazón se e
 Jesús, no permitas que mi corazón se embote con distracciones ni preocupaciones. Dame fuerza para velar y orar en todo tiempo, y haz que me mantenga en pie ante ti el día de tu venida. Que mi atención esté puesta en lo esencial. Amén.
 
 ## 11-29 · Dichosos los siervos vigilantes
-- Tema: Velad: la venida del Señor
+- Tema: Estén en vela: la venida del Señor
 - Cita: Lc 12,35-38
 - Relacionadas: Ap 3,20; Mt 24,45-47
 
@@ -1122,7 +1122,7 @@ Jesús, no permitas que mi corazón se embote con distracciones ni preocupacione
 Jesús ha hablado a sus discípulos de no temer y de acumular tesoros en el cielo. Luego les pide estar preparados con esta imagen. Los criados esperan a que su señor vuelva de una boda y le abren cuando llame.
 
 ### Reflexión
-Jesús describe a unos criados con la cintura ceñida y las lámparas encendidas, listos para abrir en cuanto llegue su señor. Y lo asombroso viene después: el señor se ceñirá, los hará sentar a la mesa y les servirá. El amo que vuelve invierte los papeles, sirve a los que han velado. Es una imagen de la ternura de Dios: la vigilancia no se paga con un trato duro, sino con una fiesta que él mismo prepara. Dichosos, repite Jesús. Hoy puedes imaginar ese momento y preguntarte cómo quieres que te encuentre: despierto, atento y sirviendo. Y dejar que la expectativa de ese banquete te dé alegría y ligereza.
+Jesús describe a unos criados con la cintura ceñida y las lámparas encendidas, listos para abrir en cuanto llegue su señor. Y lo asombroso viene después: el señor se ceñirá, los hará sentar a la mesa y les servirá. El amo que vuelve invierte los papeles, sirve a los que han velado. Es una imagen de la ternura de Dios: la vigilancia no se paga con un trato duro, sino con una fiesta que él mismo prepara. Dichosos, repite Jesús. Imagina ese momento y pregúntate cómo quieres que te encuentre: despierto, atento y sirviendo. Y dejar que la expectativa de ese banquete te dé alegría y ligereza.
 
 ### Para meditar
 1. ¿Qué te produce la imagen de un Señor que te sirve?
@@ -1133,7 +1133,7 @@ Jesús describe a unos criados con la cintura ceñida y las lámparas encendidas
 Señor, tú vienes a servir a quienes te esperan. Mantén encendida mi lámpara y dispuesto mi corazón. Que viva expectante y alegre, y que cuando llames a mi puerta te abra con gozo y me siente a tu mesa. Amén.
 
 ## 11-30 · Es hora de despertar
-- Tema: Velad: la venida del Señor
+- Tema: Estén en vela: la venida del Señor
 - Cita: Rm 13,11-12
 - Relacionadas: Ef 5,14; 1 Ts 5,5-6
 
@@ -1141,7 +1141,7 @@ Señor, tú vienes a servir a quienes te esperan. Mantén encendida mi lámpara 
 Pablo, en la carta a los Romanos, ha dado consejos sobre el amor y las obligaciones civiles. Antes de pasar a los conflictos internos de la comunidad, añade un motivo de urgencia. Estos versículos sitúan el tiempo presente como una hora decisiva.
 
 ### Reflexión
-Pablo dice que ya es hora de despertar del sueño, porque la salvación está ahora más cerca que cuando abrazamos la fe. La noche va avanzando y se acerca el día. Su propuesta es concreta: abandonar las obras de las tinieblas y empuñar las armas de la luz. No es una amenaza sino una invitación a actuar con lucidez, porque el tiempo corre a favor de la luz. Mañana empieza el Adviento y este texto es la puerta. Hoy puedes preguntarte qué obra de las tinieblas —un hábito, una actitud, una pereza— quieres dejar atrás, y pedir a Dios fuerzas para vestirte de lo luminoso: la paciencia, la bondad, la verdad.
+Pablo dice que ya es hora de despertar del sueño, porque la salvación está ahora más cerca que cuando abrazamos la fe. La noche va avanzando y se acerca el día. Su propuesta es concreta: abandonar las obras de las tinieblas y empuñar las armas de la luz. No es una amenaza sino una invitación a actuar con lucidez, porque el tiempo corre a favor de la luz. El Adviento está a punto de empezar y este texto es una puerta de entrada. Hoy puedes preguntarte qué obra de las tinieblas —un hábito, una actitud, una pereza— quieres dejar atrás, y pedir a Dios fuerzas para vestirte de lo luminoso: la paciencia, la bondad, la verdad.
 
 ### Para meditar
 1. ¿Qué «sueño» espiritual te cuesta dejar?
@@ -1152,7 +1152,7 @@ Pablo dice que ya es hora de despertar del sueño, porque la salvación está ah
 Señor, es hora de despertar. Sácame del sueño de la costumbre y de la indiferencia. Dame luz para reconocer lo que debo dejar y fortaleza para revestirme de tus obras. Que comience el Adviento con un corazón atento y esperanzado. Amén.
 
 ## 12-01 · Estoy a la puerta y llamo
-- Tema: Velad: la venida del Señor
+- Tema: Estén en vela: la venida del Señor
 - Cita: Ap 3,20
 - Relacionadas: Ct 5,2; Lc 24,29
 
@@ -1160,7 +1160,7 @@ Señor, es hora de despertar. Sácame del sueño de la costumbre y de la indifer
 El Apocalipsis contiene siete cartas a las Iglesias de Asia Menor. Esta es la última, dirigida a Laodicea, una comunidad tibia y autosuficiente. Cristo la reprende y le ofrece la conversión; este versículo recoge su invitación.
 
 ### Reflexión
-En una carta severa aparece una imagen de gran delicadeza: Cristo está de pie a la puerta y llama. No derriba la puerta ni se impone; espera que alguien oiga su voz y abra. Si lo hace, entrará y cenarán juntos, él con quien abrió. La comida compartida es signo de amistad y de comunión íntima. Lo notable es que se dirige a una comunidad tibia, que cree no necesitar nada. Es una llamada que te toca también cuando te sientes cómodo. En este comienzo de Adviento puedes preguntarte si estás escuchando esa llamada o si el ruido de tus asuntos la tapa, y qué paso pequeño te daría el valor de abrir.
+En una carta severa aparece una imagen de gran delicadeza: Cristo está de pie a la puerta y llama. No derriba la puerta ni se impone; espera que alguien oiga su voz y abra. Si lo hace, entrará y cenarán juntos, él con quien abrió. La comida compartida es signo de amistad y de comunión íntima. Lo notable es que se dirige a una comunidad tibia, que cree no necesitar nada. Es una llamada que te toca también cuando te sientes cómodo. En estos días de Adviento puedes preguntarte si estás escuchando esa llamada o si el ruido de tus asuntos la tapa, y qué paso pequeño te daría el valor de abrir.
 
 ### Para meditar
 1. ¿Qué ruido te impide oír cuando él llama?
@@ -1179,7 +1179,7 @@ Señor Jesús, tú estás a mi puerta y llamas con paciencia. Quiero oír tu voz
 Isaías, profeta de Jerusalén, abre su libro con denuncias sobre la infidelidad del pueblo. Este pasaje es una visión de «los días futuros» sobre la ciudad. Termina con una invitación dirigida a la casa de Jacob.
 
 ### Reflexión
-En medio de un panorama sombrío, Isaías ve el monte de la casa del Señor elevado sobre los montes, y a todas las naciones afluyendo hacia él para aprender sus caminos. De allí saldrá la ley y la palabra del Señor. Entonces las espadas se convertirán en arados y no se alzará espada contra otro pueblo. Es una profecía de paz que nace de escuchar a Dios. El texto termina con una invitación muy directa: caminemos a la luz del Señor. No esperes a que el mundo cambie para empezar: la paz comienza cuando tú eliges caminar hacia esa luz. Hoy puedes preguntarte qué «espada» tuya puede convertirse en arado.
+En medio de un panorama sombrío, Isaías ve el monte de la casa del Señor elevado sobre los montes, y a todas las naciones afluyendo hacia él para aprender sus caminos. De allí saldrá la ley y la palabra del Señor. Entonces las espadas se convertirán en arados y no se alzará espada contra otro pueblo. Es una profecía de paz que nace de escuchar a Dios. El texto termina con una invitación muy directa: caminemos a la luz del Señor. No esperes a que el mundo cambie para empezar: la paz comienza cuando tú eliges caminar hacia esa luz. Pregúntate qué «espada» tuya puede convertirse en arado.
 
 ### Para meditar
 1. ¿Qué conflicto cercano necesita una «espada convertida en arado»?
@@ -1189,7 +1189,7 @@ En medio de un panorama sombrío, Isaías ve el monte de la casa del Señor elev
 ### Oración
 Dios de la paz, atrae hacia ti a todos los pueblos. Enséñame tus caminos y concédeme ser artesano de reconciliación. Que mis palabras y mis manos construyan en lugar de destruir, y que camine hoy a la luz de tu Palabra. Amén.
 
-## 12-03 · Preparad el camino
+## 12-03 · Preparen el camino
 - Tema: Los profetas y la Inmaculada
 - Cita: Is 40,1-5
 - Relacionadas: Mt 3,3; Lc 3,4-6
@@ -1198,7 +1198,7 @@ Dios de la paz, atrae hacia ti a todos los pueblos. Enséñame tus caminos y con
 Con el capítulo 40 comienza la segunda parte del libro de Isaías, dirigida a los desterrados en Babilonia. Dios manda consolar a su pueblo. Estos versículos recogen esa orden y la voz que pide preparar el camino del Señor en el desierto.
 
 ### Reflexión
-Después de largos capítulos de juicio, la palabra de Dios cambia de tono: consolad, consolad a mi pueblo. Anuncia que su tiempo de servidumbre ha terminado y que su culpa está perdonada. Y llega la voz que pide abrir un camino en el desierto: levantar valles, bajar montes, enderezar lo torcido, para que se revele la gloria del Señor. Es una imagen para el Adviento: preparar tu corazón. Los valles son tus vacíos; los montes, tu orgullo; lo torcido, lo que no es recto. Dios viene, y puedes facilitarle el paso. Hoy puedes escoger un «obstáculo» concreto y comenzar a allanarlo con una acción pequeña.
+Después de largos capítulos de juicio, la palabra de Dios cambia de tono: ahora manda consolar a su pueblo. Anuncia que su tiempo de servidumbre ha terminado y que su culpa está perdonada. Y llega la voz que pide abrir un camino en el desierto: levantar valles, bajar montes, enderezar lo torcido, para que se revele la gloria del Señor. Es una imagen para el Adviento: preparar tu corazón. Los valles son tus vacíos; los montes, tu orgullo; lo torcido, lo que no es recto. Dios viene, y puedes facilitarle el paso. Escoge un «obstáculo» concreto y comienza a allanarlo con una acción pequeña.
 
 ### Para meditar
 1. ¿Qué «valle» o «monte» hay en tu corazón que dificulta el paso de Dios?
@@ -1208,7 +1208,7 @@ Después de largos capítulos de juicio, la palabra de Dios cambia de tono: cons
 ### Oración
 Dios consolador, tú vienes a perdonar y a sanar. Ayúdame a preparar el camino en mi corazón, allanando mi orgullo y enderezando lo torcido. Que reciba tu consuelo y lo ofrezca a otros en este tiempo de espera. Amén.
 
-## 12-04 · Fortaleced las manos débiles
+## 12-04 · Fortalezcan las manos débiles
 - Tema: Los profetas y la Inmaculada
 - Cita: Is 35,3-6
 - Relacionadas: Mt 11,5; Hb 12,12
@@ -1217,7 +1217,7 @@ Dios consolador, tú vienes a perdonar y a sanar. Ayúdame a preparar el camino 
 Isaías anuncia la restauración de Israel con imágenes de un desierto que florece. En medio de la descripción llega esta exhortación a los desanimados. Después el profeta habla del camino santo por el que volverán los rescatados.
 
 ### Reflexión
-El profeta se dirige a quienes tienen las manos débiles y las rodillas vacilantes, a los de corazón apocado. Les dice: ánimo, no temáis, vuestro Dios viene. Y describe lo que sucederá: se abrirán los ojos de los ciegos, los oídos de los sordos, saltará el cojo y cantará la lengua del mudo. En el desierto brotarán aguas. Jesús, siglos después, citará estas señales como respuesta a quienes le preguntaban si era él quien había de venir. El Adviento te recuerda que Dios llega precisamente a lo frágil. Hoy puedes ofrecer ánimo concreto a alguien que se tambalea, y dejar que ese mismo mensaje fortalezca tus propias manos cansadas.
+El profeta se dirige a quienes tienen las manos débiles y las rodillas vacilantes, a los de corazón apocado. Les dice: ánimo, no teman, su Dios viene. Y describe lo que sucederá: se abrirán los ojos de los ciegos, los oídos de los sordos, saltará el cojo y cantará la lengua del mudo. En el desierto brotarán aguas. Jesús, siglos después, citará estas señales como respuesta a quienes le preguntaban si era él quien había de venir. El Adviento te recuerda que Dios llega precisamente a lo frágil. Da ánimo concreto a alguien que se tambalea, y deja que ese mismo mensaje fortalezca tus propias manos cansadas.
 
 ### Para meditar
 1. ¿Qué parte de ti está más cansada o apocada?
@@ -1229,14 +1229,14 @@ Dios que vienes, fortalece mis manos débiles y mis rodillas vacilantes. Dame va
 
 ## 12-05 · La señal del Emmanuel
 - Tema: Los profetas y la Inmaculada
-- Cita: Is 7,13-14
+- Cita: Is 7,14
 - Relacionadas: Mt 1,22-23; Is 8,8-10
 
 ### Contexto
 El rey Acaz de Judá teme una coalición enemiga. Isaías le ofrece pedir una señal a Dios y él se niega con una falsa piedad. El profeta responde con estos versículos, dirigidos a toda la casa de David.
 
 ### Reflexión
-Acaz rehúsa pedir señales para no «tentar a Dios», pero en realidad prefiere confiar en alianzas políticas. Isaías le dice que Dios mismo dará una señal: una joven concebirá y dará a luz un hijo, que se llamará Emmanuel, Dios con nosotros. La Iglesia ha reconocido en este anuncio el nacimiento de Jesús de la Virgen María, como narra Mateo. Lo central es el nombre: Dios no se queda lejos; se acerca. En momentos de miedo puede ser tentador buscar seguridades en otras partes. Hoy puedes preguntarte dónde buscas apoyo primero y ofrecer a Dios tu temor, recordando que su respuesta es presencia.
+Acaz rehúsa pedir señales para no «tentar a Dios», pero en realidad prefiere confiar en alianzas políticas. Isaías le dice que Dios mismo dará una señal: una virgen concebirá y dará a luz un hijo, que se llamará Emmanuel, Dios con nosotros. Mateo ve cumplido este anuncio en Jesús, nacido de la Virgen María, y así lo ha leído siempre la Iglesia. Lo central es el nombre: Dios no se queda lejos; se acerca. En momentos de miedo puede ser tentador buscar seguridades en otras partes. Hoy puedes preguntarte dónde buscas apoyo primero y ofrecer a Dios tu temor, recordando que su respuesta es presencia.
 
 ### Para meditar
 1. ¿En quién o en qué buscas seguridad cuando tienes miedo?
@@ -1255,7 +1255,7 @@ Emmanuel, Dios con nosotros, ven a nuestra vida. Cuando el miedo me lleve a busc
 El profeta Miqueas, contemporáneo de Isaías, denuncia las injusticias de Jerusalén. Después anuncia la esperanza. Estos versículos hablan de un pequeño pueblo de Judá y de un futuro gobernante que saldrá de allí.
 
 ### Reflexión
-Miqueas se fija en un lugar insignificante: Belén Efrata, pequeña entre los clanes de Judá. Y de allí saldrá el que gobernará a Israel, cuyos orígenes son antiguos, de días remotos. Dios elige lo pequeño y desde ahí actúa. Los magos, siglos más tarde, serán orientados por este texto. Y tú puedes leer en él un mensaje: no desprecies tu propia pequeñez ni la de tu entorno, no subestimes lo que Dios puede hacer en un lugar sencillo. Además, el pasaje anuncia que este pastor será grande hasta los confines de la tierra. Hoy puedes ofrecer a Dios tu «Belén», eso que te parece poco, y pedirle que lo use.
+Miqueas se fija en un lugar insignificante: Belén Efrata, pequeña entre los clanes de Judá. Y de allí saldrá el que gobernará a Israel, cuyos orígenes son antiguos, de días remotos. Dios elige lo pequeño y desde ahí actúa. Los magos, siglos más tarde, serán orientados por este texto. Y tú puedes leer en él un mensaje: no desprecies tu propia pequeñez ni la de tu entorno, no subestimes lo que Dios puede hacer en un lugar sencillo. Además, el pasaje anuncia que este pastor será grande hasta los confines de la tierra. Ofrece a Dios tu «Belén», eso que te parece poco, y pídele que lo use.
 
 ### Para meditar
 1. ¿Qué situación o lugar tuyo te parece demasiado pequeño para Dios?
@@ -1293,7 +1293,7 @@ Espíritu del Señor, tú ungiste a tu Hijo para consolar a los pobres y liberar
 Tras el pecado de Adán y Eva, Dios se dirige a la serpiente. Esta frase forma parte de su sentencia. La tradición cristiana la ha leído como un primer anuncio de la salvación.
 
 ### Reflexión
-Dios dice a la serpiente que habrá enemistad entre ella y la mujer, entre su descendencia y la de ella, y que esta le herirá la cabeza. En medio de la sentencia aparece, pues, una promesa de victoria. La Iglesia ha visto en esa «mujer» una figura de María, la madre del Salvador, preservada del pecado desde su concepción en vista de los méritos de su Hijo, como celebramos hoy. Es una verdad de fe que muestra el poder de la gracia: Dios puede preparar un corazón totalmente abierto a él. Hoy puedes dar gracias por María y pedirle que te ayude a abrirte a la gracia en tus propias luchas contra el mal.
+Dios dice a la serpiente que habrá enemistad entre ella y la mujer, entre su descendencia y la de ella, y que esta le herirá la cabeza. En medio de la sentencia aparece, pues, una promesa de victoria. La Iglesia ha visto en esa «mujer» una figura de María, la madre del Salvador, preservada del pecado desde su concepción en vista de los méritos de su Hijo, como celebramos hoy. Es una verdad de fe que muestra el poder de la gracia: Dios puede preparar un corazón totalmente abierto a él. Agradece a Dios el regalo de María y pídele que te ayude a abrirte a la gracia en tus propias luchas contra el mal.
 
 ### Para meditar
 1. ¿Qué lucha contra el mal te acompaña más en este momento?
@@ -1330,7 +1330,7 @@ Señor, Juan supo señalarte a ti y apartarse. Enséñame esa humildad. Que en e
 Juan Bautista está en la cárcel y oye hablar de lo que hace Jesús. Envía a algunos de sus discípulos con una pregunta. Estos versículos recogen la pregunta y la respuesta de Jesús.
 
 ### Reflexión
-Incluso Juan, que había señalado a Jesús como el Cordero, tiene dudas en la prisión. Preguntar no es pecado: es honestidad. Jesús no le responde con una definición, sino con hechos: los ciegos ven, los cojos andan, los leprosos quedan limpios, los sordos oyen, los muertos resucitan y a los pobres se anuncia la buena noticia. Y añade una bienaventuranza para quien no se escandalice de él. Quizá a ti también te cueste reconocer a Jesús cuando no actúa como esperabas. Hoy puedes llevarle con franqueza tus dudas y fijarte en las señales concretas de su acción a tu alrededor, aunque sean pequeñas.
+Incluso Juan, que había señalado a Jesús como el Cordero, tiene dudas en la prisión. Preguntar no es pecado: es honestidad. Jesús no le responde con una definición, sino con hechos: los ciegos ven, los cojos andan, los leprosos quedan limpios, los sordos oyen, los muertos resucitan y a los pobres se anuncia la buena noticia. Y añade una bienaventuranza para quien no se escandalice de él. Quizá a ti también te cueste reconocer a Jesús cuando no actúa como esperabas. Llévale con franqueza tus dudas y fíjate en las señales concretas de su acción a tu alrededor, aunque sean pequeñas.
 
 ### Para meditar
 1. ¿Qué duda no te has atrevido a plantear a Jesús?
@@ -1368,7 +1368,7 @@ Señor Jesús, que tú crezcas y yo disminuya. Libérame del afán de protagonis
 Es el final del libro de Isaías, que anuncia la restauración de Jerusalén tras el destierro. Dios promete paz y prosperidad a su pueblo con imágenes de consuelo. Estos versículos emplean la ternura de una madre para describirlo.
 
 ### Reflexión
-Dios compara su consuelo con el de una madre: os llevarán en brazos y os acariciarán sobre sus rodillas, como a un niño a quien su madre consuela. Es una de las imágenes más tiernas del Antiguo Testamento. La devoción a Nuestra Señora de Guadalupe, tan querida en tantos pueblos de América, expresa esa misma experiencia: sentirse acogido en el regazo de una madre que no abandona. María no sustituye a Dios, sino que hace visible su ternura. Hoy puedes llevarle a ella lo que te aflige, con la confianza con que un niño se acerca a su madre, y pedirle que te acompañe hasta Jesús.
+Dios compara su consuelo con el de una madre que lleva en brazos a su hijo y lo acaricia sobre sus rodillas. Es una de las imágenes más tiernas del Antiguo Testamento. La devoción a Nuestra Señora de Guadalupe, tan querida en tantos pueblos de América, expresa esa misma experiencia: sentirse acogido en el regazo de una madre que no abandona. María no sustituye a Dios, sino que hace visible su ternura. Lleva a María lo que te aflige, con la confianza con que un niño se acerca a su madre, y pídele que te acompañe hasta Jesús.
 
 ### Para meditar
 1. ¿Qué necesitas que te consuelen hoy como a un niño?
@@ -1406,7 +1406,7 @@ Dios que estás en medio de nosotros, te doy gracias porque te alegras con tu pu
 El Salmo 42 es el lamento de un israelita lejos del Templo. Compara su deseo de Dios con la sed de un animal. Estos versículos abren el salmo con esa imagen, antes de que el orante recuerde sus lágrimas y su esperanza.
 
 ### Reflexión
-El salmista usa una comparación vivida: como la cierva busca corrientes de agua, así mi alma te busca, Dios mío. Tiene sed del Dios vivo y se pregunta cuándo podrá ver su rostro. San Juan de la Cruz, místico y poeta, conoció bien esa sed y las noches en que Dios parece ausente. Su experiencia enseña que el anhelo es ya una forma de presencia y que la sequedad puede purificar el deseo. No necesitas sentir para creer. Hoy puedes presentar a Dios tu sed, sin disfrazarla, y pedirle que te sacie. Y recordar que quien desea de verdad a Dios no está lejos de encontrarlo.
+El salmista usa una comparación vivida: como la cierva busca corrientes de agua, así mi alma te busca, Dios mío. Tiene sed del Dios vivo y se pregunta cuándo podrá ver su rostro. San Juan de la Cruz, místico y poeta, conoció bien esa sed y las noches en que Dios parece ausente. Su experiencia enseña que el anhelo es ya una forma de presencia y que la sequedad puede purificar el deseo. No necesitas sentir para creer. Presenta a Dios tu sed, sin disfrazarla, y pídele que te sacie. Y recordar que quien desea de verdad a Dios no está lejos de encontrarlo.
 
 ### Para meditar
 1. ¿De qué tienes sed realmente?
@@ -1416,16 +1416,16 @@ El salmista usa una comparación vivida: como la cierva busca corrientes de agua
 ### Oración
 Dios vivo, mi alma tiene sed de ti. Cuando no sienta tu presencia, enséñame a perseverar y a amarte sin condiciones. Que mi deseo se purifique y que, como san Juan de la Cruz, descubra que me buscas más de lo que yo te busco. Amén.
 
-## 12-15 · Alegraos siempre en el Señor
+## 12-15 · Alégrense siempre en el Señor
 - Tema: La alegría que viene: Juan Bautista y Guadalupe
 - Cita: Flp 4,4-7
-- Relacionadas: Neh 8,10; Jn 15,11
+- Relacionadas: Ne 8,10; Jn 15,11
 
 ### Contexto
 Pablo escribe a los filipenses desde la cárcel. Esta carta está llena de afecto y de una alegría sorprendente en medio de la dificultad. Estos versículos cierran la carta con exhortaciones breves sobre la alegría, la serenidad y la oración.
 
 ### Reflexión
-Pablo ordena alegrarse siempre, y no desde una cómoda situación: lo escribe encarcelado. La alegría cristiana no depende de las circunstancias, sino de la cercanía del Señor. Por eso invita a no angustiarse por nada y a presentar a Dios todas las peticiones con acción de gracias. El fruto es una paz que supera todo entendimiento y que guardará corazón y pensamientos en Cristo Jesús. Fíjate en el orden: primero la oración confiada, luego la paz. Hoy puedes tomar una preocupación concreta y ponerla en palabras ante Dios, añadiendo una sincera gratitud por algo que sí tienes. Es un ejercicio sencillo que va abriendo espacio a la alegría.
+Pablo ordena alegrarse siempre, y no desde una cómoda situación: lo escribe encarcelado. La alegría cristiana no depende de las circunstancias, sino de la cercanía del Señor. Por eso invita a no angustiarse por nada y a presentar a Dios todas las peticiones con acción de gracias. El fruto es una paz que supera todo entendimiento y que guardará corazón y pensamientos en Cristo Jesús. Fíjate en el orden: primero la oración confiada, luego la paz. Toma una preocupación concreta y ponla en palabras ante Dios, añadiendo una sincera gratitud por algo que sí tienes. Es un ejercicio sencillo que va abriendo espacio a la alegría.
 
 ### Para meditar
 1. ¿Qué preocupación te roba la alegría estos días?
@@ -1460,10 +1460,10 @@ Dios de la luz, enséñame a ser testigo humilde de tu Hijo. Que mi vida no oscu
 - Relacionadas: Si 24,3-5; Col 1,15-17
 
 ### Contexto
-En el libro de los Proverbios, la Sabiduría habla en primera persona y se presenta como una figura personificada. En este pasaje cuenta su origen anterior al mundo. Es una de las lecturas que la Iglesia asocia con la primera de las antífonas «Oh» del Adviento.
+En el libro de los Proverbios, la Sabiduría habla en primera persona y se presenta como una figura personificada. En este pasaje cuenta su origen anterior al mundo. La Iglesia canta hoy la primera de las antífonas «Oh» del Adviento, «Oh Sabiduría», que evoca textos sapienciales como este.
 
 ### Reflexión
-La Sabiduría dice que el Señor la creó al principio de sus caminos, antes que sus obras antiguas, desde la eternidad, antes de que existieran los abismos, los manantiales o los montes. Antes que cualquier cosa, ya estaba. La Iglesia, al comenzar hoy las antífonas «Oh», invoca al Mesías como Sabiduría que sale de la boca del Altísimo y gobierna con suavidad y firmeza. Pides, pues, que venga a enseñarte el camino de la prudencia. Hoy puedes preguntarte si, en tus decisiones, buscas esa sabiduría de lo alto o solo cálculos. Ante una decisión pendiente, puedes dedicar unos minutos de silencio a pedirle luz antes de actuar.
+La Sabiduría habla de sí misma como anterior a todo lo creado: estaba al principio de los caminos del Señor, desde la eternidad, antes de que existieran los abismos, los manantiales o los montes. Antes que cualquier cosa, ya estaba. La Iglesia, al comenzar hoy las antífonas «Oh», invoca al Mesías como Sabiduría que sale de la boca del Altísimo y gobierna con suavidad y firmeza. Pides, pues, que venga a enseñarte el camino de la prudencia. Hoy puedes preguntarte si, en tus decisiones, buscas esa sabiduría de lo alto o solo cálculos. Ante una decisión pendiente, puedes dedicar unos minutos de silencio a pedirle luz antes de actuar.
 
 ### Para meditar
 1. ¿Qué decisión pendiente necesita sabiduría de lo alto?
@@ -1501,7 +1501,7 @@ Oh Adonai, Señor que hablaste a Moisés en la zarza, ven a rescatarnos con tu b
 Isaías anuncia que de la casa real de David, reducida a un tronco cortado, brotará un renuevo. Este versículo resume el efecto de esa llegada: el heredero será estandarte para los pueblos. Jesé es el padre del rey David.
 
 ### Reflexión
-La antífona de hoy invoca a Jesús como Raíz de Jesé, que te alzas como estandarte para los pueblos. El profeta dice que ese día la raíz será un signo hacia el cual acudirán las naciones y su morada será gloriosa. Una raíz parece algo oculto, humilde, pero de ella nace la vida. Dios actúa también así: en lo escondido prepara lo que dará fruto. Quizá en tu vida ves troncos cortados, proyectos truncados o relaciones rotas. El texto te recuerda que de lo que parece muerto puede salir un brote. Hoy puedes ofrecer a Dios esa parte tuya y esperar con paciencia lo que él haga germinar.
+La antífona de hoy invoca a Jesús como Raíz de Jesé, que te alzas como estandarte para los pueblos. El profeta dice que ese día la raíz será un signo hacia el cual acudirán las naciones y su morada será gloriosa. Una raíz parece algo oculto, humilde, pero de ella nace la vida. Dios actúa también así: en lo escondido prepara lo que dará fruto. Quizá en tu vida ves troncos cortados, proyectos truncados o relaciones rotas. El texto te recuerda que de lo que parece muerto puede salir un brote. Ofrece a Dios esa parte tuya y espera con paciencia lo que él haga germinar.
 
 ### Para meditar
 1. ¿Qué «tronco cortado» hay en tu vida?
@@ -1520,7 +1520,7 @@ Oh Raíz de Jesé, estandarte de los pueblos, ven a salvarnos. Haz brotar vida d
 Es la carta a la Iglesia de Filadelfia, una comunidad pequeña y fiel, dentro del Apocalipsis. Cristo se presenta con títulos que evocan a David. Estos versículos recogen su autopresentación y su promesa.
 
 ### Reflexión
-Cristo se presenta como el santo, el veraz, el que tiene la llave de David: lo que él abre nadie lo cierra y lo que cierra nadie lo abre. A una comunidad de poca fuerza le dice que ha puesto ante ella una puerta abierta que nadie puede cerrar. Eso es un aliento para quien se siente limitado. La antífona de hoy le pide que venga a sacar de la cárcel al cautivo y a los que viven en tinieblas. Quizá hay puertas que sientes cerradas: relaciones, oportunidades, ánimo. Hoy puedes pedirle que abra lo que debe abrirse y te ayude a aceptar lo que él cierra, confiando en que sabe más.
+Cristo se presenta como el santo, el veraz, el que tiene la llave de David: lo que él abre nadie lo cierra y lo que cierra nadie lo abre. A una comunidad de poca fuerza le dice que ha puesto ante ella una puerta abierta que nadie puede cerrar. Eso es un aliento para quien se siente limitado. La antífona de hoy le pide que venga a sacar de la cárcel al cautivo y a los que viven en tinieblas. Quizá hay puertas que sientes cerradas: relaciones, oportunidades, ánimo. Pídele que abra lo que debe abrirse y te ayude a aceptar lo que él cierra, confiando en que sabe más.
 
 ### Para meditar
 1. ¿Qué puerta cerrada te pesa más?
@@ -1539,7 +1539,7 @@ Oh Llave de David, tú abres y nadie cierra. Libera a los cautivos y a quienes v
 Zacarías, padre de Juan Bautista, recupera el habla tras el nacimiento de su hijo y proclama un canto profético, el Benedictus. Estos versículos pertenecen a su final, donde habla de la visita de Dios. Lucas lo sitúa antes del relato del nacimiento de Jesús.
 
 ### Reflexión
-Zacarías habla de la entrañable misericordia de nuestro Dios, por la cual nos visita el sol que nace de lo alto. Esa luz viene a iluminar a los que viven en tinieblas y en sombra de muerte, y a guiar nuestros pasos por el camino de la paz. Es la antífona de hoy: Oriens, Sol naciente. Hoy es el día más corto del año en el hemisferio norte, y la liturgia canta que la luz está por llegar. Aunque sea otra estación donde vives, la imagen vale: hay oscuridades que no puedes iluminar solo. Hoy puedes abrir una ventana, literal o simbólica, y pedir al Señor que ilumine una sombra concreta.
+Zacarías habla de la entrañable misericordia de nuestro Dios, por la cual nos visita el sol que nace de lo alto. Esa luz viene a iluminar a los que viven en tinieblas y en sombra de muerte, y a guiar nuestros pasos por el camino de la paz. Es la antífona de hoy: Oriens, Sol naciente. Por estas fechas se da en el hemisferio norte el día más corto del año, y la liturgia canta que la luz está por llegar. Aunque sea otra estación donde vives, la imagen vale: hay oscuridades que no puedes iluminar solo. Hoy puedes abrir una ventana, literal o simbólica, y pedir al Señor que ilumine una sombra concreta.
 
 ### Para meditar
 1. ¿Qué sombra de tu vida necesita luz?
@@ -1552,7 +1552,7 @@ Oh Sol que naces de lo alto, luz eterna y sol de justicia, ven a iluminar a quie
 ## 12-22 · Oh Rey de las naciones
 - Tema: «Oh» de Adviento: el Mesías esperado
 - Cita: Ef 2,14-16
-- Relacionadas: Gal 3,28; Jn 10,16
+- Relacionadas: Ga 3,28; Jn 10,16
 
 ### Contexto
 Pablo escribe a los efesios, entre los que hay cristianos de origen judío y de origen pagano. En este pasaje explica cómo Cristo ha unido a ambos grupos. Habla de su muerte y de su obra de paz.
@@ -1615,11 +1615,11 @@ Bendito seas, Señor, Dios de Israel, que visitas y redimes a tu pueblo. Esta no
 Lucas ha narrado el censo y el nacimiento de Jesús en Belén. Ahora el relato se dirige a unos pastores que velan en el campo. A ellos llega primero el anuncio del ángel y el canto de la multitud celeste.
 
 ### Reflexión
-La noticia más importante de la historia no llega a los poderosos, sino a unos pastores que guardaban rebaños de noche. El ángel los tranquiliza y les anuncia una gran alegría para todo el pueblo: ha nacido el Salvador, que es el Mesías, el Señor. La señal es desconcertante: un niño envuelto en pañales y acostado en un pesebre. Dios elige lo pequeño y lo frágil para hacerse cercano. Después, el cielo canta gloria a Dios y paz a los hombres que ama. Hoy puedes detenerte ante esa imagen y dejar que te hable de la ternura de Dios, que no impone sino que se ofrece desde la pobreza.
+La noticia más importante de la historia no llega a los poderosos, sino a unos pastores que guardaban rebaños de noche. El ángel los tranquiliza y les anuncia una gran alegría para todo el pueblo: ha nacido el Salvador, que es el Mesías, el Señor. La señal es desconcertante: un niño envuelto en pañales y acostado en un pesebre. Dios elige lo pequeño y lo frágil para hacerse cercano. Después, el cielo canta gloria a Dios y paz a los hombres que ama. Detente ante esa imagen y deja que te hable de la ternura de Dios, que no impone sino que se ofrece desde la pobreza.
 
 ### Para meditar
 1. ¿Qué te dice que Dios nazca como un niño pobre?
-2. ¿Qué miedo necesitas que el «no temáis» del ángel calme?
+2. ¿Qué miedo necesitas que el «no teman» del ángel calme?
 3. ¿Cómo compartes hoy la alegría de esta noticia?
 
 ### Oración
@@ -1653,7 +1653,7 @@ Señor Jesús, tú diste a Esteban la fuerza de perdonar a sus verdugos. Concéd
 La primera carta de Juan comienza sin saludo, como un prólogo solemne. El autor habla en nombre de quienes han conocido personalmente a Jesús. Estos versículos presentan el testimonio y el propósito de la carta.
 
 ### Reflexión
-Juan habla de lo que ha oído, visto con sus ojos, contemplado y tocado con sus manos acerca de la Palabra de vida. No transmite una teoría sino una experiencia física, concreta, de encuentro con alguien. Eso es lo que celebramos en Navidad: Dios se ha dejado ver y tocar. Y lo cuenta para que tú también tengas comunión con ellos y con el Padre y su Hijo, y para que su alegría sea completa. La fe cristiana comienza en testigos que comparten lo vivido. Hoy puedes recordar quién te comunicó a Jesús de modo palpable, con su vida, y pensar qué encuentro tuyo con él podrías compartir con alguien esta semana.
+Juan habla de lo que ha oído, visto con sus ojos, contemplado y tocado con sus manos acerca de la Palabra de vida. No transmite una teoría sino una experiencia física, concreta, de encuentro con alguien. Eso es lo que celebramos en Navidad: Dios se ha dejado ver y tocar. Y lo cuenta para que tú también tengas comunión con ellos y con el Padre y su Hijo, y para que su alegría sea completa. La fe cristiana comienza en testigos que comparten lo vivido. Recuerda quién te comunicó a Jesús de modo palpable, con su vida, y piensa qué encuentro tuyo con él podrías compartir con alguien esta semana.
 
 ### Para meditar
 1. ¿Qué experiencia concreta de Jesús puedes compartir?
@@ -1684,14 +1684,14 @@ Dios de los inocentes, acoge a los niños que mueren víctimas de la violencia y
 
 ## 12-29 · Cuando llegó la plenitud de los tiempos
 - Tema: Navidad: el Verbo se hizo carne
-- Cita: Gal 4,4-7
+- Cita: Ga 4,4-7
 - Relacionadas: Rm 8,15-17; Jn 1,12
 
 ### Contexto
 Pablo escribe a los gálatas para defender la libertad cristiana frente a quienes querían imponerles la Ley. Antes de este pasaje compara la situación anterior a Cristo con la de un heredero menor de edad. Estos versículos explican el cambio que trae la venida del Hijo.
 
 ### Reflexión
-Pablo resume la Navidad en una frase: cuando llegó la plenitud de los tiempos, Dios envió a su Hijo, nacido de mujer, nacido bajo la Ley, para rescatar a los que estaban bajo ella y que recibiéramos la filiación adoptiva. El fin del Hijo hecho hombre es hacerte hijo: puedes llamar a Dios «Abbá, Padre» porque el Espíritu clama en tu corazón. Ya no eres siervo, sino hijo, y heredero. Esta es la buena noticia de la Navidad. Hoy puedes preguntarte si rezas como siervo que cumple o como hijo que confía, y dejar que el Espíritu pronuncie en ti esa palabra tierna: Padre.
+Pablo resume la Navidad en una frase: cuando llegó la plenitud de los tiempos, Dios envió a su Hijo, nacido de mujer, nacido bajo la Ley, para rescatar a quienes estaban bajo la Ley y hacernos hijos adoptivos. El fin del Hijo hecho hombre es hacerte hijo: puedes llamar a Dios «Abbá, Padre» porque el Espíritu clama en tu corazón. Ya no eres siervo, sino hijo, y heredero. Esta es la buena noticia de la Navidad. Hoy puedes preguntarte si rezas como siervo que cumple o como hijo que confía, y dejar que el Espíritu pronuncie en ti esa palabra tierna: Padre.
 
 ### Para meditar
 1. ¿Te sientes más siervo o más hijo cuando rezas?
@@ -1710,7 +1710,7 @@ Padre, tú enviaste a tu Hijo para que fuéramos hijos tuyos. Que tu Espíritu c
 Es la parte central del prólogo del Evangelio de Juan, que había hablado del Verbo con Dios desde el principio. Hasta aquí ha mencionado el rechazo y la acogida. Estos versículos dan el paso decisivo: la encarnación.
 
 ### Reflexión
-Juan dice de manera sobria algo inaudito: el Verbo se hizo carne y puso su morada entre nosotros. Carne significa fragilidad, cansancio, límites. Dios no se disfrazó de hombre: se hizo uno de nosotros. Habitó, literalmente acampó, entre los humanos. Y quienes lo vieron contemplaron su gloria, llena de gracia y de verdad. De su plenitud todos hemos recibido, gracia tras gracia. Eso significa que hay en ti una abundancia recibida que no has producido. Hoy puedes hacer una lista de gracias de este año y mirarla con asombro. Y recordar que Dios no se avergüenza de tu humanidad, porque la ha asumido por completo.
+Juan dice de manera sobria algo inaudito: el Verbo se hizo carne y puso su morada entre nosotros. Carne significa fragilidad, cansancio, límites. Dios no se disfrazó de hombre: se hizo uno de nosotros. Habitó, literalmente acampó, entre los humanos. Y quienes lo vieron contemplaron su gloria, llena de gracia y de verdad. De su plenitud todos hemos recibido, gracia tras gracia. Eso significa que hay en ti una abundancia recibida que no has producido. Haz una lista de gracias de este año y míralas con asombro. Y recordar que Dios no se avergüenza de tu humanidad, porque la ha asumido por completo.
 
 ### Para meditar
 1. ¿Qué aspecto de tu humanidad te cuesta aceptar?

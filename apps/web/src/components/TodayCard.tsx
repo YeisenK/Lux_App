@@ -8,6 +8,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { useLiturgicalDay, useToday } from '@/hooks/useToday';
 import { firstWords, getDailyEntry, loadDailyVerse, verseText } from '@/lib/daily/select';
 import { getDb } from '@/lib/db';
+import { pushWidgetVerse } from '@/lib/native/widget';
 import { LiturgyHeader } from './LiturgyHeader';
 
 /** Tarjeta de Inicio: cabecera litúrgica y versículo del día. */
@@ -31,6 +32,7 @@ export function TodayCard() {
       const found = await getDailyEntry(getDb(), today!);
       if (!found) return null;
       const verse = await loadDailyVerse(getDb(), found.entry, versions.data!, preferred);
+      void pushWidgetVerse(today!, verse);
       return { found, verse };
     },
   });

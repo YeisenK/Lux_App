@@ -1,33 +1,47 @@
-Lux es una aplicación para leer y estudiar la Biblia católica, con una pequeña biblioteca de cultura hispánica y textos espirituales. Es software libre, no tiene cuentas, no muestra anuncios y no recoge ningún dato tuyo.
+Lux es una aplicación católica para leer la Biblia, rezar cada día y seguir el año litúrgico. Es software libre, no tiene cuentas, no muestra anuncios y no recoge ningún dato tuyo.
 
-CONTENIDO QUE PUEDES DESCARGAR
-La aplicación no trae textos de terceros incrustados: tú eliges qué descargar desde la sección «Contenido», y todo queda guardado en tu dispositivo para leerlo sin conexión. El repositorio oficial incluye, entre otros:
-• Vulgata Clementina (latín)
-• Biblia Douay-Rheims, edición de 1899 (inglés)
-• Nuevo Testamento de Scío de San Miguel (español)
-• Cultura hispánica: Martín Fierro, Versos sencillos, Azul…, Comentarios reales de los incas, Tradiciones peruanas, Romancero viejo y poemas de sor Juana Inés de la Cruz
-• Devocionario católico
-• Clásicos espirituales, como las Confesiones de san Agustín
+ORACIÓN
+• Devocionario con oraciones clásicas organizadas por categorías.
+• Santo Rosario guiado, con los misterios del día y, si quieres, con voz.
+• Rutinas de oración con recordatorios: elige las oraciones y la hora.
+• Novenas y letanías para cada intención.
+• Examen de conciencia, Vía Crucis y Vía Lucis.
+• Oración de las Horas con textos de dominio público, rotulada como tal.
+• Favoritos e historial de lo que has rezado.
 
-Todo el contenido oficial procede de fuentes de dominio público; cada paquete muestra su fuente, su licencia y su procedencia en «Fuentes y licencias». Si lo deseas, también puedes añadir repositorios de contenido de terceros, que se marcan como tales.
+CADA DÍA
+• Evangelio y versículo del día.
+• Santo del día y calendario litúrgico (calendario romano general o propio de México).
+• Avisos opcionales en tu teléfono, programados localmente.
+• NUEVO: widget de pantalla de inicio «Versículo del día».
 
-QUÉ PUEDES HACER
-• Leer por libro y capítulo, o ir directamente a una cita.
-• Comparar versiones en paralelo, verso a verso.
-• Buscar en todo el texto que hayas descargado, con búsqueda aproximada y por frase.
-• Guardar marcadores y retomar la lectura donde la dejaste.
-• Copiar o compartir un versículo como texto o como imagen.
-• Elegir tema claro, oscuro o sepia, y ajustar el tamaño de letra y el interlineado.
-• Leer los documentos de la biblioteca (poesía, prosa, devocionario).
-• Exportar e importar una copia de seguridad de tus marcadores y ajustes para cambiar de dispositivo.
+BIBLIA
+• Biblias incluidas que funcionan sin conexión desde el primer uso: Biblia libre Latinoamericana, Nuevo Testamento de Scío de San Miguel y Vulgata Clementina (latín). Además puedes descargar otras versiones.
+• Lee por libro y capítulo, o ve directo a una cita.
+• Compara versiones en paralelo, verso a verso.
+• Busca en todo el texto instalado.
+• Marcadores, notas, historial y retomar donde lo dejaste.
+• Copia o comparte un versículo como texto o imagen.
+
+FORMACIÓN Y BIBLIOTECA
+• Itinerarios de formación y contenidos para profundizar en la fe.
+• Biblioteca de obras de dominio público: Martín Fierro, Versos sencillos, Confesiones de san Agustín y más.
+• Tu biblioteca personal: importa tus propios libros (EPUB, PDF, texto, Markdown, HTML, FB2) y léelos dentro de la app.
+• Cuadros de arte sacro de dominio público.
+
+AJUSTES
+• Tema claro, oscuro o sepia; tamaño de letra e interlineado.
+• Copia de seguridad exportable e importable de tus marcadores y ajustes.
+
+Los textos incluidos o descargables proceden de fuentes de dominio público o de licencia libre; cada uno muestra su fuente y licencia en «Fuentes y licencias». Algunas traducciones modernas son borradores sin aprobación eclesiástica y así se indica.
 
 PRIVACIDAD Y LIBERTAD
 • Sin cuentas ni registro.
 • Sin anuncios.
 • Sin rastreo ni analítica.
-• Tus marcadores, historial y ajustes se guardan solo en tu dispositivo.
-• Una vez descargado el contenido, funciona sin conexión.
-• La única actividad de red es la descarga de paquetes de contenido que tú pides, desde repositorios públicos.
-• Software libre bajo licencia AGPL-3.0: puedes revisar y mejorar el código en https://github.com/YeisenK/Libre_Biblia
+• Tus marcadores, notas, historial, rutinas y libros importados se guardan solo en tu dispositivo.
+• Los archivos que importas no salen de tu teléfono.
+• La única actividad de red es la descarga opcional de contenido adicional que tú pides, desde repositorios públicos.
+• Software libre bajo licencia AGPL-3.0: https://github.com/YeisenK/Lux_App
 
-Política de privacidad: https://github.com/YeisenK/Libre_Biblia/blob/main/PRIVACY.md
+Política de privacidad: https://github.com/YeisenK/Lux_App/blob/main/PRIVACY.md

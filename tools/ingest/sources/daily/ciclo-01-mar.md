@@ -193,7 +193,7 @@ Pablo afirma que todos los bautizados se han revestido de Cristo, como quien se 
 
 ### Para meditar
 1. ¿A quién miras hoy desde arriba o desde fuera, quizá sin darte cuenta?
-2. ¿Qué cambia en tu manera de tratar a los demás si todos estáis revestidos de Cristo?
+2. ¿Qué cambia en tu manera de tratar a los demás si todos están revestidos de Cristo?
 
 ### Oración
 Señor, que nos hiciste hijos en el bautismo, quita de mí toda superioridad. Ayúdame a ver a cada persona como hermano y a construir una comunidad donde nadie sobre ni falte. Revísteme de tu humildad y tu amor. Amén.
@@ -225,7 +225,7 @@ Padre bueno, tú me lavaste y me hiciste nacer de nuevo sin que yo hiciera nada 
 Es el final del primer discurso de Pedro tras Pentecostés. Los oyentes, conmovidos al saber que habían rechazado al Mesías, preguntan qué deben hacer. La respuesta de Pedro es la primera invitación al bautismo cristiano.
 
 ### Reflexión
-Ante la pregunta «¿qué hacemos?», Pedro no propone una lista de tareas. Dice: cambiad de vida, bautizaos, y recibiréis el Espíritu. La promesa alcanza a ustedes, a sus hijos y a los que están lejos: es amplia, no reservada a unos pocos. Fíjate en el orden: primero viene la acogida del perdón y del Espíritu; luego, la vida nueva. A veces olvidamos que el bautismo no termina en el agua, sino que abre una relación continua con el Espíritu. Hoy puedes pedirle de manera sencilla que te enseñe a vivir lo que ya eres.
+Ante la pregunta «¿qué hacemos?», Pedro no propone una lista de tareas. Dice: cambien de vida, bautícense y recibirán el Espíritu. La promesa alcanza a ustedes, a sus hijos y a los que están lejos: es amplia, no reservada a unos pocos. Fíjate en el orden: primero viene la acogida del perdón y del Espíritu; luego, la vida nueva. A veces olvidamos que el bautismo no termina en el agua, sino que abre una relación continua con el Espíritu. Hoy puedes pedirle de manera sencilla que te enseñe a vivir lo que ya eres.
 
 ### Para meditar
 1. ¿Pides al Espíritu Santo su ayuda en tus decisiones de cada día?
@@ -369,7 +369,7 @@ Dios de la tormenta y del silencio, no entiendo muchas cosas y a veces me duele.
 En el evangelio de Marcos, Jesús acaba de proclamar que el reino de Dios está cerca. Caminando junto al lago de Galilea ve a dos pares de hermanos pescadores y los llama a seguirlo.
 
 ### Reflexión
-Jesús no llama a gente especialmente preparada, sino a pescadores trabajando. Les propone un cambio de oficio: serán pescadores de hombres. Lo llamativo es la rapidez: dejan las redes y lo siguen, y Santiago y Juan incluso dejan a su padre con los jornaleros. Seguir a Jesús siempre implica dejar algo, y no siempre lo que esperamos. Pero fíjate en el verbo: él dice «venid conmigo», no «id por vuestra cuenta». La vocación es ante todo una compañía. Hoy puedes preguntarte a qué te está llamando en lo concreto y qué «redes» te frenan para responder.
+Jesús no llama a gente especialmente preparada, sino a pescadores trabajando. Les propone un cambio de oficio: serán pescadores de hombres. Lo llamativo es la rapidez: dejan las redes y lo siguen, y Santiago y Juan incluso dejan a su padre con los jornaleros. Seguir a Jesús siempre implica dejar algo, y no siempre lo que esperamos. Pero fíjate en el verbo: él dice «vengan conmigo», no «vayan por su cuenta». La vocación es ante todo una compañía. Hoy puedes preguntarte a qué te está llamando en lo concreto y qué «redes» te frenan para responder.
 
 ### Para meditar
 1. ¿Qué «redes» te retienen cuando sientes que Jesús te llama a algo más?
@@ -477,7 +477,7 @@ Jesús, que llamaste a Mateo desde su mesa de cuentas, llámame también a mí t
 Juan el Bautista predica en el desierto un bautismo de conversión. Las multitudes, impresionadas, le preguntan qué deben hacer, y él responde de manera distinta según se trate de gente común, publicanos o soldados.
 
 ### Reflexión
-La conversión que propone Juan es sorprendentemente concreta: quien tenga dos túnicas, que dé una; quien reparte impuestos, que no exija más de lo debido; los soldados, que no extorsionen. No pide gestos heroicos, sino honradez en el oficio de cada uno. Convertirse es cambiar justamente allí donde vives, en tu trabajo, tu casa, tu dinero. Esto desinfla las ideas vagas sobre «ser mejores» y las vuelve preguntas pequeñas: ¿qué hago con lo que me sobra?, ¿trato con justicia a quien depende de mí? Hoy puedes elegir una de esas pequeñas decisiones y cumplirla.
+La conversión que propone Juan es sorprendentemente concreta: quien tenga dos túnicas, que dé una; quien cobra impuestos, que no exija más de lo debido; los soldados, que no extorsionen. No pide gestos heroicos, sino honradez en el oficio de cada uno. Convertirse es cambiar justamente allí donde vives, en tu trabajo, tu casa, tu dinero. Esto desinfla las ideas vagas sobre «ser mejores» y las vuelve preguntas pequeñas: ¿qué hago con lo que me sobra?, ¿trato con justicia a quien depende de mí? Hoy puedes elegir una de esas pequeñas decisiones y cumplirla.
 
 ### Para meditar
 1. ¿Qué te sobra que otro necesita? ¿Qué impide compartirlo?
@@ -639,11 +639,11 @@ Dios santo, que te revelaste a Moisés en la zarza, enséñame a reconocer tu pr
 Moisés, enviado por Dios a liberar a Israel, pone una objeción: si los israelitas le preguntan cómo se llama el Dios que lo envía, ¿qué responderá? Dios le da una respuesta misteriosa.
 
 ### Reflexión
-Dios se presenta con un nombre que no encierra: «Yo soy el que soy», o «Yo estaré con vosotros». No es una definición, sino una promesa de presencia. No da una fórmula para manipularlo, sino la certeza de que estará. Eso explica por qué los israelitas no pronunciaban su nombre: no es algo que se pueda manejar. Cuando necesites imaginar a Dios, evita convertirlo en una idea cómoda; él sigue siendo mayor que tus imágenes. Y a la vez, la seguridad de su compañía sostiene a Moisés. Hoy puedes repetir en tu interior esa afirmación, «Yo soy», y descansar en que está contigo.
+Dios se presenta con un nombre que no encierra: «Yo soy el que soy», que también puede entenderse «Yo seré el que seré». Más que una definición, sugiere una presencia que no se agota. No da una fórmula para manipularlo, sino la certeza de que estará. Con el tiempo, por respeto, los israelitas dejaron de pronunciar su nombre: no es algo que se pueda manejar. Cuando necesites imaginar a Dios, evita convertirlo en una idea cómoda; él sigue siendo mayor que tus imágenes. Y a la vez, la seguridad de su compañía sostiene a Moisés. Hoy puedes repetir en tu interior esa afirmación, «Yo soy», y descansar en que está contigo.
 
 ### Para meditar
 1. ¿Qué imagen de Dios te resulta demasiado pequeña o cómoda?
-2. ¿Qué cambia si piensas que su nombre significa «estaré contigo»?
+2. ¿Qué cambia si piensas que su nombre habla de alguien que está y estará contigo?
 
 ### Oración
 Señor, tú que eres y estás, no permitas que reduzca tu misterio a mis ideas. Dame la seguridad de que caminas conmigo y la humildad de adorarte sin entenderte del todo. Amén.
@@ -675,7 +675,7 @@ Señor, que abriste un camino en el mar, abre uno también en mis callejones. Da
 El pueblo murmura en el desierto porque tiene hambre. Dios promete enviar pan del cielo. Por la tarde llegan codornices y por la mañana aparece sobre el suelo algo fino y blanco que los israelitas llaman maná.
 
 ### Reflexión
-Ante algo desconocido, preguntan: «¿qué es esto?». Moisés responde: es el pan que Dios os da. El maná aparece cada día en la cantidad justa, y no se puede guardar para el mañana. Eso educa la confianza: cada jornada trae su alimento. En una cultura que acumula por miedo, el desierto enseña a vivir de lo recibido. A menudo el don de Dios llega con un aspecto que no esperábamos y hay que preguntarse «¿qué es esto?» antes de reconocerlo como regalo. Hoy puedes mirar lo que tienes sobre tu mesa y en tu día como el maná de hoy.
+Ante algo desconocido, preguntan: «¿qué es esto?». Moisés responde: es el pan que Dios les da. El maná aparece cada día en la cantidad justa, y no se puede guardar para el mañana. Eso educa la confianza: cada jornada trae su alimento. En una cultura que acumula por miedo, el desierto enseña a vivir de lo recibido. A menudo el don de Dios llega con un aspecto que no esperábamos y hay que preguntarse «¿qué es esto?» antes de reconocerlo como regalo. Hoy puedes mirar lo que tienes sobre tu mesa y en tu día como el maná de hoy.
 
 ### Para meditar
 1. ¿Qué don de Dios no reconociste al principio por llegar de modo inesperado?
@@ -693,7 +693,7 @@ Padre, danos hoy nuestro pan. Enséñame a vivir del don de cada día sin guarda
 Tres meses después de salir de Egipto, los israelitas acampan frente al monte Sinaí. Moisés sube y Dios le encarga recordar al pueblo lo que ha hecho por ellos y proponerles la alianza.
 
 ### Reflexión
-Antes de pedir nada, Dios recuerda lo que ha hecho: «os he llevado sobre alas de águila». La alianza empieza con memoria agradecida, no con exigencia. Luego propone: si escucháis mi voz y guardáis mi alianza, seréis mi propiedad entre todos los pueblos. Dios no impone; propone y el pueblo responderá. En la vida de fe también ocurre así: lo primero es lo que Dios ha hecho por ti, y tu respuesta nace de ahí. Hoy puedes hacer memoria de algún momento en que sentiste que te llevaba «sobre alas», y desde ese recuerdo preguntarte qué respuesta le das.
+Antes de pedir nada, Dios recuerda lo que ha hecho: «los he llevado sobre alas de águila». La alianza empieza con memoria agradecida, no con exigencia. Luego propone: si escuchan mi voz y guardan mi alianza, serán mi propiedad entre todos los pueblos. Dios no impone; propone y el pueblo responderá. En la vida de fe también ocurre así: lo primero es lo que Dios ha hecho por ti, y tu respuesta nace de ahí. Hoy puedes hacer memoria de algún momento en que sentiste que te llevaba «sobre alas», y desde ese recuerdo preguntarte qué respuesta le das.
 
 ### Para meditar
 1. ¿Cuándo has sentido que Dios te llevaba, como sobre alas de águila?
@@ -744,10 +744,10 @@ Señor, amigo de Moisés, quiero hablar contigo sin prisas. Que tu presencia vay
 - Relacionadas: Lc 1,28; Ap 21,2
 
 ### Contexto
-Isaías habla en nombre de un pueblo que celebra la liberación tras el destierro. Poco antes ha anunciado la buena noticia para los pobres. En este tramo el profeta prorrumpe en una alegría de fiesta de bodas. La liturgia aplica estas palabras a María.
+Isaías habla en nombre de un pueblo que celebra la liberación tras el destierro. Poco antes ha anunciado la buena noticia para los pobres. En este tramo el profeta prorrumpe en una alegría de fiesta de bodas. La tradición cristiana ha aplicado estas palabras a María.
 
 ### Reflexión
-Este canto de alegría se pone hoy en boca de María, la Virgen de Lourdes. La imagen es de fiesta: un novio con sus mejores galas, una novia con sus joyas. Pero la alegría no viene de lo que uno se ha puesto, sino de lo que Dios le ha puesto: vestiduras de salvación y manto de justicia. Lourdes evoca peregrinos, enfermos y personas que llegan con una carga. A todos se les ofrece lo mismo: dejarse vestir de nuevo por Dios y recibir un traje que no se compra ni se gana. Quizá hoy necesites quitarte algo, un rencor, un fracaso, una etiqueta que te pusieron, para que sea él quien te vista.
+Este canto de alegría puede ponerse hoy en boca de María, la Virgen de Lourdes. La imagen es de fiesta: un novio con sus mejores galas, una novia con sus joyas. Pero la alegría no viene de lo que uno se ha puesto, sino de lo que Dios le ha puesto: vestiduras de salvación y manto de justicia. Lourdes evoca peregrinos, enfermos y personas que llegan con una carga. A todos se les ofrece lo mismo: dejarse vestir de nuevo por Dios y recibir un traje que no se compra ni se gana. Quizá hoy necesites quitarte algo, un rencor, un fracaso, una etiqueta que te pusieron, para que sea él quien te vista.
 
 ### Para meditar
 1. ¿Qué etiqueta o carga necesitas dejar para que Dios te vista de nuevo?
@@ -873,14 +873,14 @@ Jesús, que llevas la Ley a su plenitud, cambia mi corazón y no solo mi conduct
 El salmo 51 es el gran salmo penitencial. La tradición lo atribuye a David después de que el profeta Natán le reprochara su pecado. Quien lo reza se presenta a Dios sin excusas.
 
 ### Reflexión
-El salmista no empieza explicando sus razones; empieza pidiendo misericordia. Se apoya no en su mérito, sino en la bondad de Dios y en su inmensa compasión. Luego reconoce con claridad su culpa: tengo presente mi pecado. Es un equilibrio delicado: sin negar la falta, sin hundirse en ella. Reconocer el mal es el primer paso de la sanación, y se hace ante Dios, que no se asusta de lo que somos. Quizá hoy haya algo que llevas contra ti mismo y no te atreves a nombrar. Puedes decirlo en voz baja, sin adornos, apoyado en esa compasión.
+El salmista no empieza explicando sus razones; empieza pidiendo misericordia. Se apoya no en su mérito, sino en la bondad de Dios y en su ternura. Luego reconoce con claridad su culpa: tengo presente mi pecado. Es un equilibrio delicado: sin negar la falta, sin hundirse en ella. Reconocer el mal es el primer paso de la sanación, y se hace ante Dios, que no se asusta de lo que somos. Quizá hoy haya algo que llevas contra ti mismo y no te atreves a nombrar. Puedes decirlo en voz baja, sin adornos, apoyado en esa compasión.
 
 ### Para meditar
 1. ¿Qué falta tuya llevas sin nombrar ante Dios?
 2. ¿Te cuesta más reconocer el pecado o creer en la misericordia?
 
 ### Oración
-Ten piedad de mí, Dios mío, según tu bondad y tu inmensa compasión. No me escondo de ti: reconozco mi pecado sin adornos ni excusas. Lávame de mi culpa, devuélveme la paz y enséñame a creer que tu misericordia es más grande que mi falta. Amén.
+Ten piedad de mí, Dios mío, tú que eres bueno y compasivo. No me escondo de ti: reconozco mi pecado sin adornos ni excusas. Lávame de mi culpa, devuélveme la paz y enséñame a creer que tu misericordia es más grande que mi falta. Amén.
 
 ## 02-19 · ¿Dónde estás?
 - Tema: El pecado y la misericordia
@@ -918,7 +918,7 @@ David reconoce de inmediato: he pecado contra el Señor. Sin justificaciones ni 
 ### Oración
 Señor, tú me muestras la verdad con paciencia. Dame humildad para reconocer mis fallos sin excusas y fe para creer que tu perdón es más grande que mi culpa. Cura lo que he herido. Amén.
 
-## 02-21 · Aunque vuestros pecados sean como grana
+## 02-21 · Aunque sus pecados sean como la grana
 - Tema: El pecado y la misericordia
 - Cita: Is 1,16-18
 - Relacionadas: Sal 103,10-12; Mi 7,18-19
@@ -1098,7 +1098,7 @@ El pueblo de Nínive cree a Dios y se pone a ayunar, empezando por el rey: se le
 ### Oración
 Dios compasivo, tú no quieres la perdición de nadie. Dame un corazón dispuesto a cambiar y esperanza para quienes parecen perdidos. Que nunca me cierre a tu misericordia ni a la de los demás. Amén.
 
-## 03-02 · Acercaos a Dios
+## 03-02 · Acérquense a Dios
 - Tema: Conversión, penitencia y ayuno
 - Cita: St 4,8-10
 - Relacionadas: Za 1,3; Jl 2,12
@@ -1107,7 +1107,7 @@ Dios compasivo, tú no quieres la perdición de nadie. Dame un corazón dispuest
 La carta de Santiago amonesta a una comunidad dividida por envidias y ansias de poder. Tras reprochar la mundanidad, el autor invita a dar el paso hacia Dios con una serie de exhortaciones.
 
 ### Reflexión
-«Acercaos a Dios y él se acercará a vosotros.» Es una promesa de reciprocidad: el primer paso es tuyo, pero él viene al encuentro. Santiago pide limpiar las manos y purificar el corazón, lo cual implica llanto y reconocimiento de la propia situación. Termina con una invitación a la humildad: él os levantará. Es el mismo movimiento de toda conversión: bajar para ser levantado. No se trata de humillarse como quien se destruye, sino de ponerse en el lugar verdadero. Hoy puedes dar un paso muy simple hacia Dios, una oración, una confesión pendiente, un perdón, y confiar en que sale a tu encuentro.
+«Acérquense a Dios y él se acercará a ustedes.» Es una promesa de reciprocidad: el primer paso es tuyo, pero él viene al encuentro. Santiago pide limpiar las manos y purificar el corazón, lo cual implica llanto y reconocimiento de la propia situación. Termina con una invitación a la humildad: él los levantará. Es el mismo movimiento de toda conversión: bajar para ser levantado. No se trata de humillarse como quien se destruye, sino de ponerse en el lugar verdadero. Hoy puedes dar un paso muy simple hacia Dios, una oración, una confesión pendiente, un perdón, y confiar en que sale a tu encuentro.
 
 ### Para meditar
 1. ¿Cuál es el primer paso que podrías dar hoy hacia Dios?
@@ -1467,7 +1467,7 @@ Señor, mi roca y mi refugio, aquieta mi alma. Que sepa descansar en ti y no en 
 Al despertar de su sueño, José tiene que decidir. Estos dos versículos cuentan su respuesta y cierran el relato del nacimiento de Jesús en el evangelio de Mateo.
 
 ### Reflexión
-La reacción de José es muy escueta: despertó, hizo lo que el ángel le había mandado, recibió a su mujer, y puso el nombre al niño. Nada más. No se registra un solo diálogo suyo en todo el evangelio. Su grandeza es la de la acción discreta. Al ponerle el nombre Jesús, lo reconoce como suyo ante la ley y la sociedad: es padre de Jesús por su cuidado y su obediencia. La fidelidad no siempre consiste en actos llamativos, sino en cumplir bien lo que corresponde, día tras día. Hoy puedes mirar tus pequeñas responsabilidades y hacerlas con la misma exactitud humilde.
+La reacción de José es muy escueta: despertó, hizo lo que el ángel le había mandado, recibió a su mujer, y puso el nombre al niño. Nada más. No se registra un solo diálogo suyo en todo el evangelio. Su grandeza es la de la acción discreta. Al ponerle el nombre Jesús, lo reconoce como suyo ante la ley y la sociedad: ejerce de padre de Jesús con su cuidado y su obediencia. La fidelidad no siempre consiste en actos llamativos, sino en cumplir bien lo que corresponde, día tras día. Hoy puedes mirar tus pequeñas responsabilidades y hacerlas con la misma exactitud humilde.
 
 ### Para meditar
 1. ¿Qué tarea pequeña y escondida podrías hoy hacer con especial cuidado?
@@ -1476,23 +1476,23 @@ La reacción de José es muy escueta: despertó, hizo lo que el ángel le había
 ### Oración
 San José, hombre silencioso y obediente, enséñame a cumplir mis deberes sin hacer ruido. Que mi vida sea una fidelidad cotidiana, hecha de gestos pequeños, para gloria de Dios y bien de los míos. Amén.
 
-## 03-23 · El hijo del carpintero
+## 03-23 · El carpintero de Nazaret
 - Tema: San José y la fidelidad silenciosa
-- Cita: Mt 13,54-56
-- Relacionadas: Mc 6,3; Lc 4,22
+- Cita: Mc 6,1-3
+- Relacionadas: Mt 13,55; Lc 4,22
 
 ### Contexto
-Jesús vuelve a su pueblo, Nazaret, y enseña en la sinagoga. Los vecinos, que lo conocían desde niño, se sorprenden de su sabiduría y se preguntan de dónde le viene.
+Jesús vuelve a su pueblo, Nazaret, y el sábado enseña en la sinagoga. Los vecinos, que lo conocían desde niño, se sorprenden de su sabiduría y se preguntan de dónde le viene.
 
 ### Reflexión
-Los nazarenos preguntan: ¿no es este el hijo del carpintero? Que lo conozcan como tal indica que José enseñó a Jesús un oficio y que vivieron de un trabajo manual, sin llamar la atención. Durante años, el Hijo de Dios fue visto como un vecino más. Esto dignifica el trabajo ordinario y la vida escondida. Para los vecinos, esa normalidad fue obstáculo para creer; para nosotros puede ser consuelo: Dios santificó lo cotidiano. Hoy puedes mirar tu trabajo, remunerado o no, como un lugar donde Dios te espera, y no como un paréntesis entre las cosas «importantes».
+Los nazarenos preguntan en Marcos: ¿no es este el carpintero, el hijo de María? Que lo conozcan por su oficio indica que Jesús creció en un hogar de trabajo manual, sin llamar la atención; Mateo dirá «el hijo del carpintero», y de ahí que pensemos en José, que lo vio crecer. Durante años, el Hijo de Dios fue visto como un vecino más. Esto dignifica el trabajo ordinario y la vida escondida. Para los vecinos, esa normalidad fue obstáculo para creer; para nosotros puede ser consuelo: Dios santificó lo cotidiano. Hoy puedes mirar tu trabajo, remunerado o no, como un lugar donde Dios te espera, y no como un paréntesis entre las cosas «importantes».
 
 ### Para meditar
 1. ¿Ves tu trabajo diario como lugar de encuentro con Dios?
 2. ¿Qué te cuesta aceptar de la «normalidad» de tu vida?
 
 ### Oración
-Jesús, hijo del carpintero, tú santificaste el trabajo y la vida sencilla. Enséñame a encontrarte en mis tareas diarias y a hacerlas con amor. Que no desprecie lo pequeño ni busque lo extraordinario. Amén.
+Jesús, carpintero de Nazaret, tú santificaste el trabajo y la vida sencilla. Enséñame a encontrarte en mis tareas diarias y a hacerlas con amor. Que no desprecie lo pequeño ni busque lo extraordinario. Amén.
 
 ## 03-24 · Fiel en lo poco
 - Tema: San José y la fidelidad silenciosa
@@ -1568,7 +1568,7 @@ Aquí estoy, Señor, para hacer tu voluntad. No sé todo lo que traerá, pero me
 
 ## 03-28 · Dichosa la que ha creído
 - Tema: La Anunciación y el «sí» de María
-- Cita: Lc 1,41-45
+- Cita: Lc 1,45
 - Relacionadas: Lc 11,27-28; Rm 4,20-21
 
 ### Contexto
@@ -1593,7 +1593,7 @@ Santa María, que creíste a la palabra del Señor, enséñame a fiarme como tú
 Es el comienzo del Magnificat, el canto con que María responde a las palabras de Isabel. Se inspira en el cántico de Ana y en los salmos, y expresa la alegría de quien reconoce lo que Dios ha hecho.
 
 ### Reflexión
-María no habla de sus méritos, sino de lo que Dios ha hecho: ha mirado la humillación de su esclava, ha hecho cosas grandes por mí. Su alegría nace de la gratitud. Es una oración hecha con las palabras de su pueblo; no necesita inventar nada, porque ha rezado los salmos desde niña. Y su mirada se amplía: la misericordia de Dios llega de generación en generación a los que lo temen. Hoy puedes hacer tu propio magníficat: tres cosas por las que dar gracias en este día, dichas sin adornos. Quien aprende a agradecer descubre cuánto ha recibido y se libera de la queja.
+María no habla de sus méritos, sino de lo que Dios ha hecho: ha mirado la humillación de su esclava, ha hecho cosas grandes por mí. Su alegría nace de la gratitud. Es una oración hecha con las palabras de su pueblo; no necesita inventar nada, porque conoce bien las Escrituras de su pueblo. Y su mirada se amplía: la misericordia de Dios llega de generación en generación a los que lo temen. Hoy puedes hacer tu propio magníficat: tres cosas por las que dar gracias en este día, dichas sin adornos. Quien aprende a agradecer descubre cuánto ha recibido y se libera de la queja.
 
 ### Para meditar
 1. ¿Qué «cosas grandes» ha hecho Dios en tu vida que has pasado por alto?
@@ -1611,7 +1611,7 @@ Mi alma proclama tu grandeza, Señor, porque has mirado mi pequeñez. Gracias po
 Continúa el Magnificat. Después de alabar a Dios por lo hecho con ella, María canta su modo de obrar en la historia: dispersa a los soberbios, enaltece a los humildes y llena de bienes a los hambrientos.
 
 ### Reflexión
-El canto de María es una mirada revolucionaria a la historia: Dios invierte las escalas. Derriba a los poderosos, levanta a los humildes, despide a los ricos con las manos vacías y sacia a los pobres. No es una consigna política sino la fe en que Dios está del lado de los pequeños. Cada vez que Dios actúa, lo hace así: elige lo humilde para sostener su plan. Esto interpela a todos, incluso a quienes tenemos lo suficiente: ¿dónde está nuestro corazón? Hoy puedes pensar qué actitud tuya se parece a la del soberbio y qué gesto concreto te acercaría a los pobres de verdad.
+El canto de María es una mirada revolucionaria a la historia: Dios invierte las escalas. Derriba a los poderosos, levanta a los humildes, despide a los ricos con las manos vacías y sacia a los pobres. No es una consigna política sino la fe en que Dios está del lado de los pequeños. Con frecuencia, Dios actúa así: elige lo humilde para sostener su plan. Esto interpela a todos, incluso a quienes tenemos lo suficiente: ¿dónde está nuestro corazón? Hoy puedes pensar qué actitud tuya se parece a la del soberbio y qué gesto concreto te acercaría a los pobres de verdad.
 
 ### Para meditar
 1. ¿En qué te sientes poderoso o autosuficiente sin darte cuenta?

@@ -1,5 +1,7 @@
 # Google Play: Seguridad de los datos, clasificación y público
 
+Última actualización: 2026-11-30 (v0.6.0).
+
 ## Formulario «Seguridad de los datos» (Play Console > Contenido de la aplicación)
 
 | Pregunta | Respuesta |
@@ -7,9 +9,9 @@
 | ¿Tu app recopila o comparte alguno de los tipos de datos de usuario requeridos? | **No** |
 | ¿Todos los datos de usuario recopilados se cifran en tránsito? | La app no recopila datos; las descargas de contenido usan solo **HTTPS** (`usesCleartextTraffic=false`). Si el formulario lo pregunta: **Sí**. |
 | ¿Ofreces una forma de solicitar la eliminación de los datos? | No aplica (no se recopilan datos). Los datos locales se borran desde Ajustes o desinstalando. |
-| Política de privacidad (URL) | https://github.com/YeisenK/Libre_Biblia/blob/main/PRIVACY.md |
+| Política de privacidad (URL) | https://github.com/YeisenK/Lux_App/blob/main/PRIVACY.md |
 
-Justificación: marcadores, historial y ajustes viven solo en el almacenamiento local del dispositivo (IndexedDB del WebView) y no salen de él. No hay SDK de analítica, publicidad, fallos ni autenticación. Las únicas peticiones de red son descargas de paquetes de contenido (jsDelivr/GitHub u otros repositorios que el usuario añada). Permiso declarado: solo `INTERNET`.
+Justificación: marcadores, historial y ajustes viven solo en el almacenamiento local del dispositivo (IndexedDB del WebView) y no salen de él. No hay SDK de analítica, publicidad, fallos ni autenticación. Las únicas peticiones de red son descargas opcionales de paquetes de contenido (jsDelivr/GitHub u otros repositorios que el usuario añada). Los avisos son notificaciones locales (sin servidor) y los libros importados se quedan en el dispositivo (selector de archivos del sistema, sin permiso de almacenamiento). El widget «Versículo del día» no usa red. Permisos declarados: `INTERNET` y `POST_NOTIFICATIONS` (más `RECEIVE_BOOT_COMPLETED` y `WAKE_LOCK` del plugin de notificaciones locales, para reprogramar avisos tras reiniciar; sin alarmas exactas).
 
 ## Otras declaraciones de contenido
 
@@ -24,7 +26,7 @@ Justificación: marcadores, historial y ajustes viven solo en el almacenamiento 
 ## Categoría sugerida
 
 - Tipo: **Aplicación**. Categoría: **Libros y obras de consulta** (alternativa: Estilo de vida). Etiquetas: Biblia, religión, lectura, libros.
-- Datos de contacto: correo del desarrollador (obligatorio) y sitio web https://github.com/YeisenK/Libre_Biblia
+- Datos de contacto: correo del desarrollador (obligatorio) y sitio web https://github.com/YeisenK/Lux_App
 
 ## Clasificación de contenido (cuestionario IARC)
 

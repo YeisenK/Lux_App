@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estrella de Lux en dorado para la cabecera del widget. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="14dp"
+    android:height="14dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:fillColor="@color/luxWidgetGold"
+        android:pathData="M256,40L288,224L408,256L288,288L256,472L224,288L104,256L224,224Z" />
+</vector>

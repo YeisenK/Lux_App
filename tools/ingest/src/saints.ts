@@ -150,7 +150,7 @@ export function buildSaintsPack(saints: Saint[], version: string = SAINTS_VERSIO
         name: 'Libre Biblia — santoral (textos propios con fuentes citadas)',
         license: 'CC BY-SA 4.0 (textos propios); datos históricos de dominio público o de fuentes citadas en cada ficha.',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
-        provenanceUrl: 'https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/saints',
+        provenanceUrl: 'https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/saints',
         retrievedAt,
         notes: 'Biografías redactadas a partir de las fuentes de cada santo; las fichas con unverified muestran un aviso. No es texto litúrgico oficial.',
       },

@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RAW_DIR } from '../paths';
 
-export const UA = 'LibreBiblia-ingest/0.1 (+https://github.com/YeisenK/Libre_Biblia)';
+export const UA = 'LibreBiblia-ingest/0.1 (+https://github.com/YeisenK/Lux_App)';
 const GAP_MS = 1500;
 let lastReq = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

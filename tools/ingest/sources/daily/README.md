@@ -1,6 +1,6 @@
 # Ciclo temático del versículo diario — fuente editorial
 
-**Estado: BORRADOR pendiente de revisión por el autor del proyecto.** No se publica en el catálogo oficial hasta que esté revisado.
+**Estado: revisado y publicado** (v0.6.0, 30-11-2026) en el catálogo oficial (`content/packs/daily.ciclo-tematico.json.gz`). Viene **incluido en la app** (`apps/web/scripts/sync-bundled-packs.mjs`) y alimenta el widget Android «Versículo del día» (`tools/ingest/src/widget.ts`).
 
 Naturaleza del contenido: `devotional` (ayuda para la oración personal; **no es Magisterio** ni comentario autorizado). El texto bíblico NO se copia aquí: la app lo toma de la Biblia instalada por el usuario.
 
@@ -95,7 +95,7 @@ Oración breve (30–70 palabras), dirigida a Dios, en segunda persona, terminad
 | 11-04 – 11-10 | La muerte y la vida eterna |
 | 11-11 – 11-17 | La esperanza |
 | 11-18 – 11-24 | Cristo Rey |
-| 11-25 – 12-01 | Velad: la venida del Señor |
+| 11-25 – 12-01 | Estén en vela: la venida del Señor |
 | 12-02 – 12-08 | Los profetas y la Inmaculada |
 | 12-09 – 12-16 | La alegría que viene: Juan Bautista y Guadalupe |
 | 12-17 – 12-24 | «Oh» de Adviento: el Mesías esperado |
@@ -104,7 +104,8 @@ Oración breve (30–70 palabras), dirigida a Dios, en segunda persona, terminad
 ## Numeración de versículos en Salmos y otros libros
 Los versículos citados siguen la numeración de las Biblias españolas instaladas (SBLM y BLL, capítulos hebreos): **no cuentan el título del salmo como versículo** y siguen la versificación inglesa en pocos pasajes (p. ej. Is 9,2-4 = «el pueblo que andaba en tinieblas», Mi 5,2 = «Belén Efrata», Os 2,14, Jl 2,28-29, Mal 4,2, Sal 51,1-4 = «Misericordia»). Por eso difieren en 1–2 de la Biblia de Jerusalén. `daily check` coteja cada cita con el texto SBLM. Ojo: la conversión a Vulgata de `@bc/shared` conserva los números de versículo, y los salmos de la Vulgata sí cuentan el título; en los salmos con título la app debería ajustar el versículo al mostrar otra versión.
 
-## Cómo revisar y publicar
-1. Lee cada entrada y corrige el `.md` (texto, cita, preguntas, oración). Tras editar: `pnpm --filter @bc/ingest exec tsx src/cli.ts daily check` debe terminar con 0 errores (referencias existentes en SBLM, 80–140 palabras de reflexión, oración 30–70 con «Amén», 2–3 preguntas, 366 fechas únicas, ninguna Cita repetida).
-2. `... daily pack` regenera `content/drafts/packs/daily.ciclo-tematico.json.gz` y `content/drafts/catalog.json` (repositorio de borradores, `status: "draft"`).
-3. Cuando el autor dé el visto bueno: cambia `status` a `'reviewed'` en `buildDailyPack` (`tools/ingest/src/daily.ts`), ejecuta `daily pack`, y mueve el paquete y su entrada al catálogo oficial (`content/packs/` y `content/catalog.json`, p. ej. con `upsertCatalogEntries` de `src/catalog.ts`); elimina la entrada de `content/drafts/catalog.json`.
+## Cómo editar y publicar
+1. Corrige el `.md` y ejecuta `pnpm --filter @bc/ingest exec tsx src/cli.ts daily check`: debe terminar con 0 errores (referencias existentes en SBLM, 80–140 palabras de reflexión, oración 30–70 con «Amén», 2–3 preguntas, 366 fechas únicas, ninguna Cita repetida).
+2. `... daily pack` regenera `content/packs/daily.ciclo-tematico.json.gz` y su entrada en `content/catalog.json` (determinista: si el texto no cambia, el paquete tampoco).
+3. `pnpm --filter @bc/ingest exec tsx src/widget.ts` regenera los versículos del widget (`apps/mobile/android/app/src/main/res/raw/versiculos_dia.json`).
+4. Compila la app: el paquete incluido se actualiza en los usuarios con la nueva versión.

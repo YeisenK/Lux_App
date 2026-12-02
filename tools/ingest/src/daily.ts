@@ -3,12 +3,12 @@
  * validador, cotejo con la Biblia SBLM (`daily check`) y empaquetado como borrador (`daily pack`).
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { PACK_FORMAT_VERSION, assertPack, parseReference, type Catalog, type CatalogEntry, type DailyEntry, type DailyPack } from '@bc/shared';
-import { writePack } from './catalog';
-import { CONTENT_DIR, PACKS_DIR, PKG_ROOT } from './paths';
+import { readCatalog, upsertCatalogEntries, writePack } from './catalog';
+import { CATALOG_FILE, CONTENT_DIR, PACKS_DIR, PKG_ROOT } from './paths';
 
 export const DAILY_DIR = join(PKG_ROOT, 'sources', 'daily');
 export const DAILY_FILES = ['ciclo-01-mar.md', 'ciclo-04-jun.md', 'ciclo-07-sep.md', 'ciclo-10-dic.md'];
@@ -141,7 +141,7 @@ export function runCheck(opts: { from?: string; to?: string; quiet?: boolean } =
   return nerr;
 }
 
-export const DAILY_PROVENANCE = 'https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/daily';
+export const DAILY_PROVENANCE = 'https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/daily';
 
 export function buildDailyPack(entries: DailyEntry[], originalSha256: string, retrievedAt: string): DailyPack {
   const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date)).map((e): DailyEntry => ({
@@ -152,10 +152,10 @@ export function buildDailyPack(entries: DailyEntry[], originalSha256: string, re
     format: PACK_FORMAT_VERSION, kind: 'daily', id: DAILY_ID, version: retrievedAt.slice(0, 10).replace(/-/g, '.'),
     meta: {
       title: 'Ciclo temático — versículo del día',
-      description: 'Un pasaje bíblico para cada día del año (366), con contexto, reflexión, preguntas para meditar y oración. Borrador editorial pendiente de revisión; contenido devocional, no Magisterio.',
-      authority: 'devotional', language: 'es', status: 'draft',
+      description: 'Un pasaje bíblico para cada día del año (366), con contexto, reflexión, preguntas para meditar y oración. Contenido devocional propio de Lux, no Magisterio.',
+      authority: 'devotional', language: 'es', status: 'reviewed',
       source: {
-        name: 'Libre Biblia — ciclo temático (borrador editorial)', license: 'CC BY-SA 4.0',
+        name: 'Lux — ciclo temático del versículo del día', license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', provenanceUrl: DAILY_PROVENANCE, originalSha256, retrievedAt,
       },
     },
@@ -169,26 +169,23 @@ export function runPack(): { bytes: number; sha256: string; file: string } {
   if (errs.length) throw new Error('Validación con errores:\n' + errs.join('\n'));
   const concat = DAILY_FILES.map((f) => readFileSync(join(DAILY_DIR, f))).reduce((h, b) => h.update(b), createHash('sha256')).digest('hex');
   // Fecha de obtención determinista: se conserva la del catálogo si el contenido no cambió.
-  const catFile = join(DRAFTS_DIR, 'catalog.json');
   let retrievedAt = new Date().toISOString();
-  try {
-    const prev = JSON.parse(readFileSync(catFile, 'utf8')) as Catalog;
-    const p = prev.packs.find((x) => x.id === DAILY_ID);
-    if (p && p.source.originalSha256 === concat) retrievedAt = p.source.retrievedAt;
-  } catch { /* primera vez */ }
+  const prev = readCatalog(CATALOG_FILE).packs.find((x) => x.id === DAILY_ID);
+  if (prev && prev.source.originalSha256 === concat) retrievedAt = prev.source.retrievedAt;
   const pack = buildDailyPack(entries, concat, retrievedAt);
   assertPack(JSON.parse(JSON.stringify(pack)));
-  const w = writePack(DAILY_ID, pack, join(DRAFTS_DIR, 'packs'));
+  const w = writePack(DAILY_ID, pack, PACKS_DIR);
   const entry: CatalogEntry = {
     id: pack.id, kind: 'daily', version: pack.version, title: pack.meta.title, description: pack.meta.description,
     language: 'es', url: `packs/${w.file}`, bytes: w.bytes, sha256: w.sha256, authority: 'devotional', collection: 'Versículo del día', source: pack.meta.source,
   };
-  const cat: Catalog = {
-    format: PACK_FORMAT_VERSION, name: 'Libre Biblia — borradores (no revisados)',
-    description: 'Contenido editorial en borrador pendiente de revisión. No es el repositorio oficial.',
-    homepage: 'https://github.com/YeisenK/Libre_Biblia', updatedAt: retrievedAt, packs: [entry],
-  };
-  mkdirSync(DRAFTS_DIR, { recursive: true });
-  writeFileSync(catFile, JSON.stringify(cat, null, 2) + '\n');
+  upsertCatalogEntries([entry], CATALOG_FILE);
+  // Publicado en el catálogo oficial: se retira del repositorio de borradores.
+  const draftCat = join(DRAFTS_DIR, 'catalog.json');
+  try {
+    const d = JSON.parse(readFileSync(draftCat, 'utf8')) as Catalog;
+    d.packs = d.packs.filter((p) => p.id !== DAILY_ID);
+    writeFileSync(draftCat, JSON.stringify(d, null, 2) + '\n');
+  } catch { /* sin borradores */ }
   return w;
 }

@@ -8,7 +8,7 @@ Plataforma católica libre de lectura y estudio bíblico, con una sección de cu
                 Repositorios públicos (estáticos, CORS)
         ┌────────────────────────────────────────────────────┐
         │ content/catalog.json + packs/*.json.gz             │
-        │  oficial: github.com/YeisenK/Libre_Biblia (jsDelivr)│
+        │  oficial: github.com/YeisenK/Lux_App (jsDelivr)│
         │  terceros: cualquier URL con el mismo formato       │
         └──────────────▲─────────────────────────────────────┘
                        │ descarga opcional (sha256 verificado)

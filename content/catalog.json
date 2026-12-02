@@ -1,8 +1,8 @@
 {
   "format": 1,
   "name": "Libre Biblia — repositorio oficial",
-  "homepage": "https://github.com/YeisenK/Libre_Biblia",
-  "updatedAt": "2026-11-27T00:00:00.000Z",
+  "homepage": "https://github.com/YeisenK/Lux_App",
+  "updatedAt": "2026-12-02T03:16:41.285Z",
   "packs": [
     {
       "id": "audio.oraciones.fraile",
@@ -20,7 +20,7 @@
         "name": "Voz «Fraile» generada con Juglar (Qwen3-TTS) a partir de los textos de prayers.es",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/prayers",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
         "retrievedAt": "2026-11-22T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
@@ -41,7 +41,7 @@
         "name": "Voz «Helena» generada con Juglar (Qwen3-TTS) a partir de los textos de prayers.es",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/prayers",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
         "retrievedAt": "2026-11-22T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
@@ -62,7 +62,7 @@
         "name": "Voz «Micael» generada con Juglar (Qwen3-TTS) a partir de los textos de prayers.es",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/prayers",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
         "retrievedAt": "2026-11-22T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
@@ -83,7 +83,7 @@
         "name": "Voz «Narrador (hombre)» generada con Juglar (Qwen3-TTS) a partir de los textos de prayers.es",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/prayers",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
         "retrievedAt": "2026-11-22T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
@@ -236,6 +236,27 @@
       }
     },
     {
+      "id": "daily.ciclo-tematico",
+      "kind": "daily",
+      "version": "2026.12.02",
+      "title": "Ciclo temático — versículo del día",
+      "description": "Un pasaje bíblico para cada día del año (366), con contexto, reflexión, preguntas para meditar y oración. Contenido devocional propio de Lux, no Magisterio.",
+      "language": "es",
+      "url": "packs/daily.ciclo-tematico.json.gz",
+      "bytes": 164626,
+      "sha256": "6267d2bb5431ff59ce8b4e9f157e0021281ac62ff724ece92feaf7e585756e58",
+      "authority": "devotional",
+      "collection": "Versículo del día",
+      "source": {
+        "name": "Lux — ciclo temático del versículo del día",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/daily",
+        "originalSha256": "9860b42b66d09f3c056a55ce7af7999e35c442bb940a22ca4108eee17a614f06",
+        "retrievedAt": "2026-12-02T03:16:41.285Z"
+      }
+    },
+    {
       "id": "doc.azul",
       "kind": "document",
       "version": "2026.11.20",
@@ -339,7 +360,7 @@
         "name": "Devocionario católico — recopilación del autor del proyecto Libre Biblia",
         "license": "CC BY-SA 4.0 (recopilación); oraciones tradicionales de dominio público. Las respuestas y fórmulas de la Misa provienen de traducciones litúrgicas aprobadas y se incluyen como citas breves de referencia; para la celebración consúltese el Misal vigente.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/blob/main/tools/ingest/sources/devocionario-catolico.md",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/blob/main/tools/ingest/sources/devocionario-catolico.md",
         "originalSha256": "ee6ddeabc2e4ae1ab5fe1e3b36dc62f08f6fa874a9e26741a642f7d11fdee799",
         "retrievedAt": "2026-11-20T00:00:00.000Z",
         "notes": "Idioma principal español, con fragmentos en latín. No es texto litúrgico oficial."
@@ -691,7 +712,7 @@
         "name": "Lux: estructura de la Liturgia de las Horas con textos de dominio público",
         "license": "Distribución del salterio y tablas: datos de hecho (no protegidos). Himnos y colectas latinos: dominio público. Traducciones, invocaciones y rótulos: Composición de Lux, CC BY-SA 4.0. No contiene el texto oficial de la Liturgia de las Horas.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/blob/main/docs/HORAS.md",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/blob/main/docs/HORAS.md",
         "retrievedAt": "2026-11-26T00:00:00.000Z",
         "notes": "Ver docs/HORAS.md y docs/SOURCES_AND_LICENSES.md."
       }
@@ -712,7 +733,7 @@
         "name": "Libre Biblia — paquete oficial de oraciones (recopilación y textos propios)",
         "license": "CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/prayers",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
         "retrievedAt": "2026-11-26-1T00:00:00.000Z",
         "notes": "Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial."
       }
@@ -733,7 +754,7 @@
         "name": "Libre Biblia — santoral (textos propios con fuentes citadas)",
         "license": "CC BY-SA 4.0 (textos propios); datos históricos de dominio público o de fuentes citadas en cada ficha.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-        "provenanceUrl": "https://github.com/YeisenK/Libre_Biblia/tree/main/tools/ingest/sources/saints",
+        "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/saints",
         "retrievedAt": "2026-11-27-1T00:00:00.000Z",
         "notes": "Biografías redactadas a partir de las fuentes de cada santo; las fichas con unverified muestran un aviso. No es texto litúrgico oficial."
       }

@@ -133,13 +133,13 @@ describe('initNative', () => {
   it('abre enlaces externos en el navegador del sistema', async () => {
     const cleanup = await initNative();
     const a = document.createElement('a');
-    a.href = 'https://github.com/YeisenK/Libre_Biblia';
+    a.href = 'https://github.com/YeisenK/Lux_App';
     a.target = '_blank';
     document.body.appendChild(a);
     const ev = new MouseEvent('click', { bubbles: true, cancelable: true });
     a.dispatchEvent(ev);
     expect(ev.defaultPrevented).toBe(true);
-    expect(browser.open).toHaveBeenCalledWith({ url: 'https://github.com/YeisenK/Libre_Biblia' });
+    expect(browser.open).toHaveBeenCalledWith({ url: 'https://github.com/YeisenK/Lux_App' });
     const local = document.createElement('a');
     local.setAttribute('href', '/leer/');
     document.body.appendChild(local);

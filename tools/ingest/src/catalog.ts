@@ -10,7 +10,7 @@ import { PACK_FORMAT_VERSION, type Catalog, type CatalogEntry } from '@bc/shared
 import { CATALOG_FILE, PACKS_DIR } from './paths';
 
 export const CATALOG_NAME = 'Libre Biblia — repositorio oficial';
-export const CATALOG_HOMEPAGE = 'https://github.com/YeisenK/Libre_Biblia';
+export const CATALOG_HOMEPAGE = 'https://github.com/YeisenK/Lux_App';
 
 export interface WrittenPack {
   file: string; // nombre de archivo, p. ej. bible.VULG.json.gz

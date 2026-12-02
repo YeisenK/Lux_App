@@ -13,6 +13,7 @@ import { effectiveVerseMode, gospelOf, loadMassPassage, pickVersionFor, spanFor,
 import { getDailyEntry, loadDailyVerse, verseText, type DailyVerse } from '@/lib/daily/select';
 import { isFavorite, listFavorites, listSeen, recordSeen, toggleFavorite } from '@/lib/daily/store';
 import { getDb } from '@/lib/db';
+import { pushWidgetVerse } from '@/lib/native/widget';
 import { readerHref, refHref } from '@/lib/links';
 import { renderVerseImage } from '@/lib/shareImage';
 import { copyText, shareOrDownloadImage, shareText } from '@/lib/share';
@@ -88,6 +89,9 @@ function TodayInner({ date, today }: { date: string; today: string }) {
   }, [date, seenRef, seenTitle, seenPack, qc]);
 
   const verse = verseQ.data ?? null;
+  useEffect(() => {
+    if (date === today && verse) void pushWidgetVerse(date, verse);
+  }, [date, today, verse]);
   const entry = found?.entry ?? null;
   const go = (d: string) => router.push(`/hoy/?d=${d}`);
   const noBibles = versionsQ.isSuccess && versionsQ.data.length === 0;

@@ -1,10 +1,14 @@
-import { OFFICIAL_CATALOG_URL, PACK_FORMAT_VERSION, type Catalog } from '@bc/shared';
+import { LEGACY_OFFICIAL_CATALOG_URLS, OFFICIAL_CATALOG_URL, PACK_FORMAT_VERSION, type Catalog } from '@bc/shared';
 import type { AppDb, RepositoryRow } from './db';
 
 export const DEFAULT_CATALOG_URL = process.env.NEXT_PUBLIC_DEFAULT_CATALOG_URL?.trim() || OFFICIAL_CATALOG_URL;
 
 /** Asegura que el repositorio por defecto exista y devuelve la lista. */
 export async function listRepositories(db: AppDb): Promise<RepositoryRow[]> {
+  // El repositorio se renombró: se quita la entrada oficial antigua para no duplicarla.
+  for (const old of LEGACY_OFFICIAL_CATALOG_URLS) {
+    if (old !== DEFAULT_CATALOG_URL && (await db.repositories.get(old))?.builtin) await db.repositories.delete(old);
+  }
   const builtin = await db.repositories.get(DEFAULT_CATALOG_URL);
   if (!builtin) await db.repositories.put({ url: DEFAULT_CATALOG_URL, name: 'Repositorio oficial', addedAt: new Date().toISOString(), builtin: true });
   return (await db.repositories.toArray()).sort((a, b) => Number(b.builtin) - Number(a.builtin) || a.addedAt.localeCompare(b.addedAt));

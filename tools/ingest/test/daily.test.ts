@@ -52,11 +52,11 @@ describe('validateDaily', () => {
 });
 
 describe('buildDailyPack', () => {
-  it('construye un DailyPack borrador ordenado', () => {
+  it('construye un DailyPack revisado y ordenado', () => {
     const es = [md('03-01'), md('01-01')].flatMap((m) => parseDailyMarkdown(m));
     const p = buildDailyPack(es, 'abc', '2026-11-20T00:00:00.000Z');
     expect(p).toMatchObject({ kind: 'daily', id: 'daily.ciclo-tematico', version: '2026.11.20' });
-    expect(p.meta).toMatchObject({ status: 'draft', authority: 'devotional', language: 'es' });
+    expect(p.meta).toMatchObject({ status: 'reviewed', authority: 'devotional', language: 'es' });
     expect(p.entries.map((e) => e.date)).toEqual(['01-01', '03-01']);
     expect(p.meta.source.originalSha256).toBe('abc');
   });

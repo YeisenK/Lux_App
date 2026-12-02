@@ -5,24 +5,15 @@ Catálogo **separado** del oficial (`content/catalog.json`) con contenido editor
 URL para añadirlo en la app (jsDelivr):
 
 ```
-https://cdn.jsdelivr.net/gh/YeisenK/Libre_Biblia@main/content/drafts/catalog.json
+https://cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/drafts/catalog.json
 ```
 
 ## Contenido
 
-| id | Tipo | Descripción |
-|---|---|---|
-| `daily.ciclo-tematico` | `daily` | Ciclo temático «Versículo del día»: 366 entradas (01-01 a 12-31, con 02-29). Contenido devocional, no Magisterio. |
+Ahora mismo no hay borradores. El ciclo «Versículo del día» (`daily.ciclo-tematico`) se revisó y pasó al catálogo oficial en la v0.6.0.
 
 Estructura: `catalog.json` + `packs/<id>.json.gz` (mismo formato 1 que `content/README.md`).
 
-## Regenerar
+## Uso
 
-Los paquetes se generan desde `tools/ingest/sources/daily/*.md`; no se editan a mano:
-
-```bash
-pnpm --filter @bc/ingest exec tsx src/cli.ts daily check   # cotejo con la Biblia SBLM y validación
-pnpm --filter @bc/ingest exec tsx src/cli.ts daily pack    # escribe packs/ y catalog.json (determinista)
-```
-
-Cómo revisar y publicar: ver `tools/ingest/sources/daily/README.md`.
+Un borrador nuevo se añade aquí con `status: "draft"` hasta que el autor lo revise; luego pasa a `content/catalog.json`.

@@ -1,0 +1,148 @@
+package io.github.yeisenk.librebiblia;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.widget.RemoteViews;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Locale;
+import org.json.JSONObject;
+
+/**
+ * Widget «Versículo del día». Muestra el versículo que la app dejó para hoy (plugin LuxWidget) o,
+ * si la app no se ha abierto hoy, el del ciclo incluido en res/raw/versiculos_dia.json (Biblia BLL).
+ * Se actualiza a medianoche (alarma inexacta, sin permisos especiales) y cada 3 h como respaldo.
+ */
+public class VerseWidgetProvider extends AppWidgetProvider {
+
+    static final String PREFS = "lux_widget";
+    static final String KEY_TODAY = "today";
+    private static final String ACTION_MIDNIGHT = "io.github.yeisenk.librebiblia.WIDGET_MIDNIGHT";
+
+    private static JSONObject bundledDays;
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+        render(context, manager, ids);
+        scheduleMidnight(context);
+    }
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        super.onReceive(context, intent);
+        String a = intent.getAction();
+        if (ACTION_MIDNIGHT.equals(a)
+                || Intent.ACTION_TIME_CHANGED.equals(a)
+                || Intent.ACTION_TIMEZONE_CHANGED.equals(a)
+                || Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) {
+            refreshAll(context);
+        }
+    }
+
+    @Override
+    public void onDisabled(Context context) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (am != null) am.cancel(midnightIntent(context));
+    }
+
+    /** Vuelve a pintar todos los widgets colocados (lo llama también el plugin). */
+    static void refreshAll(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(context, VerseWidgetProvider.class));
+        if (ids.length == 0) return;
+        render(context, manager, ids);
+        scheduleMidnight(context);
+    }
+
+    private static void render(Context context, AppWidgetManager manager, int[] ids) {
+        String[] verse = verseForToday(context);
+        Intent open = new Intent(context, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        for (int id : ids) {
+            RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_versiculo);
+            rv.setTextViewText(R.id.widget_text, verse[0]);
+            rv.setTextViewText(R.id.widget_ref, verse[1]);
+            rv.setTextViewText(R.id.widget_label, verse[2]);
+            rv.setContentDescription(R.id.widget_root, verse[2] + ". " + verse[0] + " " + verse[1]);
+            rv.setOnClickPendingIntent(R.id.widget_root, pi);
+            manager.updateAppWidget(id, rv);
+        }
+    }
+
+    /** {texto, referencia, etiqueta} del día. */
+    static String[] verseForToday(Context context) {
+        Calendar now = Calendar.getInstance();
+        String iso = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(now.getTime());
+        String label = context.getString(R.string.widget_verse_label);
+        try {
+            SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            String saved = prefs.getString(KEY_TODAY, null);
+            if (saved != null) {
+                JSONObject o = new JSONObject(saved);
+                if (iso.equals(o.optString("date")) && !o.optString("text").isEmpty()) {
+                    String l = o.optString("label", "");
+                    return new String[] { o.getString("text"), refWithVersion(o.optString("ref"), o.optString("version")), l.isEmpty() ? label : l };
+                }
+            }
+        } catch (Exception ignored) {
+            // datos guardados ilegibles: se usa el ciclo incluido
+        }
+        try {
+            JSONObject root = bundled(context);
+            JSONObject d = root.getJSONObject("days").optJSONObject(iso.substring(5));
+            if (d != null) return new String[] { d.getString("text"), refWithVersion(d.getString("ref"), root.optString("version")), label };
+        } catch (Exception ignored) {
+            // sin datos incluidos: versículo de respaldo
+        }
+        return new String[] {
+            context.getString(R.string.widget_verse_fallback_text),
+            context.getString(R.string.widget_verse_fallback_ref),
+            label,
+        };
+    }
+
+    private static String refWithVersion(String ref, String version) {
+        return version == null || version.isEmpty() ? ref : ref + " · " + version;
+    }
+
+    private static synchronized JSONObject bundled(Context context) throws Exception {
+        if (bundledDays == null) {
+            try (InputStream in = context.getResources().openRawResource(R.raw.versiculos_dia)) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                bundledDays = new JSONObject(out.toString(StandardCharsets.UTF_8.name()));
+            }
+        }
+        return bundledDays;
+    }
+
+    private static PendingIntent midnightIntent(Context context) {
+        Intent i = new Intent(context, VerseWidgetProvider.class).setAction(ACTION_MIDNIGHT);
+        return PendingIntent.getBroadcast(context, 1, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Alarma inexacta poco después de medianoche (no necesita SCHEDULE_EXACT_ALARM). */
+    private static void scheduleMidnight(Context context) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DAY_OF_YEAR, 1);
+        c.set(Calendar.HOUR_OF_DAY, 0);
+        c.set(Calendar.MINUTE, 1);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        am.set(AlarmManager.RTC, c.getTimeInMillis(), midnightIntent(context));
+    }
+}
