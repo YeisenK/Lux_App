@@ -86,7 +86,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # El Android SDK ya viene en ubuntu-latest (ANDROID_HOME); Gradle descarga la plataforma que falte.
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @bc/shared build
       - name: Compilar web, sincronizar Capacitor y Gradle (release sin firmar)
