@@ -59,5 +59,83 @@
     "year": "principios del s. XII",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boethius.jpeg"
+  },
+  "maximo-el-confesor": {
+    "src": "/portraits/maximo-el-confesor.webp",
+    "file": "Maximus the Confessor (mosaic).jpg",
+    "title": "San Máximo el Confesor (mosaico)",
+    "artist": "Autor desconocido",
+    "year": "s. XI",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maximus_the_Confessor_(mosaic).jpg"
+  },
+  "tertuliano": {
+    "src": "/portraits/tertuliano.webp",
+    "file": "Tertullian2.png",
+    "title": "Tertuliano (Les vrais pourtraits…)",
+    "artist": "André Thevet",
+    "year": "1584",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tertullian2.png"
+  },
+  "lactancio": {
+    "src": "/portraits/lactancio.webp",
+    "file": "Lactantius.jpg",
+    "title": "Lactancio",
+    "artist": "Autor desconocido",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lactantius.jpg"
+  },
+  "epifanio-de-salamina": {
+    "src": "/portraits/epifanio-de-salamina.webp",
+    "file": "Epiphanius-Kosovo.jpg",
+    "title": "San Epifanio de Salamina (fresco)",
+    "artist": "Autor desconocido",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epiphanius-Kosovo.jpg"
+  },
+  "evagrio-pontico": {
+    "src": "/portraits/evagrio-pontico.webp",
+    "file": "Evagrios Pontikos MS 285.jpg",
+    "title": "Evagrio Póntico (manuscrito armenio)",
+    "artist": "Autor desconocido",
+    "year": "1430",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evagrios_Pontikos_MS_285.jpg"
+  },
+  "vicente-de-lerins": {
+    "src": "/portraits/vicente-de-lerins.webp",
+    "file": "Викентий Леринский.jpg",
+    "title": "San Vicente de Lérins (icono)",
+    "artist": "Autor desconocido",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%BA%D0%B5%D0%BD%D1%82%D0%B8%D0%B9_%D0%9B%D0%B5%D1%80%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9.jpg"
+  },
+  "cesareo-de-arles": {
+    "src": "/portraits/cesareo-de-arles.webp",
+    "file": "Cesaire et sa soeur Césaria.jpg",
+    "title": "San Cesáreo de Arlés y su hermana Cesaria",
+    "artist": "Autor desconocido",
+    "year": "s. XIX",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cesaire_et_sa_soeur_C%C3%A9saria.jpg"
+  },
+  "venancio-fortunato": {
+    "src": "/portraits/venancio-fortunato.webp",
+    "file": "Venantius Fortunatus miniature.JPG",
+    "title": "Venancio Fortunato (miniatura)",
+    "artist": "Autor desconocido",
+    "year": "h. 1100",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venantius_Fortunatus_miniature.JPG"
+  },
+  "isaac-de-ninive": {
+    "src": "/portraits/isaac-de-ninive.webp",
+    "file": "Issac Syrus 1389.jpg",
+    "title": "San Isaac de Nínive (miniatura)",
+    "artist": "Autor desconocido",
+    "year": "1389",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Issac_Syrus_1389.jpg"
   }
 }

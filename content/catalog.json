@@ -701,13 +701,13 @@
     {
       "id": "fathers.es",
       "kind": "fathers",
-      "version": "2026.12.02",
+      "version": "2026.12.06",
       "title": "Padres y Doctores de la Iglesia",
       "description": "Los 38 Doctores de la Iglesia y los principales Padres apostólicos, griegos, latinos y sirios, con biografías, ideas clave, obras y citas verificadas.",
       "language": "es",
       "url": "packs/fathers.es.json.gz",
-      "bytes": 59830,
-      "sha256": "2d5f8f20e8d3405eed884b98700585ec4502a689a824b23931ee61fd6affbbb0",
+      "bytes": 60300,
+      "sha256": "7a5034ca9b19e05eed7190d62d5c53ae76841becd4a7d00a5aa10412eaf21c4a",
       "authority": "patristic",
       "collection": "Padres de la Iglesia",
       "source": {

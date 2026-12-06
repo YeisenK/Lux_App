@@ -4,6 +4,7 @@
 // apps/web/src/lib/art.ts. Uso:
 //   node tools/art/fetch-art.mjs            # todo
 //   node tools/art/fetch-art.mjs --meta     # solo metadatos y licencias (no escribe nada)
+//   node tools/art/fetch-art.mjs --force    # reconvierte también los WebP existentes (por defecto solo los nuevos)
 import { createRequire } from 'node:module';
 import dns from 'node:dns';
 import { execFile } from 'node:child_process';
@@ -31,6 +32,7 @@ const profile = (c) => {
 };
 const PASSES = 4;
 const META_ONLY = process.argv.includes('--meta');
+const FORCE = process.argv.includes('--force'); // reescribe también los WebP que ya existen
 const PD = /^(PD|Public domain|CC0)/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -187,11 +189,17 @@ for (const c of CATALOG) {
   const raw = join(CACHE, `${name}.jpg`);
   const m = meta.get(c.file);
   if (!(await exists(raw))) { console.error(`PENDIENTE: ${name}`); missing++; continue; }
-  const prof = profile(c);
-  const webp = await encode(await readFile(raw), c.focus, prof.max, prof.width);
-  await writeFile(join(OUT, `${name}.webp`), webp);
+  const dest = join(OUT, `${name}.webp`);
+  let webp;
+  if (!FORCE && (await exists(dest))) {
+    webp = await readFile(dest); // ya generado: no se reescribe (añadir arte nunca toca los archivos previos)
+  } else {
+    const prof = profile(c);
+    webp = await encode(await readFile(raw), c.focus, prof.max, prof.width);
+    await writeFile(dest, webp);
+    console.log(`${name}.webp ${(webp.length / 1024).toFixed(0)} KB`);
+  }
   total += webp.length;
-  console.log(`${name}.webp ${(webp.length / 1024).toFixed(0)} KB`);
   entries.push({
     keys: c.keys, src: `/art/${name}.webp`, title: c.title, artist: c.artist,
     ...(c.year ? { year: c.year } : {}), sourceUrl: m.page, license: m.license, focus: c.focus,

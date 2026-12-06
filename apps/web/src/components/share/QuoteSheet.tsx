@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { copyText, shareOrDownloadImage, shareText } from '@/lib/share';
+import { copyText, saveImageToGallery, shareOrDownloadImage, shareText } from '@/lib/share';
 import { lsGet, lsSet } from '@/lib/storage';
 import { buildQuote, loadQuoteOptions, QUOTE_OPTIONS_KEY, type QuoteOptions, type QuoteVerse, type QuoteVersionMeta } from '@/lib/shareQuote';
 import { Modal } from '../Modal';
@@ -29,7 +29,7 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const makeFinal = useRef<((onStep?: (step: FinalStep) => void) => Promise<{ blob: Blob; notice?: string }>) | null>(null);
-  const [progress, setProgress] = useState<{ label: string; target: number } | null>(null);
+  const [progress, setProgress] = useState<{ label: string; target: number; kind: 'share' | 'save' } | null>(null);
 
   const quote = useMemo(() => buildQuote(verses, version, opts, referenceOverride?.(opts.longRef)), [verses, version, opts, referenceOverride]);
   if (!open || !verses.length) return null;
@@ -53,6 +53,31 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
       setBusy(false);
     }
   };
+  const runImage = (kind: 'share' | 'save') => run(async () => {
+    if (!makeFinal.current) return 'La imagen aún no está lista.';
+    setMsg(null);
+    setProgress({ label: 'Preparando la imagen…', target: 15, kind });
+    try {
+      const { blob, notice } = await makeFinal.current((step) =>
+        setProgress(step === 'hd' ? { label: 'Descargando el cuadro en alta calidad…', target: 60, kind } : { label: 'Componiendo la imagen…', target: 85, kind }),
+      );
+      let done: string;
+      if (kind === 'share') {
+        setProgress({ label: 'Abriendo para compartir…', target: 100, kind });
+        done = (await shareOrDownloadImage(blob, fileName, quote.reference)) === 'shared' ? 'Imagen compartida' : 'Imagen descargada';
+      } else {
+        setProgress({ label: 'Guardando en la galería…', target: 100, kind });
+        try {
+          done = (await saveImageToGallery(blob, fileName)) === 'gallery' ? 'Imagen guardada en la galería (Pictures/Lux)' : 'Imagen descargada';
+        } catch (e) {
+          done = `No se pudo guardar la imagen: ${e instanceof Error && e.message ? e.message : 'error desconocido'}`;
+        }
+      }
+      return notice ? `${done}. ${notice}` : done;
+    } finally {
+      setProgress(null);
+    }
+  });
   const fileName = `lux-${quote.reference.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}.png`;
   const book = verses[0]!.book;
   const bookName = getBook(book)?.names.es ?? '';
@@ -103,23 +128,11 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
           <>
             <ImagePreview quote={quote} book={book} bookName={bookName} verseNumber={verses.length === 1 ? verses[0]!.verse : null} state={img} onChange={setI} onFinal={(f) => (makeFinal.current = f)} />
             <div className="flex flex-wrap gap-2">
-              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void run(async () => {
-                if (!makeFinal.current) return 'La imagen aún no está lista.';
-                setMsg(null);
-                setProgress({ label: 'Preparando la imagen…', target: 15 });
-                try {
-                  const { blob, notice } = await makeFinal.current((step) =>
-                    setProgress(step === 'hd' ? { label: 'Descargando el cuadro en alta calidad…', target: 60 } : { label: 'Componiendo la imagen…', target: 85 }),
-                  );
-                  setProgress({ label: 'Abriendo para compartir…', target: 100 });
-                  const r = await shareOrDownloadImage(blob, fileName, quote.reference);
-                  const done = r === 'shared' ? 'Imagen compartida' : 'Imagen descargada';
-                  return notice ? `${done}. ${notice}` : done;
-                } finally {
-                  setProgress(null);
-                }
-              })}>
-                {progress ? 'Preparando…' : 'Compartir imagen'}
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void runImage('share')}>
+                {progress?.kind === 'share' ? 'Preparando…' : 'Compartir imagen'}
+              </button>
+              <button type="button" className="btn" disabled={busy} onClick={() => void runImage('save')}>
+                {progress?.kind === 'save' ? 'Guardando…' : 'Guardar imagen'}
               </button>
             </div>
             {progress && <ShareProgress label={progress.label} target={progress.target} />}

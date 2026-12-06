@@ -2,16 +2,34 @@ package io.github.yeisenk.lux;
 
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
+import android.Manifest;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+import com.getcapacitor.PermissionState;
 import org.json.JSONObject;
 
 /** Puente web → widgets: la app guarda los datos del día (versículo, santo, Evangelio, Rosario) y repinta los widgets. */
-@CapacitorPlugin(name = "LuxWidget")
+@CapacitorPlugin(
+    name = "LuxWidget",
+    permissions = { @Permission(alias = "storage", strings = { Manifest.permission.WRITE_EXTERNAL_STORAGE }) }
+)
 public class LuxWidgetPlugin extends Plugin {
 
     @PluginMethod
@@ -148,5 +166,81 @@ public class LuxWidgetPlugin extends Plugin {
         JSObject r = new JSObject();
         r.put("widgets", ids.length);
         call.resolve(r);
+    }
+
+    /** Guarda una imagen (base64) en la galería: Pictures/Lux. API 29+ con MediaStore; API 24-28 pide WRITE_EXTERNAL_STORAGE. */
+    @PluginMethod
+    public void saveImage(PluginCall call) {
+        if (call.getString("data") == null || call.getString("fileName") == null) {
+            call.reject("Faltan data o fileName");
+            return;
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && getPermissionState("storage") != PermissionState.GRANTED) {
+            requestPermissionForAlias("storage", call, "storagePermsCallback");
+            return;
+        }
+        doSaveImage(call);
+    }
+
+    @PermissionCallback
+    private void storagePermsCallback(PluginCall call) {
+        if (getPermissionState("storage") == PermissionState.GRANTED) {
+            doSaveImage(call);
+        } else {
+            call.reject("Permiso de almacenamiento denegado");
+        }
+    }
+
+    private void doSaveImage(PluginCall call) {
+        final String data = call.getString("data");
+        final String name = safeName(call.getString("fileName"));
+        final String mime = call.getString("mimeType", "image/jpeg");
+        final Context ctx = getContext();
+        getBridge().execute(() -> {
+            try {
+                byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+                String uri;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentResolver cr = ctx.getContentResolver();
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+                    v.put(MediaStore.Images.Media.MIME_TYPE, mime);
+                    v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Lux");
+                    v.put(MediaStore.Images.Media.IS_PENDING, 1);
+                    Uri item = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                    if (item == null) throw new java.io.IOException("No se pudo crear la imagen en la galería");
+                    try (OutputStream out = cr.openOutputStream(item)) {
+                        if (out == null) throw new java.io.IOException("No se pudo abrir la imagen");
+                        out.write(bytes);
+                    } catch (Exception e) {
+                        cr.delete(item, null, null);
+                        throw e;
+                    }
+                    ContentValues done = new ContentValues();
+                    done.put(MediaStore.Images.Media.IS_PENDING, 0);
+                    cr.update(item, done, null, null);
+                    uri = item.toString();
+                } else {
+                    File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Lux");
+                    if (!dir.isDirectory() && !dir.mkdirs()) throw new java.io.IOException("No se pudo crear Pictures/Lux");
+                    File f = new File(dir, name);
+                    try (FileOutputStream out = new FileOutputStream(f)) {
+                        out.write(bytes);
+                    }
+                    MediaScannerConnection.scanFile(ctx, new String[] { f.getAbsolutePath() }, new String[] { mime }, null);
+                    uri = Uri.fromFile(f).toString();
+                }
+                JSObject r = new JSObject();
+                r.put("uri", uri);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject(e.getMessage() != null ? e.getMessage() : "No se pudo guardar la imagen");
+            }
+        });
+    }
+
+    private static String safeName(String n) {
+        String s = n.replaceAll("[\\\\/:*?\"<>|]", "_");
+        return s.isEmpty() ? "lux.jpg" : s;
     }
 }

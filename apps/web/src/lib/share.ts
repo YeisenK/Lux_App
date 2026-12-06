@@ -1,4 +1,5 @@
 import { shareFileNative, shareTextNative } from './native/files';
+import { imageFileName, saveImageNative } from './native/gallery';
 
 export async function copyText(text: string): Promise<boolean> {
   try {
@@ -66,6 +67,18 @@ export async function downloadText(filename: string, content: string, type = 'ap
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return 'downloaded';
+}
+
+/** Guarda la imagen: en la app, en la galería (Pictures/Lux); en la web, descarga el archivo. Lanza si el guardado nativo falla. */
+export async function saveImageToGallery(blob: Blob, filename: string): Promise<'gallery' | 'downloaded'> {
+  if (await saveImageNative(blob, filename)) return 'gallery';
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = imageFileName(filename, blob.type || 'image/jpeg');
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return 'downloaded';

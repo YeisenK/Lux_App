@@ -359,7 +359,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:angel-de-la-guarda"
+      "novena:angel-de-la-guarda",
+      "saint:angeles-custodios"
     ],
     "src": "/art/novena-angel-de-la-guarda.webp",
     "title": "El Ángel de la Guarda",
@@ -423,7 +424,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-benito"
+      "novena:san-benito",
+      "saint:benito-de-nursia"
     ],
     "src": "/art/novena-san-benito.webp",
     "title": "San Benito (Retablo de Perusa)",
@@ -436,6 +438,7 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "novena:san-francisco-de-asis",
+      "saint:francisco-de-asis",
       "category:santos"
     ],
     "src": "/art/novena-san-francisco-de-asis.webp",
@@ -448,7 +451,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-gabriel-arcangel"
+      "novena:san-gabriel-arcangel",
+      "saint:san-gabriel-arcangel"
     ],
     "src": "/art/novena-san-gabriel-arcangel.webp",
     "title": "La Anunciación (arcángel san Gabriel)",
@@ -460,7 +464,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-jose"
+      "novena:san-jose",
+      "saint:san-jose"
     ],
     "src": "/art/novena-san-jose.webp",
     "title": "San José con el Niño",
@@ -484,7 +489,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-juan-diego"
+      "novena:san-juan-diego",
+      "saint:juan-diego"
     ],
     "src": "/art/novena-san-juan-diego.webp",
     "title": "Retablo de la Virgen de Guadalupe con san Juan Diego",
@@ -496,7 +502,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-judas-tadeo"
+      "novena:san-judas-tadeo",
+      "saint:judas-tadeo"
     ],
     "src": "/art/novena-san-judas-tadeo.webp",
     "title": "San Judas Tadeo",
@@ -509,6 +516,7 @@ const ENTRIES: ArtEntry[] = [
   {
     "keys": [
       "novena:san-miguel-arcangel",
+      "saint:san-miguel-arcangel",
       "category:proteccion"
     ],
     "src": "/art/novena-san-miguel-arcangel.webp",
@@ -521,7 +529,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-rafael-arcangel"
+      "novena:san-rafael-arcangel",
+      "saint:san-rafael-arcangel"
     ],
     "src": "/art/novena-san-rafael-arcangel.webp",
     "title": "Tobías y el ángel (san Rafael)",
@@ -533,7 +542,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:santa-rosa-de-lima"
+      "novena:santa-rosa-de-lima",
+      "saint:rosa-de-lima"
     ],
     "src": "/art/novena-santa-rosa-de-lima.webp",
     "title": "Santa Rosa de Lima",
@@ -610,7 +620,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:guadalupe"
+      "novena:guadalupe",
+      "saint:nuestra-senora-de-guadalupe"
     ],
     "src": "/art/novena-guadalupe.webp",
     "title": "Nuestra Señora de Guadalupe (imagen de la tilma)",
@@ -919,7 +930,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-martin-de-porres"
+      "novena:san-martin-de-porres",
+      "saint:martin-de-porres"
     ],
     "src": "/art/novena-san-martin-de-porres.webp",
     "title": "San Diego de Alcalá, hermano lego",
@@ -5672,7 +5684,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "saint:gianna-beretta-molla"
+      "saint:gianna-beretta-molla",
+      "novena:por-la-vida-y-por-las-madres"
     ],
     "src": "/art/saint-gianna-beretta-molla.webp",
     "title": "Santa Gianna Beretta Molla con su hijo",
@@ -5692,6 +5705,42 @@ const ENTRIES: ArtEntry[] = [
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Covent_Garden,_Corpus_Christi_Catholic_Church,_Carlo_Acutis_memorial_(cropped).jpg",
     "license": "CC BY-SA 4.0",
     "focus": "50% 25%"
+  },
+  {
+    "keys": [
+      "saint:pedro-crisologo"
+    ],
+    "src": "/art/saint-pedro-crisologo.webp",
+    "title": "San Pedro Crisólogo",
+    "artist": "Escuela de Guercino",
+    "year": "s. XVII",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Peter_Chrysologus.jpg",
+    "license": "Public domain",
+    "focus": "50% 25%"
+  },
+  {
+    "keys": [
+      "saint:cristobal-magallanes-y-companeros"
+    ],
+    "src": "/art/saint-cristobal-magallanes-y-companeros.webp",
+    "title": "San Cristóbal Magallanes",
+    "artist": "Fotografía anónima",
+    "year": "antes de 1927",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristobal.jpg",
+    "license": "Public domain",
+    "focus": "50% 30%"
+  },
+  {
+    "keys": [
+      "saint:andres-dung-lac-y-companeros"
+    ],
+    "src": "/art/saint-andres-dung-lac-y-companeros.webp",
+    "title": "Mártires de Vietnam (arresto de tres mártires, Ninh Bình)",
+    "artist": "Anónimo",
+    "year": "1838",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrest_of_three_martyrs,_Ninh_B%C3%ACnh.png",
+    "license": "Public domain",
+    "focus": "50% 40%"
   }
 ];
 // </GENERADO>

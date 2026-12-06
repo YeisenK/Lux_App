@@ -22,7 +22,7 @@ import { loadSaints } from './saints';
 
 export const FATHERS_DIR = join(PKG_ROOT, 'sources', 'fathers');
 export const FATHERS_PACK_ID = 'fathers.es';
-export const FATHERS_VERSION = '2026.12.02';
+export const FATHERS_VERSION = '2026.12.06';
 export const FATHERS_RETRIEVED_AT = '2026-12-02T00:00:00.000Z';
 export const DOCTORS_COUNT = 38;
 /** Retratos de dominio público fuera del santoral (los escribe `node tools/art/fetch-portraits.mjs`). */
