@@ -17,6 +17,7 @@ Los fondos **no están en el APK ni en `apps/web/public/`** (una prueba lo compr
 - `catalog.mjs`: la lista curada (`WALLPAPERS`: id, categoría, archivo de Commons, título/artista/año en español, foco del recorte `[x%, y%]`) y las categorías (`batalla`, `cristo`, `virgen`, `santos`).
 - `search.mjs "consulta" …`: busca candidatas en Commons y muestra solo las de dominio público/CC0 con al menos 1440 × 3120.
 - `meta.mjs`: comprueba licencia, autor, fecha y tamaño de todo el catálogo (✗ si algo falla). Las fechas y autorías del catálogo se cotejan con estos metadatos.
+- `maxUpscale` (opcional, máximo 1,15) en `catalog.mjs`: excepción para obras únicas que se quedan algo por debajo de 3120 px (p. ej. el ícono de santa Marina, 2845 px → ampliación del 9,7 %, imperceptible). Todas las demás se recortan sin ampliar.
 - `fetch-wallpapers.mjs [id…]`: para cada fondo pide los metadatos, **rechaza** licencias que no sean `Public domain`/`CC0` y originales que no permitan el recorte sin ampliar; descarga la miniatura de Commons justa para ese recorte (o el original), la guarda en `tools/wallpapers/.cache/` (ignorada por git), recorta alrededor del foco, redimensiona con lanczos3 y escribe JPEG, miniatura y catálogo. Reutiliza lo ya generado; con ids, regenera solo esos. Espera 5 s entre descargas de `upload.wikimedia.org` y reintenta ante 429/5xx.
 
 ```sh

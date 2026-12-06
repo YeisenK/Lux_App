@@ -1,6 +1,7 @@
 /**
  * Fondos de pantalla (descargables, no incluidos en la app). Cuadros de dominio público / CC0 de Wikimedia Commons.
  * id → archivo de Commons, categoría, título/artista/año en español y foco del recorte vertical (x, y en %).
+ * `maxUpscale` (opcional, ≤ 1,15): permite ampliar un poco una obra única que no llega a 3120 px.
  * `zoom` (opcional, ≥ 1) acerca el recorte sin bajar de 3120 px de alto en el original.
  * Requisito: el recorte 1440×3120 (Galaxy S Ultra) debe salir del original sin ampliar.
  */
@@ -43,6 +44,7 @@ export const WALLPAPERS = [
   // ── Batalla espiritual: san Miguel, la Inmaculada que aplasta a la serpiente (Gn 3,15; Ap 12), san Jorge y el dragón
   { id: 'tiepolo-inmaculada', cat: 'batalla', file: 'The Immaculate Conception, by Giovanni Battista Tiepolo, from Prado in Google EarthFXD.jpg', title: 'La Inmaculada aplasta a la serpiente', artist: 'Giovanni Battista Tiepolo', year: '1767-1768', focus: [50, 50] },
   { id: 'rubens-mujer-apocalipsis', cat: 'batalla', file: 'Peter Paul Rubens - The Virgin as the Woman of the Apocalypse - 85.PB.146 - J. Paul Getty Museum Color Corrected.jpg', title: 'La Virgen, Mujer del Apocalipsis', artist: 'Pedro Pablo Rubens', year: 'h. 1623-1624', focus: [50, 50] },
+  { id: 'santa-marina-demonio', cat: 'batalla', file: 'Margaret the Virgin.jpg', title: 'Santa Marina vence al demonio', artist: 'Lázaros (iconógrafo griego)', year: '1857', focus: [42, 45], maxUpscale: 1.1 },
   { id: 'giordano-san-miguel', cat: 'batalla', file: 'Fa Presto - St. Michael - Google Art Project.jpg', title: 'San Miguel vence a Satanás', artist: 'Luca Giordano', year: 'h. 1663', focus: [50, 45] },
   { id: 'vargas-san-miguel', cat: 'batalla', file: 'Saint Michael Archangel (1660) by Baltasar Vargas de Figueroa.jpg', title: 'San Miguel Arcángel', artist: 'Baltasar Vargas de Figueroa', year: '1660', focus: [50, 48], zoom: 1.35 },
   { id: 'granen-san-miguel', cat: 'batalla', file: 'Blasco de Grañén - Saint Michael the Archangel - Google Art Project.jpg', title: 'San Miguel Arcángel', artist: 'Blasco de Grañén', year: 'h. 1435-1445', focus: [50, 45] },

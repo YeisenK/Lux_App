@@ -66,9 +66,11 @@ for (const w of WALLPAPERS) {
   // Recorte vertical 1440:3120 dentro del original, sin ampliar.
   const r = W / H;
   const ch = Math.min(info.height, info.width / r) / (w.zoom ?? 1);
-  if (ch < H || ch * r < W) throw new Error(`${w.id}: resolución insuficiente (${info.width}×${info.height})`);
+  // `maxUpscale` (opcional, máx. 1,15): ampliación mínima permitida para obras únicas algo por debajo de 3120 px.
+  const up = Math.min(w.maxUpscale ?? 1, 1.15);
+  if (ch * up < H || ch * r * up < W) throw new Error(`${w.id}: resolución insuficiente (${info.width}×${info.height})`);
   const scale = H / ch;
-  const tw = Math.ceil(info.width * scale) + 2;
+  const tw = Math.min(info.width, Math.ceil(info.width * scale) + 2);
   const cached = path.join(CACHE, `${w.id}-${tw}.jpg`);
   if (!existsSync(cached)) {
     const src = tw < info.width ? (await meta(w.file, tw)).thumburl : info.url;

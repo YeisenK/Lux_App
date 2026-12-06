@@ -533,6 +533,21 @@
    "sha256": "beaf34f87e68c68ff318e517ff43160c9b9b1188f56c2565d9f67c5244b70ffc"
   },
   {
+   "id": "santa-marina-demonio",
+   "category": "batalla",
+   "title": "Santa Marina vence al demonio",
+   "artist": "Lázaros (iconógrafo griego)",
+   "year": "1857",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Margaret_the_Virgin.jpg",
+   "file": "santa-marina-demonio.jpg",
+   "thumb": "thumbs/santa-marina-demonio.webp",
+   "width": 1440,
+   "height": 3120,
+   "bytes": 1237708,
+   "sha256": "d88149ba1024f897d7d101cdd7f0c8f7d39cbc9ef2b5ca34bf02cd409775d45c"
+  },
+  {
    "id": "giordano-san-miguel",
    "category": "batalla",
    "title": "San Miguel vence a Satanás",
