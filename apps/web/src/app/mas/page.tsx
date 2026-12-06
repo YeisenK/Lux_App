@@ -20,6 +20,7 @@ export default function Page() {
           <ListRow title="Mis rutinas" detail="Plan de oración y recordatorios" href="/rutinas/" />
           <ListRow title="Historial del Rosario" detail="Rosarios rezados" href="/rosario/historial/" />
           <ListRow title="Mi diario" detail="Reflexiones e intenciones, solo para ti" href="/diario/" />
+          <ListRow title="La Santa Misa" detail="Entenderla y seguirla; librito para imprimir" href="/misa/" />
         </ListGroup>
       </Section>
 

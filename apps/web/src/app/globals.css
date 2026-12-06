@@ -152,3 +152,77 @@ html.simple .h-page { font-size: 2.1rem; }
 .simple-big { @apply tap flex min-h-[88px] w-full items-center gap-4 rounded-3xl border-2 border-fg bg-surface px-5 py-4 text-left text-[1.35rem] font-bold leading-snug text-fg hover:bg-sunken; }
 .simple-big-primary { @apply border-transparent bg-ink text-ink-fg hover:bg-ink hover:opacity-90; }
 html.simple a[aria-label='Volver'] { min-height: 56px; }
+
+/* ───────── Librito de la Misa (/misa/librito/): media carta, negro sobre blanco ───────── */
+@page booklet { size: 5.5in 8.5in; margin: 0.45in 0.42in 0.5in; @bottom-center { content: counter(page); font: 8pt Georgia, serif; color: #555; } }
+@page booklet-cover { size: 5.5in 8.5in; margin: 0.5in 0.45in; }
+.booklet { page: booklet; font-family: var(--font-serif), Georgia, 'Times New Roman', serif; font-size: 9.7pt; line-height: 1.4; color: #000; background: #fff; }
+.booklet b { font-weight: 700; }
+.booklet p { margin: 0 0 0.45em; }
+.bk-cover, .bk-back { page: booklet-cover; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 7.4in; }
+.bk-cover { justify-content: center; }
+.bk-cover-orn { margin-bottom: 0.3in; }
+.bk-cover-eyebrow { font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase; }
+.bk-cover-title { font-size: 30pt; font-weight: 700; line-height: 1.05; margin: 0.08in 0 0.12in; letter-spacing: -0.01em; }
+.bk-cover-sub { font-size: 11pt; font-style: italic; max-width: 3.6in; }
+.bk-cover-quote { margin-top: 0.5in !important; font-size: 11pt; }
+.bk-cover-quote span { font-size: 8.5pt; letter-spacing: 0.1em; text-transform: uppercase; }
+.bk-cover-foot { margin-top: auto !important; font-size: 9pt; letter-spacing: 0.3em; text-transform: uppercase; }
+.bk-page-start { break-before: page; }
+.bk-section { margin-top: 0.22in; }
+.bk-h2 { font-size: 15pt; font-weight: 700; line-height: 1.15; margin: 0 0 0.08in; border-bottom: 0.75pt solid #000; padding-bottom: 0.04in; }
+.bk-h3 { font-size: 11pt; font-weight: 700; margin: 0.16in 0 0.05in; }
+.bk-section-n { display: inline-block; min-width: 1.4em; }
+.bk-section-sum { font-style: italic; font-size: 9pt; margin-bottom: 0.1in !important; }
+.bk-part { break-inside: avoid; margin: 0 0 0.12in; }
+.bk-part-flow { break-inside: auto; }
+.bk-part-flow .bk-part-head, .bk-part-flow .bk-brief { break-after: avoid; }
+.bk-part-flow .bk-lines p { orphans: 3; widows: 3; }
+.bk-keep { break-inside: avoid; }
+.bk-h2, .bk-h3 { break-after: avoid; }
+.bk-part-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.1in; border-bottom: 0.4pt solid #999; margin-bottom: 0.04in; }
+.bk-part-head h3 { font-size: 10.5pt; font-weight: 700; margin: 0; }
+.bk-when { font-weight: 400; font-style: italic; font-size: 8pt; }
+.bk-posture { font-family: system-ui, sans-serif; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; display: inline-flex; gap: 3px; align-items: center; }
+.bk-brief { font-size: 8.5pt; color: #333; font-style: italic; }
+.bk-ref { font-style: normal; }
+.bk-lines p { margin: 0 0 0.25em; }
+.bk-rubric { font-style: italic; font-size: 8.5pt; color: #333; }
+.bk-people { font-weight: 700; }
+.bk-who { font-family: system-ui, sans-serif; font-size: 6.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border: 0.6pt solid #000; border-radius: 2pt; padding: 0 2.5pt; margin-right: 2pt; vertical-align: 1pt; }
+.bk-who-s { font-weight: 500; border-color: #888; color: #444; }
+.bk-legend { display: flex; gap: 0.18in; list-style: none; padding: 0; margin: 0 0 0.08in; font-family: system-ui, sans-serif; font-size: 8.5pt; }
+.bk-legend li { display: inline-flex; gap: 4px; align-items: center; }
+.bk-list { padding-left: 1.15em; margin: 0 0 0.08in; }
+.bk-list li { margin-bottom: 0.3em; }
+ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
+.bk-small { font-size: 8.5pt; }
+.bk-box { border: 0.75pt solid #000; border-radius: 4pt; padding: 0.1in 0.12in; margin: 0.14in 0; break-inside: avoid; }
+.bk-box-title { font-weight: 700; }
+.bk-prayer { font-style: italic; }
+.bk-table { width: 100%; border-collapse: collapse; font-size: 8pt; line-height: 1.25; }
+.bk-table th { text-align: left; border-bottom: 0.75pt solid #000; padding: 2pt 0; }
+.bk-table td { border-bottom: 0.3pt solid #bbb; padding: 1pt 0; vertical-align: top; }
+.bk-table td:last-child, .bk-table th:last-child { text-align: right; white-space: nowrap; padding-left: 6pt; }
+.bk-table-sec td { font-weight: 700; padding-top: 5pt; border-bottom: 0.5pt solid #000; }
+.bk-glossary { display: grid; grid-template-columns: auto 1fr; gap: 2pt 8pt; font-size: 8.8pt; margin: 0; }
+.bk-glossary dt { font-weight: 700; }
+.bk-glossary dd { margin: 0; }
+.bk-back { break-before: page; justify-content: center; }
+.bk-back-quote { font-size: 13pt; font-style: italic; max-width: 3.8in; margin-top: 1.6in !important; }
+.bk-back-ref { font-size: 8.5pt; letter-spacing: 0.1em; text-transform: uppercase; }
+.bk-back-info { margin-top: auto; text-align: left; border-top: 0.75pt solid #000; padding-top: 0.1in; }
+
+/* En pantalla: hoja de papel. */
+@media screen {
+  .booklet { max-width: 5.5in; margin: 0 auto; padding: 0.5in 0.45in; box-shadow: 0 1px 12px rgb(0 0 0 / 0.25); border-radius: 4px; }
+  .bk-cover, .bk-back { min-height: 7.4in; }
+  .bk-page-start, .bk-back { margin-top: 0.4in; padding-top: 0.4in; border-top: 1px dashed #bbb; }
+}
+@media print {
+  html.booklet-mode, html.booklet-mode body { background: #fff !important; color-scheme: light !important; }
+  html.booklet-mode body * { background-color: transparent !important; box-shadow: none !important; }
+  html.booklet-mode .booklet { padding: 0 !important; max-width: none !important; }
+  html.booklet-mode aside, html.booklet-mode nav, html.booklet-mode .no-print, html.booklet-mode [data-testid='status-strip'], html.booklet-mode [role='dialog'] { display: none !important; }
+  html.booklet-mode main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+}

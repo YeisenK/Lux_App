@@ -53,7 +53,7 @@ const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
 
 const GROUPS: Record<Dest, string[]> = {
   inicio: ['/hoy', '/calendario', '/santo', '/santos'],
-  orar: ['/orar', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
+  orar: ['/orar', '/misa', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
   biblia: ['/leer', '/comparar', '/buscar'],
   biblioteca: ['/biblioteca', '/documento', '/libro', '/importar', '/formacion', '/galeria', '/historia', '/padres', '/santuarios'],
   mas: ['/mas', '/favoritos', '/marcadores', '/diario', '/ajustes', '/descargas', '/fuentes'],

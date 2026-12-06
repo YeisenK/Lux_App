@@ -136,6 +136,7 @@ export function PrayerHub() {
 
             <Section title="Sacramentos y adoración">
               <ListGroup>
+                <ListRow title="La Santa Misa" detail="Cada momento explicado, para seguirla y un librito para imprimir" href="/misa/" />
                 <ListRow title="Examen de conciencia" detail="Privado: no se guarda nada" href="/examen/" />
                 <ListRow title="Guía de la confesión" href="/confesion/" />
                 <ListRow title="Hora Santa y adoración" detail="15, 30 o 60 minutos" href="/adoracion/" />
