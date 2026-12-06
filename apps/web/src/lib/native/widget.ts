@@ -97,6 +97,7 @@ export const WIDGET_STYLES = [
   { id: 'claro', label: 'Claro', detail: 'Fondo blanco', bg: '#fbfaff', fg: '#1c1b22', accent: '#8a6420' },
   { id: 'pergamino', label: 'Pergamino', detail: 'Tono sepia', bg: '#f2e6cc', fg: '#3b2f1e', accent: '#8a5a1e' },
   { id: 'translucido', label: 'Translúcido', detail: 'Deja ver el fondo de pantalla', bg: 'rgba(0,0,0,.5)', fg: '#ffffff', accent: '#e2b866' },
+  { id: 'dinamico', label: 'Dinámico', detail: 'Colores de tu fondo de pantalla (Android 12+)', bg: 'linear-gradient(135deg,#e9ddff,#d0bcff)', fg: '#1d1a24', accent: '#6750a4' },
 ] as const;
 export type WidgetStyleId = (typeof WIDGET_STYLES)[number]['id'];
 
