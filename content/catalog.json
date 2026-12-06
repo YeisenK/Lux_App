@@ -2,7 +2,7 @@
   "format": 1,
   "name": "Libre Biblia — repositorio oficial",
   "homepage": "https://github.com/YeisenK/Lux_App",
-  "updatedAt": "2026-12-06-1T00:00:00.000Z",
+  "updatedAt": "2026-12-06T20:02:01.499Z",
   "packs": [
     {
       "id": "audio.oraciones.fraile",
@@ -345,6 +345,29 @@
       }
     },
     {
+      "id": "doc.declaracion-cantar-de-los-cantares",
+      "kind": "document",
+      "version": "2026.12.06",
+      "title": "Declaración del Cantar de los Cantares",
+      "description": "Traducción castellana del Cantar de los Cantares con la declaración espiritual de fray Luis de León: el amor de Cristo y del alma, capítulo a capítulo.",
+      "language": "es",
+      "url": "packs/doc.declaracion-cantar-de-los-cantares.json.gz",
+      "bytes": 82531,
+      "sha256": "c9f39f1ec7a869ee8f5e81c5df0bb373987339f3570ffe0eef79b28f84568101",
+      "authority": "theological_opinion",
+      "collection": "Espiritualidad clásica",
+      "source": {
+        "name": "Wikisource en español",
+        "license": "Obra original en dominio público; transcripción de Wikisource bajo CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "provenanceUrl": "https://es.wikisource.org/w/index.php?title=Declaraci%C3%B3n_del_cantar_de_los_cantares&oldid=1279517",
+        "downloadUrl": "https://es.wikisource.org/w/api.php",
+        "originalSha256": "8f7cf85ee76f277a16c4a1d79d36abe5e4527d10b8d84618dcec25e31ded3283",
+        "retrievedAt": "2026-12-06T20:02:01.499Z",
+        "notes": "Autores de la transcripción: historial de la página (https://es.wikisource.org/w/index.php?title=Declaraci%C3%B3n_del_cantar_de_los_cantares&action=history). Cada capítulo se divide en el texto bíblico (versículos numerados, con las palabras añadidas entre corchetes como en la fuente) y su declaración. Obra de interpretación espiritual de un autor del s. XVI, no texto del magisterio."
+      }
+    },
+    {
       "id": "doc.devocionario-catolico",
       "kind": "document",
       "version": "2026.12.01",
@@ -415,6 +438,7 @@
       "kind": "document",
       "version": "2026.11.20",
       "title": "Histoire d’une âme",
+      "description": "«Historia de un alma»: la autobiografía de santa Teresa del Niño Jesús (Teresita de Lisieux), con su «caminito» de confianza y amor. Texto en francés (edición de 1912); no hay traducción española de dominio público verificada.",
       "language": "fr",
       "url": "packs/doc.historia-de-un-alma.json.gz",
       "bytes": 247110,
@@ -519,6 +543,29 @@
         "originalSha256": "4af49f1bc13c3c25da7df55348e3b6b68166a40826663911e65ea9f90220c571",
         "retrievedAt": "2026-11-20T16:19:16.376Z",
         "notes": "Autores de la transcripción: historial de la página (https://es.wikisource.org/w/index.php?title=El_Gaucho_Mart%C3%ADn_Fierro_(1894)&action=history). 3 de 126 páginas del escaneo sin revisar. "
+      }
+    },
+    {
+      "id": "doc.nombres-de-cristo",
+      "kind": "document",
+      "version": "2026.12.06",
+      "title": "De los nombres de Cristo",
+      "description": "Diálogo de tres amigos agustinos en una huerta de Salamanca sobre los nombres que la Escritura da a Cristo (Pimpollo, Camino, Pastor, Monte, Esposo, Cordero, Jesús…), obra maestra de la prosa mística de fray Luis de León.",
+      "language": "es",
+      "url": "packs/doc.nombres-de-cristo.json.gz",
+      "bytes": 316779,
+      "sha256": "7e03fd39273c952e03f473c0d63df233eafafe9ba3409da68051b122f01d2bf0",
+      "authority": "spiritual_classic",
+      "collection": "Espiritualidad clásica",
+      "source": {
+        "name": "Wikisource en español",
+        "license": "Obra original en dominio público; transcripción de Wikisource bajo CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "provenanceUrl": "https://es.wikisource.org/w/index.php?title=De_los_nombres_de_Cristo&oldid=1626622",
+        "downloadUrl": "https://es.wikisource.org/w/api.php",
+        "originalSha256": "a19516bae6482d7e2cf4ee258eaeefd036532823900886935923a274d9bb77b0",
+        "retrievedAt": "2026-12-06T19:53:14.406Z",
+        "notes": "Autores de la transcripción: historial de la página (https://es.wikisource.org/w/index.php?title=De_los_nombres_de_Cristo&action=history). Los tres libros completos (Wikisource los llama «Tomo»); cada nombre de Cristo es una sección y los que ocupan dos o tres páginas de Wikisource se separan como «continuación»."
       }
     },
     {
