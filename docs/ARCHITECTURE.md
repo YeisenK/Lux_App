@@ -53,6 +53,7 @@ Plataforma católica libre de lectura y estudio bíblico, con una sección de cu
 - [INICIO.md](INICIO.md): Inicio por tarjetas (`lib/home/cards.ts`, `UserSettings.homeLayout`).
 - [FONDOS.md](FONDOS.md): fondos de pantalla descargables (`content/wallpapers`, `lib/wallpapers`, `LuxWidgetPlugin.setWallpaper`).
 - [HORAS.md](HORAS.md): Oración de las Horas.
+- [MI_ESPACIO.md](MI_ESPACIO.md): pestaña «Mi espacio» como resumen vivo (`components/espacio`, `lib/espacio`).
 
 ## Paquetes del monorepo
 - `packages/shared` — canon de 73 libros, parser/formateador de referencias, tipos y validación de paquetes/catálogos.
