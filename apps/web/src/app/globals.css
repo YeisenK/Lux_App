@@ -206,6 +206,11 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
 /* Hojas inferiores: al subir con resorte, un relleno bajo el borde evita ver el fondo si la curva rebasa. */
 @media (max-width: 767px) { .sheet-spring::after { content: ''; position: absolute; left: -1px; right: -1px; top: 100%; height: 48px; background: rgb(var(--surface)); } }
 
+/* Icono activo de la barra inferior: relleno suave, trazo reforzado y pulso (0,92 -> 1,1 con resorte) al activarse. */
+.tab-icon-on { transform: scale(1.1); animation: tab-pulse var(--dur-base) var(--ease-spring); }
+.tab-icon-on svg { fill: currentColor; fill-opacity: 0.16; stroke-width: 2.1; }
+@keyframes tab-pulse { from { transform: scale(0.92); } to { transform: scale(1.1); } }
+
 /* Indicador deslizante de la barra inferior. */
 .tab-indicator { transition: transform var(--dur-base) var(--ease-spring); }
 

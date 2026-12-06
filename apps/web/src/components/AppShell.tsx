@@ -4,6 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useLayoutEffect, useMemo, useRef, type ComponentType, type ReactNode } from 'react';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { useSettings } from '@/hooks/useSettings';
+import { EdgeSwipeBack } from './motion/EdgeSwipeBack';
+import { useRouteTransition } from '@/lib/motion/useRouteTransition';
 import { LuxLogo } from './brand/LuxLogo';
 import { LitColor } from './LitColor';
 import { BookmarkIcon, ColumnsIcon, CompassIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon } from './Icons';
@@ -95,16 +97,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const dark = dest === 'orar' && !within(norm(path), '/rosario');
   const secondary = SECONDARY.filter((i) => ROUTE_READY[i.href] ?? true);
   const mainRef = useRef<HTMLElement>(null);
-  // Primera visita a esta ruta (para `.stagger`) y si ya hubo una pantalla antes (para fundir al cambiar de ruta).
-  const { first, navigated } = useMemo(() => ({ first: !visited.has(path), navigated: visited.size > 0 }), [path]);
-  useLayoutEffect(() => {
-    visited.add(path);
-    const el = mainRef.current;
-    if (!el || !navigated || typeof el.animate !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Solo el contenido: fundido + leve desplazamiento (opacity/transform). La barra y el menú lateral no se animan.
-    const a = el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-    return () => a.cancel();
-  }, [path, navigated]);
+  // Primera visita a esta ruta (para `.stagger`).
+  const first = useMemo(() => !visited.has(path), [path]);
+  useLayoutEffect(() => { visited.add(path); }, [path]);
+  // Transición de `<main>` con dirección, foco al h1 y scroll de listas (lib/motion/useRouteTransition.ts).
+  useRouteTransition(mainRef, path, dest);
   const activeIdx = items.findIndex((i) => i.id === dest);
   const secondaryActive = (href: string) => norm(path) === norm(href);
 
@@ -153,6 +150,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main ref={mainRef} data-first-visit={first ? '' : undefined} className="mx-auto w-full max-w-5xl px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:px-10 md:pb-16 md:pt-10">{children}</main>
       </div>
 
+      <EdgeSwipeBack mainRef={mainRef} path={path} />
+
       <nav
         aria-label="Principal"
         className={`${dark ? 'theme-prayer ' : ''}pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur-xl transition-transform duration-200 md:hidden ${barHidden ? 'translate-y-full' : ''}`}
@@ -171,9 +170,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={i.href}
                   aria-current={on ? 'page' : undefined}
-                  className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? `font-bold text-lit-text${simple ? ' underline decoration-2 underline-offset-4' : ''}` : simple ? 'font-medium text-fg' : 'text-muted'}`}
+                  className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? `font-semibold text-lit-text${simple ? ' underline decoration-2 underline-offset-4' : ''}` : simple ? 'font-medium text-fg' : 'text-muted'} transition-colors duration-base`}
                 >
-                  <span className={`grid h-7 w-12 place-items-center transition-transform duration-base ease-spring ${on ? 'scale-110' : ''}`}>
+                  <span className={`grid h-7 w-12 place-items-center ${on ? 'tab-icon-on' : ''}`}>
                     <i.Icon />
                   </span>
                   <span>{i.label}</span>
