@@ -7,7 +7,7 @@ import type { Prayer, PrayerMoment } from '@bc/shared';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useSettings } from '@/hooks/useSettings';
 import { SimplePrayers } from '../simple/SimplePrayers';
-import { ArtHeader, Chip, EmptyState, ListGroup, ListRow, Loading, MOMENT_LABEL, ScreenHeader, Section } from '../ui';
+import { ArtHeader, Tabs, EmptyState, ListGroup, ListRow, Loading, MOMENT_LABEL, ScreenHeader, Section } from '../ui';
 import { detailOf } from './PrayerReader';
 
 const MOMENTS: PrayerMoment[] = ['morning', 'midday', 'afternoon', 'night'];
@@ -45,12 +45,16 @@ export function PrayerLibrary() {
       />
       {catId && !current && <p className="mb-4 rounded-lg bg-sunken px-4 py-3 text-sm text-muted">No existe esa categoría; te mostramos todas.</p>}
 
-      <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label="Filtrar por momento del día">
-        <Chip active={!moment} onClick={() => setMoment(null)}>Todas</Chip>
-        {MOMENTS.map((m) => (
-          <Chip key={m} active={moment === m} onClick={() => setMoment(m)}>{MOMENT_LABEL[m]}</Chip>
-        ))}
-      </div>
+      <Tabs
+        className="mb-6"
+        variant="underline"
+        semantics="filter"
+        bleed
+        label="Filtrar por momento del día"
+        value={moment ?? 'all'}
+        onChange={(v) => setMoment(v === 'all' ? null : (v as NonNullable<typeof moment>))}
+        options={[{ value: 'all', label: 'Todas' }, ...MOMENTS.map((m) => ({ value: m as string, label: MOMENT_LABEL[m] }))]}
+      />
 
       {groups.length === 0 ? (
         <EmptyState icon="hands" title="Nada para este momento">Prueba con otro momento del día o elige «Todas».</EmptyState>

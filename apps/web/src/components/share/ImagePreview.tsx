@@ -9,6 +9,7 @@ import type { Quote } from '@/lib/shareQuote';
 import { STYLES, styleAllowsArt, wantsArt, type ImageState } from '@/lib/shareStyles';
 import { ArtPicker } from './ArtPicker';
 import { Seg } from './Seg';
+import { Tabs } from '../ui/Tabs';
 
 export { DEFAULT_IMAGE_STATE, type ImageState } from '@/lib/shareStyles';
 
@@ -234,13 +235,7 @@ export function ImagePreview({ quote, book, bookName, verseNumber, state, onChan
       <Seg label="Formato" value={state.format} options={FORMAT_OPTIONS} onChange={(format) => set({ format })} />
       <div>
         <p className="mb-1 text-sm font-medium text-muted">Estilo</p>
-        <div role="group" aria-label="Estilo" className="grid grid-cols-3 gap-1.5">
-          {STYLES.map((s) => (
-            <button key={s.id} type="button" aria-pressed={state.style === s.id} onClick={() => set({ style: s.id })} className={`min-h-[40px] rounded-lg px-1 text-[13px] font-medium transition-colors ${state.style === s.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'bg-sunken text-muted'}`}>
-              {s.label}
-            </button>
-          ))}
-        </div>
+        <Tabs variant="segmented" semantics="filter" fill label="Estilo" value={state.style} onChange={(style) => set({ style })} options={STYLES.map((s) => ({ value: s.id, label: s.label }))} />
         <p className="mt-1 text-xs text-muted">{styleInfo.hint}</p>
       </div>
       {state.style === 'monastico' && (

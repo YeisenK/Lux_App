@@ -47,7 +47,7 @@ function Steps({ steps, cat, variants }: { steps: PrayerStep[]; cat: PrayerCatal
           const p = cat.prayerById.get(s.prayer);
           return (
             <div key={i}>
-              <h3 className="mb-2 flex flex-wrap items-baseline gap-2 font-display text-[1.25rem] font-semibold">
+              <h3 className="mb-2 flex flex-wrap items-baseline gap-2 h-section">
                 {s.title ?? p?.title ?? s.prayer}
                 {s.times && s.times > 1 && <span className="rounded-md bg-gold-soft px-2.5 py-0.5 font-sans text-[12px] font-semibold text-gold">{s.times} veces</span>}
               </h3>
@@ -57,7 +57,7 @@ function Steps({ steps, cat, variants }: { steps: PrayerStep[]; cat: PrayerCatal
         }
         return (
           <div key={i}>
-            {s.title && <h3 className="mb-2 font-display text-[1.25rem] font-semibold">{s.title}</h3>}
+            {s.title && <h3 className="mb-2 h-section">{s.title}</h3>}
             <PrayerText text={s.text} />
           </div>
         );

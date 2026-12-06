@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { NATURE_HELP, NATURE_LABEL } from '@bc/shared';
 import { usePractices } from '@/hooks/usePractice';
 import { practiceClipKey } from '@/lib/spiritual/plan';
-import { ListGroup, ListRow, NatureBadge, Loading } from '../ui';
+import { ListGroup, ListRow, NatureBadge, Loading, Tabs } from '../ui';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
 import { GuidedPlayer } from './GuidedPlayer';
 import { PracticeScreen, PreparingNotice } from './PracticeHeader';
@@ -35,7 +35,7 @@ export function StationsPage({ route, ids, title, artKey, closingText }: { route
         footerExtra={(s) => <PrayerAudioButton clipKey={s.kind === 'prayer' ? `prayer:${s.prayer}` : practiceClipKey(p.id, s.id)} />}
         closing={
           <>
-            <h1 className="font-display text-[2rem] leading-tight">{p.title} terminado</h1>
+            <h1 className="h-page">{p.title} terminado</h1>
             <p className="mt-3 text-[15px] opacity-80">{closingText}</p>
             <button type="button" onClick={() => router.replace(`${route}?f=${encodeURIComponent(p.id)}`)} className="mt-8 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#0b0b12]">Volver</button>
           </>
@@ -48,13 +48,7 @@ export function StationsPage({ route, ids, title, artKey, closingText }: { route
   return (
     <PracticeScreen artKey={artKey} title={title} subtitle={cur.description}>
       {list.length > 1 && (
-        <div className="mb-5 flex gap-2" role="tablist" aria-label="Forma">
-          {list.map((x) => (
-            <Link key={x.id} role="tab" aria-selected={x.id === cur.id} replace href={`${route}?f=${encodeURIComponent(x.id)}`} className={`flex min-h-[44px] items-center rounded-lg border px-4 text-sm ${x.id === cur.id ? 'border-accent/60 bg-accent/20' : 'border-line'}`}>
-              {x.title}
-            </Link>
-          ))}
-        </div>
+        <Tabs className="mb-5" variant="segmented" fill bleed label="Forma" value={cur.id} onChange={(id) => router.replace(`${route}?f=${encodeURIComponent(id)}`)} options={list.map((x) => ({ value: x.id, label: x.title }))} />
       )}
       <div className="mb-5 flex flex-wrap items-center gap-2">
         <NatureBadge label={NATURE_LABEL[cur.nature]} title={NATURE_HELP[cur.nature]} />

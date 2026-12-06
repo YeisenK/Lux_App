@@ -12,7 +12,7 @@ import { currentDay, doneCount, feastHint, startingSoon } from '@/lib/prayers/no
 import { todaySet } from '@/lib/rosary/flow';
 import { SearchIcon, CloseIcon } from '../Icons';
 import { RosaryCard } from '../rosary/RosaryCard';
-import { ArtCard, EmptyState, IconButton, ListGroup, ListRow, MOMENT_GREETING, PrayerScreen, Rail, Section, momentOf } from '../ui';
+import { ArtCard, EmptyState, IconButton, ListGroup, ListRow, MOMENT_GREETING, PageHeader, PrayerScreen, Rail, Section, momentOf } from '../ui';
 import { FavoritePrayers } from './FavoritePrayers';
 import { PrayerCollections } from './PrayerCollections';
 import { PrayerSearch } from './PrayerSearch';
@@ -71,12 +71,15 @@ export function PrayerHub() {
   return (
     <PrayerScreen artKey={`set:${today}`}>
       <div className="mx-auto max-w-3xl">
-        <header className="mb-5 flex min-h-[44px] items-center justify-between gap-3">
-          <h1 className="h-page">{moment ? MOMENT_GREETING[moment] : 'Orar'}</h1>
-          <IconButton label={open ? 'Cerrar búsqueda' : 'Buscar oraciones'} onClick={() => { setOpen((o) => !o); if (open) setSearching(false); }} className="-mr-2">
-            {open ? <CloseIcon /> : <SearchIcon />}
-          </IconButton>
-        </header>
+        <PageHeader
+          title={moment ? MOMENT_GREETING[moment] : 'Orar'}
+          className="!mb-5"
+          actions={
+            <IconButton label={open ? 'Cerrar búsqueda' : 'Buscar oraciones'} onClick={() => { setOpen((o) => !o); if (open) setSearching(false); }}>
+              {open ? <CloseIcon /> : <SearchIcon />}
+            </IconButton>
+          }
+        />
         {open && (
           <div className="mb-6">
             <PrayerSearch onActiveChange={setSearching} />

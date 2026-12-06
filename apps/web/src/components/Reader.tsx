@@ -19,7 +19,7 @@ import { VerseSelection } from './share/VerseSelection';
 import type { QuoteVerse } from '@/lib/shareQuote';
 import { VerseText } from './VerseText';
 import { VersionSelect } from './VersionSelect';
-import { TextSizeControl } from './ui';
+import { Tabs, TextSizeControl } from './ui';
 import { NoBibles } from './NoBibles';
 import { Notice, StatusBadges, statusSuffix } from './StatusBadges';
 import { Loading } from './ui';
@@ -205,19 +205,7 @@ function ReaderInner() {
           </button>
         </div>
         <div className="mt-2 flex items-center justify-between gap-2">
-          <div role="group" aria-label="Modo de lectura" className="flex rounded-xl bg-sunken p-1">
-            {MODES.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                aria-pressed={mode === m.id}
-                onClick={() => update({ readingMode: m.id })}
-                className={`min-h-[34px] rounded-lg px-3 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          <Tabs variant="segmented" semantics="filter" label="Modo de lectura" value={mode} onChange={(id) => update({ readingMode: id })} options={MODES.map((m) => ({ value: m.id, label: m.label }))} />
           <div className="flex items-center gap-2">
             {book && !bookMissing && (
               <Link className="btn" href={compareHref({ b: book, c: chapter, v: settings.parallelVersions.length >= 2 ? settings.parallelVersions : undefined })}>
@@ -234,7 +222,7 @@ function ReaderInner() {
       <article className={`mx-auto mt-6 ${margin}`} aria-live="polite">
         {book && (
           <header className="mb-5">
-            <h1 className="font-display text-[1.6rem] leading-tight">{bookName} {chapter}</h1>
+            <h1 className="font-serif text-[1.5rem] font-semibold leading-tight">{bookName} {chapter}</h1>
           </header>
         )}
         {bookMissing && (
@@ -313,13 +301,7 @@ function ReaderInner() {
           </div>
           <div>
             <p className="mb-1 text-sm font-medium text-muted">Modo de lectura</p>
-            <div role="group" aria-label="Modo de lectura" className="grid grid-cols-3 rounded-md bg-sunken p-1">
-              {MODES.map((m) => (
-                <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => update({ readingMode: m.id })} className={`min-h-[40px] rounded-lg px-1 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
-                  {m.label}
-                </button>
-              ))}
-            </div>
+            <Tabs variant="segmented" semantics="filter" fill label="Modo de lectura" value={mode} onChange={(id) => update({ readingMode: id })} options={MODES.map((m) => ({ value: m.id, label: m.label }))} />
           </div>
           {book && !bookMissing && (
             <Link className="btn" onClick={() => setMenuOpen(false)} href={compareHref({ b: book, c: chapter, v: settings.parallelVersions.length >= 2 ? settings.parallelVersions : undefined })}>

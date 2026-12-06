@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { CANON, formatReference } from '@bc/shared';
-import { Banner, EmptyState, ListGroup, ListRow, Loading } from '@/components/ui';
+import { Banner, EmptyState, ListGroup, ListRow, Loading, Tabs } from '@/components/ui';
 import { usePersonal } from '@/hooks/usePersonal';
 import { readerHref } from '@/lib/links';
 
@@ -22,13 +22,7 @@ export function BookmarksPanel() {
   return (
     <div>
       <div className="mb-5">
-        <div role="tablist" aria-label="Sección" className="flex rounded-md bg-sunken p-1">
-          {(['bookmarks', 'history'] as const).map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`min-h-[40px] flex-1 rounded-lg px-4 text-[13px] font-medium transition-colors ${tab === t ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
-              {t === 'bookmarks' ? 'Marcadores' : 'Historial'}
-            </button>
-          ))}
-        </div>
+        <Tabs variant="segmented" fill label="Sección" value={tab} onChange={setTab} options={[{ value: 'bookmarks', label: 'Marcadores' }, { value: 'history', label: 'Historial' }]} />
       </div>
 
       {tab === 'bookmarks' && (

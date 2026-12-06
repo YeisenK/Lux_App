@@ -4,40 +4,15 @@
  * Toda pantalla se construye con ellas para que la app se sienta una sola.
  */
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { artFor, artForAny, type ArtKey } from '@/lib/art';
-import { ChevronLeft, ChevronRight } from '../Icons';
+import { ChevronRight } from '../Icons';
+import { BackButton, useCompactBar } from './PageHeader';
 import { CheckIcon, SacredIcon } from '../icons/Sacred';
 
-/** Cabecera de pantalla: título grande en sans, antetítulo opcional, subtítulo y acciones a la derecha. */
-export function ScreenHeader({ eyebrow, title, subtitle, back, actions }: { eyebrow?: ReactNode; title: ReactNode; subtitle?: ReactNode; back?: string | true; actions?: ReactNode }) {
-  const router = useRouter();
-  const backCls = '-ml-2 flex min-h-[44px] items-center gap-0.5 rounded-lg px-2 text-[15px] text-muted hover:text-fg';
-  return (
-    <header className="mb-6">
-      {back && (
-        <div className="mb-1 flex min-h-[44px] items-center">
-          {back === true ? (
-            <button type="button" onClick={() => router.back()} className={backCls} aria-label="Volver">
-              <ChevronLeft /> Volver
-            </button>
-          ) : (
-            <Link href={back} className={backCls} aria-label="Volver">
-              <ChevronLeft /> Volver
-            </Link>
-          )}
-        </div>
-      )}
-      {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="h-page min-w-0">{title}</h1>
-        {actions && <div className="-mr-2 flex shrink-0 items-center gap-0.5">{actions}</div>}
-      </div>
-      {subtitle && <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{subtitle}</p>}
-    </header>
-  );
-}
+/** Cabecera de pantalla: `PageHeader` (título serif que se encoge al hacer scroll, atrás uniforme). Ver ui/PageHeader.tsx. */
+export { PageHeader, BackButton, PageHeader as ScreenHeader } from './PageHeader';
+export { Tabs, Segmented, type TabOption, type TabsProps } from './Tabs';
 
 export function Section({ title, action, children, className = '' }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -156,16 +131,12 @@ export function ListGroup({ children, className = '' }: { children: ReactNode; c
 }
 
 /**
- * Filtro / pestaña. `tab` (por defecto): texto con subrayado, para pestañas de una pantalla. `pill`: cápsula rellena,
- * para filtros que se ven junto a un buscador (así dos filas seguidas no parecen la misma cosa).
+ * Botón de alternancia en forma de cápsula (marcar como leída, favoritos…). Las pestañas y los filtros exclusivos
+ * van en `Tabs`, no aquí. `variant` se acepta por compatibilidad y no cambia nada.
  */
-export function Chip({ active, onClick, children, variant = 'tab' }: { active?: boolean; onClick?: () => void; children: ReactNode; variant?: 'tab' | 'pill' }) {
-  const cls =
-    variant === 'pill'
-      ? `rounded-full border px-3.5 ${active ? 'border-transparent bg-ink font-semibold text-ink-fg' : 'border-line bg-surface text-muted hover:text-fg'}`
-      : `border-b-2 px-1.5 ${active ? 'border-lit-text font-semibold text-fg' : 'border-transparent text-muted hover:text-fg'}`;
+export function Chip({ active, onClick, children }: { active?: boolean; onClick?: () => void; children: ReactNode; variant?: 'tab' | 'pill' }) {
   return (
-    <button type="button" onClick={onClick} aria-pressed={active} className={`tap min-h-[44px] shrink-0 text-[14px] font-medium ${cls}`}>
+    <button type="button" onClick={onClick} aria-pressed={active} className={`tap min-h-[44px] shrink-0 rounded-full border px-3.5 text-[14px] font-medium ${active ? 'border-transparent bg-ink font-semibold text-ink-fg' : 'border-line bg-surface text-muted hover:text-fg'}`}>
       {children}
     </button>
   );
@@ -195,7 +166,7 @@ export function ProgressRing({ value, size = 44, stroke = 3, label }: { value: n
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" strokeOpacity={0.2} strokeWidth={stroke} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--gold))" strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - v)} className="transition-[stroke-dashoffset] duration-500" />
       </svg>
-      {label !== undefined && <span className="absolute text-[11px] font-semibold">{label}</span>}
+      {label !== undefined && <span className="num absolute text-[11px] font-semibold">{label}</span>}
     </span>
   );
 }
@@ -210,25 +181,6 @@ export function EmptyState({ icon, title, children, action }: { icon?: string; t
       <p className="font-display text-[1.1rem]">{title}</p>
       {children && <p className="mt-1.5 max-w-sm text-[14px] leading-relaxed text-muted">{children}</p>}
       {action && <div className="mt-5">{action}</div>}
-    </div>
-  );
-}
-
-export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: ReactNode }[]; onChange: (v: T) => void; label: string }) {
-  return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-md border border-line bg-surface p-0.5">
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={value === o.value}
-          onClick={() => onChange(o.value)}
-          className={`tap min-h-[36px] flex-1 rounded px-3 text-[14px] font-medium ${value === o.value ? 'bg-sunken font-semibold text-fg shadow-[inset_0_-2px_0_rgb(var(--lit-text))]' : 'text-muted'}`}
-        >
-          {o.label}
-        </button>
-      ))}
     </div>
   );
 }
@@ -343,7 +295,7 @@ export function SkeletonHeader({ back = false, subtitle = true }: { back?: boole
   return (
     <div aria-hidden="true" className="mb-6">
       {back && <div className="mb-1 flex min-h-[44px] items-center"><Skeleton className="h-4 w-16" /></div>}
-      <Skeleton className="h-[2.19rem] w-3/5 rounded-lg" />
+      <Skeleton className="h-[2.2rem] w-3/5 rounded-lg" />
       {subtitle && <Skeleton className="mt-2.5 h-4 w-4/5" />}
     </div>
   );
@@ -545,9 +497,10 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
   children?: ReactNode;
   className?: string;
 }) {
-  const router = useRouter();
-  const backCls = 'flex min-h-[44px] items-center gap-0.5 rounded-md pr-2 text-[15px] text-white/80 hover:text-white';
+  const { h1Ref, sentinelRef, bar } = useCompactBar();
   return (
+    <>
+    {bar}
     <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 overflow-hidden bg-transparent px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:-mx-10 md:-mt-10 md:px-10 md:pt-10 ${className}`}>
       <div className="absolute inset-0 opacity-60" aria-hidden>
         <ArtImage artKey={artKey} blur />
@@ -555,30 +508,20 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-[rgb(var(--bg))]" aria-hidden />
       <div className="relative">
         <div className="flex min-h-[44px] items-center justify-between">
-          {back ? (
-            back === true ? (
-              <button type="button" onClick={() => router.back()} className={`${backCls} -ml-2 pl-2`} aria-label="Volver">
-                <ChevronLeft /> Volver
-              </button>
-            ) : (
-              <Link href={back} className={`${backCls} -ml-2 pl-2`} aria-label="Volver">
-                <ChevronLeft /> Volver
-              </Link>
-            )
-          ) : (
-            <span />
-          )}
+          {back ? <BackButton back={back} tone="light" /> : <span />}
           {actions && <div className="-mr-2 flex items-center gap-0.5">{actions}</div>}
         </div>
         <div className="mt-6">
           {eyebrow && <p className="mb-1 text-[12px] font-medium text-white/70">{eyebrow}</p>}
-          <h1 className="font-display text-[2rem] leading-[1.1]">{title}</h1>
+          <h1 ref={h1Ref} className="h-page">{title}</h1>
+          <span ref={sentinelRef} aria-hidden="true" className="block h-0" />
           {subtitle && <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{subtitle}</p>}
           {meta && <div className="mt-3">{meta}</div>}
           {children && <div className="mt-4">{children}</div>}
         </div>
       </div>
     </header>
+    </>
   );
 }
 

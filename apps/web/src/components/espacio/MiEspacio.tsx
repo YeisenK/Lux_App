@@ -71,7 +71,7 @@ function Hero({ stats, headline, week }: { stats: { id: string; value: string; l
       <div className="esp-grain pointer-events-none absolute inset-0" aria-hidden />
       <div className="esp-drift pointer-events-none absolute -right-6 -top-6 text-lit-text opacity-[0.12]" aria-hidden><LuxLogo size={150} showName={false} /></div>
       <p className="label-lit relative">Tu camino en Lux</p>
-      <h1 className="relative mt-1 font-serif text-[2.1rem] font-semibold leading-tight tracking-tight">Mi espacio</h1>
+      <h1 className="h-page relative mt-1">Mi espacio</h1>
       <p className="relative mt-1 max-w-[34ch] text-[14px] leading-snug text-muted">{headline}</p>
       {week && week.count > 0 && (
         <div className="relative mt-5 rounded-2xl border border-line bg-bg/50 px-4 py-3 backdrop-blur-sm" role="group" aria-label={`Oración de los últimos 7 días: ${week.count} de 7`}>

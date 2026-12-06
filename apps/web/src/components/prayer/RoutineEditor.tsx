@@ -9,7 +9,7 @@ import { ALL_DAYS, addItem, deleteRoutine, removeItem, reorder, updateRoutine } 
 import type { PrayerMoment } from '@bc/shared';
 import { Modal } from '../Modal';
 import { ArrowDownIcon, ArrowUpIcon, GripIcon, PlusIcon, TrashIcon } from '../icons/Sacred';
-import { Chip, EmptyState, ListGroup, MOMENT_LABEL, ScreenHeader, Section, Toggle } from '../ui';
+import { Tabs, EmptyState, ListGroup, MOMENT_LABEL, ScreenHeader, Section, Toggle } from '../ui';
 import { useRoutine } from './RoutineData';
 import { DAY_LABEL, DAY_NAME } from './RoutineItems';
 import { RoutineItemPicker } from './RoutineItemPicker';
@@ -106,9 +106,7 @@ export function RoutineEditor() {
           className="min-h-[48px] w-full rounded-lg bg-surface px-4 text-[16px] ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <p className="eyebrow mb-1.5 mt-5">Momento del día</p>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Momento del día">
-          {MOMENTS.map((m) => <Chip key={m} active={routine.moment === m} onClick={() => void updateRoutine(routine.id, { moment: m })}>{MOMENT_LABEL[m]}</Chip>)}
-        </div>
+        <Tabs variant="segmented" semantics="filter" fill label="Momento del día" value={routine.moment} onChange={(m) => void updateRoutine(routine.id, { moment: m })} options={MOMENTS.map((m) => ({ value: m, label: MOMENT_LABEL[m] }))} />
       </Section>
 
       <Section title="Oraciones" action={<button type="button" onClick={() => setPick(true)} className="tap inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-fg px-4 text-sm font-medium text-bg"><PlusIcon size={16} /> Añadir</button>}>

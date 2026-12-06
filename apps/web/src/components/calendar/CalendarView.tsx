@@ -52,7 +52,7 @@ export function CalendarView() {
       <ScreenHeader title="Calendario litúrgico" subtitle={cal.id === 'general' ? 'Calendario Romano General' : `Propio de ${cal.name}`} />
       <div className="mb-3 flex items-center justify-between">
         <button type="button" className="btn !min-h-[44px] !w-11 !px-0" aria-label="Mes anterior" onClick={() => shiftMonth(-1)}><ChevronLeft /></button>
-        <h2 className="font-display text-[1.25rem]" aria-live="polite" data-testid="calendar-month">{MONTHS[month - 1]} {year}</h2>
+        <h2 className="h-section" aria-live="polite" data-testid="calendar-month">{MONTHS[month - 1]} {year}</h2>
         <button type="button" className="btn !min-h-[44px] !w-11 !px-0" aria-label="Mes siguiente" onClick={() => shiftMonth(1)}><ChevronRight /></button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center" role="grid" aria-label={`${MONTHS[month - 1]} ${year}`}>

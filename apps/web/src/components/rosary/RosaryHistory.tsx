@@ -12,7 +12,7 @@ import { ROSARY_HISTORY_KEY, useRosaryHistory } from './hooks';
 function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div className="card-soft text-center">
-      <p className="font-display text-[2rem] leading-none text-gold">{value}</p>
+      <p className="num font-display text-[2rem] leading-none text-gold">{value}</p>
       <p className="mt-1.5 text-[12px] text-muted">{label}</p>
     </div>
   );

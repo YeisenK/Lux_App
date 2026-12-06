@@ -62,7 +62,7 @@ export function Modal({ open, onClose, title, children, variant = 'sheet', wide 
         className={`pb-safe relative flex max-h-[85dvh] w-full flex-col border border-line bg-surface shadow-lift ${wide ? 'md:max-w-2xl' : 'md:max-w-md'} ${round} ${anim}`}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-2">
-          <h2 className="font-display text-[1.15rem]">{title}</h2>
+          <h2 className="h-section">{title}</h2>
           <button type="button" onClick={onClose} className="btn !min-w-[44px] !border-transparent !bg-transparent !px-2" aria-label="Cerrar">
             <CloseIcon />
           </button>

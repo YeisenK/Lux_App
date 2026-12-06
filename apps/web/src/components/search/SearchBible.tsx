@@ -48,7 +48,7 @@ export function PassageList({ passages, metaOf }: { passages: PassageResult[]; m
         return (
           <li key={`${p.label}-${p.version}`} className="card-soft">
             <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-display text-[1.15rem]">
+              <h2 className="h-section">
                 {p.label} <span className="text-sm font-normal text-muted">· {p.version}</span>
               </h2>
               <Link href={href} className="text-[13px] font-semibold text-accent">

@@ -19,17 +19,12 @@ import {
   tagsInUse,
   type LinkRoutes,
 } from '@/lib/history/catalog';
-import { Banner, EmptyState, Loading, Rail, ScreenHeader, Section } from '../ui';
+import { Banner, EmptyState, Loading, ScreenHeader, Section, Tabs } from '../ui';
 import { ROUTE_READY } from '../AppShell';
 import { PackSourceInfo } from '../PackSource';
 import { useLinkNames } from './useLinkNames';
 
 const ROUTES: LinkRoutes = { fathers: ROUTE_READY['/padres/'] === true, shrines: true };
-
-const pill = (active: boolean) =>
-  `tap inline-flex min-h-[44px] shrink-0 items-center rounded-lg px-4 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-    active ? 'bg-ink text-ink-fg' : 'border border-line bg-transparent text-fg hover:bg-sunken'
-  }`;
 
 const safeExternalUrl = (raw?: string) => (raw && /^https:\/\//i.test(raw) ? raw : null);
 
@@ -208,26 +203,8 @@ export function HistoryScreen({ initialPack }: { initialPack?: HistoryPack | nul
           placeholder="Buscar por tema, persona, lugar o año…"
           aria-label="Buscar en la historia"
         />
-        <Rail>
-          <div role="group" aria-label="Filtrar por época" className="flex gap-3">
-            <button type="button" aria-pressed={era === 'all'} onClick={() => setEra('all')} className={pill(era === 'all')}>Todas las épocas</button>
-            {pack.eras.map((e) => (
-              <button key={e.id} type="button" aria-pressed={era === e.id} onClick={() => setEra(e.id)} className={pill(era === e.id)}>
-                {e.title}
-              </button>
-            ))}
-          </div>
-        </Rail>
-        <Rail>
-          <div role="group" aria-label="Filtrar por etiqueta" className="flex gap-3">
-            <button type="button" aria-pressed={tag === 'all'} onClick={() => setTag('all')} className={pill(tag === 'all')}>Todos los temas</button>
-            {tags.map((t) => (
-              <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={pill(tag === t)}>
-                {tagLabel(t)}
-              </button>
-            ))}
-          </div>
-        </Rail>
+        <Tabs variant="underline" semantics="filter" bleed label="Filtrar por época" value={era} onChange={setEra} options={[{ value: 'all', label: 'Todas las épocas' }, ...pack.eras.map((e) => ({ value: e.id, label: e.title }))]} />
+        <Tabs variant="segmented" semantics="filter" label="Filtrar por etiqueta" value={tag} onChange={setTag} options={[{ value: 'all', label: 'Todos los temas' }, ...tags.map((t) => ({ value: t, label: tagLabel(t) }))]} />
         <p className="text-[13px] text-muted" role="status" aria-live="polite">
           {filtered.length === 1 ? '1 hecho' : `${filtered.length} hechos`}
         </p>
@@ -243,7 +220,7 @@ export function HistoryScreen({ initialPack }: { initialPack?: HistoryPack | nul
             <section key={g.era.id} aria-labelledby={`era-${g.era.id}`}>
               <h2
                 id={`era-${g.era.id}`}
-                className="sticky top-0 z-10 -mx-5 flex min-h-[44px] items-baseline gap-3 border-b border-line bg-bg/95 px-5 py-2 font-display text-[1.15rem] leading-tight backdrop-blur md:-mx-10 md:px-10"
+                className="sticky top-0 z-10 -mx-5 flex min-h-[44px] items-baseline gap-3 border-b border-line bg-bg/95 px-5 py-2 h-section leading-tight backdrop-blur md:-mx-10 md:px-10"
               >
                 <span>{g.era.title}</span>
                 <span className="text-[13px] font-normal text-muted">{g.era.from}-{g.era.to}</span>

@@ -13,7 +13,7 @@ import { SET_ORDER, mysteryHeading, optionsFromSettings, todaySet } from '@/lib/
 import { createSession, planResume, realignSession } from '@/lib/rosary/sessions';
 import { Markdown } from '../Markdown';
 import { ChevronRight } from '../Icons';
-import { ArtCard, ArtHeader, Chip, EmptyState, ListGroup, Rail, ScreenHeader, Section, Segmented, TextSizeControl, Toggle } from '../ui';
+import { ArtCard, ArtHeader, EmptyState, ListGroup, Rail, ScreenHeader, Section, Segmented, Tabs, TextSizeControl, Toggle } from '../ui';
 import { ROSARY_ACTIVE_KEY, useActiveRosary } from './hooks';
 import { RosaryLookPicker } from './RosaryLookPicker';
 
@@ -136,20 +136,22 @@ export function RosaryIntro() {
         actions={<Link href="/rosario/historial/" className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-white/80 hover:text-white">Historial</Link>}
       />
 
-      <div className="mb-6 -mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0" role="group" aria-label="Misterios">
-        {SET_ORDER.map((s) => (
-          <Chip key={s} active={s === set} onClick={() => setPicked(s)}>
-            {MYSTERY_SET_LABEL[s].replace('Misterios ', '')}
-            {s === today ? ' · hoy' : ''}
-          </Chip>
-        ))}
-      </div>
+      <Tabs
+        className="mb-6"
+        variant="underline"
+        semantics="filter"
+        bleed
+        label="Misterios"
+        value={set}
+        onChange={setPicked}
+        options={SET_ORDER.map((s) => ({ value: s, label: `${MYSTERY_SET_LABEL[s].replace('Misterios ', '')}${s === today ? ' · hoy' : ''}` }))}
+      />
 
       {/* Rezo en curso */}
       {session && plan && (
         <div className="card-soft mb-6 animate-rise-in">
           <p className="eyebrow mb-1">Rezo en curso</p>
-          <p className="font-display text-[1.15rem]">{MYSTERY_SET_LABEL[session.set]}</p>
+          <p className="h-section">{MYSTERY_SET_LABEL[session.set]}</p>
           {plan.kind === 'resume' ? (
             <button type="button" onClick={resume} className={`mt-3 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg px-6 text-base font-semibold ${primaryBtn}`}>
               Continuar <ChevronRight />

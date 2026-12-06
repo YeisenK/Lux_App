@@ -424,7 +424,7 @@ function Closing({ session, completedAt, tz }: { session: RosarySessionRow; comp
           <svg viewBox="0 0 64 64" className="complete-ring absolute inset-0 h-full w-full -rotate-90" aria-hidden><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
           <span className="complete-check"><CheckIcon size={30} /></span>
         </span>
-        <h1 className="font-display text-[2.2rem] leading-tight">Rosario completado</h1>
+        <h1 className="h-page">Rosario completado</h1>
         <p className="mt-3 text-[15px] opacity-80">{MYSTERY_SET_LABEL[session.set]}</p>
         <p className="mt-1 text-[14px] opacity-65">{formatLongDate(day)}</p>
         {session.intention && <p className="mt-5 max-w-[32ch] font-serif text-[1.2rem] italic opacity-90">«{session.intention}»</p>}

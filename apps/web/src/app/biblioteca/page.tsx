@@ -79,7 +79,7 @@ export default function Page() {
       ))}
       {otherPacks.length > 0 && (
         <details className="mb-8">
-          <summary className="cursor-pointer py-2 font-display text-[1.25rem]">Otros idiomas ({otherPacks.length})</summary>
+          <summary className="cursor-pointer py-2 h-section">Otros idiomas ({otherPacks.length})</summary>
           <PackGrid list={otherPacks} title="Otros idiomas" />
         </details>
       )}

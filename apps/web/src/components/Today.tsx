@@ -17,7 +17,7 @@ import { pushWidgetVerse } from '@/lib/native/widget';
 import { readerHref, refHref } from '@/lib/links';
 import type { BibleVersion } from '@/lib/types';
 import { ChevronLeft, ChevronRight, HeartIcon } from './Icons';
-import { Loading } from './ui';
+import { Loading, PageHeader } from './ui';
 import { LiturgyHeader } from './LiturgyHeader';
 import { SaintOfDayCard } from './saints/SaintOfDayCard';
 import { Markdown } from './Markdown';
@@ -109,10 +109,7 @@ function TodayInner({ date, today }: { date: string; today: string }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <header className="mb-5 animate-rise-in">
-        <p className="eyebrow mb-1">Hoy</p>
-        <h1 className="h-page" data-testid="today-date">{formatLongDate(date)}</h1>
-      </header>
+      <PageHeader eyebrow="Hoy" title={formatLongDate(date)} titleTestId="today-date" className="animate-rise-in !mb-5" />
 
       <nav aria-label="Días" className="mb-4 flex items-center justify-between gap-2">
         <button type="button" className="btn !px-2" onClick={() => go(shiftIso(date, -1))} aria-label="Día anterior">
@@ -205,17 +202,17 @@ function TodayInner({ date, today }: { date: string; today: string }) {
             </div>
             <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-muted">{msg}</p>
 
-            <h3 className="mb-1 mt-6 font-display text-[1.15rem]">Contexto</h3>
+            <h3 className="mb-1 mt-6 h-section">Contexto</h3>
             <p className="reading !text-base">{entry.context}</p>
-            <h3 className="mb-1 mt-6 font-display text-[1.15rem]">Reflexión</h3>
+            <h3 className="mb-1 mt-6 h-section">Reflexión</h3>
             <div className="!text-base"><Markdown text={entry.reflection} /></div>
-            <h3 className="mb-1 mt-2 font-display text-[1.15rem]">Para meditar</h3>
+            <h3 className="mb-1 mt-2 h-section">Para meditar</h3>
             <ol className="reading list-decimal pl-6 !text-base">
               {entry.questions.map((q, i) => (
                 <li key={i} className="mb-1">{q}</li>
               ))}
             </ol>
-            <h3 className="mb-1 mt-6 font-display text-[1.15rem]">Oración</h3>
+            <h3 className="mb-1 mt-6 h-section">Oración</h3>
             <p className="reading border-l-2 border-line pl-4 italic !text-base">{entry.prayer}</p>
             {entry.related.length > 0 && <Related entry={entry} version={verse?.version.code ?? preferred} versions={versionsQ.data ?? []} />}
           </article>
@@ -225,7 +222,7 @@ function TodayInner({ date, today }: { date: string; today: string }) {
 
       {!!favsQ.data?.length && (
         <section className="mt-8" aria-label="Favoritos">
-          <h2 className="mb-2 font-display text-[1.15rem]">Favoritos</h2>
+          <h2 className="mb-2 h-section">Favoritos</h2>
           <ul className="flex flex-col gap-1" data-testid="daily-favs">
             {favsQ.data.map((f) => (
               <li key={f.date}>
@@ -240,7 +237,7 @@ function TodayInner({ date, today }: { date: string; today: string }) {
       )}
       {!!seenQ.data?.length && (
         <section className="mt-8" aria-label="Días vistos">
-          <h2 className="mb-2 font-display text-[1.15rem]">Días anteriores</h2>
+          <h2 className="mb-2 h-section">Días anteriores</h2>
           <ul className="flex flex-col gap-1" data-testid="daily-history">
             {seenQ.data.slice(0, 60).map((h) => (
               <li key={h.date}>
@@ -311,7 +308,7 @@ function Related({ entry, version, versions }: { entry: DailyEntry; version: str
   const vf = schemeOf(versions.find((v) => v.code === version)?.versification);
   return (
     <section className="mt-6" aria-label="Pasajes relacionados">
-      <h3 className="mb-2 font-display text-[1.15rem]">Relacionadas</h3>
+      <h3 className="mb-2 h-section">Relacionadas</h3>
       <ul className="flex flex-wrap gap-2">
         {entry.related.map((r) => {
           const ref = tryParseReference(r);
@@ -331,7 +328,7 @@ function Related({ entry, version, versions }: { entry: DailyEntry; version: str
 function MassReadingsSection({ mass, versions, preferred }: { mass: MassReadings; versions: BibleVersion[]; preferred: string | null }) {
   return (
     <section className="mt-6" aria-labelledby="mass-h" data-testid="mass-readings">
-      <h2 id="mass-h" className="mb-2 font-display text-[1.15rem]">Lecturas de la Misa</h2>
+      <h2 id="mass-h" className="mb-2 h-section">Lecturas de la Misa</h2>
       <ul className="flex flex-col gap-1">
         {mass.readings.map((r) => {
           const version = pickVersionFor(spanFor(r.ref, null).book, versions, preferred);

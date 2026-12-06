@@ -17,7 +17,7 @@ import { shareText } from '@/lib/share';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
 import { HeartIcon } from '../Icons';
 import { CheckIcon } from '../icons/Sacred';
-import { ArtHeader, Chip, EmptyState, IconButton, ListGroup, ListRow, Loading, NatureBadge, ScreenHeader, Section, TextSizeControl } from '../ui';
+import { ArtHeader, Tabs, EmptyState, IconButton, ListGroup, ListRow, Loading, NatureBadge, ScreenHeader, Section, TextSizeControl } from '../ui';
 import { Markdown } from '../Markdown';
 import { PrayerAddToCollection } from './PrayerAddToCollection';
 import { PrayerAddToRoutine } from './PrayerAddToRoutine';
@@ -120,13 +120,16 @@ export function PrayerReader() {
       </div>
 
       {p.variants?.length ? (
-        <div className="mb-4" role="group" aria-label="Versión del texto">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
-            <Chip active={!variant} onClick={() => setVariant(null)}>Texto principal</Chip>
-            {p.variants.map((v) => (
-              <Chip key={v.id} active={variant?.id === v.id} onClick={() => setVariant(v.id)}>{v.label}</Chip>
-            ))}
-          </div>
+        <div className="mb-4">
+          <Tabs
+            variant="underline"
+            semantics="filter"
+            bleed
+            label="Versión del texto"
+            value={variant?.id ?? 'main'}
+            onChange={(v) => setVariant(v === 'main' ? null : v)}
+            options={[{ value: 'main', label: 'Texto principal' }, ...p.variants.map((v) => ({ value: v.id, label: v.label }))]}
+          />
           {variant?.note && <p className="mt-2 text-[13px] text-muted">{variant.note}</p>}
         </div>
       ) : null}

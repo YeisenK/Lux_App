@@ -9,7 +9,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, type ReactNode } from 'react';
 import { useWallpapers } from '@/components/espacio/useWallpapers';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
-import { Chip, Cover, EmptyState, ListGroup, ListRow, Loading, ScreenHeader } from '@/components/ui';
+import { Tabs, Cover, EmptyState, ListGroup, ListRow, Loading, ScreenHeader } from '@/components/ui';
 import { getDb } from '@/lib/db';
 import { documentHref } from '@/lib/links';
 import { itemHref } from '@/lib/prayers/catalog';
@@ -180,12 +180,19 @@ export function Guardados({ initialTab }: { initialTab?: GuardadosTab }) {
   return (
     <div className="mx-auto max-w-2xl">
       <ScreenHeader back="/mas/" title="Guardados" subtitle="Lo que has marcado, guardado solo en este dispositivo. Haz una copia de seguridad en Ajustes." />
-      <div role="group" aria-label="Qué ver" className="-mx-5 mb-6 flex gap-4 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
-        {TABS.map((x) => {
+      <Tabs
+        className="mb-6"
+        variant="underline"
+        semantics="filter"
+        bleed
+        label="Qué ver"
+        value={tab}
+        onChange={go}
+        options={TABS.map((x) => {
           const n = counts?.[x.id as keyof typeof counts];
-          return <Chip key={x.id} active={tab === x.id} onClick={() => go(x.id)}>{x.label}{n ? ` · ${n}` : ''}</Chip>;
+          return { value: x.id, label: <>{x.label}{n ? <span className="num font-normal opacity-70"> · {n}</span> : null}</> };
         })}
-      </div>
+      />
       <div key={tab} className="animate-enter">{content}</div>
       <p className="mt-8 text-center text-[13px] text-muted">
         ¿Buscas tus libros u obras? <Link href="/biblioteca/" className="text-accent underline-offset-2 hover:underline">Abrir mi biblioteca</Link>

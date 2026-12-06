@@ -19,7 +19,7 @@ import {
   thumbUrl,
   type Wallpaper,
 } from '@/lib/wallpapers/catalog';
-import { Banner, Chip, EmptyState, ScreenHeader, Loading } from '../ui';
+import { Banner, Tabs, EmptyState, ScreenHeader, Loading } from '../ui';
 
 const ALL = 'todos';
 const licenseLabel = (l: string) => (/^Public domain/i.test(l) ? 'Dominio público' : l);
@@ -52,13 +52,16 @@ export function WallpapersPage() {
 
       {catalog && (
         <>
-          <div className="-mx-5 mb-4 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
-            <Chip active={cat === ALL} onClick={() => setCat(ALL)}>Todos</Chip>
-            {catalog.categories.map((c) => (
-              <Chip key={c.id} active={cat === c.id} onClick={() => setCat(c.id)}>{c.title}</Chip>
-            ))}
-            <Chip active={cat === MINE} onClick={() => setCat(MINE)}>Descargados ({have.size})</Chip>
-          </div>
+          <Tabs
+            className="mb-4"
+            variant="underline"
+            semantics="filter"
+            bleed
+            label="Categoría"
+            value={cat}
+            onChange={setCat}
+            options={[{ value: ALL, label: 'Todos' }, ...catalog.categories.map((c) => ({ value: c.id as string, label: c.title })), { value: MINE, label: <>Descargados <span className="num font-normal opacity-70">({have.size})</span></> }]}
+          />
 
           {items.length === 0 && cat === MINE && <p className="card text-[14px] text-muted">Aún no has descargado ningún fondo. Toca uno para verlo y descargarlo.</p>}
 

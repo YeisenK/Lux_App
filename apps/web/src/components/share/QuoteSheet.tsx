@@ -8,6 +8,7 @@ import { getBook } from '@bc/shared';
 import { persistedImageState, restoreImageState, type ImageState } from '@/lib/shareStyles';
 import { ImagePreview, type FinalStep } from './ImagePreview';
 import { Seg } from './Seg';
+import { Tabs } from '../ui/Tabs';
 
 const IMG_KEY = 'lux.quoteImage';
 
@@ -85,13 +86,7 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
   return (
     <Modal open onClose={onClose} title={`Citar · ${quote.reference}`} wide>
       <div className="flex flex-col gap-4">
-        <div role="tablist" aria-label="Qué compartir" className="grid grid-cols-2 rounded-full bg-sunken p-1">
-          {(['text', 'image'] as const).map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setMsg(null); }} className={`min-h-[40px] rounded-full text-[13px] font-medium transition-colors ${tab === t ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
-              {t === 'text' ? 'Texto' : 'Imagen'}
-            </button>
-          ))}
-        </div>
+        <Tabs variant="segmented" fill label="Qué compartir" value={tab} onChange={(t) => { setTab(t); setMsg(null); }} options={[{ value: 'text', label: 'Texto' }, { value: 'image', label: 'Imagen' }]} />
 
         {tab === 'text' ? (
           <>

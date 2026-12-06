@@ -11,7 +11,7 @@ import { SeasonHighlight } from '@/components/seasons/SeasonHighlight';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
 import { useNovenasInProgress } from '@/components/prayer/RoutineData';
 import { TodayAgenda } from '@/components/prayer/TodayAgenda';
-import { ArtCard, ListGroup, ListRow, MOMENT_GREETING, Rail, Section, momentOf } from '@/components/ui';
+import { ArtCard, ListGroup, ListRow, MOMENT_GREETING, PageHeader, Rail, Section, momentOf } from '@/components/ui';
 import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { usePersonal } from '@/hooks/usePersonal';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
@@ -247,19 +247,21 @@ function NormalHome() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <header className="mb-5 flex items-start justify-between gap-3 px-1">
-        <div>
-          <p className="eyebrow mb-1" aria-live="polite">{shortDate(today, litDay?.seasonName) || ' '}</p>
-          {/* El saludo depende de la hora local: hasta saberla, un esqueleto del mismo alto (sin «Buenos días» → «Buen mediodía»). */}
-          {moment ? <h1 className="h-page">{MOMENT_GREETING[moment]}</h1> : <h1 className="h-page"><span className="skeleton inline-block h-[0.8em] w-56 rounded-md align-middle" aria-hidden /><span className="sr-only">Inicio</span></h1>}
-        </div>
-        {/* Solo con ratón (hover + puntero fino): en el móvil se edita con pulsación larga. */}
-        {!editing && (
-          <button type="button" onClick={() => setEditing(true)} className="mt-1 hidden min-h-[40px] rounded-full border border-line px-3 text-[13px] font-medium hover:bg-sunken [@media(hover:hover)_and_(pointer:fine)]:inline-flex [@media(hover:hover)_and_(pointer:fine)]:items-center" data-testid="edit-home">
-            Editar
-          </button>
-        )}
-      </header>
+      {/* El saludo depende de la hora local: hasta saberla, un esqueleto del mismo alto (sin «Buenos días» → «Buen mediodía»). */}
+      <PageHeader
+        eyebrow={shortDate(today, litDay?.seasonName) || ' '}
+        title={moment ? MOMENT_GREETING[moment] : <><span className="skeleton inline-block h-[0.8em] w-56 rounded-md align-middle" aria-hidden /><span className="sr-only">Inicio</span></>}
+        compactTitle={moment ? MOMENT_GREETING[moment] : ''}
+        className="!mb-5"
+        actions={
+          /* Solo con ratón (hover + puntero fino): en el móvil se edita con pulsación larga. */
+          !editing ? (
+            <button type="button" onClick={() => setEditing(true)} className="mr-2 mt-1 hidden min-h-[40px] rounded-full border border-line px-3 text-[13px] font-medium hover:bg-sunken [@media(hover:hover)_and_(pointer:fine)]:inline-flex [@media(hover:hover)_and_(pointer:fine)]:items-center" data-testid="edit-home">
+              Editar
+            </button>
+          ) : undefined
+        }
+      />
 
       <HomeGrid
         layout={layout}

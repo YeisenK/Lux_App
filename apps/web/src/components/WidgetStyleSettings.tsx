@@ -19,7 +19,7 @@ export function WidgetStyleSettings() {
 
   return (
     <section className="card-soft mb-5" aria-labelledby="wg">
-      <h2 id="wg" className="mb-1 font-display text-[1.15rem]">Widgets</h2>
+      <h2 id="wg" className="mb-1 h-section">Widgets</h2>
       <p className="mb-3 text-[13px] text-muted">Lux ofrece cuatro widgets para la pantalla de inicio: «Versículo del día», «Santo del día» (con su cuadro), «Evangelio del día» y «Rosario de hoy» (misterios del día y acceso a rezar). Se actualizan al abrir la app y cada día (el santo, el Evangelio y el Rosario, a las 4:00, cuando empieza el día de oración). Este estilo se aplica a todos; también puedes cambiar el de uno manteniéndolo pulsado.</p>
       <div role="radiogroup" aria-label="Estilo del widget" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {WIDGET_STYLES.map((s) => {

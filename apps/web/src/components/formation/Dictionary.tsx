@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { tryParseReference, type DictCategory, type DictEntry, type FormationPack } from '@bc/shared';
-import { Banner, Chip, ListGroup, ListRow, Loading, ScreenHeader } from '../ui';
+import { Banner, Tabs, ListGroup, ListRow, Loading, ScreenHeader } from '../ui';
 import { refHref } from '../../lib/links';
 import { DICT_CATEGORY_LABEL, loadFormationEnsured, norm, searchDict } from '../../lib/formation/catalog';
 
@@ -67,10 +67,7 @@ export function DictionaryView() {
     <>
       <ScreenHeader back="/formacion/" title="Diccionario católico" subtitle={`${all.length} entradas: teología, liturgia, sacramentos, Biblia, Padres y latín.`} />
       <input aria-label="Buscar en el diccionario" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar un término (sin tildes)" className="mb-3 w-full rounded-xl border border-line bg-sunken px-4 py-3 text-[16px]" />
-      <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
-        <Chip active={cat === 'all'} onClick={() => setCat('all')}>Todas</Chip>
-        {cats.map((c) => <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{DICT_CATEGORY_LABEL[c]}</Chip>)}
-      </div>
+      <Tabs className="mb-4" variant="underline" semantics="filter" bleed label="Categoría" value={cat} onChange={setCat} options={[{ value: 'all', label: 'Todas' }, ...cats.map((c) => ({ value: c, label: DICT_CATEGORY_LABEL[c] }))]} />
       {hits.length === 0 && <p className="text-muted">Sin resultados.</p>}
       <ListGroup>
         {hits.map((e) => {

@@ -141,7 +141,7 @@ function ExamenSession({ practice }: { practice: Practice }) {
       headerExtra={<button type="button" onClick={() => setNoteOpen(true)} className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-muted hover:text-fg" aria-label="Abrir nota privada">Nota</button>}
       closing={
         <>
-          <h1 className="font-display text-[2rem] leading-tight">Examen terminado</h1>
+          <h1 className="h-page">Examen terminado</h1>
           <p className="mt-3 text-[15px] opacity-80">
             {markedList.length > 0 ? `Marcaste ${markedList.length} ${markedList.length === 1 ? 'pregunta' : 'preguntas'}. Esto no se ha guardado y se borrará al salir.` : 'No marcaste ninguna pregunta. Nada se ha guardado.'}
           </p>
