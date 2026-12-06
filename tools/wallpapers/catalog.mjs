@@ -28,6 +28,8 @@ export const WALLPAPERS = [
   { id: 'bellini-madonna-querubines', cat: 'virgen', file: '(Venice) Madonna dai cherubini rossi - Giovanni Bellini - gallerie Accademia.jpg', title: 'La Virgen de los querubines rojos', artist: 'Giovanni Bellini', year: 'h. 1485-1490', focus: [50, 50] },
   { id: 'veronese-asuncion', cat: 'virgen', file: 'Accademia - Assumption of the Virgin by Veronese cat265.jpg', title: 'La Asunción de la Virgen', artist: 'Paolo Veronese', year: 'h. 1586', focus: [50, 40] },
   // ── Santos
+  { id: 'angelico-san-nicolas', cat: 'santos', file: 'Fra Angelico - St Nicholas of Bari.jpg', title: 'San Nicolás de Bari', artist: 'Fra Angelico', year: 'h. 1425-1430', focus: [50, 45] },
+  { id: 'toscano-san-nicolas', cat: 'santos', file: 'Anonieme Meester, Italiaans, Toscaans, 1ste kwart 15de eeuw - Heilige Nicolaas van Myra - 177 - Royal Museum of Fine Arts Antwerp.tiff', title: 'San Nicolás de Mira', artist: 'Maestro toscano anónimo', year: 'h. 1395-1405', focus: [50, 45] },
   { id: 'greco-san-martin', cat: 'santos', file: 'El Greco (Domenikos Theotokopoulos), Saint Martin and the Beggar, 1597-1599, NGA 1164.jpg', title: 'San Martín y el mendigo', artist: 'El Greco', year: '1597-1599', focus: [50, 50] },
   { id: 'murillo-santa-rosa', cat: 'santos', file: 'Bartolomé Esteban Murillo - Saint Rose of Lima - Google Art Project.jpg', title: 'Santa Rosa de Lima', artist: 'Bartolomé Esteban Murillo', year: 'h. 1670', focus: [50, 50] },
   { id: 'zurbaran-san-francisco', cat: 'santos', file: 'Francisco de Zurbarán 009.jpg', title: 'San Francisco en meditación', artist: 'Francisco de Zurbarán', year: '1639', focus: [50, 50] },

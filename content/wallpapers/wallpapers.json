@@ -308,6 +308,36 @@
    "sha256": "f79125a611fb235a19f3eda34ed085e0c6375bb118a8f6b9b56cfc0d67b831eb"
   },
   {
+   "id": "angelico-san-nicolas",
+   "category": "santos",
+   "title": "San Nicolás de Bari",
+   "artist": "Fra Angelico",
+   "year": "h. 1425-1430",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_St_Nicholas_of_Bari.jpg",
+   "file": "angelico-san-nicolas.jpg",
+   "thumb": "thumbs/angelico-san-nicolas.webp",
+   "width": 1440,
+   "height": 3120,
+   "bytes": 950363,
+   "sha256": "9a8a561f9be76cfe429303ca21a5e9633e59a42ff2e091030971c1b6646fb780"
+  },
+  {
+   "id": "toscano-san-nicolas",
+   "category": "santos",
+   "title": "San Nicolás de Mira",
+   "artist": "Maestro toscano anónimo",
+   "year": "h. 1395-1405",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anonieme_Meester,_Italiaans,_Toscaans,_1ste_kwart_15de_eeuw_-_Heilige_Nicolaas_van_Myra_-_177_-_Royal_Museum_of_Fine_Arts_Antwerp.tiff",
+   "file": "toscano-san-nicolas.jpg",
+   "thumb": "thumbs/toscano-san-nicolas.webp",
+   "width": 1440,
+   "height": 3120,
+   "bytes": 1221057,
+   "sha256": "88c68e63e6d424b3707fba482b6d1b816d4f10d42944036b96b159eb6b262c02"
+  },
+  {
    "id": "greco-san-martin",
    "category": "santos",
    "title": "San Martín y el mendigo",
