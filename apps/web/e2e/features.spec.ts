@@ -126,3 +126,49 @@ test('Fondos: catálogo, descarga verificada y «Descargados» (archivos del rep
   await page.getByRole('button', { name: /Descargados \(1\)/ }).click();
   await expect(page.getByTestId('wallpaper-grid').locator('> li')).toHaveCount(1);
 });
+
+test('Descubrir: pestaña activa, contenido del día, categorías y buscador', async ({ page }) => {
+  await page.goto('/descubrir/');
+  await expect(page.getByRole('heading', { name: 'Descubrir', level: 1 })).toBeVisible();
+  // La pestaña «Descubrir» sustituye a «Biblioteca» y se marca como activa (barra inferior o menú lateral).
+  await expect(page.getByRole('link', { name: 'Descubrir', exact: true }).locator('visible=true').first()).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Biblioteca', exact: true }).locator('visible=true')).toHaveCount(0);
+  // Contenido real de la app (datos incluidos): cuadro del día y oraciones.
+  await expect(page.getByRole('heading', { name: 'Cuadro del día' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Una oración para hoy' })).toBeVisible({ timeout: 20_000 });
+  // Categorías: filtran las secciones.
+  await page.getByRole('button', { name: 'Padres', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Cuadro del día' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Palabra de los Padres' })).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('button', { name: 'Todo', exact: true }).click();
+  // Buscador: lleva a /buscar/ con la consulta y el ámbito.
+  await page.getByRole('group', { name: 'Dónde buscar' }).getByRole('button', { name: 'Oraciones' }).click();
+  const box = page.getByRole('searchbox', { name: 'Buscar' });
+  await box.fill('angelus');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/\/buscar\/\?.*q=angelus/);
+  await expect(page).toHaveURL(/s=oraciones/);
+});
+
+test('Guardados: chips, estados vacíos y alias de Marcadores; Biblioteca dentro de Mi espacio', async ({ page }) => {
+  await page.goto('/guardados/');
+  await expect(page.getByRole('heading', { name: 'Guardados', level: 1 })).toBeVisible();
+  await expect(page.getByText('Aún no tienes favoritas')).toBeVisible();
+  for (const [chip, vacio] of [['Subrayados y notas', 'Sin subrayados ni notas'], ['Citas', 'Sin citas guardadas'], ['Fondos', 'Ningún fondo descargado'], ['Libros propios', 'Aún no has traído libros']] as const) {
+    await page.getByRole('group', { name: 'Qué ver' }).getByRole('button', { name: chip }).click();
+    await expect(page.getByText(vacio)).toBeVisible();
+  }
+  await page.getByRole('group', { name: 'Qué ver' }).getByRole('button', { name: 'Marcadores' }).click();
+  await expect(page).toHaveURL(/t=marcadores/);
+  await expect(page.getByText('Aún no hay marcadores')).toBeVisible({ timeout: 15_000 });
+  // /marcadores/ sigue funcionando como alias.
+  await page.goto('/marcadores/');
+  await expect(page.getByRole('heading', { name: 'Guardados', level: 1 })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Historial' })).toBeVisible();
+  // Mi espacio enlaza a Guardados y contiene la biblioteca; /biblioteca/ ilumina Mi espacio.
+  await page.goto('/mas/');
+  await expect(page.getByRole('heading', { name: 'Mi biblioteca' })).toBeVisible();
+  await expect(page.locator('main a[href="/guardados/"]').first()).toBeVisible();
+  await page.goto('/biblioteca/');
+  await expect(page.getByRole('link', { name: 'Mi espacio', exact: true }).locator('visible=true').first()).toHaveAttribute('aria-current', 'page');
+});

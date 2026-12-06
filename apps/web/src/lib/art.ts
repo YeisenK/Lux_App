@@ -5813,6 +5813,8 @@ export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'N
 
 export interface GalleryWork extends Art {
   category: GalleryCategory;
+  /** Primera clave de arte de la obra (sirve de `artKey` en `ArtCard`). */
+  key: string;
 }
 
 function categoryOf(keys: string[]): GalleryCategory {
@@ -5833,7 +5835,7 @@ export const GALLERY: GalleryWork[] = (() => {
   for (const { keys, ...art } of ENTRIES) {
     if (seen.has(art.src)) continue;
     seen.add(art.src);
-    out.push({ ...art, category: categoryOf(keys) });
+    out.push({ ...art, category: categoryOf(keys), key: keys[0] ?? '' });
   }
   return out;
 })();

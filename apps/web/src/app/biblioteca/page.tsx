@@ -60,10 +60,11 @@ export default function Page() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <ScreenHeader title="Tu biblioteca" subtitle="Biblias y obras instaladas en este dispositivo, por colección." />
+      <ScreenHeader back="/mas/" title="Tu biblioteca" subtitle="Biblias y obras instaladas en este dispositivo, por colección, y tus libros propios." />
       <div className="-mt-2 mb-6 flex flex-wrap gap-2">
-        <Link href="/santo/" className="tap inline-flex min-h-[40px] items-center rounded-lg border border-line px-4 text-[14px] hover:bg-sunken">Santoral</Link>
+        <Link href="/guardados/?t=notas" className="tap inline-flex min-h-[40px] items-center rounded-lg border border-line px-4 text-[14px] hover:bg-sunken">Subrayados y notas</Link>
         <Link href="/formacion/" className="tap inline-flex min-h-[40px] items-center rounded-lg border border-line px-4 text-[14px] hover:bg-sunken">Formación</Link>
+        <Link href="/descubrir/" className="tap inline-flex min-h-[40px] items-center rounded-lg border border-line px-4 text-[14px] hover:bg-sunken">Descubrir</Link>
       </div>
       <ImportedBooks />
       {packs.isSuccess && packs.data.length === 0 && (

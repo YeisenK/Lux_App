@@ -12,6 +12,12 @@ La pestaña «Mi espacio» (`/mas/`) es un resumen vivo de lo que el usuario tie
 6. **Mis rutinas**, **Descargas** (Biblias, voces, obras, fondos, espacio usado), **Fondos de pantalla** (miniaturas de los descargados, leídos de la Cache API como blobs locales, hasta 8), **Mi biblioteca**.
 7. Debajo, agrupados: Mi oración (Rosario, Misa, biblioteca), Explorar (todos los accesos anteriores) y Aplicación (Ajustes, Fuentes, Acerca de).
 
+## Guardados y biblioteca (0.8)
+
+- «Mi biblioteca» (`LibrarySection`) es una sección de Mi espacio: libros propios, obras instaladas e importación; la pantalla completa sigue en `/biblioteca/` (ya no es una pestaña, su destino activo es Mi espacio).
+- «Guardados» (`/guardados/`, `components/guardados`) reúne en chips: Favoritas, Marcadores (con historial), Subrayados y notas, Citas, Fondos y Libros propios. `/marcadores/` es un alias. Mapa completo en [NAVEGACION.md](NAVEGACION.md).
+- Los fondos descargados se leen con `components/espacio/useWallpapers.ts`.
+
 ## Lógica pura
 
 `lib/espacio/summary.ts` (con `summary.test.ts`): `buildStats`, `headline`, `distinctDays`, `distinctChapters`, `diaryPreview`, `latestDiaryEntry`, `summarizeDownloads`, `downloadsLines`, `routineDetail`. Los datos se leen con una sola `useLiveQuery`, de modo que la pantalla se actualiza sola.
