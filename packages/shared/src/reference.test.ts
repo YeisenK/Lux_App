@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CANON, resolveBook } from './canon';
-import { formatReference, formatVerseList, parseReference, tryParseReference } from './reference';
+import { formatReference, formatVerseList, parseReference, parseReferences, tryParseReference, tryParseReferences } from './reference';
 
 describe('canon', () => {
   it('tiene 73 libros, 46 AT y 27 NT, 7 deuterocanónicos', () => {
@@ -114,5 +114,58 @@ describe('formatVerseList', () => {
   });
   it('sin versículos devuelve el capítulo', () => {
     expect(formatVerseList('John', 3, [])).toBe('Jn 3');
+  });
+});
+
+describe('parseReferences', () => {
+  const one = (s: string) => parseReferences(s);
+  it('formas habituales sin acentos ni mayúsculas', () => {
+    const jn = [{ book: 'John', chapter: 3, verseStart: 16 }];
+    for (const s of ['Jn 3,16', 'juan 3:16', 'Juan 3 16', 'JN 3.16', 'jn3,16', 'Juan 3,16a', 'Ioannes 3,16', 'John 3:16']) expect(one(s)).toEqual(jn);
+  });
+  it('libros numerados pegados o con romanos', () => {
+    expect(one('1 Cor 13,4-7')).toEqual([{ book: '1Cor', chapter: 13, verseStart: 4, verseEnd: 7 }]);
+    expect(one('1co 13')).toEqual([{ book: '1Cor', chapter: 13 }]);
+    expect(one('1co13,4')).toEqual([{ book: '1Cor', chapter: 13, verseStart: 4 }]);
+    expect(one('I Cor 13')).toEqual([{ book: '1Cor', chapter: 13 }]);
+    expect(one('2 Reyes 5,1')).toEqual([{ book: '2Kgs', chapter: 5, verseStart: 1 }]);
+    expect(one('Is 5')).toEqual([{ book: 'Isa', chapter: 5 }]);
+  });
+  it('salmos y capítulos enteros', () => {
+    expect(one('Sal 23')).toEqual([{ book: 'Ps', chapter: 23 }]);
+    expect(one('salmo 23')).toEqual([{ book: 'Ps', chapter: 23 }]);
+    expect(one('Psalm 23')).toEqual([{ book: 'Ps', chapter: 23 }]);
+    expect(one('Mt 5-7')).toEqual([{ book: 'Matt', chapter: 5, chapterEnd: 7 }]);
+  });
+  it('rangos entre capítulos', () => {
+    expect(one('Gn 1,1-2,3')).toEqual([{ book: 'Gen', chapter: 1, verseStart: 1, chapterEnd: 2, verseEnd: 3 }]);
+  });
+  it('varias referencias con «;» y continuaciones', () => {
+    expect(one('Rom 8,28; Jn 3,16')).toEqual([
+      { book: 'Rom', chapter: 8, verseStart: 28 },
+      { book: 'John', chapter: 3, verseStart: 16 },
+    ]);
+    expect(one('Jn 3,16; 4,1')).toEqual([
+      { book: 'John', chapter: 3, verseStart: 16 },
+      { book: 'John', chapter: 4, verseStart: 1 },
+    ]);
+    expect(one('Jn 3,16; 18')).toEqual([
+      { book: 'John', chapter: 3, verseStart: 16 },
+      { book: 'John', chapter: 3, verseStart: 18 },
+    ]);
+    expect(one('Rom 8,28, Jn 3,16')).toHaveLength(2);
+  });
+  it('listas de versículos', () => {
+    expect(one('Jn 3,16.18-20')).toEqual([
+      { book: 'John', chapter: 3, verseStart: 16 },
+      { book: 'John', chapter: 3, verseStart: 18, verseEnd: 20 },
+    ]);
+  });
+  it('rechaza texto normal y referencias inválidas', () => {
+    expect(tryParseReferences('amor y paz')).toBeNull();
+    expect(tryParseReferences('Rom 8,28; hola')).toBeNull();
+    expect(tryParseReferences('Jn 3,16-')).toBeNull();
+    expect(tryParseReferences('Jn 99')).toBeNull();
+    expect(tryParseReferences('')).toBeNull();
   });
 });

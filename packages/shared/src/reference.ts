@@ -15,40 +15,147 @@ export interface BibleRef {
 
 export class ReferenceParseError extends Error {}
 
-// Libro (con número opcional "1 ", "I ", "1."), luego cap[,:.]vers[-[cap,]vers]
-const REF_RE =
-  /^\s*((?:[1-3]|i{1,3})?\s*\.?\s*[\p{L}][\p{L}\s.]*?)\s*(\d+)(?:\s*[,:.]\s*(\d+)(?:\s*[-–]\s*(?:(\d+)\s*[,:.]\s*)?(\d+))?|\s*[-–]\s*(\d+))?\s*$/iu;
+// Libro: número opcional («1», «1.», «I », «II.»; el romano exige separador para no confundir «Is» con «I s»)
+// + nombre (una o varias palabras) + resto (capítulo y versículos).
+const SEG_RE = /^\s*(?:([1-3])\s*\.?\s*|(i{1,3})(?:\s+|\.\s*))?(\p{L}[\p{L}.]*(?:\s+\p{L}[\p{L}.]*)*)\s*\.?\s*(\d.*)$/iu;
+const DASH = '[-–—]';
+// Sufijos que no cambian el rango: «16a», «16b», «16ss», «16s», «16 sig.»
+const SUFFIX_RE = /(\d)\s*(?:[a-d]|ss?|sig\.?)(?![\p{L}])/giu;
+// Elemento de la lista de versículos: «16», «16-18», «1-2,3» (hasta otro capítulo)
+const ITEM_RE = new RegExp(`^\\s*(\\d+)(?:\\s*${DASH}\\s*(?:(\\d+)\\s*[,:]\\s*)?(\\d+))?`, 'u');
+const ROMAN: Record<string, string> = { i: '1', ii: '2', iii: '3' };
 
-export function parseReference(input: string): BibleRef {
-  const m = REF_RE.exec(input);
-  if (!m) throw new ReferenceParseError(`Referencia no reconocida: "${input}"`);
-  const [, bookTok, chap, vStart, chapEnd2, vEnd, chapRangeEnd] = m;
-  const book = resolveBook(bookTok!);
-  if (!book) throw new ReferenceParseError(`Libro no reconocido: "${bookTok!.trim()}"`);
-  const chapter = Number(chap);
+interface Item {
+  vs: number;
+  ce?: number;
+  ve?: number;
+}
+
+function buildRefs(book: CanonBook, chapter: number, chapterEnd: number | undefined, items: Item[]): BibleRef[] {
   if (chapter < 1 || (book.vulgateChapters > 1 && chapter > book.vulgateChapters + 1)) {
     // +1 de margen: algunas versificaciones añaden un capítulo (p. ej. Mal 4 vs 3)
     throw new ReferenceParseError(`${book.names.es} no tiene capítulo ${chapter}`);
   }
   // Libros de un solo capítulo (Abd, Flm, 2-3 Jn, Jds): «Jds 9» = versículo 9; «Jds 1,9» también vale.
-  if (book.vulgateChapters === 1 && !vStart) {
-    const ref1: BibleRef = { book: book.osis, chapter: 1, verseStart: chapter };
-    if (chapRangeEnd) ref1.verseEnd = Number(chapRangeEnd);
-    validateOrder(ref1);
-    return ref1;
+  if (book.vulgateChapters === 1 && !items.length) {
+    const r: BibleRef = { book: book.osis, chapter: 1, verseStart: chapter };
+    if (chapterEnd) r.verseEnd = chapterEnd;
+    validateOrder(r);
+    return [r];
   }
-  const ref: BibleRef = { book: book.osis, chapter };
-  if (chapRangeEnd) {
-    ref.chapterEnd = Number(chapRangeEnd);
-  } else if (vStart) {
-    ref.verseStart = Number(vStart);
-    if (vEnd) {
-      ref.verseEnd = Number(vEnd);
-      if (chapEnd2) ref.chapterEnd = Number(chapEnd2);
+  if (!items.length) {
+    const r: BibleRef = { book: book.osis, chapter };
+    if (chapterEnd) r.chapterEnd = chapterEnd;
+    validateOrder(r);
+    return [r];
+  }
+  return items.map((it) => {
+    const r: BibleRef = { book: book.osis, chapter, verseStart: it.vs };
+    if (it.ve !== undefined) {
+      r.verseEnd = it.ve;
+      if (it.ce !== undefined) r.chapterEnd = it.ce;
     }
+    validateOrder(r);
+    return r;
+  });
+}
+
+/** Lista de versículos tras el capítulo: «16», «16-18», «16.18-20», «1-2,3». */
+function parseItems(s: string): Item[] {
+  const items: Item[] = [];
+  let rest = s;
+  for (;;) {
+    const m = ITEM_RE.exec(rest);
+    if (!m) throw new ReferenceParseError(`Referencia no reconocida: "${s}"`);
+    const it: Item = { vs: Number(m[1]) };
+    if (m[3] !== undefined) it.ve = Number(m[3]);
+    if (m[2] !== undefined) it.ce = Number(m[2]);
+    items.push(it);
+    rest = rest.slice(m[0].length);
+    if (!rest.trim()) return items;
+    const sep = /^\s*[.,]\s*(?=\d)/.exec(rest);
+    if (!sep) throw new ReferenceParseError(`Referencia no reconocida: "${s}"`);
+    rest = rest.slice(sep[0].length);
   }
-  validateOrder(ref);
-  return ref;
+}
+
+/** «3», «3-5», «3,16», «3 16», «3:16-18.20», «1,1-2,3» → capítulo y versículos. */
+function parseRest(rest: string): { chapter: number; chapterEnd?: number; items: Item[] } {
+  const clean = rest.replace(SUFFIX_RE, '$1').trim();
+  const m = /^(\d+)\s*(.*)$/u.exec(clean);
+  if (!m) throw new ReferenceParseError(`Referencia no reconocida: "${rest}"`);
+  const chapter = Number(m[1]);
+  const r = m[2]!;
+  if (!r) return { chapter, items: [] };
+  const range = new RegExp(`^${DASH}\\s*(\\d+)$`, 'u').exec(r);
+  if (range) return { chapter, chapterEnd: Number(range[1]), items: [] };
+  return { chapter, items: parseItems(r.replace(/^[,:.]\s*/, '')) };
+}
+
+interface Prev {
+  book: CanonBook;
+  chapter: number;
+  hadVerses: boolean;
+}
+
+function parseSegment(seg: string, prev?: Prev): { refs: BibleRef[]; prev: Prev } {
+  const m = SEG_RE.exec(seg);
+  if (m) {
+    const [, num, roman, name, rest] = m;
+    const n = num ?? (roman ? ROMAN[roman.toLowerCase()]! : '');
+    const label = `${n} ${name}`.trim();
+    const book = resolveBook(label);
+    if (!book) throw new ReferenceParseError(`Libro no reconocido: "${label}"`);
+    const p = parseRest(rest!);
+    const refs = buildRefs(book, p.chapter, p.chapterEnd, p.items);
+    return { refs, prev: { book, chapter: refs[refs.length - 1]!.chapter, hadVerses: refs[0]!.verseStart !== undefined } };
+  }
+  // Sin libro: continúa el anterior («Jn 3,16; 4,1» o «Jn 3,16; 18»)
+  const clean = seg.replace(SUFFIX_RE, '$1').trim();
+  if (prev && /^\d/.test(clean)) {
+    if (prev.hadVerses && !/[,:]/.test(clean)) {
+      const refs = buildRefs(prev.book, prev.chapter, undefined, parseItems(clean));
+      return { refs, prev };
+    }
+    const p = parseRest(clean);
+    const refs = buildRefs(prev.book, p.chapter, p.chapterEnd, p.items);
+    return { refs, prev: { ...prev, chapter: refs[refs.length - 1]!.chapter, hadVerses: refs[0]!.verseStart !== undefined } };
+  }
+  throw new ReferenceParseError(`Referencia no reconocida: "${seg}"`);
+}
+
+/**
+ * Referencias en cualquier forma habitual: «Jn 3,16», «juan 3:16», «Juan 3 16», «1co 13,4-7»,
+ * «Gn 1,1-2,3», «Sal 23», «Jn 3,16.18-20» (lista), y varias separadas por «;», coma o salto
+ * de línea («Rom 8,28; Jn 3,16», «Jn 3,16; 4,1»). Lanza `ReferenceParseError` si algo no se entiende.
+ */
+export function parseReferences(input: string): BibleRef[] {
+  const segs = input
+    .split(/;|\n|,\s*(?=(?:[1-3]|i{1,3}\s)?\s*\.?\s*\p{L})/iu)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!segs.length) throw new ReferenceParseError(`Referencia no reconocida: "${input}"`);
+  const out: BibleRef[] = [];
+  let prev: Prev | undefined;
+  for (const seg of segs) {
+    const r = parseSegment(seg, prev);
+    out.push(...r.refs);
+    prev = r.prev;
+  }
+  return out;
+}
+
+export function tryParseReferences(input: string): BibleRef[] | null {
+  try {
+    return parseReferences(input);
+  } catch {
+    return null;
+  }
+}
+
+/** Una sola referencia (la primera si la entrada trae varias). */
+export function parseReference(input: string): BibleRef {
+  return parseReferences(input)[0]!;
 }
 
 export function tryParseReference(input: string): BibleRef | null {
