@@ -49,13 +49,13 @@
     {
       "id": "audio.oraciones.micael",
       "kind": "audio",
-      "version": "2026.12.02",
+      "version": "2026.12.05",
       "title": "Voz de oración: Micael",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Micael». Young man, about 28, firm low-medium voice, serious and grounded, short sentences, calm courage, quiet authority, little ornament. Neutral Latin American Spanish.",
       "language": "es",
       "url": "packs/audio.oraciones.micael.json.gz",
-      "bytes": 14898260,
-      "sha256": "4d465d2aee711c3da356308823248fd55ccbbb92b8b8259214b3c90263598500",
+      "bytes": 14928914,
+      "sha256": "1c08d3190e0a395551593e096ee7844d183adbb8d66e5ce16d275e224d305d78",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -63,20 +63,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-05T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.narrador",
       "kind": "audio",
-      "version": "2026.12.02",
+      "version": "2026.12.05",
       "title": "Voz de oración: Narrador (hombre)",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Narrador (hombre)». Narrador de audiolibros, hombre de unos 40 años, voz grave, cálida y resonante, español latinoamericano neutro, dicción impecable, ritmo pausado y envolvente.",
       "language": "es",
       "url": "packs/audio.oraciones.narrador.json.gz",
-      "bytes": 15065513,
-      "sha256": "958ee861c05d118ac621767b03794967b790d562ecd0ba7533924f62adcbda62",
+      "bytes": 15129753,
+      "sha256": "107ae9042d22403c487e4d506f2ec42fdd614ced362f0187406a4b386dcff7a9",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -84,7 +84,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-05T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
