@@ -51,6 +51,7 @@ Plataforma católica libre de lectura y estudio bíblico, con una sección de cu
 ## Módulos documentados aparte
 - [MISA.md](MISA.md): la Santa Misa explicada (`lib/mass`, `components/mass`) y el librito PDF generado desde la misma fuente.
 - [INICIO.md](INICIO.md): Inicio por tarjetas (`lib/home/cards.ts`, `UserSettings.homeLayout`).
+- [CI.md](CI.md): integración continua en GitHub Actions (pruebas, e2e y APK).
 - [FONDOS.md](FONDOS.md): fondos de pantalla descargables (`content/wallpapers`, `lib/wallpapers`, `LuxWidgetPlugin.setWallpaper`).
 - [HORAS.md](HORAS.md): Oración de las Horas.
 - [MI_ESPACIO.md](MI_ESPACIO.md): pestaña «Mi espacio» como resumen vivo (`components/espacio`, `lib/espacio`).
