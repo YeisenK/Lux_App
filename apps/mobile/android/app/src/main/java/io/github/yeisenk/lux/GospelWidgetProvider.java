@@ -7,6 +7,7 @@ import org.json.JSONObject;
 public class GospelWidgetProvider extends DailyWidgetProvider {
     @Override int layoutId() { return R.layout.widget_evangelio; }
     @Override String prefsKey() { return "gospel"; }
+    @Override float[] bodySp() { return new float[] { 15, 14 }; }
 
     @Override
     Model model(Context c) {
@@ -22,6 +23,7 @@ public class GospelWidgetProvider extends DailyWidgetProvider {
             String h = o.optString("href");
             if (!h.isEmpty()) m.href = h;
         } else {
+            m.loading = true;
             m.title = c.getString(R.string.widget_gospel_fallback_title);
             m.body = c.getString(R.string.widget_gospel_fallback_body);
         }

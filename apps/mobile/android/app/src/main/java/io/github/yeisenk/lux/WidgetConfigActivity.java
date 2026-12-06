@@ -65,7 +65,7 @@ public class WidgetConfigActivity extends Activity {
         sub.setPadding(0, dp(6), 0, dp(14));
         list.addView(sub);
 
-        for (WidgetStyle s : WidgetStyle.ALL) list.addView(preview(s, verse, s == current));
+        for (WidgetStyle s : WidgetStyle.ALL) list.addView(preview(s.resolve(this), verse, s.id.equals(current.id)));
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);

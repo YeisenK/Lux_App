@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estilo «Dinámico» (Material You): antes de Android 12 se parece al azul noche. -->
+<resources>
+    <color name="lux_dyn_bg">#F21A1A2E</color>
+    <color name="lux_dyn_bg_end">#F20A0A12</color>
+    <color name="lux_dyn_stroke">#33E2B866</color>
+    <color name="lux_dyn_accent">#FFE2B866</color>
+    <color name="lux_dyn_text">#FFF3EEE4</color>
+    <color name="lux_dyn_muted">#FFA8A2B4</color>
+</resources>

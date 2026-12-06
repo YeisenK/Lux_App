@@ -53,6 +53,7 @@ Plataforma católica libre de lectura y estudio bíblico, con una sección de cu
 - [INICIO.md](INICIO.md): Inicio por tarjetas (`lib/home/cards.ts`, `UserSettings.homeLayout`).
 - [CI.md](CI.md): integración continua en GitHub Actions (pruebas, e2e y APK).
 - [FONDOS.md](FONDOS.md): fondos de pantalla descargables (`content/wallpapers`, `lib/wallpapers`, `LuxWidgetPlugin.setWallpaper`).
+- [WIDGETS.md](WIDGETS.md): widgets de pantalla de inicio de Android (versículo, santo, Evangelio, Rosario): diseño, estilos, tamaños y datos.
 - [HORAS.md](HORAS.md): Oración de las Horas.
 - [MI_ESPACIO.md](MI_ESPACIO.md): pestaña «Mi espacio» como resumen vivo (`components/espacio`, `lib/espacio`).
 - [DISENO.md](DISENO.md): sistema de movimiento (tokens, `.tap`, `.stagger`, esqueletos, transición de rutas).

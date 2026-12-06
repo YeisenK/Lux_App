@@ -11,6 +11,7 @@ import org.json.JSONObject;
 public class RosaryWidgetProvider extends DailyWidgetProvider {
     @Override int layoutId() { return R.layout.widget_rosario; }
     @Override String prefsKey() { return "rosary"; }
+    @Override boolean hasAction() { return true; }
 
     @Override
     Model model(Context c) {
@@ -18,6 +19,7 @@ public class RosaryWidgetProvider extends DailyWidgetProvider {
         m.label = c.getString(R.string.widget_rosary_label);
         m.action = c.getString(R.string.widget_rosary_action);
         m.href = "/rosario/";
+        m.headerHref = "/rosario/";
         JSONObject o = saved(c);
         if (o != null && !o.optString("title").isEmpty()) {
             m.title = o.optString("title");
