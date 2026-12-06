@@ -119,13 +119,23 @@ async function ensureFonts(serif: string, sans: string) {
   }
 }
 
+// Cuadros locales ya decodificados: cambiar de estilo o formato no vuelve a leer ni decodificar el .webp.
+const IMG_CACHE = new Map<string, Promise<HTMLImageElement>>();
+const IMG_CACHE_MAX = 8;
+
 function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((res, rej) => {
+  const hit = IMG_CACHE.get(src);
+  if (hit) return hit;
+  const p = new Promise<HTMLImageElement>((res, rej) => {
     const img = new Image();
-    img.onload = () => res(img);
+    img.onload = () => void img.decode().catch(() => undefined).then(() => res(img));
     img.onerror = () => rej(new Error('No se pudo cargar el cuadro'));
     img.src = src;
   });
+  p.catch(() => IMG_CACHE.delete(src));
+  IMG_CACHE.set(src, p);
+  if (IMG_CACHE.size > IMG_CACHE_MAX) IMG_CACHE.delete(IMG_CACHE.keys().next().value!);
+  return p;
 }
 
 interface Pic {
@@ -598,6 +608,6 @@ export async function renderQuoteImage(input: ShareImageInput): Promise<{ blob: 
   const pic = await resolvePic(input.art);
   const r: R = { c, W, H, v: layoutMetrics(input.format).v, serif, sans, input, pic };
   const overflow = DRAW[input.style](r);
-  const blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('No se pudo generar la imagen'))), 'image/png'));
+  const blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('No se pudo generar la imagen'))), 'image/jpeg', scale === 1 ? 0.95 : 0.85));
   return { blob, overflow };
 }

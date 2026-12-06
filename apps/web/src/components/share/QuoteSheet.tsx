@@ -1,12 +1,12 @@
 'use client';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { copyText, shareOrDownloadImage, shareText } from '@/lib/share';
 import { lsGet, lsSet } from '@/lib/storage';
 import { buildQuote, loadQuoteOptions, QUOTE_OPTIONS_KEY, type QuoteOptions, type QuoteVerse, type QuoteVersionMeta } from '@/lib/shareQuote';
 import { Modal } from '../Modal';
 import { getBook } from '@bc/shared';
 import { persistedImageState, restoreImageState, type ImageState } from '@/lib/shareStyles';
-import { ImagePreview } from './ImagePreview';
+import { ImagePreview, type FinalStep } from './ImagePreview';
 import { Seg } from './Seg';
 
 const IMG_KEY = 'lux.quoteImage';
@@ -28,7 +28,8 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
   const [tab, setTab] = useState<'text' | 'image'>('text');
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const makeFinal = useRef<(() => Promise<{ blob: Blob; notice?: string }>) | null>(null);
+  const makeFinal = useRef<((onStep?: (step: FinalStep) => void) => Promise<{ blob: Blob; notice?: string }>) | null>(null);
+  const [progress, setProgress] = useState<{ label: string; target: number } | null>(null);
 
   const quote = useMemo(() => buildQuote(verses, version, opts, referenceOverride?.(opts.longRef)), [verses, version, opts, referenceOverride]);
   if (!open || !verses.length) return null;
@@ -104,18 +105,45 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
             <div className="flex flex-wrap gap-2">
               <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void run(async () => {
                 if (!makeFinal.current) return 'La imagen aún no está lista.';
-                const { blob, notice } = await makeFinal.current();
-                const r = await shareOrDownloadImage(blob, fileName, quote.reference);
-                const done = r === 'shared' ? 'Imagen compartida' : 'Imagen descargada';
-                return notice ? `${done}. ${notice}` : done;
+                setMsg(null);
+                setProgress({ label: 'Preparando la imagen…', target: 15 });
+                try {
+                  const { blob, notice } = await makeFinal.current((step) =>
+                    setProgress(step === 'hd' ? { label: 'Descargando el cuadro en alta calidad…', target: 60 } : { label: 'Componiendo la imagen…', target: 85 }),
+                  );
+                  setProgress({ label: 'Abriendo para compartir…', target: 100 });
+                  const r = await shareOrDownloadImage(blob, fileName, quote.reference);
+                  const done = r === 'shared' ? 'Imagen compartida' : 'Imagen descargada';
+                  return notice ? `${done}. ${notice}` : done;
+                } finally {
+                  setProgress(null);
+                }
               })}>
-                Compartir imagen
+                {progress ? 'Preparando…' : 'Compartir imagen'}
               </button>
             </div>
+            {progress && <ShareProgress label={progress.label} target={progress.target} />}
           </>
         )}
         <p role="status" aria-live="polite" className="min-h-5 text-sm text-muted">{msg}</p>
       </div>
     </Modal>
+  );
+}
+
+/** Barra de progreso de la imagen final: avanza sola hacia el objetivo de cada paso para que se note que trabaja. */
+function ShareProgress({ label, target }: { label: string; target: number }) {
+  const [pct, setPct] = useState(4);
+  useEffect(() => {
+    const id = setInterval(() => setPct((p) => (p >= target - 1 ? p : p + Math.max(0.4, (target - p) * 0.08))), 120);
+    return () => clearInterval(id);
+  }, [target]);
+  return (
+    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} data-testid="share-progress">
+      <div className="h-1.5 w-full overflow-hidden rounded-sm bg-sunken">
+        <div className="h-full bg-accent transition-[width] duration-150 ease-out" style={{ width: `${pct}%` }} />
+      </div>
+      <p className="mt-1.5 text-xs text-muted">{label}</p>
+    </div>
   );
 }

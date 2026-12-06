@@ -41,7 +41,7 @@ export async function shareText(text: string, title: string): Promise<'shared' |
 
 export async function shareOrDownloadImage(blob: Blob, filename: string, title: string): Promise<'shared' | 'downloaded'> {
   if (await shareFileNative(filename, blob, title)) return 'shared';
-  const file = new File([blob], filename, { type: 'image/png' });
+  const file = new File([blob], filename, { type: blob.type || 'image/jpeg' });
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title });

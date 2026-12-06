@@ -14,6 +14,9 @@ export { DEFAULT_IMAGE_STATE, type ImageState } from '@/lib/shareStyles';
 
 /** La vista previa se pinta a 1/3 del tamaño; solo la imagen final va a tamaño completo. */
 const PREVIEW_SCALE = 1 / 3;
+// La imagen final puede tardar más: espera el cuadro HD (la descarga tiene su propio límite de 8 s).
+const HD_WAIT_MS = 9000;
+const HD_PREFETCH_DELAY_MS = 800;
 
 const FORMAT_OPTIONS = (Object.keys(FORMATS) as ImageFormat[]).map((id) => ({ id, label: FORMATS[id].label }));
 
@@ -44,10 +47,13 @@ interface Props {
   state: ImageState;
   onChange: (s: ImageState) => void;
   /** Entrega la función que genera la imagen final (tamaño completo, cuadro en alta calidad si llega) */
-  onFinal: (make: (() => Promise<{ blob: Blob; notice?: string }>) | null) => void;
+  onFinal: (make: ((onStep?: (step: FinalStep) => void) => Promise<{ blob: Blob; notice?: string }>) | null) => void;
 }
 
 /** Vista previa en vivo de la imagen (se regenera al cambiar estilo, formato o cuadro). */
+/** Pasos de la imagen final, para la barra de progreso. */
+export type FinalStep = 'hd' | 'render';
+
 export function ImagePreview({ quote, book, bookName, verseNumber, state, onChange, onFinal }: Props) {
   const [url, setUrl] = useState<string | null>(null);
   const [overflow, setOverflow] = useState(false);
@@ -82,6 +88,8 @@ export function ImagePreview({ quote, book, bookName, verseNumber, state, onChan
     const ctl = new AbortController();
     const promise = (async () => {
       try {
+        await new Promise((res) => setTimeout(res, HD_PREFETCH_DELAY_MS));
+        if (ctl.signal.aborted) return null;
         const local = new Image();
         local.src = work.src;
         await local.decode();
@@ -104,7 +112,6 @@ export function ImagePreview({ quote, book, bookName, verseNumber, state, onChan
 
   const art: ArtInput | null = !needsArt ? null : photo ? { kind: 'photo', bitmap: photo.bitmap, focusY } : work ? { kind: 'work', work } : null;
   const artKey = art ? (art.kind === 'photo' ? `photo:${focusY.toFixed(2)}` : art.work.src) : '';
-  const [preparing, setPreparing] = useState(false);
 
   const input = (a: ArtInput | null, scale: number) => ({
     body: quote.body, referenceLine: quote.referenceLine, notices: quote.notices, versionLabel: quote.versionLabel,
@@ -116,20 +123,22 @@ export function ImagePreview({ quote, book, bookName, verseNumber, state, onChan
   artRef.current = art;
 
   // Imagen final a tamaño completo: usa el cuadro HD si llega a tiempo (o ya llegó); si no, el local.
-  const makeFinal = useCallback(async (): Promise<{ blob: Blob; notice?: string }> => {
+  const makeFinal = useCallback(async (onStep?: (step: FinalStep) => void): Promise<{ blob: Blob; notice?: string }> => {
     const a = artRef.current;
     let hdBmp: ImageBitmap | null = null;
     let failed = false;
     const cur = hdRef.current;
     if (a?.kind === 'work' && cur) {
-      setPreparing(true);
-      try {
-        hdBmp = await cur.promise;
-        failed = !hdBmp && !cur.ctl.signal.aborted;
-      } finally {
-        setPreparing(false);
-      }
+      onStep?.('hd');
+      // Si el HD no llega a tiempo se usa el cuadro local.
+      const late = Symbol('late');
+      const r = await Promise.race([cur.promise, new Promise<typeof late>((res) => setTimeout(() => res(late), HD_WAIT_MS))]);
+      hdBmp = r === late ? null : (r as ImageBitmap | null);
+      failed = r !== late && !hdBmp && !cur.ctl.signal.aborted;
     }
+    onStep?.('render');
+    // Deja pintar la barra antes del trabajo pesado del lienzo.
+    await new Promise((res) => setTimeout(res, 30));
     const { blob } = await renderQuoteImage(inputRef.current(a?.kind === 'work' && hdBmp ? { ...a, hd: hdBmp } : a, 1));
     return failed ? { blob, notice: HD_FALLBACK_NOTICE } : { blob };
   }, []);
@@ -139,14 +148,31 @@ export function ImagePreview({ quote, book, bookName, verseNumber, state, onChan
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [makeFinal]);
 
+  // Vistas previas ya hechas: se guardan en memoria mientras la hoja está abierta, así volver a un estilo es instantáneo.
+  const previews = useRef(new Map<string, { url: string; overflow: boolean }>());
+  useEffect(() => () => {
+    previews.current.forEach((p) => URL.revokeObjectURL(p.url));
+    previews.current.clear();
+  }, []);
+  const previewKey = [quote.body, quote.referenceLine, quote.notices.join('|'), quote.versionLabel, state.format, state.style, state.dark, artKey, bookName, verseNumber, lit?.color].join('§');
+
   useEffect(() => {
+    const hit = previews.current.get(previewKey);
+    if (hit) {
+      setUrl(hit.url);
+      setOverflow(hit.overflow);
+      setError(false);
+      return;
+    }
     let cancelled = false;
-    let made: string | null = null;
+    const key = previewKey;
+    // Fotos (al arrastrar el encuadre) esperan un poco; los demás cambios se pintan casi al instante.
     const timer = setTimeout(() => {
       renderQuoteImage(inputRef.current(art, PREVIEW_SCALE))
         .then(({ blob, overflow: o }) => {
+          const made = URL.createObjectURL(blob);
+          previews.current.set(key, { url: made, overflow: o });
           if (cancelled) return;
-          made = URL.createObjectURL(blob);
           setUrl(made);
           setOverflow(o);
           setError(false);
@@ -155,14 +181,13 @@ export function ImagePreview({ quote, book, bookName, verseNumber, state, onChan
           if (cancelled) return;
           setError(true);
         });
-    }, 220);
+    }, art?.kind === 'photo' ? 200 : 30);
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      if (made) URL.revokeObjectURL(made);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [quote.body, quote.referenceLine, quote.notices.join('|'), quote.versionLabel, state.format, state.style, state.dark, artKey, bookName, verseNumber, lit?.color]);
+  }, [previewKey]);
 
   const { w, h } = FORMATS[state.format];
   const set = (p: Partial<ImageState>) => onChange({ ...state, ...p });
@@ -201,7 +226,6 @@ export function ImagePreview({ quote, book, bookName, verseNumber, state, onChan
           <div className="grid h-40 place-items-center text-sm text-muted">{error ? 'No se pudo generar la imagen.' : 'Preparando la imagen…'}</div>
         )}
       </div>
-      {preparing && <p role="status" className="text-xs text-muted">Preparando imagen en alta calidad…</p>}
       {overflow && (
         <p role="alert" className="rounded-lg bg-warn/10 px-3 py-2 text-sm text-warn">
           El pasaje es demasiado largo para este formato y se ha recortado. Acorta la selección o elige Historia 9:16.

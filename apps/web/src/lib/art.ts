@@ -410,7 +410,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-antonio-de-padua"
+      "novena:san-antonio-de-padua",
+      "saint:antonio-de-padua"
     ],
     "src": "/art/novena-san-antonio-de-padua.webp",
     "title": "La visión de san Antonio de Padua",
@@ -544,7 +545,8 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:santa-teresita"
+      "novena:santa-teresita",
+      "saint:teresa-del-nino-jesus"
     ],
     "src": "/art/novena-santa-teresita.webp",
     "title": "Santa Teresa de Lisieux",
