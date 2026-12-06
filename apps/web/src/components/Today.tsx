@@ -16,12 +16,14 @@ import { getDb } from '@/lib/db';
 import { pushWidgetVerse } from '@/lib/native/widget';
 import { readerHref, refHref } from '@/lib/links';
 import type { BibleVersion } from '@/lib/types';
-import { ChevronLeft, ChevronRight, HeartIcon } from './Icons';
+import { ChevronLeft, ChevronRight } from './Icons';
 import { Loading, PageHeader } from './ui';
 import { LiturgyHeader } from './LiturgyHeader';
 import { SaintOfDayCard } from './saints/SaintOfDayCard';
 import { Markdown } from './Markdown';
 import { ShareVerseButton } from './share/ShareVerseButton';
+import { FavoriteButton } from './ui/FavoriteButton';
+import { toast, toastError } from '@/lib/toast';
 
 export const HONEST_LINE = 'Las lecturas de la Misa aún no están disponibles; se muestra el ciclo temático.';
 
@@ -48,7 +50,6 @@ function TodayInner({ date, today }: { date: string; today: string }) {
   const [showCycle, setShowCycle] = useState(false);
   useEffect(() => setShowCycle(false), [date]);
   const cycleShown = mode === 'cycle' || showCycle;
-  const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const entryQ = useQuery({ queryKey: ['daily-entry', date], queryFn: () => getDailyEntry(getDb(), date) });
@@ -96,12 +97,13 @@ function TodayInner({ date, today }: { date: string; today: string }) {
   const noPack = entryQ.isSuccess && !found && packCount.data === 0;
   const noEntry = entryQ.isSuccess && !found && (packCount.data ?? 0) > 0;
 
-  const run = async (fn: () => Promise<string>) => {
+  const run = async (fn: () => Promise<string | null>) => {
     setBusy(true);
     try {
-      setMsg(await fn());
+      const m = await fn();
+      if (m) toast(m);
     } catch {
-      setMsg('No se pudo completar la acción.');
+      toastError('No se pudo completar la acción.');
     } finally {
       setBusy(false);
     }
@@ -138,13 +140,17 @@ function TodayInner({ date, today }: { date: string; today: string }) {
           preferred={preferred}
           favorite={!!favQ.data}
           busy={busy}
-          msg={msg}
           run={run}
           onFavorite={() =>
             run(async () => {
-              const on = await toggleFavorite(getDb(), { date, ref: gospel.ref, title: liturgy.title, packId: null });
-              await Promise.all([qc.invalidateQueries({ queryKey: ['daily-fav', date] }), qc.invalidateQueries({ queryKey: ['daily-favs'] })]);
-              return on ? 'Guardado en favoritos' : 'Quitado de favoritos';
+              const flip = async () => {
+                const on = await toggleFavorite(getDb(), { date, ref: gospel.ref, title: liturgy.title, packId: null });
+                await Promise.all([qc.invalidateQueries({ queryKey: ['daily-fav', date] }), qc.invalidateQueries({ queryKey: ['daily-favs'] })]);
+                return on;
+              };
+              const on = await flip();
+              toast(on ? 'Guardado en favoritos' : 'Quitado de favoritos', { action: { label: 'Deshacer', onClick: () => void flip() } });
+              return null;
             })
           }
           cycleOpen={showCycle}
@@ -184,23 +190,26 @@ function TodayInner({ date, today }: { date: string; today: string }) {
                   <ShareVerseButton book={verse.ref.book} verses={verse.verses} version={verse.version} reference={(long) => formatReference(verse.ref, { long })} />
                 </>
               )}
-              <button
-                type="button"
-                className="btn"
-                aria-pressed={!!favQ.data}
+              <FavoriteButton
+                variant="button"
+                pressed={!!favQ.data}
                 disabled={busy}
-                onClick={() =>
+                onToggle={() =>
                   void run(async () => {
-                    const on = await toggleFavorite(getDb(), { date, ref: entry.ref, title: entry.title, packId: found.packId });
-                    await Promise.all([qc.invalidateQueries({ queryKey: ['daily-fav', date] }), qc.invalidateQueries({ queryKey: ['daily-favs'] })]);
-                    return on ? 'Guardado en favoritos' : 'Quitado de favoritos';
+                    const flip = async () => {
+                      const on = await toggleFavorite(getDb(), { date, ref: entry.ref, title: entry.title, packId: found.packId });
+                      await Promise.all([qc.invalidateQueries({ queryKey: ['daily-fav', date] }), qc.invalidateQueries({ queryKey: ['daily-favs'] })]);
+                      return on;
+                    };
+                    const on = await flip();
+                    toast(on ? 'Guardado en favoritos' : 'Quitado de favoritos', { action: { label: 'Deshacer', onClick: () => void flip() } });
+                    return null;
                   })
                 }
               >
-                <HeartIcon /> {favQ.data ? 'En favoritos' : 'Guardar en favoritos'}
-              </button>
+                {favQ.data ? 'En favoritos' : 'Guardar en favoritos'}
+              </FavoriteButton>
             </div>
-            <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-muted">{msg}</p>
 
             <h3 className="mb-1 mt-6 h-section">Contexto</h3>
             <p className="reading !text-base">{entry.context}</p>
@@ -362,8 +371,7 @@ function GospelSection(p: {
   preferred: string | null;
   favorite: boolean;
   busy: boolean;
-  msg: string | null;
-  run: (fn: () => Promise<string>) => Promise<void>;
+  run: (fn: () => Promise<string | null>) => Promise<void>;
   onFavorite: () => Promise<void>;
   cycleOpen: boolean;
   onToggleCycle: () => void;
@@ -420,14 +428,13 @@ function GospelSection(p: {
             <ShareVerseButton book={passage.segments[0]!.book} verses={passage.verses} version={passage.version} reference={() => passage.label} />
           </>
         )}
-        <button type="button" className="btn" aria-pressed={p.favorite} disabled={busy} onClick={() => void p.onFavorite()}>
-          <HeartIcon /> {p.favorite ? 'En favoritos' : 'Guardar en favoritos'}
-        </button>
+        <FavoriteButton variant="button" pressed={p.favorite} disabled={busy} onToggle={() => void p.onFavorite()}>
+          {p.favorite ? 'En favoritos' : 'Guardar en favoritos'}
+        </FavoriteButton>
         <button type="button" className="btn" aria-expanded={p.cycleOpen} onClick={p.onToggleCycle} data-testid="toggle-cycle">
           {p.cycleOpen ? 'Ocultar el ciclo temático' : 'Ver el ciclo temático'}
         </button>
       </div>
-      <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-muted">{p.msg}</p>
     </section>
   );
 }

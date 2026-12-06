@@ -358,3 +358,87 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 @media (prefers-reduced-motion: reduce) {
   .step-check path { transition: none !important; }
 }
+
+/* ================= Microinteracciones (Fase 3) =================
+ * Solo transform, opacity y stroke-dashoffset. Con «reducir movimiento» la regla global anula animaciones y
+ * transiciones (duran 0,01 ms): el estado final se sigue viendo. */
+
+/* ---- Interruptor: la bola se desliza con resorte y se estira un poco mientras se pulsa. ---- */
+.sw-track { transition: background-color var(--dur-base) var(--ease-out); }
+.sw-thumb { transform: translateX(0) scaleX(1); transition: transform var(--dur-base) var(--ease-spring); }
+.sw-input:checked ~ .sw-thumb { transform: translateX(20px) scaleX(1); }
+.sw-input:active:not(:disabled) ~ .sw-thumb { transform: translateX(2px) scaleX(1.18); transition-duration: var(--dur-press); }
+.sw-input:checked:active:not(:disabled) ~ .sw-thumb { transform: translateX(18px) scaleX(1.18); }
+.sw-input:disabled ~ * { opacity: 0.55; }
+
+/* ---- Casilla: el check se dibuja; radio: el punto se rellena con un escalado. ---- */
+.cb-box { transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+.cb-check path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+.cb-input:checked ~ .cb-box .cb-check path { stroke-dashoffset: 0; transition: stroke-dashoffset 260ms var(--ease-out) 40ms; }
+.rd-dot { transform: scale(0); transition: transform var(--dur-base) var(--ease-spring); }
+.cb-input:checked ~ .cb-box .rd-dot { transform: scale(1); }
+.cb-input:active:not(:disabled) ~ .cb-box { transform: scale(0.94); }
+
+/* ---- Favorita: dos capas de corazón (contorno + relleno en opacity), anillo y partículas al marcar. ---- */
+.fav-fill { opacity: 0; transform: scale(0.6); transform-origin: center; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-spring); }
+[data-fav='true'] .fav-fill { opacity: 1; transform: scale(1); }
+.fav-burst { pointer-events: none; position: absolute; inset: 0; }
+.fav-ring, .fav-dot { position: absolute; left: 50%; top: 50%; opacity: 0; }
+.fav-ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 9999px; border: 2px solid currentColor; }
+.fav-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 9999px; background: currentColor; transform: rotate(var(--a)) translateY(-6px); }
+@media (prefers-reduced-motion: no-preference) {
+  .fav-beat { animation: fav-beat 480ms var(--ease-spring); }
+  .fav-ring { animation: fav-ring 520ms var(--ease-out) both; }
+  .fav-dot { animation: fav-dot 560ms var(--ease-out) both; }
+}
+@keyframes fav-beat { 0% { transform: scale(1); } 30% { transform: scale(1.3); } 55% { transform: scale(0.94); } 100% { transform: scale(1); } }
+@keyframes fav-ring { 0% { opacity: 0.7; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes fav-dot { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-6px) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-21px) scale(0.4); } }
+
+/* ---- Marcador: el icono cae y se rellena. ---- */
+.bm-fill { opacity: 0; transition: opacity var(--dur-fast) var(--ease-out) 120ms; }
+[data-bm='true'] .bm-fill { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .bm-drop { animation: bm-drop 420ms var(--ease-spring); }
+}
+@keyframes bm-drop { 0% { transform: translateY(-9px); opacity: 0.2; } 60% { transform: translateY(1.5px); opacity: 1; } 100% { transform: none; } }
+
+/* ---- Descarga: anillo de progreso que termina en un check dibujado. ---- */
+.dl-ring-arc { transform: rotate(-90deg); transform-box: view-box; transform-origin: 50% 50%; transition: stroke-dashoffset 200ms linear; }
+.dl-ring-check path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+.dl-ring[data-done='true'] .dl-ring-check path { stroke-dashoffset: 0; transition: stroke-dashoffset 340ms var(--ease-out) 120ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .dl-ring[data-indeterminate='true'] svg { animation: dl-spin 900ms linear infinite; }
+}
+@keyframes dl-spin { to { transform: rotate(360deg); } }
+
+/* ---- Check breve de confirmación (copiar, compartir). ---- */
+.ok-check path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+.ok-check[data-on='true'] path { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ease-out); }
+
+/* ---- Cifras que ruedan (ui/RollingNumber). ---- */
+.roll-col { position: relative; display: inline-block; clip-path: inset(0); }
+.roll-ghost { visibility: hidden; display: block; }
+.roll-strip { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(var(--d, 0) * -10%)); transition: transform 760ms var(--ease-out); transition-delay: var(--roll-delay, 0ms); }
+.roll-strip > span { display: block; }
+
+/* ---- Parallax de las cabeceras de arte (ArtHeader). ---- */
+.art-parallax { will-change: transform; transform-origin: 50% 0; }
+
+/* ---- Avisos (ui/Toaster): la pila usa transform inline; la entrada anima el hijo. ---- */
+.toast-item { transition: transform var(--dur-base) var(--ease-spring), opacity var(--dur-fast) var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  .toast-in { animation: toast-in 340ms var(--ease-spring) both; }
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(28px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* Parallax con la línea de tiempo del scroll (compositor, sin JS). El resto de navegadores usa ui/Parallax.tsx. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .art-parallax { animation: art-parallax linear both; animation-timeline: scroll(root block); animation-range: 0 350px; }
+  }
+}
+@keyframes art-parallax { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 140px, 0); } }
+
+/* Avisos: si hay una barra de selección de versículos abajo, se suben por encima de ella. */
+body:has([role='toolbar'][aria-label='Versículos seleccionados']) [data-testid='toaster'] { bottom: calc(8.5rem + var(--sab)); }

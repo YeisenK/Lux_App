@@ -8,7 +8,7 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { searchPrayers } from '@/lib/prayers/search';
 import { SearchIcon } from '../Icons';
-import { ListGroup } from '../ui';
+import { ListGroup, RollingNumber } from '../ui';
 import { SacredIcon } from '../icons/Sacred';
 
 export function PrayerSearch({ value, onChange, onActiveChange, placeholder = 'Buscar oraciones, novenas, santos…', limit = 30 }: {
@@ -64,7 +64,7 @@ export function PrayerResults({ q, limit = 30, className = '', count = true }: {
       <p className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-sm text-muted">Sin resultados para «{q.trim()}». Prueba con otra palabra: un santo, una devoción o el inicio del título.</p>
     ) : (
       <>
-        {count && <p className="mb-2 text-[13px] text-muted">{results.length} {results.length === 1 ? 'resultado' : 'resultados'}</p>}
+        {count && <p className="mb-2 text-[13px] text-muted"><RollingNumber value={results.length} /> {results.length === 1 ? 'resultado' : 'resultados'}</p>}
         <ListGroup>
           {results.map((r) => (
             <Link key={r.key} href={r.href} className="tap flex min-h-[64px] items-start gap-3 px-4 py-3 hover:bg-sunken/60">

@@ -9,6 +9,7 @@ import { persistedImageState, restoreImageState, type ImageState } from '@/lib/s
 import { ImagePreview, type FinalStep } from './ImagePreview';
 import { Seg } from './Seg';
 import { Tabs } from '../ui/Tabs';
+import { toast, toastError } from '@/lib/toast';
 
 const IMG_KEY = 'lux.quoteImage';
 
@@ -27,7 +28,11 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
   const [opts, setOpts] = useState<QuoteOptions>(loadQuoteOptions);
   const [img, setImg] = useState<ImageState>(() => restoreImageState(lsGet<unknown>(IMG_KEY, {})));
   const [tab, setTab] = useState<'text' | 'image'>('text');
-  const [msg, setMsg] = useState<string | null>(null);
+  const setMsg = (m: string | null) => {
+    if (!m) return;
+    if (/^No se pudo|^La imagen aún/.test(m)) toastError(m);
+    else toast(m);
+  };
   const [busy, setBusy] = useState(false);
   const makeFinal = useRef<((onStep?: (step: FinalStep) => void) => Promise<{ blob: Blob; notice?: string }>) | null>(null);
   const [progress, setProgress] = useState<{ label: string; target: number; kind: 'share' | 'save' } | null>(null);
@@ -133,7 +138,6 @@ export function QuoteSheet({ open, onClose, verses, version, referenceOverride, 
             {progress && <ShareProgress label={progress.label} target={progress.target} />}
           </>
         )}
-        <p role="status" aria-live="polite" className="min-h-5 text-sm text-muted">{msg}</p>
       </div>
     </Modal>
   );

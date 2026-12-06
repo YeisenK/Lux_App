@@ -13,6 +13,7 @@
  * con flechas del teclado; `semantics="filter"` (filtra lo que ya se ve) usa `role="group"` + `aria-pressed`.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { hapticFor } from '@/lib/native/haptics';
 
 export type TabOption<T extends string> = {
   value: T;
@@ -40,7 +41,12 @@ const FADE = 28;
 /** Margen lateral de la línea del subrayado respecto al botón (px). */
 const LINE_INSET = 10;
 
-export function Tabs<T extends string>({ value, options, onChange, label, variant = 'segmented', semantics = 'tabs', fill = false, bleed = false, className = '' }: TabsProps<T>) {
+export function Tabs<T extends string>({ value, options, onChange: onChangeProp, label, variant = 'segmented', semantics = 'tabs', fill = false, bleed = false, className = '' }: TabsProps<T>) {
+  // Un tick al cambiar de opción (solo si de verdad cambia).
+  const onChange = (v: T) => {
+    if (v !== value) hapticFor('select');
+    onChangeProp(v);
+  };
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const indRef = useRef<HTMLSpanElement>(null);

@@ -15,6 +15,9 @@ import { installFromCatalog } from '@/lib/packs/service';
 import { languageRank } from '@/lib/queries';
 import { fetchCatalog, listRepositories } from '@/lib/repositories';
 import { Section } from './ui';
+import { toast } from '@/lib/toast';
+import { hapticFor } from '@/lib/native/haptics';
+import { DownloadRing } from '@/components/ui/ActionIcons';
 
 interface Item {
   repoUrl: string;
@@ -50,8 +53,11 @@ export function LibraryDownloads() {
     try {
       await installFromCatalog(it.entry, it.repoUrl, (f) => setBusy((b) => ({ ...b, [it.entry.id]: f })));
       await qc.invalidateQueries();
+      hapticFor('success');
+      toast(`${it.entry.title} instalado`);
     } catch (err) {
       setErrors((e) => ({ ...e, [it.entry.id]: err instanceof Error ? err.message : 'No se pudo descargar' }));
+      hapticFor('warning');
     } finally {
       setBusy((b) => {
         const { [it.entry.id]: _done, ...rest } = b;
@@ -74,7 +80,7 @@ export function LibraryDownloads() {
           {errors[it.entry.id] && <p className="text-[12px] text-danger">{errors[it.entry.id]}</p>}
         </div>
         <button type="button" className="btn shrink-0 !min-h-[40px] !rounded-lg !px-4 hover:!bg-sunken" disabled={p !== undefined} onClick={() => void install(it)}>
-          {p !== undefined ? `${Math.round(p * 100)} %` : 'Descargar'}
+          {p !== undefined ? <><DownloadRing progress={p} className="mr-1.5" />{Math.round(p * 100)} %</> : 'Descargar'}
         </button>
       </li>
     );

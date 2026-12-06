@@ -20,6 +20,9 @@ import {
   type Wallpaper,
 } from '@/lib/wallpapers/catalog';
 import { ArtImage, Banner, Tabs, EmptyState, ScreenHeader, Loading } from '../ui';
+import { toast } from '@/lib/toast';
+import { hapticFor } from '@/lib/native/haptics';
+import { DownloadRing } from '@/components/ui/ActionIcons';
 
 const ALL = 'todos';
 const licenseLabel = (l: string) => (/^Public domain/i.test(l) ? 'Dominio público' : l);
@@ -141,7 +144,10 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
       setBlob(b);
       setSrc(URL.createObjectURL(b));
       onChange();
+      hapticFor('success');
+      toast('Fondo descargado');
     } catch (e) {
+      hapticFor('warning');
       setMsg({ tone: 'error', text: (e as Error).message || 'No se pudo descargar.' });
     } finally {
       setProgress(null);
@@ -203,7 +209,7 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
           {msg && <p role="status" className={`mt-3 rounded-md px-3 py-2 text-[14px] ${msg.tone === 'ok' ? 'bg-white/15' : 'bg-red-600/70'}`}>{msg.text}</p>}
           {!blob ? (
             <button type="button" onClick={() => void download()} disabled={progress !== null} className="mt-4 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white text-[16px] font-semibold text-black disabled:opacity-80">
-              {progress !== null ? `Descargando… ${Math.round(progress * 100)} %` : `Descargar (${formatMB(w.bytes)})`}
+              {progress !== null ? <><DownloadRing progress={progress} className="mr-2" size={22} />{`Descargando… ${Math.round(progress * 100)} %`}</> : `Descargar (${formatMB(w.bytes)})`}
             </button>
           ) : choosing ? (
             <div className="mt-4 grid gap-2">

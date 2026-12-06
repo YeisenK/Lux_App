@@ -14,6 +14,9 @@ import { BUSY_BACK_EVENT, setBusy } from '@/lib/native/busy';
 import { getDb } from '@/lib/db';
 import { installFromCatalog, installFromFile, uninstall, type Phase } from '@/lib/packs/service';
 import { addRepository, fetchCatalog, listRepositories, removeRepository } from '@/lib/repositories';
+import { toast } from '@/lib/toast';
+import { hapticFor } from '@/lib/native/haptics';
+import { DownloadRing } from '@/components/ui/ActionIcons';
 
 interface Item {
   repoUrl: string;
@@ -48,7 +51,7 @@ export default function Page() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const installing = Object.keys(progress).length > 0;
-  const [toast, setToast] = useState(false);
+  const [justDone, setJustDone] = useState<string | null>(null);
 
   // Mientras se instala: avisar al cerrar la pestaña y bloquear «atrás» en nativo con un aviso.
   useEffect(() => {
@@ -58,19 +61,13 @@ export default function Page() {
       e.preventDefault();
       e.returnValue = '';
     };
-    let timer: ReturnType<typeof setTimeout>;
-    const onBack = () => {
-      setToast(true);
-      clearTimeout(timer);
-      timer = setTimeout(() => setToast(false), 4000);
-    };
+    const onBack = () => toast('La instalación sigue en curso. Espera a que termine antes de salir.');
     window.addEventListener('beforeunload', onUnload);
     window.addEventListener(BUSY_BACK_EVENT, onBack);
     return () => {
       setBusy('install', false);
       window.removeEventListener('beforeunload', onUnload);
       window.removeEventListener(BUSY_BACK_EVENT, onBack);
-      clearTimeout(timer);
     };
   }, [installing]);
 
@@ -100,13 +97,21 @@ export default function Page() {
     return [...m].map(([k, l]) => [k, [...l].sort((a, b) => rank(a) - rank(b))] as [string, Item[]]).sort((a, b) => best(a[1]) - best(b[1]) || a[0].localeCompare(b[0], 'es'));
   }, [items, recommended, others]);
 
-  async function run(id: string, fn: (cb: (f: number, p: Phase) => void) => Promise<unknown>) {
+  async function run(id: string, fn: (cb: (f: number, p: Phase) => void) => Promise<unknown>, done?: string) {
     setErrors((e) => ({ ...e, [id]: '' }));
     setProgress((p) => ({ ...p, [id]: { f: 0, phase: 'descargando' } }));
     try {
       await fn((f, phase) => setProgress((p) => ({ ...p, [id]: { f, phase } })));
+      if (done) {
+        // Anillo cerrado con su check unos segundos y vibración de confirmar.
+        hapticFor('success');
+        setJustDone(id);
+        setTimeout(() => setJustDone((c) => (c === id ? null : c)), 2600);
+        toast(`${done} instalado`);
+      }
     } catch (e) {
       setErrors((x) => ({ ...x, [id]: e instanceof Error ? e.message : 'Error desconocido' }));
+      hapticFor('warning');
     } finally {
       setProgress((p) => {
         const { [id]: _, ...rest } = p;
@@ -149,8 +154,8 @@ export default function Page() {
           </div>
           <div className="flex shrink-0 flex-col items-end gap-2">
             {(!inst || outdated) && (
-              <button className="tap inline-flex min-h-[40px] items-center rounded-lg bg-ink px-4 text-[14px] font-semibold text-ink-fg disabled:opacity-50" disabled={!!prog} onClick={() => void run(entry.id, (cb) => installFromCatalog(entry, rUrl, cb))}>
-                {outdated ? 'Actualizar' : 'Descargar'}
+              <button className="tap inline-flex min-h-[40px] items-center rounded-lg bg-ink px-4 text-[14px] font-semibold text-ink-fg disabled:opacity-50" disabled={!!prog} onClick={() => void run(entry.id, (cb) => installFromCatalog(entry, rUrl, cb), entry.title)}>
+                {prog ? <DownloadRing progress={prog.phase === 'descargando' ? prog.f : undefined} className="mr-2" /> : null}{outdated ? 'Actualizar' : 'Descargar'}
               </button>
             )}
             {inst && (
@@ -160,6 +165,9 @@ export default function Page() {
             )}
           </div>
         </div>
+        {justDone === entry.id && (
+          <p className="mt-1 flex items-center gap-1.5 text-[13px] font-medium text-accent"><DownloadRing done className="" size={18} /> Listo para usar sin conexión</p>
+        )}
         {entry.description && <p className="mt-1.5 text-[14px] leading-snug text-fg/85">{entry.description}</p>}
         <div className="mt-2 flex flex-wrap items-center gap-1">
           <StatusBadges meta={{ ...entry, ...(inst ?? {}) }} />
@@ -192,11 +200,6 @@ export default function Page() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      {toast && (
-        <div role="status" className="fixed inset-x-4 bottom-[calc(5rem+var(--sab))] z-50 mx-auto max-w-md rounded-xl border border-line bg-surface p-3 text-sm shadow-xl md:bottom-6">
-          La instalación sigue en curso. Espera a que termine antes de salir.
-        </div>
-      )}
       <ScreenHeader back="/mas/" title="Contenido" subtitle="Biblias, obras y el ciclo del versículo del día. Se guardan en este dispositivo y funcionan sin conexión. Las oraciones y el Rosario ya vienen incluidos." />
       <div className="mb-6">
         <StorageUsage refreshKey={usageKey} />

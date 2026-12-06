@@ -18,9 +18,8 @@ import { shareText } from '@/lib/share';
 import { abandonNovena, calendarDay, currentDay, daysBehind, doneCount, feastTiming, markDayDone, restartNovena, startNovena, unmarkDay } from '@/lib/prayers/novenas';
 import { Markdown } from '../Markdown';
 import { Modal } from '../Modal';
-import { HeartIcon } from '../Icons';
 import { CheckIcon } from '../icons/Sacred';
-import { ArtHeader, EmptyState, HeroCard, IconButton, NatureBadge, ProgressBar, ScreenHeader, Section, TextSizeControl } from '../ui';
+import { ArtHeader, EmptyState, HeroCard, IconButton, NatureBadge, ProgressBar, RollingNumber, ScreenHeader, Section, TextSizeControl } from '../ui';
 import { PrayerAddToCollection } from './PrayerAddToCollection';
 import { PrayerAddToRoutine } from './PrayerAddToRoutine';
 import { PrayerText } from './PrayerText';
@@ -32,6 +31,7 @@ import { relatedFeastNovenas, saintLabel, SAINT_PATRONAGE } from '@/lib/prayers/
 import { isScheduled, nextFeastDate } from '@/lib/prayers/schedule';
 import { useNovenaProgress, useToday } from './RoutineData';
 import { plural } from './RoutineItems';
+import { FavoriteButton } from '../ui/FavoriteButton';
 
 const btnPrimary = 'tap inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-fg px-6 text-[16px] font-medium text-bg disabled:opacity-60';
 const btnGhost = 'tap inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-medium ring-1 ring-line hover:bg-sunken';
@@ -163,9 +163,7 @@ export function NovenaDetail() {
       <IconButton label="Compartir novena" onClick={() => void shareText(novenaShareText(novena, p?.intention), novena.title)}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>
       </IconButton>
-      <IconButton label={fav ? 'Quitar de favoritos' : 'Guardar en favoritos'} active={fav} onClick={() => void toggleFavorite(`novena:${id}`, novena.title)}>
-        <span className={fav ? '[&_svg]:fill-current' : ''}><HeartIcon /></span>
-      </IconButton>
+      <FavoriteButton label={fav ? 'Quitar de favoritos' : 'Guardar en favoritos'} pressed={fav} onToggle={() => void toggleFavorite(`novena:${id}`, novena.title)} />
     </>
   );
 
@@ -247,7 +245,7 @@ export function NovenaDetail() {
         }
       />
 
-      <HeroCard tone="sacred" eyebrow={finished ? 'Novena completada' : running ? 'En curso' : scheduled ? 'Programada' : 'Para empezar'} title={finished ? 'Has terminado la novena' : running ? `Día ${cur ?? total} de ${total}` : 'Nueve días de oración'} subtitle={scheduled && p ? `Empieza el ${new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(p.startedAt))}. Puedes empezarla antes.` : running && p ? `${doneCount(p)} de ${total} días hechos` : timing && timing.daysUntilStart > 0 ? `Para la fiesta (${novena.feast!.label}) conviene empezar el ${new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${timing.startDate}T00:00:00Z`))}.` : undefined} className="mb-6">
+      <HeroCard tone="sacred" eyebrow={finished ? 'Novena completada' : running ? 'En curso' : scheduled ? 'Programada' : 'Para empezar'} title={finished ? 'Has terminado la novena' : running ? <>Día <RollingNumber value={cur ?? total} /> de {total}</> : 'Nueve días de oración'} subtitle={scheduled && p ? `Empieza el ${new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(p.startedAt))}. Puedes empezarla antes.` : running && p ? <><RollingNumber value={doneCount(p)} /> de {total} días hechos</> : timing && timing.daysUntilStart > 0 ? `Para la fiesta (${novena.feast!.label}) conviene empezar el ${new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${timing.startDate}T00:00:00Z`))}.` : undefined} className="mb-6">
         {running && p && <ProgressBar value={doneCount(p) / total} className="mb-4 !bg-white/30" />}
         {!running && !finished && (
           <>

@@ -26,6 +26,7 @@ import { PassagePanel } from './PassagePanel';
 import { markItemDone } from '@/lib/prayers/routines';
 import { clearVolver, getVolver } from '@/lib/routine/flow';
 import { ROSARY_ACTIVE_KEY, ROSARY_HISTORY_KEY } from './hooks';
+import { RollingNumber } from '../ui/RollingNumber';
 
 const DEFAULT_OPTS: RosaryOptions = { reflections: true, passages: true, extras: [] };
 const SAFE = { paddingTop: 'var(--sat)', paddingBottom: 'var(--sab)' } as const;
@@ -288,7 +289,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
             <p className="truncate font-display text-[1.05rem] font-semibold leading-tight">{topLine}</p>
             <p className="truncate text-[12px] font-medium text-muted">
               {prog.decade ? `Misterio ${prog.decade} de 5 · ` : ''}
-              {Math.round(prog.fraction * 100)} % del Rosario
+              <RollingNumber value={Math.round(prog.fraction * 100)} /> % del Rosario
             </p>
           </div>
           <div className="hidden md:block">

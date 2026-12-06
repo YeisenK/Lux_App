@@ -6,6 +6,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { shiftIso } from '@/lib/daily/date';
 import { endDate, nextFeastDate, scheduleNovena, startToEndOn } from '@/lib/prayers/schedule';
 import { Modal } from '../Modal';
+import { Checkbox } from '@/components/ui/Switch';
 
 const fmt = (iso: string) => new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
@@ -43,7 +44,7 @@ export function NovenaSchedule({ novena, today, open, onClose, onDone }: { noven
           {valid && <p className="mt-1 text-[13px] text-muted">Termina el {fmt(endDate(start, total))}.</p>}
         </div>
         <div>
-          <label className="flex min-h-[44px] items-center gap-3 text-[15px]"><input type="checkbox" className="h-5 w-5" checked={remind} onChange={(e) => setRemind(e.target.checked)} /> Recordatorio diario para continuar</label>
+          <label className="flex min-h-[44px] items-center gap-3 text-[15px]"><Checkbox checked={remind} onChange={setRemind} /> Recordatorio diario para continuar</label>
           {remind && <input aria-label="Hora del recordatorio" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 min-h-[48px] rounded-lg border border-line bg-surface px-4 text-[16px]" />}
           {remind && <p className="mt-1 text-[12px] text-muted">Se crea una rutina «Novena: …» con aviso diario; empieza a avisar desde el día de inicio y se apaga al terminar la novena. Los avisos requieren activar las notificaciones en Ajustes.</p>}
         </div>

@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight, CloseIcon } from '../Icons';
 import { PauseIcon, PlayIcon } from '../icons/Sacred';
 import { Loading, ProgressBar, Segmented, TextSizeControl } from '../ui';
 import { PrayerBody } from '../rosary/PrayerBody';
+import { Checkbox } from '@/components/ui/Switch';
 
 const SAFE = { paddingTop: 'var(--sat)', paddingBottom: 'var(--sab)' } as const;
 
@@ -155,7 +156,7 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
             <div className="mt-6 flex flex-col items-center gap-3">
               <TextSizeControl value={settings.prayerFontScale} onChange={(v) => update({ prayerFontScale: v })} />
               <div className="w-full max-w-[300px]"><Segmented label="Idioma" value={prefs.lang} options={[{ value: 'es', label: 'Español' }, { value: 'la', label: 'Latín' }, { value: 'both', label: 'Ambos' }]} onChange={(v) => onPrefs({ lang: v })} /></div>
-              <label className="flex min-h-[44px] items-center gap-2 text-[14px]"><input type="checkbox" checked={prefs.continuous} onChange={(e) => onPrefs({ continuous: e.target.checked })} /> Lectura continua (para el audio, cuando exista)</label>
+              <label className="flex min-h-[44px] items-center gap-2 text-[14px]"><Checkbox checked={prefs.continuous} onChange={(v) => onPrefs({ continuous: v })} /> Lectura continua (para el audio, cuando exista)</label>
             </div>
           </div>
         </div>

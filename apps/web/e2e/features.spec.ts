@@ -176,3 +176,16 @@ test('Guardados: chips, estados vacíos y alias de Marcadores; Biblioteca dentro
   await page.goto('/biblioteca/');
   await expect(page.getByRole('link', { name: 'Mi espacio', exact: true }).locator('visible=true').first()).toHaveAttribute('aria-current', 'page');
 });
+
+test('Favorita de una oración: el corazón se marca y aparece un aviso con «Deshacer»', async ({ page }) => {
+  await page.goto('/oracion/?id=padre-nuestro');
+  const fav = page.getByRole('button', { name: 'Añadir a favoritas' });
+  await expect(fav).toBeVisible({ timeout: 20_000 });
+  await fav.click();
+  await expect(page.getByRole('button', { name: 'Quitar de favoritas' })).toHaveAttribute('aria-pressed', 'true');
+  const aviso = page.getByRole('status').filter({ hasText: 'Añadida a favoritas' });
+  await expect(aviso).toBeVisible();
+  // Deshacer quita la favorita y el aviso se cierra.
+  await aviso.getByRole('button', { name: 'Deshacer' }).click();
+  await expect(page.getByRole('button', { name: 'Añadir a favoritas' })).toHaveAttribute('aria-pressed', 'false');
+});

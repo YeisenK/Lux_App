@@ -20,6 +20,24 @@ function native(): Promise<Api | null> {
   return api;
 }
 
+/**
+ * Mapa semántico: cada gesto de la interfaz usa un nombre con significado y aquí se decide qué vibración nativa le toca.
+ * Regla: vibrar solo ante una acción directa del dedo (nunca en scroll, en cada render ni en bucle).
+ *  - `light`   toque ligero (botón de acción sencillo)
+ *  - `select`  selección o tick (cambiar de pestaña, casilla, radio, interruptor)
+ *  - `success` confirmar o éxito (favorita marcada, descarga terminada)
+ *  - `warning` aviso o error (algo no salió bien)
+ *  - `limit`   tope alcanzado (no se puede ir más allá)
+ */
+export type HapticIntent = 'light' | 'select' | 'success' | 'warning' | 'limit';
+
+export const HAPTIC_MAP: Record<HapticIntent, HapticKind> = { light: 'longPress', select: 'tick', success: 'confirm', warning: 'remove', limit: 'dragStart' };
+
+/** Vibra según la intención (ver `HAPTIC_MAP`). */
+export function hapticFor(intent: HapticIntent): void {
+  haptic(HAPTIC_MAP[intent]);
+}
+
 /** Dispara la vibración sin esperar (nunca lanza). */
 export function haptic(kind: HapticKind): void {
   void native()

@@ -8,6 +8,7 @@ import { isNative } from '@/lib/native/platform';
 import { notificationPermission, requestNotificationPermission, type PermissionState } from '@/lib/notifications/native';
 import { Modal } from './Modal';
 import { statusSuffix } from './StatusBadges';
+import { Checkbox, Radio } from '@/components/ui/Switch';
 
 function zones(): string[] {
   try {
@@ -44,7 +45,7 @@ export function DailySettings() {
   );
   const check = (label: string, on: boolean, onChange: (v: boolean) => void) => (
     <label className="flex min-h-[44px] items-center gap-2 text-sm">
-      <input type="checkbox" className="h-5 w-5" checked={on} onChange={(e) => onChange(e.target.checked)} /> {label}
+      <Checkbox checked={on} onChange={onChange} /> {label}
     </label>
   );
 
@@ -67,11 +68,11 @@ export function DailySettings() {
       <fieldset className="mb-4" data-testid="verse-mode">
         <legend className="mb-1 text-sm font-medium">Qué mostrar como versículo</legend>
         <label className="flex min-h-[44px] items-start gap-2 text-sm">
-          <input type="radio" name="verse-mode" className="mt-0.5 h-5 w-5" checked={s.verseMode !== 'cycle'} onChange={() => update({ verseMode: 'gospel' })} />
+          <Radio name="verse-mode" className="mt-0.5" checked={s.verseMode !== 'cycle'} onChange={() => update({ verseMode: 'gospel' })} />
           <span><span className="font-medium">Evangelio del día</span><br /><span className="text-muted">El Evangelio de la Misa de hoy, con el texto de tu Biblia. Si un día no tiene datos, se usa el ciclo temático.</span></span>
         </label>
         <label className="flex min-h-[44px] items-start gap-2 text-sm">
-          <input type="radio" name="verse-mode" className="mt-0.5 h-5 w-5" checked={s.verseMode === 'cycle'} onChange={() => update({ verseMode: 'cycle' })} />
+          <Radio name="verse-mode" className="mt-0.5" checked={s.verseMode === 'cycle'} onChange={() => update({ verseMode: 'cycle' })} />
           <span><span className="font-medium">Ciclo temático</span><br /><span className="text-muted">El versículo devocional del ciclo instalado.</span></span>
         </label>
         <p className="mt-1 text-xs text-muted">Referencias de las lecturas: Evangelizo.org.</p>

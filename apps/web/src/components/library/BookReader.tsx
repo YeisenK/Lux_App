@@ -12,6 +12,8 @@ import { resolveTheme } from '@/lib/settings';
 import { lsGet, lsSet } from '@/lib/storage';
 import { addAnnotation, deleteAnnotation, HIGHLIGHT_COLORS, listAnnotations, savePosition, updateAnnotation } from '@/lib/library/store';
 import { DEFAULT_PREFS, PALETTE, PREFS_KEY, type Look, type ReaderPrefs, type SearchHit, type SelectionInfo, type TocItem, type ViewHandle, type ViewProps } from '@/lib/library/reader';
+import { hapticFor } from '@/lib/native/haptics';
+import { BookmarkIcon } from '@/components/ui/ActionIcons';
 
 type View = ForwardRefExoticComponent<ViewProps & RefAttributes<ViewHandle>>;
 // Carga perezosa: epub.js y pdf.js solo se descargan al abrir un libro de ese formato.
@@ -119,6 +121,7 @@ export function BookReader() {
   };
   const toggleMark = async () => {
     if (!where.position) return;
+    hapticFor(here ? 'light' : 'success');
     if (here) await deleteAnnotation(db, here.id);
     else await addAnnotation(db, { bookId: book.id, kind: 'bookmark', locator: where.position, text: where.label ?? `${Math.round(where.progress * 100)} %` });
   };
@@ -149,7 +152,7 @@ export function BookReader() {
           <h1 className="min-w-0 flex-1 truncate text-[15px] font-semibold" title={book.title}>{book.title}</h1>
           <button className={iconBtn} style={{ color: 'inherit' }} onClick={() => setPanel('toc')} disabled={!toc.length && book.format === 'pdf' && false}>Índice</button>
           <button className={iconBtn} style={{ color: 'inherit' }} onClick={() => setPanel('search')} aria-label="Buscar en el libro">Buscar</button>
-          <button className={iconBtn} style={{ color: 'inherit' }} onClick={toggleMark} aria-pressed={!!here} aria-label={here ? 'Quitar marcador' : 'Poner marcador'} title={here ? 'Quitar marcador' : 'Poner marcador'}>{here ? '★' : '☆'}</button>
+          <button className={iconBtn} style={{ color: 'inherit' }} onClick={toggleMark} aria-pressed={!!here} aria-label={here ? 'Quitar marcador' : 'Poner marcador'} title={here ? 'Quitar marcador' : 'Poner marcador'}><BookmarkIcon on={!!here} /></button>
           <button className={iconBtn} style={{ color: 'inherit' }} onClick={() => setPanel('notes')}>Notas{annotations.length ? ` (${annotations.length})` : ''}</button>
           <button className={iconBtn} style={{ color: 'inherit' }} onClick={() => setPanel('look')} aria-label="Ajustes de lectura">Aa</button>
         </div>
@@ -229,7 +232,7 @@ export function BookReader() {
       </Modal>
 
       <Modal open={panel === 'notes'} onClose={() => setPanel(null)} title="Marcadores, subrayados y notas">
-        {annotations.length === 0 ? <p className="text-muted">Aún no hay anotaciones. Toca el texto (o selecciónalo) para subrayar o escribir una nota, y usa ☆ para poner un marcador.</p> : (
+        {annotations.length === 0 ? <p className="text-muted">Aún no hay anotaciones. Toca el texto (o selecciónalo) para subrayar o escribir una nota, y usa el icono de marcador para ponerlo.</p> : (
           <ul className="flex flex-col gap-2">
             {annotations.map((a) => (
               <li key={a.id} className="rounded-xl border border-line p-3 text-[14px]" data-testid="annotation">

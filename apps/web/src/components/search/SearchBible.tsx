@@ -6,33 +6,45 @@ import { buildQuote, loadQuoteOptions, superscript, type QuoteVerse, type QuoteV
 import { copyText, shareText } from '@/lib/share';
 import { readerHref } from '@/lib/links';
 import type { PassageResult } from '@/lib/search/passages';
+import { toast, toastError } from '@/lib/toast';
+import { hapticFor } from '@/lib/native/haptics';
+import { CopyCheck } from '@/components/ui/ActionIcons';
 
 /** Botones «Copiar» y «Compartir» de una cita (usa las opciones de cita que el usuario ya eligió en el lector). */
 export function QuoteButtons({ verses, meta, reference }: { verses: QuoteVerse[]; meta: QuoteVersionMeta; reference: string }) {
-  const [status, setStatus] = useState('');
+  const [copied, setCopied] = useState(false);
   const quote = () => buildQuote(verses, meta, loadQuoteOptions(), reference);
-  const flash = (s: string) => {
-    setStatus(s);
-    setTimeout(() => setStatus(''), 2000);
+  const flash = (s: string, ok = true) => {
+    if (!s) return;
+    if (ok) toast(s);
+    else toastError(s);
+  };
+  const confirmCopy = () => {
+    setCopied(true);
+    hapticFor('success');
+    setTimeout(() => setCopied(false), 1400);
   };
   return (
     <span className="flex items-center gap-1 text-[13px]">
-      <button type="button" className="rounded-md px-2 py-2 text-muted hover:bg-sunken hover:text-fg" onClick={async () => flash((await copyText(quote().text)) ? 'Copiado' : 'No se pudo copiar')}>
-        Copiar
+      <button type="button" className="rounded-md px-2 py-2 text-muted hover:bg-sunken hover:text-fg" onClick={async () => {
+          if (await copyText(quote().text)) {
+            confirmCopy();
+            flash('Copiado');
+          } else flash('No se pudo copiar', false);
+        }}
+      >
+        <CopyCheck on={copied}>Copiar</CopyCheck>
       </button>
       <button
         type="button"
         className="rounded-md px-2 py-2 text-muted hover:bg-sunken hover:text-fg"
         onClick={async () => {
           const r = await shareText(quote().text, reference);
-          flash(r === 'copied' ? 'Copiado' : r === 'failed' ? 'No se pudo compartir' : '');
+          flash(r === 'copied' ? 'Copiado' : r === 'failed' ? 'No se pudo compartir' : '', r !== 'failed');
         }}
       >
         Compartir
       </button>
-      <span role="status" className="text-muted">
-        {status}
-      </span>
     </span>
   );
 }

@@ -15,7 +15,6 @@ import { markItemDone } from '@/lib/prayers/routines';
 import { prayerShareText } from '@/lib/prayers/share';
 import { shareText } from '@/lib/share';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
-import { HeartIcon } from '../Icons';
 import { CheckIcon } from '../icons/Sacred';
 import { ArtHeader, Tabs, EmptyState, IconButton, ListGroup, ListRow, Loading, NatureBadge, ScreenHeader, Section, TextSizeControl } from '../ui';
 import { Markdown } from '../Markdown';
@@ -25,6 +24,8 @@ import { PrayerText } from './PrayerText';
 import { GroupToggle } from './GroupToggle';
 import { hasResponses, useGroupMode } from '@/lib/prayers/groupMode';
 import { relatedFeastNovenas, saintLabel, SAINT_PATRONAGE } from '@/lib/prayers/devotions';
+import { FavoriteButton } from '../ui/FavoriteButton';
+import { toast, toastError } from '@/lib/toast';
 
 export function PrayerReader() {
   const id = useSearchParams().get('id') ?? '';
@@ -34,7 +35,6 @@ export function PrayerReader() {
   const key = `prayer:${id}`;
   const fav = useIsFavorite(key);
   const [prayed, setPrayed] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
   const [group] = useGroupMode();
 
   const p = cat?.prayerById.get(id);
@@ -68,13 +68,13 @@ export function PrayerReader() {
   };
   const share = async () => {
     const r = await shareText(prayerShareText(p, text), p.title);
-    setNote(r === 'copied' ? 'Copiada al portapapeles' : r === 'failed' ? 'No se pudo compartir' : null);
+    if (r === 'copied') toast('Copiada al portapapeles');
+    else if (r === 'failed') toastError('No se pudo compartir');
   };
   const markPrayed = async () => {
     await recordPrayed(key, p.title);
     await markItemDone(key).catch(() => 0); // si forma parte de la rutina de hoy, la marca
     setPrayed(true);
-    setNote(null);
   };
 
   return (
@@ -94,9 +94,14 @@ export function PrayerReader() {
         }
         actions={
           <>
-            <IconButton label={fav ? 'Quitar de favoritas' : 'Añadir a favoritas'} active={fav} onClick={() => void toggleFavorite(key, p.title)}>
-              <span key={fav ? 'on' : 'off'} className={fav ? 'heart-pop inline-block [&_svg]:fill-current' : 'inline-block'}><HeartIcon /></span>
-            </IconButton>
+            <FavoriteButton
+              label={fav ? 'Quitar de favoritas' : 'Añadir a favoritas'}
+              pressed={fav}
+              onToggle={() => {
+                void toggleFavorite(key, p.title);
+                toast(fav ? 'Quitada de favoritas' : 'Añadida a favoritas', { action: { label: 'Deshacer', onClick: () => void toggleFavorite(key, p.title) } });
+              }}
+            />
             <IconButton label="Compartir" onClick={() => void share()}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>
             </IconButton>
@@ -155,7 +160,6 @@ export function PrayerReader() {
       </div>
       <div className="mb-8 flex"><PrayerAddToCollection itemKey={key} title={p.title} /></div>
       <p className="sr-only" role="status">{prayed ? 'Oración registrada como rezada' : ''}</p>
-      {note && <p className="-mt-5 mb-6 text-center text-[13px] text-muted" role="status">{note}</p>}
 
       {p.scripture?.length ? (
         <Section title="En la Escritura">

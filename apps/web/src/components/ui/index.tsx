@@ -11,9 +11,16 @@ import { BackButton, useCompactBar } from './PageHeader';
 import { CheckIcon, SacredIcon } from '../icons/Sacred';
 import { ArtImage } from './ArtImage';
 import { ART_TEXT_SHADOW, ArtScrim } from './ArtScrim';
+import { Switch } from './Switch';
+import { ParallaxLayer } from './Parallax';
 
 export { ArtImage } from './ArtImage';
 export { StepCheck } from './StepCheck';
+export { Switch, Checkbox, Radio } from './Switch';
+export { FavoriteButton } from './FavoriteButton';
+export { BookmarkIcon as BookmarkToggleIcon, DownloadRing, CopyCheck } from './ActionIcons';
+export { RollingNumber } from './RollingNumber';
+export { Toaster } from './Toaster';
 
 /** Cabecera de pantalla: `PageHeader` (título serif que se encoge al hacer scroll, atrás uniforme). Ver ui/PageHeader.tsx. */
 export { PageHeader, BackButton, PageHeader as ScreenHeader } from './PageHeader';
@@ -200,11 +207,7 @@ export function Toggle({ checked, onChange, label, detail }: { checked: boolean;
         <span className="block text-[16px]">{label}</span>
         {detail && <span className="block text-[13px] text-muted">{detail}</span>}
       </span>
-      <span className="relative inline-flex shrink-0">
-        <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-        <span className="h-7 w-12 rounded-full bg-line transition-colors peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg" />
-        <span className="absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform duration-base ease-spring peer-checked:translate-x-5" />
-      </span>
+      <Switch checked={checked} onChange={onChange} />
     </label>
   );
 }
@@ -498,7 +501,9 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
     {bar}
     <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 overflow-hidden bg-transparent px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:-mx-10 md:-mt-10 md:px-10 md:pt-10 ${className}`}>
       <div className="absolute inset-0 opacity-60" aria-hidden>
-        <ArtByKey artKey={artKey} blur />
+        <ParallaxLayer>
+          <ArtByKey artKey={artKey} blur />
+        </ParallaxLayer>
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-[rgb(var(--bg))]" aria-hidden />
       <div className="relative">

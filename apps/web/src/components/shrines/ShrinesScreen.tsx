@@ -27,6 +27,7 @@ import {
 import { isNative } from '@/lib/native/platform';
 import { HeartIcon, RowChevron } from '../Icons';
 import { Banner, EmptyState, Loading, Rail, ScreenHeader, Section, Segmented, Skeleton } from '../ui';
+import { FavoriteButton } from '../ui/FavoriteButton';
 
 const ShrineMap = dynamic(() => import('./ShrineMap').then((m) => m.ShrineMap), {
   ssr: false,
@@ -214,15 +215,9 @@ function ShrineDetailView({
         >
           Cómo llegar
         </a>
-        <button
-          type="button"
-          onClick={() => void handleToggleFavorite()}
-          aria-pressed={favorite}
-          className={`btn ${favorite ? 'border-accent/60 bg-accent/15 text-fg' : ''}`}
-        >
-          <HeartIcon />
+        <FavoriteButton variant="button" pressed={favorite} onToggle={() => void handleToggleFavorite()}>
           <span>{favorite ? 'En favoritos' : 'Añadir a favoritos'}</span>
-        </button>
+        </FavoriteButton>
       </div>
 
       <section className="card-soft mb-6">

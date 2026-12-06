@@ -14,7 +14,7 @@ import { Modal } from './Modal';
 import { SearchIcon } from './Icons';
 import { PrayerResults } from './prayer/PrayerSearch';
 import { PassageList, QuoteButtons } from './search/SearchBible';
-import { Banner, EmptyState, Loading, ScreenHeader, Tabs } from './ui';
+import { Banner, EmptyState, Loading, RollingNumber, ScreenHeader, Tabs } from './ui';
 
 const MODES: { id: SearchMode; label: string }[] = [
   { id: 'words', label: 'Todas' },
@@ -279,7 +279,7 @@ export function Search() {
       {scope === 'bible' && bd && bd.total > 0 && (
         <section aria-live="polite">
           <p className="mb-3 text-sm text-muted">
-            {bd.total} {bd.total === 1 ? 'resultado' : 'resultados'}
+            <RollingNumber value={bd.total} /> {bd.total === 1 ? 'resultado' : 'resultados'}
           </p>
           {bd.byBook.length > 1 && (
             <ul className="mb-4 flex flex-wrap gap-2" aria-label="Resultados por libro">
@@ -305,7 +305,7 @@ export function Search() {
 
       {scope === 'docs' && dd && dd.total > 0 && (
         <section aria-live="polite">
-          <p className="mb-3 text-sm text-muted">{dd.total} {dd.total === 1 ? 'resultado' : 'resultados'}</p>
+          <p className="mb-3 text-sm text-muted"><RollingNumber value={dd.total} /> {dd.total === 1 ? 'resultado' : 'resultados'}</p>
           {dd.byDoc.length > 1 && (
             <ul className="mb-4 flex flex-wrap gap-2" aria-label="Resultados por documento">
               {dd.byDoc.map((g) => (

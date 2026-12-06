@@ -9,7 +9,7 @@ import { LuxLogo } from '@/components/brand/LuxLogo';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
 import { useNovenasInProgress, useRoutines } from '@/components/prayer/RoutineData';
 import { RowChevron } from '../Icons';
-import { ArtCard, ArtImage, ListGroup, ListRow, Rail, Section, StepCheck } from '@/components/ui';
+import { ArtCard, ArtImage, ListGroup, ListRow, Rail, RollingNumber, Section, StepCheck } from '@/components/ui';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { getDb } from '@/lib/db';
 import { readerHref } from '@/lib/links';
@@ -22,7 +22,6 @@ import { LibrarySection } from './LibrarySection';
 import { useWallpapers } from './useWallpapers';
 import './espacio.css';
 import { useToday } from '@/hooks/useToday';
-import { useCountUp } from '@/lib/espacio/useCountUp';
 import { buildStats, diaryPreview, distinctChapters, distinctDays, downloadsLines, headline, latestDiaryEntry, plural, routineDetail, summarizeDownloads, usedSpace, weekProgress, type EspacioCounts } from '@/lib/espacio/summary';
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -62,7 +61,7 @@ const QUICK_ICONS: Record<string, ReactNode> = {
 };
 
 function CountUp({ n }: { n: number }) {
-  return <>{useCountUp(n).toLocaleString('es')}</>;
+  return <RollingNumber value={n} />;
 }
 
 /** Cabecera: resumen personal con las cifras reales (solo las que existen). El color viene del tiempo litúrgico (--lit). */
@@ -78,7 +77,7 @@ function Hero({ stats, headline, week }: { stats: { id: string; value: string; l
         <div className="relative mt-5 rounded-2xl border border-line bg-bg/50 px-4 py-3 backdrop-blur-sm" role="group" aria-label={`Oración de los últimos 7 días: ${week.count} de 7`}>
           <div className="flex items-baseline justify-between">
             <span className="text-[13px] font-semibold">Esta semana</span>
-            <span className="text-[12.5px] text-muted tabular-nums"><span className="font-semibold text-lit-text">{week.count}</span> de 7 días rezados</span>
+            <span className="text-[12.5px] text-muted tabular-nums"><span className="font-semibold text-lit-text"><RollingNumber value={week.count} /></span> de 7 días rezados</span>
           </div>
           <ol className="mt-2.5 grid grid-cols-7 gap-1.5">
             {week.days.map((d, i) => (
@@ -135,7 +134,7 @@ function FirstSteps({ steps }: { steps: { title: string; detail: string; href: s
   return (
     <Section title="Primeros pasos">
       <div className="mb-3" role="group" aria-label={`${done} de ${total} pasos completados`}>
-        <div className="mb-1.5 flex justify-between text-[12.5px] text-muted tabular-nums"><span>{done} de {total} completados</span><span>{Math.round((done / total) * 100)} %</span></div>
+        <div className="mb-1.5 flex justify-between text-[12.5px] text-muted tabular-nums"><span><RollingNumber value={done} /> de {total} completados</span><span><RollingNumber value={Math.round((done / total) * 100)} /> %</span></div>
         <div className="h-1.5 overflow-hidden rounded-full bg-sunken" aria-hidden>
           <div className="esp-grow h-full origin-left rounded-full bg-lit" style={{ width: `${(done / total) * 100}%` }} />
         </div>
