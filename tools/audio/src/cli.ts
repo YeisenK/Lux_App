@@ -32,6 +32,9 @@ const FUNDAMENTALES = [
   'san-miguel-arcangel', 'ven-espiritu-santo', 'bajo-tu-amparo', 'acordaos', 'ofrecimiento-del-dia', 'oracion-de-la-noche',
   'bendicion-mesa', 'accion-de-gracias-comida', 'acto-de-fe', 'acto-de-esperanza', 'acto-de-caridad', 'magnificat',
   'requiem-aeternam', 'coronilla-divina-misericordia',
+  // Vida (Evangelium vitae, posaborto, Guadalupe, ancianos y enfermos, santa Gianna) y san Carlo Acutis; las usa la novena por la vida.
+  'oh-maria-aurora-del-mundo-nuevo', 'oracion-de-esperanza-despues-de-un-aborto', 'a-guadalupe-por-los-ninos-por-nacer',
+  'por-los-ancianos-y-enfermos-graves', 'oracion-a-santa-gianna-beretta-molla', 'oracion-a-san-carlo-acutis',
 ];
 const ROSARIO_BASE = ['senal-de-la-cruz', 'padre-nuestro', 'ave-maria', 'gloria', 'credo-apostoles', 'salve', 'oracion-fatima', 'oracion-final-rosario', 'letania-lauretana'];
 const INDICACIONES: Record<string, string> = {
@@ -267,7 +270,8 @@ async function main() {
       format: PACK_FORMAT_VERSION,
       kind: 'audio',
       id: `audio.oraciones.${voz}`,
-      version: src.retrievedAt.slice(0, 10).replace(/-/g, '.'),
+      // Fecha de generación: así un lote nuevo siempre llega a los teléfonos aunque el paquete de oraciones no cambie.
+      version: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
       meta: {
         title: `Voz de oración: ${meta.label}`,
         description: `Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «${meta.label}». ${meta.descripcion ?? ''}`.trim(),
