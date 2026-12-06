@@ -13,6 +13,7 @@ El contenido no viene incluido: lo descargas, si quieres, desde **repositorios p
 - **Biblioteca:** cultura hispánica, oración y clásicos espirituales. Cada obra muestra su autor, su época y la naturaleza de su autoridad, para que una obra literaria o un devocionario no se confunda con el Magisterio.
 - **La Santa Misa explicada:** cada momento con lo que se dice, la postura, su sentido, los pasajes de la Biblia de donde viene, su historia y el Catecismo; un modo para seguirla durante la celebración y un **librito para imprimir** (16 páginas media carta). Ver [docs/MISA.md](docs/MISA.md).
 - **Inicio a tu medida:** elige qué tarjetas ver y en qué orden (una, varias o ninguna). Ver [docs/INICIO.md](docs/INICIO.md).
+- **Fondos de pantalla** de san Miguel, la Virgen, Cristo y los santos en 1440 × 3120, descargables uno a uno (no vienen en la app) y que se ponen como fondo desde Lux en Android. Ver [docs/FONDOS.md](docs/FONDOS.md).
 - **Marcadores, historial y «continuar leyendo».**
 - **Personalizar la lectura:** temas claro, oscuro y sepia; tamaño de letra, interlineado y márgenes.
 - **Compartir** versículos como texto o como imagen.

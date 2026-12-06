@@ -75,6 +75,10 @@ Contenido en `apps/web/src/lib/mass/` (no es un paquete descargable: va en el c�
 - **Explicaciones, historia y consejos:** redacción propia de Lux (CC BY-SA 4.0 como el resto del proyecto) con referencias al Catecismo, la IGMR, documentos del Concilio Vaticano II y el Código de Derecho Canónico. Citas textuales breves con su fuente (san Justino, *Apología* I, 65-67, citado en CIC 1345; san Agustín, *Sermón* 272; san Cirilo de Jerusalén, *Catequesis mistagógica* V, 21; Didaché 14).
 - **Librito impreso:** puede imprimirse y repartirse gratuitamente; incluye Alma de Cristo (tradicional, dominio público) y la comunión espiritual del devocionario.
 
+## Fondos de pantalla
+
+`content/wallpapers/` (descargables, no incluidos en la app). Cuadros de Wikimedia Commons con licencia declarada `Public domain` (PD-Art) o `CC0` (NGA, Met, Getty), comprobada automáticamente por `tools/wallpapers/fetch-wallpapers.mjs`, que aborta ante cualquier otra licencia. Autor, fecha, licencia y URL de procedencia de cada obra en `wallpapers.json` y visibles en la app. Recorte y redimensionado propios. Detalle en [FONDOS.md](FONDOS.md).
+
 ## Espiritualidad clásica
 
 Misma licencia y mecanismo que arriba (Wikisource en español, latín o francés; CC BY-SA 4.0 sobre la transcripción). Criterio: autor **y traductor** fallecidos hace más de 80 años; si el traductor no consta o es moderno, no se incluye.

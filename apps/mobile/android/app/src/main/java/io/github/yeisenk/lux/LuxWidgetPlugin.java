@@ -1,6 +1,9 @@
 package io.github.yeisenk.lux;
 
+import android.app.WallpaperManager;
 import android.appwidget.AppWidgetManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.content.ComponentName;
 import android.Manifest;
 import android.content.ContentResolver;
@@ -169,6 +172,47 @@ public class LuxWidgetPlugin extends Plugin {
     }
 
     /** Guarda una imagen (base64) en la galería: Pictures/Lux. API 29+ con MediaStore; API 24-28 pide WRITE_EXTERNAL_STORAGE. */
+    /**
+     * Pone una imagen (base64, JPEG/PNG/WebP) como fondo de pantalla.
+     * target: "home" (pantalla de inicio), "lock" (bloqueo) o "both". Requiere SET_WALLPAPER (permiso normal, sin diálogo).
+     */
+    @PluginMethod
+    public void setWallpaper(PluginCall call) {
+        String data = call.getString("data");
+        String target = call.getString("target", "both");
+        if (data == null) {
+            call.reject("Falta data");
+            return;
+        }
+        new Thread(() -> {
+            try {
+                byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+                Bitmap bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                if (bmp == null) {
+                    call.reject("Imagen no válida");
+                    return;
+                }
+                WallpaperManager wm = WallpaperManager.getInstance(getContext());
+                if (!wm.isWallpaperSupported() || (Build.VERSION.SDK_INT >= 24 && !wm.isSetWallpaperAllowed())) {
+                    call.reject("Este dispositivo no permite cambiar el fondo");
+                    return;
+                }
+                if (Build.VERSION.SDK_INT >= 24) {
+                    int flags = "home".equals(target) ? WallpaperManager.FLAG_SYSTEM
+                        : "lock".equals(target) ? WallpaperManager.FLAG_LOCK
+                        : (WallpaperManager.FLAG_SYSTEM | WallpaperManager.FLAG_LOCK);
+                    wm.setBitmap(bmp, null, true, flags);
+                } else {
+                    wm.setBitmap(bmp);
+                }
+                bmp.recycle();
+                call.resolve();
+            } catch (Exception e) {
+                call.reject("No se pudo poner el fondo: " + e.getMessage());
+            }
+        }).start();
+    }
+
     @PluginMethod
     public void saveImage(PluginCall call) {
         if (call.getString("data") == null || call.getString("fileName") == null) {

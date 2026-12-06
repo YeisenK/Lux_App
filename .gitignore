@@ -29,3 +29,4 @@ tools/art/.cache/
 apps/web/public/packs/bundled.json
 apps/web/public/packs/bible.*.pack
 apps/web/public/packs/audio.*.pack
+tools/wallpapers/.cache/

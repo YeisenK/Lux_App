@@ -226,3 +226,6 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
   html.booklet-mode aside, html.booklet-mode nav, html.booklet-mode .no-print, html.booklet-mode [data-testid='status-strip'], html.booklet-mode [role='dialog'] { display: none !important; }
   html.booklet-mode main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
 }
+
+/* Inicio en modo edición: una tarjeta sin contenido hoy (p. ej. sin fiesta) muestra su nombre en lugar de un marco vacío. */
+.home-slot-body:empty::after { content: attr(data-empty-label) " · hoy sin contenido"; display: block; padding: 0.25rem 0.5rem 1rem; font-size: 13px; opacity: 0.6; }
