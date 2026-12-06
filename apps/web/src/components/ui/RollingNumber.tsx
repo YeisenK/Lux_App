@@ -18,6 +18,11 @@ export function RollingNumber({ value, locale = 'es', className = '', stagger = 
   const ref = useRef<HTMLSpanElement>(null);
   // Hasta que entra en pantalla las columnas están en 0; después ruedan al valor real.
   const [armed, setArmed] = useState(false);
+  // Con «reducir movimiento» no hay columnas: se muestra el valor como texto.
+  const [plain, setPlain] = useState(false);
+  useEffect(() => {
+    setPlain(typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
@@ -35,6 +40,7 @@ export function RollingNumber({ value, locale = 'es', className = '', stagger = 
   }, []);
 
   const text = formatRolling(value, locale);
+  if (plain) return <span ref={ref} className={`tabular-nums ${className}`} data-testid="rolling-number" data-value={value}>{text}</span>;
   const chars = [...text];
   let fromRight = 0;
   const cols = chars

@@ -417,10 +417,10 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 .ok-check[data-on='true'] path { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ease-out); }
 
 /* ---- Cifras que ruedan (ui/RollingNumber). ---- */
-.roll-col { position: relative; display: inline-block; clip-path: inset(0); }
-.roll-ghost { visibility: hidden; display: block; }
-.roll-strip { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(var(--d, 0) * -10%)); transition: transform 760ms var(--ease-out); transition-delay: var(--roll-delay, 0ms); }
-.roll-strip > span { display: block; }
+.roll-col { position: relative; display: inline-block; height: 1.1em; line-height: 1.1em; clip-path: inset(0); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.roll-ghost { visibility: hidden; display: block; height: 1.1em; }
+.roll-strip { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(var(--d, 0) * -1.1em)); transition: transform 760ms var(--ease-out); transition-delay: var(--roll-delay, 0ms); }
+.roll-strip > span { display: block; height: 1.1em; line-height: 1.1em; }
 
 /* ---- Parallax de las cabeceras de arte (ArtHeader). ---- */
 .art-parallax { will-change: transform; transform-origin: 50% 0; }

@@ -51,7 +51,7 @@ function ToastCard({ t, depth }: { t: ToastItem; depth: number }) {
   const transform = gone ? `translate(${gone * 120}%, ${y}px) scale(${scale})` : `translate(${dx}px, ${y}px) scale(${scale})`;
   // Los de atrás conservan el fondo opaco (no dejan ver lo que hay debajo) y solo atenúan su contenido.
   const opacity = gone ? 0 : 1 - Math.min(0.8, Math.abs(dx) / 360);
-  const inner = Math.max(0.35, 1 - depth * 0.35);
+  const inner = depth === 0 ? 1 : 0; // nunca dos textos legibles a la vez: los de atrás solo asoman su borde
 
   return (
     <div
@@ -92,7 +92,7 @@ function ToastCard({ t, depth }: { t: ToastItem; depth: number }) {
           {t.action && (
             <button
               type="button"
-              style={{ opacity: inner }}
+              style={{ opacity: inner, transition: 'none' }}
               className="tap -mr-2 min-h-[40px] shrink-0 rounded-lg px-3 text-[14px] font-semibold text-accent"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={() => {
