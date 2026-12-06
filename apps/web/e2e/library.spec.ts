@@ -8,6 +8,16 @@ test.beforeEach(async ({ page }) => {
 // Biblioteca personal: importar → abrir → marcar → recargar → posición restaurada (sobre el export estático).
 const longMd = ['# Primera parte', ...Array.from({ length: 6 }, (_, i) => `Párrafo ${i + 1} de la primera parte, con texto para leer.`), '## Segunda parte', 'Aquí empieza la segunda parte del libro de prueba.', '## Tercera parte', 'Final del libro.'].join('\n\n');
 
+/** Posición guardada de cada libro importado (IndexedDB). */
+const savedPositions = (page: Page) =>
+  page.evaluate(() => new Promise<string[]>((res) => {
+    const r = indexedDB.open('bc-local');
+    r.onsuccess = () => {
+      const q = r.result.transaction('importedBooks').objectStore('importedBooks').getAll();
+      q.onsuccess = () => res((q.result as { position?: string }[]).map((b) => b.position ?? ''));
+    };
+  }));
+
 async function importFile(page: Page, name: string, mimeType: string, buffer: Buffer) {
   await page.goto('/biblioteca/');
   await expect(page.getByRole('button', { name: 'Importar libro' })).toBeVisible();
@@ -35,15 +45,7 @@ test('Markdown: importar, subrayar, marcar y reanudar tras recargar', async ({ p
   await page.getByRole('button', { name: 'Poner marcador' }).click();
   await expect(page.getByRole('button', { name: 'Quitar marcador' })).toBeVisible();
   // Guardado diferido de la posición (350 ms tras desplazarse + 600 ms): esperar a que esté en IndexedDB.
-  await expect
-    .poll(() => page.evaluate(() => new Promise<string[]>((res) => {
-      const r = indexedDB.open('bc-local');
-      r.onsuccess = () => {
-        const q = r.result.transaction('importedBooks').objectStore('importedBooks').getAll();
-        q.onsuccess = () => res((q.result as { position?: string }[]).map((b) => b.position ?? ''));
-      };
-    })))
-    .toEqual(['c:1:0']);
+  await expect.poll(() => savedPositions(page)).toEqual(['c:1:0']);
 
   await page.reload();
   await expect(page.getByText('Aquí empieza la segunda parte')).toBeVisible();
@@ -87,10 +89,13 @@ test('EPUB: se abre con epub.js, índice y posición restaurada', async ({ page 
   await importFile(page, 'libro.epub', 'application/epub+zip', Buffer.from(await makeEpub({ title: 'Libro EPUB de prueba' })));
   const frame = page.frameLocator('[data-testid="epub-host"] iframe').first();
   await expect(frame.locator('body')).toContainText('En el principio era el Verbo', { timeout: 30_000 });
+  await expect.poll(() => savedPositions(page), { timeout: 15_000 }).not.toEqual(['']);
+  const first = (await savedPositions(page))[0];
   await page.getByRole('button', { name: 'Índice' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Capítulo dos' }).click();
   await expect(page.frameLocator('[data-testid="epub-host"] iframe').first().locator('body')).toContainText('Bienaventurados', { timeout: 30_000 });
-  await page.waitForTimeout(1200);
+  // Esperar a que la nueva posición esté guardada (no un tiempo fijo).
+  await expect.poll(async () => (await savedPositions(page))[0], { timeout: 15_000 }).not.toBe(first);
   await page.reload();
   await expect(page.frameLocator('[data-testid="epub-host"] iframe').first().locator('body')).toContainText('Bienaventurados', { timeout: 30_000 });
 });
