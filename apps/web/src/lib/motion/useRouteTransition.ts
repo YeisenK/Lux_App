@@ -15,7 +15,7 @@ import { navKind, restoresScroll } from './routes';
 import { loadScroll, restoreScroll, saveScroll, scrollKey } from './scroll';
 import { dur, EASE_OUT, reducedMotion } from './tokens';
 
-interface Snap { node: HTMLElement; scrollY: number; left: number; width: number; path: string; at: number }
+interface Snap { wrap: HTMLElement; path: string; at: number; timer: ReturnType<typeof setTimeout> }
 
 const st = {
   installed: false,
@@ -39,9 +39,22 @@ function flush() {
   if (st.pend) { saveScroll(st.pend.key, st.pend.y); st.pend = null; }
 }
 
+function dropSnap() {
+  if (!st.snap) return;
+  clearTimeout(st.snap.timer);
+  st.snap.wrap.remove();
+  st.snap = null;
+}
+
+/**
+ * Congela la pantalla actual: clon del DOM de `<main>` en una capa fija opaca, colocada justo encima (idéntica a
+ * lo que hay debajo). Se añade ya, al pulsar, para que las imágenes se decodifiquen antes del cambio de ruta
+ * (si no, parpadean en blanco). Si no hay navegación en ~1,5 s o el usuario hace scroll, se retira.
+ */
 function snapshot() {
   const el = st.mainRef?.current;
   if (!el || st.rendered == null || reducedMotion()) return;
+  dropSnap();
   const r = el.getBoundingClientRect();
   const node = el.cloneNode(true) as HTMLElement;
   node.removeAttribute('data-first-visit');
@@ -49,14 +62,33 @@ function snapshot() {
   node.style.opacity = '';
   node.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
   node.querySelectorAll('[data-testid]').forEach((n) => n.removeAttribute('data-testid'));
-  st.snap = { node, scrollY: window.scrollY, left: r.left, width: r.width, path: st.rendered, at: performance.now() };
+  // Las imágenes de arte clonadas volverían al estado «cargando» (opacidad 0 y desenfoque): se fuerzan visibles.
+  node.querySelectorAll<HTMLImageElement>('img').forEach((i) => {
+    i.removeAttribute('data-art-img');
+    i.loading = 'eager';
+    i.decoding = 'sync';
+    i.style.opacity = '1';
+    i.style.filter = 'none';
+    i.style.transition = 'none';
+  });
+  const wrap = document.createElement('div');
+  wrap.setAttribute('aria-hidden', 'true');
+  wrap.setAttribute('inert', '');
+  Object.assign(wrap.style, { position: 'fixed', top: '0', left: `${r.left}px`, width: `${r.width}px`, height: '100dvh', overflow: 'hidden', zIndex: '30', pointerEvents: 'none', backgroundColor: getComputedStyle(document.body).backgroundColor });
+  Object.assign(node.style, { position: 'absolute', top: `${-window.scrollY}px`, left: '0', width: '100%', margin: '0' });
+  wrap.appendChild(node);
+  // Oculta hasta que las imágenes estén decodificadas: si no, un cuadro en blanco las parpadea al aparecer.
+  wrap.style.visibility = 'hidden';
+  document.body.appendChild(wrap);
+  void Promise.all(Array.from(node.querySelectorAll('img')).map((i) => i.decode().catch(() => undefined))).then(() => { wrap.style.visibility = ''; });
+  st.snap = { wrap, path: st.rendered, at: performance.now(), timer: setTimeout(dropSnap, 1500) };
 }
 
 function install() {
   if (st.installed) return;
   st.installed = true;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('popstate', () => { flush(); st.popped = true; snapshot(); });
+  window.addEventListener('popstate', () => { flush(); st.popped = true; if (!st.swiped && !(st.snap && performance.now() - st.snap.at < 300)) snapshot(); });
   window.addEventListener('pagehide', flush);
   document.addEventListener('click', (e) => {
     const t = e.target as Element | null;
@@ -73,6 +105,7 @@ function install() {
     }
   }, true);
   window.addEventListener('scroll', () => {
+    if (st.snap && performance.now() - st.snap.at > 50) dropSnap();
     if (st.rendered == null || norm(location.pathname) !== st.rendered) return;
     st.pend = { key: scrollKey(location.pathname, location.search), y: window.scrollY };
     clearTimeout(st.timer);
@@ -98,17 +131,16 @@ function focusHeading(main: HTMLElement) {
   setTimeout(() => mo.disconnect(), 800);
 }
 
+/** La pantalla que sale se va rápido; la que entra espera a que esté casi invisible, para no mezclar dos textos legibles. */
+const OUT_MS = 120;
+const IN_DELAY = 90;
+
 function playOld(snap: Snap, kind: 'forward' | 'back' | 'fade') {
-  const wrap = document.createElement('div');
-  wrap.setAttribute('aria-hidden', 'true');
-  wrap.setAttribute('inert', '');
-  Object.assign(wrap.style, { position: 'fixed', top: '0', left: `${snap.left}px`, width: `${snap.width}px`, height: '100dvh', overflow: 'hidden', zIndex: '30', pointerEvents: 'none' });
-  Object.assign(snap.node.style, { position: 'absolute', top: `${-snap.scrollY}px`, left: '0', width: '100%', margin: '0' });
-  wrap.appendChild(snap.node);
-  document.body.appendChild(wrap);
-  const to = kind === 'forward' ? 'translateX(-16px)' : kind === 'back' ? 'translateX(24px)' : 'none';
-  const a = wrap.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: to }], { duration: kind === 'fade' ? dur('fast', 180) : dur('base', 260), easing: EASE_OUT, fill: 'forwards' });
-  a.onfinish = a.oncancel = () => wrap.remove();
+  clearTimeout(snap.timer);
+  snap.wrap.style.visibility = '';
+  const to = kind === 'forward' ? 'translateX(-24px)' : kind === 'back' ? 'translateX(24px)' : 'none';
+  const a = snap.wrap.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: to }], { duration: OUT_MS, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+  a.onfinish = a.oncancel = () => snap.wrap.remove();
 }
 
 export function useRouteTransition(mainRef: RefObject<HTMLElement | null>, path: string, dest: string | null) {
@@ -124,7 +156,8 @@ export function useRouteTransition(mainRef: RefObject<HTMLElement | null>, path:
     const swiped = st.swiped;
     st.popped = false;
     st.swiped = false;
-    const snap = st.snap && st.snap.path === prev && performance.now() - st.snap.at < 1500 ? st.snap : null;
+    const snap = st.snap && st.snap.path === prev && !swiped ? st.snap : null;
+    if (!snap) dropSnap();
     st.snap = null;
     const el = mainRef.current;
     if (prev == null || !el || prev === norm(path)) return; // carga en frío: sin animación
@@ -144,7 +177,7 @@ export function useRouteTransition(mainRef: RefObject<HTMLElement | null>, path:
         const x = kind === 'forward' ? 24 : -24;
         anim = el.animate(
           kind === 'fade' ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${x}px)` }, { opacity: 1, transform: 'none' }],
-          { duration: kind === 'fade' ? dur('fast', 180) : dur('slow', 380), easing: EASE_OUT },
+          { duration: kind === 'fade' ? dur('fast', 180) : dur('slow', 380), easing: EASE_OUT, delay: snap ? IN_DELAY : 0, fill: 'backwards' },
         );
         if (snap) playOld(snap, kind);
       }

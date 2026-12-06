@@ -41,11 +41,11 @@ mueven. La lógica vive en `lib/motion/useRouteTransition.ts` (hook), `lib/motio
 `lib/motion/scroll.ts` y `components/motion/EdgeSwipeBack.tsx`.
 - **Dirección.** Cada ruta tiene una profundidad (`routeDepth`): 0 = raíz de pestaña (`/`, `/orar/`, `/leer/`, `/descubrir/`, `/mas/`),
   1 = lista o pantalla secundaria, 2 = detalle (`/oracion/`, `/novena/`, `/santo/`, `/documento/`…; la tabla está en `routes.ts`).
-  Más profundo = la nueva entra desde la derecha (24 px + opacidad, `--dur-slow`) y la anterior retrocede 16 px y se funde (`--dur-base`).
+  Más profundo = la anterior se va rápido (120 ms, −24 px y opacidad a 0) y la nueva entra desde la derecha (24 px + opacidad, `--dur-slow`) con 90 ms de retraso, para que nunca se lean dos textos a la vez.
   Menos profundo, o `popstate` (atrás del navegador, «Volver» con historial, gesto), = al revés. Cambio de pestaña de la barra inferior
   (otro destino y la nueva es raíz) = fundido cruzado de `--dur-fast`.
 - **Pantalla anterior.** Next desmonta la ruta vieja al instante, así que se «congela» con un clon del DOM de `<main>` tomado justo antes
-  de navegar (clic en enlace interno, botón «Volver», `popstate`); se coloca fijo, con el scroll que tenía, y se anima hasta retirarlo.
+  de navegar (clic en enlace interno, botón «Volver», `popstate`); se coloca fijo y opaco justo encima, con el scroll que tenía, oculto hasta decodificar sus imágenes (que se fuerzan visibles: sin `data-art-img`), y se anima hasta retirarlo. Si no hay navegación en 1,5 s o hay scroll, se retira.
   Los botones que navegan por código (sin enlace) no tienen clon: solo anima la entrada.
 - **Carga en frío y `prefers-reduced-motion`**: sin animación. El foco pasa al `h1` de la pantalla nueva (`tabindex=-1`, `preventScroll`);
   si el título llega tras cargar datos se espera hasta 800 ms.
@@ -67,7 +67,7 @@ mueven. La lógica vive en `lib/motion/useRouteTransition.ts` (hook), `lib/motio
   aclara en proporción. Al soltar: más del 30 % de su alto o velocidad > 0,55 px/ms = cierra desde donde está; si no, vuelve con `--ease-spring` en `--dur-slow`.
 
 ### Elemento compartido (tarjeta a cabecera)
-`lib/motion/shared.ts`, sin View Transitions. `ArtCard` guarda al tocar el rect y la URL de su imagen (`markShared`). `ArtHeader` (al montar, con la misma imagen y en
+`lib/motion/shared.ts`, sin View Transitions. `ArtCard` guarda al tocar el rect de su imagen y su URL (`markShared`) y deja una capa fija con esa imagen en su sitio, flotando sobre el esqueleto mientras carga la ruta (si pasan ~800 ms sin destino, se funde). `ArtHeader` (al montar, con la misma imagen y en
 menos de 800 ms) llama a `flyShared`: crea una capa fija con la imagen del tamaño del destino y la anima con `transform` (traslación + escala uniforme) y un
 `clip-path` que recorta al rect de origen, de modo que la imagen no se deforma (única excepción a «solo transform/opacity»: un recorte de una sola capa pequeña, sin reflow). Dura `--dur-slow` con
 `--ease-out`; el texto de la cabecera espera (opacidad 0) y se muestra con un fundido al aterrizar, y la capa se retira con un fundido de `--dur-press` sobre la cabecera real.

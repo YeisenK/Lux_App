@@ -6,14 +6,42 @@
  */
 import { dur, EASE_OUT, reducedMotion } from './tokens';
 
-interface Pending { src: string; rect: DOMRect; at: number; focus?: string }
+interface Pending { src: string; rect: DOMRect; at: number; focus?: string; hold: HTMLElement; timer: ReturnType<typeof setTimeout> }
 let pending: Pending | null = null;
 let flewAt = -1e9;
 const MAX_AGE = 800;
 
 export function markShared(el: Element, src: string | undefined, focus?: string) {
   if (!src || reducedMotion()) return;
-  pending = { src, rect: el.getBoundingClientRect(), at: performance.now(), focus };
+  dropHold();
+  // El rect es el de la imagen de la tarjeta (rellena toda la tarjeta); se mide en el clic.
+  const rect = (el.querySelector('img') ?? el).getBoundingClientRect();
+  if (rect.width < 8 || rect.height < 8) return;
+  // Capa «en espera»: la imagen se queda en su sitio, encima de la pantalla que se va, hasta que la cabecera de
+  // destino monte (entonces vuela). Así no hay hueco mientras carga la ruta. Si tarda, se desvanece.
+  const hold = document.createElement('div');
+  hold.setAttribute('aria-hidden', 'true');
+  Object.assign(hold.style, { position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, zIndex: '35', pointerEvents: 'none', overflow: 'hidden', borderRadius: '14px', transformOrigin: '0 0' });
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = '';
+  Object.assign(img.style, { width: '100%', height: '100%', objectFit: 'cover', objectPosition: focus ?? 'center', display: 'block' });
+  hold.appendChild(img);
+  document.body.appendChild(hold);
+  const timer = setTimeout(() => {
+    if (pending?.hold !== hold) return;
+    pending = null;
+    const out = hold.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur('base', 260), easing: 'linear', fill: 'forwards' });
+    out.onfinish = out.oncancel = () => hold.remove();
+  }, MAX_AGE);
+  pending = { src, rect, at: performance.now(), focus, hold, timer };
+}
+
+function dropHold() {
+  if (!pending) return;
+  clearTimeout(pending.timer);
+  pending.hold.remove();
+  pending = null;
 }
 
 /** ¿Hay un elemento compartido reciente? (la transición de ruta usa fundido en vez de deslizar). */
@@ -21,7 +49,7 @@ export function hasShared(): boolean {
   return (!!pending && performance.now() - pending.at < MAX_AGE) || performance.now() - flewAt < 400;
 }
 
-export function clearShared() { pending = null; }
+export function clearShared() { dropHold(); }
 
 /**
  * Lanza el vuelo hacia `target` (el contenedor del arte de la cabecera) si `src` coincide con el guardado.
@@ -30,6 +58,7 @@ export function clearShared() { pending = null; }
 export function flyShared(src: string | undefined, target: HTMLElement, content?: HTMLElement | null): boolean {
   const p = pending;
   if (!p || !src || p.src !== src || performance.now() - p.at > MAX_AGE || typeof target.animate !== 'function' || reducedMotion()) return false;
+  clearTimeout(p.timer);
   pending = null;
   flewAt = performance.now();
   // El texto de la cabecera espera a que la imagen aterrice (la capa en vuelo lo taparía); se muestra con un fundido.
@@ -44,7 +73,7 @@ export function flyShared(src: string | undefined, target: HTMLElement, content?
   requestAnimationFrame(() => {
     const d = target.getBoundingClientRect();
     const s = p.rect;
-    if (d.width < 8 || d.height < 8 || s.width < 8 || s.height < 8) { clearTimeout(safety); reveal(); return; }
+    if (d.width < 8 || d.height < 8 || s.width < 8 || s.height < 8) { clearTimeout(safety); p.hold.remove(); reveal(); return; }
     const layer = document.createElement('div');
     layer.setAttribute('aria-hidden', 'true');
     // Capa del tamaño del destino (la imagen cubre con object-fit); se encoge uniformemente hasta cubrir el origen
@@ -60,6 +89,7 @@ export function flyShared(src: string | undefined, target: HTMLElement, content?
     Object.assign(img.style, { width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.focus ?? 'center', display: 'block' });
     layer.appendChild(img);
     document.body.appendChild(layer);
+    p.hold.remove(); // la capa de vuelo ocupa exactamente su lugar
     const k = Math.max(s.width / d.width, s.height / d.height);
     const tx = s.left + s.width / 2 - (d.left + (d.width * k) / 2);
     const ty = s.top + s.height / 2 - (d.top + (d.height * k) / 2);
