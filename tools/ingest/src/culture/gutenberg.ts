@@ -18,7 +18,7 @@ import { RAW_DIR } from '../paths';
 import { assignPaths, type Sec } from './build';
 
 export const GUTENBERG_MIRROR = 'https://gutenberg.pglaf.org';
-const UA = 'LibreBiblia-ingest/0.1 (+https://github.com/YeisenK/Lux_App)';
+const UA = 'LuxApp-content/1.0';
 const GAP_MS = 1500;
 let lastReq = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
