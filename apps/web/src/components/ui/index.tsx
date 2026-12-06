@@ -4,12 +4,13 @@
  * Toda pantalla se construye con ellas para que la app se sienta una sola.
  */
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { artFor, artForAny, type ArtKey } from '@/lib/art';
 import { RowChevron } from '../Icons';
 import { BackButton, useCompactBar } from './PageHeader';
 import { CheckIcon, SacredIcon } from '../icons/Sacred';
 import { ArtImage } from './ArtImage';
+import { flyShared, markShared } from '@/lib/motion/shared';
 import { ART_TEXT_SHADOW, ArtScrim } from './ArtScrim';
 
 export { ArtImage } from './ArtImage';
@@ -474,8 +475,11 @@ export function ArtCard({ artKey, title, subtitle, label, progress, size = 'tile
     </>
   );
   const cls = `tap relative block overflow-hidden rounded-md border border-line bg-night shadow-card ${fluid && size === 'tile' ? 'aspect-[4/5] w-full' : ART_SIZE[size]} ${className}`;
-  if (href) return <Link href={href} className={cls}>{body}</Link>;
-  if (onClick) return <button type="button" onClick={onClick} className={cls}>{body}</button>;
+  // Elemento compartido: al tocar, se guarda el rect y la imagen para que la ArtHeader de destino la haga crecer.
+  const art = artFor(artKey);
+  const mark = (e: MouseEvent<HTMLElement>) => markShared(e.currentTarget, art?.src, art?.focus);
+  if (href) return <Link href={href} className={cls} onClick={mark}>{body}</Link>;
+  if (onClick) return <button type="button" onClick={(e) => { mark(e); onClick(); }} className={cls}>{body}</button>;
   return <div className={cls}>{body}</div>;
 }
 
@@ -493,15 +497,22 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
   className?: string;
 }) {
   const { h1Ref, sentinelRef, bar } = useCompactBar();
+  // Destino del elemento compartido: si la imagen es la de la tarjeta tocada, crece hasta aquí (lib/motion/shared.ts).
+  const artRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const artSrc = artFor(artKey)?.src;
+  useLayoutEffect(() => {
+    if (artRef.current) flyShared(artSrc, artRef.current, contentRef.current);
+  }, [artSrc]);
   return (
     <>
     {bar}
     <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 overflow-hidden bg-transparent px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:-mx-10 md:-mt-10 md:px-10 md:pt-10 ${className}`}>
-      <div className="absolute inset-0 opacity-60" aria-hidden>
+      <div ref={artRef} className="absolute inset-0 opacity-60" aria-hidden>
         <ArtByKey artKey={artKey} blur />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-[rgb(var(--bg))]" aria-hidden />
-      <div className="relative">
+      <div ref={contentRef} className="relative">
         <div className="flex min-h-[44px] items-center justify-between">
           {back ? <BackButton back={back} tone="light" /> : <span />}
           {actions && <div className="-mr-2 flex items-center gap-0.5">{actions}</div>}

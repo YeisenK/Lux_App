@@ -36,13 +36,50 @@ Variables en `:root` de `app/globals.css`; `tailwind.config.ts` las expone como 
 - `.tab-indicator`: transición del indicador deslizante de la barra inferior (`AppShell`).
 
 ### Transición entre pantallas
-`AppShell` anima solo `<main>` (Web Animations API: opacidad + 10 px, 280 ms) al cambiar de ruta; la barra inferior y el
-menú lateral no se mueven. No hay fundido en la carga en frío. Se descartó la View Transitions API: en el App Router de
-Next no hay gancho de ruta estable (habría que interceptar enlaces y el retroceso) y congela la pantalla mientras
-carga la ruta; el resultado visual es equivalente.
+`AppShell` anima solo `<main>` (Web Animations API, solo `transform` y `opacity`); la barra inferior y el menú lateral no se
+mueven. La lógica vive en `lib/motion/useRouteTransition.ts` (hook), `lib/motion/routes.ts` (profundidad y dirección),
+`lib/motion/scroll.ts` y `components/motion/EdgeSwipeBack.tsx`.
+- **Dirección.** Cada ruta tiene una profundidad (`routeDepth`): 0 = raíz de pestaña (`/`, `/orar/`, `/leer/`, `/descubrir/`, `/mas/`),
+  1 = lista o pantalla secundaria, 2 = detalle (`/oracion/`, `/novena/`, `/santo/`, `/documento/`…; la tabla está en `routes.ts`).
+  Más profundo = la nueva entra desde la derecha (24 px + opacidad, `--dur-slow`) y la anterior retrocede 16 px y se funde (`--dur-base`).
+  Menos profundo, o `popstate` (atrás del navegador, «Volver» con historial, gesto), = al revés. Cambio de pestaña de la barra inferior
+  (otro destino y la nueva es raíz) = fundido cruzado de `--dur-fast`.
+- **Pantalla anterior.** Next desmonta la ruta vieja al instante, así que se «congela» con un clon del DOM de `<main>` tomado justo antes
+  de navegar (clic en enlace interno, botón «Volver», `popstate`); se coloca fijo, con el scroll que tenía, y se anima hasta retirarlo.
+  Los botones que navegan por código (sin enlace) no tienen clon: solo anima la entrada.
+- **Carga en frío y `prefers-reduced-motion`**: sin animación. El foco pasa al `h1` de la pantalla nueva (`tabindex=-1`, `preventScroll`);
+  si el título llega tras cargar datos se espera hasta 800 ms.
+- **Restaurar scroll** (`scroll.ts`): `history.scrollRestoration = 'manual'`; el scroll se guarda (con 150 ms de retardo) en `sessionStorage`
+  (`bc.scroll.v1`) por ruta + query, y se restaura solo al volver (`popstate`) a las listas de `restoresScroll` (Galería, Novenas, Descubrir,
+  Buscar, Oraciones, Guardados…). Si el contenido aún no es lo bastante alto, reintenta cuadro a cuadro hasta 700 ms; un gesto del usuario lo cancela.
+- **Gesto atrás** (`EdgeSwipeBack`): deslizar desde los primeros 20 px del borde izquierdo mueve `<main>` con el dedo; al soltar pasado el 35 % del
+  ancho o rápido, `history.back()` (la pantalla nueva solo hace un fundido corto); si no, vuelve con un ease-out. Solo en web: se desactiva con
+  Capacitor (`window.Capacitor.isNativePlatform()`), en raíces de pestaña y con una hoja abierta.
+- Se descartó la View Transitions API: en el App Router de Next no hay gancho de ruta estable (habría que interceptar enlaces y el retroceso) y
+  congela la pantalla mientras carga la ruta.
+
+### Hojas y modales
+`Modal` sigue montado durante la salida: la hoja baja (`translateY(100%)`, `--dur-base`) y el fondo se funde; en escritorio el diálogo se encoge y se funde
+(`--dur-fast`). Mientras se cierra conserva el título y el contenido que tenía abierto (los padres suelen vaciarlos al cerrar). Con `prefers-reduced-motion` se desmonta de golpe.
+- **Asa** visible arriba de las hojas (solo móvil, `data-sheet-handle`).
+- **Arrastre para cerrar** (solo móvil): eventos táctiles (hay que poder bloquear el scroll nativo) y de puntero para ratón. Solo arrastra si se toma desde el asa
+  o la cabecera, o desde el contenido cuando su scroll está arriba del todo; el scroll interno no se rompe. La hoja sigue al dedo con resistencia (85 %), el fondo se
+  aclara en proporción. Al soltar: más del 30 % de su alto o velocidad > 0,55 px/ms = cierra desde donde está; si no, vuelve con `--ease-spring` en `--dur-slow`.
+
+### Elemento compartido (tarjeta a cabecera)
+`lib/motion/shared.ts`, sin View Transitions. `ArtCard` guarda al tocar el rect y la URL de su imagen (`markShared`). `ArtHeader` (al montar, con la misma imagen y en
+menos de 800 ms) llama a `flyShared`: crea una capa fija con la imagen del tamaño del destino y la anima con `transform` (traslación + escala uniforme) y un
+`clip-path` que recorta al rect de origen, de modo que la imagen no se deforma (única excepción a «solo transform/opacity»: un recorte de una sola capa pequeña, sin reflow). Dura `--dur-slow` con
+`--ease-out`; el texto de la cabecera espera (opacidad 0) y se muestra con un fundido al aterrizar, y la capa se retira con un fundido de `--dur-press` sobre la cabecera real.
+Mientras hay un vuelo, la transición de ruta de `<main>` es un fundido (sin deslizamiento). La galería abre una hoja, no una pantalla, así que no usa este mecanismo.
+Si la imagen no coincide, pasan ~800 ms o hay `prefers-reduced-motion`, no se hace nada.
+
+### Barra inferior
+El icono activo se rellena (`fill` al 16 %), refuerza el trazo (2,1) y hace un pulso `scale(.92 → 1,1)` con `--ease-spring` al activarse (`.tab-icon-on`); la etiqueta pasa a
+seminegrita con transición de color. El indicador deslizante (`.tab-indicator`) se mantiene.
 
 ### Límites
-- `Modal` desaparece sin animación de salida (se desmonta al cerrar).
+- El clon de la pantalla anterior es una copia estática del DOM: no se actualiza si la pantalla cambiaba durante la transición (≤ 380 ms).
 - La cascada solo cubre los hijos directos de `.stagger`; los elementos que llegan tras cargar datos animan mientras la pantalla siga en su primera visita.
 
 # Diseño: estilo (Lux 0.8, agente D)

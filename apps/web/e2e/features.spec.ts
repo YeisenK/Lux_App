@@ -176,3 +176,47 @@ test('Guardados: chips, estados vacíos y alias de Marcadores; Biblioteca dentro
   await page.goto('/biblioteca/');
   await expect(page.getByRole('link', { name: 'Mi espacio', exact: true }).locator('visible=true').first()).toHaveAttribute('aria-current', 'page');
 });
+
+test('Hoja: se cierra con animación (sigue en el DOM un momento y luego desaparece)', async ({ page }) => {
+  await page.goto('/galeria/');
+  await page.locator('[data-testid=gallery-grid] button').first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await page.waitForTimeout(600); // acaba la animación de entrada
+  // Muestreo por cuadros: en qué momentos existe el diálogo tras pulsar «Cerrar».
+  await page.evaluate(() => {
+    const w = window as unknown as { __s: Array<[number, boolean]>; __c: number };
+    w.__s = [];
+    w.__c = 0;
+    document.addEventListener('click', () => { w.__c = performance.now(); }, { capture: true, once: true });
+    const tick = () => { w.__s.push([performance.now(), !!document.querySelector('[role=dialog]')]); if (performance.now() - (w.__c || performance.now()) < 900) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  await page.getByRole('button', { name: 'Cerrar' }).click();
+  await expect(dialog).toHaveCount(0);
+  await page.waitForTimeout(300);
+  const { s, c } = await page.evaluate(() => { const w = window as unknown as { __s: Array<[number, boolean]>; __c: number }; return { s: w.__s, c: w.__c }; });
+  const stillThere = s.filter(([t, on]) => t >= c && on);
+  const last = stillThere[stillThere.length - 1]!;
+  expect(stillThere.length).toBeGreaterThan(2); // varios cuadros con la hoja aún montada
+  expect(last[0] - c).toBeGreaterThan(100); // dura de verdad, no es un parpadeo
+  expect(last[0] - c).toBeLessThan(600); // y termina
+});
+
+test('Volver a Galería restaura el scroll y el foco va al título', async ({ page }) => {
+  await page.goto('/galeria/');
+  await expect(page.getByTestId('gallery-grid')).toBeVisible();
+  await page.waitForTimeout(500);
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.waitForTimeout(400); // el scroll se guarda con un pequeño retardo
+  const y0 = await page.evaluate(() => window.scrollY);
+  expect(y0).toBeGreaterThan(1000);
+  await page.evaluate(() => (window as unknown as { next: { router: { push(u: string): void } } }).next.router.push('/novenas/'));
+  await expect(page).toHaveURL(/\/novenas\//);
+  await expect(page.getByRole('heading', { name: 'Novenas', level: 1 })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe('H1');
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(50);
+  await page.goBack();
+  await expect(page.getByTestId('gallery-grid')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 }).toBeGreaterThan(y0 - 40);
+});
