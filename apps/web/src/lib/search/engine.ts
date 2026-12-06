@@ -1,10 +1,13 @@
-import MiniSearch from 'minisearch';
+import MiniSearch, { type Query } from 'minisearch';
 import { CANON } from '@bc/shared';
 
-export type SearchMode = 'words' | 'exact' | 'fuzzy';
+/** words = todas las palabras · any = cualquiera · exact = frase exacta · fuzzy = aproximada */
+export type SearchMode = 'words' | 'any' | 'exact' | 'fuzzy';
 import { getDb, type AppDb } from '../db';
 import { bibleOptions, docOptions, type IndexDoc } from './options';
-import { findPhraseRanges, normalize, renderSnippet, snippetForTerms, tokenize } from './text';
+import { bookInGroup } from './groups';
+import { parseQuery, variantsOf, type ParsedQuery } from './query';
+import { findPhraseRanges, normalize, renderSnippet, snippetFor, snippetForTerms, tokenize } from './text';
 
 const cache = new Map<string, MiniSearch<IndexDoc>>();
 
@@ -78,27 +81,66 @@ export interface SearchParams {
 }
 
 function queryOptions(mode: SearchMode) {
-  return mode === 'fuzzy' ? { prefix: true, fuzzy: 0.2, combineWith: 'AND' as const } : mode === 'words' ? { prefix: true, combineWith: 'AND' as const } : { combineWith: 'AND' as const };
+  if (mode === 'fuzzy') return { prefix: true, fuzzy: 0.2, combineWith: 'AND' as const };
+  if (mode === 'any') return { prefix: true, combineWith: 'OR' as const };
+  if (mode === 'words') return { prefix: true, combineWith: 'AND' as const };
+  return { combineWith: 'AND' as const };
 }
 
-const testamentOf = (osis: string) => CANON.find((b) => b.osis === osis)?.testament;
-const bookOrder = (osis: string) => CANON.find((b) => b.osis === osis)?.order ?? 999;
+const bookOf = (osis: string) => CANON.find((b) => b.osis === osis);
+const bookOrder = (osis: string) => bookOf(osis)?.order ?? 999;
 
-export async function searchBible(p: SearchParams & { versions: string[]; testament?: 'OT' | 'NT' | ''; book?: string }, db: AppDb = getDb()): Promise<BibleSearchResult> {
-  const { q, mode, page = 1, pageSize = 25 } = p;
-  const found: { code: string; packId: string; id: string; score: number; terms: string[] }[] = [];
-  for (const code of p.versions) {
+/**
+ * Consulta de MiniSearch para la búsqueda en la Biblia. Palabras sueltas combinadas según el modo
+ * (todas / cualquiera), con variantes de singular/plural opcionales; las frases (entre comillas o
+ * modo «frase exacta») exigen todas sus palabras y se comprueban después sobre el texto.
+ */
+export function buildBibleQuery(parsed: ParsedQuery, mode: SearchMode, variants: boolean): Query {
+  const base = queryOptions(mode);
+  const leaf = (t: string): Query => {
+    const vs = variants && mode !== 'fuzzy' && mode !== 'exact' ? variantsOf(t) : [];
+    return vs.length ? { queries: [t, ...vs.map((v) => ({ queries: [v], prefix: false }))], combineWith: 'OR' } : t;
+  };
+  const groups: Query[] = [];
+  if (parsed.words.length) groups.push({ queries: parsed.words.map(leaf), ...base });
+  const phraseTokens = parsed.phrases.flatMap((p) => tokenize(p));
+  if (phraseTokens.length) groups.push({ queries: phraseTokens, combineWith: 'AND', prefix: false });
+  return groups.length === 1 ? groups[0]! : { queries: groups, combineWith: 'AND' };
+}
+
+export interface BibleSearchParams extends SearchParams {
+  versions: string[];
+  testament?: 'OT' | 'NT' | '';
+  /** Grupo de libros (ver `SEARCH_GROUPS`) */
+  group?: string;
+  book?: string;
+  /** Singular/plural básico (por defecto, sí) */
+  variants?: boolean;
+  /** Orden canónico (por defecto) o por relevancia */
+  order?: 'canon' | 'relevance';
+}
+
+export async function searchBible(p: BibleSearchParams, db: AppDb = getDb()): Promise<BibleSearchResult> {
+  const { q, mode, page = 1, pageSize = 25, variants = true, order = 'canon' } = p;
+  const parsed = parseQuery(q, mode === 'exact');
+  if (!parsed.words.length && !parsed.phrases.length) return { total: 0, byBook: [], hits: [] };
+  const query = buildBibleQuery(parsed, mode, variants);
+  const allowed = new Map<string, boolean>();
+  const allow = (osis: string) => {
+    let ok = allowed.get(osis);
+    if (ok === undefined) {
+      ok = (!p.testament || bookOf(osis)?.testament === p.testament) && (!p.group || bookInGroup(osis, p.group));
+      allowed.set(osis, ok);
+    }
+    return ok;
+  };
+  const found: { code: string; vIdx: number; packId: string; id: string; score: number; terms: string[] }[] = [];
+  for (const [vIdx, code] of p.versions.entries()) {
     const meta = await db.bibleMeta.where('code').equals(code).first();
     if (!meta) continue;
     const ms = await ensureIndex(meta.packId, db);
-    const res = ms.search(q, {
-      ...queryOptions(mode),
-      filter: (r) => {
-        const book = String(r.id).split('|')[0]!;
-        return (!p.book || book === p.book) && (!p.testament || testamentOf(book) === p.testament);
-      },
-    });
-    for (const r of res) found.push({ code, packId: meta.packId, id: String(r.id), score: r.score, terms: r.terms });
+    const res = ms.search(query, { filter: (r) => allow(String(r.id).split('|')[0]!) });
+    for (const r of res) found.push({ code, vIdx, packId: meta.packId, id: String(r.id), score: r.score, terms: r.terms });
   }
 
   let kept = found;
@@ -109,29 +151,39 @@ export async function searchBible(p: SearchParams & { versions: string[]; testam
     const rows = await db.bibleVerses.bulkGet(need.map((f) => { const [b, c, v] = f.id.split('|'); return [f.packId, b!, Number(c), Number(v)] as [string, string, number, number]; }));
     need.forEach((f, i) => textOf.set(keyOf(f), rows[i]?.text ?? ''));
   };
-  if (mode === 'exact') {
+  if (parsed.phrases.length) {
     await fetchTexts(found);
-    kept = found.filter((f) => findPhraseRanges(textOf.get(keyOf(f)) ?? '', q).length > 0);
+    kept = found.filter((f) => parsed.phrases.every((ph) => findPhraseRanges(textOf.get(keyOf(f)) ?? '', ph).length > 0));
   }
-  kept.sort((a, b) => b.score - a.score);
 
+  // Recuento por libro con los filtros de testamento/grupo pero SIN el de libro, para poder cambiar de libro tocando la lista.
   const counts = new Map<string, number>();
   for (const f of kept) {
     const b = f.id.split('|')[0]!;
     counts.set(b, (counts.get(b) ?? 0) + 1);
   }
   const byBook = [...counts].map(([book, count]) => ({ book, count })).sort((a, b) => bookOrder(a.book) - bookOrder(b.book));
+  if (p.book) kept = kept.filter((f) => f.id.startsWith(`${p.book}|`));
+
+  const pos = (f: { id: string }) => f.id.split('|');
+  kept.sort((a, b) => {
+    if (order === 'relevance' && b.score !== a.score) return b.score - a.score;
+    const [ab, ac, av] = pos(a);
+    const [bb, bc, bv] = pos(b);
+    return bookOrder(ab!) - bookOrder(bb!) || Number(ac) - Number(bc) || Number(av) - Number(bv) || a.vIdx - b.vIdx;
+  });
 
   const slice = kept.slice((page - 1) * pageSize, page * pageSize);
   await fetchTexts(slice);
+  // Las palabras que solo pertenecen a una frase se resaltan como frase, no sueltas.
+  const wordSet = new Set(parsed.words.map(normalize));
+  const phraseOnly = new Set(parsed.phrases.flatMap((ph) => tokenize(normalize(ph))).filter((t) => !wordSet.has(t)));
   const hits = slice.map<BibleHit>((f) => {
     const [book, c, v] = f.id.split('|');
     const text = textOf.get(keyOf(f)) ?? '';
-    const snippet = mode === 'exact' ? renderSnippet(text, findPhraseRanges(text, q)) : snippetForTerms(text, f.terms);
-    return { version: f.code, book: book!, chapter: Number(c), verse: Number(v), text, snippet };
+    const terms = f.terms.filter((t) => !phraseOnly.has(t));
+    return { version: f.code, book: book!, chapter: Number(c), verse: Number(v), text, snippet: snippetFor(text, terms, parsed.phrases) };
   });
-  // agrupados por libro dentro de la página, conservando orden de relevancia entre libros
-  hits.sort((a, b) => bookOrder(a.book) - bookOrder(b.book));
   return { total: kept.length, byBook, hits };
 }
 

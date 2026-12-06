@@ -38,7 +38,8 @@ describe('instalación, lectura y búsqueda locales', () => {
     expect((await searchBible({ ...base, q: 'sit amet', mode: 'exact' }, db)).total).toBe(2);
     expect((await searchBible({ ...base, q: 'amet sit', mode: 'exact' }, db)).total).toBe(0);
     const john = await searchBible({ ...base, q: 'dolor', mode: 'words', book: 'John' }, db);
-    expect(john.byBook).toEqual([{ book: 'John', count: 1 }]);
+    expect(john.byBook).toEqual([{ book: 'Gen', count: 2 }, { book: 'John', count: 1 }]); // los recuentos no dependen del filtro de libro
+    expect(john.total).toBe(1);
     expect((await searchBible({ ...base, q: 'dolor', mode: 'words', testament: 'NT' }, db)).total).toBe(1);
   });
 

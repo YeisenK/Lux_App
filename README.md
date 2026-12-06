@@ -14,6 +14,7 @@ El contenido no viene incluido: lo descargas, si quieres, desde **repositorios p
 - **La Santa Misa explicada:** cada momento con lo que se dice, la postura, su sentido, los pasajes de la Biblia de donde viene, su historia y el Catecismo; un modo para seguirla durante la celebración y un **librito para imprimir** (16 páginas media carta). Ver [docs/MISA.md](docs/MISA.md).
 - **Inicio a tu medida:** elige qué tarjetas ver y en qué orden (una, varias o ninguna). Ver [docs/INICIO.md](docs/INICIO.md).
 - **Fondos de pantalla** de san Miguel, la Virgen, Cristo y los santos en 1440 × 3120, descargables uno a uno (no vienen en la app) y que se ponen como fondo desde Lux en Android. Ver [docs/FONDOS.md](docs/FONDOS.md).
+- **Buscador de la Biblia:** escribe una referencia («Jn 3,16», «1co 13,4-7», «Rom 8,28; Sal 23») y ves el texto al instante, o busca por palabras (todas, cualquiera, frase exacta) con filtros por versión, testamento, grupo y libro, todo sin conexión. Ver [docs/BUSQUEDA.md](docs/BUSQUEDA.md).
 - **Marcadores, historial y «continuar leyendo».**
 - **Personalizar la lectura:** temas claro, oscuro y sepia; tamaño de letra, interlineado y márgenes.
 - **Compartir** versículos como texto o como imagen.
