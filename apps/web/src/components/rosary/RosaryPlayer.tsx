@@ -309,6 +309,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
               <div style={{ maxWidth: useDecadeView || wide ? 340 : 'calc(34dvh * 0.7)' }} className="mx-auto w-full">
                 <RosaryBeads
                   view={useDecadeView ? 'decade' : 'full'}
+                  look={settings.rosaryLook}
                   stateOf={stateOf}
                   onTap={canTapBeads ? () => { if (!swiped.current) next(); } : undefined}
                   tapLabel="Siguiente Ave María"

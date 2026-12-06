@@ -15,6 +15,7 @@ import { Markdown } from '../Markdown';
 import { ChevronRight } from '../Icons';
 import { ArtCard, ArtHeader, Chip, EmptyState, ListGroup, Rail, ScreenHeader, Section, Segmented, TextSizeControl, Toggle } from '../ui';
 import { ROSARY_ACTIVE_KEY, useActiveRosary } from './hooks';
+import { RosaryLookPicker } from './RosaryLookPicker';
 
 
 export function RosaryIntro() {
@@ -185,6 +186,12 @@ export function RosaryIntro() {
         <p className="mt-2 px-1 text-[13px] text-muted">
           {settings.rosaryMode === 'digital' ? 'Un rosario en pantalla te acompaña cuenta a cuenta.' : 'Con tu rosario en la mano: cuentas tú las Ave Marías y solo pasas a lo siguiente al terminar cada decena.'}
         </p>
+        {settings.rosaryMode === 'digital' && (
+          <div className="mt-4">
+            <p className="mb-2 px-1 text-[14px] font-medium">Tu rosario</p>
+            <RosaryLookPicker value={settings.rosaryLook} onChange={(v) => update({ rosaryLook: v })} />
+          </div>
+        )}
         {settings.rosaryMode === 'physical' && (
           <>
             <ListGroup className="mt-3">

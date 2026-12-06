@@ -6,42 +6,41 @@
  */
 import { useId } from 'react';
 import { decadeLayout, fullLayout, type BeadPos, type Layout } from '@/lib/rosary/beads';
+import { rosaryLook, type RosaryLook } from '@/lib/rosary/looks';
 
 export type BeadState = 'done' | 'current' | 'pending';
 
 const FULL = fullLayout();
 const DECADE = decadeLayout();
 
-const COLOR: Record<BeadState, string> = {
-  done: 'rgb(var(--gold))',
-  current: 'rgb(var(--gold))',
-  pending: 'rgb(var(--muted) / 0.32)',
-};
-
-function Bead({ b, state, glow, spark }: { b: BeadPos; state: BeadState; glow: string; spark: string }) {
-  const color = COLOR[state];
-  const style = { transition: 'fill .45s ease, stroke .45s ease, opacity .45s ease' } as const;
+function Bead({ b, state, glow, spark, look }: { b: BeadPos; state: BeadState; glow: string; spark: string; look: RosaryLook }) {
+  const style = { transition: 'opacity .45s ease, fill .45s ease, stroke .45s ease' } as const;
+  const op = state === 'pending' ? look.pendingOpacity : 1;
+  const filter = state === 'current' ? `url(#${glow})` : undefined;
   if (b.type === 'crucifix') {
     return (
-      <g stroke={color} strokeWidth={3.2} strokeLinecap="round" fill="none" style={style} filter={state === 'current' ? `url(#${glow})` : undefined}>
+      <g stroke={look.metal} strokeWidth={3.2} strokeLinecap="round" fill="none" style={style} opacity={state === 'pending' ? 0.55 : 1} filter={filter}>
         <path d={`M ${b.x} ${b.y - 13} V ${b.y + 17} M ${b.x - 9} ${b.y - 4} H ${b.x + 9}`} />
       </g>
     );
   }
   if (b.type === 'centre') {
     return (
-      <g style={style} filter={state === 'current' ? `url(#${glow})` : undefined}>
-        <circle cx={b.x} cy={b.y} r={b.r} fill="rgb(var(--surface))" stroke={color} strokeWidth={2} style={style} />
-        <circle cx={b.x} cy={b.y} r={b.r - 4} fill="none" stroke={color} strokeWidth={0.8} opacity={0.7} />
-        <path d={`M ${b.x} ${b.y - 5} V ${b.y + 5} M ${b.x - 3.4} ${b.y - 1.6} H ${b.x + 3.4}`} stroke={color} strokeWidth={1.3} strokeLinecap="round" />
+      <g style={style} opacity={state === 'pending' ? 0.55 : 1} filter={filter}>
+        <circle cx={b.x} cy={b.y} r={b.r} fill="rgb(var(--surface))" stroke={look.metal} strokeWidth={2} />
+        <circle cx={b.x} cy={b.y} r={b.r - 4} fill="none" stroke={look.metal} strokeWidth={0.8} opacity={0.7} />
+        <path d={`M ${b.x} ${b.y - 5} V ${b.y + 5} M ${b.x - 3.4} ${b.y - 1.6} H ${b.x + 3.4}`} stroke={look.metal} strokeWidth={1.3} strokeLinecap="round" />
       </g>
     );
   }
+  const r = state === 'current' ? b.r * 1.18 : b.r;
   return (
-    <g filter={state === 'current' ? `url(#${glow})` : undefined}>
-      {state === 'current' && <circle cx={b.x} cy={b.y} r={b.r * 2} fill="rgb(var(--gold) / 0.22)" className="bead-halo" />}
-      <circle cx={b.x} cy={b.y} r={state === 'current' ? b.r * 1.18 : b.r} fill={color} style={style} className={state === 'current' ? 'bead-arrive' : undefined} />
-      <circle cx={b.x} cy={b.y} r={state === 'current' ? b.r * 1.18 : b.r} fill={`url(#${spark})`} />
+    <g filter={filter}>
+      {state === 'current' && <circle cx={b.x} cy={b.y} r={b.r * 2} fill={look.bead} opacity={0.22} className="bead-halo" />}
+      <g opacity={op} style={style} className={state === 'current' ? 'bead-arrive' : undefined}>
+        <circle cx={b.x} cy={b.y} r={r} fill={look.bead} stroke={look.rim} strokeWidth={look.rim ? 0.8 : undefined} />
+        <circle cx={b.x} cy={b.y} r={r} fill={`url(#${spark})`} />
+      </g>
     </g>
   );
 }
@@ -53,6 +52,7 @@ export function RosaryBeads({
   tapLabel,
   className = '',
   label,
+  look: lookId,
 }: {
   view?: 'full' | 'decade';
   /** Estado de la cuenta según su índice en el dibujo elegido */
@@ -61,7 +61,10 @@ export function RosaryBeads({
   tapLabel?: string;
   className?: string;
   label?: string;
+  /** Modelo de rosario (`ROSARY_LOOKS`); por defecto, el rojo granate */
+  look?: string;
 }) {
+  const look = rosaryLook(lookId);
   const uid = useId().replace(/:/g, '');
   const glow = `glow${uid}`;
   const spark = `spark${uid}`;
@@ -83,10 +86,10 @@ export function RosaryBeads({
         </filter>
       </defs>
       {L.chain.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke="rgb(var(--muted) / 0.45)" strokeWidth={1} />
+        <path key={i} d={d} fill="none" stroke={look.chain} strokeOpacity={0.55} strokeWidth={1} />
       ))}
       {L.beads.map((b) => (
-        <Bead key={b.index} b={b} state={stateOf(b.index)} glow={glow} spark={spark} />
+        <Bead key={b.index} b={b} state={stateOf(b.index)} glow={glow} spark={spark} look={look} />
       ))}
     </svg>
   );

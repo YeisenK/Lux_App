@@ -109,15 +109,14 @@ function Hero({ stats, headline, week }: { stats: { id: string; value: string; l
   );
 }
 
-/** Accesos directos con recuento, al estilo de las apps del sistema. */
-function QuickActions({ items }: { items: { icon: string; label: string; href: string; count?: number }[] }) {
+/** Accesos directos (sin insignias de recuento: no son avisos). */
+function QuickActions({ items }: { items: { icon: string; label: string; href: string }[] }) {
   return (
     <nav aria-label="Accesos directos" className="mb-8 grid grid-cols-4 gap-2">
       {items.map((q, i) => (
         <Link key={q.href + q.label} href={q.href} style={{ ['--i' as string]: i }} className="esp-press esp-rise group flex min-h-[44px] flex-col items-center gap-1.5 rounded-xl py-1 text-center">
           <span className="relative grid h-14 w-14 place-items-center rounded-[1.1rem] border border-line bg-gradient-to-b from-surface to-sunken text-lit-text shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_rgb(255_255_255/0.06)] transition-colors group-hover:bg-sunken">
             {QUICK_ICONS[q.icon]}
-            {!!q.count && <span className="absolute -right-1.5 -top-1.5 min-w-[20px] rounded-full bg-accent px-1.5 text-center text-[11px] font-semibold leading-[20px] text-white tabular-nums">{q.count > 99 ? '99+' : q.count}</span>}
           </span>
           <span className="text-[12px] font-medium leading-tight">{q.label}</span>
         </Link>
@@ -208,10 +207,10 @@ export function MiEspacio() {
       <Hero week={week} stats={stats} headline={data && !stats.length ? headline(stats) : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
       <QuickActions
         items={[
-          { icon: 'heart', label: 'Favoritas', href: '/guardados/?t=favoritas', count: counts?.favorites },
-          { icon: 'bookmark', label: 'Guardados', href: '/guardados/', count: (counts?.bookmarks ?? 0) + (counts?.highlights ?? 0) },
-          { icon: 'pen', label: 'Diario', href: '/diario/', count: counts?.diaryEntries },
-          { icon: 'image', label: 'Fondos', href: '/fondos/', count: wall?.count },
+          { icon: 'heart', label: 'Favoritas', href: '/guardados/?t=favoritas' },
+          { icon: 'bookmark', label: 'Guardados', href: '/guardados/' },
+          { icon: 'pen', label: 'Diario', href: '/diario/' },
+          { icon: 'image', label: 'Fondos', href: '/fondos/' },
         ]}
       />
       {data && (
