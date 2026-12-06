@@ -48,6 +48,11 @@ Plataforma católica libre de lectura y estudio bíblico, con una sección de cu
 - Estado de las versiones: `meta.translationStatus`, `ecclesiasticalApproval` y `notice` se guardan en `bibleMeta`/`installedPacks` y se muestran («Borrador», «Sin aprobación eclesiástica») en selector, lector, comparar, Contenido y Fuentes.
 - Pendiente: lectionary (Evangelio del día), ver `ROADMAP.md`.
 
+## Módulos documentados aparte
+- [MISA.md](MISA.md): la Santa Misa explicada (`lib/mass`, `components/mass`) y el librito PDF generado desde la misma fuente.
+- [INICIO.md](INICIO.md): Inicio por tarjetas (`lib/home/cards.ts`, `UserSettings.homeLayout`).
+- [HORAS.md](HORAS.md): Oración de las Horas.
+
 ## Paquetes del monorepo
 - `packages/shared` — canon de 73 libros, parser/formateador de referencias, tipos y validación de paquetes/catálogos.
 - `apps/web` — la aplicación (PWA).

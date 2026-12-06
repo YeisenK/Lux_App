@@ -71,6 +71,8 @@ export interface UserSettings {
   prayerShowLatin: boolean;
   /** Modo sencillo: letra grande, botones enormes, inicio y navegación reducidos (pensado para personas mayores). */
   simpleMode: boolean;
+  /** Tarjetas visibles en Inicio, en orden (ids de lib/home/cards.ts); null = disposición por defecto. */
+  homeLayout: string[] | null;
 }
 
 export const DEFAULT_SETTINGS: UserSettings = {
@@ -121,6 +123,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   prayerFontScale: 1,
   prayerShowLatin: false,
   simpleMode: false,
+  homeLayout: null,
 };
 
 /** Tamaños mínimos de letra con el modo sencillo activo (no modifican lo guardado: al salir vuelven los del usuario). */

@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
-import { CANON, MYSTERY_SET_LABEL } from '@bc/shared';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { CANON, HOUR_LABEL, MYSTERY_SET_LABEL, suggestHour } from '@bc/shared';
 import { GoToBox } from '@/components/GoToBox';
 import { TodayCard } from '@/components/TodayCard';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
@@ -23,6 +23,8 @@ import { todaySet } from '@/lib/rosary/flow';
 import { LAST_READ_KEY, type LastRead } from '@/lib/settings';
 import { lsGet } from '@/lib/storage';
 import { SimpleHome } from '@/components/simple/SimpleHome';
+import { HomeEditor } from '@/components/home/HomeEditor';
+import { DEFAULT_HOME_LAYOUT, resolveHomeLayout } from '@/lib/home/cards';
 
 /** «Jueves 3 · Adviento» */
 function shortDate(iso: string | null, season?: string): string {
@@ -111,65 +113,135 @@ function NormalHome() {
   const versions = useVersions();
   const today = useToday();
   const litDay = useLiturgicalDay(today);
-  const { settings } = useSettings();
+  const { settings, update } = useSettings();
   const [local, setLocal] = useState<LastRead | null>(null);
   const [moment, setMoment] = useState<ReturnType<typeof momentOf>>('morning');
+  const [hourNow, setHourNow] = useState(8);
+  const [editing, setEditing] = useState(false);
   useEffect(() => {
     setLocal(lsGet<LastRead | null>(LAST_READ_KEY, null));
     setMoment(momentOf());
+    setHourNow(new Date().getHours());
   }, []);
   const pos = useQuery({ queryKey: ['position'], queryFn: () => store.getPosition() });
   const last: LastRead | null = pos.data ?? local;
   const name = last ? (CANON.find((b) => b.osis === last.book)?.names.es ?? last.book) : '';
   const empty = versions.isSuccess && versions.data.length === 0;
   const set = todaySet(new Date(), settings.timeZone);
+  const layout = resolveHomeLayout(settings.homeLayout);
+
+  const card = (id: string): ReactNode => {
+    switch (id) {
+      case 'hoy':
+        return <TodayCard />;
+      case 'santo':
+        return <SaintOfDayCard className="mb-8" />;
+      case 'accesos':
+        return <QuickAccess set={set} />;
+      case 'temporada':
+        return <SeasonHighlight className="mb-8" />;
+      case 'historia':
+        return <TodayInHistory limit={2} />;
+      case 'agenda':
+        return <TodayAgenda />;
+      case 'favoritas':
+        return <FavoritePrayers home />;
+      case 'novenas':
+        return <NovenasRail today={today} />;
+      case 'rosario':
+        return (
+          <div className="mb-8">
+            <ArtCard artKey={`set:${set}`} size="hero" label="Rosario de hoy" title={MYSTERY_SET_LABEL[set]} subtitle="Santo Rosario" href="/rosario/" />
+          </div>
+        );
+      case 'misa':
+        return (
+          <div className="mb-8">
+            <ArtCard artKey={['prayer:intenciones-papa', 'category:sacramentos']} size="hero" label="La Santa Misa" title="Seguir y entender la Misa" subtitle="Respuestas, posturas y el porqué de cada momento" href="/misa/" />
+          </div>
+        );
+      case 'lecturas':
+        return <HomeLink title="Lecturas de la Misa" detail="Las lecturas de hoy" href="/hoy/" />;
+      case 'horas': {
+        const h = suggestHour(hourNow);
+        return <HomeLink title={HOUR_LABEL[h]} detail="Oración de las Horas · la que toca ahora" href="/horas/" />;
+      }
+      case 'examen':
+        return <HomeLink title="Examen de conciencia" detail="Privado: no se guarda nada" href="/examen/" />;
+      case 'diario':
+        return <HomeLink title="Mi diario" detail="Escribe una reflexión o una intención" href="/diario/" />;
+      case 'calendario':
+        return <HomeLink title="Calendario" detail="Fiestas, santos y tiempos litúrgicos" href="/calendario/" />;
+      case 'biblia':
+        if (empty)
+          return (
+            <Link href="/descargas/" className="tap card-soft mb-8 block">
+              <span className="block text-[16px] font-medium">Descarga tu primera Biblia</span>
+              <span className="mt-0.5 block text-[13px] text-muted">El Rosario y las oraciones ya están incluidos. Para leer la Biblia, descarga una versión (recomendamos en español).</span>
+            </Link>
+          );
+        return (
+          <Section title="Biblia">
+            <ListGroup>
+              {last ? (
+                <ListRow icon="book" title={`${name} ${last.chapter}`} detail={`Continuar leyendo · ${last.version}`} href={readerHref({ v: last.version, b: last.book, c: last.chapter, vs: last.verse })} />
+              ) : (
+                <ListRow icon="book" title="Empezar a leer" detail="Abre tu primer libro" href="/leer/" />
+              )}
+            </ListGroup>
+            <div className="mt-3">
+              <GoToBox version={version} />
+            </div>
+          </Section>
+        );
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className="mx-auto max-w-2xl">
-      <header className="mb-5 px-1">
-        <p className="eyebrow mb-1" aria-live="polite">{shortDate(today, litDay?.seasonName) || ' '}</p>
-        <h1 className="h-page">{MOMENT_GREETING[moment]}</h1>
+      <header className="mb-5 flex items-start justify-between gap-3 px-1">
+        <div>
+          <p className="eyebrow mb-1" aria-live="polite">{shortDate(today, litDay?.seasonName) || ' '}</p>
+          <h1 className="h-page">{MOMENT_GREETING[moment]}</h1>
+        </div>
+        <button type="button" onClick={() => setEditing(true)} className="mt-1 min-h-[40px] rounded-full border border-line px-3 text-[13px] font-medium hover:bg-sunken" data-testid="edit-home">
+          Editar
+        </button>
       </header>
 
-      {/* Orden: fecha y saludo · celebración/temporada · santo del día · rutina · novena en curso · Rosario · lectura. */}
-      <TodayCard />
+      {layout.map((id) => <Fragment key={id}>{card(id)}</Fragment>)}
+      {/* El widget «Versículo del día» se actualiza desde la tarjeta Hoy: si está oculta, se monta sin mostrarse. */}
+      {!layout.includes('hoy') && <div hidden><TodayCard /></div>}
 
-      <SaintOfDayCard className="mb-8" />
-      <QuickAccess set={set} />
-      <SeasonHighlight className="mb-8" />
-      <TodayInHistory limit={2} />
-
-      <TodayAgenda />
-
-      <FavoritePrayers home />
-
-      <NovenasRail today={today} />
-
-      <div className="mb-8">
-        <ArtCard artKey={`set:${set}`} size="hero" label="Rosario de hoy" title={MYSTERY_SET_LABEL[set]} subtitle="Santo Rosario" href="/rosario/" />
-      </div>
-
-      {!empty && (
-        <Section title="Biblia">
-          <ListGroup>
-            {last ? (
-              <ListRow icon="book" title={`${name} ${last.chapter}`} detail={`Continuar leyendo · ${last.version}`} href={readerHref({ v: last.version, b: last.book, c: last.chapter, vs: last.verse })} />
-            ) : (
-              <ListRow icon="book" title="Empezar a leer" detail="Abre tu primer libro" href="/leer/" />
-            )}
-          </ListGroup>
-          <div className="mt-3">
-            <GoToBox version={version} />
-          </div>
-        </Section>
+      {layout.length === 0 && (
+        <div className="card mb-8 text-center">
+          <p className="text-[16px] font-medium">Tu Inicio está vacío</p>
+          <p className="mt-1 text-[14px] text-muted">Elige qué tarjetas quieres ver aquí.</p>
+        </div>
       )}
 
-      {empty && (
-        <Link href="/descargas/" className="tap card-soft mb-8 block">
-          <span className="block text-[16px] font-medium">Descarga tu primera Biblia</span>
-          <span className="mt-0.5 block text-[13px] text-muted">El Rosario y las oraciones ya están incluidos. Para leer la Biblia, descarga una versión (recomendamos en español).</span>
-        </Link>
+      <button type="button" onClick={() => setEditing(true)} className="btn mb-4 w-full">Editar pantalla de inicio</button>
+
+      {editing && (
+        <HomeEditor
+          layout={layout}
+          onClose={() => setEditing(false)}
+          onSave={(next) => {
+            update({ homeLayout: next.join() === DEFAULT_HOME_LAYOUT.join() ? null : next });
+            setEditing(false);
+          }}
+        />
       )}
     </div>
+  );
+}
+
+function HomeLink({ title, detail, href }: { title: string; detail: string; href: string }) {
+  return (
+    <ListGroup className="mb-8">
+      <ListRow title={title} detail={detail} href={href} />
+    </ListGroup>
   );
 }
