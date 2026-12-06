@@ -281,7 +281,7 @@ function Closing({ routine }: { routine: RoutineRow }) {
     <div className="theme-prayer fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-bg px-6 text-center" style={SAFE} role="region" aria-label="Rutina completada">
       <div className="my-auto flex max-w-md flex-col items-center py-10 animate-rise-in">
         <span className="mb-6 grid h-16 w-16 place-items-center rounded-full ring-2 ring-[rgb(var(--gold))] text-[rgb(var(--gold))]"><CheckIcon size={30} /></span>
-        <h1 className="font-display text-[2.2rem] leading-tight">{all ? 'Rutina completada' : 'Rutina terminada'}</h1>
+        <h1 className="h-page">{all ? 'Rutina completada' : 'Rutina terminada'}</h1>
         <p className="mt-3 text-[15px] opacity-80">{routine.title}</p>
         <p className="mt-1 text-[14px] opacity-65">{formatLongDate(today)}</p>
         {!all && <p className="mt-3 text-[13px] opacity-70">{n} de {routine.items.length} rezadas hoy.</p>}

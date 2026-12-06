@@ -215,7 +215,7 @@ describe('ShrinesScreen', () => {
     render(<ShrinesScreen initialPack={TEST_PACK} />);
 
     expect(screen.getByText(/el mapa interactivo requiere internet/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'Mapa' }));
+    await user.click(screen.getByRole('button', { name: 'Mapa' }));
 
     expect(screen.queryByTestId('shrine-map')).not.toBeInTheDocument();
     expect(mapRenderSpy).not.toHaveBeenCalled();
@@ -303,7 +303,7 @@ describe('ShrinesScreen', () => {
     expect(screen.getByText('Basílica del Pilar')).toBeInTheDocument();
     expect(screen.queryByText('Basílica de Santa María de Guadalupe')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('radio', { name: 'Mapa' }));
+    await user.click(screen.getByRole('button', { name: 'Mapa' }));
     await waitFor(() => {
       expect(screen.getByTestId('shrine-map')).toBeInTheDocument();
     });

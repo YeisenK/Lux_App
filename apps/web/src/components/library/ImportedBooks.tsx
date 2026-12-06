@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Banner, Chip, Cover, EmptyState, ProgressBar, Section } from '../ui';
+import { Banner, Chip, Tabs, Cover, EmptyState, ProgressBar, Section } from '../ui';
 import { Modal } from '../Modal';
 import { ImportBook } from './ImportBook';
 import { getDb, type ImportedBookRow } from '@/lib/db';
@@ -120,12 +120,16 @@ export function ImportedBooks() {
             </Banner>
           )}
           {(cols.length > 0 || filter !== 'all') && (
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <Chip active={filter === 'all'} onClick={() => setFilter('all')}>Todos</Chip>
-              {cols.map((c) => (
-                <Chip key={c.id} active={filter === c.id} onClick={() => setFilter(c.id)}>{c.title} ({c.items.length})</Chip>
-              ))}
-            </div>
+            <Tabs
+              className="mb-3"
+              variant="underline"
+              semantics="filter"
+              bleed
+              label="Colección"
+              value={filter}
+              onChange={setFilter}
+              options={[{ value: 'all', label: 'Todos' }, ...cols.map((c) => ({ value: c.id, label: <>{c.title} <span className="num font-normal opacity-70">({c.items.length})</span></> }))]}
+            />
           )}
           {current && (
             <div className="mb-3 flex flex-wrap items-center gap-2 text-[13px]">

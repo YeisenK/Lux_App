@@ -56,23 +56,32 @@ Objetivo: una sola apariencia tipo app nativa (One UI / iOS), sin cambiar funcio
 - **Áreas táctiles**: mínimo 44 px (`Chip` pasó de 40 a 44; botones `.btn` 44, primarios 48; filas 56).
 - **Contraste**: texto secundario `muted` ≥ 4,5:1 sobre `bg` y `surface` en todos los temas; el chevron decorativo es el único texto al 70 %.
 
-## Tipografía
-Jerarquía de cinco niveles, clases en `globals.css`:
+## Tipografía (escala cerrada)
+Seis niveles. Los tamaños viven en `tailwind.config.ts` (`text-page`, `text-section`, `text-card`, `text-body`, `text-meta`, `text-prayer`) y las clases en `globals.css` los emparejan con la familia:
 | Clase | Uso | Medida |
 |---|---|---|
-| `.h-page` | título de pantalla (sans, `ScreenHeader`) | 1,9 rem |
-| `.h-section` | título de sección (serif, `Section`) | 1,25 rem |
-| `.h-card` | título de tarjeta (serif) | 1,02 rem |
+| `.h-page` | título de pantalla (serif semibold; `PageHeader`, `ArtHeader` y pantallas de «terminado») | 2 rem |
+| `.h-section` | título de sección (serif; `Section`, bloques de Ajustes y de Hoy) | 1,25 rem |
+| `.h-card` | título de tarjeta (serif) | 1,06 rem |
 | `.t-body` | cuerpo | 16 px |
 | `.t-meta` / `.eyebrow` | metadatos, antetítulos | 13 / 12 px, `muted` |
-El serif solo aparece donde aporta: títulos de sección y de tarjeta, citas y texto de lectura; la interfaz es sans.
+| `.prayer-text` (`.t-prayer`) | texto de oración (serif) | 1,125 rem, interlineado 1,75, `text-wrap: pretty` |
+Todos los títulos de pantalla usan la misma familia (serif). Cifras tabulares: clase `.num` (o `tabular-nums`) en contadores; las barras de progreso, `role="timer"` y `<time>` ya las llevan por regla global.
 
-## Componentes (`components/ui`)
-- `Chip` tiene dos variantes: `tab` (texto subrayado, pestañas de una pantalla) y `pill` (cápsula rellena). Dos filas de filtros seguidas deben usar formas distintas, o una sola.
-- `EmptyState` pinta ahora su `icon` (disco suave con icono `SacredIcon`; por defecto la vela), título, explicación y acción.
-- Los carriles de filtros que no caben se desplazan (`overflow-x-auto`), no se parten en dos líneas.
-- Fechas: `formatDayMonth(iso)` (`lib/daily/date.ts`) da «Domingo, 6 de diciembre» sin depender del motor; no usar `capitalize` de CSS sobre fechas (ponía «De» en mayúscula).
-- Autor del arte: `cleanArtist` (`lib/art.ts`) limpia usuarios de Commons (`User:…`) y marcado; si no queda un nombre real, «Autor desconocido». El crédito completo (con el fotógrafo) sigue en «Fuentes y licencias». El origen (`tools/art/catalog.mjs`) no se tocó.
+## Tabs (`ui/Tabs.tsx`)
+Única pieza de pestañas, filtros y selectores de modo. Props: `value`, `options` (`{ value, label, ariaLabel? }`), `onChange`, `label` (nombre accesible del grupo), `variant`, `semantics`, `fill`, `bleed`.
+- `variant="segmented"`: elegir un modo. Fondo hundido y píldora que se desliza bajo la opción activa. `Segmented` es un envoltorio de esta variante.
+- `variant="underline"`: secciones y filtros de una pantalla. Línea que se desliza bajo la opción activa.
+- `semantics="tabs"` (por defecto, cambia el contenido): `role="tablist"`/`tab`, `aria-selected`, flechas del teclado. `semantics="filter"` (filtra lo que ya se ve, o es un ajuste): `role="group"` + `aria-pressed`. Las pruebas e2e dependen de estos nombres: no cambiar roles sin actualizarlas.
+- Si no caben, la fila se desplaza con difuminado en los bordes y la opción activa se centra. `bleed` la lleva al borde de la pantalla (compensa el relleno de `main`).
+- El indicador solo usa `transform` (la píldora fija su ancho sin animarlo), se mide con `ResizeObserver`, no se anima en la primera pintura ni al redimensionar y se detiene con `prefers-reduced-motion`.
+- `Chip` queda solo para botones de alternancia (cápsula): «Lección leída», favoritos, respuestas de un ejercicio. Nada de pestañas hechas a mano con `aria-pressed`.
+
+## PageHeader (`ui/PageHeader.tsx`)
+Cabecera única de toda pantalla (`ScreenHeader` es un alias). Título `.h-page`, antetítulo, subtítulo, acciones a la derecha y `BackButton` uniforme (flecha + «Volver», 44 px; `back={true}` usa el historial, una ruta la enlaza).
+- Al hacer scroll, cuando el título grande sale de la pantalla aparece una barra compacta fija (título, fondo translúcido con desenfoque y filete inferior), respetando `--sat`. Se detecta con un `IntersectionObserver` sobre un centinela, sin escuchar el scroll. La barra es decorativa (`aria-hidden`, sin controles): el atrás y las acciones son los de la cabecera grande.
+- `ArtHeader` usa el mismo `BackButton`, `.h-page` y la barra (`useCompactBar`). `compactTitle` fija el texto de la barra si el título es un nodo (por ejemplo un esqueleto); `titleTestId` pone `data-testid` al `h1`.
+- Excepciones: «Mi espacio» mantiene su título dentro de la tarjeta de resumen (con `.h-page`), sin barra compacta; los lectores a pantalla completa (Biblia, libros, PDF, reproductores de oración) tienen su propia barra.
 
 ## Esqueletos de carga
 Regla: ninguna pantalla muestra «Cargando…» como texto; el texto va en `sr-only` dentro de un `role="status"`. El esqueleto reproduce las medidas reales (cabecera, tarjeta, fila de 56 px) para que el contenido no salte (CLS ≈ 0).
@@ -84,7 +93,7 @@ Regla: ninguna pantalla muestra «Cargando…» como texto; el texto va en `sr-o
 - Con `prefers-reduced-motion` el brillo se detiene (regla global).
 
 ## Descubrir
-Un solo carril de pastillas (categorías). El ámbito de búsqueda (Biblia / Oraciones / Obras) solo aparece al enfocar o escribir en el buscador. La fecha va en `formatDayMonth`. Todas las tarjetas de «Para rezar y prepararte» llevan arte propio (`practice:*`).
+Una sola fila de `Tabs` subrayadas (categorías). El buscador es global: no pregunta dónde buscar y `/buscar/` reparte el resultado (Todo · Biblia · Oraciones · Biblioteca). La fecha va en `formatDayMonth`. Todas las tarjetas de «Para rezar y prepararte» llevan arte propio (`practice:*`).
 
 ## Arte legible, imágenes con aparición suave y casillas de pasos
 

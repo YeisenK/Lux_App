@@ -19,7 +19,7 @@ import {
 } from '@/lib/fathers/catalog';
 import { getDb } from '@/lib/db';
 import { documentHref } from '@/lib/links';
-import { Banner, Chip, EmptyState, ListGroup, ListRow, Loading, ScreenHeader, Section } from '../ui';
+import { Banner, Tabs, EmptyState, ListGroup, ListRow, Loading, ScreenHeader, Section } from '../ui';
 import { FatherAvatar, FatherPortraitFigure } from './FatherPortrait';
 
 function safeInternalPath(raw: string | null): string | null {
@@ -194,12 +194,7 @@ function FathersList({ pack }: { pack: FathersPack }) {
           placeholder="Buscar por nombre, título o lugar…"
           aria-label="Buscar Padres y Doctores"
         />
-        <div role="group" aria-label="Filtrar por grupo" className="-mx-5 flex gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
-          <Chip active={group === 'all'} onClick={() => setGroup('all')}>Todos</Chip>
-          {GROUP_ORDER.map((g) => (
-            <Chip key={g} active={group === g} onClick={() => setGroup(g)}>{GROUP_SHORT[g]}</Chip>
-          ))}
-        </div>
+        <Tabs variant="underline" semantics="filter" bleed label="Filtrar por grupo" value={group} onChange={setGroup} options={[{ value: 'all', label: 'Todos' }, ...GROUP_ORDER.map((g) => ({ value: g, label: GROUP_SHORT[g] }))]} />
       </div>
       <p className="sr-only" role="status" aria-live="polite">{total} resultados</p>
       {total === 0 ? (

@@ -36,6 +36,15 @@ const config: Config = {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
+      // Escala tipográfica cerrada (ver .h-page, .h-section… en globals.css y docs/DISENO.md).
+      fontSize: {
+        page: ['2rem', { lineHeight: '1.1', letterSpacing: '-0.015em', fontWeight: '600' }],
+        section: ['1.25rem', { lineHeight: '1.2', letterSpacing: '-0.005em', fontWeight: '600' }],
+        card: ['1.0625rem', { lineHeight: '1.25', fontWeight: '600' }],
+        body: ['1rem', { lineHeight: '1.6' }],
+        meta: ['0.8125rem', { lineHeight: '1.35' }],
+        prayer: ['1.125rem', { lineHeight: '1.75' }],
+      },
       maxWidth: { reading: '65ch' },
       // Escala de radios (docs/DISENO.md): sm = etiquetas e insignias; md y lg = tarjetas, listas, botones y campos (14 px);
       // xl = hojas y piezas grandes; 2xl = buscadores y tarjetas protagonistas.

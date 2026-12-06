@@ -42,20 +42,20 @@ export default function Page() {
     <div className="mx-auto max-w-3xl">
       <ScreenHeader back="/mas/" title="Fuentes y licencias" subtitle="Cada paquete declara su edición, procedencia y licencia. El texto bíblico se distingue siempre de cualquier otro contenido por su categoría de autoridad." />
 
-      <h2 className="mb-3 font-display text-[1.15rem]">Instalados en este dispositivo</h2>
+      <h2 className="mb-3 h-section">Instalados en este dispositivo</h2>
       {packs.data?.length === 0 && <p className="card-soft mb-6 text-muted">No hay contenido instalado.</p>}
       <ul className="mb-10 flex flex-col gap-4">{packs.data?.map((p) => card(p.id, p.title, p.code ?? p.id, p.source, p.authority, p.kind === 'bible' ? (p.entry.description ?? null) : null, p, p.notice))}</ul>
 
       {available.length > 0 && (
         <>
-          <h2 className="mb-3 font-display text-[1.15rem]">Disponibles en los catálogos</h2>
+          <h2 className="mb-3 h-section">Disponibles en los catálogos</h2>
           <ul className="flex flex-col gap-4">{available.map((e) => card(e.id, e.title, e.id, e.source, e.authority, null, e, e.notice))}</ul>
         </>
       )}
 
       {ART_CREDITS.length > 0 && (
         <>
-          <h2 className="mb-3 mt-10 font-display text-[1.15rem]">Arte sacro</h2>
+          <h2 className="mb-3 mt-10 h-section">Arte sacro</h2>
           <section className="card-soft" data-testid="art-credits">
             <p className="mb-3 text-sm text-muted">Obras de dominio público (reproducciones fotográficas fieles de obras bidimensionales, PD-Art) usadas en las pantallas de oración. Todas pueden verse en la <a className="text-accent underline" href="/galeria/">Galería</a>.</p>
             <ul className="divide-y divide-line text-sm">
@@ -71,13 +71,13 @@ export default function Page() {
         </>
       )}
 
-      <h2 className="mb-3 mt-10 font-display text-[1.15rem]">Historia, Padres y santuarios</h2>
+      <h2 className="mb-3 mt-10 h-section">Historia, Padres y santuarios</h2>
       <section className="card-soft space-y-3 text-sm text-muted" data-testid="reference-sources">
         <p><strong className="text-fg">Historia de la Iglesia y Padres y Doctores:</strong> textos propios de Lux (CC BY-SA 4.0), redactados a partir de fuentes verificables que se citan en cada ficha: documentos de vatican.va, la Enciclopedia Católica de 1913 (dominio público, newadvent.org) y Wikipedia como apoyo. Las citas de los Padres se comprobaron en sus obras; las que no se pudieron localizar no se incluyen. Los retratos son de dominio público (Wikimedia Commons), con su autor en cada ficha.</p>
         <p><strong className="text-fg">Santuarios:</strong> datos de <a className="text-accent underline" href="https://www.wikidata.org" target="_blank" rel="noreferrer noopener">Wikidata</a> (CC0) revisados a mano; descripciones propias (CC BY-SA 4.0). Las fotos se cargan desde Wikimedia Commons solo con conexión, con su autor y licencia. El mapa usa teselas de <a className="text-accent underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer noopener">© colaboradores de OpenStreetMap</a> (ODbL). No se publican horarios ni teléfonos: consulta siempre la web o la parroquia de cada santuario. Tu ubicación solo se usa en el dispositivo, al pulsar «Cerca de mí».</p>
       </section>
 
-      <h2 className="mb-3 mt-10 font-display text-[1.15rem]">Leccionario de la Misa</h2>
+      <h2 className="mb-3 mt-10 h-section">Leccionario de la Misa</h2>
       <section className="card-soft" data-testid="lectionary-source">
         <p className="font-display text-[1.1rem]">Referencias de las lecturas: Evangelizo.org</p>
         <p className="mt-1 text-sm text-muted">

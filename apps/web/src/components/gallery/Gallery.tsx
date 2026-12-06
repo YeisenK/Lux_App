@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ArtImage, ScreenHeader, Chip, EmptyState, Rail } from '@/components/ui';
+import { ArtImage, ScreenHeader, Tabs, EmptyState } from '@/components/ui';
 import { Modal } from '@/components/Modal';
 import { GALLERY, GALLERY_CATEGORIES, fullResUrl, type GalleryCategory, type GalleryWork } from '@/lib/art';
 
@@ -27,14 +27,16 @@ export function Gallery() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />
-      <div className="mb-4">
-        <Rail>
-          <Chip active={!cat} onClick={() => setCat(null)}>Todas</Chip>
-          {GALLERY_CATEGORIES.map((c) => (
-            <Chip key={c} active={cat === c} onClick={() => setCat(cat === c ? null : c)}>{c}</Chip>
-          ))}
-        </Rail>
-      </div>
+      <Tabs
+        className="mb-4"
+        variant="underline"
+        semantics="filter"
+        bleed
+        label="Categoría"
+        value={cat ?? 'all'}
+        onChange={(v) => setCat(v === 'all' ? null : (v as GalleryCategory))}
+        options={[{ value: 'all', label: 'Todas' }, ...GALLERY_CATEGORIES.map((c) => ({ value: c, label: c }))]}
+      />
       {list.length === 0 ? (
         <EmptyState title="Sin resultados">Prueba con otro título o autor.</EmptyState>
       ) : (

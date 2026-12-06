@@ -7,7 +7,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { formatLongDate, prayerDayIso, shiftIso } from '@/lib/daily/date';
 import { ensureHoursPack } from '@/lib/hours/pack';
 import { getHoursPrefs, getHoursProgress, setHoursPrefs, type HoursPrefs } from '@/lib/hours/prefs';
-import { Banner, Chip, EmptyState, IconButton, PrayerScreen, Section } from '../ui';
+import { Banner, EmptyState, IconButton, ListGroup, PageHeader, PrayerScreen, Section, Tabs, Toggle } from '../ui';
 import { ChevronLeft, ChevronRight } from '../Icons';
 import { HoursPlayer } from './HoursPlayer';
 
@@ -38,37 +38,34 @@ export function HorasRoute() {
   return (
     <PrayerScreen>
       <div className="mx-auto max-w-2xl">
-        <h1 className="h-page mb-1">Oración de las Horas</h1>
-        <p className="mb-5 text-[14px] text-muted">{HOURS_NOTICE}</p>
+        <PageHeader title="Oración de las Horas" subtitle={HOURS_NOTICE} className="!mb-5" />
         {pack.isLoading || !date ? <p className="text-muted">Preparando el breviario…</p> : !pack.data ? (
           <EmptyState title="El breviario aún no está disponible">El paquete de la Oración de las Horas no se ha instalado todavía en este dispositivo.</EmptyState>
         ) : (
           <>
-            <div className="mb-4 flex items-center justify-between gap-2">
-              <IconButton label="Día anterior" onClick={() => setDate(shiftIso(date, -1))}><ChevronLeft /></IconButton>
-              <div className="text-center">
-                <p className="font-display text-[1.2rem] font-semibold">{formatLongDate(date)}</p>
-                {plan && <p className="text-[13px] text-muted">{plan.title} · semana {['I', 'II', 'III', 'IV'][plan.psalterWeek - 1]} del salterio</p>}
+            <div className="mb-4 flex items-center gap-1">
+              <div className="min-w-0 flex-1">
+                <p className="h-card">{formatLongDate(date)}</p>
+                {plan && <p className="t-meta">{plan.title} · semana {['I', 'II', 'III', 'IV'][plan.psalterWeek - 1]} del salterio</p>}
               </div>
-              <IconButton label="Día siguiente" onClick={() => setDate(shiftIso(date, 1))}><ChevronRight /></IconButton>
+              <IconButton label="Día anterior" onClick={() => setDate(shiftIso(date, -1))}><ChevronLeft /></IconButton>
+              <IconButton label="Día siguiente" onClick={() => setDate(shiftIso(date, 1))} className="-mr-2"><ChevronRight /></IconButton>
             </div>
-            <div className="mb-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Hora">
-              {HOUR_IDS.map((h) => <Chip key={h} active={h === hour} onClick={() => setHour(h)}>{HOUR_LABEL[h]}</Chip>)}
-            </div>
+            <Tabs className="mb-5" variant="underline" semantics="filter" bleed label="Hora" value={hour} onChange={setHour} options={HOUR_IDS.map((h) => ({ value: h, label: HOUR_LABEL[h] }))} />
             {plan && !plan.available && <Banner tone="warn">{plan.unavailableReason}</Banner>}
-            {plan?.eve && <p className="mb-3 text-center text-[13px] text-accent">I Vísperas de {plan.title}</p>}
-            {plan?.notes.map((n) => <p key={n} className="mb-2 text-[12px] text-muted">{n}</p>)}
+            {plan?.eve && <p className="mb-3 text-[13px] text-accent">I Vísperas de {plan.title}</p>}
+            {plan?.notes.map((n) => <p key={n} className="t-meta mb-2">{n}</p>)}
             <div className="mt-4 flex flex-col gap-3">
               <button type="button" disabled={!plan?.available} onClick={() => setPlaying(true)} className="btn btn-primary !min-h-[56px] !rounded-lg text-base">
                 {resume?.key === `${date}|${hour}` && resume.step > 0 ? 'Continuar' : 'Rezar'} {HOUR_LABEL[hour]}
               </button>
             </div>
-            <Section title="Ajustes">
-              <div className="flex flex-wrap gap-2">
-                {([['es', 'Español'], ['la', 'Latín (Vulgata)'], ['both', 'Ambos']] as const).map(([v, l]) => <Chip key={v} active={prefs?.lang === v} onClick={() => update({ lang: v })}>{l}</Chip>)}
-                <Chip active={!!prefs?.invitatory} onClick={() => update({ invitatory: !prefs?.invitatory })}>Invitatorio</Chip>
-                <Chip active={!!prefs?.complementary} onClick={() => update({ complementary: !prefs?.complementary })}>Salmodia complementaria</Chip>
-              </div>
+            <Section title="Ajustes" className="mt-8">
+              <Tabs className="mb-3" variant="segmented" semantics="filter" fill label="Idioma" value={prefs?.lang ?? 'es'} onChange={(v) => update({ lang: v })} options={[{ value: 'es', label: 'Español' }, { value: 'la', label: 'Latín' }, { value: 'both', label: 'Ambos' }]} />
+              <ListGroup>
+                <Toggle checked={!!prefs?.invitatory} onChange={(v) => update({ invitatory: v })} label="Invitatorio" />
+                <Toggle checked={!!prefs?.complementary} onChange={(v) => update({ complementary: v })} label="Salmodia complementaria" />
+              </ListGroup>
             </Section>
           </>
         )}

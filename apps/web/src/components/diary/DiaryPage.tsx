@@ -7,7 +7,7 @@ import { todayIso, formatLongDate } from '@/lib/daily/date';
 import type { DiaryEntryRow } from '@/lib/db';
 import { DIARY_KIND_LABEL, DIARY_KINDS, INTENTION_STATUS_LABEL, filterEntries, groupByDay, monthOf, parseRef, refLabel, type DiaryKind } from '@/lib/diary/model';
 import { deleteEntry, updateEntry, useDiaryAll, useDiaryMonth } from '@/lib/diary/store';
-import { Banner, Chip, EmptyState, Loading, Rail, ScreenHeader, Section } from '../ui';
+import { Banner, Chip, EmptyState, Loading, ScreenHeader, Section, Tabs } from '../ui';
 import { PlusIcon, TrashIcon } from '../icons/Sacred';
 import { Modal } from '../Modal';
 import { DiaryCalendar } from './DiaryCalendar';
@@ -153,16 +153,15 @@ export function DiaryPage() {
         />
       </div>
 
-      <Rail>
-        <Chip active={kind === 'all'} onClick={() => setKind('all')}>
-          Todas
-        </Chip>
-        {DIARY_KINDS.map((k) => (
-          <Chip key={k} active={kind === k} onClick={() => setKind(k)}>
-            {DIARY_KIND_LABEL[k]}
-          </Chip>
-        ))}
-      </Rail>
+      <Tabs
+        variant="underline"
+        semantics="filter"
+        bleed
+        label="Tipo de entrada"
+        value={kind}
+        onChange={setKind}
+        options={[{ value: 'all', label: 'Todas' }, ...DIARY_KINDS.map((k) => ({ value: k, label: DIARY_KIND_LABEL[k] }))]}
+      />
 
       <div className="mt-6 space-y-6">
         {!searching && day && (

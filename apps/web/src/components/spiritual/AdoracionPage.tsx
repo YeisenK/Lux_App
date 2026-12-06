@@ -52,7 +52,7 @@ export function AdoracionPage() {
         footerExtra={(s) => (s.kind === 'prayer' ? <PrayerAudioButton clipKey={`prayer:${s.prayer}`} /> : s.kind === 'reflection' ? <PrayerAudioButton clipKey={practiceClipKey(p.id, s.id)} /> : null)}
         closing={
           <>
-            <h1 className="font-display text-[2rem] leading-tight">Hora terminada</h1>
+            <h1 className="h-page">Hora terminada</h1>
             <p className="mt-3 text-[15px] opacity-80">Gracias, Señor, por estar aquí. Lleva contigo lo que has recibido.</p>
             <button type="button" onClick={() => router.replace('/adoracion/')} className="mt-8 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#0b0b12]">Volver</button>
           </>

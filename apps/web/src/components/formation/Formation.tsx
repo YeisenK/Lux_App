@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { tryParseReference, type CccNode, type ChurchDoc, type FormationPack, type Itinerary, type Lesson, type Reading } from '@bc/shared';
-import { Banner, Chip, ListGroup, ListRow, Loading, ScreenHeader, Section, ProgressBar } from '../ui';
+import { Banner, Chip, Tabs, ListGroup, ListRow, Loading, ScreenHeader, Section, ProgressBar } from '../ui';
 import { refHref } from '../../lib/links';
 import {
   DOC_CATEGORY_LABEL, compendioFor, compendioRange, findCcc, flatten, getCccNote, loadFormationEnsured, parseCccQuery, readLessons,
@@ -118,7 +118,7 @@ function CccDetail({ pack, n }: { pack: FormationPack; n: number }) {
     <div className="mb-6 rounded-lg border border-line bg-surface p-4">
       <p className="eyebrow">Catecismo · párrafo {n}</p>
       <p className="mt-1 text-[13px] text-muted">{hit.path.map((p) => `${p.label}: ${p.title}`).join(' › ')}</p>
-      <h2 className="mt-2 font-display text-[1.25rem]">{hit.node.title} <span className="text-muted">({hit.node.from}-{hit.node.to})</span></h2>
+      <h2 className="mt-2 h-section">{hit.node.title} <span className="text-muted">({hit.node.from}-{hit.node.to})</span></h2>
       <p className="mt-2 text-[15px] leading-relaxed">{hit.node.summary}</p>
       <p className="mt-1 text-[12px] text-muted">Resumen propio de Lux, no es texto del Catecismo.</p>
       {hit.node.bible?.length ? <p className="mt-2 text-[14px]">Pasajes principales: <BibleLinks refs={hit.node.bible} /></p> : null}
@@ -210,7 +210,7 @@ export function DocumentosView() {
               {a && (
                 <div className="mb-6 rounded-lg border border-line bg-surface p-4">
                   <p className="eyebrow">Área de estudio</p>
-                  <h2 className="mt-1 font-display text-[1.25rem]">{a.title}</h2>
+                  <h2 className="mt-1 h-section">{a.title}</h2>
                   <p className="mt-2 text-[15px] leading-relaxed">{a.intro}</p>
                   <p className="mt-2 text-[14px] text-muted">Catecismo: {a.ccc.map(([x, y], i) => <Fragment key={x}>{i > 0 && ', '}<Link className="text-accent hover:underline" href={`/catecismo/?n=${x}`}>{x === y ? x : `${x}-${y}`}</Link></Fragment>)}</p>
                   {a.works.length > 0 && <p className="mt-1 text-[14px] text-muted">En la biblioteca: {a.works.map((w, i) => <Fragment key={w}>{i > 0 && ', '}<Link className="text-accent hover:underline" href={`/documento/?id=${w}`}>{w.replace('doc.', '')}</Link></Fragment>)}</p>}
@@ -218,10 +218,7 @@ export function DocumentosView() {
                 </div>
               )}
               <input aria-label="Buscar documentos" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Título, autor o tema" className="mb-3 w-full rounded-xl border border-line bg-sunken px-4 py-3 text-[16px]" />
-              <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
-                <Chip active={cat === 'all'} onClick={() => setCat('all')}>Todos</Chip>
-                {cats.map((c) => <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{DOC_CATEGORY_LABEL[c]}</Chip>)}
-              </div>
+              <Tabs className="mb-4" variant="underline" semantics="filter" bleed label="Categoría" value={cat} onChange={setCat} options={[{ value: 'all', label: 'Todos' }, ...cats.map((c) => ({ value: c, label: DOC_CATEGORY_LABEL[c] }))]} />
               <ListGroup>
                 {docs.map((d) => <ListRow key={d.id} title={d.titleLa} detail={`${d.titleEs} · ${d.author} · ${fmtDate(d.date)}`} href={`/documento-iglesia/?id=${d.id}`} />)}
               </ListGroup>
@@ -292,7 +289,7 @@ function ReadingLink({ r, pack }: { r: Reading; pack: FormationPack }) {
 function LessonView({ it, l, pack, read, onToggle }: { it: Itinerary; l: Lesson; pack: FormationPack; read: boolean; onToggle: () => void }) {
   return (
     <article className="mb-8">
-      <h2 className="font-display text-[1.25rem]">{l.title}</h2>
+      <h2 className="h-section">{l.title}</h2>
       {l.body.map((t, i) => <p key={i} className="mt-3 text-[16px] leading-relaxed">{t}</p>)}
       {l.bible.length > 0 && <p className="mt-3 text-[14px] text-muted">Escritura: <BibleLinks refs={l.bible} /></p>}
       <p className="mt-1 text-[12px] text-muted">Los números CEC remiten al Catecismo; el texto es redacción propia de Lux.</p>

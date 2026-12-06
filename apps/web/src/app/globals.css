@@ -109,13 +109,24 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
   .input { @apply min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 text-base text-fg placeholder:text-muted; }
   .card { @apply rounded-lg border border-line bg-surface p-4 shadow-card; }
   .card-soft { @apply rounded-lg border border-line bg-surface p-4 shadow-card; }
-  /* Jerarquía tipográfica (docs/DISENO.md): título de pantalla > sección (serif) > título de tarjeta > cuerpo > meta. */
-  .h-page { @apply font-display text-[1.9rem] leading-[1.15]; }
-  .h-section { @apply font-serif text-[1.25rem] font-semibold leading-tight; }
-  .h-card { @apply font-serif text-[1.02rem] font-semibold leading-tight; }
-  .t-body { @apply text-[16px] leading-relaxed; }
-  .t-meta { @apply text-[13px] leading-snug text-muted; }
+  /*
+   * Escala tipográfica cerrada (docs/DISENO.md, «Escala tipográfica»). Los tamaños viven en tailwind.config.ts
+   * (`text-page`, `text-section`, `text-card`, `text-body`, `text-meta`, `text-prayer`); aquí se emparejan con la familia:
+   *   .h-page    título de pantalla, serif 32 px (solo en PageHeader; todas las pantallas, la misma familia)
+   *   .h-section título de sección, serif 20 px
+   *   .h-card    título de tarjeta, serif 17 px
+   *   .t-body    cuerpo, sans 16 px
+   *   .t-meta    meta (fechas, apoyo), sans 13 px en gris
+   *   .prayer-text (.t-prayer) texto de oración, serif 18 px con interlineado 1,75
+   *   .num       cifras tabulares (contadores, rachas, horas)
+   */
+  .h-page { @apply font-serif text-page; }
+  .h-section { @apply font-serif text-section; }
+  .h-card { @apply font-serif text-card; }
+  .t-body { @apply text-body; }
+  .t-meta { @apply text-meta text-muted; }
   .eyebrow { @apply text-[12px] font-medium text-muted; }
+  .num { font-variant-numeric: tabular-nums; }
   .tap { @apply transition-[transform,background-color,opacity,color,border-color] duration-press ease-out; }
   .tap:active { transform: scale(0.97); opacity: 0.82; }
   .press { @apply tap; }
@@ -153,8 +164,10 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
 .label-lit { @apply text-[12px] font-semibold uppercase tracking-[0.04em]; color: rgb(var(--lit-text)); }
 .font-display { font-weight: 700; letter-spacing: -0.02em; }
 
-.prayer-text { font-family: var(--font-serif), Georgia, serif; font-size: calc(1.15rem * var(--prayer-scale, 1)); line-height: 1.7; }
-.prayer-text p + p { margin-top: .9em; }
+.prayer-text, .t-prayer { font-family: var(--font-serif), Georgia, serif; font-size: calc(1.125rem * var(--prayer-scale, 1)); line-height: 1.75; letter-spacing: 0.002em; text-wrap: pretty; font-kerning: normal; }
+.prayer-text p + p { margin-top: 1em; }
+/* Cifras tabulares donde se cuenta: barras y anillos de progreso, temporizadores, fechas en lista. */
+[role='progressbar'], [role='timer'], time { font-variant-numeric: tabular-nums; }
 .reading { font-family: var(--font-serif), Georgia, serif; font-size: calc(1.125rem * var(--font-scale, 1)); line-height: var(--line-height, 1.7); }
 .verse-num { font-family: var(--font-sans), system-ui; font-size: .62em; vertical-align: super; color: rgb(var(--accent)); margin-right: .25em; font-weight: 600; }
 .verse-hl { background: rgb(var(--mark) / .55); border-radius: 4px; }
@@ -212,7 +225,7 @@ html.simple .text-\[10px\], html.simple .text-\[11px\], html.simple .text-\[12px
 html.simple .btn, html.simple .input, html.simple .btn-primary { min-height: 56px; font-size: 1.05rem; border-width: 2px; }
 html.simple .card-soft, html.simple .card { border-width: 2px; }
 html.simple :focus-visible { outline: 4px solid rgb(var(--accent)); outline-offset: 3px; }
-html.simple .h-page { font-size: 2.1rem; }
+html.simple .h-page { font-size: 2.2rem; }
 .simple-big { @apply tap flex min-h-[88px] w-full items-center gap-4 rounded-3xl border-2 border-fg bg-surface px-5 py-4 text-left text-[1.35rem] font-bold leading-snug text-fg hover:bg-sunken; }
 .simple-big-primary { @apply border-transparent bg-ink text-ink-fg hover:bg-ink hover:opacity-90; }
 html.simple a[aria-label='Volver'] { min-height: 56px; }

@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { DailySettings } from '@/components/DailySettings';
 import { PrayerSettings } from '@/components/prayer/PrayerSettings';
-import { Banner, ScreenHeader, Toggle } from '@/components/ui';
+import { Banner, ScreenHeader, Tabs, Toggle } from '@/components/ui';
 import { Modal } from '@/components/Modal';
 import { SimpleModeSwitch } from '@/components/simple/SimpleModeSwitch';
 import { StorageUsage } from '@/components/StorageUsage';
@@ -21,14 +21,8 @@ import { downloadText } from '@/lib/share';
 function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   return (
     <div className="mb-4">
-      <p className="mb-1 text-sm font-medium">{label}</p>
-      <div role="group" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-lg bg-sunken p-1">
-        {options.map((o) => (
-          <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)} className={`min-h-[40px] rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${value === o.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
-            {o.label}
-          </button>
-        ))}
-      </div>
+      <p className="mb-1.5 text-sm font-medium">{label}</p>
+      <Tabs variant="segmented" semantics="filter" fill label={label} value={value} onChange={onChange} options={options.map((o) => ({ value: o.id, label: o.label }))} />
     </div>
   );
 }
@@ -122,13 +116,13 @@ export default function Page() {
       <ScreenHeader back="/mas/" title="Ajustes" subtitle="Apariencia, lectura, oración y tus datos. Todo se guarda en este dispositivo." />
 
       <section className="card-soft mb-5" aria-labelledby="sm">
-        <h2 id="sm" className="mb-2 font-display text-[1.15rem]">Modo sencillo</h2>
+        <h2 id="sm" className="mb-2 h-section">Modo sencillo</h2>
         <p className="mb-3 text-sm text-muted">Letra más grande, botones enormes y solo lo esencial: el versículo y Evangelio de hoy, el Rosario, las oraciones básicas y la Biblia. Pensado para quien prefiere menos opciones. Puedes volver al modo normal en cualquier momento desde aquí.</p>
         <SimpleModeSwitch />
       </section>
 
       <section className="card-soft mb-5" aria-labelledby="ap">
-        <h2 id="ap" className="mb-3 font-display text-[1.15rem]">Apariencia y lectura</h2>
+        <h2 id="ap" className="mb-3 h-section">Apariencia y lectura</h2>
         <Seg<UserSettings['theme']> label="Tema" value={s.theme} onChange={(theme) => update({ theme })} options={[{ id: 'black', label: 'Negro' }, { id: 'dark', label: 'Azul noche' }, { id: 'graphite', label: 'Grafito' }, { id: 'light', label: 'Claro' }, { id: 'sepia', label: 'Sepia' }, { id: 'system', label: 'Sistema' }]} />
         <p className="-mt-2 mb-4 text-[13px] text-muted">Negro es el predeterminado: sobrio, con acento plata e ideal para pantallas OLED. Azul noche es el oscuro anterior, con acento dorado, y Grafito lleva acento bronce. Sepia está pensado para leer la Biblia con luz cálida. Con Claro o Sepia, la oración se muestra siempre en oscuro. Sistema usa Negro o Claro según el teléfono.</p>
         <label className="mb-4 block text-sm font-medium">
@@ -151,7 +145,7 @@ export default function Page() {
       <WidgetStyleSettings />
 
       <section className="card-soft mb-5" aria-labelledby="vs">
-        <h2 id="vs" className="mb-3 font-display text-[1.15rem]">Versiones</h2>
+        <h2 id="vs" className="mb-3 h-section">Versiones</h2>
         <div className="-mx-4 mb-3 border-b border-line pb-1">
           <Toggle checked={s.showOtherLanguageBibles} onChange={(showOtherLanguageBibles) => update({ showOtherLanguageBibles })} label="Mostrar Biblias en otros idiomas" detail="Por defecto solo se ven las Biblias en español y la Vulgata latina. Las demás siguen instaladas." />
         </div>
@@ -185,7 +179,7 @@ export default function Page() {
       <DailySettings />
 
       <section className="card-soft mb-5" aria-labelledby="bk">
-        <h2 id="bk" className="mb-1 font-display text-[1.15rem]">Copia de seguridad</h2>
+        <h2 id="bk" className="mb-1 h-section">Copia de seguridad</h2>
         <p className="mb-3 text-sm text-muted">Marcadores, historial, posición de lectura, ajustes y favoritos e historial del versículo del día (no incluye el contenido descargado). El diario solo se incluye si lo marcas, cifrado.</p>
         <div className="flex flex-wrap gap-2">
           <button className="btn" onClick={() => void doExport()}>Exportar copia (JSON)</button>
@@ -205,7 +199,7 @@ export default function Page() {
       </section>
 
       <section className="card-soft mb-5" aria-labelledby="st">
-        <h2 id="st" className="mb-1 font-display text-[1.15rem]">Almacenamiento y datos</h2>
+        <h2 id="st" className="mb-1 h-section">Almacenamiento y datos</h2>
         <div className="mb-3"><StorageUsage refreshKey={usageKey} /></div>
         <button className="btn !text-danger" onClick={() => { setWipePacks(false); setWipe(true); }}>Borrar todos los datos…</button>
       </section>

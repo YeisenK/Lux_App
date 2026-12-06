@@ -45,7 +45,7 @@ function Steps({ steps, cat, variants, group }: { steps: PrayerStep[]; cat: Pray
           const title = s.title ?? p?.title ?? s.prayer;
           return (
             <div key={i}>
-              <h3 className="mb-2 flex flex-wrap items-baseline gap-2 font-display text-[1.25rem] font-semibold">
+              <h3 className="mb-2 flex flex-wrap items-baseline gap-2 h-section">
                 {title}
                 {s.times && s.times > 1 && <span className="rounded-md border border-line px-1.5 py-px font-sans text-[12px] font-medium text-muted">{s.times} veces</span>}
               </h3>
@@ -55,7 +55,7 @@ function Steps({ steps, cat, variants, group }: { steps: PrayerStep[]; cat: Pray
         }
         return (
           <div key={i}>
-            {s.title && <h3 className="mb-2 font-display text-[1.25rem] font-semibold">{s.title}</h3>}
+            {s.title && <h3 className="mb-2 h-section">{s.title}</h3>}
             <PrayerText text={s.text} group={group} />
           </div>
         );

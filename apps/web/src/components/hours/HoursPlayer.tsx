@@ -109,7 +109,7 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
   if (done || !part) {
     return (
       <div className="theme-prayer fixed inset-0 z-50 flex flex-col items-center justify-center bg-bg px-6 text-center" style={SAFE} role="region" aria-label="Hora terminada">
-        <h1 className="font-display text-[2rem]">{plan.hourLabel} terminada</h1>
+        <h1 className="h-page">{plan.hourLabel} terminada</h1>
         <p className="mt-2 text-muted">{plan.title}</p>
         <button type="button" onClick={onExit} className="btn btn-primary mt-8 !min-h-[56px] !rounded-lg px-10">Volver</button>
       </div>
@@ -138,7 +138,7 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
       <footer className="shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
         <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
           <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="btn !min-h-[56px] !rounded-lg !px-5" aria-label="Parte anterior"><ChevronLeft /> <span className="hidden min-[400px]:inline">Anterior</span></button>
-          <span className="flex-1 text-center text-[12px] text-muted">{i + 1} de {parts.length}</span>
+          <span className="num flex-1 text-center text-[12px] text-muted">{i + 1} de {parts.length}</span>
           <button type="button" onClick={() => go(i + 1)} className="btn btn-primary !min-h-[56px] !rounded-lg !px-7" aria-label={i === last ? 'Terminar' : 'Siguiente parte'}>{i === last ? 'Terminar' : 'Siguiente'} {i !== last && <ChevronRight />}</button>
         </div>
       </footer>

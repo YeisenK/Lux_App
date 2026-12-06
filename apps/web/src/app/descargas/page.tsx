@@ -226,7 +226,7 @@ export default function Page() {
 
       {others.length > 0 && (
         <details className="mb-8">
-          <summary className="cursor-pointer py-2 font-display text-[1.25rem]">Otros idiomas ({others.length})</summary>
+          <summary className="cursor-pointer py-2 h-section">Otros idiomas ({others.length})</summary>
           <p className="mb-3 text-sm text-muted">Biblias y obras que no están en español. Puedes instalarlas; no aparecerán en el lector salvo que actives «Mostrar Biblias en otros idiomas» en Ajustes.</p>
           <ul className="divide-y divide-line">{others.map((it) => renderItem(it))}</ul>
         </details>
@@ -246,7 +246,7 @@ export default function Page() {
       )}
 
       <section className="card-soft mb-6" aria-labelledby="file-h">
-        <h2 id="file-h" className="mb-1 font-display text-[1.15rem]">Importar paquete desde archivo</h2>
+        <h2 id="file-h" className="mb-1 h-section">Importar paquete desde archivo</h2>
         <p className="mb-3 text-sm text-muted">Para usar sin red: elige un archivo .json.gz o .json de un paquete (Biblia, documento o ciclo del versículo del día).</p>
         <input
           ref={fileRef}
@@ -273,7 +273,7 @@ export default function Page() {
       </section>
 
       <section className="card-soft" aria-labelledby="repo-h">
-        <h2 id="repo-h" className="mb-1 font-display text-[1.15rem]">Repositorios</h2>
+        <h2 id="repo-h" className="mb-1 h-section">Repositorios</h2>
         <p className="mb-3 text-sm text-muted">Un repositorio es un catálogo (catalog.json) publicado en una URL. Puedes añadir otros además del oficial.</p>
         <ul className="mb-3 flex flex-col gap-2">
           {repos.data?.map((r) => (

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { NOVENA_GROUP_LABEL, type Novena, type NovenaGroup } from '@bc/shared';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { currentDay, doneCount, feastHint, startingSoon } from '@/lib/prayers/novenas';
-import { ArtCard, Chip, EmptyState, ScreenHeader, Section } from '../ui';
+import { ArtCard, Tabs, EmptyState, ScreenHeader, Section } from '../ui';
 import Link from 'next/link';
 import { useFavorites } from '@/lib/prayers/favorites';
 import { useNovenasInProgress, useNovenasScheduled, useToday } from './RoutineData';
@@ -77,11 +77,17 @@ export function NovenasPage() {
             </Section>
           )}
 
-          <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:px-0" role="group" aria-label="Filtrar por grupo">
-            <Chip active={!group && !onlyFav} onClick={() => { setGroup(null); setOnlyFav(false); }}>Todas</Chip>
-            <Chip active={onlyFav} onClick={() => setOnlyFav(!onlyFav)}>Favoritas{favIds.size ? ` (${favIds.size})` : ''}</Chip>
-            <Link href="/oraciones/santos/" className="tap inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-line px-4 text-[14px] font-medium hover:bg-sunken">Por santo</Link>
-            {present.map((g) => <Chip key={g} active={group === g} onClick={() => setGroup(g)}>{NOVENA_GROUP_LABEL[g]}</Chip>)}
+          <div className="mb-6 flex items-center gap-1">
+            <Tabs
+              className="min-w-0 flex-1"
+              variant="underline"
+              semantics="filter"
+              label="Filtrar por grupo"
+              value={onlyFav ? 'fav' : group ?? 'all'}
+              onChange={(v) => { setOnlyFav(v === 'fav'); setGroup(v === 'all' || v === 'fav' ? null : (v as NonNullable<typeof group>)); }}
+              options={[{ value: 'all', label: 'Todas' }, { value: 'fav', label: <>Favoritas{favIds.size ? <span className="num font-normal opacity-70"> ({favIds.size})</span> : null}</> }, ...present.map((g) => ({ value: g as string, label: NOVENA_GROUP_LABEL[g] }))]}
+            />
+            <Link href="/oraciones/santos/" className="tap inline-flex min-h-[44px] shrink-0 items-center rounded-lg px-3 text-[14px] font-medium text-lit-text hover:bg-sunken">Por santo</Link>
           </div>
 
           {visible.map((g) => (

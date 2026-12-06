@@ -10,7 +10,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { GALLERY, bookArtKeys } from '@/lib/art';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
 import { SearchIcon } from '@/components/Icons';
-import { ArtCard, ArtImage, Chip, Cover, ListGroup, ListRow, Rail, Section, Skeleton, SkeletonHero, SkeletonList, SkeletonRail } from '@/components/ui';
+import { ArtCard, ArtImage, PageHeader, Tabs, Cover, ListGroup, ListRow, Rail, Section, Skeleton, SkeletonHero, SkeletonList, SkeletonRail } from '@/components/ui';
 import { useInstalledPacks } from '@/hooks/useBible';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useToday } from '@/hooks/useToday';
@@ -278,14 +278,9 @@ export function Discover() {
   const body = (children: ReactNode) => <div className="stagger">{children}</div>;
   return (
     <div className="mx-auto max-w-2xl">
-      <header className="mb-4 animate-enter">
-        <p className="eyebrow mb-1">{today ? formatDayMonth(today) : ' '}</p>
-        <h1 className="h-page">Descubrir</h1>
-      </header>
+      <PageHeader eyebrow={today ? formatDayMonth(today) : ' '} title="Descubrir" className="animate-enter !mb-4" />
       <SearchBox />
-      <div role="group" aria-label="Categorías" className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
-        {CATS.map((c) => <Chip key={c.id} variant="pill" active={cat === c.id} onClick={() => setCat(c.id)}>{c.label}</Chip>)}
-      </div>
+      <Tabs className="mb-6" variant="underline" semantics="filter" bleed label="Categorías" value={cat} onChange={setCat} options={CATS.map((c) => ({ value: c.id, label: c.label }))} />
       {!today ? (
         <>
           <CardSkeleton />

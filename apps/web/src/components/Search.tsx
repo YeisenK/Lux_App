@@ -14,7 +14,7 @@ import { Modal } from './Modal';
 import { SearchIcon } from './Icons';
 import { PrayerResults } from './prayer/PrayerSearch';
 import { PassageList, QuoteButtons } from './search/SearchBible';
-import { Banner, EmptyState, Loading, ScreenHeader } from './ui';
+import { Banner, EmptyState, Loading, ScreenHeader, Tabs } from './ui';
 
 const MODES: { id: SearchMode; label: string }[] = [
   { id: 'words', label: 'Todas' },
@@ -87,13 +87,16 @@ export function Search() {
 
   const filterControls = (modeCls: string) => (
     <>
-      <div role="group" aria-label="Modo de búsqueda" className={`${modeCls} rounded-md bg-sunken p-1`}>
-        {MODES.map((m) => (
-          <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => push({ m: m.id === 'words' ? null : m.id })} className={`min-h-[38px] rounded-lg px-3 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
-            {m.label}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        className={modeCls}
+        variant="segmented"
+        semantics="filter"
+        fill
+        label="Modo de búsqueda"
+        value={mode}
+        onChange={(id) => push({ m: id === 'words' ? null : id })}
+        options={MODES.map((m) => ({ value: m.id, label: m.label }))}
+      />
       {scope === 'bible' && (
         <>
           <div className="flex flex-wrap items-center gap-2">
@@ -144,13 +147,16 @@ export function Search() {
   const scopeParam = (id: string) => (id === 'docs' ? 'docs' : id === 'prayers' ? 'oraciones' : id === 'bible' ? 'biblia' : null);
   const clearBible = { t: null, g: null, b: null, o: null, sv: null, v: null, d: null };
   const scopeToggle = (
-    <div role="group" aria-label="Mostrar resultados de" className="flex w-full rounded-md bg-sunken p-1 md:w-fit">
-      {SCOPES.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={scope === id} onClick={() => { if (scope === 'prayers' && text.trim() !== q) push({ s: scopeParam(id), q: text.trim() || null }); else push(id === 'all' ? { s: null, ...clearBible } : { s: scopeParam(id) }); }} className={`min-h-[38px] flex-1 rounded-lg px-4 text-[13px] font-medium transition-colors md:flex-none ${scope === id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
-          {label}
-        </button>
-      ))}
-    </div>
+    <Tabs
+      variant="underline"
+      semantics="filter"
+      fill
+      bleed
+      label="Mostrar resultados de"
+      value={scope}
+      onChange={(id) => { if (scope === 'prayers' && text.trim() !== q) push({ s: scopeParam(id), q: text.trim() || null }); else push(id === 'all' ? { s: null, ...clearBible } : { s: scopeParam(id) }); }}
+      options={SCOPES.map(([id, label]) => ({ value: id, label }))}
+    />
   );
 
   const bd = bibleQ.data;
@@ -254,10 +260,10 @@ export function Search() {
           </button>
         </div>
       )}
-      <div className={`mb-4 hidden gap-3 sm:grid-cols-2 ${scope === 'bible' || scope === 'docs' ? 'md:grid' : ''}`}>{filterControls('flex w-fit')}</div>
+      <div className={`mb-4 hidden gap-3 sm:grid-cols-2 ${scope === 'bible' || scope === 'docs' ? 'md:grid' : ''}`}>{filterControls('w-fit')}</div>
       <Modal open={filtersOpen} onClose={() => setFiltersOpen(false)} title="Filtros de búsqueda">
         <div className="flex flex-col gap-3">
-          {filterControls('grid w-full grid-cols-2')}
+          {filterControls('w-full')}
           <button type="button" className="btn btn-primary" onClick={() => setFiltersOpen(false)}>
             Ver resultados
           </button>
@@ -288,7 +294,7 @@ export function Search() {
           )}
           {[...new Set(bd.hits.map((h) => h.book))].map((b) => (
             <div key={b} className="mb-5">
-              <h2 className="mb-2 font-display text-[1.15rem]">
+              <h2 className="mb-2 h-section">
                 {bookName(b)} <span className="text-sm font-normal text-muted">({bd.byBook.find((x) => x.book === b)?.count})</span>
               </h2>
               {bibleHits(bd.hits.filter((h) => h.book === b))}
