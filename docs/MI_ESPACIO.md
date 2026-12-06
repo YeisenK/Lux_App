@@ -21,3 +21,11 @@ La pestaña «Mi espacio» (`/mas/`) es un resumen vivo de lo que el usuario tie
 - «Espacio usado» suma paquetes instalados, fondos y libros propios; no incluye clips de audio ni la caché del navegador.
 - Los fondos se leen todos para sumar su tamaño; con muchos puede tardar un instante.
 - Sin cambios de esquema de IndexedDB (sigue en v4).
+
+## Diseño y movimiento (pulido)
+
+- Cabecera con degradado derivado del color litúrgico (`--lit`, publicado por `LitColor`), textura de puntos y estrella que deriva despacio.
+- Cifras con cuenta ascendente corta (`lib/espacio/useCountUp.ts`; con `prefers-reduced-motion` salen ya en su valor final).
+- Tarjeta «Esta semana»: los últimos 7 días con algo rezado según `routineLog` (`weekProgress` en `lib/espacio/summary.ts`). Solo aparece si hay al menos un día rezado.
+- «Primeros pasos» muestra «x de 7 completados» con barra de progreso.
+- Secciones con aparición escalonada; accesos directos y miniaturas con efecto de pulsación. Todo el CSS propio está en `components/espacio/espacio.css` (clases `esp-*`, solo `transform` y `opacity`), también usado por `VerseCard` y `SmallCards`.

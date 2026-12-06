@@ -1,0 +1,23 @@
+/* Movimiento propio de «Mi espacio» y las tarjetas de Inicio. Solo transform y opacity. */
+@keyframes esp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes esp-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes esp-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes esp-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-8px, 6px, 0) scale(1.06); } }
+
+.esp-rise { animation: esp-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.esp-pop { animation: esp-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i, 0) * 60ms + 200ms); }
+.esp-grow { transform-origin: left center; animation: esp-grow 800ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 250ms; }
+.esp-drift { animation: esp-drift 9s ease-in-out infinite alternate; }
+
+/* Pulsación: ligero hundimiento, como los controles nativos. */
+.esp-press { transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms, opacity 160ms; }
+.esp-press:active { transform: scale(0.95); }
+
+/* Fondo litúrgico: --lit lo publica <LitColor/> en <html data-lit>. */
+.esp-hero { background-image: radial-gradient(120% 90% at 100% 0%, rgb(var(--lit) / 0.34), transparent 60%), linear-gradient(160deg, rgb(var(--lit) / 0.16), transparent 70%); }
+.esp-grain { background-image: radial-gradient(rgb(var(--lit-text) / 0.08) 1px, transparent 1px); background-size: 14px 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .esp-rise, .esp-pop, .esp-grow, .esp-drift { animation: none !important; }
+  .esp-press:active { transform: none; }
+}

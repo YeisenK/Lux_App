@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildStats, diaryPreview, distinctChapters, distinctDays, downloadsLines, headline, latestDiaryEntry, plural, routineDetail, summarizeDownloads, usedSpace } from './summary';
+import { buildStats, diaryPreview, distinctChapters, distinctDays, downloadsLines, headline, latestDiaryEntry, plural, routineDetail, summarizeDownloads, usedSpace, weekProgress } from './summary';
 
 const zero = { streak: 0, prayerDays: 0, chaptersRead: 0, favorites: 0, bookmarks: 0, highlights: 0, diaryEntries: 0, rosaries: 0, novenasDone: 0, books: 0 };
 
@@ -40,4 +40,15 @@ describe('Mi espacio: resúmenes', () => {
     expect(routineDetail({ items: ['a', 'b'], reminder: { enabled: true, time: '07:30', days: [] } })).toBe('2 elementos · aviso 07:30');
     expect(plural(2, 'x', 'xs')).toBe('2 xs');
   });
+});
+
+describe('weekProgress', () => {
+  it('marca los días rezados de los últimos 7 y hoy al final', () => {
+    const w = weekProgress(['2026-12-06', '2026-12-04', '2026-11-01'], '2026-12-06');
+    expect(w.days).toHaveLength(7);
+    expect(w.days[0]!.iso).toBe('2026-11-30');
+    expect(w.days[6]).toMatchObject({ iso: '2026-12-06', label: 'D', done: true, today: true });
+    expect(w.count).toBe(2);
+  });
+  it('sin registros no cuenta nada', () => expect(weekProgress([], '2026-12-06').count).toBe(0));
 });

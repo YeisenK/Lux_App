@@ -109,3 +109,26 @@ export function routineDetail(r: Pick<RoutineRow, 'items' | 'reminder'>): string
   if (r.reminder?.enabled) parts.push(`aviso ${r.reminder.time}`);
   return parts.join(' · ');
 }
+
+export interface WeekDay {
+  iso: string;
+  /** Inicial del día en español (L M X J V S D). */
+  label: string;
+  done: boolean;
+  today: boolean;
+}
+
+const WEEK_LETTERS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+
+/** Los últimos 7 días (el último es hoy) y cuáles tienen algo rezado según las fechas del registro. */
+export function weekProgress(dates: readonly string[], today: string): { days: WeekDay[]; count: number } {
+  const set = new Set(dates);
+  const [y, m, d] = today.split('-').map(Number) as [number, number, number];
+  const days: WeekDay[] = [];
+  for (let back = 6; back >= 0; back--) {
+    const dt = new Date(Date.UTC(y, m - 1, d - back));
+    const iso = dt.toISOString().slice(0, 10);
+    days.push({ iso, label: WEEK_LETTERS[dt.getUTCDay()]!, done: set.has(iso), today: back === 0 });
+  }
+  return { days, count: days.filter((x) => x.done).length };
+}
