@@ -7,7 +7,7 @@ import { todayIso, formatLongDate } from '@/lib/daily/date';
 import type { DiaryEntryRow } from '@/lib/db';
 import { DIARY_KIND_LABEL, DIARY_KINDS, INTENTION_STATUS_LABEL, filterEntries, groupByDay, monthOf, parseRef, refLabel, type DiaryKind } from '@/lib/diary/model';
 import { deleteEntry, updateEntry, useDiaryAll, useDiaryMonth } from '@/lib/diary/store';
-import { Banner, Chip, EmptyState, Rail, ScreenHeader, Section } from '../ui';
+import { Banner, Chip, EmptyState, Loading, Rail, ScreenHeader, Section } from '../ui';
 import { PlusIcon, TrashIcon } from '../icons/Sacred';
 import { Modal } from '../Modal';
 import { DiaryCalendar } from './DiaryCalendar';
@@ -177,7 +177,7 @@ export function DiaryPage() {
 
         {searching && <p className="text-[14px] text-muted">{shown ? `${shown.reduce((n, g) => n + g.entries.length, 0)} resultado(s)` : 'Buscando…'}</p>}
 
-        {shown === undefined && <p className="text-muted">Cargando…</p>}
+        {shown === undefined && <Loading />}
 
         {shown && shown.length === 0 && (
           <EmptyState title={searching ? 'Nada coincide con la búsqueda' : day ? 'Sin entradas este día' : hasAny ? 'Sin entradas este mes' : 'Tu diario está vacío'}>

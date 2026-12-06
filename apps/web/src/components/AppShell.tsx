@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { ComponentType, ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useRef, type ComponentType, type ReactNode } from 'react';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { useSettings } from '@/hooks/useSettings';
 import { LuxLogo } from './brand/LuxLogo';
@@ -70,6 +70,9 @@ export function destinationOf(pathname: string): Dest | null {
   return null;
 }
 
+/** Rutas ya mostradas en esta sesión: la cascada de entrada (`.stagger`) solo corre la primera vez. */
+const visited = new Set<string>();
+
 /** Marca de la app: solo el nombre, en sans. */
 function Brand() {
   return (
@@ -90,6 +93,18 @@ export function AppShell({ children }: { children: ReactNode }) {
   const barHidden = reading && hide && !simple;
   const dark = dest === 'orar' && !within(norm(path), '/rosario');
   const secondary = SECONDARY.filter((i) => ROUTE_READY[i.href] ?? true);
+  const mainRef = useRef<HTMLElement>(null);
+  // Primera visita a esta ruta (para `.stagger`) y si ya hubo una pantalla antes (para fundir al cambiar de ruta).
+  const { first, navigated } = useMemo(() => ({ first: !visited.has(path), navigated: visited.size > 0 }), [path]);
+  useLayoutEffect(() => {
+    visited.add(path);
+    const el = mainRef.current;
+    if (!el || !navigated || typeof el.animate !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Solo el contenido: fundido + leve desplazamiento (opacity/transform). La barra y el menú lateral no se animan.
+    const a = el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    return () => a.cancel();
+  }, [path, navigated]);
+  const activeIdx = items.findIndex((i) => i.id === dest);
   const secondaryActive = (href: string) => norm(path) === norm(href);
 
   return (
@@ -134,14 +149,20 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="min-w-0 flex-1">
-        <main className="mx-auto w-full max-w-5xl px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:px-10 md:pb-16 md:pt-10">{children}</main>
+        <main ref={mainRef} data-first-visit={first ? '' : undefined} className="mx-auto w-full max-w-5xl px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:px-10 md:pb-16 md:pt-10">{children}</main>
       </div>
 
       <nav
         aria-label="Principal"
         className={`${dark ? 'theme-prayer ' : ''}pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur-xl transition-transform duration-200 md:hidden ${barHidden ? 'translate-y-full' : ''}`}
       >
-        <ul className={`mx-auto grid max-w-xl ${simple ? 'grid-cols-4' : 'grid-cols-5'} px-1 pt-1`}>
+        <ul className={`relative mx-auto grid max-w-xl ${simple ? 'grid-cols-4' : 'grid-cols-5'} px-1 pt-1`}>
+          {/* Indicador que se desliza hasta la pestaña activa (solo transform). */}
+          {activeIdx >= 0 && (
+            <li aria-hidden="true" className="tab-indicator pointer-events-none absolute left-1 top-0 flex justify-center" style={{ width: `calc((100% - 0.5rem) / ${items.length})`, transform: `translateX(${activeIdx * 100}%)` }}>
+              <span className="h-[3px] w-8 rounded-b-full bg-lit-text" />
+            </li>
+          )}
           {items.map((i) => {
             const on = dest === i.id;
             return (
@@ -149,9 +170,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={i.href}
                   aria-current={on ? 'page' : undefined}
-                  className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? 'font-bold text-lit-text underline decoration-2 underline-offset-4' : simple ? 'font-medium text-fg' : 'text-muted'}`}
+                  className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? `font-bold text-lit-text${simple ? ' underline decoration-2 underline-offset-4' : ''}` : simple ? 'font-medium text-fg' : 'text-muted'}`}
                 >
-                  <span className="grid h-7 w-12 place-items-center">
+                  <span className={`grid h-7 w-12 place-items-center transition-transform duration-base ease-spring ${on ? 'scale-110' : ''}`}>
                     <i.Icon />
                   </span>
                   <span>{i.label}</span>

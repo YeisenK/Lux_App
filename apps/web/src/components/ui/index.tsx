@@ -152,7 +152,7 @@ export function ListRow({ title, detail, icon, href, onClick, trailing, done, cl
 
 /** Grupo de filas con separadores finos, sin sombra. */
 export function ListGroup({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`divide-y divide-line overflow-hidden rounded-md border border-line bg-surface ${className}`}>{children}</div>;
+  return <div className={`stagger divide-y divide-line overflow-hidden rounded-md border border-line bg-surface ${className}`}>{children}</div>;
 }
 
 export function Chip({ active, onClick, children }: { active?: boolean; onClick?: () => void; children: ReactNode }) {
@@ -161,7 +161,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`tap min-h-[40px] shrink-0 border-b-2 px-1.5 text-[14px] font-medium transition-colors ${active ? 'border-lit-text font-semibold text-fg' : 'border-transparent text-muted hover:text-fg'}`}
+      className={`tap min-h-[40px] shrink-0 border-b-2 px-1.5 text-[14px] font-medium ${active ? 'border-lit-text font-semibold text-fg' : 'border-transparent text-muted hover:text-fg'}`}
     >
       {children}
     </button>
@@ -170,7 +170,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
 
 /** Fila deslizable horizontal (carrusel) que no desborda la página. */
 export function Rail({ children }: { children: ReactNode }) {
-  return <div className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&>*]:snap-start">{children}</div>;
+  return <div className="stagger -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&>*]:snap-start">{children}</div>;
 }
 
 export function ProgressBar({ value, className = '' }: { value: number; className?: string }) {
@@ -217,7 +217,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`min-h-[36px] flex-1 rounded px-3 text-[14px] font-medium transition-colors ${value === o.value ? 'bg-sunken font-semibold text-fg shadow-[inset_0_-2px_0_rgb(var(--lit-text))]' : 'text-muted'}`}
+          className={`tap min-h-[36px] flex-1 rounded px-3 text-[14px] font-medium ${value === o.value ? 'bg-sunken font-semibold text-fg shadow-[inset_0_-2px_0_rgb(var(--lit-text))]' : 'text-muted'}`}
         >
           {o.label}
         </button>
@@ -236,7 +236,7 @@ export function Toggle({ checked, onChange, label, detail }: { checked: boolean;
       <span className="relative inline-flex shrink-0">
         <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
         <span className="h-7 w-12 rounded-full bg-line transition-colors peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg" />
-        <span className="absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
+        <span className="absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform duration-base ease-spring peer-checked:translate-x-5" />
       </span>
     </label>
   );
@@ -298,12 +298,35 @@ export function Banner({ tone = 'info', children, className = '' }: { tone?: 'in
   );
 }
 
-/** Línea de carga discreta. */
-export function Loading({ children = 'Cargando…' }: { children?: ReactNode }) {
+/** Bloque de carga con brillo (clase `.skeleton`); da forma y tamaño con `className`. Decorativo. */
+export function Skeleton({ className = '' }: { className?: string }) {
+  return <span aria-hidden="true" className={`skeleton block ${className}`} />;
+}
+
+/** Esqueleto de lista: `rows` filas con icono y dos líneas de texto. */
+export function SkeletonList({ rows = 4, className = '' }: { rows?: number; className?: string }) {
   return (
-    <p role="status" className="py-6 text-center text-[14px] text-muted">
-      {children}
-    </p>
+    <div aria-hidden="true" className={`divide-y divide-line overflow-hidden rounded-md border border-line bg-surface ${className}`}>
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="flex min-h-[56px] items-center gap-3.5 px-4 py-2">
+          <Skeleton className="h-6 w-6 shrink-0 rounded-full" />
+          <span className="min-w-0 flex-1 space-y-2">
+            <Skeleton className="skeleton-text w-2/3" />
+            <Skeleton className="skeleton-text w-1/3 !h-[0.7em]" />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Estado de carga: esqueleto con brillo y texto solo para lectores de pantalla (rol status). */
+export function Loading({ children = 'Cargando…', rows = 3 }: { children?: ReactNode; rows?: number }) {
+  return (
+    <div role="status" className="py-2">
+      <span className="sr-only">{children}</span>
+      <SkeletonList rows={rows} />
+    </div>
   );
 }
 

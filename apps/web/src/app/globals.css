@@ -73,6 +73,17 @@
 }
 .theme-prayer { background: rgb(var(--bg)); color: rgb(var(--fg)); }
 
+/*
+ * Movimiento (docs/DISENO.md): duraciones y curvas en un solo sitio. Solo se anima transform y opacity.
+ * --ease-spring tiene un rebote leve (~4 %) tipo resorte; --ease-out es una desaceleración suave estilo iOS.
+ */
+:root {
+  --dur-press: 140ms; --dur-fast: 180ms; --dur-base: 260ms; --dur-slow: 380ms; --dur-sheet: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.32, 1.08, 0.48, 1);
+}
+
 html { -webkit-text-size-adjust: 100%; }
 body {
   @apply bg-bg text-fg font-sans antialiased;
@@ -87,15 +98,18 @@ input, progress { accent-color: rgb(var(--accent-fill)); }
 mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding: 0 1px; }
 
 @layer components {
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line bg-transparent px-4 text-sm font-medium transition-colors hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply min-h-[48px] rounded-lg border-transparent bg-ink px-6 text-[15px] font-semibold text-ink-fg hover:bg-ink hover:opacity-90; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line bg-transparent px-4 text-sm font-medium transition-[transform,background-color,opacity,color] duration-press ease-out hover:bg-sunken active:scale-[0.97] active:opacity-80 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100; }
+  .btn-primary { @apply min-h-[48px] rounded-lg border-transparent bg-ink px-6 text-[15px] font-semibold text-ink-fg hover:bg-ink hover:opacity-90 active:opacity-80; }
   .btn-danger { @apply border-transparent bg-danger text-white hover:bg-danger hover:opacity-90; }
   .input { @apply min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 text-base text-fg placeholder:text-muted; }
   .card { @apply rounded-lg border border-line bg-surface p-4; }
   .h-page { @apply font-display text-[1.9rem] leading-[1.15]; }
   .eyebrow { @apply text-[12px] font-medium text-muted; }
   .card-soft { @apply rounded-lg border border-line bg-surface p-4; }
-  .tap { @apply transition-[transform,background-color,opacity] duration-150 active:scale-[0.985]; }
+  .tap { @apply transition-[transform,background-color,opacity,color,border-color] duration-press ease-out; }
+  .tap:active { transform: scale(0.97); opacity: 0.82; }
+  .press { @apply tap; }
+  .tap-soft:active { transform: scale(0.99); opacity: 0.9; }
   .pb-safe { padding-bottom: var(--sab); }
 }
 /*
@@ -135,7 +149,44 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
 .verse-num { font-family: var(--font-sans), system-ui; font-size: .62em; vertical-align: super; color: rgb(var(--accent)); margin-right: .25em; font-weight: 600; }
 .verse-hl { background: rgb(var(--mark) / .55); border-radius: 4px; }
 
-@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+/*
+ * Utilidades de movimiento (docs/DISENO.md, «Movimiento»). Nunca se aplican a [data-home-card] ni [data-lift]:
+ * el arrastre del Inicio maneja sus propios transforms en línea.
+ *  .animate-enter  aparición suave (opacidad + 8 px). Variables: --enter-delay.
+ *  .stagger        sus hijos directos aparecen en cascada, solo la primera visita a la pantalla (AppShell pone
+ *                  data-first-visit en <main>); sin ello no se anima. Sin saltos de diseño: solo opacity/transform.
+ *  .skeleton       bloque de carga con brillo; .skeleton-text para líneas de texto.
+ *  .press / .tap   respuesta al pulsar (escala .97 y atenuación).
+ *  .page-enter     lo usa AppShell para el cambio de ruta.
+ */
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-enter { animation: enter var(--dur-slow) var(--ease-out) var(--enter-delay, 0ms) backwards; }
+[data-first-visit] .stagger > * { animation: enter var(--dur-slow) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+[data-first-visit] .stagger > :nth-child(1) { --i: 0; }
+[data-first-visit] .stagger > :nth-child(2) { --i: 1; }
+[data-first-visit] .stagger > :nth-child(3) { --i: 2; }
+[data-first-visit] .stagger > :nth-child(4) { --i: 3; }
+[data-first-visit] .stagger > :nth-child(5) { --i: 4; }
+[data-first-visit] .stagger > :nth-child(6) { --i: 5; }
+[data-first-visit] .stagger > :nth-child(7) { --i: 6; }
+[data-first-visit] .stagger > :nth-child(n+8) { --i: 7; }
+[data-home-card], [data-lift], [data-home-card] .stagger > *, [data-lift] .stagger > * { animation: none; }
+
+.skeleton { position: relative; overflow: hidden; border-radius: 0.5rem; background: rgb(var(--line) / 0.7); }
+.skeleton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(var(--fg) / 0.07), transparent); animation: shimmer 1.4s var(--ease-in-out) infinite; }
+.skeleton-text { height: 0.9em; border-radius: 0.375rem; }
+
+/* Hojas inferiores: al subir con resorte, un relleno bajo el borde evita ver el fondo si la curva rebasa. */
+@media (max-width: 767px) { .sheet-spring::after { content: ''; position: absolute; left: -1px; right: -1px; top: 100%; height: 48px; background: rgb(var(--surface)); } }
+
+/* Indicador deslizante de la barra inferior. */
+.tab-indicator { transition: transform var(--dur-base) var(--ease-spring); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .tap:active, .btn:active { transform: none; }
+}
 
 /*
  * Modo sencillo (html.simple): letra grande, más contraste, zonas táctiles de 56px y foco muy visible.

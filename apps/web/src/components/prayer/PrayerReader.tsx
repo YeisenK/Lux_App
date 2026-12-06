@@ -17,7 +17,7 @@ import { shareText } from '@/lib/share';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
 import { HeartIcon } from '../Icons';
 import { CheckIcon } from '../icons/Sacred';
-import { ArtHeader, Chip, EmptyState, IconButton, ListGroup, ListRow, NatureBadge, ScreenHeader, Section, TextSizeControl } from '../ui';
+import { ArtHeader, Chip, EmptyState, IconButton, ListGroup, ListRow, Loading, NatureBadge, ScreenHeader, Section, TextSizeControl } from '../ui';
 import { Markdown } from '../Markdown';
 import { PrayerAddToCollection } from './PrayerAddToCollection';
 import { PrayerAddToRoutine } from './PrayerAddToRoutine';
@@ -44,7 +44,7 @@ export function PrayerReader() {
     return cat.prayers.filter((x) => x.id !== p.id && c && x.categories.includes(c)).slice(0, 6);
   }, [cat, p]);
 
-  if (isLoading) return <p className="text-muted">Cargando…</p>;
+  if (isLoading) return <Loading />;
   if (!cat || cat.empty) return <EmptyState icon="candle" title="Preparando el devocionario…">Las oraciones aún no están disponibles. Vuelve en unos instantes.</EmptyState>;
   if (!p) {
     return (

@@ -37,17 +37,21 @@ const config: Config = {
         display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       maxWidth: { reading: '65ch' },
+      // Movimiento: los valores viven como variables CSS en globals.css (:root); aquí solo se exponen como utilidades.
+      // Ver docs/DISENO.md, sección «Movimiento».
+      transitionDuration: { press: 'var(--dur-press)', fast: 'var(--dur-fast)', base: 'var(--dur-base)', slow: 'var(--dur-slow)' },
+      transitionTimingFunction: { out: 'var(--ease-out)', spring: 'var(--ease-spring)', 'in-out': 'var(--ease-in-out)' },
       keyframes: {
         'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
         'slide-up': { from: { transform: 'translateY(100%)' }, to: { transform: 'translateY(0)' } },
-        'pop-in': { from: { opacity: '0', transform: 'scale(.97)' }, to: { opacity: '1', transform: 'scale(1)' } },
+        'pop-in': { from: { opacity: '0', transform: 'scale(.94)' }, to: { opacity: '1', transform: 'scale(1)' } },
         'rise-in': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
       },
       animation: {
-        'fade-in': 'fade-in .18s ease-out',
-        'slide-up': 'slide-up .22s ease-out',
-        'pop-in': 'pop-in .14s ease-out',
-        'rise-in': 'rise-in .35s cubic-bezier(.2,.7,.2,1)',
+        'fade-in': 'fade-in var(--dur-fast) var(--ease-out) backwards',
+        'slide-up': 'slide-up var(--dur-sheet) var(--ease-spring) backwards',
+        'pop-in': 'pop-in var(--dur-base) var(--ease-spring) backwards',
+        'rise-in': 'rise-in var(--dur-slow) var(--ease-out) backwards',
       },
     },
   },
