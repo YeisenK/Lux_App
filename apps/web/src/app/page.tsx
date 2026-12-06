@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CANON, HOUR_LABEL, MYSTERY_SET_LABEL, suggestHour } from '@bc/shared';
 import { GoToBox } from '@/components/GoToBox';
 import { TodayCard } from '@/components/TodayCard';
@@ -23,8 +23,9 @@ import { todaySet } from '@/lib/rosary/flow';
 import { LAST_READ_KEY, type LastRead } from '@/lib/settings';
 import { lsGet } from '@/lib/storage';
 import { SimpleHome } from '@/components/simple/SimpleHome';
-import { HomeEditor } from '@/components/home/HomeEditor';
-import { DEFAULT_HOME_LAYOUT, resolveHomeLayout } from '@/lib/home/cards';
+import { HomeGrid } from '@/components/home/HomeGrid';
+import { SmallFavorite, SmallNovena, SmallSaint, SmallSeason, SmallTile } from '@/components/home/SmallCards';
+import { layoutToSetting, resolveHomeLayout, type HomeCardSize } from '@/lib/home/cards';
 
 /** «Jueves 3 · Adviento» */
 function shortDate(iso: string | null, season?: string): string {
@@ -128,9 +129,46 @@ function NormalHome() {
   const name = last ? (CANON.find((b) => b.osis === last.book)?.names.es ?? last.book) : '';
   const empty = versions.isSuccess && versions.data.length === 0;
   const set = todaySet(new Date(), settings.timeZone);
-  const layout = resolveHomeLayout(settings.homeLayout);
+  const layout = useMemo(() => resolveHomeLayout(settings.homeLayout), [settings.homeLayout]);
 
-  const card = (id: string): ReactNode => {
+  const small = (id: string): ReactNode => {
+    switch (id) {
+      case 'santo':
+        return <SmallSaint />;
+      case 'temporada':
+        return <SmallSeason />;
+      case 'novenas':
+        return <SmallNovena />;
+      case 'favoritas':
+        return <SmallFavorite />;
+      case 'rosario':
+        return <SmallTile artKey={`set:${set}`} label="Rosario de hoy" title={MYSTERY_SET_LABEL[set]} href="/rosario/" />;
+      case 'misa':
+        return <SmallTile artKey={['prayer:intenciones-papa', 'category:sacramentos']} label="La Santa Misa" title="Seguir la Misa" href="/misa/" />;
+      case 'lecturas':
+        return <SmallTile title="Lecturas" subtitle="Las de hoy" href="/hoy/" />;
+      case 'horas': {
+        const h = suggestHour(hourNow);
+        return <SmallTile label="Ahora" title={HOUR_LABEL[h]} subtitle="Oración de las Horas" href="/horas/" />;
+      }
+      case 'examen':
+        return <SmallTile title="Examen de conciencia" subtitle="Nada se guarda" href="/examen/" />;
+      case 'diario':
+        return <SmallTile title="Mi diario" subtitle="Reflexión o intención" href="/diario/" />;
+      case 'calendario':
+        return <SmallTile title="Calendario" subtitle="Fiestas y santos" href="/calendario/" />;
+      case 'biblia':
+        if (empty) return <SmallTile title="Tu primera Biblia" subtitle="Descárgala" href="/descargas/" />;
+        return last
+          ? <SmallTile title={`${name} ${last.chapter}`} label="Continuar leyendo" subtitle={last.version} href={readerHref({ v: last.version, b: last.book, c: last.chapter, vs: last.verse })} />
+          : <SmallTile title="Empezar a leer" subtitle="Abre tu primer libro" href="/leer/" />;
+      default:
+        return null;
+    }
+  };
+
+  const card = (id: string, size: HomeCardSize = 'large'): ReactNode => {
+    if (size === 'small') return small(id);
     switch (id) {
       case 'hoy':
         return <TodayCard />;
@@ -206,34 +244,24 @@ function NormalHome() {
           <p className="eyebrow mb-1" aria-live="polite">{shortDate(today, litDay?.seasonName) || ' '}</p>
           <h1 className="h-page">{MOMENT_GREETING[moment]}</h1>
         </div>
-        <button type="button" onClick={() => setEditing(true)} className="mt-1 min-h-[40px] rounded-full border border-line px-3 text-[13px] font-medium hover:bg-sunken" data-testid="edit-home">
-          Editar
-        </button>
+        {/* Solo con ratón (hover + puntero fino): en el móvil se edita con pulsación larga. */}
+        {!editing && (
+          <button type="button" onClick={() => setEditing(true)} className="mt-1 hidden min-h-[40px] rounded-full border border-line px-3 text-[13px] font-medium hover:bg-sunken [@media(hover:hover)_and_(pointer:fine)]:inline-flex [@media(hover:hover)_and_(pointer:fine)]:items-center" data-testid="edit-home">
+            Editar
+          </button>
+        )}
       </header>
 
-      {layout.map((id) => <Fragment key={id}>{card(id)}</Fragment>)}
+      <HomeGrid
+        layout={layout}
+        editing={editing}
+        onEnterEdit={() => setEditing(true)}
+        onExitEdit={() => setEditing(false)}
+        onChange={(next) => update({ homeLayout: layoutToSetting(next) })}
+        renderCard={(id, size) => card(id, size)}
+      />
       {/* El widget «Versículo del día» se actualiza desde la tarjeta Hoy: si está oculta, se monta sin mostrarse. */}
-      {!layout.includes('hoy') && <div hidden><TodayCard /></div>}
-
-      {layout.length === 0 && (
-        <div className="card mb-8 text-center">
-          <p className="text-[16px] font-medium">Tu Inicio está vacío</p>
-          <p className="mt-1 text-[14px] text-muted">Elige qué tarjetas quieres ver aquí.</p>
-        </div>
-      )}
-
-      <button type="button" onClick={() => setEditing(true)} className="btn mb-4 w-full">Editar pantalla de inicio</button>
-
-      {editing && (
-        <HomeEditor
-          layout={layout}
-          onClose={() => setEditing(false)}
-          onSave={(next) => {
-            update({ homeLayout: next.join() === DEFAULT_HOME_LAYOUT.join() ? null : next });
-            setEditing(false);
-          }}
-        />
-      )}
+      {!layout.some((s) => s.id === 'hoy') && <div hidden><TodayCard /></div>}
     </div>
   );
 }

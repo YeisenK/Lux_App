@@ -71,8 +71,8 @@ export interface UserSettings {
   prayerShowLatin: boolean;
   /** Modo sencillo: letra grande, botones enormes, inicio y navegación reducidos (pensado para personas mayores). */
   simpleMode: boolean;
-  /** Tarjetas visibles en Inicio, en orden (ids de lib/home/cards.ts); null = disposición por defecto. */
-  homeLayout: string[] | null;
+  /** Tarjetas visibles en Inicio, en orden y con tamaño (lib/home/cards.ts); null = por defecto. También admite el formato antiguo: solo ids. */
+  homeLayout: Array<string | { id: string; size: 'small' | 'large' }> | null;
 }
 
 export const DEFAULT_SETTINGS: UserSettings = {
