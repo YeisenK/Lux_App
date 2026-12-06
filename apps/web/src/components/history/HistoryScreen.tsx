@@ -27,7 +27,7 @@ import { useLinkNames } from './useLinkNames';
 const ROUTES: LinkRoutes = { fathers: ROUTE_READY['/padres/'] === true, shrines: true };
 
 const pill = (active: boolean) =>
-  `tap inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+  `tap inline-flex min-h-[44px] shrink-0 items-center rounded-lg px-4 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
     active ? 'bg-ink text-ink-fg' : 'border border-line bg-transparent text-fg hover:bg-sunken'
   }`;
 
@@ -70,12 +70,12 @@ function LinkList({ entry, pack, from }: { entry: HistoryEntry; pack: HistoryPac
                     {r.href ? (
                       <Link
                         href={r.href}
-                        className="tap inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14px] hover:bg-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="tap inline-flex min-h-[44px] items-center rounded-lg border border-line px-4 text-[14px] hover:bg-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {r.label}
                       </Link>
                     ) : (
-                      <span className="inline-flex min-h-[44px] items-center rounded-full border border-dashed border-line px-4 text-[14px] text-muted">{r.label}</span>
+                      <span className="inline-flex min-h-[44px] items-center rounded-lg border border-dashed border-line px-4 text-[14px] text-muted">{r.label}</span>
                     )}
                   </li>
                 );
@@ -99,10 +99,10 @@ export function HistoryDetailView({ entry, pack, back }: { entry: HistoryEntry; 
 
         <ul className="mb-8 flex flex-wrap gap-2" aria-label="Etiquetas">
           {entry.tags.map((t) => (
-            <li key={t} className="rounded-full bg-sunken px-3 py-1 text-[13px] text-muted">{tagLabel(t)}</li>
+            <li key={t} className="rounded-md bg-sunken px-3 py-1 text-[13px] text-muted">{tagLabel(t)}</li>
           ))}
           {(entry.countries ?? []).map((c) => (
-            <li key={c} className="rounded-full bg-sunken px-3 py-1 text-[13px] text-muted">{countryLabel(c)}</li>
+            <li key={c} className="rounded-md bg-sunken px-3 py-1 text-[13px] text-muted">{countryLabel(c)}</li>
           ))}
         </ul>
 
@@ -249,7 +249,7 @@ export function HistoryScreen({ initialPack }: { initialPack?: HistoryPack | nul
                 <span className="text-[13px] font-normal text-muted">{g.era.from}-{g.era.to}</span>
               </h2>
               {!filtering && <p className="mt-3 mb-3 text-[14px] leading-relaxed text-muted">{g.era.intro}</p>}
-              <ol className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+              <ol className="mt-3 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
                 {g.entries.map((e) => (
                   <EntryRow key={e.id} entry={e} from="/historia/" />
                 ))}

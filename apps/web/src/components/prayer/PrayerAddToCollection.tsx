@@ -29,7 +29,7 @@ export function PrayerAddToCollection({ itemKey, title }: { itemKey: string; tit
 
   return (
     <>
-      <button type="button" onClick={() => { setMsg(null); setOpen(true); }} className="tap inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium ring-1 ring-line hover:bg-sunken">
+      <button type="button" onClick={() => { setMsg(null); setOpen(true); }} className="tap inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-medium ring-1 ring-line hover:bg-sunken">
         <PlusIcon size={18} /> Guardar en una colección
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title={`Guardar «${title}»`}>
@@ -47,7 +47,7 @@ export function PrayerAddToCollection({ itemKey, title }: { itemKey: string; tit
         <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); void create(); }}>
           <label htmlFor="new-collection" className="sr-only">Nombre de la colección nueva</label>
           <input id="new-collection" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} placeholder="Nueva colección" className="min-h-[44px] min-w-0 flex-1 rounded-xl bg-sunken px-3 text-[16px] ring-1 ring-line" />
-          <button type="submit" className="tap min-h-[44px] rounded-full bg-fg px-5 text-sm font-medium text-bg">Crear</button>
+          <button type="submit" className="tap min-h-[44px] rounded-lg bg-fg px-5 text-sm font-medium text-bg">Crear</button>
         </form>
       </Modal>
     </>

@@ -111,7 +111,7 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
       <div className="theme-prayer fixed inset-0 z-50 flex flex-col items-center justify-center bg-bg px-6 text-center" style={SAFE} role="region" aria-label="Hora terminada">
         <h1 className="font-display text-[2rem]">{plan.hourLabel} terminada</h1>
         <p className="mt-2 text-muted">{plan.title}</p>
-        <button type="button" onClick={onExit} className="btn btn-primary mt-8 !min-h-[56px] !rounded-full px-10">Volver</button>
+        <button type="button" onClick={onExit} className="btn btn-primary mt-8 !min-h-[56px] !rounded-lg px-10">Volver</button>
       </div>
     );
   }
@@ -119,7 +119,7 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
     <div className="theme-prayer fixed inset-0 z-50 flex flex-col bg-bg text-fg" style={SAFE} role="region" aria-label={plan.hourLabel}>
       <header className="shrink-0 px-3 pt-2">
         <div className="flex min-h-[48px] items-center gap-1">
-          <button type="button" onClick={onExit} className="flex min-h-[44px] items-center gap-1 rounded-full px-3 text-sm text-muted" aria-label="Salir y guardar el progreso"><CloseIcon /> <span className="hidden sm:inline">Salir</span></button>
+          <button type="button" onClick={onExit} className="flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm text-muted" aria-label="Salir y guardar el progreso"><CloseIcon /> <span className="hidden sm:inline">Salir</span></button>
           <div className="min-w-0 flex-1 text-center">
             <p className="truncate font-display text-[1.05rem] font-semibold">{plan.hourLabel}{plan.eve ? ' · I Vísperas' : ''}</p>
             <p className="truncate text-[12px] text-muted">{plan.title} · {Math.round(frac * 100)} %</p>
@@ -137,9 +137,9 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
       </div>
       <footer className="shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
         <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
-          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="btn !min-h-[56px] !rounded-full !px-5" aria-label="Parte anterior"><ChevronLeft /> <span className="hidden min-[400px]:inline">Anterior</span></button>
+          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="btn !min-h-[56px] !rounded-lg !px-5" aria-label="Parte anterior"><ChevronLeft /> <span className="hidden min-[400px]:inline">Anterior</span></button>
           <span className="flex-1 text-center text-[12px] text-muted">{i + 1} de {parts.length}</span>
-          <button type="button" onClick={() => go(i + 1)} className="btn btn-primary !min-h-[56px] !rounded-full !px-7" aria-label={i === last ? 'Terminar' : 'Siguiente parte'}>{i === last ? 'Terminar' : 'Siguiente'} {i !== last && <ChevronRight />}</button>
+          <button type="button" onClick={() => go(i + 1)} className="btn btn-primary !min-h-[56px] !rounded-lg !px-7" aria-label={i === last ? 'Terminar' : 'Siguiente parte'}>{i === last ? 'Terminar' : 'Siguiente'} {i !== last && <ChevronRight />}</button>
         </div>
       </footer>
       {paused && (
@@ -149,8 +149,8 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
             <p className="font-display text-[1.5rem]">{plan.hourLabel}</p>
             <p className="mt-1 text-[14px] text-muted">Tu lugar se guarda.</p>
             <div className="mt-6 flex flex-col gap-3">
-              <button type="button" autoFocus onClick={() => setPaused(false)} className="btn btn-primary !min-h-[56px] !rounded-full"><PlayIcon size={20} /> Seguir rezando</button>
-              <button type="button" onClick={onExit} className="btn !min-h-[52px] !rounded-full">Salir y guardar</button>
+              <button type="button" autoFocus onClick={() => setPaused(false)} className="btn btn-primary !min-h-[56px] !rounded-lg"><PlayIcon size={20} /> Seguir rezando</button>
+              <button type="button" onClick={onExit} className="btn !min-h-[52px] !rounded-lg">Salir y guardar</button>
             </div>
             <div className="mt-6 flex flex-col items-center gap-3">
               <TextSizeControl value={settings.prayerFontScale} onChange={(v) => update({ prayerFontScale: v })} />

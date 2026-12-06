@@ -3,6 +3,12 @@
 // focus = object-position CSS y, a la vez, centro del recorte vertical/horizontal.
 // Claves: set:, mystery:, novena:, moment:, category:, home:default, prayer:<id>, book:<packId>.
 export const CATALOG = [
+  // La Virgen vence a la serpiente (Gn 3,15; Ap 12): clave virgen:<id> → categoría «Virgen María» de la Galería.
+  {keys:["virgen:madonna-palafrenieri"], file:"Caravaggio - La Madonna dei Palafrenieri, 1605, 110.jpg", title:"La Madonna dei Palafrenieri", artist:"Caravaggio", year:"1605-1606", focus:"50% 40%"},
+  {keys:["virgen:mujer-apocalipsis-rubens"], file:"Peter Paul Rubens - The Virgin as the Woman of the Apocalypse - 85.PB.146 - J. Paul Getty Museum.jpg", title:"La Virgen como Mujer del Apocalipsis", artist:"Pedro Pablo Rubens", year:"h. 1623-1624", focus:"50% 40%"},
+  {keys:["virgen:mujer-apocalipsis-luna"], file:"Peter Paul Rubens - The Virgin as the apocalyptic woman on the moon.jpg", title:"La Mujer del Apocalipsis sobre la luna", artist:"Pedro Pablo Rubens", year:"h. 1623-1624", focus:"50% 40%"},
+  {keys:["virgen:inmaculada-tiepolo"], file:"Giovanni Battista Tiepolo - The Immaculate Conception - WGA22365.jpg", title:"La Inmaculada Concepción", artist:"Giovanni Battista Tiepolo", year:"h. 1767-1768", focus:"50% 40%"},
+  {keys:["virgen:inmaculada-rubens"], file:"Peter Paul Rubens - Immaculate Conception - WGA20251.jpg", title:"La Inmaculada Concepción", artist:"Pedro Pablo Rubens", year:"h. 1628", focus:"50% 40%"},
   {keys:["mystery:joyful-1","saint:anunciacion-del-senor"], file:"La anunciación (Murillo, h. 1660).jpg", title:"La Anunciación", artist:"Bartolomé Esteban Murillo", year:"h. 1660", focus:"50% 40%"},
   {keys:["mystery:joyful-2","saint:visitacion-de-la-virgen-maria"], file:"Rogier van der Weyden - Visitation - WGA25716.jpg", title:"La Visitación", artist:"Rogier van der Weyden", year:"1435-1440", focus:"50% 45%"},
   {keys:["mystery:joyful-3","set:joyful"], file:"Adoración de los pastores (Murillo).jpg", title:"La Adoración de los pastores", artist:"Bartolomé Esteban Murillo", year:"h. 1650", focus:"50% 50%"},
@@ -471,4 +477,7 @@ export const CATALOG = [
   {keys:["saint:angela-merici"], file:"Saint Angela Merici.jpg", title:"Santa Ángela Merici", artist:"Pietro Calzavacca (1855-1890)", focus:"65% 40%"},
   {keys:["saint:pedro-julian-eymard"], file:"Eymard.jpg", title:"San Pedro Julián Eymard", artist:"Anónimo", year:"1868", focus:"46% 43%"},
   {keys:["saint:anacleto-gonzalez-flores"], file:"Anacleto González Flores (1919).jpg", title:"Beato Anacleto González Flores y compañeros", artist:"Anónimo", year:"1919", focus:"35% 22%"},
+  {keys:["saint:gianna-beretta-molla"], file:"GiannaBerettaMolla-2.jpg", title:"Santa Gianna Beretta Molla con su hijo", artist:"Fotografía anónima", year:"1957", focus:"60% 40%"},
+  // Excepción de licencia (única): CC BY-SA 4.0 con atribución; fetch-art solo la acepta si Commons declara exactamente esa licencia.
+  {keys:["saint:carlo-acutis"], file:"Covent Garden, Corpus Christi Catholic Church, Carlo Acutis memorial (cropped).jpg", title:"San Carlo Acutis (relieve del santuario, iglesia del Corpus Christi, Covent Garden)", artist:"AndyScott", allowLicense:"CC BY-SA 4.0", focus:"50% 25%"},
 ];

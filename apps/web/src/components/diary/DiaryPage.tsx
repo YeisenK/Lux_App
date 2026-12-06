@@ -18,13 +18,13 @@ const timeOf = (iso: string) => new Date(iso).toLocaleTimeString('es', { hour: '
 
 function EntryCard({ e, titleOf, onEdit, onDelete, onStatus }: { e: DiaryEntryRow; titleOf: (kind: string, id: string) => string | undefined; onEdit: () => void; onDelete: () => void; onStatus: (s: 'encomendada' | 'atendida' | null) => void }) {
   return (
-    <article className="rounded-2xl border border-line bg-surface p-4">
+    <article className="rounded-lg border border-line bg-surface p-4">
       <header className="flex items-start justify-between gap-3">
         <p className="text-[13px] text-muted">
           {DIARY_KIND_LABEL[e.kind]} · {timeOf(e.createdAt)}
         </p>
         <div className="-mr-2 -mt-2 flex shrink-0">
-          <button type="button" onClick={onEdit} className="tap min-h-[44px] rounded-full px-3 text-[14px] text-accent">
+          <button type="button" onClick={onEdit} className="tap min-h-[44px] rounded-lg px-3 text-[14px] text-accent">
             Editar
           </button>
           <button type="button" onClick={onDelete} aria-label="Borrar entrada" className="tap grid h-11 w-11 place-items-center rounded-full text-muted hover:text-danger">
@@ -43,11 +43,11 @@ function EntryCard({ e, titleOf, onEdit, onDelete, onStatus }: { e: DiaryEntryRo
             return (
               <li key={r}>
                 {href ? (
-                  <Link href={href} className="inline-flex min-h-[32px] items-center rounded-full border border-line px-3 text-[13px] text-accent">
+                  <Link href={href} className="inline-flex min-h-[32px] items-center rounded-lg border border-line px-3 text-[13px] text-accent">
                     {label}
                   </Link>
                 ) : (
-                  <span className="inline-flex min-h-[32px] items-center rounded-full border border-line px-3 text-[13px] text-muted">{label}</span>
+                  <span className="inline-flex min-h-[32px] items-center rounded-lg border border-line px-3 text-[13px] text-muted">{label}</span>
                 )}
               </li>
             );

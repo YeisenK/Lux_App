@@ -106,7 +106,6 @@ export function GuidedPlayer<T extends { id: string; title: string }>({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={art.src} alt="" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full scale-110 object-cover opacity-20 blur-2xl" />
       )}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-80" style={{ background: 'radial-gradient(80% 100% at 50% 0%, rgb(var(--gold) / 0.12), transparent 70%)' }} aria-hidden />
       <div className="relative flex min-h-0 flex-1 flex-col">
         {done ? (
           <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-6 text-center">
@@ -120,7 +119,7 @@ export function GuidedPlayer<T extends { id: string; title: string }>({
           <>
             <header className="shrink-0 px-3 pt-2">
               <div className="flex min-h-[48px] items-center gap-1">
-                <Link href={exitHref} replace className="flex min-h-[44px] items-center gap-1 rounded-full px-3 text-sm text-muted hover:text-fg" aria-label="Salir">
+                <Link href={exitHref} replace className="flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm text-muted hover:text-fg" aria-label="Salir">
                   <CloseIcon /> <span className="hidden sm:inline">Salir</span>
                 </Link>
                 <div className="min-w-0 flex-1 text-center">
@@ -144,11 +143,11 @@ export function GuidedPlayer<T extends { id: string; title: string }>({
 
             <footer className="shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
               <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
-                <button type="button" onClick={prev} disabled={i === 0} className="btn !min-h-[56px] !rounded-full !px-5 text-base" aria-label="Paso anterior">
+                <button type="button" onClick={prev} disabled={i === 0} className="btn !min-h-[56px] !rounded-lg !px-5 text-base" aria-label="Paso anterior">
                   <ChevronLeft /> <span className="hidden min-[400px]:inline">Anterior</span>
                 </button>
                 <div className="flex min-w-[44px] flex-1 justify-center">{step && footerExtra?.(step, ctx)}</div>
-                <button type="button" onClick={next} className="btn btn-primary !min-h-[56px] !rounded-full !px-7 text-base">
+                <button type="button" onClick={next} className="btn btn-primary !min-h-[56px] !rounded-lg !px-7 text-base">
                   {step ? (primaryLabel?.(step, last) ?? (last ? 'Terminar' : 'Siguiente')) : 'Siguiente'} {!last && <ChevronRight />}
                 </button>
               </div>

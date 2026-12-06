@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CANON, resolveBook } from './canon';
-import { formatReference, parseReference, tryParseReference } from './reference';
+import { formatReference, formatVerseList, parseReference, tryParseReference } from './reference';
 
 describe('canon', () => {
   it('tiene 73 libros, 46 AT y 27 NT, 7 deuterocanónicos', () => {
@@ -101,5 +101,18 @@ describe('salmos hebreo ↔ Vulgata', () => {
   it('refToVulgate solo toca Salmos', () => {
     expect(refToVulgate({ book: 'Ps', chapter: 23, verseStart: 1, verseEnd: 4 })).toEqual({ book: 'Ps', chapter: 22, verseStart: 1, verseEnd: 4 });
     expect(refToVulgate({ book: 'John', chapter: 3, verseStart: 16 })).toEqual({ book: 'John', chapter: 3, verseStart: 16 });
+  });
+});
+
+describe('formatVerseList', () => {
+  it('rangos, salteados y mixtos', () => {
+    expect(formatVerseList('John', 3, [16])).toBe('Jn 3,16');
+    expect(formatVerseList('John', 3, [16, 17, 18])).toBe('Jn 3,16-18');
+    expect(formatVerseList('John', 3, [16, 18])).toBe('Jn 3,16.18');
+    expect(formatVerseList('John', 3, [20, 16, 17, 18, 16])).toBe('Jn 3,16-18.20');
+    expect(formatVerseList('John', 3, [16, 17, 18], { long: true })).toBe('Juan 3,16-18');
+  });
+  it('sin versículos devuelve el capítulo', () => {
+    expect(formatVerseList('John', 3, [])).toBe('Jn 3');
   });
 });

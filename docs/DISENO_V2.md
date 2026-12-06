@@ -1,3 +1,5 @@
+> **Sustituido por [DISENO_V3.md](DISENO_V3.md) («Liturgia viva»).** Se conserva solo como histórico.
+
 # Diseño v2: Hallow para orar, BibleGateway para leer
 
 El usuario vio la v0.4 en su S24 Ultra y la encontró **fea**: tipografía ornamental (Cormorant), marfil y oro por todas partes, chips de icono beige en cada fila, mayúsculas espaciadas en cada sección, tarjetas recargadas. Referencias pedidas: **Hallow** (oración) y **BibleGateway** (Biblia). Esta guía sustituye a la sección «Diseño» de `PLAN_ORACION.md`.

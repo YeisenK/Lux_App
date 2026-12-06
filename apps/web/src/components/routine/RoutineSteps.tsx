@@ -19,8 +19,8 @@ import { PrayerBody } from '../rosary/PrayerBody';
 import { PrayerText } from '../prayer/PrayerText';
 
 const H2 = 'font-display text-[2rem] font-semibold leading-[1.12]';
-const ghost = 'flex min-h-[52px] items-center justify-center rounded-full px-6 text-[15px] font-medium ring-1 ring-line hover:bg-sunken';
-const primary = 'flex min-h-[56px] items-center justify-center rounded-full bg-ink px-6 text-base font-semibold text-ink-fg';
+const ghost = 'flex min-h-[52px] items-center justify-center rounded-lg px-6 text-[15px] font-medium ring-1 ring-line hover:bg-sunken';
+const primary = 'flex min-h-[56px] items-center justify-center rounded-lg bg-ink px-6 text-base font-semibold text-ink-fg';
 
 export function PrayerStepBody({ prayer, title, variants, showLatin }: { prayer: Prayer | undefined; title: string; variants: Record<string, string>; showLatin: boolean }) {
   return (
@@ -49,7 +49,7 @@ function Steps({ steps, cat, variants }: { steps: PrayerStep[]; cat: PrayerCatal
             <div key={i}>
               <h3 className="mb-2 flex flex-wrap items-baseline gap-2 font-display text-[1.25rem] font-semibold">
                 {s.title ?? p?.title ?? s.prayer}
-                {s.times && s.times > 1 && <span className="rounded-full bg-gold-soft px-2.5 py-0.5 font-sans text-[12px] font-semibold text-gold">{s.times} veces</span>}
+                {s.times && s.times > 1 && <span className="rounded-md bg-gold-soft px-2.5 py-0.5 font-sans text-[12px] font-semibold text-gold">{s.times} veces</span>}
               </h3>
               {p ? <PrayerText text={prayerText(p, variants)} /> : <p className="text-sm text-muted">Esta oración todavía no está en tu devocionario.</p>}
             </div>
@@ -141,7 +141,7 @@ export function DailyStepBody({ kind, date }: { kind: 'gospel' | 'verse'; date: 
   const eyebrow = data?.type === 'verse' || kind === 'verse' ? 'Versículo del día' : 'Evangelio del día';
   const link = (btn: string, href: string) => <Link href={href} className={`${ghost} mt-5 !min-h-[44px] w-fit`}>{btn}</Link>;
 
-  if (q.isLoading || versions.isLoading) return <><p className="eyebrow mb-2">{eyebrow}</p><div className="h-40 animate-pulse rounded-2xl bg-sunken" aria-hidden /></>;
+  if (q.isLoading || versions.isLoading) return <><p className="eyebrow mb-2">{eyebrow}</p><div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden /></>;
   if (!data) {
     return (
       <>

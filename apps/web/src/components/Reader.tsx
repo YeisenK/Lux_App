@@ -15,7 +15,8 @@ import { useReadingTracker } from '@/hooks/useReadingTracker';
 import { BookPicker } from './BookPicker';
 import { ChevronDown, ChevronLeft, ChevronRight } from './Icons';
 import { GoToBox } from './GoToBox';
-import { VerseActions } from './VerseActions';
+import { VerseSelection } from './share/VerseSelection';
+import type { QuoteVerse } from '@/lib/shareQuote';
 import { VerseText } from './VerseText';
 import { VersionSelect } from './VersionSelect';
 import { TextSizeControl } from './ui';
@@ -60,11 +61,17 @@ function ReaderInner() {
   const versionMeta = versionsQ.data?.find((v) => v.code === version);
 
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [picked, setPicked] = useState<{ n: number; text: string } | null>(null);
+  const [selected, setSelected] = useState<QuoteVerse[]>([]);
+  const selectedKeys = useMemo(() => new Set(selected.map((v) => `${v.book}.${v.chapter}.${v.verse}`)), [selected]);
+  const toggleVerse = useCallback((v: QuoteVerse) => {
+    const k = `${v.book}.${v.chapter}.${v.verse}`;
+    setSelected((cur) => (cur.some((x) => `${x.book}.${x.chapter}.${x.verse}` === k) ? cur.filter((x) => `${x.book}.${x.chapter}.${x.verse}` !== k) : [...cur, v]));
+  }, []);
   const [gotoOpen, setGotoOpen] = useState(false);
   const [versionOpen, setVersionOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const barHidden = useHideOnScroll();
+  useEffect(() => setSelected([]), [version, book, chapter, mode]);
 
   useEffect(() => {
     if (hidden && defaultV) router.replace(readerHref({ v: defaultV, b: sp.get('b') ?? '', c: Number(sp.get('c') ?? 1) || 1, vs: sp.get('vs') ? Number(sp.get('vs')) : null }));
@@ -163,7 +170,7 @@ function ReaderInner() {
             <span className="truncate font-display text-[1.1rem]">{book ? `${bookName} ${chapter}` : 'Elegir libro'}</span>
             <ChevronDown />
           </button>
-          <button type="button" className="tap flex min-h-[36px] items-center gap-0.5 rounded-full bg-sunken px-3 text-[13px] font-semibold hover:bg-raised" aria-haspopup="dialog" aria-label={`Versión: ${version ?? ''}. Cambiar`} onClick={() => setVersionOpen(true)} disabled={!version}>
+          <button type="button" className="tap flex min-h-[36px] items-center gap-0.5 rounded-lg bg-sunken px-3 text-[13px] font-semibold hover:bg-raised" aria-haspopup="dialog" aria-label={`Versión: ${version ?? ''}. Cambiar`} onClick={() => setVersionOpen(true)} disabled={!version}>
             {version}
             <ChevronDown />
           </button>
@@ -230,12 +237,6 @@ function ReaderInner() {
             <h1 className="font-display text-[1.6rem] leading-tight">{bookName} {chapter}</h1>
           </header>
         )}
-        {versionMeta && (statusSuffix(versionMeta) || versionMeta.notice) && (
-          <div className="mb-4" data-testid="version-status">
-            <StatusBadges meta={versionMeta} />
-            <Notice text={versionMeta.notice} />
-          </div>
-        )}
         {bookMissing && (
           <p className="card-soft text-muted">
             La versión {version} no contiene este libro
@@ -253,10 +254,10 @@ function ReaderInner() {
           </div>
         )}
 
-        {data && mode === 'chapter' && <VerseText verses={data.verses} highlight={vsParam} highlightEnd={veParam} onPick={(v) => setPicked({ n: v.verse, text: v.text })} />}
-        {data && mode === 'verse' && <SingleVerse verses={verses} index={vIndex} onPick={(v) => setPicked({ n: v.verse, text: v.text })} onStep={stepVerse} canPrev={vIndex > 0 || !!prev} canNext={vIndex < verses.length - 1 || !!next} />}
+        {data && mode === 'chapter' && <VerseText verses={data.verses} book={book!} chapter={chapter} selected={selectedKeys} highlight={vsParam} highlightEnd={veParam} onPick={toggleVerse} />}
+        {data && mode === 'verse' && <SingleVerse verses={verses} book={book!} chapter={chapter} selected={selectedKeys} index={vIndex} onPick={toggleVerse} onStep={stepVerse} canPrev={vIndex > 0 || !!prev} canNext={vIndex < verses.length - 1 || !!next} />}
         {data && mode === 'continuous' && version && book && (
-          <ContinuousView key={`${version}-${book}-${chapter}`} version={version} start={{ book, chapter }} first={data} highlight={vsParam} highlightEnd={veParam} bookNames={booksQ.data ?? []} onPick={(v) => setPicked({ n: v.verse, text: v.text })} />
+          <ContinuousView key={`${version}-${book}-${chapter}`} version={version} start={{ book, chapter }} first={data} highlight={vsParam} highlightEnd={veParam} bookNames={booksQ.data ?? []} selected={selectedKeys} onPick={toggleVerse} />
         )}
 
         {data && mode === 'chapter' && (
@@ -268,6 +269,15 @@ function ReaderInner() {
               Siguiente →
             </button>
           </nav>
+        )}
+        {data && versionMeta && (statusSuffix(versionMeta) || versionMeta.notice) && (
+          <details className="mt-8 text-sm text-muted" data-testid="version-status">
+            <summary className="cursor-pointer select-none py-2">Detalles de la versión</summary>
+            <div className="pb-2">
+              <StatusBadges meta={versionMeta} />
+              <Notice text={versionMeta.notice} />
+            </div>
+          </details>
         )}
       </article>
 
@@ -303,9 +313,9 @@ function ReaderInner() {
           </div>
           <div>
             <p className="mb-1 text-sm font-medium text-muted">Modo de lectura</p>
-            <div role="group" aria-label="Modo de lectura" className="grid grid-cols-3 rounded-full bg-sunken p-1">
+            <div role="group" aria-label="Modo de lectura" className="grid grid-cols-3 rounded-md bg-sunken p-1">
               {MODES.map((m) => (
-                <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => update({ readingMode: m.id })} className={`min-h-[40px] rounded-full px-1 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
+                <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => update({ readingMode: m.id })} className={`min-h-[40px] rounded-lg px-1 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
                   {m.label}
                 </button>
               ))}
@@ -333,19 +343,19 @@ function ReaderInner() {
         />
       )}
       {version && book && (
-        <VerseActions verse={picked} version={version} book={book} chapter={chapter} onClose={() => setPicked(null)} />
+        <VerseSelection verses={selected} version={versionMeta ?? { code: version }} onClear={() => setSelected([])} />
       )}
     </div>
   );
 }
 
-function SingleVerse({ verses, index, onPick, onStep, canPrev, canNext }: { verses: VerseDto[]; index: number; onPick: (v: VerseDto) => void; onStep: (d: 1 | -1) => void; canPrev: boolean; canNext: boolean }) {
+function SingleVerse({ verses, book, chapter, selected, index, onPick, onStep, canPrev, canNext }: { verses: VerseDto[]; book: string; chapter: number; selected: Set<string>; index: number; onPick: (v: QuoteVerse) => void; onStep: (d: 1 | -1) => void; canPrev: boolean; canNext: boolean }) {
   const v = verses[index];
   if (!v) return null;
   return (
     <div className="flex min-h-[40dvh] flex-col justify-between">
       <div className="animate-fade-in py-6" key={v.verse}>
-        <VerseText verses={[v]} onPick={onPick} />
+        <VerseText verses={[v]} book={book} chapter={chapter} selected={selected} onPick={onPick} />
         <p className="mt-4 text-sm text-muted">
           Versículo {v.verse} de {verses.length}
         </p>
@@ -362,7 +372,7 @@ function SingleVerse({ verses, index, onPick, onStep, canPrev, canNext }: { vers
   );
 }
 
-function ContinuousView({ version, start, first, highlight, highlightEnd, bookNames, onPick }: { version: string; start: { book: string; chapter: number }; first: ChapterDto; highlight: number | null; highlightEnd: number | null; bookNames: { osis: string; name: string }[]; onPick: (v: VerseDto) => void }) {
+function ContinuousView({ version, start, first, highlight, highlightEnd, bookNames, selected, onPick }: { version: string; start: { book: string; chapter: number }; first: ChapterDto; highlight: number | null; highlightEnd: number | null; bookNames: { osis: string; name: string }[]; selected: Set<string>; onPick: (v: QuoteVerse) => void }) {
   const [chain, setChain] = useState<{ book: string; chapter: number }[]>([start]);
   const [tail, setTail] = useState<ChapterDto | null>(first);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -388,7 +398,7 @@ function ContinuousView({ version, start, first, highlight, highlightEnd, bookNa
   return (
     <div>
       {chain.map((c, i) => (
-        <ChapterBlock key={`${c.book}-${c.chapter}`} version={version} target={c} heading={i > 0} bookName={bookNames.find((b) => b.osis === c.book)?.name ?? CANON.find((b) => b.osis === c.book)?.names.es ?? c.book} highlight={i === 0 ? highlight : null} highlightEnd={i === 0 ? highlightEnd : null} onPick={onPick} onLoaded={i === chain.length - 1 ? onLoaded : undefined} preload={i === 0 ? first : undefined} />
+        <ChapterBlock key={`${c.book}-${c.chapter}`} version={version} target={c} heading={i > 0} bookName={bookNames.find((b) => b.osis === c.book)?.name ?? CANON.find((b) => b.osis === c.book)?.names.es ?? c.book} highlight={i === 0 ? highlight : null} highlightEnd={i === 0 ? highlightEnd : null} selected={selected} onPick={onPick} onLoaded={i === chain.length - 1 ? onLoaded : undefined} preload={i === 0 ? first : undefined} />
       ))}
       <div ref={sentinel} aria-hidden="true" className="h-10" />
       {tail && !tail.next && <p className="mt-6 text-center text-sm text-muted">Fin del texto disponible en esta versión.</p>}
@@ -396,7 +406,7 @@ function ContinuousView({ version, start, first, highlight, highlightEnd, bookNa
   );
 }
 
-function ChapterBlock({ version, target, heading, bookName, highlight, highlightEnd, onPick, onLoaded, preload }: { version: string; target: { book: string; chapter: number }; heading: boolean; bookName: string; highlight: number | null; highlightEnd: number | null; onPick: (v: VerseDto) => void; onLoaded?: (c: ChapterDto) => void; preload?: ChapterDto }) {
+function ChapterBlock({ version, target, heading, bookName, highlight, highlightEnd, selected, onPick, onLoaded, preload }: { version: string; target: { book: string; chapter: number }; heading: boolean; bookName: string; highlight: number | null; highlightEnd: number | null; selected: Set<string>; onPick: (v: QuoteVerse) => void; onLoaded?: (c: ChapterDto) => void; preload?: ChapterDto }) {
   const q = useQuery({ queryKey: ['chapter', version, target.book, target.chapter], queryFn: () => loadChapter(version, target.book, target.chapter), ...(preload ? { initialData: preload } : {}) });
   useEffect(() => {
     if (q.data && onLoaded) onLoaded(q.data);
@@ -406,7 +416,7 @@ function ChapterBlock({ version, target, heading, bookName, highlight, highlight
   return (
     <section className="mb-8" aria-label={`${bookName} ${target.chapter}`}>
       {heading && <h2 className="h-page mb-3 mt-8 border-t border-line/70 pt-6 !text-2xl">{`${bookName} ${target.chapter}`}</h2>}
-      <VerseText verses={q.data.verses} highlight={highlight} highlightEnd={highlightEnd} onPick={onPick} />
+      <VerseText verses={q.data.verses} book={target.book} chapter={target.chapter} selected={selected} highlight={highlight} highlightEnd={highlightEnd} onPick={onPick} />
     </section>
   );
 }

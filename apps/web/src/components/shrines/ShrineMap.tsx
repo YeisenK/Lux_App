@@ -243,7 +243,7 @@ export function ShrineMap({ shrines, mode = 'list', userCoords = null, detailFro
   return (
     <div className="space-y-2">
       <div
-        className={`relative z-0 isolate w-full overflow-hidden rounded-2xl border border-line bg-sunken ${heightCls}`}
+        className={`relative z-0 isolate w-full overflow-hidden rounded-lg border border-line bg-sunken ${heightCls}`}
         role="region"
         aria-label={mode === 'single' && shrines[0] ? `Mapa de ${shrines[0].name}` : 'Mapa de santuarios'}
       >

@@ -1,4 +1,4 @@
-import { Serwist } from 'serwist';
+import { NetworkOnly, Serwist } from 'serwist';
 
 declare const self: {
   __SW_MANIFEST: { url: string; revision: string | null }[];
@@ -13,6 +13,7 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: false,
   // La API nunca se cachea aquí: la lectura sin conexión usa IndexedDB (Dexie).
-  runtimeCaching: [],
+  // Los cuadros en alta calidad de Wikimedia se descargan al vuelo y nunca se guardan.
+  runtimeCaching: [{ matcher: ({ url }: { url: URL }) => /(^|\.)wikimedia\.org$/.test(url.hostname), handler: new NetworkOnly() }],
 });
 serwist.addEventListeners();

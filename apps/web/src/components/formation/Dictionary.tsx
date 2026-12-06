@@ -19,7 +19,7 @@ const Sep = ({ i }: { i: number }) => (i > 0 ? <>{', '}</> : null);
 function EntryCard({ e, all, pack }: { e: DictEntry; all: DictEntry[]; pack: FormationPack }) {
   const byId = useMemo(() => new Map(all.map((x) => [x.id, x])), [all]);
   return (
-    <article className="mb-6 rounded-2xl border border-line bg-surface p-4">
+    <article className="mb-6 rounded-lg border border-line bg-surface p-4">
       <p className="eyebrow">{DICT_CATEGORY_LABEL[e.category]}</p>
       <h2 className="mt-1 font-display text-[1.4rem]">{e.term}</h2>
       {e.alt.length > 0 && <p className="text-[14px] text-muted">También: {e.alt.join(', ')}</p>}

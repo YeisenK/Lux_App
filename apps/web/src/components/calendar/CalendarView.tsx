@@ -110,16 +110,15 @@ function DayPanel({ info }: { info: CalendarDayInfo }) {
 
   return (
     <div className="mt-6" data-testid="day-panel" data-date={iso}>
-      <div className="bg-sacred relative overflow-hidden rounded-2xl">
-        <div className="h-1" style={{ backgroundColor: LITURGICAL_SWATCH[day.color] }} aria-hidden />
+      <div className="relative overflow-hidden rounded-md border border-line border-t-2 border-t-lit bg-surface">
         <div className="p-5">
-          <p className="text-[12px] font-medium opacity-70">{formatLongDate(iso)}</p>
-          <h2 className="mt-1 font-display text-[1.5rem] leading-[1.15]" data-testid="day-title">{day.title}</h2>
-          <p className="mt-2 text-[13px] opacity-75">
+          <p className="text-[12px] text-muted">{formatLongDate(iso)}</p>
+          <h2 className="mt-1 font-serif text-[1.5rem] font-semibold leading-[1.15]" data-testid="day-title">{day.title}</h2>
+          <p className="mt-2 text-[13px] text-muted">
             {liturgyLine(day)}
           </p>
-          <p className="mt-1 flex items-center gap-2 text-[13px] opacity-75">
-            <span className="inline-block h-2.5 w-2.5 rounded-full ring-1 ring-white/40" style={{ backgroundColor: LITURGICAL_SWATCH[day.color] }} aria-hidden />
+          <p className="mt-1 flex items-center gap-2 text-[13px] text-muted">
+            <span className="inline-block h-2.5 w-2.5 rounded-sm ring-1 ring-fg/30" style={{ backgroundColor: LITURGICAL_SWATCH[day.color] }} aria-hidden />
             {day.celebration ? `${TYPE[day.celebration.type] ?? ''}${day.celebration.type === 'sunday' || day.celebration.type === 'special' ? '' : ' · '}` : ''}Color litúrgico: {day.colorName.toLowerCase()}
           </p>
         </div>
@@ -128,7 +127,7 @@ function DayPanel({ info }: { info: CalendarDayInfo }) {
       {seasons.length > 0 && (
         <Section title={seasons[0]!.def.name} className="mt-6">
           <p className="mb-3 text-[14px] text-muted">{seasons[0]!.length > 1 ? `Día ${seasons[0]!.dayIndex} de ${seasons[0]!.length}. ` : ''}{seasons[0]!.def.summary}</p>
-          <details className="rounded-2xl border border-line bg-surface p-4">
+          <details className="rounded-lg border border-line bg-surface p-4">
             <summary className="cursor-pointer text-[15px] font-medium">Contenido de la temporada</summary>
             <div className="mt-3"><SeasonContentList season={seasons[0]!} /></div>
           </details>
@@ -172,7 +171,7 @@ function DayPanel({ info }: { info: CalendarDayInfo }) {
       {dev.length > 0 && (
         <Section title="Devociones relacionadas" className="mt-6">
           <div className="flex flex-wrap gap-2">
-            {dev.map((d) => <Link key={d.href} href={d.href} className="tap inline-flex min-h-[36px] items-center rounded-full border border-line px-3.5 text-[14px] hover:bg-sunken">{d.title}</Link>)}
+            {dev.map((d) => <Link key={d.href} href={d.href} className="tap inline-flex min-h-[36px] items-center rounded-lg border border-line px-3.5 text-[14px] hover:bg-sunken">{d.title}</Link>)}
           </div>
         </Section>
       )}

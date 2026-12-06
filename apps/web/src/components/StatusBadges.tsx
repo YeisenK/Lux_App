@@ -23,7 +23,7 @@ export function StatusBadges({ meta, className = '' }: { meta: StatusMeta; class
   return (
     <span className={`inline-flex flex-wrap gap-1 ${className}`}>
       {l.map((x) => (
-        <span key={x} className="rounded-full bg-warn/10 px-2.5 py-0.5 text-[12px] font-medium text-warn">
+        <span key={x} className="rounded-md bg-warn/10 px-2.5 py-0.5 text-[12px] font-medium text-warn">
           {x}
         </span>
       ))}

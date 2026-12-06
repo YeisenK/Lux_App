@@ -38,7 +38,7 @@ export function RoutineEditor() {
     if (routine && !drag) setList(routine.items);
   }, [routine?.items, drag]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (routine === undefined) return <div className="h-40 animate-pulse rounded-2xl bg-sunken" aria-hidden />;
+  if (routine === undefined) return <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
   if (routine === null || !id) {
     return (
       <div className="mx-auto max-w-3xl">
@@ -93,7 +93,7 @@ export function RoutineEditor() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <ScreenHeader back="/rutinas/" title={routine.title || 'Rutina'} actions={list.length > 0 ? <a href={`/rezar/?r=${encodeURIComponent(routine.id)}`} className="tap mr-2 inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-semibold text-ink-fg">Rezar</a> : undefined} />
+      <ScreenHeader back="/rutinas/" title={routine.title || 'Rutina'} actions={list.length > 0 ? <a href={`/rezar/?r=${encodeURIComponent(routine.id)}`} className="tap mr-2 inline-flex min-h-[44px] items-center rounded-lg bg-ink px-5 text-sm font-semibold text-ink-fg">Rezar</a> : undefined} />
 
       <Section>
         <label htmlFor="routine-title" className="eyebrow mb-1.5 block">Nombre</label>
@@ -103,7 +103,7 @@ export function RoutineEditor() {
           maxLength={60}
           onChange={(e) => setTitle(e.target.value)}
           onBlur={() => void updateRoutine(routine.id, { title: title.trim() || 'Mi rutina' })}
-          className="min-h-[48px] w-full rounded-2xl bg-surface px-4 text-[16px] ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-accent"
+          className="min-h-[48px] w-full rounded-lg bg-surface px-4 text-[16px] ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <p className="eyebrow mb-1.5 mt-5">Momento del día</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Momento del día">
@@ -111,9 +111,9 @@ export function RoutineEditor() {
         </div>
       </Section>
 
-      <Section title="Oraciones" action={<button type="button" onClick={() => setPick(true)} className="tap inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-fg px-4 text-sm font-medium text-bg"><PlusIcon size={16} /> Añadir</button>}>
+      <Section title="Oraciones" action={<button type="button" onClick={() => setPick(true)} className="tap inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-fg px-4 text-sm font-medium text-bg"><PlusIcon size={16} /> Añadir</button>}>
         {list.length === 0 ? (
-          <EmptyState icon="hands" title="Esta rutina está vacía" action={<button type="button" onClick={() => setPick(true)} className="tap min-h-[44px] rounded-full bg-fg px-5 text-sm font-medium text-bg">Añadir oraciones</button>}>Elige oraciones, novenas, el Rosario o el Evangelio del día.</EmptyState>
+          <EmptyState icon="hands" title="Esta rutina está vacía" action={<button type="button" onClick={() => setPick(true)} className="tap min-h-[44px] rounded-lg bg-fg px-5 text-sm font-medium text-bg">Añadir oraciones</button>}>Elige oraciones, novenas, el Rosario o el Evangelio del día.</EmptyState>
         ) : (
           <ListGroup>
             {list.map((k, i) => (
@@ -152,7 +152,7 @@ export function RoutineEditor() {
                 <p className="mb-2 text-[15px]">Días</p>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Días de la semana">
                   {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-                    <button key={d} type="button" aria-pressed={reminder.days.includes(d)} aria-label={DAY_NAME[d]} onClick={() => toggleDay(d)} className={`tap grid h-11 min-w-[44px] place-items-center rounded-full px-3 text-[13px] font-medium ring-1 ${reminder.days.includes(d) ? 'bg-fg text-bg ring-fg' : 'bg-surface ring-line hover:bg-sunken'}`}>{DAY_LABEL[d]}</button>
+                    <button key={d} type="button" aria-pressed={reminder.days.includes(d)} aria-label={DAY_NAME[d]} onClick={() => toggleDay(d)} className={`tap grid h-11 min-w-[44px] place-items-center rounded-lg px-3 text-[13px] font-medium ring-1 ${reminder.days.includes(d) ? 'bg-fg text-bg ring-fg' : 'bg-surface ring-line hover:bg-sunken'}`}>{DAY_LABEL[d]}</button>
                   ))}
                 </div>
                 {reminder.days.length === 0 && <p className="mt-2 text-[13px] text-muted">Elige al menos un día para recibir el recordatorio.</p>}
@@ -172,7 +172,7 @@ export function RoutineEditor() {
         {note && <p className="mt-2 text-[13px] text-muted" role="status">{note}</p>}
       </Section>
 
-      <button type="button" onClick={() => setConfirm(true)} className="tap mb-8 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full text-[15px] font-medium text-danger ring-1 ring-line hover:bg-sunken">
+      <button type="button" onClick={() => setConfirm(true)} className="tap mb-8 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg text-[15px] font-medium text-danger ring-1 ring-line hover:bg-sunken">
         <TrashIcon size={18} /> Borrar rutina
       </button>
 
@@ -180,8 +180,8 @@ export function RoutineEditor() {
       <Modal open={confirm} onClose={() => setConfirm(false)} title="¿Borrar esta rutina?" variant="dialog">
         <p className="mb-4 text-sm text-muted">Se borrará «{routine.title}» y su registro de días rezados. Las oraciones del catálogo no se tocan.</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => { void deleteRoutine(routine.id).then(() => router.replace('/rutinas/')); }} className="tap min-h-[44px] rounded-full bg-fg px-5 text-sm font-medium text-bg">Sí, borrar</button>
-          <button type="button" onClick={() => setConfirm(false)} className="tap min-h-[44px] rounded-full px-5 text-sm ring-1 ring-line">Cancelar</button>
+          <button type="button" onClick={() => { void deleteRoutine(routine.id).then(() => router.replace('/rutinas/')); }} className="tap min-h-[44px] rounded-lg bg-fg px-5 text-sm font-medium text-bg">Sí, borrar</button>
+          <button type="button" onClick={() => setConfirm(false)} className="tap min-h-[44px] rounded-lg px-5 text-sm ring-1 ring-line">Cancelar</button>
         </div>
       </Modal>
     </div>

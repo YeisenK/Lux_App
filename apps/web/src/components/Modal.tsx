@@ -50,7 +50,7 @@ export function Modal({ open, onClose, title, children, variant = 'sheet', wide 
   if (!open) return null;
   const pos = variant === 'sheet' ? 'items-end md:items-center' : 'items-center';
   const anim = variant === 'sheet' ? 'animate-slide-up md:animate-pop-in' : 'animate-pop-in';
-  const round = variant === 'sheet' ? 'rounded-t-2xl md:rounded-2xl' : 'rounded-2xl';
+  const round = variant === 'sheet' ? 'rounded-t-2xl md:rounded-lg' : 'rounded-lg';
   return (
     <div className={`fixed inset-0 z-50 flex justify-center ${pos}`}>
       <div className="absolute inset-0 animate-fade-in bg-black/55 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />

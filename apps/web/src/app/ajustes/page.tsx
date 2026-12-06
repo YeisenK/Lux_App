@@ -22,7 +22,7 @@ function Seg<T extends string>({ label, value, options, onChange }: { label: str
   return (
     <div className="mb-4">
       <p className="mb-1 text-sm font-medium">{label}</p>
-      <div role="group" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-2xl bg-sunken p-1">
+      <div role="group" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-lg bg-sunken p-1">
         {options.map((o) => (
           <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)} className={`min-h-[40px] rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${value === o.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
             {o.label}
@@ -141,7 +141,7 @@ export default function Page() {
         </label>
         <Seg<UserSettings['margin']> label="Márgenes" value={s.margin} onChange={(margin) => update({ margin })} options={[{ id: 'narrow', label: 'Estrechos' }, { id: 'normal', label: 'Normales' }, { id: 'wide', label: 'Amplios' }]} />
         <Seg<UserSettings['readingMode']> label="Modo de lectura" value={s.readingMode} onChange={(readingMode) => update({ readingMode })} options={[{ id: 'chapter', label: 'Capítulo' }, { id: 'verse', label: 'Versículo' }, { id: 'continuous', label: 'Continuo' }]} />
-        <p className="reading mt-2 rounded-2xl bg-sunken p-4">
+        <p className="reading mt-2 rounded-lg bg-sunken p-4">
           <sup className="verse-num">1</sup>Vista previa del texto de lectura con el tamaño e interlineado elegidos.
         </p>
       </section>

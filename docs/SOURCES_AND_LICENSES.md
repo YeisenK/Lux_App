@@ -137,3 +137,7 @@ Referencias cruzadas de OpenBible.info (CC-BY), comentario Haydock (1859) y *Cat
 
 ## Oración de las Horas (`hours.es`, ola 2)
 Estructura (salterio de cuatro semanas, tablas de lecturas): datos de hecho consultados el 26-11-2026 en catholic-resources.org (Fr. Felix Just, SJ) y en la tabla de Laudes y Vísperas de la Liturgy Office (Inglaterra y Gales); solo se usan las referencias, no sus textos. Himnos latinos: dominio público (Breviario Romano anterior a 1568). Colectas latinas: Misal/Breviario Romano anteriores a 1970, pendiente de cotejo. Traducciones, invocaciones y rótulos: Composición de Lux, CC BY-SA 4.0. Salmos, cánticos y lecturas: de la Biblia instalada. No contiene texto oficial CEM/CEE/LEV. Detalle en `docs/HORAS.md`.
+
+## Arte sacro (`tools/art`)
+
+Cuadros de Wikimedia Commons en dominio público o CC0, verificados por `tools/art/fetch-art.mjs`. Única excepción: `saint:carlo-acutis`, foto de AndyScott bajo CC BY-SA 4.0, con atribución visible en la Galería y en las imágenes compartidas (ver `tools/art/README.md`). Santa Gianna Beretta Molla: retrato anónimo de 1957 con su hijo, PD-Italy (fotografía simple de más de 20 años en 1996), fuente medicaesposaemae.blogspot.com.

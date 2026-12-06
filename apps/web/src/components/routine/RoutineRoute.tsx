@@ -36,7 +36,7 @@ export function RoutineRoute() {
     return pickRoutine(all, moment, done);
   }, [r, byId, all, done, moment]);
 
-  if (routine === undefined || !done || !cat) return <div className="h-60 animate-pulse rounded-2xl bg-sunken" aria-hidden />;
+  if (routine === undefined || !done || !cat) return <div className="h-60 animate-pulse rounded-lg bg-sunken" aria-hidden />;
   if (!routine || routine.items.length === 0) {
     return (
       <div className="mx-auto max-w-3xl">
@@ -78,7 +78,7 @@ function RoutineIntro({ routine, doneSet, onStart }: { routine: RoutineRow; done
           })}
         </ListGroup>
         <div className="sticky bottom-[calc(5rem+var(--sab))] z-10 mt-6 md:bottom-6">
-          <button type="button" onClick={onStart} className="flex min-h-[58px] w-full items-center justify-center rounded-full bg-ink text-[17px] font-semibold text-ink-fg">
+          <button type="button" onClick={onStart} className="flex min-h-[58px] w-full items-center justify-center rounded-lg bg-ink text-[17px] font-semibold text-ink-fg">
             {label}
           </button>
         </div>

@@ -26,13 +26,13 @@ export function TodayAgenda() {
 
   const routine = useMemo(() => (routines && done && moment ? pickRoutine(routines, moment, done) : null), [routines, done, moment]);
 
-  if (!routines || !done || !moment) return <div className="mb-8 h-40 animate-pulse rounded-2xl bg-sunken" aria-hidden />;
+  if (!routines || !done || !moment) return <div className="mb-8 h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
 
   if (!routines.length || !routine) {
     const hasRoutines = routines.length > 0;
     return (
       <Section title="Tu oración de hoy" className="" action={<Link href="/rutinas/">Mis rutinas</Link>}>
-        <Link href="/rutinas/" className="tap block rounded-2xl border border-line bg-surface p-4">
+        <Link href="/rutinas/" className="tap block rounded-lg border border-line bg-surface p-4">
           <span className="block text-[16px] font-medium">{hasRoutines ? 'Añade oraciones a tu rutina' : 'Crea tu rutina de oración'}</span>
           <span className="mt-0.5 block text-[14px] text-muted">{hasRoutines ? 'Tus rutinas están vacías: elige qué quieres rezar.' : 'Elige las oraciones que quieras rezar cada día, a tu ritmo.'}</span>
         </Link>
@@ -61,7 +61,7 @@ export function TodayAgenda() {
       <p className="-mt-2 mb-3 text-[14px] text-muted" aria-live="polite">
         {isNow ? MOMENT_LABEL[tone] : `Próxima · ${MOMENT_LABEL[tone]}`} · {complete ? 'Todo rezado. Gracias a Dios.' : `${n} de ${routine.items.length}`}
       </p>
-      <Link href={playerHref(routine.id, complete ? 0 : resumeIndex(routine.items, doneSet, null))} className="tap mb-4 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-6 text-[16px] font-semibold text-ink-fg">
+      <Link href={playerHref(routine.id, complete ? 0 : resumeIndex(routine.items, doneSet, null))} className="tap mb-4 flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-ink px-6 text-[16px] font-semibold text-ink-fg">
         <PlayIcon size={18} /> {complete ? 'Rezar de nuevo' : entryLabel(routine.items, doneSet)}
       </Link>
       <Rail>

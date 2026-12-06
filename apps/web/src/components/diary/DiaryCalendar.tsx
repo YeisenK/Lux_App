@@ -12,7 +12,7 @@ export function DiaryCalendar({ ym, onMonth, entries, selected, today, onSelect 
   const nav = 'tap grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-sunken hover:text-fg';
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-3">
+    <div className="rounded-lg border border-line bg-surface p-3">
       <div className="mb-2 flex items-center justify-between">
         <button type="button" className={nav} aria-label="Mes anterior" onClick={() => onMonth(shiftMonth(ym, -1))}>
           <ChevronLeft />

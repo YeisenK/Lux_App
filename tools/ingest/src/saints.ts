@@ -11,7 +11,7 @@ import { WEB_PACKS_DIR, loadPrayerSources } from './prayers';
 
 export const SAINTS_DIR = join(PKG_ROOT, 'sources', 'saints');
 export const SAINTS_PACK_ID = 'saints.es';
-export const SAINTS_VERSION = '2026.11.27.1';
+export const SAINTS_VERSION = '2026.12.06.1';
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const RANKS = ['solemnity', 'feast', 'memorial', 'optional', 'commemoration', 'none'];

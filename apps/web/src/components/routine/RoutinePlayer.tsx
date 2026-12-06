@@ -174,7 +174,7 @@ export function RoutinePlayer({ routine, initial }: { routine: RoutineRow; initi
     <Shell art={art?.src}>
       <header className="shrink-0 px-3 pt-2">
         <div className="flex min-h-[48px] items-center gap-1">
-          <button type="button" onClick={exit} className="flex min-h-[44px] items-center gap-1 rounded-full px-3 text-sm text-muted hover:text-fg" aria-label="Salir y guardar dónde voy">
+          <button type="button" onClick={exit} className="flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm text-muted hover:text-fg" aria-label="Salir y guardar dónde voy">
             <CloseIcon /> <span className="hidden sm:inline">Salir</span>
           </button>
           <div className="min-w-0 flex-1 text-center">
@@ -225,13 +225,13 @@ export function RoutinePlayer({ routine, initial }: { routine: RoutineRow; initi
 
       <footer className="shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
         <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
-          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="btn !min-h-[56px] !rounded-full !px-5 text-base" aria-label="Paso anterior">
+          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="btn !min-h-[56px] !rounded-lg !px-5 text-base" aria-label="Paso anterior">
             <ChevronLeft /> <span className="hidden min-[400px]:inline">Anterior</span>
           </button>
           <div className="flex min-w-[44px] flex-1 justify-center">
             {!paused && audioKey && <PrayerAudioButton clipKey={audioKey} autoPlay={settings.rosaryAutoplay} onEnded={() => settings.rosaryAutoplay && advRef.current()} />}
           </div>
-          <button type="button" onClick={onPrimary} className="btn btn-primary !min-h-[56px] !rounded-full !px-7 text-base" aria-label={primaryLabel === 'Amén' ? 'Amén: marcar como rezada y seguir' : primaryLabel}>
+          <button type="button" onClick={onPrimary} className="btn btn-primary !min-h-[56px] !rounded-lg !px-7 text-base" aria-label={primaryLabel === 'Amén' ? 'Amén: marcar como rezada y seguir' : primaryLabel}>
             {primaryLabel} {primaryLabel === 'Siguiente' && <ChevronRight />}
           </button>
         </div>
@@ -244,10 +244,10 @@ export function RoutinePlayer({ routine, initial }: { routine: RoutineRow; initi
             <p className="font-display text-[1.7rem] font-semibold leading-tight">{routine.title}</p>
             <p className="mt-1 text-[14px] text-muted">{stepLabel(i, total, title)}. Tu lugar se guarda.</p>
             <div className="mt-6 flex flex-col gap-3">
-              <button type="button" autoFocus onClick={() => setPaused(false)} className="btn btn-primary !min-h-[56px] !rounded-full text-base">
+              <button type="button" autoFocus onClick={() => setPaused(false)} className="btn btn-primary !min-h-[56px] !rounded-lg text-base">
                 <PlayIcon size={20} /> Seguir rezando
               </button>
-              <button type="button" onClick={exit} className="btn !min-h-[52px] !rounded-full">Salir y guardar</button>
+              <button type="button" onClick={exit} className="btn !min-h-[52px] !rounded-lg">Salir y guardar</button>
             </div>
             <div className="mt-6 flex justify-center">
               <TextSizeControl value={settings.prayerFontScale} onChange={(v) => update({ prayerFontScale: v })} />
@@ -266,7 +266,6 @@ function Shell({ children, art }: { children: React.ReactNode; art?: string }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={art} alt="" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full scale-110 object-cover opacity-25 blur-2xl" />
       )}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-80" style={{ background: 'radial-gradient(80% 100% at 50% 0%, rgb(var(--gold) / 0.14), transparent 70%)' }} aria-hidden />
       <div className="relative flex min-h-0 flex-1 flex-col">{children}</div>
     </div>
   );
@@ -279,7 +278,7 @@ function Closing({ routine }: { routine: RoutineRow }) {
   const n = routine.items.filter((k) => done?.get(routine.id)?.has(k)).length;
   const all = n >= routine.items.length;
   return (
-    <div className="theme-prayer fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-sacred px-6 text-center" style={SAFE} role="region" aria-label="Rutina completada">
+    <div className="theme-prayer fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-bg px-6 text-center" style={SAFE} role="region" aria-label="Rutina completada">
       <div className="my-auto flex max-w-md flex-col items-center py-10 animate-rise-in">
         <span className="mb-6 grid h-16 w-16 place-items-center rounded-full ring-2 ring-[rgb(var(--gold))] text-[rgb(var(--gold))]"><CheckIcon size={30} /></span>
         <h1 className="font-display text-[2.2rem] leading-tight">{all ? 'Rutina completada' : 'Rutina terminada'}</h1>
@@ -289,8 +288,8 @@ function Closing({ routine }: { routine: RoutineRow }) {
         {(days ?? 0) > 0 && <p className="mt-6 text-[1.1rem] font-medium opacity-90" role="status">{days === 1 ? '1 día seguido rezando' : `${days} días seguidos rezando`}</p>}
         <p className="mt-2 font-display text-[1.1rem] opacity-75">Que Dios te bendiga.</p>
         <div className="mt-9 flex w-full flex-col gap-3">
-          <Link href="/" className="flex min-h-[56px] items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-[#0b0b12]">Volver a Inicio</Link>
-          <Link href="/orar/" className="flex min-h-[52px] items-center justify-center rounded-full px-6 text-base ring-1 ring-white/25">Ir a Orar</Link>
+          <Link href="/" className="flex min-h-[56px] items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#0b0b12]">Volver a Inicio</Link>
+          <Link href="/orar/" className="flex min-h-[52px] items-center justify-center rounded-lg px-6 text-base ring-1 ring-white/25">Ir a Orar</Link>
         </div>
       </div>
     </div>

@@ -50,7 +50,7 @@ test('primer uso con bienvenida y lectura, búsqueda, marcadores e historial sin
   // Marcador.
   await page.goto('/leer/?v=BLL&b=Gen&c=1');
   await page.locator('#v-1').click();
-  await page.getByRole('button', { name: 'Guardar marcador' }).click();
+  await page.getByRole('button', { name: 'Marcador', exact: true }).click();
   await expect(page.getByText('Marcador guardado')).toBeVisible();
   await page.keyboard.press('Escape');
   await page.waitForTimeout(2500); // el historial se guarda con debounce de 1,5 s

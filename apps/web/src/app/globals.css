@@ -15,7 +15,7 @@
 }
 
 /*
- * Paleta «Hallow» (docs/DISENO_V2.md §Color). Oscuro por defecto: fondos casi negros con matiz
+ * Paleta (docs/DISENO_V3.md; antes «Hallow», DISENO_V2.md). Oscuro por defecto: fondos casi negros con matiz
  * azul-violeta, texto blanco, secundario gris lavanda, acento violeta-lavanda y oro solo para progreso.
  * Claro: mismo acento (más profundo para AA). Sepia: solo como tema de lectura.
  */
@@ -51,8 +51,8 @@
 }
 /* Negro: negro puro (OLED), grises neutros y acento plata (monocromo, sin dorado ni azul). También rige las pantallas de oración. */
 :root[data-theme='black'], :root[data-theme='black'] .theme-prayer {
-  --bg: 0 0 0; --surface: 14 14 14; --sunken: 20 20 20; --raised: 26 26 26;
-  --fg: 236 236 238; --muted: 150 150 156; --line: 38 38 38;
+  --bg: 0 0 0; --surface: 23 23 26; --sunken: 30 30 34; --raised: 36 36 40;
+  --fg: 236 236 238; --muted: 160 160 168; --line: 38 38 42;
   --accent: 214 214 218; --accent-fg: 0 0 0; --accent-fill: 190 190 196;
   --ink: 255 255 255; --ink-fg: 0 0 0;
   --gold: 214 214 218; --gold-soft: 34 34 36;
@@ -87,25 +87,46 @@ input, progress { accent-color: rgb(var(--accent-fill)); }
 mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding: 0 1px; }
 
 @layer components {
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-line bg-transparent px-4 text-sm font-medium transition-colors hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply min-h-[48px] rounded-full border-transparent bg-ink px-6 text-[15px] font-semibold text-ink-fg hover:bg-ink hover:opacity-90; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line bg-transparent px-4 text-sm font-medium transition-colors hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply min-h-[48px] rounded-lg border-transparent bg-ink px-6 text-[15px] font-semibold text-ink-fg hover:bg-ink hover:opacity-90; }
   .btn-danger { @apply border-transparent bg-danger text-white hover:bg-danger hover:opacity-90; }
-  .input { @apply min-h-[44px] w-full rounded-xl border border-line bg-surface px-3 text-base text-fg placeholder:text-muted; }
-  .card { @apply rounded-2xl border border-line bg-surface p-4; }
+  .input { @apply min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 text-base text-fg placeholder:text-muted; }
+  .card { @apply rounded-lg border border-line bg-surface p-4; }
   .h-page { @apply font-display text-[1.9rem] leading-[1.15]; }
   .eyebrow { @apply text-[12px] font-medium text-muted; }
-  .card-soft { @apply rounded-2xl border border-line bg-surface p-4; }
+  .card-soft { @apply rounded-lg border border-line bg-surface p-4; }
   .tap { @apply transition-[transform,background-color,opacity] duration-150 active:scale-[0.985]; }
   .pb-safe { padding-bottom: var(--sab); }
 }
-/* Fuera de @layer para que Tailwind no los purgue (se usan con nombres dinámicos). */
-/* Degradados profundos «Hallow» (violeta → azul noche, ámbar → ciruela) por momento del día */
-.bg-moment-morning { background: radial-gradient(120% 90% at 85% 0%, #7a4a2c 0%, transparent 55%), linear-gradient(165deg, #4a2a44 0%, #24173a 50%, #0e0c18 100%); color: #fbf7f2; }
-.bg-moment-midday { background: radial-gradient(120% 90% at 85% 0%, #5a4fb0 0%, transparent 55%), linear-gradient(165deg, #2f2a6e 0%, #1a1f4a 50%, #0b0c1a 100%); color: #f4f3fa; }
-.bg-moment-afternoon { background: radial-gradient(120% 90% at 85% 0%, #8a5428 0%, transparent 55%), linear-gradient(165deg, #5a2a40 0%, #2e1832 50%, #110b16 100%); color: #fbf5ef; }
-.bg-moment-night { background: radial-gradient(120% 90% at 85% 0%, #3c3394 0%, transparent 55%), linear-gradient(165deg, #1e1d52 0%, #12163a 50%, #08080f 100%); color: #f1f0fa; }
-.bg-sacred { background: radial-gradient(120% 90% at 85% 0%, #4b3fa0 0%, transparent 55%), linear-gradient(165deg, #2a2160 0%, #151a3c 55%, #0a0a12 100%); color: #f4f3fa; }
+/*
+ * Color litúrgico del día (docs/DISENO_V3.md): lo pone <LitColor/> en <html data-lit>. --lit es el tono sobrio
+ * (filetes, marcas), --lit-text la versión legible sobre el fondo del tema (clara en oscuro, oscura en claro)
+ * y sustituye al acento. Sin dato queda el respaldo neutro (plata del tema).
+ */
+:root { --lit: 120 120 126; --lit-fg: 255 255 255; --lit-text: 214 214 218; }
+:root[data-theme='light'], :root[data-theme='sepia'] { --lit-text: 60 60 66; }
+:root[data-lit='violet'] { --lit: 91 63 138; --lit-fg: 255 255 255; --lit-text: 194 168 240; }
+:root[data-lit='violet'][data-theme='light'], :root[data-lit='violet'][data-theme='sepia'] { --lit-text: 91 63 138; }
+:root[data-lit='green'] { --lit: 47 106 67; --lit-fg: 255 255 255; --lit-text: 143 207 159; }
+:root[data-lit='green'][data-theme='light'], :root[data-lit='green'][data-theme='sepia'] { --lit-text: 47 106 67; }
+:root[data-lit='red'] { --lit: 161 43 43; --lit-fg: 255 255 255; --lit-text: 240 154 143; }
+:root[data-lit='red'][data-theme='light'], :root[data-lit='red'][data-theme='sepia'] { --lit-text: 161 43 43; }
+:root[data-lit='white'] { --lit: 184 149 64; --lit-fg: 26 20 8; --lit-text: 227 195 122; }
+:root[data-lit='white'][data-theme='light'], :root[data-lit='white'][data-theme='sepia'] { --lit-text: 128 96 20; }
+:root[data-lit='rose'] { --lit: 168 74 110; --lit-fg: 255 255 255; --lit-text: 240 168 196; }
+:root[data-lit='rose'][data-theme='light'], :root[data-lit='rose'][data-theme='sepia'] { --lit-text: 160 60 100; }
+:root[data-lit] { --accent: var(--lit-text); }
 
+/* Pantallas de oración (siempre oscuras): versión clara del color aunque el tema sea claro. */
+.theme-prayer { --lit-text: 214 214 218; }
+:root[data-lit='violet'] .theme-prayer { --lit-text: 194 168 240; }
+:root[data-lit='green'] .theme-prayer { --lit-text: 143 207 159; }
+:root[data-lit='red'] .theme-prayer { --lit-text: 240 154 143; }
+:root[data-lit='white'] .theme-prayer { --lit-text: 227 195 122; }
+:root[data-lit='rose'] .theme-prayer { --lit-text: 240 168 196; }
+:root[data-lit] .theme-prayer { --accent: var(--lit-text); }
+
+.label-lit { @apply text-[12px] font-semibold uppercase tracking-[0.04em]; color: rgb(var(--lit-text)); }
 .font-display { font-weight: 700; letter-spacing: -0.02em; }
 
 .prayer-text { font-family: var(--font-serif), Georgia, serif; font-size: calc(1.15rem * var(--prayer-scale, 1)); line-height: 1.7; }

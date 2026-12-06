@@ -9,7 +9,7 @@ export function DayActivity({ date }: { date: string }) {
   const a = useLiveQuery(() => loadDayActivity(date, getDb()), [date]);
   if (!a || isEmptyActivity(a)) return null;
   return (
-    <section className="rounded-2xl border border-line bg-surface px-4 py-3" aria-label="Actividad registrada ese día">
+    <section className="rounded-lg border border-line bg-surface px-4 py-3" aria-label="Actividad registrada ese día">
       <p className="mb-2 text-[13px] font-medium text-muted">Registrado en la app este día</p>
       <ul className="space-y-1.5 text-[14.5px]">
         {a.routines.map((r, i) => (

@@ -20,6 +20,66 @@ interface ArtEntry extends Art {
 const ENTRIES: ArtEntry[] = [
   {
     "keys": [
+      "virgen:madonna-palafrenieri"
+    ],
+    "src": "/art/virgen-madonna-palafrenieri.webp",
+    "title": "La Madonna dei Palafrenieri",
+    "artist": "Caravaggio",
+    "year": "1605-1606",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_La_Madonna_dei_Palafrenieri,_1605,_110.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%"
+  },
+  {
+    "keys": [
+      "virgen:mujer-apocalipsis-rubens"
+    ],
+    "src": "/art/virgen-mujer-apocalipsis-rubens.webp",
+    "title": "La Virgen como Mujer del Apocalipsis",
+    "artist": "Pedro Pablo Rubens",
+    "year": "h. 1623-1624",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Virgin_as_the_Woman_of_the_Apocalypse_-_85.PB.146_-_J._Paul_Getty_Museum.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%"
+  },
+  {
+    "keys": [
+      "virgen:mujer-apocalipsis-luna"
+    ],
+    "src": "/art/virgen-mujer-apocalipsis-luna.webp",
+    "title": "La Mujer del Apocalipsis sobre la luna",
+    "artist": "Pedro Pablo Rubens",
+    "year": "h. 1623-1624",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Virgin_as_the_apocalyptic_woman_on_the_moon.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%"
+  },
+  {
+    "keys": [
+      "virgen:inmaculada-tiepolo"
+    ],
+    "src": "/art/virgen-inmaculada-tiepolo.webp",
+    "title": "La Inmaculada Concepción",
+    "artist": "Giovanni Battista Tiepolo",
+    "year": "h. 1767-1768",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_The_Immaculate_Conception_-_WGA22365.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%"
+  },
+  {
+    "keys": [
+      "virgen:inmaculada-rubens"
+    ],
+    "src": "/art/virgen-inmaculada-rubens.webp",
+    "title": "La Inmaculada Concepción",
+    "artist": "Pedro Pablo Rubens",
+    "year": "h. 1628",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Immaculate_Conception_-_WGA20251.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%"
+  },
+  {
+    "keys": [
       "mystery:joyful-1",
       "saint:anunciacion-del-senor"
     ],
@@ -5607,6 +5667,29 @@ const ENTRIES: ArtEntry[] = [
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anacleto_Gonz%C3%A1lez_Flores_(1919).jpg",
     "license": "Public domain",
     "focus": "35% 22%"
+  },
+  {
+    "keys": [
+      "saint:gianna-beretta-molla"
+    ],
+    "src": "/art/saint-gianna-beretta-molla.webp",
+    "title": "Santa Gianna Beretta Molla con su hijo",
+    "artist": "Fotografía anónima",
+    "year": "1957",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GiannaBerettaMolla-2.jpg",
+    "license": "Public domain",
+    "focus": "60% 40%"
+  },
+  {
+    "keys": [
+      "saint:carlo-acutis"
+    ],
+    "src": "/art/saint-carlo-acutis.webp",
+    "title": "San Carlo Acutis (relieve del santuario, iglesia del Corpus Christi, Covent Garden)",
+    "artist": "AndyScott",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Covent_Garden,_Corpus_Christi_Catholic_Church,_Carlo_Acutis_memorial_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "focus": "50% 25%"
   }
 ];
 // </GENERADO>
@@ -5674,8 +5757,8 @@ export function fullResUrl(art: Pick<Art, 'sourceUrl'>): string {
   return m ? `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}` : art.sourceUrl;
 }
 
-export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Santos' | 'Libros' | 'Otras';
-export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Santos', 'Libros', 'Otras'];
+export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Santos' | 'Virgen María' | 'Libros' | 'Otras';
+export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Santos', 'Virgen María', 'Libros', 'Otras'];
 
 export interface GalleryWork extends Art {
   category: GalleryCategory;
@@ -5687,6 +5770,7 @@ function categoryOf(keys: string[]): GalleryCategory {
   if (k.startsWith('prayer:')) return 'Oraciones';
   if (k.startsWith('novena:')) return 'Novenas';
   if (k.startsWith('saint:')) return 'Santos';
+  if (k.startsWith('virgen:')) return 'Virgen María';
   if (k.startsWith('book:')) return 'Libros';
   return 'Otras';
 }

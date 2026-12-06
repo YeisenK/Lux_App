@@ -192,3 +192,46 @@ describe('fuentes reales de oraciones', () => {
     for (const x of [...src.novenas, ...src.prayers]) for (const s of x.saints ?? []) expect(s, x.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 });
+
+describe('oraciones y novena por la vida', () => {
+  const src = loadPrayerSources();
+  const p = (id: string) => src.prayers.find((x) => x.id === id)!;
+  it('la oración de Evangelium vitae 105 es el texto oficial íntegro, atribuido y con fuente', () => {
+    const ev = p('oh-maria-aurora-del-mundo-nuevo');
+    expect(ev.nature).toBe('saint');
+    expect(ev.text.startsWith('Oh María,\naurora del mundo nuevo,\nMadre de los vivientes,')).toBe(true);
+    expect(ev.text.endsWith('para alabanza y gloria de Dios Creador\ny amante de la vida.')).toBe(true);
+    expect(ev.text.split('\n')).toHaveLength(26);
+    expect(ev.sources![0]!.url).toMatch(/vatican\.va\/.*evangelium-vitae/);
+  });
+  it('la novena por la vida: nueve días, Anunciación, Rosario y oración final de Evangelium vitae', () => {
+    const n = src.novenas.find((x) => x.id === 'por-la-vida-y-por-las-madres')!;
+    expect(n.nature).toBe('original');
+    expect(n.days).toHaveLength(9);
+    expect(n.feast).toMatchObject({ month: 3, day: 25 });
+    expect(n.closing.some((s) => 'prayer' in s && s.prayer === 'oh-maria-aurora-del-mundo-nuevo')).toBe(true);
+    expect(n.purpose).toMatch(/Santo Rosario/);
+    for (const d of n.days) expect(d.reflection, `día ${d.day}`).toMatch(/^\*\*Intención:\*\*/);
+  });
+  it('la oración después de un aborto invita a la Reconciliación sin inventar teléfonos', () => {
+    const o = p('oracion-de-esperanza-despues-de-un-aborto');
+    expect(o.nature).toBe('original');
+    expect(o.text).toMatch(/Reconciliación/);
+    expect(o.context).toMatch(/sacerdote/);
+    expect(JSON.stringify(o)).not.toMatch(/\b\d{3}[ -]?\d{3}[ -]?\d{3,4}\b|HOPE/);
+  });
+  it('la oración a Guadalupe no usa patronazgos no oficiales', () => {
+    expect(p('a-guadalupe-por-los-ninos-por-nacer').text).not.toMatch(/patron/i);
+  });
+  it('la oración a san Carlo Acutis ya no pide su canonización', () => {
+    const c = p('oracion-a-san-carlo-acutis');
+    expect(c.saints).toEqual(['carlo-acutis']);
+    expect(c.text).not.toMatch(/conduciendo a Carlo entre los santos/);
+    expect(c.context).toMatch(/adapta solo la frase final/);
+  });
+  it('las oraciones por la vida están en la categoría «vida»', () => {
+    for (const id of ['oh-maria-aurora-del-mundo-nuevo', 'oracion-de-esperanza-despues-de-un-aborto', 'a-guadalupe-por-los-ninos-por-nacer', 'por-los-ancianos-y-enfermos-graves', 'oracion-a-santa-gianna-beretta-molla', 'oracion-por-un-embarazo']) {
+      expect(p(id).categories, id).toContain('vida');
+    }
+  });
+});

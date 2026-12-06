@@ -50,7 +50,7 @@ export function PrayerReader() {
     return (
       <div className="mx-auto max-w-2xl">
         <ScreenHeader back="/orar/" title="Oración no encontrada" />
-        <EmptyState icon="book" title="No encontramos esa oración" action={<Link href="/oraciones/" className="tap inline-flex min-h-[44px] items-center rounded-full bg-fg px-5 text-sm font-medium text-bg">Ver todas las oraciones</Link>} />
+        <EmptyState icon="book" title="No encontramos esa oración" action={<Link href="/oraciones/" className="tap inline-flex min-h-[44px] items-center rounded-lg bg-fg px-5 text-sm font-medium text-bg">Ver todas las oraciones</Link>} />
       </div>
     );
   }
@@ -105,7 +105,7 @@ export function PrayerReader() {
       />
 
       {p.rubric && (
-        <aside className="mb-5 rounded-2xl bg-sunken px-4 py-3 text-[14px] leading-relaxed" aria-label="Indicación">
+        <aside className="mb-5 rounded-lg bg-sunken px-4 py-3 text-[14px] leading-relaxed" aria-label="Indicación">
           <p className="eyebrow mb-0.5">Indicación</p>
           {p.rubric}
         </aside>
@@ -145,7 +145,7 @@ export function PrayerReader() {
       )}
 
       <div className="mb-8 flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={() => void markPrayed()} disabled={prayed} className="tap inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-ink-fg disabled:bg-ok disabled:text-white">
+        <button type="button" onClick={() => void markPrayed()} disabled={prayed} className="tap inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg bg-ink px-6 text-[15px] font-semibold text-ink-fg disabled:bg-ok disabled:text-white">
           {prayed ? <><CheckIcon size={20} /> Rezada</> : 'Marcar como rezada'}
         </button>
         <PrayerAddToRoutine itemKey={key} title={p.title} />
@@ -160,9 +160,9 @@ export function PrayerReader() {
             {p.scripture.map((s) => {
               const ref = tryParseReference(s);
               return ref ? (
-                <Link key={s} href={refHref(ref, version)} className="tap inline-flex min-h-[44px] items-center rounded-full bg-surface px-4 text-[14px] ring-1 ring-line hover:bg-sunken">{formatReference(ref)}</Link>
+                <Link key={s} href={refHref(ref, version)} className="tap inline-flex min-h-[44px] items-center rounded-lg bg-surface px-4 text-[14px] ring-1 ring-line hover:bg-sunken">{formatReference(ref)}</Link>
               ) : (
-                <span key={s} className="inline-flex min-h-[44px] items-center rounded-full bg-surface px-4 text-[14px] ring-1 ring-line">{s}</span>
+                <span key={s} className="inline-flex min-h-[44px] items-center rounded-lg bg-surface px-4 text-[14px] ring-1 ring-line">{s}</span>
               );
             })}
           </div>
@@ -191,7 +191,7 @@ export function PrayerReader() {
       {p.saints && p.saints.length > 0 && (
         <Section title="Santo o advocación">
           <div className="mb-3 flex flex-wrap gap-2">
-            {p.saints.map((sid) => <Link key={sid} href={`/oraciones/santos/?s=${encodeURIComponent(sid)}`} className="tap inline-flex min-h-[44px] items-center rounded-full bg-surface px-4 text-[14px] ring-1 ring-line hover:bg-sunken">{SAINT_PATRONAGE[sid]?.name ?? saintLabel(sid)}</Link>)}
+            {p.saints.map((sid) => <Link key={sid} href={`/oraciones/santos/?s=${encodeURIComponent(sid)}`} className="tap inline-flex min-h-[44px] items-center rounded-lg bg-surface px-4 text-[14px] ring-1 ring-line hover:bg-sunken">{SAINT_PATRONAGE[sid]?.name ?? saintLabel(sid)}</Link>)}
           </div>
           {relatedFeastNovenas(cat, p.saints).length > 0 && (
             <ul className="space-y-1 text-[14px]">{relatedFeastNovenas(cat, p.saints).map((n) => <li key={n.id}><Link className="text-accent underline" href={`/novena/?id=${encodeURIComponent(n.id)}`}>{n.title}</Link>{n.feast ? ` · ${n.feast.label}` : ''}</li>)}</ul>

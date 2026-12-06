@@ -33,8 +33,8 @@ import { isScheduled, nextFeastDate } from '@/lib/prayers/schedule';
 import { useNovenaProgress, useToday } from './RoutineData';
 import { plural } from './RoutineItems';
 
-const btnPrimary = 'tap inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-fg px-6 text-[16px] font-medium text-bg disabled:opacity-60';
-const btnGhost = 'tap inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium ring-1 ring-line hover:bg-sunken';
+const btnPrimary = 'tap inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-fg px-6 text-[16px] font-medium text-bg disabled:opacity-60';
+const btnGhost = 'tap inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-medium ring-1 ring-line hover:bg-sunken';
 
 function Steps({ steps, cat, variants, group }: { steps: PrayerStep[]; cat: PrayerCatalog; variants: Record<string, string>; group?: boolean }) {
   return (
@@ -109,7 +109,7 @@ function Reading({ reference }: { reference: string }) {
       )}
       {p?.fallback && <p className="mt-2 text-[12px] text-muted">Texto de {p.version.name ?? p.version.code}.</p>}
       {!p && !q.isLoading && <p className="mt-1 text-[13px] text-muted">Instala una Biblia en español en Contenido para leer el texto aquí.</p>}
-      {href && <Link href={href} className="tap mt-3 inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium ring-1 ring-line hover:bg-sunken">Abrir en el lector</Link>}
+      {href && <Link href={href} className="tap mt-3 inline-flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium ring-1 ring-line hover:bg-sunken">Abrir en el lector</Link>}
     </div>
   );
 }
@@ -130,7 +130,7 @@ export function NovenaDetail() {
   const [schedule, setSchedule] = useState(false);
   const [group] = useGroupMode();
 
-  if (isLoading || progress === undefined) return <div className="h-40 animate-pulse rounded-2xl bg-sunken" aria-hidden />;
+  if (isLoading || progress === undefined) return <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
   const novena: Novena | undefined = cat?.novenaById.get(id);
   if (!cat || !novena) {
     return (
@@ -191,7 +191,7 @@ export function NovenaDetail() {
             </Link>
           ))}
         </div>
-        {p?.intention && <p className="mb-6 rounded-2xl bg-sunken px-4 py-3 text-[14px]"><span className="eyebrow mr-2">Tu intención</span>{p.intention}</p>}
+        {p?.intention && <p className="mb-6 rounded-lg bg-sunken px-4 py-3 text-[14px]"><span className="eyebrow mr-2">Tu intención</span>{p.intention}</p>}
         {suggested && cur && suggested > cur && !isDone && daysBehind(p!, total, today) > 0 && <p className="mb-6 text-[13px] text-muted" role="status">Por el calendario tocaría el día {suggested}; puedes seguir a tu ritmo.</p>}
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -213,9 +213,9 @@ export function NovenaDetail() {
 
         <div className="mt-8 space-y-3">
           {isDone ? (
-            <div className="flex items-center justify-between gap-3 rounded-2xl bg-ok/10 px-4 py-3 text-ok">
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-ok/10 px-4 py-3 text-ok">
               <span className="flex items-center gap-2 font-medium"><CheckIcon size={20} /> Día completado</span>
-              <button type="button" onClick={() => void unmarkDay(id, dayParam)} className="tap min-h-[44px] rounded-full px-3 text-sm underline">Desmarcar</button>
+              <button type="button" onClick={() => void unmarkDay(id, dayParam)} className="tap min-h-[44px] rounded-lg px-3 text-sm underline">Desmarcar</button>
             </div>
           ) : (
             <button type="button" disabled={busy} onClick={() => void finish()} className={btnPrimary}><CheckIcon size={20} /> Día completado</button>
@@ -252,25 +252,25 @@ export function NovenaDetail() {
         {!running && !finished && (
           <>
             <label htmlFor="intention" className="mb-1 block text-[13px] font-medium opacity-80">Tu intención (opcional)</label>
-            <input id="intention" value={intention} maxLength={200} onChange={(e) => setIntention(e.target.value)} placeholder="Por quién o por qué rezas" className="mb-3 min-h-[48px] w-full rounded-2xl border border-white/15 bg-white/10 px-4 text-[16px] text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/70" />
+            <input id="intention" value={intention} maxLength={200} onChange={(e) => setIntention(e.target.value)} placeholder="Por quién o por qué rezas" className="mb-3 min-h-[48px] w-full rounded-lg border border-white/15 bg-white/10 px-4 text-[16px] text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/70" />
           </>
         )}
         {running ? (
-          <Link href={href(cur ?? total)} className="tap inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-white px-6 text-[16px] font-semibold text-[#0b0b12]">Continuar: día {cur ?? total}</Link>
+          <Link href={href(cur ?? total)} className="tap inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white px-6 text-[16px] font-semibold text-[#0b0b12]">Continuar: día {cur ?? total}</Link>
         ) : finished ? (
-          <button type="button" onClick={() => setConfirm('restart')} className="tap inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-white px-6 text-[16px] font-semibold text-[#0b0b12]">Volver a hacerla</button>
+          <button type="button" onClick={() => setConfirm('restart')} className="tap inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white px-6 text-[16px] font-semibold text-[#0b0b12]">Volver a hacerla</button>
         ) : (
-          <button type="button" disabled={busy || total === 0} onClick={() => void begin()} className="tap inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-white px-6 text-[16px] font-semibold text-[#0b0b12] disabled:opacity-60">Comenzar la novena</button>
+          <button type="button" disabled={busy || total === 0} onClick={() => void begin()} className="tap inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white px-6 text-[16px] font-semibold text-[#0b0b12] disabled:opacity-60">Comenzar la novena</button>
         )}
       </HeroCard>
 
-      {p?.intention && <p className="mb-6 rounded-2xl bg-sunken px-4 py-3 text-[14px]"><span className="eyebrow mr-2">Tu intención</span>{p.intention}</p>}
+      {p?.intention && <p className="mb-6 rounded-lg bg-sunken px-4 py-3 text-[14px]"><span className="eyebrow mr-2">Tu intención</span>{p.intention}</p>}
 
       {(running || finished) && (
         <Section title="Los días">
           <div className="grid grid-cols-5 gap-2 sm:grid-cols-9">
             {novena.days.map((x) => (
-              <Link key={x.day} href={href(x.day)} aria-label={`Día ${x.day}${p?.done[x.day] ? ' (hecho)' : ''}`} className={`tap grid h-12 place-items-center rounded-2xl text-[15px] font-semibold ring-1 ${p?.done[x.day] ? 'bg-ok/15 text-ok ring-ok/30' : x.day === cur ? 'bg-fg text-bg ring-fg' : 'bg-surface ring-line'}`}>
+              <Link key={x.day} href={href(x.day)} aria-label={`Día ${x.day}${p?.done[x.day] ? ' (hecho)' : ''}`} className={`tap grid h-12 place-items-center rounded-lg text-[15px] font-semibold ring-1 ${p?.done[x.day] ? 'bg-ok/15 text-ok ring-ok/30' : x.day === cur ? 'bg-fg text-bg ring-fg' : 'bg-surface ring-line'}`}>
                 {p?.done[x.day] ? <CheckIcon size={18} /> : x.day}
               </Link>
             ))}
@@ -290,7 +290,7 @@ export function NovenaDetail() {
             {feastDate && novena.feast && <p className="mb-3 text-[14px]">{novena.feast.label}: <strong>{new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${feastDate}T00:00:00Z`))}</strong></p>}
             {novena.saints && novena.saints.length > 0 && (
               <div className="mb-3 flex flex-wrap gap-2">
-                {novena.saints.map((sid) => <Link key={sid} href={`/oraciones/santos/?s=${encodeURIComponent(sid)}`} className="tap inline-flex min-h-[44px] items-center rounded-full bg-surface px-4 text-[14px] ring-1 ring-line hover:bg-sunken">{SAINT_PATRONAGE[sid]?.name ?? saintLabel(sid)}</Link>)}
+                {novena.saints.map((sid) => <Link key={sid} href={`/oraciones/santos/?s=${encodeURIComponent(sid)}`} className="tap inline-flex min-h-[44px] items-center rounded-lg bg-surface px-4 text-[14px] ring-1 ring-line hover:bg-sunken">{SAINT_PATRONAGE[sid]?.name ?? saintLabel(sid)}</Link>)}
               </div>
             )}
             {related.length > 0 && <ul className="space-y-1 text-[14px]">{related.map((r) => <li key={r.id}><Link className="text-accent underline" href={`/novena/?id=${encodeURIComponent(r.id)}`}>{r.title}</Link>{r.feast ? ` · ${r.feast.label}` : ''}</li>)}</ul>}
@@ -323,10 +323,10 @@ export function NovenaDetail() {
       <Modal open={confirm !== null} onClose={() => setConfirm(null)} title={confirm === 'restart' ? '¿Empezar de nuevo?' : '¿Abandonar la novena?'} variant="dialog">
         <p className="mb-4 text-sm text-muted">{confirm === 'restart' ? 'Se borrará el progreso actual y volverás al día 1. Se conserva tu intención.' : 'Se borrará el progreso de esta novena. Podrás empezarla otra vez cuando quieras.'}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="tap min-h-[44px] rounded-full bg-fg px-5 text-sm font-medium text-bg" onClick={() => { const c = confirm; setConfirm(null); void (c === 'restart' ? restartNovena(id).then(() => router.push(href(1))) : abandonNovena(id)); }}>
+          <button type="button" className="tap min-h-[44px] rounded-lg bg-fg px-5 text-sm font-medium text-bg" onClick={() => { const c = confirm; setConfirm(null); void (c === 'restart' ? restartNovena(id).then(() => router.push(href(1))) : abandonNovena(id)); }}>
             {confirm === 'restart' ? 'Sí, empezar de nuevo' : 'Sí, abandonar'}
           </button>
-          <button type="button" onClick={() => setConfirm(null)} className="tap min-h-[44px] rounded-full px-5 text-sm ring-1 ring-line">Cancelar</button>
+          <button type="button" onClick={() => setConfirm(null)} className="tap min-h-[44px] rounded-lg px-5 text-sm ring-1 ring-line">Cancelar</button>
         </div>
       </Modal>
     </div>

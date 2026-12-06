@@ -1,0 +1,121 @@
+'use client';
+import { useMemo, useRef, useState } from 'react';
+import { copyText, shareOrDownloadImage, shareText } from '@/lib/share';
+import { lsGet, lsSet } from '@/lib/storage';
+import { buildQuote, loadQuoteOptions, QUOTE_OPTIONS_KEY, type QuoteOptions, type QuoteVerse, type QuoteVersionMeta } from '@/lib/shareQuote';
+import { Modal } from '../Modal';
+import { getBook } from '@bc/shared';
+import { persistedImageState, restoreImageState, type ImageState } from '@/lib/shareStyles';
+import { ImagePreview } from './ImagePreview';
+import { Seg } from './Seg';
+
+const IMG_KEY = 'lux.quoteImage';
+
+interface Props {
+  open: boolean;
+  onClose: () => void;
+  verses: QuoteVerse[];
+  version: QuoteVersionMeta;
+  /** Referencia ya formada (p. ej. rango con capítulos) en lugar de la calculada */
+  referenceOverride?: (long: boolean) => string;
+  onBookmark?: () => Promise<void>;
+}
+
+/** Hoja «Citar»: vista previa en vivo, opciones, copiar/compartir texto e imagen. */
+export function QuoteSheet({ open, onClose, verses, version, referenceOverride, onBookmark }: Props) {
+  const [opts, setOpts] = useState<QuoteOptions>(loadQuoteOptions);
+  const [img, setImg] = useState<ImageState>(() => restoreImageState(lsGet<unknown>(IMG_KEY, {})));
+  const [tab, setTab] = useState<'text' | 'image'>('text');
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const makeFinal = useRef<(() => Promise<{ blob: Blob; notice?: string }>) | null>(null);
+
+  const quote = useMemo(() => buildQuote(verses, version, opts, referenceOverride?.(opts.longRef)), [verses, version, opts, referenceOverride]);
+  if (!open || !verses.length) return null;
+
+  const setO = (p: Partial<QuoteOptions>) => {
+    const n = { ...opts, ...p };
+    setOpts(n);
+    lsSet(QUOTE_OPTIONS_KEY, n);
+  };
+  const setI = (s: ImageState) => {
+    setImg(s);
+    lsSet(IMG_KEY, persistedImageState(s));
+  };
+  const run = async (fn: () => Promise<string>) => {
+    setBusy(true);
+    try {
+      setMsg(await fn());
+    } catch {
+      setMsg('No se pudo completar la acción.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const fileName = `lux-${quote.reference.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}.png`;
+  const book = verses[0]!.book;
+  const bookName = getBook(book)?.names.es ?? '';
+
+  return (
+    <Modal open onClose={onClose} title={`Citar · ${quote.reference}`} wide>
+      <div className="flex flex-col gap-4">
+        <div role="tablist" aria-label="Qué compartir" className="grid grid-cols-2 rounded-full bg-sunken p-1">
+          {(['text', 'image'] as const).map((t) => (
+            <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setMsg(null); }} className={`min-h-[40px] rounded-full text-[13px] font-medium transition-colors ${tab === t ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
+              {t === 'text' ? 'Texto' : 'Imagen'}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'text' ? (
+          <>
+            <blockquote data-testid="quote-preview" className="reading max-h-[34dvh] overflow-y-auto whitespace-pre-line border-l-2 border-line pl-4 !text-[1.02rem]">
+              {quote.text}
+            </blockquote>
+            <div className="grid grid-cols-2 gap-3">
+              <Seg label="Números de versículo" value={opts.numbers ? 'si' : 'no'} options={[{ id: 'no', label: 'Sin' }, { id: 'si', label: 'Con' }]} onChange={(v) => setO({ numbers: v === 'si' })} />
+              <Seg label="Comillas" value={opts.quotes} options={[{ id: 'guillemets', label: '« »' }, { id: 'curly', label: '“ ”' }]} onChange={(quotes) => setO({ quotes })} />
+              <Seg label="Referencia" value={opts.longRef ? 'larga' : 'corta'} options={[{ id: 'corta', label: 'Jn 3,16' }, { id: 'larga', label: 'Juan 3,16' }]} onChange={(v) => setO({ longRef: v === 'larga' })} />
+              <Seg label="Versión" value={opts.includeVersion ? 'si' : 'no'} options={[{ id: 'si', label: `Con ${version.code}` }, { id: 'no', label: 'Sin' }]} onChange={(v) => setO({ includeVersion: v === 'si' })} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void run(async () => {
+                const r = await shareText(quote.text, quote.reference);
+                return r === 'copied' ? 'Copiado (compartir no disponible)' : r === 'failed' ? 'No se pudo compartir' : 'Compartido';
+              })}>
+                Compartir texto
+              </button>
+              <button type="button" className="btn" disabled={busy} onClick={() => void run(async () => ((await copyText(quote.text)) ? 'Copiado' : 'No se pudo copiar'))}>
+                Copiar
+              </button>
+              <button type="button" className="btn" disabled={busy} onClick={() => void run(async () => ((await copyText(quote.referenceLine)) ? 'Referencia copiada' : 'No se pudo copiar'))}>
+                Copiar referencia
+              </button>
+              {onBookmark && (
+                <button type="button" className="btn" disabled={busy} onClick={() => void run(async () => { await onBookmark(); return 'Marcador guardado'; })}>
+                  Marcador
+                </button>
+              )}
+            </div>
+          </>
+        ) : (
+          <>
+            <ImagePreview quote={quote} book={book} bookName={bookName} verseNumber={verses.length === 1 ? verses[0]!.verse : null} state={img} onChange={setI} onFinal={(f) => (makeFinal.current = f)} />
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void run(async () => {
+                if (!makeFinal.current) return 'La imagen aún no está lista.';
+                const { blob, notice } = await makeFinal.current();
+                const r = await shareOrDownloadImage(blob, fileName, quote.reference);
+                const done = r === 'shared' ? 'Imagen compartida' : 'Imagen descargada';
+                return notice ? `${done}. ${notice}` : done;
+              })}>
+                Compartir imagen
+              </button>
+            </div>
+          </>
+        )}
+        <p role="status" aria-live="polite" className="min-h-5 text-sm text-muted">{msg}</p>
+      </div>
+    </Modal>
+  );
+}

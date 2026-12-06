@@ -14,7 +14,7 @@ test('instalar, leer, buscar, marcar y exportar copia de seguridad', async ({ pa
   await page.goto('/leer/?v=TEST&b=Gen&c=1');
   await expect(page.locator('#v-1')).toContainText('Lorem ipsum');
   await page.locator('#v-1').click();
-  await page.getByRole('button', { name: 'Guardar marcador' }).click();
+  await page.getByRole('button', { name: 'Marcador', exact: true }).click();
   await expect(page.getByText('Marcador guardado')).toBeVisible();
   await page.keyboard.press('Escape');
 

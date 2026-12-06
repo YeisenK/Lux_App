@@ -39,7 +39,7 @@ export function ConfesionPage() {
           <>
             <h1 className="font-display text-[2rem] leading-tight">Que Dios te acompañe</h1>
             <p className="mt-3 text-[15px] opacity-80">«Hay más alegría en el cielo por un solo pecador que se convierte» (Lc 15,7).</p>
-            <button type="button" onClick={() => router.replace('/confesion/')} className="mt-8 flex min-h-[52px] w-full items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-[#0b0b12]">Terminar</button>
+            <button type="button" onClick={() => router.replace('/confesion/')} className="mt-8 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#0b0b12]">Terminar</button>
           </>
         }
       />

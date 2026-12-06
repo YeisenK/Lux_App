@@ -149,12 +149,12 @@ export default function Page() {
           </div>
           <div className="flex shrink-0 flex-col items-end gap-2">
             {(!inst || outdated) && (
-              <button className="tap inline-flex min-h-[40px] items-center rounded-full bg-ink px-4 text-[14px] font-semibold text-ink-fg disabled:opacity-50" disabled={!!prog} onClick={() => void run(entry.id, (cb) => installFromCatalog(entry, rUrl, cb))}>
+              <button className="tap inline-flex min-h-[40px] items-center rounded-lg bg-ink px-4 text-[14px] font-semibold text-ink-fg disabled:opacity-50" disabled={!!prog} onClick={() => void run(entry.id, (cb) => installFromCatalog(entry, rUrl, cb))}>
                 {outdated ? 'Actualizar' : 'Descargar'}
               </button>
             )}
             {inst && (
-              <button className="tap inline-flex min-h-[40px] items-center rounded-full px-4 text-[14px] font-medium ring-1 ring-line hover:bg-sunken disabled:opacity-50" disabled={!!prog} onClick={() => void run(entry.id, () => uninstall(entry.id))}>
+              <button className="tap inline-flex min-h-[40px] items-center rounded-lg px-4 text-[14px] font-medium ring-1 ring-line hover:bg-sunken disabled:opacity-50" disabled={!!prog} onClick={() => void run(entry.id, () => uninstall(entry.id))}>
                 Eliminar
               </button>
             )}

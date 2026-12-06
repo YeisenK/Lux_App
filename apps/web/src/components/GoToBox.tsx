@@ -32,7 +32,7 @@ export function GoToBox({ version, label = 'Ir a referencia', onDone }: { versio
       <div className="flex gap-2">
         <input
           id={id}
-          className="min-h-[48px] w-full rounded-full bg-sunken px-4 text-base placeholder:text-muted"
+          className="min-h-[48px] w-full rounded-lg bg-sunken px-4 text-base placeholder:text-muted"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Rom 8,28 · Jn 3,16"
@@ -42,7 +42,7 @@ export function GoToBox({ version, label = 'Ir a referencia', onDone }: { versio
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-err` : undefined}
         />
-        <button type="submit" className="btn btn-primary !rounded-full !px-6">
+        <button type="submit" className="btn btn-primary !rounded-lg !px-6">
           Ir
         </button>
       </div>

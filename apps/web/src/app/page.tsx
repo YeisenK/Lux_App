@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { CANON, MYSTERY_SET_LABEL } from '@bc/shared';
-import { LuxMark } from '@/components/brand/LuxLogo';
 import { GoToBox } from '@/components/GoToBox';
 import { TodayCard } from '@/components/TodayCard';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
@@ -17,7 +16,7 @@ import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { usePersonal } from '@/hooks/usePersonal';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useSettings } from '@/hooks/useSettings';
-import { useToday } from '@/hooks/useToday';
+import { useLiturgicalDay, useToday } from '@/hooks/useToday';
 import { readerHref } from '@/lib/links';
 import { currentDay, doneCount, feastHint, startingSoon } from '@/lib/prayers/novenas';
 import { todaySet } from '@/lib/rosary/flow';
@@ -25,11 +24,12 @@ import { LAST_READ_KEY, type LastRead } from '@/lib/settings';
 import { lsGet } from '@/lib/storage';
 import { SimpleHome } from '@/components/simple/SimpleHome';
 
-function longDate(iso: string | null): string {
+/** «Jueves 3 · Adviento» */
+function shortDate(iso: string | null, season?: string): string {
   if (!iso) return '';
   const d = new Date(`${iso}T12:00:00`);
-  const s = d.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
-  return s.charAt(0).toUpperCase() + s.slice(1);
+  const s = d.toLocaleDateString('es', { weekday: 'long', day: 'numeric' });
+  return `${s.charAt(0).toUpperCase() + s.slice(1)}${season ? ` · ${season}` : ''}`;
 }
 
 /** Carrusel de novenas: en curso primero, luego las que conviene empezar por cercanía de fiesta, luego el resto. */
@@ -74,6 +74,32 @@ function NovenasRail({ today }: { today: string | null }) {
   );
 }
 
+/** Accesos rápidos en cuadrícula de 3: Laudes · Rosario · Novena en curso. */
+function QuickAccess({ set }: { set: ReturnType<typeof todaySet> }) {
+  const cat = usePrayerCatalog().data;
+  const running = useNovenasInProgress();
+  const first = running?.[0];
+  const n = first ? cat?.novenaById.get(first.novenaId) : undefined;
+  const novena = n && first
+    ? { title: 'Novena', sub: `${n.title} · ${currentDay(first, n.days.length) ?? n.days.length}`, href: `/novena/?id=${encodeURIComponent(n.id)}&day=${currentDay(first, n.days.length) ?? n.days.length}` }
+    : { title: 'Novena', sub: 'Novenas', href: '/novenas/' };
+  const items = [
+    { title: 'Laudes', sub: 'Oración de las Horas', href: '/horas/' },
+    { title: 'Rosario', sub: MYSTERY_SET_LABEL[set], href: '/rosario/' },
+    novena,
+  ];
+  return (
+    <nav aria-label="Accesos rápidos" className="mb-8 grid grid-cols-3 gap-2" data-testid="quick-access">
+      {items.map((i) => (
+        <Link key={i.title} href={i.href} className="tap flex min-h-[76px] min-w-0 flex-col justify-between gap-1 rounded-md border border-line bg-surface px-2.5 py-3 hover:bg-sunken">
+          <span className="text-[15px] font-semibold">{i.title}</span>
+          <span className="line-clamp-2 text-[12px] leading-snug text-muted">{i.sub}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export default function Home() {
   const { settings } = useSettings();
   return settings.simpleMode ? <SimpleHome /> : <NormalHome />;
@@ -84,6 +110,7 @@ function NormalHome() {
   const version = useDefaultVersion();
   const versions = useVersions();
   const today = useToday();
+  const litDay = useLiturgicalDay(today);
   const { settings } = useSettings();
   const [local, setLocal] = useState<LastRead | null>(null);
   const [moment, setMoment] = useState<ReturnType<typeof momentOf>>('morning');
@@ -99,21 +126,17 @@ function NormalHome() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <header className="mb-5 flex items-start justify-between gap-3">
-        <div>
-          <p className="eyebrow mb-1" aria-live="polite">{longDate(today) || ' '}</p>
-          <h1 className="h-page">{MOMENT_GREETING[moment]}</h1>
-        </div>
-        <Link href="/mas/" aria-label="Lux, Mi espacio" className="tap mt-1 text-accent">
-          <LuxMark size={30} />
-        </Link>
+      <header className="mb-5 px-1">
+        <p className="eyebrow mb-1" aria-live="polite">{shortDate(today, litDay?.seasonName) || ' '}</p>
+        <h1 className="h-page">{MOMENT_GREETING[moment]}</h1>
       </header>
 
       {/* Orden: fecha y saludo · celebración/temporada · santo del día · rutina · novena en curso · Rosario · lectura. */}
       <TodayCard />
 
-      <SeasonHighlight className="mb-8" />
       <SaintOfDayCard className="mb-8" />
+      <QuickAccess set={set} />
+      <SeasonHighlight className="mb-8" />
       <TodayInHistory limit={2} />
 
       <TodayAgenda />

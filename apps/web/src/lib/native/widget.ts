@@ -73,20 +73,23 @@ export async function pushWidgetVerse(date: string, v: DailyVerse | null): Promi
 /** Esquema con que el widget abre la app; la ruta del lector va en `?href=`. */
 export const WIDGET_URL_SCHEME = 'io.github.yeisenk.lux:';
 
-/** Ruta interna (`/leer/?…`) de un enlace del widget, o null si no es uno válido. */
+/** Rutas que pueden abrir los widgets: lector, santo, Hoy, Rosario y calendario. */
+const WIDGET_PATH = /^\/(?:leer\/\?|santo\/\?id=|hoy\/?$|rosario\/?$|calendario\/?$)/;
+
+/** Ruta interna (`/leer/?…`, `/santo/?id=…`, `/hoy/`, `/rosario/`) de un enlace del widget, o null si no es uno válido. */
 export function widgetLinkPath(url: string | null | undefined): string | null {
   if (!url) return null;
   try {
     const u = new URL(url);
     if (u.protocol !== WIDGET_URL_SCHEME) return null;
     const href = u.searchParams.get('href');
-    return href && /^\/leer\/\?/.test(href) ? href : null;
+    return href && WIDGET_PATH.test(href) ? href : null;
   } catch {
     return null;
   }
 }
 
-/** Estilos del widget (mismos ids que WidgetStyle.java). */
+/** Estilos de los widgets (mismos ids que WidgetStyle.java; valen para los cuatro widgets). */
 export const WIDGET_STYLES = [
   { id: 'negro', label: 'Negro', detail: 'Acento plata', bg: '#000000', fg: '#ececee', accent: '#d6d6da' },
   { id: 'noche', label: 'Azul noche', detail: 'Acento dorado', bg: '#0b0b12', fg: '#f3eee4', accent: '#e2b866' },

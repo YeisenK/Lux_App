@@ -255,12 +255,12 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
       )}
       {mystery && step.kind !== 'passage' && opts.passages && (
         <div className="mt-6">
-          <button type="button" onClick={() => setShowPassage((v) => !v)} aria-expanded={showPassage} className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[14px] ring-1 ring-line hover:bg-sunken">
+          <button type="button" onClick={() => setShowPassage((v) => !v)} aria-expanded={showPassage} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 text-[14px] ring-1 ring-line hover:bg-sunken">
             <SacredIcon name="book" size={18} />
             {showPassage ? 'Ocultar el pasaje' : `Ver el pasaje · ${mystery.ref}`}
           </button>
           {showPassage && (
-            <div className="mt-3 rounded-2xl bg-sunken/60 p-4 animate-rise-in">
+            <div className="mt-3 rounded-lg bg-sunken/60 p-4 animate-rise-in">
               <PassagePanel reference={mystery.ref} compact />
             </div>
           )}
@@ -274,7 +274,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
       {/* Cabecera discreta */}
       <header className="shrink-0 px-3 pt-2">
         <div className="flex min-h-[48px] items-center gap-1">
-          <button type="button" onClick={exit} className="flex min-h-[44px] items-center gap-1 rounded-full px-3 text-sm text-muted hover:text-fg" aria-label="Salir y guardar el progreso">
+          <button type="button" onClick={exit} className="flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm text-muted hover:text-fg" aria-label="Salir y guardar el progreso">
             <CloseIcon /> <span className="hidden sm:inline">Salir</span>
           </button>
           <div className="min-w-0 flex-1 text-center">
@@ -312,7 +312,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
               <div className="mt-2 flex items-center justify-between gap-2">
                 <p className="text-[13px] text-muted" aria-live="polite">{where}</p>
                 {step.decade && (
-                  <button type="button" onClick={() => setView((v) => (v === 'full' ? 'decade' : 'full'))} className="min-h-[44px] rounded-full px-3 text-[12px] text-accent underline underline-offset-4">
+                  <button type="button" onClick={() => setView((v) => (v === 'full' ? 'decade' : 'full'))} className="min-h-[44px] rounded-lg px-3 text-[12px] text-accent underline underline-offset-4">
                     {view === 'full' ? 'Ver solo la decena' : 'Ver el rosario completo'}
                   </button>
                 )}
@@ -324,7 +324,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
           </div>
         ) : (
           <div className="mx-auto w-full max-w-2xl px-5 py-6">
-            <div className="mb-6 rounded-2xl bg-sunken p-5 animate-rise-in" key={`cue-${step.id}`}>
+            <div className="mb-6 rounded-lg bg-sunken p-5 animate-rise-in" key={`cue-${step.id}`}>
               <p className="eyebrow mb-2 !text-gold">{where}</p>
               <p className="font-display text-[1.6rem] font-semibold leading-snug">{settings.rosaryPhysicalGuide === false ? step.instruction : step.physicalCue}</p>
             </div>
@@ -336,7 +336,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
       {/* Pie: navegación grande + audio */}
       <footer className="shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
         <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
-          <button type="button" onClick={prev} disabled={idx === 0} className={`btn !rounded-full !px-5 text-base ${settings.simpleMode ? '!min-h-[72px]' : '!min-h-[56px]'}`} aria-label="Paso anterior">
+          <button type="button" onClick={prev} disabled={idx === 0} className={`btn !rounded-lg !px-5 text-base ${settings.simpleMode ? '!min-h-[72px]' : '!min-h-[56px]'}`} aria-label="Paso anterior">
             <ChevronLeft /> <span className={settings.simpleMode ? '' : 'hidden min-[400px]:inline'}>Anterior</span>
           </button>
           <div className="flex min-w-[44px] flex-1 justify-center">
@@ -351,7 +351,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
               />
             )}
           </div>
-          <button type="button" onClick={next} className={`btn btn-primary !rounded-full !px-7 text-base ${settings.simpleMode ? '!min-h-[72px] flex-1 !text-[1.25rem]' : '!min-h-[56px]'}`} aria-label={isLast ? 'Terminar el Rosario' : 'Paso siguiente'}>
+          <button type="button" onClick={next} className={`btn btn-primary !rounded-lg !px-7 text-base ${settings.simpleMode ? '!min-h-[72px] flex-1 !text-[1.25rem]' : '!min-h-[56px]'}`} aria-label={isLast ? 'Terminar el Rosario' : 'Paso siguiente'}>
             {isLast ? 'Terminar' : 'Siguiente'} {!isLast && <ChevronRight />}
           </button>
         </div>
@@ -364,10 +364,10 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
             <p className="font-display text-[1.7rem] font-semibold leading-tight">{topLine}</p>
             <p className="mt-1 text-[14px] text-muted">{where}. Tu lugar se guarda.</p>
             <div className="mt-6 flex flex-col gap-3">
-              <button type="button" autoFocus onClick={() => setPaused(false)} className="btn btn-primary !min-h-[56px] !rounded-full text-base">
+              <button type="button" autoFocus onClick={() => setPaused(false)} className="btn btn-primary !min-h-[56px] !rounded-lg text-base">
                 <PlayIcon size={20} /> Seguir rezando
               </button>
-              <button type="button" onClick={exit} className="btn !min-h-[52px] !rounded-full">Salir y guardar</button>
+              <button type="button" onClick={exit} className="btn !min-h-[52px] !rounded-lg">Salir y guardar</button>
             </div>
             <div className="mt-6 flex flex-col items-center gap-3">
               <TextSizeControl value={settings.prayerFontScale} onChange={(v) => update({ prayerFontScale: v })} />
@@ -389,7 +389,6 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="theme-prayer fixed inset-0 z-50 flex flex-col bg-bg text-fg" style={SAFE} role="region" aria-label="Santo Rosario">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-48 opacity-70" style={{ background: 'radial-gradient(80% 100% at 50% 0%, rgb(var(--gold) / 0.08), transparent 70%)' }} aria-hidden />
       <div className="relative flex min-h-0 flex-1 flex-col">{children}</div>
     </div>
   );
@@ -410,7 +409,7 @@ function Closing({ session, completedAt, tz }: { session: RosarySessionRow; comp
   const day = prayerDayIso(tz, new Date(completedAt));
   const back = getVolver();
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-sacred px-6 text-center" style={SAFE} role="region" aria-label="Rosario completado">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-bg px-6 text-center" style={SAFE} role="region" aria-label="Rosario completado">
       <div className="my-auto flex max-w-md flex-col items-center py-10 animate-rise-in">
         <span className="mb-6 grid h-16 w-16 place-items-center rounded-full ring-2 ring-[rgb(var(--gold))] text-[rgb(var(--gold))]"><CheckIcon size={30} /></span>
         <h1 className="font-display text-[2.2rem] leading-tight">Rosario completado</h1>
@@ -418,9 +417,9 @@ function Closing({ session, completedAt, tz }: { session: RosarySessionRow; comp
         <p className="mt-1 text-[14px] opacity-65">{formatLongDate(day)}</p>
         {session.intention && <p className="mt-5 max-w-[32ch] font-serif text-[1.2rem] italic opacity-90">«{session.intention}»</p>}
         <div className="mt-9 flex w-full flex-col gap-3">
-          {back && <Link href={back} onClick={() => clearVolver()} className="flex min-h-[56px] items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-[#0b0b12]">Seguir con mi rutina</Link>}
-          <Link href="/" className={back ? 'flex min-h-[52px] items-center justify-center rounded-full px-6 text-base ring-1 ring-white/25' : 'flex min-h-[56px] items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-[#0b0b12]'}>Volver a Inicio</Link>
-          <Link href="/orar/" className="flex min-h-[52px] items-center justify-center rounded-full px-6 text-base ring-1 ring-white/25">Ir a Orar</Link>
+          {back && <Link href={back} onClick={() => clearVolver()} className="flex min-h-[56px] items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#0b0b12]">Seguir con mi rutina</Link>}
+          <Link href="/" className={back ? 'flex min-h-[52px] items-center justify-center rounded-lg px-6 text-base ring-1 ring-white/25' : 'flex min-h-[56px] items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#0b0b12]'}>Volver a Inicio</Link>
+          <Link href="/orar/" className="flex min-h-[52px] items-center justify-center rounded-lg px-6 text-base ring-1 ring-white/25">Ir a Orar</Link>
           <Link href="/rosario/historial/" className="flex min-h-[44px] items-center justify-center text-sm underline underline-offset-4 opacity-75">Ver mi historial</Link>
         </div>
       </div>

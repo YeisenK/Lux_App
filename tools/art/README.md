@@ -27,3 +27,7 @@ Un mismo cuadro sirve a varias claves (`keys`; la primera da nombre al archivo).
 - Los libros con retrato usan fotografías o grabados de dominio público (Darío, Garcilaso, Tomás de Kempis, Martí, Teresita con Céline).
 - Guadalupe usa una fotografía CC0 de la imagen de la tilma; santa Teresita, una fotografía de 1895.
 - Las fotos de lienzos «in situ» con licencia CC BY-SA se descartan; solo se aceptan `Public domain`/PD-Art/CC0.
+
+## Excepción de licencia (CC BY-SA)
+
+Solo una entrada lo usa: `saint:carlo-acutis` (relieve del santuario de Corpus Christi, Covent Garden; foto de AndyScott, CC BY-SA 4.0), porque no existe retrato libre de dominio público. Se marca en `catalog.mjs` con `allowLicense:"CC BY-SA 4.0"`; `fetch-art` solo la acepta si Commons declara exactamente esa licencia. Licencia y autor se guardan en `art.ts`, se muestran en la ficha de la Galería y, al compartir una cita con ese cuadro, el crédito de la imagen incluye «AndyScott, CC BY-SA 4.0» (`creditLine`).

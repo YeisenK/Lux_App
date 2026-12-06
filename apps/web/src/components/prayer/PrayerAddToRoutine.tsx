@@ -24,7 +24,7 @@ export function PrayerAddToRoutine({ itemKey, title }: { itemKey: string; title:
 
   return (
     <>
-      <button type="button" onClick={() => { setMsg(null); setOpen(true); }} className="tap inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium ring-1 ring-line hover:bg-sunken">
+      <button type="button" onClick={() => { setMsg(null); setOpen(true); }} className="tap inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-medium ring-1 ring-line hover:bg-sunken">
         <PlusIcon size={18} /> Añadir a una rutina
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title={`Añadir «${title}» a una rutina`}>
@@ -39,8 +39,8 @@ export function PrayerAddToRoutine({ itemKey, title }: { itemKey: string; title:
           <p className="mb-3 text-sm text-muted">Aún no tienes rutinas.</p>
         )}
         <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" onClick={() => void create()} className="tap min-h-[44px] rounded-full bg-fg px-5 text-sm font-medium text-bg">Crear una rutina nueva</button>
-          <Link href="/rutinas/" className="tap inline-flex min-h-[44px] items-center rounded-full px-5 text-sm ring-1 ring-line">Ir a mis rutinas</Link>
+          <button type="button" onClick={() => void create()} className="tap min-h-[44px] rounded-lg bg-fg px-5 text-sm font-medium text-bg">Crear una rutina nueva</button>
+          <Link href="/rutinas/" className="tap inline-flex min-h-[44px] items-center rounded-lg px-5 text-sm ring-1 ring-line">Ir a mis rutinas</Link>
         </div>
       </Modal>
     </>

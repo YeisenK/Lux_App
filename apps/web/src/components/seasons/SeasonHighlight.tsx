@@ -16,7 +16,7 @@ export function SeasonContentList({ season }: { season: ActiveSeason }) {
   const c = season.def.content;
   const prayers = c.prayers.map((id) => ({ id, title: cat?.prayerById.get(id)?.title })).filter((p) => p.title);
   const novenas = c.novenas.map((id) => ({ id, title: cat?.novenaById.get(id)?.title })).filter((p) => p.title);
-  const chip = 'tap inline-flex min-h-[36px] items-center rounded-full border border-line px-3.5 text-[14px] hover:bg-sunken';
+  const chip = 'tap inline-flex min-h-[36px] items-center rounded-md border border-line px-3.5 text-[14px] hover:bg-sunken';
   return (
     <div className="flex flex-col gap-4" data-testid="season-content">
       <div>
@@ -51,7 +51,7 @@ export function SeasonContentList({ season }: { season: ActiveSeason }) {
   );
 }
 
-/** Tarjeta de temporada para Inicio: acento propio dentro de la paleta Hallow y contenido destacado. */
+/** Tarjeta plana de temporada: filete de su color y contenido destacado. */
 export function SeasonHighlight({ date, className = '' }: { date?: string; className?: string }) {
   const today = useToday();
   const { settings } = useSettings();
@@ -63,17 +63,16 @@ export function SeasonHighlight({ date, className = '' }: { date?: string; class
   const others = seasons.slice(1, 3);
   return (
     <section className={`mb-8 ${className}`} data-testid="season-highlight" data-season={def.id} aria-label={`Temporada: ${def.name}`}>
-      <div className="theme-prayer relative overflow-hidden rounded-2xl p-5 text-white" style={{ background: `radial-gradient(120% 90% at 85% 0%, ${def.accent.from} 0%, transparent 60%), linear-gradient(165deg, ${def.accent.from} 0%, ${def.accent.to} 100%)` }}>
-        <span className="mb-3 block h-0.5 w-10 rounded-full" style={{ backgroundColor: def.accent.tint }} aria-hidden />
-        <p className="text-[12px] font-medium text-white/70">
+      <div className="rounded-md border border-line border-t-2 border-t-lit bg-surface p-5">
+        <p className="text-[12px] text-muted">
           {main.length > 1 ? `Día ${main.dayIndex} de ${main.length}` : 'Hoy'} · hasta el {formatLongDate(main.range.end).split(',')[1]?.trim()}
         </p>
-        <h2 className="mt-1 font-display text-[1.5rem] leading-tight">{def.name}</h2>
-        <p className="mt-1.5 text-[14.5px] leading-snug text-white/80">{def.summary}</p>
-        <div className="mt-4 rounded-xl bg-black/25 p-4 backdrop-blur-sm">
+        <h2 className="mt-1 font-serif text-[1.45rem] font-semibold leading-tight">{def.name}</h2>
+        <p className="mt-1.5 text-[14.5px] leading-snug text-muted">{def.summary}</p>
+        <div className="mt-4 border-t border-line pt-4">
           <SeasonContentList season={main} />
         </div>
-        {others.length > 0 && <p className="mt-3 text-[13px] text-white/70">También: {others.map((o) => o.def.name).join(' · ')}</p>}
+        {others.length > 0 && <p className="mt-3 text-[13px] text-muted">También: {others.map((o) => o.def.name).join(' · ')}</p>}
       </div>
     </section>
   );

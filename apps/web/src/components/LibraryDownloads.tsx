@@ -73,7 +73,7 @@ export function LibraryDownloads() {
           </p>
           {errors[it.entry.id] && <p className="text-[12px] text-danger">{errors[it.entry.id]}</p>}
         </div>
-        <button type="button" className="btn shrink-0 !min-h-[40px] !rounded-full !px-4 hover:!bg-sunken" disabled={p !== undefined} onClick={() => void install(it)}>
+        <button type="button" className="btn shrink-0 !min-h-[40px] !rounded-lg !px-4 hover:!bg-sunken" disabled={p !== undefined} onClick={() => void install(it)}>
           {p !== undefined ? `${Math.round(p * 100)} %` : 'Descargar'}
         </button>
       </li>

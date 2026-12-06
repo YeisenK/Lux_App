@@ -22,9 +22,9 @@ export default function Page() {
     <div className="mx-auto max-w-2xl">
       <ScreenHeader back="/mas/" title="Marcadores" subtitle="Tus marcadores y tu historial se guardan solo en este dispositivo. Puedes hacer una copia de seguridad en Ajustes." />
       <div className="mb-5">
-        <div role="tablist" aria-label="Sección" className="flex rounded-full bg-sunken p-1">
+        <div role="tablist" aria-label="Sección" className="flex rounded-md bg-sunken p-1">
           {(['bookmarks', 'history'] as const).map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`min-h-[40px] flex-1 rounded-full px-4 text-[13px] font-medium transition-colors ${tab === t ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
+            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`min-h-[40px] flex-1 rounded-lg px-4 text-[13px] font-medium transition-colors ${tab === t ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
               {t === 'bookmarks' ? 'Marcadores' : 'Historial'}
             </button>
           ))}
@@ -37,7 +37,7 @@ export default function Page() {
           {bm.isError && <Banner tone="error">No se pudieron cargar los marcadores.</Banner>}
           {bm.data?.length === 0 && (
             <EmptyState icon="star" title="Aún no hay marcadores">
-              Toca un versículo en el lector y elige «Guardar marcador».
+              Toca un versículo en el lector y pulsa «Marcador» en la barra inferior (puedes elegir varios versículos).
             </EmptyState>
           )}
           <ul className="flex flex-col gap-3">

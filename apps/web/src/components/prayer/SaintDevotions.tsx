@@ -16,7 +16,7 @@ export function SaintDevotions() {
   const nameOf = (id: string) => SAINT_PATRONAGE[id]?.name ?? saints?.byId.get(id)?.name ?? saintLabel(id);
   const groups = useMemo(() => (cat ? devotionsBySaint(cat, nameOf) : []), [cat, saints]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (isLoading || !cat) return <div className="h-40 animate-pulse rounded-2xl bg-sunken" aria-hidden />;
+  if (isLoading || !cat) return <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
   const sel = s ? groups.find((g) => g.id === s) : null;
 
   if (s) {
@@ -26,7 +26,7 @@ export function SaintDevotions() {
     return (
       <div className="mx-auto max-w-2xl">
         <ScreenHeader back="/oraciones/santos/" eyebrow="Por santo o advocación" title={nameOf(sel.id)} subtitle={info?.patronage} />
-        {inSantoral && <p className="mb-6"><Link href={`/santo/?id=${encodeURIComponent(sel.id)}`} className="tap inline-flex min-h-[44px] items-center rounded-full px-5 text-sm ring-1 ring-line hover:bg-sunken">Ver su vida en el santoral</Link></p>}
+        {inSantoral && <p className="mb-6"><Link href={`/santo/?id=${encodeURIComponent(sel.id)}`} className="tap inline-flex min-h-[44px] items-center rounded-lg px-5 text-sm ring-1 ring-line hover:bg-sunken">Ver su vida en el santoral</Link></p>}
         {sel.novenas.length > 0 && (
           <Section title="Novenas y triduos">
             <ListGroup>{sel.novenas.map((n) => <ListRow key={n.id} icon="candle" title={n.title} detail={n.feast ? `${n.feast.label}` : `${n.days.length} días`} href={`/novena/?id=${encodeURIComponent(n.id)}`} />)}</ListGroup>

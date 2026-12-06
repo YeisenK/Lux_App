@@ -54,7 +54,7 @@ export function AdoracionPage() {
           <>
             <h1 className="font-display text-[2rem] leading-tight">Hora terminada</h1>
             <p className="mt-3 text-[15px] opacity-80">Gracias, Señor, por estar aquí. Lleva contigo lo que has recibido.</p>
-            <button type="button" onClick={() => router.replace('/adoracion/')} className="mt-8 flex min-h-[52px] w-full items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-[#0b0b12]">Volver</button>
+            <button type="button" onClick={() => router.replace('/adoracion/')} className="mt-8 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#0b0b12]">Volver</button>
           </>
         }
       />
@@ -68,7 +68,7 @@ export function AdoracionPage() {
         <NatureBadge label={NATURE_LABEL[p.nature]} title={NATURE_HELP[p.nature]} />
         <span className="text-[12px] text-muted">Devoción eucarística: no sustituye la Misa.</span>
       </div>
-      <div className="rounded-2xl bg-surface p-4">
+      <div className="rounded-lg bg-surface p-4">
         <p className="mb-2 text-[14px] font-medium">Duración</p>
         <Segmented<string> label="Duración" value={String(prefs.minutes)} options={ADORATION_MINUTES.map((m) => ({ value: String(m), label: `${m} min` }))} onChange={(v) => set({ minutes: Number(v) })} />
         <div className="mt-4 space-y-3">

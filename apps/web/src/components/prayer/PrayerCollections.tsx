@@ -17,7 +17,7 @@ export function PrayerCollections() {
     const [kind, id] = key.split(':') as [string, string];
     return (kind === 'novena' ? cat?.novenaById.get(id)?.title : cat?.prayerById.get(id)?.title) ?? id;
   };
-  const btn = 'tap min-h-[40px] rounded-full px-3 text-[13px] ring-1 ring-line hover:bg-sunken';
+  const btn = 'tap min-h-[40px] rounded-lg px-3 text-[13px] ring-1 ring-line hover:bg-sunken';
 
   return (
     <Section title="Mis colecciones">
@@ -59,7 +59,7 @@ export function PrayerCollections() {
       <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (name.trim()) void createCollection(name).then(() => setName('')); }}>
         <label htmlFor="collection-name" className="sr-only">Nombre de la colección</label>
         <input id="collection-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} placeholder="Nueva colección" className="min-h-[44px] min-w-0 flex-1 rounded-xl bg-sunken px-3 text-[16px] ring-1 ring-line" />
-        <button type="submit" className="tap min-h-[44px] rounded-full bg-fg px-5 text-sm font-medium text-bg">Crear</button>
+        <button type="submit" className="tap min-h-[44px] rounded-lg bg-fg px-5 text-sm font-medium text-bg">Crear</button>
       </form>
     </Section>
   );

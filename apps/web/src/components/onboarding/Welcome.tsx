@@ -76,7 +76,7 @@ export function Welcome() {
           Después puedes descargar más Biblias (Biblia libre para el mundo, Douay-Rheims), otras voces y obras clásicas en{' '}
           <Link href="/descargas/" onClick={close} className="text-accent underline">Contenido</Link>.
         </p>
-        <div className="rounded-2xl bg-sunken p-4">
+        <div className="rounded-lg bg-sunken p-4">
           <p className="mb-2 text-[15px] font-semibold">¿Prefieres letra grande y menos opciones?</p>
           <SimpleModeSwitch id="welcome-simple-mode" />
           <p className="mt-2 text-sm text-muted">Puedes cambiarlo cuando quieras en Ajustes.</p>

@@ -5,6 +5,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { useSettings } from '@/hooks/useSettings';
 import { LuxLogo } from './brand/LuxLogo';
+import { LitColor } from './LitColor';
 import { BookmarkIcon, ColumnsIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon } from './Icons';
 import { BookOpenIcon, HandsIcon, MoreIcon } from './icons/Sacred';
 
@@ -93,6 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh md:flex">
+      <LitColor />
       {/* Franja de fondo bajo la barra de estado (Android edge-to-edge): en lectura el texto no se dibuja bajo ella. */}
       {reading && <div aria-hidden="true" data-testid="status-strip" className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-bg md:hidden" style={{ height: 'var(--sat)' }} />}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-bg px-4 py-6 md:flex">
@@ -107,7 +109,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={i.id}
                 href={i.href}
                 aria-current={on ? 'page' : undefined}
-                className={`tap flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-[15px] transition-colors hover:bg-sunken ${on ? 'font-semibold text-fg' : 'font-medium text-muted'}`}
+                className={`tap flex min-h-[44px] items-center gap-3 rounded-md px-3 text-[15px] transition-colors hover:bg-sunken ${on ? 'font-semibold text-lit-text' : 'font-medium text-muted'}`}
               >
                 <i.Icon />
                 <span>{i.label}</span>
@@ -147,7 +149,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={i.href}
                   aria-current={on ? 'page' : undefined}
-                  className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? 'font-bold text-fg underline decoration-2 underline-offset-4' : simple ? 'font-medium text-fg' : 'text-muted'}`}
+                  className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? 'font-bold text-lit-text underline decoration-2 underline-offset-4' : simple ? 'font-medium text-fg' : 'text-muted'}`}
                 >
                   <span className="grid h-7 w-12 place-items-center">
                     <i.Icon />

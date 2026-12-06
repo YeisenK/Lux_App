@@ -59,7 +59,7 @@ export function HorasRoute() {
             {plan?.eve && <p className="mb-3 text-center text-[13px] text-accent">I Vísperas de {plan.title}</p>}
             {plan?.notes.map((n) => <p key={n} className="mb-2 text-[12px] text-muted">{n}</p>)}
             <div className="mt-4 flex flex-col gap-3">
-              <button type="button" disabled={!plan?.available} onClick={() => setPlaying(true)} className="btn btn-primary !min-h-[56px] !rounded-full text-base">
+              <button type="button" disabled={!plan?.available} onClick={() => setPlaying(true)} className="btn btn-primary !min-h-[56px] !rounded-lg text-base">
                 {resume?.key === `${date}|${hour}` && resume.step > 0 ? 'Continuar' : 'Rezar'} {HOUR_LABEL[hour]}
               </button>
             </div>

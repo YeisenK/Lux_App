@@ -933,6 +933,60 @@
   ]
  },
  {
+  "id": "gianna-beretta-molla",
+  "name": "Santa Gianna Beretta Molla",
+  "fullName": "Gianna Beretta Molla",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "04-28",
+    "rank": "none",
+    "calendar": "general",
+    "title": "Santa Gianna Beretta Molla, esposa y madre",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "lay",
+   "married"
+  ],
+  "born": {
+   "date": "4 de octubre de 1922",
+   "place": "Magenta (Milán, Italia)"
+  },
+  "died": {
+   "date": "28 de abril de 1962",
+   "place": "Mésero (Milán, Italia)"
+  },
+  "century": 20,
+  "countries": [
+   "IT"
+  ],
+  "canonization": {
+   "date": "16 de mayo de 2004",
+   "by": "Juan Pablo II",
+   "note": "Beatificada por Juan Pablo II el 24 de abril de 1994, Año Internacional de la Familia"
+  },
+  "summary": "Médica pediatra, esposa y madre italiana que, durante su cuarto embarazo, pidió que se salvara la vida de su hija aun a costa de la suya; murió en 1962 y fue canonizada en 2004.",
+  "biography": "Gianna Beretta nació en Magenta, en la provincia de Milán, el 4 de octubre de 1922. Recibió de sus padres la fe y una educación cristiana, y aprendió a ver la vida como un don de Dios confiado a la Providencia y sostenido por la oración. Durante el liceo y la universidad participó en la Acción Católica y en la Sociedad de San Vicente de Paúl, donde se dedicó a los jóvenes y al servicio de los ancianos y los necesitados.\n\nSe doctoró en Medicina y Cirugía en la Universidad de Pavía en 1949 y en 1950 abrió un consultorio en Mésero, un municipio vecino a Magenta. En 1952 se especializó en Pediatría en la Universidad de Milán. Atendía con especial cuidado a las madres, a los niños, a los ancianos y a los pobres, y entendía su profesión como una «misión».\n\nTras un tiempo de discernimiento concluyó que Dios la llamaba al matrimonio. Conoció al ingeniero Pietro Molla y se casó con él el 24 de septiembre de 1955 en la basílica de San Martín, en Magenta. Tuvieron tres hijos: Pierluigi (noviembre de 1956), Mariolina (diciembre de 1957) y Laura (julio de 1959), y ella siguió ejerciendo la medicina.\n\nEn septiembre de 1961, en el segundo mes de un nuevo embarazo, se le diagnosticó un tumor en el útero y fue necesaria una intervención quirúrgica. Gianna pidió al cirujano que salvara la vida de la criatura, y el embarazo continuó. Unos días antes del parto declaró su disposición a dar la vida por su hija: «Si hay que decidir entre mi vida y la del niño, no dudéis; elegid —lo exijo— la suya. Salvadlo». Dio a luz a Gianna Emanuela en la mañana del 21 de abril de 1962 y murió el 28 de abril, a los treinta y nueve años, repitiendo: «Jesús, te amo; Jesús, te amo». Está sepultada en el cementerio de Mésero.\n\nEn el Ángelus del 23 de septiembre de 1973, Pablo VI recordó su gesto como una «meditada inmolación». Juan Pablo II la beatificó el 24 de abril de 1994, en el Año Internacional de la Familia, y la canonizó el 16 de mayo de 2004. Su historia se evoca a menudo en la pastoral de la familia y de la vida, y se la invoca también entre médicos y madres. Su celebración no figura en el Calendario Romano General.",
+  "virtues": [
+   "Entrega",
+   "Fortaleza",
+   "Amor a la vida"
+  ],
+  "iconography": "Mujer joven con bata de médica o con ropa de madre de familia, a veces con un niño en brazos.",
+  "prayers": [
+   "oracion-a-santa-gianna-beretta-molla"
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede, biografía de Gianna Beretta Molla (canonización, 16-V-2004)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_beretta-molla_sp.html"
+   }
+  ],
+  "note": "Sin memoria en el Calendario Romano General: se registra el 28 de abril (día de su muerte) con rango «none», sin alterar la precedencia del día. El 28 de abril es el día de su muerte."
+ },
+ {
   "id": "catalina-de-siena",
   "name": "Santa Catalina de Siena",
   "status": "saint",

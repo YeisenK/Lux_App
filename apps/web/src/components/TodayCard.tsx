@@ -44,13 +44,13 @@ export function TodayCard() {
   return (
     <section className="mb-8" data-testid="today-card" aria-label="Evangelio del día">
       <LiturgyHeader day={day} compact />
-      <Link href="/hoy/" className="tap mt-3 block rounded-2xl border border-line bg-surface p-4" aria-label="Abrir Hoy">
-        <p className="eyebrow">{g ? 'Evangelio del día' : 'Versículo del día'}</p>
+      <Link href="/hoy/" className="tap mt-3 block rounded-md border border-line bg-surface p-4" aria-label="Abrir Hoy">
+        <p className="label-lit">{g ? 'Evangelio del día' : 'Versículo del día'}</p>
         {title ? (
           <>
-            <p className="mt-1 font-display text-[1.2rem] leading-snug">{title}</p>
-            {text && <p className="mt-1.5 font-serif text-[15.5px] leading-relaxed text-muted">{text}</p>}
-            <p className="mt-3 text-[14px] font-medium text-accent">Leer</p>
+            <p className="mt-1 font-serif text-[1.2rem] font-semibold leading-snug">{title}</p>
+            {text && <p className="mt-1.5 font-serif text-[16.5px] leading-relaxed text-fg/90">{text}</p>}
+            <p className="mt-3 text-[14px] font-semibold text-lit-text">Leer</p>
           </>
         ) : (
           <p className="mt-1.5 text-[14px] text-muted">{q.isSuccess ? 'Descarga el ciclo del versículo del día en Contenido.' : 'Cargando…'}</p>

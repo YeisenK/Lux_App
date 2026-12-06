@@ -72,11 +72,11 @@ export function SilenceStep({ title, text, seconds, chime, autoAdvance, onDone }
       </div>
       <div className="mt-6 flex items-center gap-3">
         {!finished && (
-          <button type="button" onClick={() => (running ? pause() : start(left))} className="btn !min-h-[52px] !rounded-full !px-6">
+          <button type="button" onClick={() => (running ? pause() : start(left))} className="btn !min-h-[52px] !rounded-lg !px-6">
             {running ? <><PauseIcon size={18} /> Pausar</> : <><PlayIcon size={18} /> {left < seconds ? 'Seguir' : 'Comenzar el silencio'}</>}
           </button>
         )}
-        {!finished && !running && <button type="button" className="btn !min-h-[52px] !rounded-full" onClick={() => setLeft((l) => l + 60)} aria-label="Añadir un minuto">+1 min</button>}
+        {!finished && !running && <button type="button" className="btn !min-h-[52px] !rounded-lg" onClick={() => setLeft((l) => l + 60)} aria-label="Añadir un minuto">+1 min</button>}
       </div>
       {finished && <p className="mt-5 text-[14px] text-muted" role="status">El silencio ha terminado. Cuando quieras, continúa.</p>}
     </div>

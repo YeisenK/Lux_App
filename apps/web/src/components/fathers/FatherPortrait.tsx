@@ -74,7 +74,7 @@ export function FatherPortraitFigure({ father }: { father: Father }) {
         alt={`Retrato de ${father.name}`}
         decoding="async"
         onError={() => setFailed(true)}
-        className="h-40 w-32 shrink-0 rounded-2xl border border-line bg-sunken object-cover sm:h-48 sm:w-40"
+        className="h-40 w-32 shrink-0 rounded-lg border border-line bg-sunken object-cover sm:h-48 sm:w-40"
         style={{ objectPosition: p.focus ?? 'center 20%' }}
       />
       <figcaption className="min-w-0 pt-1 text-[12.5px] leading-snug text-muted">

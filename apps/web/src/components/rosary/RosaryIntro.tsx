@@ -95,13 +95,13 @@ export function RosaryIntro() {
             role="switch"
             aria-checked={voiceOn}
             onClick={() => update({ prayerVoice: voiceOn ? null : 'audio.oraciones.fraile', ...(voiceOn ? { rosaryAutoplay: false } : {}) })}
-            className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-2xl border-2 border-fg px-5 py-3 text-left"
+            className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-lg border-2 border-fg px-5 py-3 text-left"
           >
             <span>
               <span className="block text-[1.15rem] font-bold">Escuchar la voz</span>
               <span className="block text-[1rem]">{voiceOn ? 'Activada: una voz reza contigo.' : 'Desactivada. Toca para activarla.'}</span>
             </span>
-            <span aria-hidden="true" className="rounded-full border-2 border-fg px-3 py-1 text-[1rem] font-bold">{voiceOn ? 'Sí' : 'No'}</span>
+            <span aria-hidden="true" className="rounded-md border-2 border-fg px-3 py-1 text-[1rem] font-bold">{voiceOn ? 'Sí' : 'No'}</span>
           </button>
           {voiceOn && (
             <button
@@ -109,13 +109,13 @@ export function RosaryIntro() {
               role="switch"
               aria-checked={settings.rosaryAutoplay}
               onClick={() => update({ rosaryAutoplay: !settings.rosaryAutoplay })}
-              className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-2xl border-2 border-fg px-5 py-3 text-left"
+              className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-lg border-2 border-fg px-5 py-3 text-left"
             >
               <span>
                 <span className="block text-[1.15rem] font-bold">Avanzar solo con la voz</span>
                 <span className="block text-[1rem]">{settings.rosaryAutoplay ? 'Activado: pasa solo a la siguiente oración.' : 'Desactivado: tú pulsas «Siguiente».'}</span>
               </span>
-              <span aria-hidden="true" className="rounded-full border-2 border-fg px-3 py-1 text-[1rem] font-bold">{settings.rosaryAutoplay ? 'Sí' : 'No'}</span>
+              <span aria-hidden="true" className="rounded-md border-2 border-fg px-3 py-1 text-[1rem] font-bold">{settings.rosaryAutoplay ? 'Sí' : 'No'}</span>
             </button>
           )}
           <button type="button" onClick={() => setMoreOptions(true)} className="btn">Más opciones del Rosario</button>
@@ -132,7 +132,7 @@ export function RosaryIntro() {
         eyebrow={set === today ? `Santo Rosario · hoy, ${weekday}` : 'Santo Rosario'}
         title={MYSTERY_SET_LABEL[set]}
         subtitle={info?.description}
-        actions={<Link href="/rosario/historial/" className="flex min-h-[44px] items-center rounded-full px-3 text-sm text-white/80 hover:text-white">Historial</Link>}
+        actions={<Link href="/rosario/historial/" className="flex min-h-[44px] items-center rounded-lg px-3 text-sm text-white/80 hover:text-white">Historial</Link>}
       />
 
       <div className="mb-6 -mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0" role="group" aria-label="Misterios">
@@ -150,17 +150,17 @@ export function RosaryIntro() {
           <p className="eyebrow mb-1">Rezo en curso</p>
           <p className="font-display text-[1.15rem]">{MYSTERY_SET_LABEL[session.set]}</p>
           {plan.kind === 'resume' ? (
-            <button type="button" onClick={resume} className={`mt-3 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-base font-semibold ${primaryBtn}`}>
+            <button type="button" onClick={resume} className={`mt-3 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg px-6 text-base font-semibold ${primaryBtn}`}>
               Continuar <ChevronRight />
             </button>
           ) : (
             <div className="mt-2 text-[14px] text-muted">
               <p>Cambiaste los ajustes del Rosario desde que lo dejaste, así que los pasos ya no coinciden exactamente.</p>
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                <button type="button" onClick={() => void resumeSameMystery()} className={`flex min-h-[48px] flex-1 items-center justify-center rounded-full px-5 text-[15px] font-semibold ${primaryBtn}`}>
+                <button type="button" onClick={() => void resumeSameMystery()} className={`flex min-h-[48px] flex-1 items-center justify-center rounded-lg px-5 text-[15px] font-semibold ${primaryBtn}`}>
                   {plan.phase >= 1 && plan.phase <= 5 ? `Seguir en el ${mysteryHeading(session.set, plan.phase).toLowerCase()}` : 'Seguir donde iba'}
                 </button>
-                <button type="button" onClick={() => void start()} className="btn !min-h-[48px] !rounded-full flex-1">Empezar de nuevo</button>
+                <button type="button" onClick={() => void start()} className="btn !min-h-[48px] !rounded-lg flex-1">Empezar de nuevo</button>
               </div>
             </div>
           )}
@@ -194,7 +194,7 @@ export function RosaryIntro() {
               )}
             </ListGroup>
             {settings.rosaryPhysicalGuide && (
-              <details className="mt-3 rounded-2xl bg-sunken p-4">
+              <details className="mt-3 rounded-lg bg-sunken p-4">
                 <summary className="min-h-[44px] cursor-pointer text-[15px] font-medium leading-[44px]">Cómo usar el rosario</summary>
                 <ol className="mt-2 list-decimal space-y-2 pl-5 text-[14px] leading-relaxed text-muted">
                   <li>Toma el <b className="text-fg">crucifijo</b>: haz la señal de la cruz y reza el Credo.</li>
@@ -234,17 +234,17 @@ export function RosaryIntro() {
       </Section>
 
       {session && !confirmNew ? (
-        <button type="button" onClick={() => setConfirmNew(true)} className="btn !min-h-[56px] w-full !rounded-full text-base">Empezar un Rosario nuevo</button>
+        <button type="button" onClick={() => setConfirmNew(true)} className="btn !min-h-[56px] w-full !rounded-lg text-base">Empezar un Rosario nuevo</button>
       ) : (
         <>
           {session && <p className="mb-2 text-center text-[13px] text-muted">Esto sustituye el rezo en curso.</p>}
-          <button type="button" disabled={busy} onClick={() => void start()} className={`flex min-h-[56px] w-full items-center justify-center rounded-full px-6 text-base font-semibold shadow-soft disabled:opacity-60 ${primaryBtn}`}>
+          <button type="button" disabled={busy} onClick={() => void start()} className={`flex min-h-[56px] w-full items-center justify-center rounded-lg px-6 text-base font-semibold shadow-soft disabled:opacity-60 ${primaryBtn}`}>
             Comenzar
           </button>
         </>
       )}
 
-      <details className="mt-8 rounded-2xl border border-line bg-surface p-4">
+      <details className="mt-8 rounded-lg border border-line bg-surface p-4">
         <summary className="min-h-[44px] cursor-pointer text-[15px] font-medium leading-[44px]">Sobre el Santo Rosario</summary>
         <div className="mt-2 text-muted"><Markdown text={rosary.introduction} /></div>
       </details>

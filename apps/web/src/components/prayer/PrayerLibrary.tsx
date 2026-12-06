@@ -24,7 +24,7 @@ export function PrayerLibrary() {
   if (!cat || cat.empty) {
     return (
       <div className="mx-auto max-w-2xl">
-        <ScreenHeader back="/orar/" title="Oraciones" actions={<Link href="/oraciones/santos/" className="tap inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] ring-1 ring-line hover:bg-sunken">Por santo</Link>} />
+        <ScreenHeader back="/orar/" title="Oraciones" actions={<Link href="/oraciones/santos/" className="tap inline-flex min-h-[44px] items-center rounded-lg px-4 text-[14px] ring-1 ring-line hover:bg-sunken">Por santo</Link>} />
         <EmptyState icon="candle" title="Preparando el devocionario…">Las oraciones aún no están disponibles. Vuelve en unos instantes.</EmptyState>
       </div>
     );
@@ -43,7 +43,7 @@ export function PrayerLibrary() {
         title={current?.title ?? 'Oraciones'}
         subtitle={current?.description ?? 'Todas las oraciones del devocionario, por categorías.'}
       />
-      {catId && !current && <p className="mb-4 rounded-2xl bg-sunken px-4 py-3 text-sm text-muted">No existe esa categoría; te mostramos todas.</p>}
+      {catId && !current && <p className="mb-4 rounded-lg bg-sunken px-4 py-3 text-sm text-muted">No existe esa categoría; te mostramos todas.</p>}
 
       <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label="Filtrar por momento del día">
         <Chip active={!moment} onClick={() => setMoment(null)}>Todas</Chip>

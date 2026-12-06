@@ -15,15 +15,13 @@ import { isFavorite, listFavorites, listSeen, recordSeen, toggleFavorite } from 
 import { getDb } from '@/lib/db';
 import { pushWidgetVerse } from '@/lib/native/widget';
 import { readerHref, refHref } from '@/lib/links';
-import { renderVerseImage } from '@/lib/shareImage';
-import { copyText, shareOrDownloadImage, shareText } from '@/lib/share';
 import type { BibleVersion } from '@/lib/types';
 import { ChevronLeft, ChevronRight, HeartIcon } from './Icons';
 import { Loading } from './ui';
 import { LiturgyHeader } from './LiturgyHeader';
 import { SaintOfDayCard } from './saints/SaintOfDayCard';
 import { Markdown } from './Markdown';
-import { StatusBadges } from './StatusBadges';
+import { ShareVerseButton } from './share/ShareVerseButton';
 
 export const HONEST_LINE = 'Las lecturas de la Misa aún no están disponibles; se muestra el ciclo temático.';
 
@@ -171,8 +169,7 @@ function TodayInner({ date, today }: { date: string; today: string }) {
         {entry && found && (
           <article>
             <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="rounded-full bg-sunken px-2 py-0.5 text-muted">Devocional — no es Magisterio</span>
-              <StatusBadges meta={{ status: found.status }} />
+              <span className="rounded-md bg-sunken px-2 py-0.5 text-muted">Devocional — no es Magisterio</span>
             </div>
             <h2 className="font-display text-[1.9rem] font-semibold leading-tight">{entry.title}</h2>
             <p className="mb-4 text-sm text-muted">Tema: {entry.theme}</p>
@@ -187,9 +184,7 @@ function TodayInner({ date, today }: { date: string; today: string }) {
               )}
               {verse && (
                 <>
-                  <button type="button" className="btn" disabled={busy} onClick={() => void run(() => shareImageOf(verse))}>Compartir como imagen</button>
-                  <button type="button" className="btn" disabled={busy} onClick={() => void run(() => shareTextOf(verse))}>Compartir texto</button>
-                  <button type="button" className="btn" disabled={busy} onClick={() => void run(async () => ((await copyText(`“${verseText(verse.verses)}”\n— ${formatReference(verse.ref, { long: true })} (${verse.version.code})`)) ? 'Copiado' : 'No se pudo copiar'))}>Copiar</button>
+                  <ShareVerseButton book={verse.ref.book} verses={verse.verses} version={verse.version} reference={(long) => formatReference(verse.ref, { long })} />
                 </>
               )}
               <button
@@ -263,19 +258,6 @@ function TodayInner({ date, today }: { date: string; today: string }) {
   );
 }
 
-type ShareVerse = DailyVerse & { label?: string };
-async function shareImageOf(v: ShareVerse) {
-  const ref = v.label ?? formatReference(v.ref, { long: true });
-  const blob = await renderVerseImage({ text: verseText(v.verses), reference: ref, version: v.version.code });
-  const r = await shareOrDownloadImage(blob, `versiculo-${v.ref.book}-${v.ref.chapter}-${v.ref.verseStart ?? 0}.png`, ref);
-  return r === 'shared' ? 'Imagen compartida' : 'Imagen descargada';
-}
-async function shareTextOf(v: ShareVerse) {
-  const ref = v.label ?? formatReference(v.ref, { long: true });
-  const r = await shareText(`“${verseText(v.verses)}”\n— ${ref} (${v.version.code})`, ref);
-  return r === 'copied' ? 'Copiado (compartir no disponible)' : r === 'failed' ? 'No se pudo compartir' : 'Compartido';
-}
-
 function VerseCard({ entry, verse, loading, noBibles, preferred }: { entry: DailyEntry; verse: DailyVerse | null; loading: boolean; noBibles: boolean; preferred: string | null }) {
   const bookName = (osis: string) => CANON.find((b) => b.osis === osis)?.names.es ?? osis;
   if (noBibles)
@@ -310,7 +292,6 @@ function VerseCard({ entry, verse, loading, noBibles, preferred }: { entry: Dail
       </blockquote>
       <figcaption className="mt-3 text-sm">
         <span className="font-semibold">{formatReference(verse.ref, { long: true })}</span> · {verse.version.code}
-        <StatusBadges meta={verse.version} className="ml-2" />
       </figcaption>
       {verse.fallback && (
         <p className="mt-2 text-sm text-muted" data-testid="fallback-note">
@@ -392,7 +373,6 @@ function GospelSection(p: {
 }) {
   const { passage, run, busy } = p;
   const span = passage ? spanOfPassage(passage) : null;
-  const sv: ShareVerse | null = passage && span ? { version: passage.version, ref: span, verses: passage.verses, fallback: passage.fallback, label: passage.label } : null;
   const multi = (passage?.verses.length ?? 0) > 1;
   const bookName = (osis: string) => CANON.find((b) => b.osis === osis)?.names.es ?? osis;
   return (
@@ -424,7 +404,6 @@ function GospelSection(p: {
           </blockquote>
           <figcaption className="mt-3 text-sm">
             <span className="font-semibold">{passage.label}</span> · {passage.version.code}
-            <StatusBadges meta={passage.version} className="ml-2" />
           </figcaption>
           {passage.fallback && (
             <p className="mt-2 text-sm text-muted" data-testid="fallback-note">
@@ -439,11 +418,9 @@ function GospelSection(p: {
             Profundizar
           </Link>
         )}
-        {sv && passage && (
+        {passage && span && (
           <>
-            <button type="button" className="btn" disabled={busy} onClick={() => void run(() => shareImageOf(sv))}>Compartir como imagen</button>
-            <button type="button" className="btn" disabled={busy} onClick={() => void run(() => shareTextOf(sv))}>Compartir texto</button>
-            <button type="button" className="btn" disabled={busy} onClick={() => void run(async () => ((await copyText(`“${verseText(passage.verses)}”\n— ${passage.label} (${passage.version.code})`)) ? 'Copiado' : 'No se pudo copiar'))}>Copiar</button>
+            <ShareVerseButton book={passage.segments[0]!.book} verses={passage.verses} version={passage.version} reference={() => passage.label} />
           </>
         )}
         <button type="button" className="btn" aria-pressed={p.favorite} disabled={busy} onClick={() => void p.onFavorite()}>

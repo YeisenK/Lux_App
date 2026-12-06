@@ -59,7 +59,7 @@ function CompareInner() {
     <div>
       <ScreenHeader title="Comparar versiones" subtitle="Lee el mismo pasaje en hasta cuatro versiones, verso a verso." />
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <button type="button" className="btn !rounded-full" onClick={() => setPicker(true)} disabled={!booksQ.data} aria-haspopup="dialog">
+        <button type="button" className="btn !rounded-lg" onClick={() => setPicker(true)} disabled={!booksQ.data} aria-haspopup="dialog">
           <span className="font-display text-lg font-semibold">
             {bookName} {chapter}
           </span>
@@ -73,7 +73,7 @@ function CompareInner() {
             const has = v.books.includes(book);
             const on = selected.includes(v.code);
             return (
-              <label key={v.code} className={`btn cursor-pointer !rounded-full ${on ? '!border-accent !bg-sunken !text-accent' : ''} ${!has ? 'opacity-50' : ''}`} title={has ? `${v.name}${statusLabels(v).map((l) => ` · ${l}`).join('')}` : `${v.code} no contiene este libro`}>
+              <label key={v.code} className={`btn cursor-pointer !rounded-lg ${on ? '!border-accent !bg-sunken !text-accent' : ''} ${!has ? 'opacity-50' : ''}`} title={has ? `${v.name}${statusLabels(v).map((l) => ` · ${l}`).join('')}` : `${v.code} no contiene este libro`}>
                 <input type="checkbox" className="sr-only" checked={on} disabled={!has || (!on && selected.length >= 4)} onChange={() => toggle(v.code)} />
                 {v.code}
                 {statusLabels(v).length > 0 && <span className="text-xs font-semibold text-warn">{v.translationStatus === 'draft' ? 'Borrador' : 'Sin aprobación'}</span>}
@@ -106,7 +106,7 @@ function CompareInner() {
         <Banner tone="error">No se pudo cargar la comparación. {(q.error as Error).message}</Banner>
       )}
       {q.data && (
-        <div className="overflow-hidden rounded-2xl bg-surface shadow-soft ring-1 ring-line/70">
+        <div className="overflow-hidden rounded-lg bg-surface shadow-soft ring-1 ring-line/70">
           <div className="hidden bg-sunken text-sm font-semibold md:grid" style={{ gridTemplateColumns: `3rem repeat(${q.data.versions.length}, minmax(0,1fr))` }} role="row">
             <div className="p-2" />
             {q.data.versions.map((v) => (

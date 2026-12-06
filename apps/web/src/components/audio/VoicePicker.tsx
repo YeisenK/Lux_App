@@ -29,16 +29,16 @@ export function VoicePicker({ className = '' }: { className?: string }) {
     if (key) await player.play(packId, key);
   };
 
-  if (voices === undefined) return <div className={`h-24 animate-pulse rounded-2xl bg-sunken ${className}`} aria-busy />;
+  if (voices === undefined) return <div className={`h-24 animate-pulse rounded-lg bg-sunken ${className}`} aria-busy />;
 
   if (voices.length === 0)
     return (
-      <div className={`rounded-2xl border border-dashed border-line p-5 text-[14px] ${className}`}>
+      <div className={`rounded-lg border border-dashed border-line p-5 text-[14px] ${className}`}>
         <p className="font-display text-lg font-semibold">Aún no hay voces</p>
         <p className="mt-1 text-muted">
           Las voces para oír las oraciones se descargan como contenido, igual que las Biblias: eliges una y queda en tu dispositivo, para usarla sin conexión.
         </p>
-        <Link href="/descargas/" className="tap mt-3 inline-flex min-h-[44px] items-center rounded-full bg-fg px-5 text-[14px] font-medium text-bg">
+        <Link href="/descargas/" className="tap mt-3 inline-flex min-h-[44px] items-center rounded-lg bg-fg px-5 text-[14px] font-medium text-bg">
           Ir a Descargas
         </Link>
       </div>
@@ -47,7 +47,7 @@ export function VoicePicker({ className = '' }: { className?: string }) {
   const selected = settings.prayerVoice;
   return (
     <div className={className} role="radiogroup" aria-label="Voz de oración">
-      <div className="divide-y divide-line/70 overflow-hidden rounded-2xl bg-surface shadow-soft ring-1 ring-line/70">
+      <div className="divide-y divide-line/70 overflow-hidden rounded-lg bg-surface shadow-soft ring-1 ring-line/70">
         <Option checked={!selected} onSelect={() => { player.stop(); update({ prayerVoice: null }); }} title="Sin voz" detail="Solo texto; no se muestra el botón de audio." />
         {voices.map((v) => {
           const mine = audio.id?.startsWith(`${v.packId}|`) ?? false;

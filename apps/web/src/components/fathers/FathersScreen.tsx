@@ -32,7 +32,7 @@ function FatherDetail({ father, back }: { father: Father; back: string }) {
     queryKey: ['installed-doc-ids'],
     queryFn: async () => new Set((await getDb().documents.toArray()).map((d) => d.id)),
   }).data;
-  const chip = 'tap inline-flex min-h-[44px] items-center rounded-full border border-line px-4 text-[14px] hover:bg-sunken';
+  const chip = 'tap inline-flex min-h-[44px] items-center rounded-lg border border-line px-4 text-[14px] hover:bg-sunken';
   const groups = father.groups.map((g) => GROUP_SHORT[g]).join(' · ');
 
   return (

@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, useState, type ReactNode } from 'react';
 import { SettingsProvider } from '@/hooks/useSettings';
 import { NotificationSync } from '@/components/NotificationSync';
+import { WidgetSync } from '@/components/WidgetSync';
 import { BundledPrayersBootstrap } from '@/hooks/usePrayers';
 import { BundledPacksBootstrap } from '@/hooks/useBundled';
 import { Welcome } from '@/components/onboarding/Welcome';
@@ -32,6 +33,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <QueryClientProvider client={qc}>
       <SettingsProvider>
         <NotificationSync />
+        <WidgetSync />
         <BundledPrayersBootstrap />
         <BundledPacksBootstrap />
         {children}

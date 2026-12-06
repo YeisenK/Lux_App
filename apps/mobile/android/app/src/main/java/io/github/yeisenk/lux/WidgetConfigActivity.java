@@ -2,6 +2,7 @@ package io.github.yeisenk.lux;
 
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProviderInfo;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -15,7 +16,7 @@ import android.widget.TextView;
 
 /**
  * Elegir el estilo del widget al colocarlo (y después, con «Ajustes del widget» del sistema).
- * Muestra una vista previa de cada estilo con el versículo de hoy; tocar una la aplica.
+ * Muestra una vista previa de cada estilo con el contenido de hoy del widget; tocar una la aplica.
  */
 public class WidgetConfigActivity extends Activity {
 
@@ -35,8 +36,14 @@ public class WidgetConfigActivity extends Activity {
         Intent ok = new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
         setResult(RESULT_OK, ok);
         VerseWidgetProvider.refreshAll(this);
+        DailyWidgetProvider.refreshAll(this);
 
-        String[] verse = VerseWidgetProvider.verseForToday(this);
+        // Vista previa con el contenido del widget que se está configurando (versículo, santo, Evangelio o Rosario).
+        String[] verse = null;
+        AppWidgetProviderInfo info = AppWidgetManager.getInstance(this).getAppWidgetInfo(widgetId);
+        DailyWidgetProvider daily = info == null ? null : DailyWidgetProvider.forClassName(info.provider.getClassName());
+        if (daily != null) verse = daily.preview(this);
+        if (verse == null) verse = VerseWidgetProvider.verseForToday(this);
         WidgetStyle current = WidgetStyle.forWidget(this, widgetId);
 
         LinearLayout list = new LinearLayout(this);
@@ -113,6 +120,7 @@ public class WidgetConfigActivity extends Activity {
     private void choose(WidgetStyle s) {
         WidgetStyle.setForWidget(this, widgetId, s.id);
         VerseWidgetProvider.refreshAll(this);
+        DailyWidgetProvider.refreshAll(this);
         setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId));
         finish();
     }

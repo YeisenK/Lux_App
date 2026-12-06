@@ -82,6 +82,25 @@ export function formatReference(r: BibleRef, opts: { long?: boolean } = {}): str
   return s;
 }
 
+/**
+ * Lista de versículos de un mismo capítulo en estilo español: «Jn 3,16-18», «Jn 3,16.18», «Jn 3,16-18.20».
+ * Ordena, quita duplicados y agrupa consecutivos (dos seguidos también se escriben «16-17»).
+ */
+export function formatVerseList(book: string, chapter: number, verses: number[], opts: { long?: boolean } = {}): string {
+  const sorted = [...new Set(verses)].filter((v) => v > 0).sort((a, b) => a - b);
+  if (!sorted.length) return formatReference({ book, chapter }, opts);
+  const groups: string[] = [];
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i;
+    while (j + 1 < sorted.length && sorted[j + 1] === sorted[j]! + 1) j++;
+    groups.push(j > i ? `${sorted[i]}-${sorted[j]}` : String(sorted[i]));
+    i = j + 1;
+  }
+  const head = formatReference({ book, chapter }, opts);
+  return `${head},${groups.join('.')}`;
+}
+
 /** Clave canónica estable "John.3.16" usada para enlazar versículos entre versiones. */
 export function verseKey(book: string, chapter: number, verse: number): string {
   return `${book}.${chapter}.${verse}`;

@@ -74,9 +74,9 @@ export function Search() {
   const SCOPES = [['bible', 'Biblia'], ['prayers', 'Oraciones'], ['docs', 'Biblioteca']] as const;
   const scopeParam = (id: string) => (id === 'docs' ? 'docs' : id === 'prayers' ? 'oraciones' : null);
   const scopeToggle = (
-    <div role="group" aria-label="Ámbito" className="flex w-full rounded-full bg-sunken p-1 md:w-fit">
+    <div role="group" aria-label="Ámbito" className="flex w-full rounded-md bg-sunken p-1 md:w-fit">
       {SCOPES.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={scope === id} onClick={() => push({ s: scopeParam(id) })} className={`min-h-[38px] flex-1 rounded-full px-4 text-[13px] font-medium transition-colors md:flex-none ${scope === id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
+        <button key={id} type="button" aria-pressed={scope === id} onClick={() => push({ s: scopeParam(id) })} className={`min-h-[38px] flex-1 rounded-lg px-4 text-[13px] font-medium transition-colors md:flex-none ${scope === id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
           {label}
         </button>
       ))}
@@ -100,9 +100,9 @@ export function Search() {
         <form onSubmit={submit} role="search" className="mb-4 flex gap-2">
           <label className="relative block min-w-0 flex-1">
             <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"><SearchIcon /></span>
-            <input className="min-h-[48px] w-full rounded-full bg-surface py-2 pl-12 pr-4 text-[15px] shadow-soft ring-1 ring-line placeholder:text-muted" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={scope === 'bible' ? 'Palabras, frase o referencia (Jn 3,16)' : 'Buscar en la biblioteca'} aria-label="Consulta" />
+            <input className="min-h-[48px] w-full rounded-lg bg-surface py-2 pl-12 pr-4 text-[15px] shadow-soft ring-1 ring-line placeholder:text-muted" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={scope === 'bible' ? 'Palabras, frase o referencia (Jn 3,16)' : 'Buscar en la biblioteca'} aria-label="Consulta" />
           </label>
-          <button className="btn btn-primary !rounded-full" type="submit">
+          <button className="btn btn-primary !rounded-lg" type="submit">
             Buscar
           </button>
         </form>
@@ -110,15 +110,15 @@ export function Search() {
 
       {scope !== 'prayers' && (
         <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
-          <button type="button" className="btn !rounded-full" aria-haspopup="dialog" onClick={() => setFiltersOpen(true)}>
+          <button type="button" className="btn !rounded-lg" aria-haspopup="dialog" onClick={() => setFiltersOpen(true)}>
             Filtros{activeFilters ? ` (${activeFilters})` : ''}
           </button>
         </div>
       )}
       <div className={`mb-4 hidden gap-3 sm:grid-cols-2 ${scope === 'prayers' ? '' : 'md:grid'}`}>
-        <div role="group" aria-label="Modo de búsqueda" className="flex w-fit rounded-full bg-sunken p-1">
+        <div role="group" aria-label="Modo de búsqueda" className="flex w-fit rounded-md bg-sunken p-1">
           {MODES.map((m) => (
-            <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => push({ m: m.id })} className={`min-h-[38px] rounded-full px-3 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
+            <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => push({ m: m.id })} className={`min-h-[38px] rounded-lg px-3 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
               {m.label}
             </button>
           ))}
@@ -152,9 +152,9 @@ export function Search() {
       </div>
       <Modal open={filtersOpen} onClose={() => setFiltersOpen(false)} title="Filtros de búsqueda">
         <div className="flex flex-col gap-3">
-        <div role="group" aria-label="Modo de búsqueda" className="grid w-full grid-cols-3 rounded-full bg-sunken p-1">
+        <div role="group" aria-label="Modo de búsqueda" className="grid w-full grid-cols-3 rounded-md bg-sunken p-1">
           {MODES.map((m) => (
-            <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => push({ m: m.id })} className={`min-h-[38px] rounded-full px-3 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
+            <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => push({ m: m.id })} className={`min-h-[38px] rounded-lg px-3 text-[13px] font-medium transition-colors ${mode === m.id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
               {m.label}
             </button>
           ))}

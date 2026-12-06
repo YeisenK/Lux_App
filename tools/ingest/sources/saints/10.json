@@ -671,6 +671,69 @@
   "note": "El anuncio del concilio (25-I-1959) y su apertura (11-X-1962) no figuran en la biografía vaticana consultada; son datos de conocimiento general."
  },
  {
+  "id": "carlo-acutis",
+  "name": "San Carlo Acutis",
+  "fullName": "Carlo Acutis",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "10-12",
+    "rank": "none",
+    "calendar": "general",
+    "title": "San Carlo Acutis",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "lay"
+  ],
+  "born": {
+   "date": "3 de mayo de 1991",
+   "place": "Londres (Reino Unido)"
+  },
+  "died": {
+   "date": "12 de octubre de 2006",
+   "place": "Monza (Italia)"
+  },
+  "century": 21,
+  "countries": [
+   "IT",
+   "GB"
+  ],
+  "canonization": {
+   "date": "7 de septiembre de 2025",
+   "by": "León XIV",
+   "note": "Canonizado junto con san Pier Giorgio Frassati; beatificado el 10 de octubre de 2020 en Asís"
+  },
+  "summary": "Adolescente italiano muerto de leucemia a los quince años en 2006, conocido por su amor a la Eucaristía; canonizado por León XIV junto con Pier Giorgio Frassati.",
+  "biography": "Carlo Acutis nació en Londres el 3 de mayo de 1991 y creció en una familia italiana. Según lo recordó León XIV en la homilía de su canonización, encontró a Jesús primero en su familia, gracias a sus padres, Andrés y Antonia; después en la escuela y, sobre todo, en los sacramentos celebrados en la comunidad parroquial. Así fue integrando naturalmente en sus días de niño y de adolescente la oración, el deporte, el estudio y la caridad.\n\nSu vida espiritual se apoyó en medios sencillos, al alcance de todos: la misa diaria, la oración, la adoración eucarística y la confesión frecuente. Tenía una gran devoción por los santos y por la Virgen María, y practicaba la caridad mediante pequeños gestos concretos, a menudo escondidos. Su biografía lo recuerda también por su afición a la informática, que puso al servicio de la fe, entre otras cosas con un catálogo de milagros eucarísticos.\n\nCarlo enfermó de leucemia y murió en Monza el 12 de octubre de 2006, a los quince años. Su cuerpo reposa en Asís, en el santuario de la Spogliazione (Santa Maria Maggiore), a donde fue trasladado en 2019. Fue beatificado en Asís el 10 de octubre de 2020 y canonizado por León XIV el 7 de septiembre de 2025 en la plaza de San Pedro, en la misma celebración en que fue proclamado santo Pier Giorgio Frassati.\n\nEn esa homilía el papa lo presentó, junto con Frassati, como un adolescente de nuestros días, enamorado de Jesús y dispuesto a darlo todo por Él, y recordó algunas de sus frases: «Cuando nos ponemos ante Jesús en la Eucaristía, nos convertimos en santos»; «A lo único que debemos temer realmente es al pecado»; «No yo, sino Dios». Los santos Frassati y Acutis, añadió, son una invitación para todos, sobre todo para los jóvenes, a no malgastar la vida sino a orientarla hacia lo alto y hacer de ella una obra maestra.\n\nSu memoria se celebra el 12 de octubre, aniversario de su muerte. Por decreto del Dicasterio para el Culto Divino y la Disciplina de los Sacramentos figura en los calendarios de las diócesis de Asís y de Milán, y puede celebrarse en otras comunidades que lo soliciten; no es una memoria del Calendario Romano General.",
+  "virtues": [
+   "Amor a la Eucaristía",
+   "Caridad",
+   "Sencillez"
+  ],
+  "iconography": "Joven con ropa deportiva y mochila, a veces con un rosario o una hostia consagrada.",
+  "prayers": [
+   "oracion-a-san-carlo-acutis"
+  ],
+  "sources": [
+   {
+    "label": "León XIV, homilía en la misa de canonización de Pier Giorgio Frassati y Carlo Acutis (7-IX-2025), vatican.va",
+    "url": "https://www.vatican.va/content/leo-xiv/es/homilies/2025/documents/20250907-omelia-frassati-acutis.html"
+   },
+   {
+    "label": "EWTN News, «Vatican establishes feast days of St. Carlo Acutis and St. Pier Giorgio Frassati» (memoria del 12 de octubre en las diócesis de Asís y Milán)",
+    "url": "https://www.ewtnnews.com/vatican/vatican-establishes-feast-days-of-st-carlo-acutis-and-st-pier-giorgio-frassati"
+   },
+   {
+    "label": "Wikipedia, «Carlo Acutis» (fechas y lugares de nacimiento, muerte y traslado)",
+    "url": "https://en.wikipedia.org/wiki/Carlo_Acutis"
+   }
+  ],
+  "unverified": true,
+  "note": "Pendiente: el decreto del Dicasterio sobre la memoria del 12 de octubre no se consultó directamente (consta por prensa); se registra con rango «none» en el calendario general, sin alterar la precedencia del día. El lugar de sepultura (Asís, traslado en 2019), la afición a la informática y el catálogo eucarístico proceden de fuentes secundarias; la homilía solo confirma lo demás."
+ },
+ {
   "id": "calixto-i",
   "name": "San Calixto I",
   "status": "saint",

@@ -10,4 +10,22 @@
     <string name="widget_verse_description">Un versículo de la Biblia cada día, sin conexión.</string>
     <string name="widget_verse_fallback_text">Yo soy la luz del mundo; el que me sigue no caminará en tinieblas, sino que tendrá la luz de la vida.</string>
     <string name="widget_verse_fallback_ref">Juan 8,12</string>
+    <string name="widget_saint_label">Santo del día</string>
+    <string name="widget_saint_description">El santo o la fiesta de hoy, con su cuadro. Toca para leer su vida.</string>
+    <string name="widget_saint_fallback_title">San Juan Bosco</string>
+    <string name="widget_saint_fallback_body">Memoria obligatoria</string>
+    <string name="widget_saint_none">Hoy no hay santo asignado</string>
+    <string name="widget_saint_none_body">Consulta el calendario litúrgico en Lux.</string>
+    <string name="widget_gospel_label">Evangelio del día</string>
+    <string name="widget_gospel_description">La cita del Evangelio de la Misa de hoy y su comienzo, en tu Biblia. Toca para leerlo.</string>
+    <string name="widget_gospel_fallback_title">Juan 8,12</string>
+    <string name="widget_gospel_fallback_body">Abre Lux para ver el Evangelio de hoy.</string>
+    <string name="widget_rosary_label">Rosario de hoy</string>
+    <string name="widget_rosary_description">Los misterios que toca rezar hoy y un acceso directo para rezar el Rosario.</string>
+    <string name="widget_rosary_action">Rezar ›</string>
+    <string name="widget_rosary_body">Hoy toca rezar estos misterios.</string>
+    <string name="widget_rosary_joyful">Misterios gozosos</string>
+    <string name="widget_rosary_luminous">Misterios luminosos</string>
+    <string name="widget_rosary_sorrowful">Misterios dolorosos</string>
+    <string name="widget_rosary_glorious">Misterios gloriosos</string>
 </resources>

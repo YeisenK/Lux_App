@@ -178,5 +178,48 @@
     "saints": [
       "benito-de-nursia"
     ]
+  },
+  {
+    "id": "oracion-a-san-carlo-acutis",
+    "title": "Oración a san Carlo Acutis",
+    "categories": [
+      "santos"
+    ],
+    "moments": [
+      "any"
+    ],
+    "nature": "devotion",
+    "text": "Oh Dios, nuestro Padre,\ngracias por habernos dado a Carlo,\nmodelo de vida para los jóvenes\ny mensaje de amor para todos.\nTú has hecho que se enamore de tu Hijo Jesús,\nhaciendo de la Eucaristía su «autopista hacia el cielo».\nTú le has dado a María como Madre muy amada,\ny has hecho que con el Rosario se convirtiese\nen un cantor de su ternura.\nAcoge su intercesión por nosotros.\nMira sobre todo a los pobres,\na quienes él amó y ayudó.\n[También a mí concédeme, por su intercesión,\nla gracia que necesito...]\nY haz que nuestra alegría sea plena:\nque la sonrisa de san Carlo,\na quien la Iglesia ya venera entre sus santos,\nsiga resplandeciendo para nosotros\ny para gloria de tu nombre.\nAmén.\n\nPadre Nuestro, Ave María y Gloria.",
+    "context": "Carlo Acutis nació en Londres el 3 de mayo de 1991 y creció en Milán. Iba a Misa cada día, dedicaba un rato a la adoración eucarística y rezaba diariamente el Rosario; daba catecismo a los niños, ayudaba a los pobres y puso su talento para la informática al servicio de la fe, por ejemplo con una exposición sobre los milagros eucarísticos. Decía: «El Rosario es la escalera más corta para subir al Cielo» y «No yo, sino Dios». Murió en Monza, a causa de una leucemia fulminante, el 12 de octubre de 2006, a los quince años; su cuerpo reposa en el Santuario del Despojo, en Asís. Fue beatificado en Asís el 10 de octubre de 2020 y canonizado por el papa León XIV el 7 de septiembre de 2025, junto con san Pier Giorgio Frassati. Se le recuerda el 12 de octubre.\n\n**Sobre el texto.** Es la oración oficial difundida para su causa con el *imprimatur* de Mons. Domenico Sorrentino, obispo de Asís-Nocera Umbra-Gualdo Tadino y de Foligno, publicada como «Oración para la Canonización del Beato Carlo Acutis». Como ya fue canonizado y no hemos encontrado una versión oficial actualizada, Lux adapta solo la frase final, que en el original dice: «Y haz que nuestra alegría sea plena, conduciendo a Carlo entre los santos de la Iglesia universal, a fin de que su sonrisa siga resplandeciendo para nosotros y para gloria de tu nombre». Se corrigen además dos detalles ortográficos de la versión española publicada («Hijo» con mayúscula y «Amén» con tilde). Las palabras entre corchetes son la petición personal: puedes decirla con tus propias palabras.",
+    "attribution": "Oración oficial de su causa de canonización, con imprimatur del obispo de Asís; frase final adaptada por Lux tras la canonización.",
+    "rubric": "Al final se reza un Padre Nuestro, un Ave María y un Gloria, como indica el texto original. Devoción privada, libre y recomendable.",
+    "sources": [
+      {
+        "label": "Oración para la Canonización del Beato Carlo Acutis (texto español, imprimatur de Mons. Domenico Sorrentino), carloacutis.com",
+        "url": "https://www.carloacutis.com/es/association/preghiera-ufficiale"
+      },
+      {
+        "label": "Cronología de Carlo Acutis, carloacutis.com",
+        "url": "https://www.carloacutis.com/es/association/la-linea-del-tempo-di-carlo"
+      },
+      {
+        "label": "León XIV, homilía en la canonización de Pier Giorgio Frassati y Carlo Acutis (7-IX-2025)",
+        "url": "https://www.vatican.va/content/leo-xiv/es/homilies/2025/documents/20250907-omelia-frassati-acutis.html"
+      }
+    ],
+    "scripture": [
+      "Jn 6,51"
+    ],
+    "saints": [
+      "carlo-acutis"
+    ],
+    "tags": [
+      "Carlo Acutis",
+      "Eucaristía",
+      "jóvenes",
+      "Rosario",
+      "12 de octubre"
+    ],
+    "minutes": 2
   }
 ]

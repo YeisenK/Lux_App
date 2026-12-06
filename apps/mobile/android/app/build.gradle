@@ -42,7 +42,8 @@ android {
     buildTypes {
         release {
             if (hasSigning) { signingConfig signingConfigs.upload }
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }

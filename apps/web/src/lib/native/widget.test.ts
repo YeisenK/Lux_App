@@ -48,5 +48,18 @@ describe('widgetLinkPath', () => {
     expect(widgetLinkPath('https://evil.example/?href=%2Fleer%2F%3Fb%3DJohn')).toBeNull();
     expect(widgetLinkPath('io.github.yeisenk.lux://abrir?href=https%3A%2F%2Fevil.example')).toBeNull();
     expect(widgetLinkPath(null)).toBeNull();
+    expect(widgetLinkPath('io.github.yeisenk.lux://abrir?href=%2Fleer%2Fevil')).toBeNull();
+  });
+});
+
+describe('widgetLinkPath de los widgets nuevos', () => {
+  const link = (h: string) => widgetLinkPath(`io.github.yeisenk.lux://abrir?href=${encodeURIComponent(h)}`);
+  it('acepta santo, Hoy, Rosario y calendario', () => {
+    for (const h of ['/santo/?id=juan-bosco', '/hoy/', '/rosario/', '/calendario/']) expect(link(h)).toBe(h);
+  });
+  it('rechaza otras rutas', () => {
+    expect(link('/ajustes/')).toBeNull();
+    expect(link('/santo/')).toBeNull();
+    expect(link('//evil.example/hoy/')).toBeNull();
   });
 });

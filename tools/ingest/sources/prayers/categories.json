@@ -187,5 +187,12 @@
     "description": "Oraciones de invocación y respuesta: Loreto, Sagrado Corazón, san José, los santos y otras.",
     "icon": "crown",
     "order": 27
+  },
+  {
+    "id": "vida",
+    "title": "Por la vida",
+    "description": "Por los niños por nacer y sus madres, los enfermos y los ancianos; esperanza y perdón.",
+    "icon": "heart",
+    "order": 28
   }
 ]

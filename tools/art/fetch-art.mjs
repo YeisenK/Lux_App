@@ -152,7 +152,8 @@ let bad = 0;
 for (const c of CATALOG) {
   const m = meta.get(c.file);
   if (!m) { console.error(`NO ENCONTRADO: ${c.file}`); bad++; continue; }
-  const ok = PD.test(m.license) || m.copyrighted === 'False';
+  // Excepción explícita por entrada: `allowLicense` debe coincidir exactamente con la licencia que declara Commons (se muestra con atribución en la app).
+  const ok = PD.test(m.license) || m.copyrighted === 'False' || (!!c.allowLicense && m.license === c.allowLicense);
   console.log(`${ok ? 'PD ' : 'XX '} ${c.keys[0].padEnd(34)} ${m.license.padEnd(16)} ${m.date.slice(0, 28).padEnd(28)} ${m.artist.slice(0, 40)}`);
   if (!ok) bad++;
 }

@@ -38,7 +38,7 @@ export function PracticeStepBody({ step, practice, cat, eyebrow }: { step: Pract
       {label && <p className="eyebrow mb-2">{label}</p>}
       <h2 className={H2}>{step.title}</h2>
       {step.kind === 'station' && (
-        <div className="mt-4 rounded-2xl bg-sunken/70 px-4 py-3 text-[15px]"><PrayerText text={VERSICLE} /></div>
+        <div className="mt-4 rounded-lg bg-sunken/70 px-4 py-3 text-[15px]"><PrayerText text={VERSICLE} /></div>
       )}
       {step.kind === 'prayer' && prayer && (
         <>

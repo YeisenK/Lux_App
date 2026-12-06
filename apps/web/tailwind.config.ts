@@ -25,6 +25,9 @@ const config: Config = {
         ok: c('ok'),
         ink: c('ink'),
         'ink-fg': c('ink-fg'),
+        lit: c('lit'),
+        'lit-fg': c('lit-fg'),
+        'lit-text': c('lit-text'),
         night: c('night'),
         'night-2': c('night-2'),
       },
@@ -34,11 +37,6 @@ const config: Config = {
         display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       maxWidth: { reading: '65ch' },
-      boxShadow: {
-        soft: '0 1px 2px rgb(0 0 0 / .03)',
-        lift: '0 1px 3px rgb(0 0 0 / .06), 0 8px 24px -12px rgb(0 0 0 / .18)',
-        glow: '0 0 0 1px rgb(var(--gold) / .35), 0 0 18px rgb(var(--gold) / .45)',
-      },
       keyframes: {
         'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
         'slide-up': { from: { transform: 'translateY(100%)' }, to: { transform: 'translateY(0)' } },

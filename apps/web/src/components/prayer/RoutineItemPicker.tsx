@@ -45,7 +45,7 @@ export function RoutineItemPicker({ open, onClose, included, onAdd }: { open: bo
   return (
     <Modal open={open} onClose={onClose} title="Añadir a la rutina" wide>
       <label className="sr-only" htmlFor="picker-q">Buscar oración</label>
-      <input id="picker-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por título…" className="mb-3 min-h-[48px] w-full rounded-full bg-sunken px-5 text-[15px] outline-none ring-1 ring-line focus:ring-2 focus:ring-accent" />
+      <input id="picker-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por título…" className="mb-3 min-h-[48px] w-full rounded-lg bg-sunken px-5 text-[15px] outline-none ring-1 ring-line focus:ring-2 focus:ring-accent" />
       <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
         <Chip active={!category} onClick={() => setCategory(null)}>Todo</Chip>
         {(cat?.categories ?? []).map((c) => <Chip key={c.id} active={category === c.id} onClick={() => setCategory(c.id)}>{c.title}</Chip>)}

@@ -45,7 +45,7 @@ export function PrayerSearch({ value, onChange, onActiveChange, placeholder = 'B
           placeholder={placeholder}
           enterKeyHint="search"
           autoComplete="off"
-          className="min-h-[48px] w-full rounded-full bg-surface py-2 pl-12 pr-4 text-[15px] shadow-soft ring-1 ring-line placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="min-h-[48px] w-full rounded-lg bg-surface py-2 pl-12 pr-4 text-[15px] shadow-soft ring-1 ring-line placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
       </label>
       {active && (
@@ -53,7 +53,7 @@ export function PrayerSearch({ value, onChange, onActiveChange, placeholder = 'B
           {cat.isLoading ? (
             <p className="text-sm text-muted">Buscando…</p>
           ) : results.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-sm text-muted">Sin resultados para «{q.trim()}». Prueba con otra palabra: un santo, una devoción o el inicio del título.</p>
+            <p className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-sm text-muted">Sin resultados para «{q.trim()}». Prueba con otra palabra: un santo, una devoción o el inicio del título.</p>
           ) : (
             <>
               <p className="mb-2 text-[13px] text-muted">{results.length} {results.length === 1 ? 'resultado' : 'resultados'}</p>

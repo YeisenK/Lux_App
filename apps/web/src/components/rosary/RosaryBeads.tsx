@@ -92,7 +92,7 @@ export function RosaryBeads({
   );
   if (!onTap) return <div className={className}>{svg}</div>;
   return (
-    <button type="button" onClick={onTap} aria-label={tapLabel ?? 'Siguiente cuenta'} className={`block w-full cursor-pointer rounded-2xl ${className}`}>
+    <button type="button" onClick={onTap} aria-label={tapLabel ?? 'Siguiente cuenta'} className={`block w-full cursor-pointer rounded-lg ${className}`}>
       {svg}
     </button>
   );

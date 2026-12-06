@@ -65,7 +65,7 @@ export function FormationHome() {
               </ListGroup>
             </Section>
             <Section title="Áreas de estudio">
-              <div className="flex flex-wrap gap-2">{p.areas.map((a) => <Link key={a.id} href={`/documentos/?area=${a.id}`} className="rounded-full border border-line px-4 py-2 text-[14px] hover:bg-sunken">{a.title}</Link>)}</div>
+              <div className="flex flex-wrap gap-2">{p.areas.map((a) => <Link key={a.id} href={`/documentos/?area=${a.id}`} className="rounded-lg border border-line px-4 py-2 text-[14px] hover:bg-sunken">{a.title}</Link>)}</div>
             </Section>
             <p className="text-[13px] text-muted">{NOTICE}</p>
           </>
@@ -115,7 +115,7 @@ function CccDetail({ pack, n }: { pack: FormationPack; n: number }) {
   if (!hit) return <Banner tone="warn">El Catecismo tiene los párrafos 1 a 2865.</Banner>;
   const q = compendioFor(pack, n);
   return (
-    <div className="mb-6 rounded-2xl border border-line bg-surface p-4">
+    <div className="mb-6 rounded-lg border border-line bg-surface p-4">
       <p className="eyebrow">Catecismo · párrafo {n}</p>
       <p className="mt-1 text-[13px] text-muted">{hit.path.map((p) => `${p.label}: ${p.title}`).join(' › ')}</p>
       <h2 className="mt-2 font-display text-[1.25rem]">{hit.node.title} <span className="text-muted">({hit.node.from}-{hit.node.to})</span></h2>
@@ -129,7 +129,7 @@ function CccDetail({ pack, n }: { pack: FormationPack; n: number }) {
       </div>
       <label className="mt-3 block text-[13px] text-muted" htmlFor="ccc-note">Nota personal (solo en este dispositivo)</label>
       <textarea id="ccc-note" value={note} onChange={(e) => { setNote(e.target.value); setSaved(false); }} rows={3} className="mt-1 w-full rounded-xl border border-line bg-sunken p-3 text-[15px]" />
-      <button type="button" className="tap mt-2 rounded-full border border-line px-4 py-2 text-[14px]" onClick={() => void saveCccNote(n, note).then(() => setSaved(true))}>{saved ? 'Guardada' : 'Guardar nota'}</button>
+      <button type="button" className="tap mt-2 rounded-lg border border-line px-4 py-2 text-[14px]" onClick={() => void saveCccNote(n, note).then(() => setSaved(true))}>{saved ? 'Guardada' : 'Guardar nota'}</button>
     </div>
   );
 }
@@ -208,7 +208,7 @@ export function DocumentosView() {
           return (
             <>
               {a && (
-                <div className="mb-6 rounded-2xl border border-line bg-surface p-4">
+                <div className="mb-6 rounded-lg border border-line bg-surface p-4">
                   <p className="eyebrow">Área de estudio</p>
                   <h2 className="mt-1 font-display text-[1.25rem]">{a.title}</h2>
                   <p className="mt-2 text-[15px] leading-relaxed">{a.intro}</p>

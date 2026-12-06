@@ -12,7 +12,7 @@ export function SimpleModeSwitch({ id = 'simple-mode' }: { id?: string }) {
       id={id}
       aria-checked={on}
       onClick={() => update({ simpleMode: !on })}
-      className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-2xl border-2 border-fg bg-surface px-5 py-3 text-left"
+      className="flex min-h-[72px] w-full items-center justify-between gap-4 rounded-lg border-2 border-fg bg-surface px-5 py-3 text-left"
     >
       <span className="min-w-0">
         <span className="block text-[1.15rem] font-bold">Modo sencillo</span>

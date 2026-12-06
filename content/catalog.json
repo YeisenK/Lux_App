@@ -2,18 +2,18 @@
   "format": 1,
   "name": "Libre Biblia — repositorio oficial",
   "homepage": "https://github.com/YeisenK/Lux_App",
-  "updatedAt": "2026-12-02T20:22:31.577Z",
+  "updatedAt": "2026-12-06-1T00:00:00.000Z",
   "packs": [
     {
       "id": "audio.oraciones.fraile",
       "kind": "audio",
-      "version": "2026.12.02",
+      "version": "2026.12.05",
       "title": "Voz de oración: Fraile",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Fraile». Voz de hombre de unos 55 años, fraile. Timbre suave y grave. Tono sereno y bondadoso, habla despacio. Habla con naturalidad y calma, con la entonación normal de una conversación, sin exagerar ni dramatizar. Hablante nativo de español, acento latinoamericano neutro, sin ningún acento extranjero.",
       "language": "es",
       "url": "packs/audio.oraciones.fraile.json.gz",
-      "bytes": 14843092,
-      "sha256": "6d5ad84ff84d7355ec25d10a5a71ce016d7cb59a807e0b3b2d1fc038d7dcbfb7",
+      "bytes": 14839398,
+      "sha256": "5f20c87e0a07601b48ec886bf8ad9ca757bfdf0b1de97d7ff466695f81066744",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -21,20 +21,20 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-05T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
     {
       "id": "audio.oraciones.helena",
       "kind": "audio",
-      "version": "2026.12.02",
+      "version": "2026.12.05",
       "title": "Voz de oración: Helena",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Helena». Voz de mujer de unos cincuenta y cinco años en apariencia, emperatriz. Contralto cálida, suave, un poco susurrante. Tono maternal y elegante. Habla con ligereza de cosas pequeñas, de plantas, de comida, de recuerdos de sus hijos, y con esa charla tapa su preocupación. Cuando algo le importa de verdad se calla un momento y luego dice una frase corta, baja y certera. Nunca es brusca. Acento latinoamericano neutro.",
       "language": "es",
       "url": "packs/audio.oraciones.helena.json.gz",
-      "bytes": 15522788,
-      "sha256": "29b0753e0b17df448d666c21d93aca7f89f82169db81e9b69c544c6b1b5aa70f",
+      "bytes": 15556049,
+      "sha256": "2a9315f704a84fe83a84eb71085bfe8937fcb77450f16a1f6aa023ad106e8932",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
@@ -42,7 +42,7 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-05T00:00:00.000Z",
         "notes": "Audio sintético; los pasajes bíblicos son de la Santa Biblia libre Latinoamericana (dominio público)."
       }
     },
@@ -785,13 +785,13 @@
     {
       "id": "prayers.es",
       "kind": "prayers",
-      "version": "2026.12.02.1",
+      "version": "2026.12.05.1",
       "title": "Oraciones y Rosario",
       "description": "Oraciones tradicionales de la Iglesia, devociones, novenas, Santo Rosario con sus veinte misterios y rutinas de oración, en español.",
       "language": "es",
       "url": "packs/prayers.es.json.gz",
-      "bytes": 232730,
-      "sha256": "3b78ce0485badf37bfc6c4d9fe9aa78cfdfe79ba2b4614f503190d5c3488437f",
+      "bytes": 245305,
+      "sha256": "110f4ea944aaff6a7109a6954cd6fb635eb850bea892eacb7be31145d8d75240",
       "authority": "devotional",
       "collection": "Oraciones",
       "source": {
@@ -799,20 +799,20 @@
         "license": "CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-02-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-05-1T00:00:00.000Z",
         "notes": "Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial."
       }
     },
     {
       "id": "saints.es",
       "kind": "saints",
-      "version": "2026.11.27.1",
+      "version": "2026.12.06.1",
       "title": "Santoral",
       "description": "Santos del Calendario Romano General, del Propio de México y santos hispanos y latinoamericanos, con biografías y fuentes, en español.",
       "language": "es",
       "url": "packs/saints.es.json.gz",
-      "bytes": 335714,
-      "sha256": "fb33b7c6b1bb6dcfe4ecced415e37e61ba74015485870acc0108a1a0f126c40f",
+      "bytes": 338449,
+      "sha256": "1e62d4ac484ad370dcdb8a7467d9b275ec303c21dbfab85a5fcc06bbd6151fc4",
       "authority": "devotional",
       "collection": "Santoral",
       "source": {
@@ -820,7 +820,7 @@
         "license": "CC BY-SA 4.0 (textos propios); datos históricos de dominio público o de fuentes citadas en cada ficha.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/saints",
-        "retrievedAt": "2026-11-27-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-06-1T00:00:00.000Z",
         "notes": "Biografías redactadas a partir de las fuentes de cada santo; las fichas con unverified muestran un aviso. No es texto litúrgico oficial."
       }
     },

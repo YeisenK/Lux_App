@@ -34,7 +34,7 @@ export function RosaryCard() {
 
   if (!rosary) return null;
   const set = todaySet(new Date(), settings.timeZone);
-  const pill = 'flex min-h-[48px] items-center justify-center rounded-full px-6 text-[15px] font-semibold';
+  const pill = 'flex min-h-[48px] items-center justify-center rounded-lg px-6 text-[15px] font-semibold';
   return (
     <div className="mb-8">
       <ArtCard

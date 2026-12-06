@@ -43,7 +43,7 @@ export function BookPicker({ open, onClose, version, books, current, onSelect }:
   return (
     <Modal open={open} onClose={onClose} title={title} wide>
       {step.kind !== 'book' && (
-        <button type="button" className="btn mb-3 !rounded-full" onClick={() => setStep(step.kind === 'verse' ? { kind: 'chapter', book: step.book } : { kind: 'book' })}>
+        <button type="button" className="btn mb-3 !rounded-lg" onClick={() => setStep(step.kind === 'verse' ? { kind: 'chapter', book: step.book } : { kind: 'book' })}>
           ← {step.kind === 'verse' ? 'Capítulos' : 'Libros'}
         </button>
       )}

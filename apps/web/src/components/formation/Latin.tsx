@@ -49,8 +49,8 @@ function Exercise({ x, seed }: { x: LatinExercise; seed: string }) {
           ))}
         </ul>
         <div className="mt-3 flex gap-2">
-          <button type="button" className="tap rounded-full border border-line px-4 py-2 text-[14px]" onClick={() => setChecked(true)}>Comprobar</button>
-          <button type="button" className="tap rounded-full border border-line px-4 py-2 text-[14px]" onClick={reset}>Borrar</button>
+          <button type="button" className="tap rounded-lg border border-line px-4 py-2 text-[14px]" onClick={() => setChecked(true)}>Comprobar</button>
+          <button type="button" className="tap rounded-lg border border-line px-4 py-2 text-[14px]" onClick={reset}>Borrar</button>
         </div>
         <Verdict ok={checked ? ok : null} />
       </div>
@@ -66,7 +66,7 @@ function Exercise({ x, seed }: { x: LatinExercise; seed: string }) {
         {order.map(([o, i]) => <Chip key={o} active={pick === i} onClick={() => { setPick(i); setChecked(true); }}>{o}</Chip>)}
       </div>
       <Verdict ok={checked && pick !== null ? checkLatinExercise(x, pick) : null} />
-      {pick !== null && <button type="button" className="tap mt-2 rounded-full border border-line px-4 py-2 text-[14px]" onClick={reset}>Reintentar</button>}
+      {pick !== null && <button type="button" className="tap mt-2 rounded-lg border border-line px-4 py-2 text-[14px]" onClick={reset}>Reintentar</button>}
     </div>
   );
 }
@@ -156,7 +156,7 @@ export function LatinView() {
         <LessonBody l={l} />
         <div className="mt-6 flex flex-wrap gap-2">
           <Chip active={done} onClick={() => void setLessonRead(lessonKey(l.id), !done).then(refresh)}>{done ? 'Lección leída' : 'Marcar como leída'}</Chip>
-          {next && <Link href={`/latin/?l=${next.id}`} className="tap rounded-full border border-line px-4 py-2 text-[14px] hover:bg-sunken">Siguiente: {next.title}</Link>}
+          {next && <Link href={`/latin/?l=${next.id}`} className="tap rounded-lg border border-line px-4 py-2 text-[14px] hover:bg-sunken">Siguiente: {next.title}</Link>}
         </div>
       </>
     );

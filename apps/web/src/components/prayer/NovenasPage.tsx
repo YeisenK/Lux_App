@@ -36,7 +36,7 @@ export function NovenasPage() {
       <ScreenHeader back="/orar/" title="Novenas" subtitle="Nueve días de oración perseverante. Una devoción libre, que no sustituye la liturgia ni los sacramentos." />
 
       {isLoading || !cat ? (
-        <div className="h-40 animate-pulse rounded-2xl bg-sunken" aria-hidden />
+        <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />
       ) : all.length === 0 ? (
         <EmptyState icon="candle" title="Aún no hay novenas">El devocionario todavía se está instalando o no incluye novenas. Vuelve en unos instantes.</EmptyState>
       ) : (
@@ -80,7 +80,7 @@ export function NovenasPage() {
           <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:px-0" role="group" aria-label="Filtrar por grupo">
             <Chip active={!group && !onlyFav} onClick={() => { setGroup(null); setOnlyFav(false); }}>Todas</Chip>
             <Chip active={onlyFav} onClick={() => setOnlyFav(!onlyFav)}>Favoritas{favIds.size ? ` (${favIds.size})` : ''}</Chip>
-            <Link href="/oraciones/santos/" className="tap inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-line px-4 text-[14px] font-medium hover:bg-sunken">Por santo</Link>
+            <Link href="/oraciones/santos/" className="tap inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-line px-4 text-[14px] font-medium hover:bg-sunken">Por santo</Link>
             {present.map((g) => <Chip key={g} active={group === g} onClick={() => setGroup(g)}>{NOVENA_GROUP_LABEL[g]}</Chip>)}
           </div>
 

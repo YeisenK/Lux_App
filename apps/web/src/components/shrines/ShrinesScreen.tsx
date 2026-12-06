@@ -147,7 +147,7 @@ function ShrineDetailView({
 
       <figure className="mb-6">
         {canLoadImage && shrine.image ? (
-          <div className="overflow-hidden rounded-2xl border border-line bg-sunken">
+          <div className="overflow-hidden rounded-lg border border-line bg-sunken">
             <img
               src={shrine.image.thumb}
               alt={shrine.name}
@@ -159,7 +159,7 @@ function ShrineDetailView({
           </div>
         ) : (
           <div
-            className="flex h-44 flex-col items-center justify-center gap-2 rounded-2xl border border-line bg-sunken px-4 text-center text-muted"
+            className="flex h-44 flex-col items-center justify-center gap-2 rounded-lg border border-line bg-sunken px-4 text-center text-muted"
             data-testid="shrine-image-placeholder"
           >
             <ArchitecturalPlaceholderIcon />
@@ -504,7 +504,7 @@ export function ShrinesScreen({ initialPack }: { initialPack?: ShrinesPack }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleScopeChange(scope)}
-                className={`tap min-h-[44px] shrink-0 rounded-full px-4 text-[14px] font-medium transition-colors ${
+                className={`tap min-h-[44px] shrink-0 rounded-lg px-4 text-[14px] font-medium transition-colors ${
                   active
                     ? 'bg-ink text-ink-fg'
                     : 'border border-line bg-transparent text-fg hover:bg-sunken'

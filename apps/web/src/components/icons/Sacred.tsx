@@ -70,7 +70,8 @@ export const PlusIcon = (p: P) => <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg
 export const GripIcon = (p: P) => <Svg {...p}><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" strokeWidth="2.6" /></Svg>;
 export const BellIcon = (p: P) => <Svg {...p}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" /></Svg>;
 export const TextSizeIcon = (p: P) => <Svg {...p}><path d="M3 19 8 6l5 13M4.8 14.5h6.4M14 19l3.5-9 3.5 9M15.1 16.2h4.8" /></Svg>;
-export const MoreIcon = (p: P) => <Svg {...p}><path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" /></Svg>;
+/** Mi espacio: silueta sencilla de persona (cabeza y hombros), mismo trazo que el resto. */
+export const MoreIcon = (p: P) => <Svg {...p}><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20.5c.6-3.9 3.5-6 7.5-6s6.9 2.1 7.5 6" /></Svg>;
 export const ArrowUpIcon = (p: P) => <Svg {...p}><path d="M12 19V5M6 11l6-6 6 6" /></Svg>;
 export const ArrowDownIcon = (p: P) => <Svg {...p}><path d="M12 5v14M6 13l6 6 6-6" /></Svg>;
 export const TrashIcon = (p: P) => <Svg {...p}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></Svg>;

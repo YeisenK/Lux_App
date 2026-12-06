@@ -35,7 +35,7 @@ export function SaintDetail() {
       </div>
     );
   const cels = celebrationsInCalendar(saint, settings.calendar);
-  const chip = 'tap inline-flex min-h-[36px] items-center rounded-full border border-line px-3.5 text-[14px] hover:bg-sunken';
+  const chip = 'tap inline-flex min-h-[36px] items-center rounded-lg border border-line px-3.5 text-[14px] hover:bg-sunken';
   const fact = (label: string, v?: string) => (v ? <div className="flex gap-2 text-[14px]"><dt className="w-28 shrink-0 text-muted">{label}</dt><dd>{v}</dd></div> : null);
   return (
     <article data-testid="saint-detail">
@@ -73,7 +73,7 @@ export function SaintDetail() {
       {saint.context && <Section title="Contexto histórico"><Markdown text={saint.context} /></Section>}
       {!!saint.virtues?.length && (
         <Section title="Virtudes">
-          <div className="flex flex-wrap gap-2">{saint.virtues.map((v) => <span key={v} className="rounded-full bg-sunken px-3.5 py-1.5 text-[14px]">{v}</span>)}</div>
+          <div className="flex flex-wrap gap-2">{saint.virtues.map((v) => <span key={v} className="rounded-md bg-sunken px-3.5 py-1.5 text-[14px]">{v}</span>)}</div>
         </Section>
       )}
       {saint.significance && <Section title="Importancia para la Iglesia"><p className="font-serif text-[16px] leading-relaxed">{saint.significance}</p></Section>}

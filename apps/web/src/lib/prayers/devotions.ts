@@ -35,6 +35,9 @@ export const SAINT_PATRONAGE: Record<string, { name: string; patronage: string }
   'francisco-de-asis': { name: 'San Francisco de Asís', patronage: 'Patrono de Italia y de los ecologistas (Juan Pablo II, 1979).' },
   'faustina-kowalska': { name: 'Santa Faustina Kowalska', patronage: 'Apóstol de la Divina Misericordia.' },
   'rosa-de-lima': { name: 'Santa Rosa de Lima', patronage: 'Primera santa de América; patrona de América Latina y de Filipinas.' },
+  'juan-pablo-ii': { name: 'San Juan Pablo II', patronage: 'Papa de 1978 a 2005; autor de la encíclica Evangelium vitae (1995) sobre el valor y el carácter inviolable de la vida humana.' },
+  'gianna-beretta-molla': { name: 'Santa Gianna Beretta Molla', patronage: 'Médica, esposa y madre (1922-1962) que dio su vida por su hija; canonizada por Juan Pablo II en 2004.' },
+  'carlo-acutis': { name: 'San Carlo Acutis', patronage: 'Joven de Milán (1991-2006), enamorado de la Eucaristía y del Rosario; canonizado por León XIV en 2025.' },
 };
 
 export const saintLabel = (id: string, saintName?: string): string =>
