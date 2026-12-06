@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState, type ReactNode } from 'react';
-import { CANON, formatReference } from '@bc/shared';
+import { formatReference } from '@bc/shared';
 import { ROUTE_READY } from '@/components/AppShell';
 import { LuxLogo } from '@/components/brand/LuxLogo';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
 import { useNovenasInProgress, useRoutines } from '@/components/prayer/RoutineData';
-import { ArtCard, EmptyState, ListGroup, ListRow, Rail, ScreenHeader, Section } from '@/components/ui';
+import { ArtCard, ListGroup, ListRow, Rail, Section } from '@/components/ui';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { getDb } from '@/lib/db';
 import { readerHref } from '@/lib/links';
@@ -19,7 +19,6 @@ import { totalBookBytes } from '@/lib/library/store';
 import { downloadedIds, formatMB, getWallpaperBlob } from '@/lib/wallpapers/catalog';
 import { buildStats, diaryPreview, distinctChapters, distinctDays, downloadsLines, headline, latestDiaryEntry, plural, routineDetail, summarizeDownloads, usedSpace, type EspacioCounts } from '@/lib/espacio/summary';
 
-const bookName = (osis: string) => CANON.find((b) => b.osis === osis)?.names.es ?? osis;
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** Todo lo que se lee de IndexedDB para el resumen, en una sola consulta reactiva. */
@@ -76,12 +75,66 @@ function useWallpapers() {
   return state;
 }
 
-function StatTile({ value, label, href }: { value: string; label: string; href: string }) {
+const svgP = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
+const QUICK_ICONS: Record<string, ReactNode> = {
+  heart: <svg {...svgP}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg>,
+  bookmark: <svg {...svgP}><path d="M7 4h10v16l-5-3.5L7 20V4Z" /></svg>,
+  pen: <svg {...svgP}><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" /></svg>,
+  image: <svg {...svgP}><rect x="6" y="3" width="12" height="18" rx="2.5" /><path d="m6 16 4-4 3 3 2-2 3 3" /></svg>,
+  download: <svg {...svgP}><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" /></svg>,
+  gear: <svg {...svgP}><circle cx="12" cy="12" r="3" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" /></svg>,
+};
+
+/** Cabecera: resumen personal con las cifras reales (solo las que existen). */
+function Hero({ stats, headline }: { stats: { id: string; value: string; label: string; href: string }[]; headline: string }) {
   return (
-    <Link href={href} className="tap flex min-h-[72px] flex-col justify-center rounded-md border border-line bg-surface px-4 py-3">
-      <span className="font-serif text-[1.9rem] font-semibold leading-none">{value}</span>
-      <span className="mt-1 text-[13px] text-muted">{label}</span>
-    </Link>
+    <section aria-label="Resumen" className="relative mb-6 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-accent/15 via-surface to-surface px-5 pb-5 pt-6">
+      <div className="pointer-events-none absolute -right-6 -top-6 opacity-[0.07]" aria-hidden><LuxLogo size={140} showName={false} /></div>
+      <p className="eyebrow">Tu camino en Lux</p>
+      <h1 className="mt-1 font-serif text-[2rem] font-semibold leading-tight">Mi espacio</h1>
+      <p className="mt-1 max-w-[34ch] text-[14px] leading-snug text-muted">{headline}</p>
+      {stats.length > 0 && (
+        <div className={`mt-5 grid overflow-hidden rounded-xl border border-line bg-bg/40 ${stats.length >= 3 ? 'grid-cols-3' : stats.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          {stats.slice(0, 6).map((s, i) => (
+            <Link key={s.id} href={s.href} className={`tap flex min-h-[72px] flex-col justify-center px-3 py-3 hover:bg-sunken/60 ${i % Math.min(3, stats.length) ? 'border-l border-line' : ''} ${i >= 3 ? 'border-t border-line' : ''}`}>
+              <span className="text-[1.6rem] font-semibold leading-none tabular-nums tracking-tight">{s.value}</span>
+              <span className="mt-1 line-clamp-2 text-[11.5px] leading-tight text-muted">{s.label}</span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Accesos directos con recuento, al estilo de las apps del sistema. */
+function QuickActions({ items }: { items: { icon: string; label: string; href: string; count?: number }[] }) {
+  return (
+    <nav aria-label="Accesos directos" className="mb-8 grid grid-cols-4 gap-2">
+      {items.map((q) => (
+        <Link key={q.href + q.label} href={q.href} className="tap group flex min-h-[44px] flex-col items-center gap-1.5 rounded-xl py-1 text-center">
+          <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-line bg-surface text-lit-text shadow-sm transition-colors group-hover:bg-sunken">
+            {QUICK_ICONS[q.icon]}
+            {!!q.count && <span className="absolute -right-1.5 -top-1.5 min-w-[20px] rounded-full bg-accent px-1.5 text-center text-[11px] font-semibold leading-[20px] text-white tabular-nums">{q.count > 99 ? '99+' : q.count}</span>}
+          </span>
+          <span className="text-[12px] font-medium leading-tight">{q.label}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Primeros pasos: agrupa lo que aún está vacío en una sola lista, en lugar de muchas tarjetas vacías. */
+function FirstSteps({ steps }: { steps: { title: string; detail: string; href: string }[] }) {
+  if (!steps.length) return null;
+  return (
+    <Section title="Primeros pasos">
+      <ListGroup>
+        {steps.map((s, i) => (
+          <ListRow key={s.href + s.title} title={s.title} detail={s.detail} href={s.href} trailing={<span className="grid h-7 w-7 place-items-center rounded-full border border-line text-[12px] font-semibold text-muted tabular-nums">{i + 1}</span>} />
+        ))}
+      </ListGroup>
+    </Section>
   );
 }
 
@@ -136,15 +189,30 @@ export function MiEspacio() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <ScreenHeader title="Mi espacio" subtitle={data ? headline(stats) : 'Tu oración, tus lecturas y tus descargas, en este dispositivo.'} />
-
-      {stats.length > 0 && (
-        <section aria-label="Resumen" className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {stats.slice(0, 6).map((s) => <StatTile key={s.id} value={s.value} label={s.label} href={s.href} />)}
-        </section>
+      <Hero stats={stats} headline={data && !stats.length ? headline(stats) : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
+      <QuickActions
+        items={[
+          { icon: 'heart', label: 'Favoritas', href: '/oraciones/', count: counts?.favorites },
+          { icon: 'bookmark', label: 'Marcadores', href: '/marcadores/', count: counts?.bookmarks },
+          { icon: 'pen', label: 'Diario', href: '/diario/', count: counts?.diaryEntries },
+          { icon: 'image', label: 'Fondos', href: '/fondos/', count: wall?.count },
+        ]}
+      />
+      {data && (
+        <FirstSteps
+          steps={[
+            ...(hasContinue ? [] : [{ title: 'Empieza a leer', detail: 'Tu lectura y tus novenas en curso aparecerán aquí', href: '/leer/' }]),
+            ...(data.favs.length ? [] : [{ title: 'Guarda una oración favorita', detail: 'Toca el corazón en cualquier oración o novena', href: '/oraciones/' }]),
+            ...(data.bookmarks.length ? [] : [{ title: 'Marca un versículo', detail: 'Tócalo en el lector y pulsa «Marcador»', href: '/leer/' }]),
+            ...(diaryView ? [] : [{ title: 'Escribe en tu diario', detail: 'Privado: no sale de tu dispositivo', href: '/diario/' }]),
+            ...(routines?.length ? [] : [{ title: 'Crea tu plan de oración', detail: 'Oraciones, Rosario o novena, con recordatorio', href: '/rutinas/' }]),
+            ...(data.books.length ? [] : [{ title: 'Trae tus propios libros', detail: 'Importa EPUB, PDF o texto a tu biblioteca', href: '/biblioteca/' }]),
+            ...(wall && wall.count ? [] : [{ title: 'Elige un fondo de pantalla', detail: 'San Miguel, la Virgen, los santos… en alta resolución', href: '/fondos/' }]),
+          ]}
+        />
       )}
 
-      <Section title="Continuar">
+      {hasContinue && <Section title="Continuar">
         {hasContinue ? (
           <Rail>
             {pos && <ArtCard artKey="home:default" label="Lectura" title={formatReference({ book: pos.book, chapter: pos.chapter, verseStart: pos.verse ?? undefined }, { long: true })} subtitle={`${pos.version} · ${shortDate(pos.updatedAt)}`} href={readerHref({ v: pos.version, b: pos.book, c: pos.chapter, vs: pos.verse })} />}
@@ -158,17 +226,11 @@ export function MiEspacio() {
         ) : (
           <EmptyLink href="/leer/" title="Empieza a leer">Tu última lectura y tus novenas en curso aparecerán aquí para retomarlas.</EmptyLink>
         )}
-      </Section>
+      </Section>}
 
-      {data && data.favs.length > 0 ? (
-        <div className="[&>section]:mb-8"><FavoritePrayers /></div>
-      ) : (
-        <Section title="Mis favoritas">
-          <EmptyLink href="/oraciones/" title="Aún no tienes favoritas">Toca el corazón en cualquier oración, novena o misterio para tenerla a mano.</EmptyLink>
-        </Section>
-      )}
+      {data && data.favs.length > 0 && <div className="[&>section]:mb-8"><FavoritePrayers /></div>}
 
-      <Section title="Marcadores y subrayados" action={data && data.bookmarks.length > 0 ? <SeeAll href="/marcadores/" label="Ver todos los marcadores" /> : undefined}>
+      {data && data.bookmarks.length > 0 && (<Section title="Marcadores y subrayados" action={data && data.bookmarks.length > 0 ? <SeeAll href="/marcadores/" label="Ver todos los marcadores" /> : undefined}>
         {data && data.bookmarks.length > 0 ? (
           <ListGroup>
             {data.bookmarks.slice(0, 3).map((b) => (
@@ -179,9 +241,9 @@ export function MiEspacio() {
         ) : (
           <EmptyLink href="/marcadores/" title="Sin marcadores todavía">Toca un versículo en el lector y pulsa «Marcador» para guardarlo.</EmptyLink>
         )}
-      </Section>
+      </Section>)}
 
-      <Section title="Mi diario" action={diaryView ? <SeeAll href="/diario/" label="Abrir el diario" /> : undefined}>
+      {!!diaryView && (<Section title="Mi diario" action={diaryView ? <SeeAll href="/diario/" label="Abrir el diario" /> : undefined}>
         {diaryView && counts ? (
           <ListGroup>
             <ListRow title={diaryView.title} detail={`Última entrada · ${diaryView.detail}`} href="/diario/" />
@@ -190,9 +252,9 @@ export function MiEspacio() {
         ) : (
           <EmptyLink href="/diario/" title="Tu diario está vacío">Anota una reflexión, una gratitud o una intención de oración. Es privado y no sale del dispositivo.</EmptyLink>
         )}
-      </Section>
+      </Section>)}
 
-      <Section title="Mis rutinas" action={routines?.length ? <SeeAll href="/rutinas/" label="Ver todas las rutinas" /> : undefined}>
+      {!!routines?.length && (<Section title="Mis rutinas" action={routines?.length ? <SeeAll href="/rutinas/" label="Ver todas las rutinas" /> : undefined}>
         {routines && routines.length > 0 ? (
           <ListGroup>
             {routines.slice(0, 4).map((r) => <ListRow key={r.id} title={r.title} detail={routineDetail(r)} href={`/rutina/?id=${encodeURIComponent(r.id)}`} />)}
@@ -200,7 +262,7 @@ export function MiEspacio() {
         ) : (
           <EmptyLink href="/rutinas/" title="Crea tu plan de oración">Elige oraciones, el Rosario o una novena y, si quieres, un recordatorio.</EmptyLink>
         )}
-      </Section>
+      </Section>)}
 
       <Section title="Descargas" action={<SeeAll href="/descargas/" label="Gestionar descargas" />}>
         {dl && dlLines.length > 0 ? (
@@ -212,7 +274,7 @@ export function MiEspacio() {
         )}
       </Section>
 
-      <Section title="Fondos de pantalla" action={<SeeAll href="/fondos/" label="Ver los fondos de pantalla" />}>
+      {!!wall?.thumbs.length && (<Section title="Fondos de pantalla" action={<SeeAll href="/fondos/" label="Ver los fondos de pantalla" />}>
         {wall && wall.thumbs.length > 0 ? (
           <>
             <Rail>
@@ -229,14 +291,9 @@ export function MiEspacio() {
         ) : (
           <EmptyLink href="/fondos/" title="Elige un fondo">Cuadros de dominio público en alta resolución para tu pantalla.</EmptyLink>
         )}
-      </Section>
+      </Section>)}
 
-      {data && data.books.length === 0 && (
-        <Section title="Mi biblioteca">
-          <EmptyState title="Trae tus propios libros">Importa EPUB, PDF o texto y léelos aquí, con marcadores y subrayados.</EmptyState>
-          <div className="mt-3"><ListGroup><ListRow title="Biblioteca personal" detail="Importar libros propios" href="/biblioteca/" /></ListGroup></div>
-        </Section>
-      )}
+
 
       <Section title="Mi oración">
         <ListGroup>
