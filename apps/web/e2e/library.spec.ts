@@ -34,7 +34,16 @@ test('Markdown: importar, subrayar, marcar y reanudar tras recargar', async ({ p
   await expect(page.getByText('Aquí empieza la segunda parte')).toBeVisible();
   await page.getByRole('button', { name: 'Poner marcador' }).click();
   await expect(page.getByRole('button', { name: 'Quitar marcador' })).toBeVisible();
-  await page.waitForTimeout(900); // guardado diferido de la posición
+  // Guardado diferido de la posición (350 ms tras desplazarse + 600 ms): esperar a que esté en IndexedDB.
+  await expect
+    .poll(() => page.evaluate(() => new Promise<string[]>((res) => {
+      const r = indexedDB.open('bc-local');
+      r.onsuccess = () => {
+        const q = r.result.transaction('importedBooks').objectStore('importedBooks').getAll();
+        q.onsuccess = () => res((q.result as { position?: string }[]).map((b) => b.position ?? ''));
+      };
+    })))
+    .toEqual(['c:1:0']);
 
   await page.reload();
   await expect(page.getByText('Aquí empieza la segunda parte')).toBeVisible();
