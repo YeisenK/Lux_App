@@ -8,7 +8,8 @@ import { ROUTE_READY } from '@/components/AppShell';
 import { LuxLogo } from '@/components/brand/LuxLogo';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
 import { useNovenasInProgress, useRoutines } from '@/components/prayer/RoutineData';
-import { ArtCard, ListGroup, ListRow, Rail, Section } from '@/components/ui';
+import { RowChevron } from '../Icons';
+import { ArtCard, ArtImage, ListGroup, ListRow, Rail, Section, StepCheck } from '@/components/ui';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { getDb } from '@/lib/db';
 import { readerHref } from '@/lib/links';
@@ -125,10 +126,12 @@ function QuickActions({ items }: { items: { icon: string; label: string; href: s
   );
 }
 
-/** Primeros pasos: lo que falta por hacer, con el avance de los pasos ya completados. */
-function FirstSteps({ steps, total }: { steps: { title: string; detail: string; href: string }[]; total: number }) {
-  if (!steps.length) return null;
-  const done = total - steps.length;
+/** Primeros pasos: casillas circulares (vacía si falta, con check dibujado si está hecho); los pendientes van primero. */
+function FirstSteps({ steps }: { steps: { title: string; detail: string; href: string; done: boolean }[] }) {
+  const total = steps.length;
+  const done = steps.filter((s) => s.done).length;
+  if (!total || done === total) return null;
+  const ordered = [...steps.filter((s) => !s.done), ...steps.filter((s) => s.done)];
   return (
     <Section title="Primeros pasos">
       <div className="mb-3" role="group" aria-label={`${done} de ${total} pasos completados`}>
@@ -138,8 +141,8 @@ function FirstSteps({ steps, total }: { steps: { title: string; detail: string; 
         </div>
       </div>
       <ListGroup>
-        {steps.map((s, i) => (
-          <ListRow key={s.href + s.title} title={s.title} detail={s.detail} href={s.href} trailing={<span className="grid h-7 w-7 place-items-center rounded-full border border-line text-[12px] font-semibold text-muted tabular-nums">{done + i + 1}</span>} />
+        {ordered.map((s) => (
+          <ListRow key={s.href + s.title} title={s.title} detail={s.detail} href={s.href} done={s.done} leading={<StepCheck done={s.done} />} />
         ))}
       </ListGroup>
     </Section>
@@ -157,7 +160,7 @@ function EmptyLink({ href, title, children }: { href: string; title: string; chi
         <span className="block text-[15px] font-semibold">{title}</span>
         <span className="mt-0.5 block text-[13px] text-muted">{children}</span>
       </span>
-      <span className="text-muted/70" aria-hidden>›</span>
+      <RowChevron />
     </Link>
   );
 }
@@ -215,15 +218,14 @@ export function MiEspacio() {
       />
       {data && (
         <Rise i={3}><FirstSteps
-          total={7}
           steps={[
-            ...(hasContinue ? [] : [{ title: 'Empieza a leer', detail: 'Tu lectura y tus novenas en curso aparecerán aquí', href: '/leer/' }]),
-            ...(data.favs.length ? [] : [{ title: 'Guarda una oración favorita', detail: 'Toca el corazón en cualquier oración o novena', href: '/oraciones/' }]),
-            ...(data.bookmarks.length ? [] : [{ title: 'Marca un versículo', detail: 'Tócalo en el lector y pulsa «Marcador»', href: '/leer/' }]),
-            ...(diaryView ? [] : [{ title: 'Escribe en tu diario', detail: 'Privado: no sale de tu dispositivo', href: '/diario/' }]),
-            ...(routines?.length ? [] : [{ title: 'Crea tu plan de oración', detail: 'Oraciones, Rosario o novena, con recordatorio', href: '/rutinas/' }]),
-            ...(data.books.length ? [] : [{ title: 'Trae tus propios libros', detail: 'Importa EPUB, PDF o texto a tu biblioteca', href: '/biblioteca/' }]),
-            ...(wall && wall.count ? [] : [{ title: 'Elige un fondo de pantalla', detail: 'San Miguel, la Virgen, los santos… en alta resolución', href: '/fondos/' }]),
+            { title: 'Empieza a leer', detail: 'Tu lectura y tus novenas en curso aparecerán aquí', href: '/leer/', done: !!(hasContinue) },
+            { title: 'Guarda una oración favorita', detail: 'Toca el corazón en cualquier oración o novena', href: '/oraciones/', done: !!(data.favs.length) },
+            { title: 'Marca un versículo', detail: 'Tócalo en el lector y pulsa «Marcador»', href: '/leer/', done: !!(data.bookmarks.length) },
+            { title: 'Escribe en tu diario', detail: 'Privado: no sale de tu dispositivo', href: '/diario/', done: !!(diaryView) },
+            { title: 'Crea tu plan de oración', detail: 'Oraciones, Rosario o novena, con recordatorio', href: '/rutinas/', done: !!(routines?.length) },
+            { title: 'Trae tus propios libros', detail: 'Importa EPUB, PDF o texto a tu biblioteca', href: '/biblioteca/', done: !!(data.books.length) },
+            { title: 'Elige un fondo de pantalla', detail: 'San Miguel, la Virgen, los santos… en alta resolución', href: '/fondos/', done: !!(wall && wall.count) },
           ]}
         /></Rise>
       )}
@@ -298,8 +300,7 @@ export function MiEspacio() {
             <Rail>
               {wall.thumbs.map((t) => (
                 <Link key={t.id} href="/fondos/" className="esp-press relative block aspect-[9/16] w-[88px] shrink-0 overflow-hidden rounded-xl border border-line bg-night shadow-[0_4px_12px_rgb(0_0_0/0.22)] ring-1 ring-inset ring-white/10">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- miniatura local (blob) */}
-                  <img src={t.url} alt="" className="h-full w-full object-cover" loading="lazy" />
+                  <ArtImage src={t.url} />
                   <span className="sr-only">Fondo descargado</span>
                 </Link>
               ))}

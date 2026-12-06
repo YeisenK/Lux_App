@@ -10,7 +10,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { GALLERY, bookArtKeys } from '@/lib/art';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
 import { SearchIcon } from '@/components/Icons';
-import { ArtCard, Chip, Cover, ListGroup, ListRow, Rail, Section, Skeleton, SkeletonHero, SkeletonList, SkeletonRail } from '@/components/ui';
+import { ArtCard, ArtImage, Chip, Cover, ListGroup, ListRow, Rail, Section, Skeleton, SkeletonHero, SkeletonList, SkeletonRail } from '@/components/ui';
 import { useInstalledPacks } from '@/hooks/useBible';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useToday } from '@/hooks/useToday';
@@ -234,8 +234,7 @@ function WallpaperPicks({ today }: { today: string }) {
       <Rail>
         {items.map((w) => (
           <Link key={w.id} href="/fondos/" className="tap relative block aspect-[9/16] w-[104px] shrink-0 overflow-hidden rounded-xl border border-line bg-night">
-            {/* eslint-disable-next-line @next/next/no-img-element -- miniatura remota del catálogo */}
-            <img src={thumbUrl(w)} alt={w.title} loading="lazy" className="h-full w-full object-cover" />
+            <ArtImage src={thumbUrl(w)} alt={w.title} />
           </Link>
         ))}
       </Rail>

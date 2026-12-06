@@ -9,7 +9,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, type ReactNode } from 'react';
 import { useWallpapers } from '@/components/espacio/useWallpapers';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
-import { Chip, Cover, EmptyState, ListGroup, ListRow, Loading, ScreenHeader } from '@/components/ui';
+import { ArtImage, Chip, Cover, EmptyState, ListGroup, ListRow, Loading, ScreenHeader } from '@/components/ui';
 import { getDb } from '@/lib/db';
 import { documentHref } from '@/lib/links';
 import { itemHref } from '@/lib/prayers/catalog';
@@ -129,8 +129,7 @@ function Fondos() {
         {w.thumbs.map((t) => (
           <li key={t.id}>
             <Link href="/fondos/" className="tap relative block aspect-[9/16] overflow-hidden rounded-xl border border-line bg-night">
-              {/* eslint-disable-next-line @next/next/no-img-element -- miniatura local (blob) */}
-              <img src={t.url} alt="" loading="lazy" className="h-full w-full object-cover" />
+              <ArtImage src={t.url} />
               <span className="sr-only">Fondo descargado</span>
             </Link>
           </li>

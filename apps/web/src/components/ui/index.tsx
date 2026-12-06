@@ -7,8 +7,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { artFor, artForAny, type ArtKey } from '@/lib/art';
-import { ChevronLeft, ChevronRight } from '../Icons';
+import { ChevronLeft, RowChevron } from '../Icons';
 import { CheckIcon, SacredIcon } from '../icons/Sacred';
+import { ArtImage } from './ArtImage';
+import { ART_TEXT_SHADOW, ArtScrim } from './ArtScrim';
+
+export { ArtImage } from './ArtImage';
+export { StepCheck } from './StepCheck';
 
 /** Cabecera de pantalla: título grande en sans, antetítulo opcional, subtítulo y acciones a la derecha. */
 export function ScreenHeader({ eyebrow, title, subtitle, back, actions }: { eyebrow?: ReactNode; title: ReactNode; subtitle?: ReactNode; back?: string | true; actions?: ReactNode }) {
@@ -120,10 +125,12 @@ export function TileCard({ title, subtitle, icon, tint: _tint, href, onClick, ba
 }
 
 /** Fila de lista: icono monocromo opcional, título, detalle y acción al final. */
-export function ListRow({ title, detail, icon, href, onClick, trailing, done, className = '' }: {
+export function ListRow({ title, detail, icon, leading, href, onClick, trailing, done, className = '' }: {
   title: ReactNode;
   detail?: ReactNode;
   icon?: string;
+  /** Elemento propio al inicio de la fila (p. ej. `StepCheck`); sustituye a `icon`. */
+  leading?: ReactNode;
   href?: string;
   onClick?: () => void;
   trailing?: ReactNode;
@@ -132,16 +139,17 @@ export function ListRow({ title, detail, icon, href, onClick, trailing, done, cl
 }) {
   const body = (
     <>
-      {icon !== undefined && (
+      {leading}
+      {leading === undefined && icon !== undefined && (
         <span className={`grid h-6 w-6 shrink-0 place-items-center ${done ? 'text-ok' : 'text-muted'}`}>
           {done ? <CheckIcon size={20} /> : <SacredIcon name={icon} size={20} />}
         </span>
       )}
       <span className="min-w-0 flex-1">
         <span className={`block truncate text-[16px] ${done ? 'text-muted line-through decoration-muted/50' : 'font-medium'}`}>{title}</span>
-        {detail && <span className="block truncate text-[13px] text-muted">{detail}</span>}
+        {detail && <span className={`block truncate text-[13px] ${done ? 'text-muted/60' : 'text-muted'}`}>{detail}</span>}
       </span>
-      {trailing ?? ((href || onClick) && <span className="text-muted/70"><ChevronRight /></span>)}
+      {trailing ?? ((href || onClick) && <RowChevron />)}
     </>
   );
   const cls = `tap flex min-h-[56px] w-full items-center gap-3.5 px-4 py-2 text-left hover:bg-sunken/60 ${className}`;
@@ -262,11 +270,11 @@ export function NatureBadge({ label, title }: { label: string; title?: string })
 export function TextSizeControl({ value, onChange, min = 0.85, max = 1.6 }: { value: number; onChange: (v: number) => void; min?: number; max?: number }) {
   const step = (d: number) => onChange(Math.round(Math.max(min, Math.min(max, value + d)) * 100) / 100);
   return (
-    <div className="flex items-center gap-0.5 rounded-xl bg-sunken p-1" role="group" aria-label="Tamaño del texto">
-      <button type="button" className="grid h-9 w-10 place-items-center rounded-lg text-sm hover:bg-raised disabled:opacity-40" onClick={() => step(-0.1)} disabled={value <= min} aria-label="Reducir texto">
+    <div className="inline-flex h-12 items-center gap-0.5 rounded-full bg-sunken p-1" role="group" aria-label="Tamaño del texto">
+      <button type="button" className="tap grid h-10 w-11 place-items-center rounded-full text-[15px] font-semibold hover:bg-raised disabled:opacity-40" onClick={() => step(-0.1)} disabled={value <= min} aria-label="Reducir texto">
         A−
       </button>
-      <button type="button" className="grid h-9 w-10 place-items-center rounded-lg text-lg hover:bg-raised disabled:opacity-40" onClick={() => step(0.1)} disabled={value >= max} aria-label="Aumentar texto">
+      <button type="button" className="tap grid h-10 w-11 place-items-center rounded-full text-[19px] font-semibold hover:bg-raised disabled:opacity-40" onClick={() => step(0.1)} disabled={value >= max} aria-label="Aumentar texto">
         A+
       </button>
     </div>
@@ -442,17 +450,14 @@ export function Cover({ title, subtitle, icon = 'book', artKey, className = '' }
   const art = artKey ? artForAny(artKey) : null;
   return (
     <div className={`relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-md border-t-2 border-t-lit p-3 ${art ? 'bg-night text-[#f0f0f4]' : 'border border-line border-t-2 bg-surface text-fg'} ${className}`}>
-      {art && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={art.src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: art.focus ?? 'center' }} />
-      )}
-      {art && <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden />}
+      {art && <ArtImage src={art.src} focus={art.focus} />}
+      {art && <ArtScrim height="75%" />}
       <span className="relative opacity-60" aria-hidden>
         <SacredIcon name={icon} size={16} />
       </span>
       <div className="relative">
-        <p className="font-serif text-[1.02rem] font-semibold leading-tight">{title}</p>
-        {subtitle && <p className={`mt-1 text-[11px] ${art ? 'opacity-75' : 'text-muted'}`}>{subtitle}</p>}
+        <p className={`line-clamp-3 font-serif text-[1.02rem] font-semibold leading-tight ${art ? ART_TEXT_SHADOW : ''}`}>{title}</p>
+        {subtitle && <p className={`mt-1 line-clamp-1 text-[11px] ${art ? 'text-white/80' : 'text-muted'}`}>{subtitle}</p>}
       </div>
     </div>
   );
@@ -472,20 +477,10 @@ export function SettingsSection({ title, hint, children }: { title: ReactNode; h
 /* ---- Arte (v2) ---- */
 
 /** Imagen de arte para una clave, o superficie lisa si no hay. Rellena a su contenedor (posicionado). */
-function ArtImage({ artKey, blur = false }: { artKey: ArtKey; blur?: boolean }) {
+function ArtByKey({ artKey, blur = false }: { artKey: ArtKey; blur?: boolean }) {
   const art = artFor(artKey);
   if (!art) return <span className={`absolute inset-0 border-t-2 border-t-lit ${blur ? 'bg-night' : 'bg-surface'}`} aria-hidden />;
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={art.src}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      className={`absolute inset-0 h-full w-full object-cover ${blur ? 'scale-110 blur-2xl' : ''}`}
-      style={{ objectPosition: art.focus ?? 'center' }}
-    />
-  );
+  return <ArtImage src={art.src} focus={art.focus} className={blur ? 'scale-110 blur-2xl' : ''} />;
 }
 
 const ART_SIZE = { hero: 'aspect-[16/10] w-full', tile: 'aspect-[4/5] w-[156px] shrink-0', wide: 'aspect-[16/9] w-full' } as const;
@@ -510,13 +505,13 @@ export function ArtCard({ artKey, title, subtitle, label, progress, size = 'tile
   const hasArt = !!artFor(artKey);
   const body = (
     <>
-      <ArtImage artKey={artKey} />
-      {hasArt && <span className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/75 to-transparent" aria-hidden />}
-      {label && <span className={`absolute left-3 top-3 rounded-sm px-2 py-0.5 text-[11px] font-semibold ${hasArt ? 'bg-black/55 text-white' : 'text-lit-text'}`}>{label}</span>}
+      <ArtByKey artKey={artKey} />
+      {hasArt && <ArtScrim height={big ? '78%' : '72%'} />}
+      {label && <span className={`absolute left-2.5 top-2.5 max-w-[calc(100%-1.25rem)] truncate rounded-full px-2.5 py-1 text-[11px] font-medium leading-none ${hasArt ? 'bg-black/50 text-white/95 ring-1 ring-white/15 backdrop-blur-sm' : 'text-lit-text'}`}>{label}</span>}
       <span className={`absolute inset-x-0 bottom-0 block text-left ${hasArt ? 'text-white' : 'text-fg'} ${big ? 'p-4' : 'p-3'}`}>
         {/* line-clamp necesita display:-webkit-box: no combinar con `block` (lo anularía y el texto taparía la etiqueta). */}
-        <span className={`line-clamp-2 font-serif font-semibold leading-tight ${big ? 'text-[1.45rem]' : 'text-[1.02rem]'}`}>{title}</span>
-        {subtitle && <span className={`mt-0.5 ${hasArt ? 'text-white/80' : 'text-muted'} ${big ? 'line-clamp-2 text-[14px]' : 'line-clamp-2 text-[12px] leading-snug'}`}>{subtitle}</span>}
+        <span className={`text-balance font-serif font-semibold ${hasArt ? ART_TEXT_SHADOW : ''} ${big ? 'line-clamp-2 text-[1.45rem] leading-[1.15]' : 'line-clamp-3 text-[1rem] leading-[1.18]'}`}>{title}</span>
+        {subtitle && <span className={`mt-1 ${hasArt ? `text-white/85 ${ART_TEXT_SHADOW}` : 'text-muted'} ${big ? 'line-clamp-2 text-[14px] leading-snug' : 'line-clamp-2 text-[12px] leading-snug'}`}>{subtitle}</span>}
         {children}
         {progress !== undefined && (
           <span className="mt-2.5 block h-1 overflow-hidden rounded-sm bg-white/25" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
@@ -550,7 +545,7 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
   return (
     <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 overflow-hidden bg-transparent px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:-mx-10 md:-mt-10 md:px-10 md:pt-10 ${className}`}>
       <div className="absolute inset-0 opacity-60" aria-hidden>
-        <ArtImage artKey={artKey} blur />
+        <ArtByKey artKey={artKey} blur />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-[rgb(var(--bg))]" aria-hidden />
       <div className="relative">
@@ -588,7 +583,7 @@ export function PrayerScreen({ children, artKey, className = '' }: { children: R
     <div className={`theme-prayer relative -mx-5 -mb-[calc(7rem+var(--sab))] -mt-[max(1.25rem,var(--sat))] min-h-dvh overflow-hidden px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:-mx-10 md:-mb-16 md:-mt-10 md:px-10 md:pb-16 md:pt-10 ${className}`}>
       {artKey && (
         <div className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-40" aria-hidden>
-          <ArtImage artKey={artKey} blur />
+          <ArtByKey artKey={artKey} blur />
           <span className="absolute inset-0 bg-gradient-to-b from-transparent to-[rgb(var(--bg))]" />
         </div>
       )}

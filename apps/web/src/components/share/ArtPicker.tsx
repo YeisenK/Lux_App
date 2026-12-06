@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { ArtImage } from '@/components/ui/ArtImage';
 import { GALLERY, type GalleryWork } from '@/lib/art';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -24,9 +25,8 @@ export function ArtPicker({ selected, onPick, onClose }: { selected?: string | n
           {list.map((a) => (
             <li key={a.src}>
               <button type="button" onClick={() => onPick(a)} aria-label={`${a.title}, ${a.artist}`} aria-pressed={selected === a.src} className={`block w-full rounded-lg text-left ${selected === a.src ? 'ring-2 ring-accent' : ''}`}>
-                <div className="aspect-[4/5] overflow-hidden rounded-lg border border-line bg-sunken">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: a.focus }} />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-sunken">
+                  <ArtImage src={a.src} focus={a.focus} />
                 </div>
                 <p className="mt-1 line-clamp-2 text-[11px] leading-tight text-muted">{a.title}</p>
               </button>

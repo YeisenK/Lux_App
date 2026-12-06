@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ScreenHeader, Chip, EmptyState, Rail } from '@/components/ui';
+import { ArtImage, ScreenHeader, Chip, EmptyState, Rail } from '@/components/ui';
 import { Modal } from '@/components/Modal';
 import { GALLERY, GALLERY_CATEGORIES, fullResUrl, type GalleryCategory, type GalleryWork } from '@/lib/art';
 
@@ -42,9 +42,8 @@ export function Gallery() {
           {list.map((a) => (
             <li key={a.src}>
               <button type="button" onClick={() => setSel(a)} className="group block w-full text-left" aria-label={`${a.title}, ${a.artist}`}>
-                <div className="aspect-[4/5] overflow-hidden rounded-xl border border-line bg-sunken">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: a.focus }} />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-sunken">
+                  <ArtImage src={a.src} focus={a.focus} />
                 </div>
                 <p className="mt-1.5 line-clamp-2 font-display text-[0.95rem] leading-snug">{a.title}</p>
                 <p className="line-clamp-1 text-[12px] text-muted">{a.artist}</p>

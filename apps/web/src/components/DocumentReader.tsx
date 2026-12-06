@@ -10,6 +10,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { getDb } from '@/lib/db';
 import { documentHref } from '@/lib/links';
 import { artForAny, bookArtKeys } from '@/lib/art';
+import { ArtImage } from './ui/ArtImage';
 import { SectionNotes } from './library/SectionNotes';
 
 export function DocumentReader() {
@@ -53,8 +54,7 @@ export function DocumentReader() {
         <p className="mb-3 text-sm"><Link className="text-muted hover:text-fg" href="/biblioteca/">← Biblioteca</Link></p>
         <div className="mb-6 flex items-start gap-4">
           {!cur && cover && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={cover.src} alt="" className="h-28 w-[5.25rem] shrink-0 rounded-lg object-cover shadow-sm" style={{ objectPosition: cover.focus ?? 'center' }} />
+            <span className="relative block h-28 w-[5.25rem] shrink-0 overflow-hidden rounded-lg shadow-sm"><ArtImage src={cover.src} focus={cover.focus} /></span>
           )}
           <div className="min-w-0">
             <h1 className="h-page">{doc.data.title}</h1>

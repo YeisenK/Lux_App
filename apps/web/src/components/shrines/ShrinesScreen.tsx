@@ -25,7 +25,7 @@ import {
   type UserCoords,
 } from '@/lib/shrines/catalog';
 import { isNative } from '@/lib/native/platform';
-import { ChevronRight, HeartIcon } from '../Icons';
+import { HeartIcon, RowChevron } from '../Icons';
 import { Banner, EmptyState, Loading, Rail, ScreenHeader, Section, Segmented, Skeleton } from '../ui';
 
 const ShrineMap = dynamic(() => import('./ShrineMap').then((m) => m.ShrineMap), {
@@ -655,9 +655,7 @@ export function ShrinesScreen({ initialPack }: { initialPack?: ShrinesPack }) {
                       {s.dedication ? ` · ${s.dedication}` : ''}
                     </p>
                   </div>
-                  <span className="shrink-0 text-muted/70" aria-hidden="true">
-                    <ChevronRight />
-                  </span>
+                  <RowChevron />
                 </Link>
               </li>
             );

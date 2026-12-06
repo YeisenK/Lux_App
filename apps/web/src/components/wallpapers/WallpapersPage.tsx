@@ -19,7 +19,7 @@ import {
   thumbUrl,
   type Wallpaper,
 } from '@/lib/wallpapers/catalog';
-import { Banner, Chip, EmptyState, ScreenHeader, Loading } from '../ui';
+import { ArtImage, Banner, Chip, EmptyState, ScreenHeader, Loading } from '../ui';
 
 const ALL = 'todos';
 const licenseLabel = (l: string) => (/^Public domain/i.test(l) ? 'Dominio público' : l);
@@ -66,8 +66,7 @@ export function WallpapersPage() {
             {items.map((w) => (
               <li key={w.id}>
                 <button type="button" onClick={() => setOpen(w)} className="tap relative block aspect-[1440/3120] w-full overflow-hidden rounded-md border border-line bg-night" aria-label={`${w.title}, ${w.artist}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumbUrl(w)} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  <ArtImage src={thumbUrl(w)} />
                   {have.has(w.id) && <span className="absolute right-1 top-1 rounded-full bg-black/60 px-1.5 text-[11px] font-semibold text-white" aria-label="Descargado">✓</span>}
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-1.5 pb-1 pt-5 text-left text-[11px] font-medium leading-tight text-white">{w.title}</span>
                 </button>

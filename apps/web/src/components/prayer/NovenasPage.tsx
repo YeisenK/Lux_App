@@ -28,7 +28,7 @@ export function NovenasPage() {
   const soon = startingSoon(novenas.filter((n) => !running.has(n.id)), today);
   const visible = group ? [group] : present;
   const tile = (n: Novena) => (
-    <ArtCard key={n.id} fluid artKey={`novena:${n.id}`} href={`/novena/?id=${encodeURIComponent(n.id)}`} title={n.title} subtitle={n.feast?.label ?? `${n.days.length} días`} />
+    <ArtCard key={n.id} fluid artKey={`novena:${n.id}`} href={`/novena/?id=${encodeURIComponent(n.id)}`} title={n.title} />
   );
 
   return (
@@ -71,7 +71,7 @@ export function NovenasPage() {
             <Section title="Conviene empezar pronto">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {soon.map(({ novena: n, timing }) => (
-                  <ArtCard key={n.id} fluid artKey={`novena:${n.id}`} href={`/novena/?id=${encodeURIComponent(n.id)}`} title={n.title} subtitle={`${n.feast!.label} · ${feastHint(timing)}`} />
+                  <ArtCard key={n.id} fluid artKey={`novena:${n.id}`} href={`/novena/?id=${encodeURIComponent(n.id)}`} title={n.title} subtitle={feastHint(timing)} />
                 ))}
               </div>
             </Section>

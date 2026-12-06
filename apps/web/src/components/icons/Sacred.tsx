@@ -2,9 +2,9 @@ import type { ReactNode, SVGProps } from 'react';
 
 type P = { size?: number; className?: string };
 
-function Svg({ children, size = 22, ...p }: Omit<SVGProps<SVGSVGElement>, 'width' | 'height'> & { children: ReactNode; size?: number }) {
+function Svg({ children, size = 24, ...p }: Omit<SVGProps<SVGSVGElement>, 'width' | 'height'> & { children: ReactNode; size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
       {children}
     </svg>
   );
@@ -63,8 +63,8 @@ export const FamilyIcon = (p: P) => (
 );
 export const HoursIcon = (p: P) => <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2M12 1.8v1.5" /></Svg>;
 export const BookOpenIcon = (p: P) => <Svg {...p}><path d="M3 5.5c3-1 6-.8 9 1.2v13c-3-2-6-2.2-9-1.2zM21 5.5c-3-1-6-.8-9 1.2v13c3-2 6-2.2 9-1.2z" /></Svg>;
-export const PlayIcon = (p: P) => <Svg {...p}><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none" /></Svg>;
-export const PauseIcon = (p: P) => <Svg {...p}><path d="M8 5v14M16 5v14" strokeWidth="2.6" /></Svg>;
+export const PlayIcon = (p: P) => <Svg {...p}><path d="M8.5 5.8v12.4a.6.6 0 0 0 .9.5l9.7-6.2a.6.6 0 0 0 0-1L9.4 5.3a.6.6 0 0 0-.9.5z" fill="currentColor" /></Svg>;
+export const PauseIcon = (p: P) => <Svg {...p}><path d="M8.5 5.5v13M15.5 5.5v13" strokeWidth="3.5" /></Svg>;
 export const CheckIcon = (p: P) => <Svg {...p}><path d="m5 12.5 4.2 4.2L19 7" /></Svg>;
 export const PlusIcon = (p: P) => <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg>;
 export const GripIcon = (p: P) => <Svg {...p}><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" strokeWidth="2.6" /></Svg>;

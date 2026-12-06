@@ -63,7 +63,7 @@ export function PrayerHub() {
     for (const n of cat.novenas) {
       if (seen.has(n.id)) continue;
       seen.add(n.id);
-      out.push({ id: n.id, title: n.title, subtitle: n.feast?.label ?? n.description, href: `/novena/?id=${encodeURIComponent(n.id)}` });
+      out.push({ id: n.id, title: n.title, href: `/novena/?id=${encodeURIComponent(n.id)}` });
     }
     return out;
   }, [cat, running, iso]);

@@ -330,3 +330,18 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
   @keyframes heart-pop { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
   .done-pop { animation: pop-check 420ms cubic-bezier(.34,1.56,.64,1) both; }
 }
+
+/* ---- Imágenes de arte: aparición suave (ui/ArtImage). Solo opacity y filter. ---- */
+.art-img[data-art-img='loading'] { opacity: 0; filter: blur(10px); }
+.art-img[data-art-img='fade'] { opacity: 1; filter: blur(0); transition: opacity 400ms var(--ease-out), filter 400ms var(--ease-out); }
+.art-img[data-art-img='instant'] { opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .art-img[data-art-img] { opacity: 1; filter: none; transition: none; }
+}
+
+/* ---- Casilla de paso (Primeros pasos): el check se dibuja con stroke-dashoffset. ---- */
+.step-check path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+.step-check[data-done='true'] path { stroke-dashoffset: 0; transition: stroke-dashoffset 360ms var(--ease-out) 80ms; }
+@media (prefers-reduced-motion: reduce) {
+  .step-check path { transition: none !important; }
+}

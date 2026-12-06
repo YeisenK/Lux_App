@@ -2,7 +2,7 @@ import type { ReactNode, SVGProps } from 'react';
 
 function Svg({ children, ...p }: SVGProps<SVGSVGElement> & { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
       {children}
     </svg>
   );
@@ -15,11 +15,13 @@ export const SettingsIcon = () => <Svg><circle cx="12" cy="12" r="3" /><path d="
 export const ColumnsIcon = () => <Svg><rect x="3" y="4" width="8" height="16" rx="1" /><rect x="13" y="4" width="8" height="16" rx="1" /></Svg>;
 export const ChevronLeft = () => <Svg><path d="M15 5l-7 7 7 7" /></Svg>;
 export const ChevronRight = () => <Svg><path d="M9 5l7 7-7 7" /></Svg>;
-export const ChevronDown = () => <Svg width="18" height="18"><path d="M6 9l6 6 6-6" /></Svg>;
+export const ChevronDown = () => <Svg><path d="M6 9l6 6 6-6" /></Svg>;
+/** Chevron único de las filas de lista: mismo icono, tamaño (20) y color (muted) en toda la app. */
+export const RowChevron = () => <Svg width="20" height="20" className="shrink-0 text-muted/70"><path d="M9 5l7 7-7 7" /></Svg>;
 export const UserIcon = () => <Svg><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></Svg>;
 export const InfoIcon = () => <Svg><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.500v.01" /></Svg>;
 export const CloseIcon = () => <Svg><path d="M6 6l12 12M18 6L6 18" /></Svg>;
-export const WifiOffIcon = () => <Svg width="16" height="16"><path d="M2 2l20 20M5 12.500a10 10 0 0 1 5-2.600M19 12.500a10 10 0 0 0-3-2M8.500 16a5 5 0 0 1 7 0M12 20h.01" /></Svg>;
+export const WifiOffIcon = () => <Svg width="18" height="18"><path d="M2 2l20 20M5 12.500a10 10 0 0 1 5-2.600M19 12.500a10 10 0 0 0-3-2M8.500 16a5 5 0 0 1 7 0M12 20h.01" /></Svg>;
 export const LibraryIcon = () => <Svg><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.500 5l3.500 1-3.500 14-3.500-1z" /></Svg>;
 export const DownloadIcon = () => <Svg><path d="M12 3v12M7 11l5 5 5-5M4 20h16" /></Svg>;
 export const SunIcon = () => <Svg><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" /></Svg>;

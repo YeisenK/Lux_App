@@ -85,3 +85,19 @@ Regla: ninguna pantalla muestra «Cargando…» como texto; el texto va en `sr-o
 
 ## Descubrir
 Un solo carril de pastillas (categorías). El ámbito de búsqueda (Biblia / Oraciones / Obras) solo aparece al enfocar o escribir en el buscador. La fecha va en `formatDayMonth`. Todas las tarjetas de «Para rezar y prepararte» llevan arte propio (`practice:*`).
+
+## Arte legible, imágenes con aparición suave y casillas de pasos
+
+- **`ArtImage`** (`components/ui/ArtImage.tsx`): toda imagen de arte (tarjetas, portadas, galería, fondos) se pinta con ella. Reserva su hueco
+  con el contenedor (`aspect-*`, CLS 0), muestra de fondo el color dominante o la miniatura desenfocada si se pasan (`color`, `thumb`) y, al
+  cargar, funde con opacity 0→1 y desenfoque 10 px→0 en 400 ms (`.art-img[data-art-img]` en `globals.css`; solo `opacity` y `filter`).
+  Las imágenes ya en caché o vistas en la sesión no animan; con `prefers-reduced-motion` aparecen de golpe. `loading="lazy"` y `decoding="async"` por defecto.
+- **Degradado de lectura** (`components/ui/ArtScrim.tsx`): scrim de seis paradas, más denso abajo (0,88 → 0), bajo todo texto sobre arte, más
+  `ART_TEXT_SHADOW` (sombra de texto muy sutil). En `ArtCard` el título de tarjeta admite hasta 3 líneas (2 en tarjetas grandes) con `text-balance`;
+  el subtítulo, hasta 2. No repetir en el subtítulo lo que ya dice el título (p. ej. el nombre de la fiesta en las novenas). Las etiquetas
+  («Hoy, sin celebración litúrgica») son una píldora oscura con borde fino y desenfoque, truncada a una línea.
+- **`StepCheck`** (`components/ui/StepCheck.tsx`): casilla circular para listas de pasos (Primeros pasos de Mi espacio). Vacía si pendiente; hecha, con
+  relleno y un check que se dibuja con `stroke-dashoffset` (`.step-check`). Los hechos van al final con el texto atenuado y un tachado suave. No se usan
+  números en círculos ni contadores con aspecto de insignia de aviso.
+- **Iconos**: base de 24 px, trazo 1,75 y extremos redondeados (`Icons.tsx`, `icons/Sacred.tsx`). Las filas de lista usan un único `RowChevron`
+  (20 px, `text-muted/70`). El botón de reproducir de la oración y `TextSizeControl` (A−/A+) comparten forma: píldora/círculo de 48 px sobre `bg-sunken`.
