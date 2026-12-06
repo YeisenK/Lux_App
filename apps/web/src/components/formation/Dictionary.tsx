@@ -48,7 +48,7 @@ export function DictionaryView() {
   const t = useSearchParams().get('t');
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<DictCategory | 'all'>('all');
-  if (pack === undefined) return <Loading />;
+  if (pack === undefined) return <Loading header back search rows={6} />;
   const all = pack?.dictionary;
   if (!pack || !all) return <Banner tone="warn">No se pudo cargar el diccionario.</Banner>;
   const entry = t ? all.find((x) => x.id === t) : undefined;

@@ -161,7 +161,7 @@ export function HistoryScreen({ initialPack }: { initialPack?: HistoryPack | nul
   const filtered = useMemo(() => (pack ? filterHistory(pack.entries, { era, tag, query }) : []), [pack, era, tag, query]);
   const groups = useMemo(() => (pack ? groupByEra(filtered, pack.eras) : []), [pack, filtered]);
 
-  if (pack === undefined) return <Loading />;
+  if (pack === undefined) return <Loading header search rows={6} />;
   if (!pack) {
     return (
       <>

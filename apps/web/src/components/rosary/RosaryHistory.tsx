@@ -6,7 +6,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { formatLongDate, prayerDayIso } from '@/lib/daily/date';
 import { deleteSession, rosaryStats } from '@/lib/rosary/sessions';
 import { TrashIcon } from '../icons/Sacred';
-import { EmptyState, IconButton, ListGroup, ListRow, ScreenHeader, Section } from '../ui';
+import { EmptyState, IconButton, ListGroup, ListRow, ScreenHeader, Section, Loading } from '../ui';
 import { ROSARY_HISTORY_KEY, useRosaryHistory } from './hooks';
 
 function Stat({ value, label }: { value: number; label: string }) {
@@ -35,7 +35,7 @@ export function RosaryHistory() {
     <>
       <ScreenHeader title="Mi historial" back="/rosario/" subtitle="Los Rosarios que has rezado, guardados solo en este dispositivo." />
       {q.isLoading ? (
-        <p className="text-muted">Cargando…</p>
+        <Loading rows={4} />
       ) : rows.length === 0 ? (
         <EmptyState icon="rosary" title="Aún no has terminado ningún Rosario" action={<Link href="/rosario/" className="btn btn-primary">Rezar el Rosario</Link>}>
           Cuando termines uno, aparecerá aquí con su fecha, los misterios y tu intención.

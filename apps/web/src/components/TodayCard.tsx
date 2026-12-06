@@ -1,4 +1,5 @@
 'use client';
+import { Skeleton } from './ui';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { formatReference } from '@bc/shared';
@@ -61,7 +62,11 @@ export function TodayCard() {
             <p className="mt-3 text-[14px] font-semibold text-lit-text">Leer</p>
           </>
         ) : (
-          <p className="mt-1.5 text-[14px] text-muted">{q.isSuccess ? 'Descarga el ciclo del versículo del día en Contenido.' : 'Cargando…'}</p>
+          q.isSuccess ? (
+            <p className="mt-1.5 text-[14px] text-muted">Descarga el ciclo del versículo del día en Contenido.</p>
+          ) : (
+            <span role="status" className="mt-2 block space-y-2"><span className="sr-only">Cargando…</span><Skeleton className="skeleton-text w-full" /><Skeleton className="skeleton-text w-4/5" /><Skeleton className="skeleton-text w-1/2" /></span>
+          )
         )}
       </Link>
     </section>

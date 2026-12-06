@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { NATURE_HELP, NATURE_LABEL } from '@bc/shared';
 import { usePractices } from '@/hooks/usePractice';
 import { practiceClipKey } from '@/lib/spiritual/plan';
-import { ListGroup, ListRow, NatureBadge } from '../ui';
+import { ListGroup, ListRow, NatureBadge, Loading } from '../ui';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
 import { GuidedPlayer } from './GuidedPlayer';
 import { PracticeScreen, PreparingNotice } from './PracticeHeader';
@@ -20,7 +20,7 @@ export function StationsPage({ route, ids, title, artKey, closingText }: { route
   const sel = sp.get('f') ?? ids[0]!;
   const p = byId?.get(sel);
   const start = sp.get('e');
-  if (!list.length) return <PracticeScreen artKey={artKey} title={title}>{loading ? <p className="text-muted">Cargando…</p> : <PreparingNotice />}</PracticeScreen>;
+  if (!list.length) return <PracticeScreen artKey={artKey} title={title}>{loading ? <Loading variant="article" /> : <PreparingNotice />}</PracticeScreen>;
 
   if (p && start !== null) {
     return (

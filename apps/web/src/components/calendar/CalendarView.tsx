@@ -35,7 +35,7 @@ export function CalendarView() {
   const [year, month] = (selected ?? '2000-01').split('-').map(Number) as [number, number];
 
   const days = useMemo(() => (selected ? daysOfMonth(year, month).map((iso) => calendarDay(iso, options, cat)) : []), [selected, year, month, options, cat]);
-  if (!selected || !today) return <Loading />;
+  if (!selected || !today) return <Loading variant="calendar" header />;
 
   const go = (iso: string) => router.replace(`/calendario/?d=${iso}`, { scroll: false });
   const shiftMonth = (delta: number) => {
@@ -119,7 +119,7 @@ function DayPanel({ info }: { info: CalendarDayInfo }) {
           </p>
           <p className="mt-1 flex items-center gap-2 text-[13px] text-muted">
             <span className="inline-block h-2.5 w-2.5 rounded-sm ring-1 ring-fg/30" style={{ backgroundColor: LITURGICAL_SWATCH[day.color] }} aria-hidden />
-            {day.celebration ? `${TYPE[day.celebration.type] ?? ''}${day.celebration.type === 'sunday' || day.celebration.type === 'special' ? '' : ' · '}` : ''}Color litúrgico: {day.colorName.toLowerCase()}
+            {day.celebration && TYPE[day.celebration.type] ? `${TYPE[day.celebration.type]} · ` : ''}Color litúrgico: {day.colorName.toLowerCase()}
           </p>
         </div>
       </div>

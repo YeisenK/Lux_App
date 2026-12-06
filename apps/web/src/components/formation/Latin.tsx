@@ -142,7 +142,7 @@ export function LatinView() {
   useEffect(() => { void loadFormationEnsured().then(setPack).catch(() => setPack(null)); }, []);
   const refresh = useCallback(() => { void readLessons().then(setRead); }, []);
   useEffect(refresh, [refresh]);
-  if (pack === undefined) return <Loading />;
+  if (pack === undefined) return <Loading header back rows={6} />;
   const lessons = pack?.latin;
   if (!pack || !lessons) return <Banner tone="warn">No se pudo cargar el curso de latín.</Banner>;
   const idx = lessons.findIndex((x) => x.id === id);

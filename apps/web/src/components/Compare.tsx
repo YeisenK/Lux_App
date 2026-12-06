@@ -16,7 +16,7 @@ import { Notice, StatusBadges, statusLabels } from './StatusBadges';
 
 export function Compare() {
   const { data, isLoading } = useVersions();
-  if (isLoading) return <Loading />;
+  if (isLoading) return <Loading variant="reader" header back />;
   if (!data?.length) return <NoBibles />;
   return <CompareInner />;
 }
@@ -101,7 +101,7 @@ function CompareInner() {
         <p className="mb-4 text-sm text-muted" data-testid="psalm-note">Las versiones usan numeraciones distintas de los Salmos (hebrea y Vulgata). Se alinean verso a verso; el número de salmo de cada versión aparece en su columna.</p>
       )}
       {selected.length < 2 && <Banner>Elige al menos dos versiones que contengan este libro.</Banner>}
-      {q.isLoading && <Loading />}
+      {q.isLoading && <Loading variant="reader" rows={2} />}
       {q.isError && (
         <Banner tone="error">No se pudo cargar la comparación. {(q.error as Error).message}</Banner>
       )}

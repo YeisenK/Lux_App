@@ -142,8 +142,9 @@ test('Descubrir: pestaña activa, contenido del día, categorías y buscador', a
   await expect(page.getByRole('heading', { name: 'Palabra de los Padres' })).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: 'Todo', exact: true }).click();
   // Buscador: lleva a /buscar/ con la consulta y el ámbito.
-  await page.getByRole('group', { name: 'Dónde buscar' }).getByRole('button', { name: 'Oraciones' }).click();
   const box = page.getByRole('searchbox', { name: 'Buscar' });
+  await box.focus(); // el ámbito de búsqueda aparece al enfocar el campo
+  await page.getByRole('group', { name: 'Dónde buscar' }).getByRole('button', { name: 'Oraciones' }).click();
   await box.fill('angelus');
   await box.press('Enter');
   await expect(page).toHaveURL(/\/buscar\/\?.*q=angelus/);

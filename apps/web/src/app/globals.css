@@ -27,6 +27,7 @@
   --gold: 226 184 102; --gold-soft: 46 37 20;
   --mark: 74 60 140; --danger: 248 128 128; --warn: 240 190 100; --ok: 120 205 155;
   --night: 7 7 12; --night-2: 24 20 44;
+  --shadow-card: none; --shadow-lift: none;
   color-scheme: dark;
 }
 :root[data-theme='light'] {
@@ -37,6 +38,8 @@
   --gold: 176 138 62; --gold-soft: 248 240 222;
   --mark: 226 220 255; --danger: 190 40 40; --warn: 150 90 0; --ok: 40 125 80;
   --night: 11 11 18; --night-2: 30 26 52;
+  --shadow-card: 0 1px 2px rgb(20 19 29 / .05), 0 6px 16px -8px rgb(20 19 29 / .10);
+  --shadow-lift: 0 2px 4px rgb(20 19 29 / .06), 0 12px 28px -10px rgb(20 19 29 / .18);
   color-scheme: light;
 }
 :root[data-theme='sepia'] {
@@ -47,6 +50,8 @@
   --gold: 150 104 30; --gold-soft: 236 218 174;
   --mark: 240 200 90; --danger: 150 30 30; --warn: 125 65 5; --ok: 60 100 50;
   --night: 30 22 14; --night-2: 58 42 28;
+  --shadow-card: 0 1px 2px rgb(59 44 28 / .07), 0 6px 16px -8px rgb(59 44 28 / .14);
+  --shadow-lift: 0 2px 4px rgb(59 44 28 / .08), 0 12px 28px -10px rgb(59 44 28 / .22);
   color-scheme: light;
 }
 /* Negro: negro puro (OLED), grises neutros y acento plata (monocromo, sin dorado ni azul). También rige las pantallas de oración. */
@@ -102,10 +107,15 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
   .btn-primary { @apply min-h-[48px] rounded-lg border-transparent bg-ink px-6 text-[15px] font-semibold text-ink-fg hover:bg-ink hover:opacity-90 active:opacity-80; }
   .btn-danger { @apply border-transparent bg-danger text-white hover:bg-danger hover:opacity-90; }
   .input { @apply min-h-[44px] w-full rounded-lg border border-line bg-surface px-3 text-base text-fg placeholder:text-muted; }
-  .card { @apply rounded-lg border border-line bg-surface p-4; }
+  .card { @apply rounded-lg border border-line bg-surface p-4 shadow-card; }
+  .card-soft { @apply rounded-lg border border-line bg-surface p-4 shadow-card; }
+  /* Jerarquía tipográfica (docs/DISENO.md): título de pantalla > sección (serif) > título de tarjeta > cuerpo > meta. */
   .h-page { @apply font-display text-[1.9rem] leading-[1.15]; }
+  .h-section { @apply font-serif text-[1.25rem] font-semibold leading-tight; }
+  .h-card { @apply font-serif text-[1.02rem] font-semibold leading-tight; }
+  .t-body { @apply text-[16px] leading-relaxed; }
+  .t-meta { @apply text-[13px] leading-snug text-muted; }
   .eyebrow { @apply text-[12px] font-medium text-muted; }
-  .card-soft { @apply rounded-lg border border-line bg-surface p-4; }
   .tap { @apply transition-[transform,background-color,opacity,color,border-color] duration-press ease-out; }
   .tap:active { transform: scale(0.97); opacity: 0.82; }
   .press { @apply tap; }
@@ -173,9 +183,12 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
 [data-first-visit] .stagger > :nth-child(n+8) { --i: 7; }
 [data-home-card], [data-lift], [data-home-card] .stagger > *, [data-lift] .stagger > * { animation: none; }
 
-.skeleton { position: relative; overflow: hidden; border-radius: 0.5rem; background: rgb(var(--line) / 0.7); }
-.skeleton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(var(--fg) / 0.07), transparent); animation: shimmer 1.4s var(--ease-in-out) infinite; }
-.skeleton-text { height: 0.9em; border-radius: 0.375rem; }
+/* En la capa `components` para que `rounded-*` y `h-*` de Tailwind (utilidades) los puedan ajustar. */
+@layer components {
+  .skeleton { position: relative; overflow: hidden; border-radius: 0.5rem; background: rgb(var(--line) / 0.7); }
+  .skeleton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(var(--fg) / 0.07), transparent); animation: shimmer 1.4s var(--ease-in-out) infinite; }
+  .skeleton-text { height: 1rem; border-radius: 0.375rem; }
+}
 
 /* Hojas inferiores: al subir con resorte, un relleno bajo el borde evita ver el fondo si la curva rebasa. */
 @media (max-width: 767px) { .sheet-spring::after { content: ''; position: absolute; left: -1px; right: -1px; top: 100%; height: 48px; background: rgb(var(--surface)); } }

@@ -1,4 +1,5 @@
 'use client';
+import { ReaderSkeleton } from './ReaderSkeleton';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Markdown } from '../Markdown';
 import { baseName } from '@/lib/library/detect';
@@ -101,7 +102,7 @@ export const TextView = forwardRef<ViewHandle, ViewProps>(function TextView({ bo
     },
   }));
 
-  if (!chapters) return <p role="status" className="py-8 text-center" style={{ color: PALETTE[look.theme].muted }}>Abriendo…</p>;
+  if (!chapters) return <ReaderSkeleton color={PALETTE[look.theme].muted} />;
   const cur = chapters[ch]!;
   const byLoc = new Map<string, typeof annotations>();
   for (const a of annotations) if (a.kind !== 'bookmark') byLoc.set(a.locator, [...(byLoc.get(a.locator) ?? []), a]);

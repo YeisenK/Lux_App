@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<Loading header search rows={5} />}>
       <ShrinesScreen />
     </Suspense>
   );

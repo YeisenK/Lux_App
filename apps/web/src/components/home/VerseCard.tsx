@@ -1,5 +1,6 @@
 'use client';
 /** Tarjeta de Inicio «Versículo del día» (grande y pequeña). */
+import { Skeleton } from '../ui';
 import Link from 'next/link';
 import '../espacio/espacio.css';
 import { useDailyVerse } from '@/hooks/useDailyVerse';
@@ -20,7 +21,11 @@ export function VerseCard() {
     return (
       <Link href="/descargas/" className="esp-press card-soft mb-8 block" data-testid="verse-card">
         <span className="label-lit">Versículo del día</span>
-        <span className="mt-1 block text-[14px] text-muted">{q.isLoading ? 'Cargando…' : 'Descarga una Biblia y el ciclo del versículo del día en Descargas.'}</span>
+        {q.isLoading ? (
+          <span role="status" className="mt-2 block space-y-2"><span className="sr-only">Cargando…</span><Skeleton className="skeleton-text w-full" /><Skeleton className="skeleton-text w-2/3" /></span>
+        ) : (
+          <span className="mt-1 block text-[14px] text-muted">Descarga una Biblia y el ciclo del versículo del día en Descargas.</span>
+        )}
       </Link>
     );
   return (

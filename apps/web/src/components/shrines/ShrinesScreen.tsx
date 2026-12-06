@@ -26,11 +26,11 @@ import {
 } from '@/lib/shrines/catalog';
 import { isNative } from '@/lib/native/platform';
 import { ChevronRight, HeartIcon } from '../Icons';
-import { Banner, EmptyState, Loading, Rail, ScreenHeader, Section, Segmented } from '../ui';
+import { Banner, EmptyState, Loading, Rail, ScreenHeader, Section, Segmented, Skeleton } from '../ui';
 
 const ShrineMap = dynamic(() => import('./ShrineMap').then((m) => m.ShrineMap), {
   ssr: false,
-  loading: () => <Loading>Cargando mapa…</Loading>,
+  loading: () => <div role="status" className="aspect-[4/3] w-full"><span className="sr-only">Cargando mapa…</span><Skeleton className="h-full w-full rounded-md" /></div>,
 });
 
 const REGION_SCOPES: RegionScope[] = ['all', 'mx', 'latam', 'es', 'world'];
@@ -447,7 +447,7 @@ export function ShrinesScreen({ initialPack }: { initialPack?: ShrinesPack }) {
     setDedicationGroup('all');
   };
 
-  if (pack === undefined) return <Loading />;
+  if (pack === undefined) return <Loading header search rows={5} />;
   if (!pack) {
     return (
       <>

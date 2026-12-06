@@ -10,7 +10,7 @@ import { loadRefText, pickVersion } from '@/lib/hours/text';
 import { clearHoursProgress, saveHoursProgress, type HoursLang, type HoursPrefs } from '@/lib/hours/prefs';
 import { ChevronLeft, ChevronRight, CloseIcon } from '../Icons';
 import { PauseIcon, PlayIcon } from '../icons/Sacred';
-import { ProgressBar, Segmented, TextSizeControl } from '../ui';
+import { Loading, ProgressBar, Segmented, TextSizeControl } from '../ui';
 import { PrayerBody } from '../rosary/PrayerBody';
 
 const SAFE = { paddingTop: 'var(--sat)', paddingBottom: 'var(--sab)' } as const;
@@ -33,7 +33,7 @@ function RefBlock({ refs, lang, antiphon }: { refs: string[]; lang: 'es' | 'la';
     staleTime: Infinity,
     queryFn: () => loadRefText(getDb(), refs, versions!, pref),
   });
-  if (q.isLoading || !versions) return <p className="text-sm text-muted">Cargando…</p>;
+  if (q.isLoading || !versions) return <Loading variant="reader" rows={2} />;
   if (!q.data) return <p className="text-[15px] text-muted">{lang === 'la' ? 'La Vulgata no está instalada o no contiene este pasaje.' : 'Ninguna Biblia instalada contiene este pasaje.'} ({refs.join('; ')})</p>;
   const verses = q.data.flatMap((x) => x.verses);
   const ver = q.data[0]!.version;

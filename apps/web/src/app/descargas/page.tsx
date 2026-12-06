@@ -202,7 +202,7 @@ export default function Page() {
         <StorageUsage refreshKey={usageKey} />
       </div>
 
-      {catalogs.some((c) => c.isLoading) && <Loading>Cargando catálogos…</Loading>}
+      {catalogs.some((c) => c.isLoading) && <Loading rows={4}>Cargando catálogos…</Loading>}
       {catalogs.map((c, i) =>
         c.isError ? (
           <p key={repos.data![i]!.url} role="alert" className="card-soft mb-3 text-sm">

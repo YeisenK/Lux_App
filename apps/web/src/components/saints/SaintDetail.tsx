@@ -26,7 +26,7 @@ export function SaintDetail() {
   const prayers = usePrayerCatalog().data;
   const installedDocs = useQuery({ queryKey: ['installed-doc-ids'], queryFn: async () => new Set((await getDb().documents.toArray()).map((d) => d.id)) }).data;
   if (!id) return <SaintIndex />;
-  if (cat.isLoading) return <Loading />;
+  if (cat.isLoading) return <Loading variant="article" header back />;
   const saint = id ? cat.data?.byId.get(id) : undefined;
   if (!saint)
     return (

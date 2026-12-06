@@ -16,6 +16,20 @@ interface ArtEntry extends Art {
   keys: string[];
 }
 
+export const UNKNOWN_ARTIST = 'Autor desconocido';
+
+/**
+ * Autor para mostrar. Los datos de Commons pueden traer el nombre de usuario de quien subió la foto (`User:Erud`),
+ * marcado wiki/HTML o vacío: nada de eso es el autor de la obra, así que se limpia y, si no queda un nombre real,
+ * se muestra «Autor desconocido». El crédito completo (con el fotógrafo) sigue en «Fuentes y licencias».
+ */
+export function cleanArtist(raw: string | undefined | null): string {
+  let a = (raw ?? '').replace(/<[^>]*>/g, ' ').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!a || /^(user|usuario|utente|benutzer)\s*:/i.test(a) || /^(unknown|desconocido|autor desconocido|unknown author|\?+)$/i.test(a)) return UNKNOWN_ARTIST;
+  a = a.replace(/^(file|archivo)\s*:/i, '').trim();
+  return a || UNKNOWN_ARTIST;
+}
+
 // <GENERADO>
 const ENTRIES: ArtEntry[] = [
   {
@@ -5746,7 +5760,7 @@ const ENTRIES: ArtEntry[] = [
 // </GENERADO>
 
 const BY_KEY = new Map<string, Art>();
-for (const { keys, ...art } of ENTRIES) for (const k of keys) BY_KEY.set(k, art);
+for (const { keys, ...art } of ENTRIES) for (const k of keys) BY_KEY.set(k, { ...art, artist: cleanArtist(art.artist) });
 
 /** Todas las claves con imagen propia (para pruebas). */
 export const ART_KEYS: string[] = [...BY_KEY.keys()];
@@ -5835,7 +5849,7 @@ export const GALLERY: GalleryWork[] = (() => {
   for (const { keys, ...art } of ENTRIES) {
     if (seen.has(art.src)) continue;
     seen.add(art.src);
-    out.push({ ...art, category: categoryOf(keys), key: keys[0] ?? '' });
+    out.push({ ...art, artist: cleanArtist(art.artist), category: categoryOf(keys), key: keys[0] ?? '' });
   }
   return out;
 })();

@@ -10,7 +10,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { GALLERY, bookArtKeys } from '@/lib/art';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
 import { SearchIcon } from '@/components/Icons';
-import { ArtCard, Chip, Cover, ListGroup, ListRow, Rail, Section, Skeleton } from '@/components/ui';
+import { ArtCard, Chip, Cover, ListGroup, ListRow, Rail, Section, Skeleton, SkeletonHero, SkeletonList, SkeletonRail } from '@/components/ui';
 import { useInstalledPacks } from '@/hooks/useBible';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useToday } from '@/hooks/useToday';
@@ -22,6 +22,8 @@ import { loadWallpaperCatalog, thumbUrl } from '@/lib/wallpapers/catalog';
 import { itemHref } from '@/lib/prayers/catalog';
 import { documentHref } from '@/lib/links';
 import { pickMany, pickOne } from '@/lib/discover/pick';
+import { formatDayMonth } from '@/lib/daily/date';
+import { UNKNOWN_ARTIST } from '@/lib/art';
 import { NATURE_LABEL } from '@bc/shared';
 
 type Cat = 'todo' | 'santos' | 'arte' | 'padres' | 'historia' | 'santuarios' | 'oracion' | 'formacion' | 'biblioteca';
@@ -48,6 +50,7 @@ function SearchBox() {
   const router = useRouter();
   const [q, setQ] = useState('');
   const [scope, setScope] = useState(0);
+  const [open, setOpen] = useState(false);
   const go = (e: FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams(SEARCH_SCOPES[scope]!.q);
@@ -55,8 +58,15 @@ function SearchBox() {
     router.push(`/buscar/${params.toString() ? `?${params}` : ''}`);
   };
   return (
-    <form onSubmit={go} role="search" aria-label="Buscar en Lux" className="mb-5">
-      <label className="flex min-h-[52px] items-center gap-3 rounded-2xl border border-line bg-surface px-4 shadow-sm focus-within:border-accent">
+    <form
+      onSubmit={go}
+      role="search"
+      aria-label="Buscar en Lux"
+      className="mb-4"
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false); }}
+    >
+      <label className="flex min-h-[52px] items-center gap-3 rounded-2xl border border-line bg-surface px-4 shadow-card focus-within:border-accent">
         <span className="text-muted" aria-hidden><SearchIcon /></span>
         <input
           type="search"
@@ -65,23 +75,29 @@ function SearchBox() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Versículo, oración u obra…"
           aria-label="Buscar"
-          className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 bg-transparent text-[16px] outline-none focus-visible:outline-none placeholder:text-muted"
         />
       </label>
-      <div className="mt-2 flex items-center gap-4" role="group" aria-label="Dónde buscar">
-        {SEARCH_SCOPES.map((s, i) => (
-          <Chip key={s.label} active={scope === i} onClick={() => setScope(i)}>{s.label}</Chip>
-        ))}
-      </div>
+      {(open || q.trim() !== '' || scope !== 0) && (
+        <div className="animate-enter mt-2 flex items-center gap-2" role="group" aria-label="Dónde buscar">
+          <span className="text-[13px] text-muted">Buscar en</span>
+          {SEARCH_SCOPES.map((s, i) => (
+            <Chip key={s.label} variant="pill" active={scope === i} onClick={() => setScope(i)}>{s.label}</Chip>
+          ))}
+        </div>
+      )}
     </form>
   );
 }
 
-function CardSkeleton() {
+/** Esqueleto de una sección: título y su contenido con la forma real (`hero`, carrusel o lista). */
+function CardSkeleton({ shape = 'hero' }: { shape?: 'hero' | 'rail' | 'list' }) {
   return (
     <div aria-hidden className="mb-8">
-      <Skeleton className="mb-3 h-5 w-40 rounded" />
-      <Skeleton className="h-44 w-full rounded-md" />
+      <Skeleton className="mb-3 h-[1.25rem] w-40 rounded" />
+      {shape === 'hero' && <SkeletonHero />}
+      {shape === 'rail' && <SkeletonRail />}
+      {shape === 'list' && <SkeletonList rows={2} />}
     </div>
   );
 }
@@ -95,7 +111,7 @@ function ArtOfDay({ today }: { today: string }) {
   if (!first) return null;
   return (
     <Section title="Cuadro del día" action={seeAll('/galeria/', 'Ver la galería')}>
-      <ArtCard artKey={first.key} size="hero" title={first.title} subtitle={[first.artist, first.year].filter(Boolean).join(' · ')} label="Galería" href="/galeria/" />
+      <ArtCard artKey={first.key} size="hero" title={first.title} subtitle={[first.artist || UNKNOWN_ARTIST, first.year].filter(Boolean).join(' · ')} label="Galería" href="/galeria/" />
     </Section>
   );
 }
@@ -110,7 +126,7 @@ function FatherQuote({ today }: { today: string }) {
     const quote = pickOne(f.quotes, today, 'cita')!;
     return { f, quote };
   }, [q.data, today]);
-  if (q.isLoading) return <CardSkeleton />;
+  if (q.isLoading) return <CardSkeleton shape="list" />;
   if (!pick) return null;
   return (
     <Section title="Palabra de los Padres" action={seeAll('/padres/', 'Ver los Padres y Doctores')}>
@@ -134,7 +150,7 @@ function HistoryOfDay({ today }: { today: string }) {
     const e = pickOne(all, today, 'historia');
     return e ? { entries: [e], exact: false } : null;
   }, [q.data, today]);
-  if (q.isLoading) return <CardSkeleton />;
+  if (q.isLoading) return <CardSkeleton shape="list" />;
   if (!view) return null;
   const md = monthDayOf(today);
   return (
@@ -151,7 +167,7 @@ function HistoryOfDay({ today }: { today: string }) {
 function ShrineOfDay({ today }: { today: string }) {
   const q = useQuery({ queryKey: ['shrines-pack'], queryFn: () => loadShrinesEnsured(), staleTime: Infinity });
   const list = useMemo(() => pickMany(q.data?.shrines ?? [], today, 6, 'santuarios'), [q.data, today]);
-  if (q.isLoading) return <CardSkeleton />;
+  if (q.isLoading) return <CardSkeleton shape="rail" />;
   if (!list.length) return null;
   return (
     <Section title="Santuarios" action={seeAll('/santuarios/', 'Ver los santuarios')}>
@@ -168,7 +184,7 @@ function ShrineOfDay({ today }: { today: string }) {
 function PrayerOfDay({ today }: { today: string }) {
   const cat = usePrayerCatalog().data;
   const list = useMemo(() => pickMany((cat?.prayers ?? []).filter((p) => p.text.length > 30), today, 6, 'oraciones'), [cat, today]);
-  if (!cat) return <CardSkeleton />;
+  if (!cat) return <CardSkeleton shape="rail" />;
   if (!list.length) return null;
   return (
     <Section title="Una oración para hoy" action={seeAll('/oraciones/', 'Ver todas las oraciones')}>
@@ -187,11 +203,11 @@ function Practices() {
     <Section title="Para rezar y prepararte">
       <Rail>
         <ArtCard artKey={['prayer:intenciones-papa', 'category:sacramentos']} label="La Santa Misa" title="La Misa explicada" subtitle="Parte por parte, con el librito" href="/misa/" />
-        <ArtCard artKey="none:" label="Cuaresma y siempre" title="Vía Crucis" subtitle="Las catorce estaciones" href="/via-crucis/" />
-        <ArtCard artKey="none:" label="Pascua" title="Vía Lucis" subtitle="Las estaciones de la luz" href="/via-lucis/" />
-        <ArtCard artKey="none:" title="Adoración" subtitle="Ante el Santísimo" href="/adoracion/" />
-        <ArtCard artKey="none:" title="Examen de conciencia" subtitle="Nada se guarda" href="/examen/" />
-        <ArtCard artKey="none:" title="Confesión" subtitle="Preparar y celebrar" href="/confesion/" />
+        <ArtCard artKey={['practice:via-crucis', 'prayer:via-crucis']} label="Cuaresma y siempre" title="Vía Crucis" subtitle="Las catorce estaciones" href="/via-crucis/" />
+        <ArtCard artKey="practice:via-lucis" label="Pascua" title="Vía Lucis" subtitle="Las estaciones de la luz" href="/via-lucis/" />
+        <ArtCard artKey="practice:hora-santa" title="Adoración" subtitle="Ante el Santísimo" href="/adoracion/" />
+        <ArtCard artKey="practice:examen-general" title="Examen de conciencia" subtitle="Nada se guarda" href="/examen/" />
+        <ArtCard artKey="practice:guia-confesion" title="Confesión" subtitle="Preparar y celebrar" href="/confesion/" />
       </Rail>
     </Section>
   );
@@ -284,20 +300,22 @@ export function Discover() {
   const today = useToday();
   const [cat, setCat] = useState<Cat>('todo');
   const show = (...ids: Cat[]) => cat === 'todo' || ids.includes(cat);
-  const long = today ? new Date(`${today}T12:00:00`).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
   const body = (children: ReactNode) => <div className="stagger">{children}</div>;
   return (
     <div className="mx-auto max-w-2xl">
       <header className="mb-4 animate-enter">
-        <p className="eyebrow mb-1">{long ? long.charAt(0).toUpperCase() + long.slice(1) : ' '}</p>
+        <p className="eyebrow mb-1">{today ? formatDayMonth(today) : ' '}</p>
         <h1 className="h-page">Descubrir</h1>
       </header>
       <SearchBox />
-      <div role="group" aria-label="Categorías" className="-mx-5 mb-6 flex gap-4 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
-        {CATS.map((c) => <Chip key={c.id} active={cat === c.id} onClick={() => setCat(c.id)}>{c.label}</Chip>)}
+      <div role="group" aria-label="Categorías" className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
+        {CATS.map((c) => <Chip key={c.id} variant="pill" active={cat === c.id} onClick={() => setCat(c.id)}>{c.label}</Chip>)}
       </div>
       {!today ? (
-        <CardSkeleton />
+        <>
+          <CardSkeleton />
+          <CardSkeleton shape="rail" />
+        </>
       ) : (
         body(
           <>

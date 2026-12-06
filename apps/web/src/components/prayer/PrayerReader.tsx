@@ -44,7 +44,7 @@ export function PrayerReader() {
     return cat.prayers.filter((x) => x.id !== p.id && c && x.categories.includes(c)).slice(0, 6);
   }, [cat, p]);
 
-  if (isLoading) return <Loading />;
+  if (isLoading) return <Loading variant="article" header back />;
   if (!cat || cat.empty) return <EmptyState icon="candle" title="Preparando el devocionario…">Las oraciones aún no están disponibles. Vuelve en unos instantes.</EmptyState>;
   if (!p) {
     return (

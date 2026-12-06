@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Practice, PracticeStep } from '@bc/shared';
 import { usePractices } from '@/hooks/usePractice';
 import { clearExamenNote, loadExamenNote, saveExamenNote } from '@/lib/spiritual/prefs';
-import { Banner, ListGroup, ListRow, Section } from '../ui';
+import { Banner, ListGroup, ListRow, Section, Loading } from '../ui';
 import { GuidedPlayer } from './GuidedPlayer';
 import { PracticeScreen, PreparingNotice } from './PracticeHeader';
 import { Ccc, PracticeStepBody } from './StepBodies';
@@ -19,7 +19,7 @@ export function ExamenPage() {
   if (id) {
     const p = byId?.get(id);
     if (p && p.kind === 'examen') return <ExamenSession key={p.id} practice={p} />;
-    if (loading) return <PracticeScreen artKey="category:sacramentos" title="Examen de conciencia"><p className="text-muted">Cargando…</p></PracticeScreen>;
+    if (loading) return <PracticeScreen artKey="category:sacramentos" title="Examen de conciencia"><Loading variant="article" /></PracticeScreen>;
   }
   const groups = new Map<string, Practice[]>();
   for (const p of practices) groups.set(p.group ?? 'Otros', [...(groups.get(p.group ?? 'Otros') ?? []), p]);

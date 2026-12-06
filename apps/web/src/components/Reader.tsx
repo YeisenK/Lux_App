@@ -35,7 +35,7 @@ const MODES: { id: Mode; label: string }[] = [
 
 export function Reader() {
   const { data, isLoading } = useVersions();
-  if (isLoading) return <Loading />;
+  if (isLoading) return <Loading variant="reader" header rows={4} />;
   if (!data?.length) return <NoBibles />;
   return <ReaderInner />;
 }
@@ -243,7 +243,7 @@ function ReaderInner() {
             {versionMeta?.completeness === 'partial' ? ' (la edición disponible es parcial)' : ''}. Elige otra versión arriba.
           </p>
         )}
-        {chapterQ.isLoading && <Loading />}
+        {chapterQ.isLoading && <Loading variant="reader" rows={4} />}
         {chapterQ.isError && !bookMissing && (
           <div className="card-soft" role="alert">
             <p>No se pudo cargar el capítulo.</p>
@@ -411,7 +411,7 @@ function ChapterBlock({ version, target, heading, bookName, highlight, highlight
   useEffect(() => {
     if (q.data && onLoaded) onLoaded(q.data);
   }, [q.data, onLoaded]);
-  if (q.isLoading) return <Loading />;
+  if (q.isLoading) return <Loading variant="reader" rows={2} />;
   if (!q.data) return null;
   return (
     <section className="mb-8" aria-label={`${bookName} ${target.chapter}`}>

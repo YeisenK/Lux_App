@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { EmptyState, PrayerScreen } from '../ui';
+import { EmptyState, PrayerScreen, Loading } from '../ui';
 import { useRosarySession } from './hooks';
 import { RosaryIntro } from './RosaryIntro';
 import { RosaryPlayer } from './RosaryPlayer';
@@ -11,7 +11,7 @@ export function RosaryRoute() {
   const id = useSearchParams().get('s');
   const q = useRosarySession(id);
   if (!id) return <PrayerScreen artKey="home:default"><RosaryIntro /></PrayerScreen>;
-  if (q.isLoading) return <PrayerScreen><p className="text-muted">Cargando…</p></PrayerScreen>;
+  if (q.isLoading) return <PrayerScreen><Loading variant="article" header back /></PrayerScreen>;
   if (!q.data) {
     return (
       <PrayerScreen>

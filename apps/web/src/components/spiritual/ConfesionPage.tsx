@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { NATURE_HELP, NATURE_LABEL } from '@bc/shared';
 import { usePractices } from '@/hooks/usePractice';
 import { practiceClipKey } from '@/lib/spiritual/plan';
-import { ListGroup, ListRow, NatureBadge } from '../ui';
+import { ListGroup, ListRow, NatureBadge, Loading } from '../ui';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
 import { GuidedPlayer } from './GuidedPlayer';
 import { PracticeScreen, PreparingNotice } from './PracticeHeader';
@@ -17,7 +17,7 @@ export function ConfesionPage() {
   const { byId, catalog, loading } = usePractices();
   const p = byId?.get('guia-confesion');
   const start = sp.get('paso');
-  if (!p) return <PracticeScreen artKey="category:sacramentos" title="Guía de la confesión">{loading ? <p className="text-muted">Cargando…</p> : <PreparingNotice />}</PracticeScreen>;
+  if (!p) return <PracticeScreen artKey="category:sacramentos" title="Guía de la confesión">{loading ? <Loading variant="article" /> : <PreparingNotice />}</PracticeScreen>;
   if (start !== null) {
     const n = Math.max(0, Math.min(p.steps.length, Number(start) || 0));
     return (

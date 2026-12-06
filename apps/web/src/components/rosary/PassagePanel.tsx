@@ -1,4 +1,5 @@
 'use client';
+import { SkeletonLines } from '../ui';
 import Link from 'next/link';
 import { formatReference, tryParseReference } from '@bc/shared';
 import { refHref } from '@/lib/links';
@@ -25,7 +26,7 @@ function SinglePassage({ reference, compact }: { reference: string; compact?: bo
   const q = usePassage(reference);
   const parsed = tryParseReference(reference);
   const r = q.data;
-  if (q.isLoading || !r) return <p className="text-sm text-muted">Cargando el pasaje…</p>;
+  if (q.isLoading || !r) return <div role="status"><span className="sr-only">Cargando el pasaje…</span><SkeletonLines lines={compact ? 3 : 4} /></div>;
   if (r.status !== 'ok') {
     return (
       <div className="text-[15px] leading-relaxed text-muted">

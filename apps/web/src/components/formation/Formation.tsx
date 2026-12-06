@@ -19,7 +19,7 @@ function useFormation() {
 }
 
 function Gate({ pack, children }: { pack: FormationPack | null | undefined; children: (p: FormationPack) => React.ReactNode }) {
-  if (pack === undefined) return <Loading />;
+  if (pack === undefined) return <Loading header rows={6} />;
   if (!pack) return <Banner tone="warn">No se pudo cargar el paquete de Formación.</Banner>;
   return <>{children(pack)}</>;
 }

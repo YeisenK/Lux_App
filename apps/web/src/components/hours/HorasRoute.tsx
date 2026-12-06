@@ -47,7 +47,7 @@ export function HorasRoute() {
             <div className="mb-4 flex items-center justify-between gap-2">
               <IconButton label="Día anterior" onClick={() => setDate(shiftIso(date, -1))}><ChevronLeft /></IconButton>
               <div className="text-center">
-                <p className="font-display text-[1.2rem] font-semibold capitalize">{formatLongDate(date)}</p>
+                <p className="font-display text-[1.2rem] font-semibold">{formatLongDate(date)}</p>
                 {plan && <p className="text-[13px] text-muted">{plan.title} · semana {['I', 'II', 'III', 'IV'][plan.psalterWeek - 1]} del salterio</p>}
               </div>
               <IconButton label="Día siguiente" onClick={() => setDate(shiftIso(date, 1))}><ChevronRight /></IconButton>

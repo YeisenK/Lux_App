@@ -1,4 +1,4 @@
-import { PrayerScreen } from '@/components/ui';
+import { PrayerScreen, Loading } from '@/components/ui';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { PrayerReader } from '@/components/prayer/PrayerReader';
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Oración' };
 export default function Page() {
   return (
     <PrayerScreen>
-      <Suspense fallback={<p className="text-muted">Cargando…</p>}>
+      <Suspense fallback={<Loading variant="article" header back />}>
         <PrayerReader />
       </Suspense>
     </PrayerScreen>

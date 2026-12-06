@@ -24,7 +24,7 @@ export function DocumentReader() {
 
   if (!id) return <p className="card-soft">Falta el documento. <Link className="text-accent underline" href="/biblioteca/">Ir a la biblioteca</Link></p>;
   if (doc.isSuccess && !doc.data) return <p className="card-soft">Este documento no está instalado. <Link className="text-accent underline" href="/descargas/">Ir a Contenido</Link></p>;
-  if (!doc.data || !sections.data) return <Loading />;
+  if (!doc.data || !sections.data) return <Loading variant="article" header back />;
 
   const list = sections.data;
   const idx = path ? list.findIndex((s) => s.path === path) : -1;

@@ -29,7 +29,7 @@ export function Today() {
   const sp = useSearchParams();
   const today = useToday();
   const dParam = sp.get('d');
-  if (!today) return <Loading />;
+  if (!today) return <Loading variant="hero" header back />;
   const date = isIsoDate(dParam) && dParam <= today ? dParam : today;
   return <TodayInner date={date} today={today} />;
 }
@@ -157,7 +157,7 @@ function TodayInner({ date, today }: { date: string; today: string }) {
 
       {cycleShown && (
       <section className="mt-6" aria-label="Versículo del día">
-        {entryQ.isLoading && <Loading />}
+        {entryQ.isLoading && <Loading variant="reader" rows={2} />}
         {noPack && (
           <div className="card-soft" data-testid="no-pack">
             <p className="font-display text-[1.5rem] font-semibold">Descarga el ciclo del versículo del día</p>
@@ -268,7 +268,7 @@ function VerseCard({ entry, verse, loading, noBibles, preferred }: { entry: Dail
         <Link href="/descargas/" className="btn mt-3">Ir a Contenido</Link>
       </div>
     );
-  if (loading) return <Loading />;
+  if (loading) return <Loading variant="reader" rows={2} />;
   if (!verse)
     return (
       <div className="card-soft" data-testid="verse-card">
@@ -386,7 +386,7 @@ function GospelSection(p: {
           <Link href="/descargas/" className="btn mt-3">Ir a Contenido</Link>
         </div>
       ) : p.loading ? (
-        <Loading />
+        <Loading variant="reader" rows={2} />
       ) : !passage ? (
         <div className="card-soft" data-testid="verse-card">
           <p className="font-display text-[1.5rem] font-semibold">{p.ref0}</p>

@@ -94,7 +94,7 @@ export function BookReader() {
   const onSelect = useCallback((s: SelectionInfo | null) => (setSel(s), setNoting(null)), []);
 
   if (!id) return <p className="card-soft">Falta el libro. <Link className="text-accent underline" href="/biblioteca/">Ir a la biblioteca</Link></p>;
-  if (book === undefined || file === undefined || (book && file && !initialSet)) return <Loading />;
+  if (book === undefined || file === undefined || (book && file && !initialSet)) return <Loading variant="reader" header back />;
   if (!book || !file) return <p className="card-soft">{book ? 'El archivo de este libro no está en el dispositivo (la copia de seguridad no lo incluía). Vuelve a importarlo; tus notas se conservan.' : 'Este libro no está en el dispositivo.'} <Link className="text-accent underline" href="/biblioteca/">Ir a la biblioteca</Link></p>;
 
   const marks = annotations.filter((a) => a.kind === 'bookmark');

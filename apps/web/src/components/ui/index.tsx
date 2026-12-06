@@ -44,8 +44,8 @@ export function Section({ title, action, children, className = '' }: { title?: R
     <section className={`mb-8 ${className}`}>
       {(title || action) && (
         <div className="mb-3 flex items-baseline justify-between gap-3">
-          {title && <h2 className="font-serif text-[1.25rem] font-semibold leading-tight">{title}</h2>}
-          {action && <span className="text-[14px] font-semibold text-lit-text">{action}</span>}
+          {title && <h2 className="h-section">{title}</h2>}
+          {action && <span className="shrink-0 text-[14px] font-semibold text-lit-text">{action}</span>}
         </div>
       )}
       {children}
@@ -81,7 +81,7 @@ export function HeroCard({ tone = 'sacred', eyebrow, title, subtitle, icon, href
       </div>
     </>
   );
-  const cls = `tap relative block overflow-hidden rounded-md border border-line border-t-2 border-t-lit bg-surface p-5 ${className}`;
+  const cls = `tap relative block overflow-hidden rounded-md border border-line border-t-2 border-t-lit bg-surface p-5 shadow-card ${className}`;
   if (href) return <Link href={href} className={cls}>{body}</Link>;
   if (onClick) return <button type="button" onClick={onClick} className={`${cls} w-full text-left`}>{body}</button>;
   return <div className={cls}>{body}</div>;
@@ -152,17 +152,20 @@ export function ListRow({ title, detail, icon, href, onClick, trailing, done, cl
 
 /** Grupo de filas con separadores finos, sin sombra. */
 export function ListGroup({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`stagger divide-y divide-line overflow-hidden rounded-md border border-line bg-surface ${className}`}>{children}</div>;
+  return <div className={`stagger divide-y divide-line overflow-hidden rounded-md border border-line bg-surface shadow-card ${className}`}>{children}</div>;
 }
 
-export function Chip({ active, onClick, children }: { active?: boolean; onClick?: () => void; children: ReactNode }) {
+/**
+ * Filtro / pestaña. `tab` (por defecto): texto con subrayado, para pestañas de una pantalla. `pill`: cápsula rellena,
+ * para filtros que se ven junto a un buscador (así dos filas seguidas no parecen la misma cosa).
+ */
+export function Chip({ active, onClick, children, variant = 'tab' }: { active?: boolean; onClick?: () => void; children: ReactNode; variant?: 'tab' | 'pill' }) {
+  const cls =
+    variant === 'pill'
+      ? `rounded-full border px-3.5 ${active ? 'border-transparent bg-ink font-semibold text-ink-fg' : 'border-line bg-surface text-muted hover:text-fg'}`
+      : `border-b-2 px-1.5 ${active ? 'border-lit-text font-semibold text-fg' : 'border-transparent text-muted hover:text-fg'}`;
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`tap min-h-[40px] shrink-0 border-b-2 px-1.5 text-[14px] font-medium ${active ? 'border-lit-text font-semibold text-fg' : 'border-transparent text-muted hover:text-fg'}`}
-    >
+    <button type="button" onClick={onClick} aria-pressed={active} className={`tap min-h-[44px] shrink-0 text-[14px] font-medium ${cls}`}>
       {children}
     </button>
   );
@@ -197,12 +200,16 @@ export function ProgressRing({ value, size = 44, stroke = 3, label }: { value: n
   );
 }
 
-export function EmptyState({ icon: _icon, title, children, action }: { icon?: string; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
+/** Estado vacío: icono en un disco suave, título, explicación y, si procede, la acción siguiente. */
+export function EmptyState({ icon, title, children, action }: { icon?: string; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center rounded-lg border border-dashed border-line px-6 py-10 text-center">
+      <span className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-sunken text-muted" aria-hidden>
+        <SacredIcon name={icon ?? 'candle'} size={26} />
+      </span>
       <p className="font-display text-[1.1rem]">{title}</p>
       {children && <p className="mt-1.5 max-w-sm text-[14px] leading-relaxed text-muted">{children}</p>}
-      {action && <div className="mt-4">{action}</div>}
+      {action && <div className="mt-5">{action}</div>}
     </div>
   );
 }
@@ -303,15 +310,26 @@ export function Skeleton({ className = '' }: { className?: string }) {
   return <span aria-hidden="true" className={`skeleton block ${className}`} />;
 }
 
-/** Esqueleto de lista: `rows` filas con icono y dos líneas de texto. */
-export function SkeletonList({ rows = 4, className = '' }: { rows?: number; className?: string }) {
+/** Líneas de texto de un párrafo (la última más corta). Alto de línea ≈ el del cuerpo para no saltar al cargar. */
+export function SkeletonLines({ lines = 4, className = '' }: { lines?: number; className?: string }) {
+  return (
+    <div aria-hidden="true" className={`space-y-3 ${className}`}>
+      {Array.from({ length: lines }, (_, i) => (
+        <Skeleton key={i} className={`skeleton-text ${i === lines - 1 ? 'w-2/3' : 'w-full'}`} />
+      ))}
+    </div>
+  );
+}
+
+/** Esqueleto de lista: `rows` filas con icono y dos líneas de texto (misma altura que `ListRow`). */
+export function SkeletonList({ rows = 4, className = '', icon = true }: { rows?: number; className?: string; icon?: boolean }) {
   return (
     <div aria-hidden="true" className={`divide-y divide-line overflow-hidden rounded-md border border-line bg-surface ${className}`}>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="flex min-h-[56px] items-center gap-3.5 px-4 py-2">
-          <Skeleton className="h-6 w-6 shrink-0 rounded-full" />
+          {icon && <Skeleton className="h-6 w-6 shrink-0 rounded-full" />}
           <span className="min-w-0 flex-1 space-y-2">
-            <Skeleton className="skeleton-text w-2/3" />
+            <Skeleton className={`skeleton-text ${i % 2 ? 'w-1/2' : 'w-2/3'}`} />
             <Skeleton className="skeleton-text w-1/3 !h-[0.7em]" />
           </span>
         </div>
@@ -320,12 +338,99 @@ export function SkeletonList({ rows = 4, className = '' }: { rows?: number; clas
   );
 }
 
-/** Estado de carga: esqueleto con brillo y texto solo para lectores de pantalla (rol status). */
-export function Loading({ children = 'Cargando…', rows = 3 }: { children?: ReactNode; rows?: number }) {
+/** Cabecera de pantalla (`ScreenHeader`) en esqueleto: mismas medidas, para que el contenido no salte. */
+export function SkeletonHeader({ back = false, subtitle = true }: { back?: boolean; subtitle?: boolean }) {
   return (
-    <div role="status" className="py-2">
+    <div aria-hidden="true" className="mb-6">
+      {back && <div className="mb-1 flex min-h-[44px] items-center"><Skeleton className="h-4 w-16" /></div>}
+      <Skeleton className="h-[2.19rem] w-3/5 rounded-lg" />
+      {subtitle && <Skeleton className="mt-2.5 h-4 w-4/5" />}
+    </div>
+  );
+}
+
+/** Tarjeta protagonista (`ArtCard` hero / `HeroCard`). */
+export function SkeletonHero({ className = '', art = true }: { className?: string; art?: boolean }) {
+  return <Skeleton className={`w-full rounded-md ${art ? 'aspect-[16/10]' : 'h-40'} ${className}`} />;
+}
+
+/** Cuadrícula de teselas de arte (`ArtCard` fluid, 4:5) a dos columnas. */
+export function SkeletonCards({ count = 4, className = '' }: { count?: number; className?: string }) {
+  return (
+    <div aria-hidden="true" className={`grid grid-cols-2 gap-3 ${className}`}>
+      {Array.from({ length: count }, (_, i) => <Skeleton key={i} className="aspect-[4/5] w-full rounded-md" />)}
+    </div>
+  );
+}
+
+/** Carrusel (`Rail`) de teselas de ancho fijo. */
+export function SkeletonRail({ count = 3, className = '' }: { count?: number; className?: string }) {
+  return (
+    <div aria-hidden="true" className={`-mx-5 flex gap-3 overflow-hidden px-5 md:mx-0 md:px-0 ${className}`}>
+      {Array.from({ length: count }, (_, i) => <Skeleton key={i} className="aspect-[4/5] w-[156px] shrink-0 rounded-md" />)}
+    </div>
+  );
+}
+
+/** Mes del calendario: cabecera de mes, fila de días y 5 semanas de 7 celdas. */
+export function SkeletonCalendar() {
+  return (
+    <div aria-hidden="true">
+      <div className="mb-3 flex items-center justify-between"><Skeleton className="h-11 w-11 rounded-lg" /><Skeleton className="h-5 w-36" /><Skeleton className="h-11 w-11 rounded-lg" /></div>
+      <div className="grid grid-cols-7 gap-1.5">
+        {Array.from({ length: 35 }, (_, i) => <Skeleton key={i} className="h-11 w-full rounded-lg" />)}
+      </div>
+      <Skeleton className="mt-6 h-36 w-full rounded-md" />
+    </div>
+  );
+}
+
+/** Texto de lectura (Biblia, oraciones, documentos): título de capítulo y versículos en párrafos. */
+export function SkeletonReader({ paragraphs = 3, className = '' }: { paragraphs?: number; className?: string }) {
+  return (
+    <div aria-hidden="true" className={`space-y-6 ${className}`}>
+      {Array.from({ length: paragraphs }, (_, i) => <SkeletonLines key={i} lines={i % 2 ? 4 : 5} />)}
+    </div>
+  );
+}
+
+export type LoadingVariant = 'list' | 'cards' | 'article' | 'hero' | 'calendar' | 'reader';
+
+/**
+ * Estado de carga: esqueleto con brillo que reproduce la forma real de la pantalla (sin saltos al cargar) y texto
+ * solo para lectores de pantalla (rol status). `header` añade la cabecera (úsalo en `Suspense` de ruta; dentro de
+ * un componente que ya pinta su cabecera, no).
+ */
+export function Loading({ children = 'Cargando…', rows = 3, variant = 'list', header = false, back = false, search = false }: {
+  children?: ReactNode;
+  rows?: number;
+  variant?: LoadingVariant;
+  header?: boolean;
+  back?: boolean;
+  search?: boolean;
+}) {
+  return (
+    <div role="status" className="mx-auto max-w-2xl py-2">
       <span className="sr-only">{children}</span>
-      <SkeletonList rows={rows} />
+      {header && <SkeletonHeader back={back} subtitle={variant !== 'reader'} />}
+      {search && <Skeleton className="mb-5 h-[52px] w-full rounded-2xl" />}
+      {variant === 'list' && <SkeletonList rows={rows} />}
+      {variant === 'cards' && <SkeletonCards count={Math.max(2, rows + 1)} />}
+      {variant === 'hero' && (
+        <>
+          <SkeletonHero className="mb-6" />
+          <SkeletonList rows={rows} />
+        </>
+      )}
+      {variant === 'article' && (
+        <>
+          <SkeletonHero className="mb-6" art={false} />
+          <SkeletonLines lines={5} className="mb-6" />
+          <SkeletonLines lines={4} />
+        </>
+      )}
+      {variant === 'calendar' && <SkeletonCalendar />}
+      {variant === 'reader' && <SkeletonReader paragraphs={rows} />}
     </div>
   );
 }
@@ -358,7 +463,7 @@ export function SettingsSection({ title, hint, children }: { title: ReactNode; h
   return (
     <section className="mb-8">
       <h2 className="mb-2 px-1 text-[13px] font-semibold text-muted">{title}</h2>
-      <div className="rounded-md border border-line bg-surface p-4">{children}</div>
+      <div className="rounded-md border border-line bg-surface p-4 shadow-card">{children}</div>
       {hint && <p className="mt-2 px-1 text-[13px] text-muted">{hint}</p>}
     </section>
   );
@@ -421,7 +526,7 @@ export function ArtCard({ artKey, title, subtitle, label, progress, size = 'tile
       </span>
     </>
   );
-  const cls = `tap relative block overflow-hidden rounded-md border border-line bg-night ${fluid && size === 'tile' ? 'aspect-[4/5] w-full' : ART_SIZE[size]} ${className}`;
+  const cls = `tap relative block overflow-hidden rounded-md border border-line bg-night shadow-card ${fluid && size === 'tile' ? 'aspect-[4/5] w-full' : ART_SIZE[size]} ${className}`;
   if (href) return <Link href={href} className={cls}>{body}</Link>;
   if (onClick) return <button type="button" onClick={onClick} className={cls}>{body}</button>;
   return <div className={cls}>{body}</div>;

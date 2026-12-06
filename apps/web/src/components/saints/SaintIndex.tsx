@@ -25,7 +25,7 @@ export function SaintIndex() {
     }
     return [...by.entries()];
   }, [cat.data, q]);
-  if (cat.isLoading) return <Loading />;
+  if (cat.isLoading) return <Loading header search rows={6} />;
   return (
     <>
       <ScreenHeader title="Santoral" subtitle={`${cat.data?.saints.length ?? 0} santos, beatos y fiestas con su biografía.`} />

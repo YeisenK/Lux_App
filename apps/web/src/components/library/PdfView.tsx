@@ -1,4 +1,5 @@
 'use client';
+import { ReaderSkeleton } from './ReaderSkeleton';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { loadPdfjs, openPdf } from '@/lib/library/pdf';
 import { PALETTE, type SearchHit, type TocItem, type ViewHandle, type ViewProps } from '@/lib/library/reader';
@@ -208,7 +209,7 @@ export const PdfView = forwardRef<ViewHandle, ViewProps>(function PdfView({ blob
         <button className="btn !min-h-[40px]" onClick={() => setZoom(1)} disabled={zoom === 1}>Ajustar</button>
       </div>
       <div ref={stage} className="min-h-0 flex-1 overflow-auto" style={{ background: look.theme === 'dark' ? '#1a1a20' : '#e9e7e2' }} data-testid="pdf-stage">
-        {!doc && <p role="status" className="py-8 text-center" style={{ color: pal.muted }}>Abriendo…</p>}
+        {!doc && <ReaderSkeleton color={pal.muted} />}
         <div className="relative mx-auto my-2" style={{ width: size?.w, height: size?.h }}>
           <canvas ref={canvas} data-testid="pdf-canvas" style={{ background: '#fff', display: 'block', filter: look.theme === 'dark' ? 'invert(0.92) hue-rotate(180deg)' : undefined }} />
           <div className="absolute inset-0" style={{ pointerEvents: 'none', zIndex: 1 }}>

@@ -1,4 +1,5 @@
 'use client';
+import { Skeleton } from '@/components/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { CANON } from '@bc/shared';
@@ -101,7 +102,9 @@ export function BookPicker({ open, onClose, version, books, current, onSelect }:
           <button type="button" className="btn btn-primary mb-3 w-full" onClick={() => onSelect({ book: step.book, chapter: step.chapter })}>
             Leer capítulo completo
           </button>
-          {verseQ.isLoading && <p className="text-sm text-muted">Cargando versículos…</p>}
+          {verseQ.isLoading && (
+            <div role="status" className="mb-1.5 grid grid-cols-6 gap-1.5 sm:grid-cols-10"><span className="sr-only">Cargando versículos…</span>{Array.from({ length: 18 }, (_, i) => <Skeleton key={i} className="h-11 w-full rounded-lg" />)}</div>
+          )}
           {verseQ.isError && <p className="text-sm text-muted">No se pudieron cargar los versículos.</p>}
           <ul className="grid grid-cols-6 gap-1.5 sm:grid-cols-10">
             {verseQ.data?.verses.map((v) => (

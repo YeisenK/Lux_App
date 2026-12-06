@@ -37,6 +37,11 @@ const config: Config = {
         display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       maxWidth: { reading: '65ch' },
+      // Escala de radios (docs/DISENO.md): sm = etiquetas e insignias; md y lg = tarjetas, listas, botones y campos (14 px);
+      // xl = hojas y piezas grandes; 2xl = buscadores y tarjetas protagonistas.
+      borderRadius: { sm: '0.5rem', DEFAULT: '0.5rem', md: '0.875rem', lg: '0.875rem', xl: '1.125rem', '2xl': '1.375rem' },
+      // Sombras: solo se ven en los temas claros (en los oscuros las variables valen `none`).
+      boxShadow: { card: 'var(--shadow-card)', lift: 'var(--shadow-lift)', soft: 'var(--shadow-card)' },
       // Movimiento: los valores viven como variables CSS en globals.css (:root); aquí solo se exponen como utilidades.
       // Ver docs/DISENO.md, sección «Movimiento».
       transitionDuration: { press: 'var(--dur-press)', fast: 'var(--dur-fast)', base: 'var(--dur-base)', slow: 'var(--dur-slow)' },

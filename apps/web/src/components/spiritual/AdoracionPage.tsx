@@ -7,7 +7,7 @@ import { NATURE_HELP, NATURE_LABEL } from '@bc/shared';
 import { usePractices } from '@/hooks/usePractice';
 import { ADORATION_MINUTES, planAdoration, planSeconds, practiceClipKey, type PlannedStep } from '@/lib/spiritual/plan';
 import { DEFAULT_ADORATION, loadAdorationPrefs, saveAdorationPrefs, type AdorationPrefs } from '@/lib/spiritual/prefs';
-import { NatureBadge, Segmented, Toggle } from '../ui';
+import { NatureBadge, Segmented, Toggle, Loading } from '../ui';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
 import { GuidedPlayer } from './GuidedPlayer';
 import { PracticeScreen, PreparingNotice } from './PracticeHeader';
@@ -31,7 +31,7 @@ export function AdoracionPage() {
   const silent = sp.get('silencio') === '1';
   const plan = useMemo<PlannedStep[]>(() => (p ? planAdoration(p, minutes, { silentOnly: silent }) : []), [p, minutes, silent]);
 
-  if (!p) return <PracticeScreen artKey="category:devociones" title="Hora Santa">{loading ? <p className="text-muted">Cargando…</p> : <PreparingNotice />}</PracticeScreen>;
+  if (!p) return <PracticeScreen artKey="category:devociones" title="Hora Santa">{loading ? <Loading variant="article" /> : <PreparingNotice />}</PracticeScreen>;
 
   if (running) {
     return (

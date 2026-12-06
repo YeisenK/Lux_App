@@ -20,7 +20,7 @@ export function PrayerLibrary() {
   const [moment, setMoment] = useState<PrayerMoment | null>(null);
 
   if (settings.simpleMode && !catId && !params.get('todas')) return <SimplePrayers />;
-  if (isLoading) return <Loading />;
+  if (isLoading) return <Loading header back rows={6} />;
   if (!cat || cat.empty) {
     return (
       <div className="mx-auto max-w-2xl">

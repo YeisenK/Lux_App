@@ -19,7 +19,7 @@ import {
   thumbUrl,
   type Wallpaper,
 } from '@/lib/wallpapers/catalog';
-import { Banner, Chip, EmptyState, ScreenHeader } from '../ui';
+import { Banner, Chip, EmptyState, ScreenHeader, Loading } from '../ui';
 
 const ALL = 'todos';
 const licenseLabel = (l: string) => (/^Public domain/i.test(l) ? 'Dominio público' : l);
@@ -46,7 +46,7 @@ export function WallpapersPage() {
     <div className="mx-auto max-w-3xl">
       <ScreenHeader back="/mas/" title="Fondos de pantalla" subtitle="Cuadros de dominio público en 1440 × 3120, la resolución de los Galaxy S Ultra. Se descargan aparte: solo ocupan espacio los que eliges." />
 
-      {q.isLoading && <p className="text-muted">Cargando el catálogo…</p>}
+      {q.isLoading && <Loading variant="cards" rows={5}>Cargando el catálogo…</Loading>}
       {q.isError && <EmptyState title="Sin conexión">Para ver el catálogo de fondos hace falta internet la primera vez. Los que descargues quedarán en tu dispositivo.</EmptyState>}
       {q.data?.offline && <Banner tone="info" className="mb-4">Sin conexión: puedes ver y usar los fondos que ya descargaste.</Banner>}
 

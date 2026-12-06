@@ -44,3 +44,44 @@ carga la ruta; el resultado visual es equivalente.
 ### Límites
 - `Modal` desaparece sin animación de salida (se desmonta al cerrar).
 - La cascada solo cubre los hijos directos de `.stagger`; los elementos que llegan tras cargar datos animan mientras la pantalla siga en su primera visita.
+
+# Diseño: estilo (Lux 0.8, agente D)
+
+Objetivo: una sola apariencia tipo app nativa (One UI / iOS), sin cambiar funciones.
+
+## Tokens
+- **Radios** (`tailwind.config.ts`, `borderRadius`): `sm` 8 px (etiquetas, insignias), `md` y `lg` 14 px (tarjetas, listas, botones, campos: la misma curva en todas partes), `xl` 18 px, `2xl` 22 px (buscadores, piezas protagonistas). Se usan las clases normales (`rounded-md`, `rounded-lg`…): no hay valores sueltos.
+- **Sombras**: `shadow-card` y `shadow-lift` leen `--shadow-card` / `--shadow-lift` de `globals.css`. Solo existen en los temas claro y sepia (sombra suave, doble capa); en los oscuros valen `none` (el borde `line` ya separa las superficies). `.card`, `.card-soft`, `ListGroup`, `HeroCard`, `ArtCard` y `SettingsSection` las llevan.
+- **Espaciado**: escala de 4 px con tres ritmos fijos: 24 px bajo la cabecera (`ScreenHeader`, `mb-6`), 32 px entre secciones (`Section`, `mb-8`) y 12 px entre tarjetas contiguas (`gap-3`).
+- **Áreas táctiles**: mínimo 44 px (`Chip` pasó de 40 a 44; botones `.btn` 44, primarios 48; filas 56).
+- **Contraste**: texto secundario `muted` ≥ 4,5:1 sobre `bg` y `surface` en todos los temas; el chevron decorativo es el único texto al 70 %.
+
+## Tipografía
+Jerarquía de cinco niveles, clases en `globals.css`:
+| Clase | Uso | Medida |
+|---|---|---|
+| `.h-page` | título de pantalla (sans, `ScreenHeader`) | 1,9 rem |
+| `.h-section` | título de sección (serif, `Section`) | 1,25 rem |
+| `.h-card` | título de tarjeta (serif) | 1,02 rem |
+| `.t-body` | cuerpo | 16 px |
+| `.t-meta` / `.eyebrow` | metadatos, antetítulos | 13 / 12 px, `muted` |
+El serif solo aparece donde aporta: títulos de sección y de tarjeta, citas y texto de lectura; la interfaz es sans.
+
+## Componentes (`components/ui`)
+- `Chip` tiene dos variantes: `tab` (texto subrayado, pestañas de una pantalla) y `pill` (cápsula rellena). Dos filas de filtros seguidas deben usar formas distintas, o una sola.
+- `EmptyState` pinta ahora su `icon` (disco suave con icono `SacredIcon`; por defecto la vela), título, explicación y acción.
+- Los carriles de filtros que no caben se desplazan (`overflow-x-auto`), no se parten en dos líneas.
+- Fechas: `formatDayMonth(iso)` (`lib/daily/date.ts`) da «Domingo, 6 de diciembre» sin depender del motor; no usar `capitalize` de CSS sobre fechas (ponía «De» en mayúscula).
+- Autor del arte: `cleanArtist` (`lib/art.ts`) limpia usuarios de Commons (`User:…`) y marcado; si no queda un nombre real, «Autor desconocido». El crédito completo (con el fotógrafo) sigue en «Fuentes y licencias». El origen (`tools/art/catalog.mjs`) no se tocó.
+
+## Esqueletos de carga
+Regla: ninguna pantalla muestra «Cargando…» como texto; el texto va en `sr-only` dentro de un `role="status"`. El esqueleto reproduce las medidas reales (cabecera, tarjeta, fila de 56 px) para que el contenido no salte (CLS ≈ 0).
+- Piezas: `Skeleton`, `SkeletonLines`, `SkeletonList`, `SkeletonHeader`, `SkeletonHero` (16:10), `SkeletonCards` (4:5, dos columnas), `SkeletonRail`, `SkeletonCalendar`, `SkeletonReader`.
+- `Loading` las compone con `variant` (`list`, `cards`, `hero`, `article`, `calendar`, `reader`) y las opciones `header`, `back`, `search`, `rows`.
+- Cada `page.tsx` usa `<Suspense fallback={<Loading … />}>` con la forma de su pantalla; el componente, mientras carga datos, devuelve el mismo `Loading` con `header`, para que no haya salto entre ambos.
+- Biblioteca (`TextView`, `PdfView`): `ReaderSkeleton`, teñido con la paleta de lectura elegida.
+- `.skeleton` está en `@layer components` para que `rounded-*` y `h-*` de Tailwind lo ajusten.
+- Con `prefers-reduced-motion` el brillo se detiene (regla global).
+
+## Descubrir
+Un solo carril de pastillas (categorías). El ámbito de búsqueda (Biblia / Oraciones / Obras) solo aparece al enfocar o escribir en el buscador. La fecha va en `formatDayMonth`. Todas las tarjetas de «Para rezar y prepararte» llevan arte propio (`practice:*`).

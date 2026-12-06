@@ -56,6 +56,16 @@ export function formatLongDate(iso: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+const WEEKDAYS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/** «Domingo, 6 de diciembre»: solo la inicial en mayúscula (sin depender de la configuración regional del motor). */
+export function formatDayMonth(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
+  const wd = WEEKDAYS_ES[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]!;
+  return `${wd.charAt(0).toUpperCase()}${wd.slice(1)}, ${d} de ${MONTHS_ES[m - 1]}`;
+}
+
 /** Instante en que ocurre la hora `HH:MM` del día `iso` en la zona indicada (o la local). */
 export function zonedInstant(iso: string, time: string, tz?: string | null): Date {
   const [y, m, d] = iso.split('-').map(Number) as [number, number, number];

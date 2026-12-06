@@ -194,7 +194,7 @@ function FathersList({ pack }: { pack: FathersPack }) {
           placeholder="Buscar por nombre, título o lugar…"
           aria-label="Buscar Padres y Doctores"
         />
-        <div role="group" aria-label="Filtrar por grupo" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filtrar por grupo" className="-mx-5 flex gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
           <Chip active={group === 'all'} onClick={() => setGroup('all')}>Todos</Chip>
           {GROUP_ORDER.map((g) => (
             <Chip key={g} active={group === g} onClick={() => setGroup(g)}>{GROUP_SHORT[g]}</Chip>
@@ -244,7 +244,7 @@ export function FathersScreen({ initialPack }: { initialPack?: FathersPack }) {
     return () => { active = false; };
   }, [initialPack]);
 
-  if (pack === undefined) return <Loading />;
+  if (pack === undefined) return <Loading header search rows={6} />;
   if (!pack) {
     return (
       <>
