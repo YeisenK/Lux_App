@@ -1,0 +1,101 @@
+# Integración continua de Lux: se ejecuta en cada push y pull request.
+# Ver docs/CI.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tipos, lint, pruebas unitarias y contenido
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @bc/shared build
+      - name: Tipos
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Pruebas unitarias (vitest)
+        run: pnpm test
+      - name: Validar contenido (oraciones, novenas, santos, catálogo)
+        run: pnpm --filter @bc/ingest validate-content
+
+  web-e2e:
+    name: Compilación web y pruebas en navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @bc/shared build
+      - name: Compilar la web (export estático)
+        run: pnpm --filter @bc/web build
+      - name: Comprobar que los fondos de pantalla no van en la app
+        run: test ! -e apps/web/out/wallpapers && ! find apps/web/out -name '*.jpg' -path '*wallpaper*' | grep -q .
+      - name: Instalar Chromium para Playwright
+        run: pnpm --filter @bc/web exec playwright install --with-deps chromium
+      - name: Inicio, Misa, fondos y biblioteca personal
+        working-directory: apps/web
+        run: pnpm exec playwright test -c playwright.static.config.ts
+      - name: Primer uso y funcionamiento sin conexión
+        working-directory: apps/web
+        run: pnpm exec playwright test -c playwright.offline.config.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-resultados
+          path: apps/web/test-results/
+          retention-days: 7
+
+  android:
+    name: APK de Android (sin firmar)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @bc/shared build
+      - name: Compilar web, sincronizar Capacitor y Gradle (release sin firmar)
+        run: pnpm --filter @bc/mobile build:android
+      - name: El APK no incluye los fondos de pantalla
+        run: |
+          ! unzip -l apps/mobile/dist/app-release.apk | grep -i 'wallpapers/'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lux-apk-sin-firmar
+          path: apps/mobile/dist/app-release.apk
+          retention-days: 7
