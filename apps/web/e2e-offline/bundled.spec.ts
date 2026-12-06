@@ -77,7 +77,8 @@ test('primer uso con bienvenida y lectura, búsqueda, marcadores e historial sin
         };
       }),
   );
-  expect(clips).toBe(72);
+  // Al menos las oraciones básicas del Rosario (la voz incluida puede traer más).
+  expect(clips).toBeGreaterThanOrEqual(72);
   // Sin red solo falla la comprobación de actualizaciones (manifiesto y devocionario); no se pide ninguna Biblia ni voz.
   expect(failed.filter((u) => /\/packs\/(bible|audio)/.test(u))).toEqual([]);
   await context.setOffline(false);

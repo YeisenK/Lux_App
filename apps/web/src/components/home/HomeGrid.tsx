@@ -117,6 +117,25 @@ export function HomeGrid({ layout, editing, onEnterEdit, onExitEdit, onChange, r
 
   // --- Arrastre -------------------------------------------------------------------------------
   const stopListening = useRef<(() => void) | null>(null);
+  const settle = useRef<{ timer: ReturnType<typeof setTimeout>; reset: () => void } | null>(null);
+
+  /**
+   * Posición de destino bajo el puntero, con histéresis: con una tarjeta anterior (arriba/izquierda)
+   * solo se intercambia si el puntero pasa de su mitad superior (o izquierda, en la misma fila); con
+   * una posterior, de su mitad inferior (o derecha). Así, al cruzar tarjetas grandes de distinta altura,
+   * la tarjeta que acaba de desplazarse no vuelve a quedar bajo el puntero y no hay vaivén.
+   */
+  const dropIndex = useCallback((d: Drag, from: number): number => {
+    const hit = document.elementsFromPoint(d.x, d.y).map((n) => n.closest<HTMLElement>('[data-home-card]')).find((n) => n && n.dataset.homeCard !== d.id);
+    if (!hit) return -1;
+    const to = orderRef.current.indexOf(hit.dataset.homeCard!);
+    if (to < 0) return -1;
+    const r = hit.getBoundingClientRect();
+    const self = els.current.get(d.id)?.getBoundingClientRect();
+    const sameRow = !!self && Math.abs(self.top - r.top) < 8 && r.width < innerWidth * 0.6;
+    if (sameRow) return (to < from ? d.x < r.left + r.width / 2 : d.x > r.left + r.width / 2) ? to : -1;
+    return (to < from ? d.y < r.top + r.height / 2 : d.y > r.top + r.height / 2) ? to : -1;
+  }, []);
 
   const tick = useCallback(() => {
     const d = drag.current;
@@ -139,10 +158,9 @@ export function HomeGrid({ layout, editing, onEnterEdit, onExitEdit, onChange, r
     }
     // Tarjeta bajo el puntero (distinta de la que se arrastra) → intercambio de posición.
     const now = performance.now();
-    if (now - d.lastSwap > 220) {
-      const hit = document.elementsFromPoint(d.x, d.y).map((n) => n.closest<HTMLElement>('[data-home-card]')).find((n) => n && n.dataset.homeCard !== d.id);
-      const to = hit ? orderRef.current.indexOf(hit.dataset.homeCard!) : -1;
+    if (now - d.lastSwap > 230) {
       const from = orderRef.current.indexOf(d.id);
+      const to = dropIndex(d, from);
       if (to >= 0 && from >= 0 && to !== from) {
         snapshot();
         const next = moveCard(orderRef.current, from, to);
@@ -153,9 +171,15 @@ export function HomeGrid({ layout, editing, onEnterEdit, onExitEdit, onChange, r
       }
     }
     requestAnimationFrame(tick);
-  }, [snapshot]);
+  }, [snapshot, dropIndex]);
 
   const arm = useCallback((d: Drag) => {
+    // Si la tarjeta anterior aún se estaba asentando, se termina ya.
+    if (settle.current) {
+      clearTimeout(settle.current.timer);
+      settle.current.reset();
+      settle.current = null;
+    }
     d.armed = true;
     const wasEditing = live.current.editing;
     haptic(wasEditing ? 'dragStart' : 'longPress');
@@ -201,16 +225,24 @@ export function HomeGrid({ layout, editing, onEnterEdit, onExitEdit, onChange, r
       lift.style.transition = 'transform 180ms cubic-bezier(.2,.8,.2,1)';
       lift.style.transform = 'translate(0px,0px)';
     }
-    setTimeout(() => {
+    // Se libera ya: un nuevo gesto puede empezar mientras la tarjeta termina de asentarse.
+    drag.current = null;
+    const reset = () => {
       if (lift) {
         lift.style.transition = '';
         lift.style.transform = '';
       }
-      drag.current = null;
-      setDragId(null);
-      setFrozen(null);
-      setOrder(null);
-    }, 200);
+    };
+    settle.current = {
+      reset,
+      timer: setTimeout(() => {
+        settle.current = null;
+        reset();
+        setDragId(null);
+        setFrozen(null);
+        setOrder(null);
+      }, 200),
+    };
   }, []);
 
   const onPointerDown = (e: React.PointerEvent, id: string) => {

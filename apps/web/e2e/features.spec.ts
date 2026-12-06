@@ -1,0 +1,128 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { expect, test, type Page } from '@playwright/test';
+
+// Pruebas sobre la compilación estática (playwright.static.config.ts): Inicio editable, Misa y fondos.
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('bc.onboarding.v1', 'true'));
+});
+
+const cardIds = (page: Page) => page.locator('[data-home-card]').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.homeCard));
+
+async function longPress(page: Page, selector: string) {
+  const el = page.locator(selector).first();
+  await el.scrollIntoViewIfNeeded();
+  const b = (await el.boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + Math.min(40, b.height / 2));
+  await page.mouse.down();
+  await page.waitForTimeout(700);
+  await page.mouse.up();
+}
+
+test('Inicio: mantener pulsado entra en edición; añadir, cambiar tamaño, quitar y conservar al recargar', async ({ page }, info) => {
+  await page.goto('/');
+  await expect(page.getByTestId('home-grid')).toBeVisible();
+  const before = await cardIds(page);
+  expect(before).toContain('hoy');
+  expect(before).not.toContain('versiculo');
+
+  // Escritorio: botón Editar; móvil: sin botón, pulsación larga.
+  const editBtn = page.getByTestId('edit-home');
+  if (info.project.name === 'desktop-chrome') {
+    await expect(editBtn).toBeVisible();
+    await editBtn.click();
+  } else {
+    await expect(editBtn).toBeHidden();
+    await longPress(page, '[data-home-card=santo]');
+  }
+  await expect(page.getByTestId('home-edit-bar')).toBeVisible();
+  await expect(page).toHaveURL(/\/$/); // la pulsación no navega
+
+  // Añadir «Versículo del día».
+  await page.getByTestId('home-edit-bar').getByRole('button', { name: /Añadir/ }).click();
+  await page.getByRole('button', { name: 'Añadir Versículo del día' }).click();
+  await page.keyboard.press('Escape');
+  expect(await cardIds(page)).toContain('versiculo');
+
+  // Cambiar el tamaño del santo a pequeño y quitar «Tal día como hoy».
+  await page.getByRole('button', { name: 'Cambiar tamaño de Santo del día' }).click();
+  await page.getByRole('button', { name: 'Quitar Tal día como hoy' }).click();
+  expect(await cardIds(page)).not.toContain('historia');
+
+  await page.getByTestId('home-edit-bar').getByRole('button', { name: 'Listo' }).click();
+  await expect(page.getByTestId('home-edit-bar')).toBeHidden();
+
+  await page.waitForTimeout(600); // los ajustes se guardan en IndexedDB de forma asíncrona
+  await page.reload();
+  const after = await cardIds(page);
+  expect(after).toContain('versiculo');
+  expect(after).not.toContain('historia');
+  const santo = page.locator('[data-home-card=santo]');
+  await expect(santo).toHaveClass(/col-span-1/);
+});
+
+test('Inicio: arrastrar una tarjeta grande de abajo hasta arriba la deja arriba, sin vaivén', async ({ page }) => {
+  const vp = page.viewportSize()!;
+  await page.setViewportSize({ width: vp.width, height: 3000 }); // todas las tarjetas a la vista
+  await page.goto('/');
+  await expect(page.getByTestId('home-grid')).toBeVisible();
+  await page.waitForTimeout(1000);
+  await longPress(page, '[data-home-card=santo]');
+  await expect(page.getByTestId('home-edit-bar')).toBeVisible();
+  const ids = await cardIds(page);
+  const moving = 'novenas';
+  expect(ids.indexOf(moving)).toBeGreaterThan(4);
+  const a = (await page.locator(`[data-home-card=${moving}]`).boundingBox())!;
+  const top = (await page.locator('[data-home-card=hoy]').boundingBox())!;
+  await page.mouse.move(a.x + a.width / 2, a.y + 40);
+  await page.mouse.down();
+  await page.waitForTimeout(300);
+  // Subida lenta, pasando por encima de todas las tarjetas intermedias.
+  await page.mouse.move(a.x + a.width / 2, top.y + 15, { steps: 60 });
+  await page.waitForTimeout(800);
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  const next = await cardIds(page);
+  expect(next[0]).toBe(moving);
+  expect(next.slice(1)).toEqual(ids.filter((x) => x !== moving));
+  await page.getByTestId('home-edit-bar').getByRole('button', { name: 'Listo' }).click();
+  await page.waitForTimeout(600);
+  await page.reload();
+  expect((await cardIds(page))[0]).toBe(moving);
+});
+
+test('Misa: índice, explicación de un momento con citas bíblicas y librito', async ({ page }) => {
+  await page.goto('/misa/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText(/Ritos iniciales/i).first()).toBeVisible();
+  await page.goto('/misa/?parte=gloria');
+  await expect(page.getByText('Lc 2,13-14').first()).toBeVisible();
+  await page.goto('/misa/librito/');
+  await expect(page.locator('.booklet')).toBeVisible();
+  for (const pdf of ['/misa/lux-misa-folleto.pdf', '/misa/lux-misa-paginas.pdf']) {
+    const r = await page.request.get(pdf);
+    expect(r.ok()).toBe(true);
+    expect((await r.body()).subarray(0, 4).toString()).toBe('%PDF');
+  }
+});
+
+test('Fondos: catálogo, descarga verificada y «Descargados» (archivos del repositorio)', async ({ page }) => {
+  const dir = path.resolve(__dirname, '../../../content/wallpapers');
+  await page.route('https://raw.githubusercontent.com/**/content/wallpapers/**', async (route) => {
+    const rel = new URL(route.request().url()).pathname.split('/content/wallpapers/')[1]!;
+    const type = rel.endsWith('.json') ? 'application/json' : rel.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+    await route.fulfill({ body: await readFile(path.join(dir, rel)), contentType: type, headers: { 'access-control-allow-origin': '*' } });
+  });
+  await page.goto('/fondos/');
+  await page.getByRole('button', { name: 'Batalla espiritual' }).click();
+  await page.getByRole('button', { name: /^San Miguel vence a Satanás/ }).click();
+  const viewer = page.getByTestId('wallpaper-viewer');
+  await expect(viewer).toBeVisible();
+  await viewer.getByRole('button', { name: /Descargar \(/ }).click();
+  await expect(viewer.getByRole('button', { name: 'Eliminar descarga' })).toBeVisible({ timeout: 30_000 });
+  await expect(viewer.getByText('Dominio público')).toBeVisible();
+  await viewer.getByRole('button', { name: 'Cerrar' }).click();
+  await page.getByRole('button', { name: /Descargados \(1\)/ }).click();
+  await expect(page.getByTestId('wallpaper-grid').locator('> li')).toHaveCount(1);
+});

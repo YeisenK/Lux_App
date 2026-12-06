@@ -62,7 +62,7 @@ export function WallpapersPage() {
 
           {items.length === 0 && cat === MINE && <p className="card text-[14px] text-muted">Aún no has descargado ningún fondo. Toca uno para verlo y descargarlo.</p>}
 
-          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4" data-testid="wallpaper-grid">
             {items.map((w) => (
               <li key={w.id}>
                 <button type="button" onClick={() => setOpen(w)} className="tap relative block aspect-[1440/3120] w-full overflow-hidden rounded-md border border-line bg-night" aria-label={`${w.title}, ${w.artist}`}>
