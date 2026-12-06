@@ -56,6 +56,7 @@ Plataforma católica libre de lectura y estudio bíblico, con una sección de cu
 - [HORAS.md](HORAS.md): Oración de las Horas.
 - [MI_ESPACIO.md](MI_ESPACIO.md): pestaña «Mi espacio» como resumen vivo (`components/espacio`, `lib/espacio`).
 - [DISENO.md](DISENO.md): sistema de movimiento (tokens, `.tap`, `.stagger`, esqueletos, transición de rutas).
+- [NAVEGACION.md](NAVEGACION.md): pestañas (Inicio · Orar · Biblia · Descubrir · Mi espacio), mapa de todas las rutas y regla de ≤ 2 toques (vigilada por `lib/navigation.test.ts`); Descubrir (`components/discover`, `lib/discover`) y Guardados (`components/guardados`).
 - [BUSQUEDA.md](BUSQUEDA.md): buscador de la Biblia (referencias, palabras, frase exacta, filtros, rendimiento).
 
 ## Paquetes del monorepo

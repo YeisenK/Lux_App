@@ -24,3 +24,4 @@ export const LibraryIcon = () => <Svg><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.500
 export const DownloadIcon = () => <Svg><path d="M12 3v12M7 11l5 5 5-5M4 20h16" /></Svg>;
 export const SunIcon = () => <Svg><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" /></Svg>;
 export const HeartIcon = () => <Svg><path d="M12 20s-7-4.400-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z" /></Svg>;
+export const CompassIcon = () => <Svg><circle cx="12" cy="12" r="9" /><path d="m15.500 8.500-2 5-5 2 2-5z" /></Svg>;

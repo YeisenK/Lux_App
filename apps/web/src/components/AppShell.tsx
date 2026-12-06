@@ -6,10 +6,10 @@ import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { useSettings } from '@/hooks/useSettings';
 import { LuxLogo } from './brand/LuxLogo';
 import { LitColor } from './LitColor';
-import { BookmarkIcon, ColumnsIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon } from './Icons';
+import { BookmarkIcon, ColumnsIcon, CompassIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon } from './Icons';
 import { BookOpenIcon, HandsIcon, MoreIcon } from './icons/Sacred';
 
-type Dest = 'inicio' | 'orar' | 'biblia' | 'biblioteca' | 'mas';
+type Dest = 'inicio' | 'orar' | 'biblia' | 'descubrir' | 'mas';
 type Icon = ComponentType<{ size?: number }>;
 
 /** Los cinco destinos principales (barra inferior y lateral). */
@@ -17,7 +17,7 @@ const MAIN: { id: Dest; href: string; label: string; Icon: Icon }[] = [
   { id: 'inicio', href: '/', label: 'Inicio', Icon: () => <HomeIcon /> },
   { id: 'orar', href: '/orar/', label: 'Orar', Icon: () => <HandsIcon size={22} /> },
   { id: 'biblia', href: '/leer/', label: 'Biblia', Icon: () => <BookOpenIcon size={22} /> },
-  { id: 'biblioteca', href: '/biblioteca/', label: 'Biblioteca', Icon: () => <LibraryIcon /> },
+  { id: 'descubrir', href: '/descubrir/', label: 'Descubrir', Icon: () => <CompassIcon /> },
   { id: 'mas', href: '/mas/', label: 'Mi espacio', Icon: () => <MoreIcon size={22} /> },
 ];
 
@@ -33,7 +33,7 @@ const SIMPLE_MAIN: { id: Dest; href: string; label: string; Icon: Icon }[] = [
  * Pantallas que llegan en otras olas del plan Lux (docs/PLAN_LUX.md). Se activan (true) cuando la ruta existe;
  * mientras tanto no se enlazan. Ola 1: /calendario (L2). Ola 3: /formacion, /galeria.
  */
-export const ROUTE_READY: Record<string, boolean> = { '/calendario/': true, '/formacion/': true, '/galeria/': true, '/historia/': true, '/padres/': true, '/santuarios/': true };
+export const ROUTE_READY: Record<string, boolean> = { '/calendario/': true, '/formacion/': true, '/galeria/': true, '/historia/': true, '/padres/': true, '/santuarios/': true, '/descubrir/': true, '/guardados/': true };
 
 /** Accesos secundarios solo en la barra lateral de escritorio. */
 const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
@@ -45,7 +45,8 @@ const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
   { href: '/santuarios/', label: 'Santuarios', Icon: () => <SunIcon /> },
   { href: '/buscar/', label: 'Buscar', Icon: () => <SearchIcon /> },
   { href: '/comparar/', label: 'Comparar', Icon: () => <ColumnsIcon /> },
-  { href: '/marcadores/', label: 'Marcadores', Icon: () => <BookmarkIcon /> },
+  { href: '/guardados/', label: 'Guardados', Icon: () => <BookmarkIcon /> },
+  { href: '/biblioteca/', label: 'Biblioteca', Icon: () => <LibraryIcon /> },
   { href: '/descargas/', label: 'Contenido', Icon: () => <DownloadIcon /> },
   { href: '/ajustes/', label: 'Ajustes', Icon: () => <SettingsIcon /> },
   { href: '/fuentes/', label: 'Fuentes y licencias', Icon: () => <InfoIcon /> },
@@ -55,8 +56,8 @@ const GROUPS: Record<Dest, string[]> = {
   inicio: ['/hoy', '/calendario', '/santo', '/santos'],
   orar: ['/orar', '/misa', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
   biblia: ['/leer', '/comparar', '/buscar'],
-  biblioteca: ['/biblioteca', '/documento', '/libro', '/importar', '/formacion', '/galeria', '/historia', '/padres', '/santuarios'],
-  mas: ['/mas', '/fondos', '/favoritos', '/marcadores', '/diario', '/ajustes', '/descargas', '/fuentes'],
+  descubrir: ['/descubrir', '/formacion', '/catecismo', '/documentos', '/documento-iglesia', '/diccionario', '/latin', '/itinerario', '/galeria', '/historia', '/padres', '/santuarios'],
+  mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],
 };
 
 const norm = (p: string) => p.replace(/\/$/, '') || '/';

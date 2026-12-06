@@ -2,7 +2,7 @@
 /** «Mi espacio»: lo que el usuario tiene (lectura, oración, guardados, diario, descargas) con datos reales; ajustes al final. */
 import Link from 'next/link';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { formatReference } from '@bc/shared';
 import { ROUTE_READY } from '@/components/AppShell';
 import { LuxLogo } from '@/components/brand/LuxLogo';
@@ -16,7 +16,9 @@ import { currentDay, doneCount } from '@/lib/prayers/novenas';
 import { streak as prayerStreak } from '@/lib/prayers/routines';
 import { listFavorites } from '@/lib/prayers/favorites';
 import { totalBookBytes } from '@/lib/library/store';
-import { downloadedIds, formatMB, getWallpaperBlob } from '@/lib/wallpapers/catalog';
+import { formatMB } from '@/lib/wallpapers/catalog';
+import { LibrarySection } from './LibrarySection';
+import { useWallpapers } from './useWallpapers';
 import './espacio.css';
 import { useToday } from '@/hooks/useToday';
 import { useCountUp } from '@/lib/espacio/useCountUp';
@@ -46,36 +48,6 @@ function useEspacioData() {
     ]);
     return { streak, logs, history, favs, bookmarks, annotations, diary, rosaries, novenas, books, position, packs, voices, bookBytes };
   }, []);
-}
-
-/** Fondos descargados: ids, miniaturas (URLs de objeto) y espacio. Vive en la Cache API, no en IndexedDB. */
-function useWallpapers() {
-  const [state, setState] = useState<{ count: number; bytes: number; thumbs: { id: string; url: string }[] } | null>(null);
-  useEffect(() => {
-    let alive = true;
-    const urls: string[] = [];
-    (async () => {
-      const ids = [...(await downloadedIds())];
-      let bytes = 0;
-      const thumbs: { id: string; url: string }[] = [];
-      for (const id of ids) {
-        const blob = await getWallpaperBlob(id).catch(() => null);
-        if (!blob) continue;
-        bytes += blob.size;
-        if (thumbs.length < 8) {
-          const url = URL.createObjectURL(blob);
-          urls.push(url);
-          thumbs.push({ id, url });
-        }
-      }
-      if (alive) setState({ count: ids.length, bytes, thumbs });
-    })().catch(() => alive && setState({ count: 0, bytes: 0, thumbs: [] }));
-    return () => {
-      alive = false;
-      urls.forEach((u) => URL.revokeObjectURL(u));
-    };
-  }, []);
-  return state;
 }
 
 const svgP = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
@@ -236,8 +208,8 @@ export function MiEspacio() {
       <Hero week={week} stats={stats} headline={data && !stats.length ? headline(stats) : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
       <QuickActions
         items={[
-          { icon: 'heart', label: 'Favoritas', href: '/oraciones/', count: counts?.favorites },
-          { icon: 'bookmark', label: 'Marcadores', href: '/marcadores/', count: counts?.bookmarks },
+          { icon: 'heart', label: 'Favoritas', href: '/guardados/?t=favoritas', count: counts?.favorites },
+          { icon: 'bookmark', label: 'Guardados', href: '/guardados/', count: (counts?.bookmarks ?? 0) + (counts?.highlights ?? 0) },
           { icon: 'pen', label: 'Diario', href: '/diario/', count: counts?.diaryEntries },
           { icon: 'image', label: 'Fondos', href: '/fondos/', count: wall?.count },
         ]}
@@ -275,16 +247,16 @@ export function MiEspacio() {
 
       {data && data.favs.length > 0 && <Rise i={5}><div className="[&>section]:mb-8"><FavoritePrayers /></div></Rise>}
 
-      {data && data.bookmarks.length > 0 && (<Rise i={6}><Section title="Marcadores y subrayados" action={data && data.bookmarks.length > 0 ? <SeeAll href="/marcadores/" label="Ver todos los marcadores" /> : undefined}>
+      {data && data.bookmarks.length > 0 && (<Rise i={6}><Section title="Marcadores y subrayados" action={data && data.bookmarks.length > 0 ? <SeeAll href="/guardados/?t=marcadores" label="Ver todos los marcadores" /> : undefined}>
         {data && data.bookmarks.length > 0 ? (
           <ListGroup>
             {data.bookmarks.slice(0, 3).map((b) => (
               <ListRow key={b.id} title={formatReference({ book: b.book, chapter: b.chapter, verseStart: b.verse ?? undefined }, { long: true })} detail={`${b.version ?? 'Versión por defecto'} · ${shortDate(b.createdAt)}${b.label ? ` · ${b.label}` : ''}`} href={readerHref({ v: b.version, b: b.book, c: b.chapter, vs: b.verse })} />
             ))}
-            {counts && counts.highlights > 0 && <ListRow title="Subrayados en tus libros" detail={plural(counts.highlights, 'subrayado', 'subrayados')} href="/biblioteca/" />}
+            {counts && counts.highlights > 0 && <ListRow title="Subrayados en tus libros" detail={plural(counts.highlights, 'subrayado', 'subrayados')} href="/guardados/?t=notas" />}
           </ListGroup>
         ) : (
-          <EmptyLink href="/marcadores/" title="Sin marcadores todavía">Toca un versículo en el lector y pulsa «Marcador» para guardarlo.</EmptyLink>
+          <EmptyLink href="/guardados/" title="Sin marcadores todavía">Toca un versículo en el lector y pulsa «Marcador» para guardarlo.</EmptyLink>
         )}
       </Section></Rise>)}
 
@@ -308,6 +280,8 @@ export function MiEspacio() {
           <EmptyLink href="/rutinas/" title="Crea tu plan de oración">Elige oraciones, el Rosario o una novena y, si quieres, un recordatorio.</EmptyLink>
         )}
       </Section></Rise>)}
+
+      <Rise i={8}><LibrarySection /></Rise>
 
       <Rise i={9}><Section title="Descargas" action={<SeeAll href="/descargas/" label="Gestionar descargas" />}>
         {dl && dlLines.length > 0 ? (
@@ -343,12 +317,13 @@ export function MiEspacio() {
           <ListRow title="Oraciones favoritas" detail="Las que más rezas" href="/orar/" />
           <ListRow title="Historial del Rosario" detail="Rosarios rezados" href="/rosario/historial/" />
           <ListRow title="La Santa Misa" detail="Entenderla y seguirla; librito para imprimir" href="/misa/" />
-          {data && data.books.length > 0 && <ListRow title="Biblioteca personal" detail={`${plural(data.books.length, 'libro', 'libros')} propios`} href="/biblioteca/" />}
         </ListGroup>
       </Section></Rise>
 
       <Rise i={12}><Section title="Explorar">
         <ListGroup>
+          <ListRow title="Descubrir" detail="Santo, arte, Padres, historia y más, cada día" href="/descubrir/" />
+          <ListRow title="Guardados" detail="Favoritas, marcadores, subrayados, citas y fondos" href="/guardados/" />
           <ListRow title="Buscar" detail="En el texto bíblico y en las oraciones" href="/buscar/" />
           <ListRow title="Comparar versiones" detail="Lectura en paralelo" href="/comparar/" />
           <ListRow title="Hoy" detail="Lecturas y versículo del día" href="/hoy/" />

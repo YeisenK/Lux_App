@@ -1,0 +1,77 @@
+# Navegación y arquitectura de información (Lux 0.8)
+
+Cinco pestañas en la barra inferior (menú lateral en escritorio): **Inicio · Orar · Biblia · Descubrir · Mi espacio**. Toda ruta de `apps/web/src/app/` se alcanza en **≤ 2 toques** desde una pestaña. Lo vigila `src/lib/navigation.test.ts`: falla si una ruta de `app/` no figura en este mapa o si ninguna pantalla enlaza a ella.
+
+Destino activo de cada ruta: `GROUPS` y `destinationOf` en `components/AppShell.tsx` (el indicador deslizante sigue a ese destino). El modo sencillo conserva su barra de cuatro pestañas (Inicio · Oraciones · Biblia · Ajustes).
+
+## Pestañas
+
+| Pestaña | Ruta raíz | Qué es |
+|---|---|---|
+| Inicio | `/` | Tarjetas editables del día (Hoy, santo, versículo, novenas…). |
+| Orar | `/orar/` | Centro de oración: Rosario, Horas, Misa, novenas, rutinas, Vía Crucis… |
+| Biblia | `/leer/` | Lector, comparar y buscar. |
+| Descubrir | `/descubrir/` | Buscador + contenido del día (santo, cuadro, cita de los Padres, historia, santuario, oración, Misa, fondos, formación, obras). |
+| Mi espacio | `/mas/` | Resumen personal, **Guardados**, **Mi biblioteca**, diario, descargas, fondos, ajustes. |
+
+## Mapa de rutas
+
+Toques: 1 = un enlace visible en la pestaña; 2 = un toque más desde esa pantalla.
+
+| Ruta | Pestaña | Cómo se llega (toques) |
+|---|---|---|
+| `/` | Inicio | Pestaña Inicio (0). |
+| `/hoy/` | Inicio | Tarjeta «Hoy» de Inicio (1); Descubrir > Explorar. |
+| `/calendario/` | Inicio | Inicio > tarjeta de temporada (1); Descubrir > Explorar (1); Mi espacio > Explorar (1). |
+| `/santo/` | Inicio | Inicio > Santo del día (1); Descubrir > Santo del día (1); Mi espacio > Explorar > Santoral (2). |
+| `/orar/` | Orar | Pestaña Orar (0). |
+| `/oraciones/` | Orar | Orar > Oraciones (1); Guardados vacío (2). |
+| `/oraciones/santos/` | Orar | Orar > Oraciones > Santos (2). |
+| `/oracion/` | Orar | Cualquier oración (Orar, Descubrir > «Una oración para hoy», Guardados). |
+| `/novenas/` | Orar | Orar > Novenas (1). |
+| `/novena/` | Orar | Novena concreta desde Orar, Inicio o Mi espacio (2). |
+| `/rutinas/` | Orar | Orar > Mis rutinas (1); Mi espacio > Mis rutinas (1). |
+| `/rutina/` | Orar | Rutina concreta desde Orar o Mi espacio (2). |
+| `/rezar/` | Orar | Reproductor de una rutina: «Rezar» en `/rutina/` (2). |
+| `/rosario/` | Orar | Orar > Rosario (1); Inicio > Rosario de hoy (1). |
+| `/rosario/historial/` | Orar | Rosario > Historial (2); Mi espacio > Mi oración (1). |
+| `/misa/` | Orar | Orar > La Santa Misa (1); Descubrir > Para rezar (1). |
+| `/misa/librito/` | Orar | Misa > Librito (2). |
+| `/horas/` | Orar | Orar > Oración de las Horas (1); Inicio > Laudes (1). |
+| `/via-crucis/` | Orar | Orar (1); Descubrir > Para rezar (1). |
+| `/via-lucis/` | Orar | Orar (1); Descubrir > Para rezar (1). |
+| `/adoracion/` | Orar | Orar (1); Descubrir > Para rezar (1). |
+| `/examen/` | Orar | Orar (1); Descubrir > Para rezar (1). |
+| `/confesion/` | Orar | Orar (1); Descubrir > Para rezar (1); Examen > Confesión (2). |
+| `/leer/` | Biblia | Pestaña Biblia (0). |
+| `/comparar/` | Biblia | Biblia > Comparar (1); Mi espacio > Explorar (1). |
+| `/buscar/` | Biblia | Descubrir > buscador (1); Biblia > Buscar (1); Mi espacio > Explorar (1). |
+| `/descubrir/` | Descubrir | Pestaña Descubrir (0). |
+| `/formacion/` | Descubrir | Descubrir > Formación (1). |
+| `/catecismo/` | Descubrir | Descubrir > Formación > Catecismo (1-2). |
+| `/documentos/` | Descubrir | Descubrir > Formación (1-2). |
+| `/documento-iglesia/` | Descubrir | Descubrir > documento del día (1); Formación > Documentos (2). |
+| `/diccionario/` | Descubrir | Descubrir > Formación (1-2). |
+| `/latin/` | Descubrir | Descubrir > Explorar > Latín (1); Formación (2). |
+| `/itinerario/` | Descubrir | Formación > Itinerarios (2). |
+| `/galeria/` | Descubrir | Descubrir > Cuadro del día (1). |
+| `/historia/` | Descubrir | Descubrir > Tal día como hoy (1); Inicio > Tal día como hoy (1). |
+| `/padres/` | Descubrir | Descubrir > Palabra de los Padres (1). |
+| `/santuarios/` | Descubrir | Descubrir > Santuarios (1). |
+| `/mas/` | Mi espacio | Pestaña Mi espacio (0). |
+| `/guardados/` | Mi espacio | Mi espacio > Guardados (1); Descubrir > Tu espacio (1). Chips: Favoritas, Marcadores, Subrayados y notas, Citas, Fondos, Libros propios (`?t=`). |
+| `/marcadores/` | Mi espacio | Alias de `/guardados/?t=marcadores` (se conserva para enlaces antiguos; incluye el historial de lectura). |
+| `/biblioteca/` | Mi espacio | Mi espacio > Mi biblioteca (1); Descubrir > De la biblioteca (1). Obras de la app, libros propios e importación. |
+| `/documento/` | Mi espacio | Biblioteca > obra (2); Descubrir > obras (1). |
+| `/libro/` | Mi espacio | Mi espacio > Mi biblioteca > libro propio (1-2). |
+| `/diario/` | Mi espacio | Mi espacio > Mi diario / Accesos (1). |
+| `/fondos/` | Mi espacio | Mi espacio > Accesos (1); Descubrir > Fondos destacados (1). |
+| `/descargas/` | Mi espacio | Mi espacio > Descargas (1). |
+| `/ajustes/` | Mi espacio | Mi espacio > Aplicación (1). |
+| `/fuentes/` | Mi espacio | Mi espacio > Aplicación (1). |
+
+## Reglas para añadir pantallas
+
+1. Decide su pestaña y añádela a `GROUPS` en `AppShell.tsx` (si no, la barra no se ilumina).
+2. Enlázala desde una pestaña (o desde una pantalla a un toque de una pestaña) y añade una fila a la tabla de arriba: `navigation.test.ts` lo exige.
+3. Si abre diálogos propios, usa `Modal` o `registerModal` (`lib/native/modalStack.ts`) para que el botón atrás de Android cierre el superior antes de salir de la pantalla.
