@@ -7,7 +7,7 @@ import type { Prayer, PrayerMoment } from '@bc/shared';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useSettings } from '@/hooks/useSettings';
 import { SimplePrayers } from '../simple/SimplePrayers';
-import { ArtHeader, Chip, EmptyState, ListGroup, ListRow, MOMENT_LABEL, ScreenHeader, Section } from '../ui';
+import { ArtHeader, Chip, EmptyState, ListGroup, ListRow, Loading, MOMENT_LABEL, ScreenHeader, Section } from '../ui';
 import { detailOf } from './PrayerReader';
 
 const MOMENTS: PrayerMoment[] = ['morning', 'midday', 'afternoon', 'night'];
@@ -20,7 +20,7 @@ export function PrayerLibrary() {
   const [moment, setMoment] = useState<PrayerMoment | null>(null);
 
   if (settings.simpleMode && !catId && !params.get('todas')) return <SimplePrayers />;
-  if (isLoading) return <p className="text-muted">Cargando…</p>;
+  if (isLoading) return <Loading />;
   if (!cat || cat.empty) {
     return (
       <div className="mx-auto max-w-2xl">

@@ -35,7 +35,7 @@ const MODES: { id: Mode; label: string }[] = [
 
 export function Reader() {
   const { data, isLoading } = useVersions();
-  if (isLoading) return <p className="text-muted">Cargando…</p>;
+  if (isLoading) return <Loading />;
   if (!data?.length) return <NoBibles />;
   return <ReaderInner />;
 }

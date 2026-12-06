@@ -16,7 +16,7 @@ import { Notice, StatusBadges, statusLabels } from './StatusBadges';
 
 export function Compare() {
   const { data, isLoading } = useVersions();
-  if (isLoading) return <p className="text-muted">Cargando…</p>;
+  if (isLoading) return <Loading />;
   if (!data?.length) return <NoBibles />;
   return <CompareInner />;
 }
