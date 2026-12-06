@@ -38,7 +38,7 @@ export function RoutineEditor() {
     if (routine && !drag) setList(routine.items);
   }, [routine?.items, drag]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (routine === undefined) return <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
+  if (routine === undefined) return <div className="skeleton h-40 rounded-lg" aria-hidden />;
   if (routine === null || !id) {
     return (
       <div className="mx-auto max-w-3xl">

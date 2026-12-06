@@ -1,4 +1,5 @@
 'use client';
+import { HeroSkeleton } from '../home/HomeSkeletons';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { useSaintCatalog } from '@/hooks/useSaints';
@@ -33,6 +34,7 @@ export function SaintOfDayCard({ date, className = '', backTo = '/' }: { date?: 
     }
     return null;
   }, [iso, cat, settings]);
+  if (!iso || !cat) return <HeroSkeleton className={className} />;
   if (!found) return null;
   const { entry, celebrated, upcoming } = found;
   const upcomingLabel = upcoming

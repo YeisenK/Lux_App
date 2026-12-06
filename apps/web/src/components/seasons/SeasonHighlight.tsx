@@ -1,4 +1,5 @@
 'use client';
+import { FlatCardSkeleton } from '../home/HomeSkeletons';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { useSettings } from '@/hooks/useSettings';
@@ -58,7 +59,8 @@ export function SeasonHighlight({ date, className = '' }: { date?: string; class
   const iso = date ?? today;
   const seasons = useMemo(() => (iso ? activeSeasons(iso, liturgyOptionsOf(settings)) : []), [iso, settings]);
   const main = seasons[0];
-  if (!main || !iso) return null;
+  if (!iso) return <FlatCardSkeleton className={className} />;
+  if (!main) return null;
   const { def } = main;
   const others = seasons.slice(1, 3);
   return (

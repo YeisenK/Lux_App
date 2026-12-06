@@ -36,7 +36,7 @@ export function NovenasPage() {
       <ScreenHeader back="/orar/" title="Novenas" subtitle="Nueve días de oración perseverante. Una devoción libre, que no sustituye la liturgia ni los sacramentos." />
 
       {isLoading || !cat ? (
-        <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />
+        <div className="skeleton h-40 rounded-lg" aria-hidden />
       ) : all.length === 0 ? (
         <EmptyState icon="candle" title="Aún no hay novenas">El devocionario todavía se está instalando o no incluye novenas. Vuelve en unos instantes.</EmptyState>
       ) : (

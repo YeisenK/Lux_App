@@ -130,7 +130,7 @@ export function NovenaDetail() {
   const [schedule, setSchedule] = useState(false);
   const [group] = useGroupMode();
 
-  if (isLoading || progress === undefined) return <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
+  if (isLoading || progress === undefined) return <div className="skeleton h-40 rounded-lg" aria-hidden />;
   const novena: Novena | undefined = cat?.novenaById.get(id);
   if (!cat || !novena) {
     return (
@@ -187,7 +187,7 @@ export function NovenaDetail() {
         <div className="mb-6 flex items-center gap-1.5" role="group" aria-label="Días de la novena">
           {novena.days.map((x) => (
             <Link key={x.day} href={href(x.day)} aria-label={`Día ${x.day}${p?.done[x.day] ? ' (hecho)' : ''}`} aria-current={x.day === dayParam ? 'page' : undefined} className={`tap grid h-9 min-w-0 flex-1 place-items-center rounded-full text-[12px] font-semibold ring-1 ${x.day === dayParam ? 'bg-fg text-bg ring-fg' : p?.done[x.day] ? 'bg-ok/15 text-ok ring-ok/30' : 'bg-surface ring-line'}`}>
-              {p?.done[x.day] && x.day !== dayParam ? <CheckIcon size={14} /> : x.day}
+              {p?.done[x.day] && x.day !== dayParam ? <span className="done-pop inline-flex"><CheckIcon size={14} /></span> : x.day}
             </Link>
           ))}
         </div>
@@ -199,7 +199,7 @@ export function NovenaDetail() {
           {/* Audio: clip por día generado en la ola 2 con Juglar (clave `novena:<id>:day:<n>`); no se muestra si no existe */}
           <PrayerAudioButton clipKey={`novena:${id}:day:${dayParam}`} />
         </div>
-        <article className="space-y-10 pb-4">
+        <article key={dayParam} className="prayer-step-fwd space-y-10 pb-4">
           {novena.opening.length > 0 && (
             <Section title="Oraciones iniciales" className="!mb-0"><Steps steps={novena.opening} cat={cat} variants={settings.prayerVariants} group={group} /></Section>
           )}
@@ -214,7 +214,7 @@ export function NovenaDetail() {
         <div className="mt-8 space-y-3">
           {isDone ? (
             <div className="flex items-center justify-between gap-3 rounded-lg bg-ok/10 px-4 py-3 text-ok">
-              <span className="flex items-center gap-2 font-medium"><CheckIcon size={20} /> Día completado</span>
+              <span className="flex items-center gap-2 font-medium"><span className="done-pop inline-flex"><CheckIcon size={20} /></span> Día completado</span>
               <button type="button" onClick={() => void unmarkDay(id, dayParam)} className="tap min-h-[44px] rounded-lg px-3 text-sm underline">Desmarcar</button>
             </div>
           ) : (

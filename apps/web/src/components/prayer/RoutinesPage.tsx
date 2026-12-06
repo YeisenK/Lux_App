@@ -66,7 +66,7 @@ export function RoutinesPage() {
       <ScreenHeader back="/orar/" title="Mis rutinas" subtitle="Tu oración de cada día, ordenada a tu ritmo." />
 
       {!routines ? (
-        <div className="h-28 animate-pulse rounded-lg bg-sunken" aria-hidden />
+        <div className="skeleton h-28 rounded-lg" aria-hidden />
       ) : mine.length === 0 ? (
         <div className="space-y-4">
           <HeroCard tone="morning" eyebrow="Para empezar" title="Organiza tu oración de la mañana" subtitle="Crea rutinas con las oraciones que quieras rezar cada día. Puedes cambiarlas cuando quieras.">

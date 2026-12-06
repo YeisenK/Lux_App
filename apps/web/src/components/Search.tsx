@@ -12,7 +12,7 @@ import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { NoBibles } from './NoBibles';
 import { Modal } from './Modal';
 import { SearchIcon } from './Icons';
-import { PrayerSearch } from './prayer/PrayerSearch';
+import { PrayerResults } from './prayer/PrayerSearch';
 import { PassageList, QuoteButtons } from './search/SearchBible';
 import { Banner, EmptyState, Loading, ScreenHeader } from './ui';
 
@@ -30,7 +30,13 @@ export function Search() {
   const versionsQ = useVersions();
   const defV = useDefaultVersion();
   const q = sp.get('q') ?? '';
-  const scope = sp.get('s') === 'docs' ? 'docs' : sp.get('s') === 'oraciones' ? 'prayers' : 'bible';
+  // Buscador global: sin ámbito («Todo») busca a la vez en la Biblia, las oraciones y la biblioteca y reparte
+  // los resultados por secciones. Las pestañas solo filtran el resultado. Enlaces antiguos con filtros bíblicos → Biblia.
+  const sParam = sp.get('s');
+  const legacyBible = !sParam && ['t', 'g', 'b', 'o', 'sv', 'v', 'm'].some((k) => sp.has(k));
+  const scope: 'all' | 'bible' | 'prayers' | 'docs' =
+    sParam === 'docs' ? 'docs' : sParam === 'oraciones' ? 'prayers' : sParam === 'biblia' || legacyBible ? 'bible' : 'all';
+  const all = scope === 'all';
   const mode: SearchMode = MODES.some((x) => x.id === sp.get('m')) ? (sp.get('m') as SearchMode) : 'words';
   const group = sp.get('g') ?? '';
   const byRelevance = sp.get('o') === 'rel';
@@ -52,21 +58,21 @@ export function Search() {
     router.push(`/buscar/?${n.toString()}`);
   };
 
-  const refs = q && scope === 'bible' ? referencesIn(q) : null;
+  const refs = q && (scope === 'bible' || all) ? referencesIn(q) : null;
   const passagesQ = useQuery({
     queryKey: ['search-passages', q, versions.join(',')],
     queryFn: () => lookupPassages(refs!, versions),
     enabled: !!refs && versions.length > 0,
   });
   const bibleQ = useQuery({
-    queryKey: ['search-bible', q, mode, versions.join(','), testament, group, book, page, byRelevance, variants],
-    queryFn: () => searchBible({ q, mode, versions, testament, group, book, page, pageSize: PAGE_SIZE, variants, order: byRelevance ? 'relevance' : 'canon' }),
-    enabled: scope === 'bible' && !!q.trim() && !refs && versions.length > 0,
+    queryKey: ['search-bible', q, mode, versions.join(','), testament, group, book, page, byRelevance, variants, all],
+    queryFn: () => searchBible({ q, mode, versions, testament, group, book, page: all ? 1 : page, pageSize: all ? 4 : PAGE_SIZE, variants, order: all || byRelevance ? 'relevance' : 'canon' }),
+    enabled: (scope === 'bible' || all) && !!q.trim() && !refs && versions.length > 0,
   });
   const docsQ = useQuery({
-    queryKey: ['search-docs', q, mode, docId, page],
-    queryFn: () => searchDocuments({ q, mode, page, ...(docId ? { docId } : {}) }),
-    enabled: scope === 'docs' && !!q.trim(),
+    queryKey: ['search-docs', q, mode, docId, page, all],
+    queryFn: () => searchDocuments({ q, mode, page: all ? 1 : page, ...(all ? { pageSize: 3 } : {}), ...(docId && !all ? { docId } : {}) }),
+    enabled: (scope === 'docs' || all) && !!q.trim(),
   });
 
   const submit = (e: FormEvent) => {
@@ -134,12 +140,13 @@ export function Search() {
 
   if (versionsQ.isSuccess && versionsQ.data.length === 0 && scope === 'bible') return <NoBibles />;
 
-  const SCOPES = [['bible', 'Biblia'], ['prayers', 'Oraciones'], ['docs', 'Biblioteca']] as const;
-  const scopeParam = (id: string) => (id === 'docs' ? 'docs' : id === 'prayers' ? 'oraciones' : null);
+  const SCOPES = [['all', 'Todo'], ['bible', 'Biblia'], ['prayers', 'Oraciones'], ['docs', 'Biblioteca']] as const;
+  const scopeParam = (id: string) => (id === 'docs' ? 'docs' : id === 'prayers' ? 'oraciones' : id === 'bible' ? 'biblia' : null);
+  const clearBible = { t: null, g: null, b: null, o: null, sv: null, v: null, d: null };
   const scopeToggle = (
-    <div role="group" aria-label="Ámbito" className="flex w-full rounded-md bg-sunken p-1 md:w-fit">
+    <div role="group" aria-label="Mostrar resultados de" className="flex w-full rounded-md bg-sunken p-1 md:w-fit">
       {SCOPES.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={scope === id} onClick={() => push({ s: scopeParam(id) })} className={`min-h-[38px] flex-1 rounded-lg px-4 text-[13px] font-medium transition-colors md:flex-none ${scope === id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
+        <button key={id} type="button" aria-pressed={scope === id} onClick={() => { if (scope === 'prayers' && text.trim() !== q) push({ s: scopeParam(id), q: text.trim() || null }); else push(id === 'all' ? { s: null, ...clearBible } : { s: scopeParam(id) }); }} className={`min-h-[38px] flex-1 rounded-lg px-4 text-[13px] font-medium transition-colors md:flex-none ${scope === id ? 'bg-accent/20 text-fg ring-1 ring-accent/60' : 'text-muted'}`}>
           {label}
         </button>
       ))}
@@ -148,37 +155,106 @@ export function Search() {
 
   const bd = bibleQ.data;
   const dd = docsQ.data;
-  const total = scope === 'bible' ? bd?.total : dd?.total;
+  const total = all ? 0 : scope === 'bible' ? bd?.total : dd?.total;
   const pages = total ? Math.max(1, Math.ceil(total / PAGE_SIZE)) : 1;
   const err = (scope === 'bible' ? bibleQ.error ?? passagesQ.error : docsQ.error) as Error | null;
-  const loading = scope === 'bible' ? bibleQ.isFetching || passagesQ.isFetching : docsQ.isFetching;
+  const loading = all ? false : scope === 'bible' ? bibleQ.isFetching || passagesQ.isFetching : docsQ.isFetching;
+  const bibleHits = (hits: NonNullable<typeof bd>['hits']) => (
+    <ul className="flex flex-col gap-2">
+      {hits.map((h) => (
+        <li key={`${h.version}-${h.book}-${h.chapter}-${h.verse}`} className="card-soft">
+          <Link href={readerHref({ v: h.version, b: h.book, c: h.chapter, vs: h.verse })} className="tap block">
+            <span className="text-[13px] font-semibold text-accent">
+              {formatReference({ book: h.book, chapter: h.chapter, verseStart: h.verse })} <span className="font-normal text-muted">· {h.version}</span>
+            </span>
+            <span className="reading mt-1 block !text-base" dangerouslySetInnerHTML={{ __html: h.snippet }} />
+          </Link>
+          <div className="mt-1 flex justify-end">
+            <QuoteButtons verses={[{ book: h.book, chapter: h.chapter, verse: h.verse, text: h.text }]} meta={metaOf(h.version)} reference={formatReference({ book: h.book, chapter: h.chapter, verseStart: h.verse })} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+  const docHits = (hits: NonNullable<typeof dd>['hits']) => (
+    <ul className="flex flex-col gap-2">
+      {hits.map((h) => (
+        <li key={`${h.docId}-${h.path}`}>
+          <Link href={documentHref(h.docId, h.path)} className="tap card-soft block hover:bg-sunken/60">
+            <span className="text-[13px] font-semibold text-accent">
+              {h.docTitle}
+              {h.sectionTitle ? ` · ${h.sectionTitle}` : ` · ${h.path}`}
+            </span>
+            <span className="reading mt-1 block !text-base" dangerouslySetInnerHTML={{ __html: h.snippet }} />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+  const groupHead = (title: string, n: number | undefined, to: 'bible' | 'prayers' | 'docs', label: string) => (
+    <div className="mb-2 flex items-baseline justify-between gap-3">
+      <h2 className="h-section">{title}{n ? <span className="ml-2 text-sm font-normal text-muted">{n}</span> : null}</h2>
+      <button type="button" className="tap min-h-[44px] text-[14px] font-medium text-accent" onClick={() => push({ s: scopeParam(to) })}>{label}</button>
+    </div>
+  );
+  const docsEmpty = dd?.total === 0;
 
   return (
     <div className="mx-auto max-w-3xl">
-      <ScreenHeader title="Buscar" subtitle="En el texto bíblico, en las oraciones o en tu biblioteca." />
-      <div className="mb-4">{scopeToggle}</div>
-      {scope === 'prayers' ? (
-        <PrayerSearch value={text} onChange={setText} />
-      ) : (
+      <ScreenHeader title="Buscar" subtitle="Versículos, oraciones, novenas y obras de tu biblioteca, a la vez." />
+      {(
         <form onSubmit={submit} role="search" className="mb-4 flex gap-2">
           <label className="relative block min-w-0 flex-1">
             <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"><SearchIcon /></span>
-            <input className="min-h-[48px] w-full rounded-lg bg-surface py-2 pl-12 pr-4 text-[15px] shadow-soft ring-1 ring-line placeholder:text-muted" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={scope === 'bible' ? 'Palabras, «frase» o referencia (Jn 3,16; Sal 23)' : 'Buscar en la biblioteca'} aria-label="Consulta" />
+            <input className="min-h-[48px] w-full rounded-lg bg-surface py-2 pl-12 pr-4 text-[15px] shadow-soft ring-1 ring-line placeholder:text-muted" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={scope === 'docs' ? 'Buscar en la biblioteca' : scope === 'prayers' ? 'Oraciones, novenas, santos…' : 'Palabras, «frase» o cita (Jn 3,16)'} aria-label="Consulta" enterKeyHint="search" autoComplete="off" />
           </label>
           <button className="btn btn-primary !rounded-lg" type="submit">
             Buscar
           </button>
         </form>
       )}
+      {(q || scope !== 'all') && <div className="mb-4">{scopeToggle}</div>}
 
-      {scope !== 'prayers' && (
+      {all && q.trim() && (
+        <div className="stagger space-y-8" aria-live="polite">
+          {versionsQ.data && versionsQ.data.length > 0 && (
+            <section>
+              {groupHead('Biblia', refs ? undefined : bd?.total, 'bible', refs ? 'Abrir en Biblia' : 'Ver todos')}
+              {refs ? (
+                passagesQ.data ? (passagesQ.data.length ? <PassageList passages={passagesQ.data} metaOf={metaOf} /> : <p className="text-sm text-muted">Ese pasaje no está en tus versiones.</p>) : <Loading rows={2} />
+              ) : bd ? (
+                bd.total ? bibleHits(bd.hits) : <p className="text-sm text-muted">Ningún versículo con «{q}».</p>
+              ) : (
+                <Loading rows={2} />
+              )}
+            </section>
+          )}
+          {/* Con una cita bíblica, las oraciones solo darían coincidencias sueltas («Jn» → Judas). */}
+          {!refs && (
+            <section>
+              {groupHead('Oraciones y novenas', undefined, 'prayers', 'Ver todas')}
+              <PrayerResults q={q} limit={4} count={false} />
+            </section>
+          )}
+          {!docsEmpty && (
+            <section>
+              {groupHead('Biblioteca', dd?.total, 'docs', 'Ver todo')}
+              {dd ? docHits(dd.hits) : <Loading rows={2} />}
+            </section>
+          )}
+        </div>
+      )}
+      {all && !q.trim() && <EmptyState icon="search" title="Busca en todo Lux">Escribe una cita como «Jn 3,16», unas palabras del Evangelio, el nombre de una oración o de un santo.</EmptyState>}
+      {scope === 'prayers' && <PrayerResults q={text} />}
+
+      {(scope === 'bible' || scope === 'docs') && (
         <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
           <button type="button" className="btn !rounded-lg" aria-haspopup="dialog" onClick={() => setFiltersOpen(true)}>
             Filtros{activeFilters ? ` (${activeFilters})` : ''}
           </button>
         </div>
       )}
-      <div className={`mb-4 hidden gap-3 sm:grid-cols-2 ${scope === 'prayers' ? '' : 'md:grid'}`}>{filterControls('flex w-fit')}</div>
+      <div className={`mb-4 hidden gap-3 sm:grid-cols-2 ${scope === 'bible' || scope === 'docs' ? 'md:grid' : ''}`}>{filterControls('flex w-fit')}</div>
       <Modal open={filtersOpen} onClose={() => setFiltersOpen(false)} title="Filtros de búsqueda">
         <div className="flex flex-col gap-3">
           {filterControls('grid w-full grid-cols-2')}
@@ -188,8 +264,8 @@ export function Search() {
         </div>
       </Modal>
 
-      {scope !== 'prayers' && loading && <Loading>Buscando…</Loading>}
-      {scope !== 'prayers' && err && <Banner tone="error">No se pudo buscar. {err.message}</Banner>}
+      {loading && <Loading>Buscando…</Loading>}
+      {!all && scope !== 'prayers' && err && <Banner tone="error">No se pudo buscar. {err.message}</Banner>}
       {scope === 'docs' && dd && dd.total === 0 && <EmptyState icon="book" title="Sin resultados">¿Hay obras instaladas en Contenido?</EmptyState>}
       {scope === 'bible' && refs && passagesQ.data && (passagesQ.data.length ? <PassageList passages={passagesQ.data} metaOf={metaOf} /> : <EmptyState icon="book" title="Pasaje no disponible">Ninguna de las versiones elegidas tiene ese pasaje.</EmptyState>)}
       {scope === 'bible' && bd && bd.total === 0 && <EmptyState icon="book" title="Sin resultados">Prueba con otra palabra, con «Cualquiera» o con la búsqueda aproximada.</EmptyState>}
@@ -215,21 +291,7 @@ export function Search() {
               <h2 className="mb-2 font-display text-[1.15rem]">
                 {bookName(b)} <span className="text-sm font-normal text-muted">({bd.byBook.find((x) => x.book === b)?.count})</span>
               </h2>
-              <ul className="flex flex-col gap-2">
-                {bd.hits.filter((h) => h.book === b).map((h) => (
-                  <li key={`${h.version}-${h.chapter}-${h.verse}`} className="card-soft">
-                    <Link href={readerHref({ v: h.version, b: h.book, c: h.chapter, vs: h.verse })} className="tap block">
-                      <span className="text-[13px] font-semibold text-accent">
-                        {formatReference({ book: h.book, chapter: h.chapter, verseStart: h.verse })} <span className="font-normal text-muted">· {h.version}</span>
-                      </span>
-                      <span className="reading mt-1 block !text-base" dangerouslySetInnerHTML={{ __html: h.snippet }} />
-                    </Link>
-                    <div className="mt-1 flex justify-end">
-                      <QuoteButtons verses={[{ book: h.book, chapter: h.chapter, verse: h.verse, text: h.text }]} meta={metaOf(h.version)} reference={formatReference({ book: h.book, chapter: h.chapter, verseStart: h.verse })} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              {bibleHits(bd.hits.filter((h) => h.book === b))}
             </div>
           ))}
         </section>
@@ -249,23 +311,11 @@ export function Search() {
               ))}
             </ul>
           )}
-          <ul className="flex flex-col gap-2">
-            {dd.hits.map((h) => (
-              <li key={`${h.docId}-${h.path}`}>
-                <Link href={documentHref(h.docId, h.path)} className="tap card-soft block hover:bg-sunken/60">
-                  <span className="text-[13px] font-semibold text-accent">
-                    {h.docTitle}
-                    {h.sectionTitle ? ` · ${h.sectionTitle}` : ` · ${h.path}`}
-                  </span>
-                  <span className="reading mt-1 block !text-base" dangerouslySetInnerHTML={{ __html: h.snippet }} />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {docHits(dd.hits)}
         </section>
       )}
 
-      {scope !== 'prayers' && pages > 1 && (
+      {!all && scope !== 'prayers' && pages > 1 && (
         <nav aria-label="Paginación" className="mt-4 flex items-center justify-between">
           <button className="btn" disabled={page <= 1} onClick={() => push({ p: String(page - 1) })}>
             ← Anterior

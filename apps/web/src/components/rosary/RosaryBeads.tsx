@@ -39,8 +39,8 @@ function Bead({ b, state, glow, spark }: { b: BeadPos; state: BeadState; glow: s
   }
   return (
     <g filter={state === 'current' ? `url(#${glow})` : undefined}>
-      {state === 'current' && <circle cx={b.x} cy={b.y} r={b.r * 2} fill="rgb(var(--gold) / 0.2)" className="motion-safe:animate-pulse" />}
-      <circle cx={b.x} cy={b.y} r={state === 'current' ? b.r * 1.18 : b.r} fill={color} style={style} />
+      {state === 'current' && <circle cx={b.x} cy={b.y} r={b.r * 2} fill="rgb(var(--gold) / 0.22)" className="bead-halo" />}
+      <circle cx={b.x} cy={b.y} r={state === 'current' ? b.r * 1.18 : b.r} fill={color} style={style} className={state === 'current' ? 'bead-arrive' : undefined} />
       <circle cx={b.x} cy={b.y} r={state === 'current' ? b.r * 1.18 : b.r} fill={`url(#${spark})`} />
     </g>
   );

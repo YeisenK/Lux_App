@@ -293,3 +293,40 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 
 /* Inicio en modo edición: una tarjeta sin contenido hoy (p. ej. sin fiesta) muestra su nombre en lugar de un marco vacío. */
 .home-slot-body:empty::after { content: attr(data-empty-label) " · hoy sin contenido"; display: block; padding: 0.25rem 0.5rem 1rem; font-size: 13px; opacity: 0.6; }
+
+/* ── Movimiento en las oraciones (0.8). Solo transform/opacity; nada con «reducir movimiento». ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Paso del Rosario: entra desde la dirección en que se avanza. */
+  .prayer-step-fwd { animation: prayer-in-fwd 340ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+  .prayer-step-back { animation: prayer-in-back 340ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+  @keyframes prayer-in-fwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes prayer-in-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+  /* Texto de oración: los párrafos aparecen en cascada, como si se fueran rezando. */
+  .prayer-reveal .prayer-text > * { animation: prayer-line 520ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+  .prayer-reveal .prayer-text > :nth-child(2) { animation-delay: 70ms; }
+  .prayer-reveal .prayer-text > :nth-child(3) { animation-delay: 140ms; }
+  .prayer-reveal .prayer-text > :nth-child(4) { animation-delay: 210ms; }
+  .prayer-reveal .prayer-text > :nth-child(5) { animation-delay: 280ms; }
+  .prayer-reveal .prayer-text > :nth-child(n + 6) { animation-delay: 340ms; }
+  @keyframes prayer-line { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Cuentas: la actual crece al llegar y su halo «respira». */
+  .bead-arrive { transform-box: fill-box; transform-origin: center; animation: bead-arrive 420ms cubic-bezier(.34,1.56,.64,1) both; }
+  .bead-halo { transform-box: fill-box; transform-origin: center; animation: bead-breathe 2.6s ease-in-out infinite; }
+  @keyframes bead-arrive { from { transform: scale(.6); } to { transform: scale(1); } }
+  @keyframes bead-breathe { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.12); } }
+
+  /* Rosario completado: anillo que se dibuja, check que salta y un resplandor que se expande. */
+  .complete-ring circle { stroke-dasharray: 190; stroke-dashoffset: 190; animation: ring-draw 900ms cubic-bezier(.65,0,.35,1) 120ms forwards; }
+  .complete-check { animation: pop-check 520ms cubic-bezier(.34,1.56,.64,1) 820ms both; }
+  .complete-glow { animation: glow-out 1600ms ease-out 700ms both; }
+  @keyframes ring-draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop-check { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+  @keyframes glow-out { from { opacity: .55; transform: scale(.6); } to { opacity: 0; transform: scale(2.4); } }
+
+  /* Favorita: latido del corazón. Día de novena completado: salto. */
+  .heart-pop { animation: heart-pop 460ms cubic-bezier(.34,1.56,.64,1); }
+  @keyframes heart-pop { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  .done-pop { animation: pop-check 420ms cubic-bezier(.34,1.56,.64,1) both; }
+}

@@ -109,6 +109,13 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
   goRef.current = go;
   const idxRef = useRef(idx);
   idxRef.current = idx;
+  // Dirección del último cambio de paso, para que el nuevo entre desde el lado correcto.
+  const prevIdx = useRef(idx);
+  const dir = useRef<'fwd' | 'back'>('fwd');
+  if (prevIdx.current !== idx) {
+    dir.current = idx < prevIdx.current ? 'back' : 'fwd';
+    prevIdx.current = idx;
+  }
   const next = useCallback(() => goRef.current(idxRef.current + 1), []);
   const prev = useCallback(() => goRef.current(idxRef.current - 1), []);
 
@@ -202,7 +209,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
   const isLast = idx === last;
 
   const body = (
-    <div key={step.id} className="animate-rise-in">
+    <div key={step.id} className={`prayer-reveal ${dir.current === 'back' ? 'prayer-step-back' : 'prayer-step-fwd'}`}>
       {heading && step.kind !== 'announce' && <p className="eyebrow mb-2">{heading}</p>}
       {step.kind === 'announce' && mystery && (
         <>
@@ -411,7 +418,11 @@ function Closing({ session, completedAt, tz }: { session: RosarySessionRow; comp
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-bg px-6 text-center" style={SAFE} role="region" aria-label="Rosario completado">
       <div className="my-auto flex max-w-md flex-col items-center py-10 animate-rise-in">
-        <span className="mb-6 grid h-16 w-16 place-items-center rounded-full ring-2 ring-[rgb(var(--gold))] text-[rgb(var(--gold))]"><CheckIcon size={30} /></span>
+        <span className="relative mb-6 grid h-16 w-16 place-items-center text-[rgb(var(--gold))]">
+          <span className="complete-glow absolute inset-0 rounded-full bg-[rgb(var(--gold)/0.35)]" aria-hidden />
+          <svg viewBox="0 0 64 64" className="complete-ring absolute inset-0 h-full w-full -rotate-90" aria-hidden><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+          <span className="complete-check"><CheckIcon size={30} /></span>
+        </span>
         <h1 className="font-display text-[2.2rem] leading-tight">Rosario completado</h1>
         <p className="mt-3 text-[15px] opacity-80">{MYSTERY_SET_LABEL[session.set]}</p>
         <p className="mt-1 text-[14px] opacity-65">{formatLongDate(day)}</p>

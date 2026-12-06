@@ -95,7 +95,7 @@ export function PrayerReader() {
         actions={
           <>
             <IconButton label={fav ? 'Quitar de favoritas' : 'Añadir a favoritas'} active={fav} onClick={() => void toggleFavorite(key, p.title)}>
-              <span className={fav ? '[&_svg]:fill-current' : ''}><HeartIcon /></span>
+              <span key={fav ? 'on' : 'off'} className={fav ? 'heart-pop inline-block [&_svg]:fill-current' : 'inline-block'}><HeartIcon /></span>
             </IconButton>
             <IconButton label="Compartir" onClick={() => void share()}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>
@@ -131,7 +131,7 @@ export function PrayerReader() {
         </div>
       ) : null}
 
-      <div className="mb-8 max-w-reading">
+      <div className="prayer-reveal mb-8 max-w-reading">
         <PrayerText text={text} group={group} />
       </div>
 

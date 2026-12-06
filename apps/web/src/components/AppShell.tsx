@@ -55,8 +55,8 @@ const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
 const GROUPS: Record<Dest, string[]> = {
   inicio: ['/hoy', '/calendario', '/santo', '/santos'],
   orar: ['/orar', '/misa', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
-  biblia: ['/leer', '/comparar', '/buscar'],
-  descubrir: ['/descubrir', '/formacion', '/catecismo', '/documentos', '/documento-iglesia', '/diccionario', '/latin', '/itinerario', '/galeria', '/historia', '/padres', '/santuarios'],
+  biblia: ['/leer', '/comparar'],
+  descubrir: ['/descubrir', '/buscar', '/formacion', '/catecismo', '/documentos', '/documento-iglesia', '/diccionario', '/latin', '/itinerario', '/galeria', '/historia', '/padres', '/santuarios'],
   mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],
 };
 

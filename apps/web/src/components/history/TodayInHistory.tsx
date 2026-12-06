@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionRowsSkeleton } from '../home/HomeSkeletons';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { historyYearLabel, type HistoryPack } from '@bc/shared';
@@ -30,6 +31,7 @@ export function TodayInHistory({ limit = 3, iso, initialPack }: { limit?: number
 
   const all = useMemo(() => (pack ? entriesForIso(pack.entries, date) : []), [pack, date]);
   const md = monthDayOf(date);
+  if (pack === undefined) return <SectionRowsSkeleton rows={limit} />;
   if (!md || all.length === 0) return null;
   const shown = all.slice(0, limit);
 

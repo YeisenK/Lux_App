@@ -16,7 +16,7 @@ export function SaintDevotions() {
   const nameOf = (id: string) => SAINT_PATRONAGE[id]?.name ?? saints?.byId.get(id)?.name ?? saintLabel(id);
   const groups = useMemo(() => (cat ? devotionsBySaint(cat, nameOf) : []), [cat, saints]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (isLoading || !cat) return <div className="h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
+  if (isLoading || !cat) return <div className="skeleton h-40 rounded-lg" aria-hidden />;
   const sel = s ? groups.find((g) => g.id === s) : null;
 
   if (s) {

@@ -1,5 +1,6 @@
 'use client';
 /** Agenda de oración del momento del día: elementos de la rutina activa como carrusel de arte, con casilla de hecho. Se usa en Inicio y en Orar. */
+import { AgendaSkeleton } from '../home/HomeSkeletons';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
@@ -26,7 +27,7 @@ export function TodayAgenda() {
 
   const routine = useMemo(() => (routines && done && moment ? pickRoutine(routines, moment, done) : null), [routines, done, moment]);
 
-  if (!routines || !done || !moment) return <div className="mb-8 h-40 animate-pulse rounded-lg bg-sunken" aria-hidden />;
+  if (!routines || !done || !moment) return <AgendaSkeleton />;
 
   if (!routines.length || !routine) {
     const hasRoutines = routines.length > 0;

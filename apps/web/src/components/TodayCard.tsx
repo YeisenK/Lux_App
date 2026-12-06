@@ -1,4 +1,5 @@
 'use client';
+import { TodaySkeleton } from './home/HomeSkeletons';
 import { Skeleton } from './ui';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
@@ -38,7 +39,7 @@ export function TodayCard() {
       return { found, verse };
     },
   });
-  if (!day) return null;
+  if (!day) return <TodaySkeleton />;
   const g = q.data?.gospel ?? null;
   const r = q.data?.found ? { found: q.data.found, verse: q.data.verse ?? null } : null;
   const title = g ? (g.passage ? g.passage.label : g.ref) : r ? (r.verse ? formatReference(r.verse.ref, { long: true }) : r.found.entry.ref) : null;

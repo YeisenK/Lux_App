@@ -23,9 +23,8 @@ async function longPress(page: Page, selector: string) {
 test('Inicio: mantener pulsado entra en edición; añadir, cambiar tamaño, quitar y conservar al recargar', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.getByTestId('home-grid')).toBeVisible();
-  const before = await cardIds(page);
-  expect(before).toContain('hoy');
-  expect(before).not.toContain('versiculo');
+  await expect.poll(() => cardIds(page)).toContain('hoy');
+  expect(await cardIds(page)).not.toContain('versiculo');
 
   // Escritorio: botón Editar; móvil: sin botón, pulsación larga.
   const editBtn = page.getByTestId('edit-home');
@@ -55,9 +54,9 @@ test('Inicio: mantener pulsado entra en edición; añadir, cambiar tamaño, quit
 
   await page.waitForTimeout(600); // los ajustes se guardan en IndexedDB de forma asíncrona
   await page.reload();
-  const after = await cardIds(page);
-  expect(after).toContain('versiculo');
-  expect(after).not.toContain('historia');
+  // Tras recargar, los ajustes llegan de IndexedDB de forma asíncrona: esperar a que se apliquen.
+  await expect.poll(() => cardIds(page), { timeout: 10_000 }).toContain('versiculo');
+  expect(await cardIds(page)).not.toContain('historia');
   const santo = page.locator('[data-home-card=santo]');
   await expect(santo).toHaveClass(/col-span-1/);
 });
@@ -141,14 +140,18 @@ test('Descubrir: pestaña activa, contenido del día, categorías y buscador', a
   await expect(page.getByRole('heading', { name: 'Cuadro del día' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Palabra de los Padres' })).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: 'Todo', exact: true }).click();
-  // Buscador: lleva a /buscar/ con la consulta y el ámbito.
+  // Buscador global: no pregunta dónde buscar; el resultado sale repartido por secciones.
+  await expect(page.getByRole('group', { name: 'Dónde buscar' })).toHaveCount(0);
   const box = page.getByRole('searchbox', { name: 'Buscar' });
-  await box.focus(); // el ámbito de búsqueda aparece al enfocar el campo
-  await page.getByRole('group', { name: 'Dónde buscar' }).getByRole('button', { name: 'Oraciones' }).click();
   await box.fill('angelus');
   await box.press('Enter');
-  await expect(page).toHaveURL(/\/buscar\/\?.*q=angelus/);
+  await expect(page).toHaveURL(/\/buscar\/\?q=angelus$/);
+  await expect(page.getByRole('heading', { name: /Oraciones y novenas/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Ángelus/ }).first()).toBeVisible({ timeout: 15_000 });
+  // Las pestañas dividen el resultado.
+  await page.getByRole('group', { name: 'Mostrar resultados de' }).getByRole('button', { name: 'Oraciones' }).click();
   await expect(page).toHaveURL(/s=oraciones/);
+  await expect(page.getByText(/\d+ resultados?/)).toBeVisible();
 });
 
 test('Guardados: chips, estados vacíos y alias de Marcadores; Biblioteca dentro de Mi espacio', async ({ page }) => {

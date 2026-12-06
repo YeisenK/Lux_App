@@ -39,33 +39,16 @@ const CATS: { id: Cat; label: string }[] = [
   { id: 'biblioteca', label: 'Biblioteca' },
 ];
 
-const SEARCH_SCOPES = [
-  { label: 'Biblia', q: '' },
-  { label: 'Oraciones', q: 's=oraciones' },
-  { label: 'Obras', q: 's=docs' },
-];
-
-/** Buscador: reutiliza `/buscar/` (el campo lleva allí la consulta, con los mismos filtros y ámbitos). */
+/** Buscador global: lleva a `/buscar/`, que busca a la vez en la Biblia, las oraciones y la biblioteca y reparte el resultado. */
 function SearchBox() {
   const router = useRouter();
   const [q, setQ] = useState('');
-  const [scope, setScope] = useState(0);
-  const [open, setOpen] = useState(false);
   const go = (e: FormEvent) => {
     e.preventDefault();
-    const params = new URLSearchParams(SEARCH_SCOPES[scope]!.q);
-    if (q.trim()) params.set('q', q.trim());
-    router.push(`/buscar/${params.toString() ? `?${params}` : ''}`);
+    router.push(q.trim() ? `/buscar/?q=${encodeURIComponent(q.trim())}` : '/buscar/');
   };
   return (
-    <form
-      onSubmit={go}
-      role="search"
-      aria-label="Buscar en Lux"
-      className="mb-4"
-      onFocus={() => setOpen(true)}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false); }}
-    >
+    <form onSubmit={go} role="search" aria-label="Buscar en Lux" className="mb-4">
       <label className="flex min-h-[52px] items-center gap-3 rounded-2xl border border-line bg-surface px-4 shadow-card focus-within:border-accent">
         <span className="text-muted" aria-hidden><SearchIcon /></span>
         <input
@@ -73,19 +56,12 @@ function SearchBox() {
           enterKeyHint="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Versículo, oración u obra…"
+          placeholder="Buscar en la Biblia, oraciones, obras…"
           aria-label="Buscar"
+          autoComplete="off"
           className="min-w-0 flex-1 bg-transparent text-[16px] outline-none focus-visible:outline-none placeholder:text-muted"
         />
       </label>
-      {(open || q.trim() !== '' || scope !== 0) && (
-        <div className="animate-enter mt-2 flex items-center gap-2" role="group" aria-label="Dónde buscar">
-          <span className="text-[13px] text-muted">Buscar en</span>
-          {SEARCH_SCOPES.map((s, i) => (
-            <Chip key={s.label} variant="pill" active={scope === i} onClick={() => setScope(i)}>{s.label}</Chip>
-          ))}
-        </div>
-      )}
     </form>
   );
 }

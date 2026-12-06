@@ -118,7 +118,7 @@ function NormalHome() {
   const litDay = useLiturgicalDay(today);
   const { settings, update } = useSettings();
   const [local, setLocal] = useState<LastRead | null>(null);
-  const [moment, setMoment] = useState<ReturnType<typeof momentOf>>('morning');
+  const [moment, setMoment] = useState<ReturnType<typeof momentOf> | null>(null);
   const [hourNow, setHourNow] = useState(8);
   const [editing, setEditing] = useState(false);
   useEffect(() => {
@@ -250,7 +250,8 @@ function NormalHome() {
       <header className="mb-5 flex items-start justify-between gap-3 px-1">
         <div>
           <p className="eyebrow mb-1" aria-live="polite">{shortDate(today, litDay?.seasonName) || ' '}</p>
-          <h1 className="h-page">{MOMENT_GREETING[moment]}</h1>
+          {/* El saludo depende de la hora local: hasta saberla, un esqueleto del mismo alto (sin «Buenos días» → «Buen mediodía»). */}
+          {moment ? <h1 className="h-page">{MOMENT_GREETING[moment]}</h1> : <h1 className="h-page"><span className="skeleton inline-block h-[0.8em] w-56 rounded-md align-middle" aria-hidden /><span className="sr-only">Inicio</span></h1>}
         </div>
         {/* Solo con ratón (hover + puntero fino): en el móvil se edita con pulsación larga. */}
         {!editing && (
