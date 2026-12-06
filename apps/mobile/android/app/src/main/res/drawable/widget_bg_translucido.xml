@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fondo del widget «Versículo del día», estilo translucido. -->
+<!-- Fondo de los widgets, estilo translucido: degradado sutil y esquinas del sistema (@dimen/lux_widget_radius). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#80000000" />
-    <stroke android:width="1dp" android:color="#00000000" />
-    <corners android:radius="20dp" />
+    <gradient android:angle="315" android:startColor="#99000000" android:endColor="#66000000" />
+    <stroke android:width="1dp" android:color="#1FFFFFFF" />
+    <corners android:radius="@dimen/lux_widget_radius" />
 </shape>

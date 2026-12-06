@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Esquinas del fondo del widget (en Android 12+ se usan las del sistema, ver values-v31). -->
+    <dimen name="lux_widget_radius">20dp</dimen>
+    <dimen name="lux_widget_inner_radius">12dp</dimen>
+</resources>

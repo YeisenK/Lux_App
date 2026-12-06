@@ -9,11 +9,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
+import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
-import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
@@ -28,8 +27,6 @@ abstract class DailyWidgetProvider extends AppWidgetProvider {
 
     static final String ACTION_DAILY = "io.github.yeisenk.lux.WIDGET_DAILY";
     static final int PRAYER_DAY_START_HOUR = 4;
-    /** Altura máxima (px) del cuadro que se pinta en el widget: pequeño para no pasar del límite de RemoteViews. */
-    private static final int IMAGE_MAX_PX = 220;
 
     /** Lo que pinta un widget. */
     static final class Model {
@@ -44,6 +41,10 @@ abstract class DailyWidgetProvider extends AppWidgetProvider {
         String image = "";
         /** El cuerpo es lo principal (Evangelio): se pinta con el color de texto y el título atenuado. */
         boolean bodyMain = false;
+        /** La web aún no dejó los datos de hoy: se pinta el «esqueleto» (barras grises) en vez de texto. */
+        boolean loading = false;
+        /** Ruta que abre al tocar la cabecera (etiqueta). */
+        String headerHref = "/hoy/";
     }
 
     abstract int layoutId();
@@ -130,78 +131,91 @@ abstract class DailyWidgetProvider extends AppWidgetProvider {
 
     // ── Pintado ─────────────────────────────────────────────────────────────
 
+    /** Tamaño de letra (sp) del título y del cuerpo en este widget; {normal, compacto}. */
+    float[] titleSp() { return new float[] { 18, 16 }; }
+    float[] bodySp() { return new float[] { 13, 12 }; }
+    /** El layout trae el cuadro a la derecha (Santo). */
+    boolean hasImage() { return false; }
+    /** Hay botón en píldora (Rosario). */
+    boolean hasAction() { return false; }
+    /** Barras del esqueleto que trae el layout. */
+    int skeletonBars() { return 4; }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int id, Bundle newOptions) {
+        render(context, manager, new int[] { id });
+    }
+
     private void render(Context context, AppWidgetManager manager, int[] ids) {
         Model m = model(context);
-        Intent open = new Intent(context, MainActivity.class);
-        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        if (!m.href.isEmpty()) {
-            // La web (lib/native/init.ts) lee este enlace y abre esa ruta.
-            open.setAction(Intent.ACTION_VIEW);
-            open.setData(Uri.parse("io.github.yeisenk.lux://abrir?href=" + Uri.encode(m.href)));
-        }
-        PendingIntent pi = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Bitmap bmp = m.image.isEmpty() ? null : loadAsset(context, m.image);
         for (int id : ids) {
-            RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId());
-            WidgetStyle st = WidgetStyle.forWidget(context, id);
-            rv.setInt(R.id.widget_root, "setBackgroundResource", st.background);
-            rv.setInt(R.id.widget_star, "setColorFilter", st.accent);
-            rv.setTextColor(R.id.widget_label, st.accent);
-            rv.setTextColor(R.id.widget_title, m.bodyMain ? st.muted : st.text);
-            rv.setTextColor(R.id.widget_body, m.bodyMain ? st.text : st.muted);
-            rv.setTextViewText(R.id.widget_label, m.label);
-            rv.setTextViewText(R.id.widget_title, m.title);
-            rv.setTextViewText(R.id.widget_body, m.body);
-            if (bmp != null) {
-                rv.setImageViewBitmap(R.id.widget_image, bmp);
-                rv.setViewVisibility(R.id.widget_image, View.VISIBLE);
-                rv.setContentDescription(R.id.widget_image, m.title);
-            } else {
-                rv.setViewVisibility(R.id.widget_image, View.GONE);
-            }
-            if (!m.action.isEmpty()) {
-                rv.setTextViewText(R.id.widget_action, m.action);
-                rv.setTextColor(R.id.widget_action, st.accent);
-                rv.setViewVisibility(R.id.widget_action, View.VISIBLE);
-                rv.setContentDescription(R.id.widget_action, m.action + ": " + m.title);
-                rv.setOnClickPendingIntent(R.id.widget_action, pi);
-            } else {
-                rv.setViewVisibility(R.id.widget_action, View.GONE);
-            }
-            rv.setContentDescription(R.id.widget_root, m.label + ". " + m.title + ". " + m.body.replace('\n', ' '));
-            rv.setOnClickPendingIntent(R.id.widget_root, pi);
-            manager.updateAppWidget(id, rv);
+            manager.updateAppWidget(id, build(context, WidgetUi.size(context, manager, id), WidgetStyle.forWidget(context, id), m));
         }
     }
 
-    /** Lee un .webp de los assets web del APK (sin red) y lo reduce al tamaño del widget. */
-    private static Bitmap loadAsset(Context context, String path) {
-        if (!path.matches("/art/[a-z0-9._-]+\\.webp")) return null;
-        String asset = "public" + path;
-        try {
-            BitmapFactory.Options bounds = new BitmapFactory.Options();
-            bounds.inJustDecodeBounds = true;
-            try (InputStream in = context.getAssets().open(asset)) {
-                BitmapFactory.decodeStream(in, null, bounds);
-            }
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
-            int sample = 1;
-            while (bounds.outHeight / (sample * 2) >= IMAGE_MAX_PX) sample *= 2;
-            BitmapFactory.Options opts = new BitmapFactory.Options();
-            opts.inSampleSize = sample;
-            Bitmap full;
-            try (InputStream in = context.getAssets().open(asset)) {
-                full = BitmapFactory.decodeStream(in, null, opts);
-            }
-            if (full == null) return null;
-            if (full.getHeight() <= IMAGE_MAX_PX) return full;
-            int w = Math.max(1, Math.round(full.getWidth() * (IMAGE_MAX_PX / (float) full.getHeight())));
-            Bitmap scaled = Bitmap.createScaledBitmap(full, w, IMAGE_MAX_PX, true);
-            if (scaled != full) full.recycle();
-            return scaled;
-        } catch (Exception e) {
-            return null;
+    /** Vistas del widget para un tamaño, estilo y datos dados (aparte de render para poder revisarlas sin colocar el widget). */
+    RemoteViews build(Context context, WidgetUi.Size sz, WidgetStyle st, Model m) {
+        PendingIntent open = WidgetUi.link(context, 0, m.href);
+        PendingIntent head = WidgetUi.link(context, 10, m.headerHref);
+        RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId());
+        boolean compact = sz.compact();
+        WidgetUi.paintChrome(rv, st, m.loading, compact, java.util.Arrays.copyOf(new int[] { R.id.widget_sk1, R.id.widget_sk2, R.id.widget_sk3, R.id.widget_sk4 }, skeletonBars()));
+
+        rv.setTextViewText(R.id.widget_label, m.label);
+        rv.setTextColor(R.id.widget_title, m.bodyMain ? st.muted : st.text);
+        rv.setTextColor(R.id.widget_body, m.bodyMain ? st.text : st.muted);
+        rv.setTextViewText(R.id.widget_title, m.title);
+        rv.setTextViewText(R.id.widget_body, m.body);
+
+        // Tamaños y líneas según el hueco real.
+        float tsp = titleSp()[compact ? 1 : 0];
+        float bsp = bodySp()[compact ? 1 : 0];
+        int titleLines = m.bodyMain ? 1 : (compact || !sz.tall() ? 2 : 3);
+        if (!m.bodyMain) rv.setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_SP, tsp);
+        rv.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, bsp);
+        rv.setInt(R.id.widget_title, "setMaxLines", titleLines);
+        boolean action = hasAction() && !m.action.isEmpty() && !m.loading;
+        float avail = sz.h - WidgetUi.CHROME_DP - 10 - (m.bodyMain ? 12 * 1.3f : titleLines * tsp * 1.25f);
+        if (action && avail - 40 >= bsp * 3 * 1.3f) avail -= 40;
+        else action = false;
+        rv.setInt(R.id.widget_body, "setMaxLines", WidgetUi.lines(avail, bsp, 1.3f, sz, 12));
+
+        // Imagen del santo (solo si hay sitio: no en widgets estrechos).
+        Bitmap bmp = null;
+        boolean showImage = hasImage() && !m.loading && !compact && !m.image.isEmpty();
+        if (showImage) {
+            int imgW = Math.min(150, Math.max(90, Math.round(sz.w * 0.4f)));
+            bmp = WidgetUi.saintImage(context, m.image, imgW, sz.h);
+            showImage = bmp != null;
         }
+        if (hasImage()) {
+            if (showImage) {
+                rv.setImageViewBitmap(R.id.widget_image, bmp);
+                rv.setOnClickPendingIntent(R.id.widget_image, open);
+            }
+            rv.setViewVisibility(R.id.widget_image, showImage ? View.VISIBLE : View.GONE);
+            rv.setViewPadding(R.id.widget_column, WidgetUi.px(context, 16), WidgetUi.px(context, 14),
+                WidgetUi.px(context, showImage ? 4 : 16), WidgetUi.px(context, 14));
+        }
+
+        if (hasAction()) {
+            rv.setViewVisibility(R.id.widget_action_box, action ? View.VISIBLE : View.GONE);
+            if (action) {
+                rv.setTextViewText(R.id.widget_action, m.action);
+                rv.setTextColor(R.id.widget_action, st.accent);
+                rv.setInt(R.id.widget_action_bg, "setColorFilter", st.pill());
+                rv.setContentDescription(R.id.widget_action_box, m.action + ": " + m.title);
+                rv.setOnClickPendingIntent(R.id.widget_action_box, open);
+            }
+        }
+
+        rv.setContentDescription(R.id.widget_header, m.label);
+        rv.setOnClickPendingIntent(R.id.widget_header, head);
+        rv.setContentDescription(R.id.widget_root, m.loading
+            ? m.label + ". Abre Lux para cargar el contenido de hoy."
+            : m.label + ". " + m.title + ". " + m.body.replace('\n', ' '));
+        rv.setOnClickPendingIntent(R.id.widget_root, open);
+        return rv;
     }
 
     // ── Datos ───────────────────────────────────────────────────────────────

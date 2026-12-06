@@ -32,9 +32,28 @@ final class WidgetStyle {
         new WidgetStyle("claro", "Claro", R.drawable.widget_bg_claro, 0xFF8A6420, 0xFF1C1B22, 0xFF6B6878),
         new WidgetStyle("pergamino", "Pergamino", R.drawable.widget_bg_pergamino, 0xFF8A5A1E, 0xFF3B2F1E, 0xFF7A6A52),
         new WidgetStyle("translucido", "Translúcido", R.drawable.widget_bg_translucido, 0xFFE2B866, 0xFFFFFFFF, 0xFFE4E4E4),
+        // Material You (Android 12+): colores del fondo de pantalla y claro/oscuro según el sistema (resolve()).
+        new WidgetStyle("dinamico", "Dinámico", R.drawable.widget_bg_dinamico, 0xFFE2B866, 0xFFF3EEE4, 0xFFA8A2B4),
     };
 
     static final String KEY_DEFAULT = "style";
+
+    /** Con el estilo dinámico, los colores salen de recursos que cambian con el fondo de pantalla y el modo oscuro. */
+    WidgetStyle resolve(Context c) {
+        if (!id.equals("dinamico")) return this;
+        return new WidgetStyle(id, label, background,
+            c.getColor(R.color.lux_dyn_accent), c.getColor(R.color.lux_dyn_text), c.getColor(R.color.lux_dyn_muted));
+    }
+
+    /** Color suave (misma tinta que el texto secundario) para las barras del estado «cargando». */
+    int skeleton() {
+        return (muted & 0x00FFFFFF) | 0x40000000;
+    }
+
+    /** Fondo del botón en píldora: el acento muy tenue. */
+    int pill() {
+        return (accent & 0x00FFFFFF) | 0x2E000000;
+    }
 
     static WidgetStyle byId(String id) {
         for (WidgetStyle s : ALL) if (s.id.equals(id)) return s;
@@ -49,7 +68,7 @@ final class WidgetStyle {
         SharedPreferences p = prefs(c);
         WidgetStyle s = byId(p.getString("style_" + widgetId, ""));
         if (s == null) s = byId(p.getString(KEY_DEFAULT, ""));
-        return s != null ? s : ALL[0];
+        return (s != null ? s : ALL[0]).resolve(c);
     }
 
     static void setForWidget(Context c, int widgetId, String id) {

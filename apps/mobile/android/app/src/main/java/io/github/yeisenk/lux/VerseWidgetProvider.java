@@ -8,7 +8,9 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
+import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.View;
 import android.widget.RemoteViews;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -70,31 +72,39 @@ public class VerseWidgetProvider extends AppWidgetProvider {
         scheduleMidnight(context);
     }
 
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int id, Bundle newOptions) {
+        render(context, manager, new int[] { id });
+    }
+
     private static void render(Context context, AppWidgetManager manager, int[] ids) {
         String[] verse = verseForToday(context);
-        Intent open = new Intent(context, MainActivity.class);
-        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        if (!verse[3].isEmpty()) {
-            // La web (lib/native/init.ts) lee este enlace y abre el lector en el versículo.
-            open.setAction(Intent.ACTION_VIEW);
-            open.setData(Uri.parse("io.github.yeisenk.lux://abrir?href=" + Uri.encode(verse[3])));
-        }
-        PendingIntent pi = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         for (int id : ids) {
-            RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_versiculo);
-            WidgetStyle st = WidgetStyle.forWidget(context, id);
-            rv.setInt(R.id.widget_root, "setBackgroundResource", st.background);
-            rv.setInt(R.id.widget_star, "setColorFilter", st.accent);
-            rv.setTextColor(R.id.widget_label, st.accent);
-            rv.setTextColor(R.id.widget_text, st.text);
-            rv.setTextColor(R.id.widget_ref, st.muted);
-            rv.setTextViewText(R.id.widget_text, verse[0]);
-            rv.setTextViewText(R.id.widget_ref, verse[1]);
-            rv.setTextViewText(R.id.widget_label, verse[2]);
-            rv.setContentDescription(R.id.widget_root, verse[2] + ". " + verse[0] + " " + verse[1]);
-            rv.setOnClickPendingIntent(R.id.widget_root, pi);
-            manager.updateAppWidget(id, rv);
+            manager.updateAppWidget(id, build(context, WidgetUi.size(context, manager, id), WidgetStyle.forWidget(context, id), verse));
         }
+    }
+
+    /** Vistas del widget para un tamaño, estilo y versículo dados ({texto, referencia, etiqueta, ruta}). */
+    static RemoteViews build(Context context, WidgetUi.Size sz, WidgetStyle st, String[] verse) {
+        PendingIntent open = WidgetUi.link(context, 0, verse[3]);
+        PendingIntent head = WidgetUi.link(context, 10, "/hoy/");
+        RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_versiculo);
+        WidgetUi.paintChrome(rv, st, false, sz.compact(), new int[] { R.id.widget_sk1, R.id.widget_sk2, R.id.widget_sk3, R.id.widget_sk4 });
+        rv.setTextColor(R.id.widget_text, st.text);
+        rv.setTextColor(R.id.widget_ref, st.muted);
+        rv.setTextViewText(R.id.widget_text, verse[0]);
+        rv.setTextViewText(R.id.widget_ref, verse[1]);
+        rv.setTextViewText(R.id.widget_label, verse[2]);
+        // El texto se agranda hasta donde cabe entero en el hueco del widget.
+        int[] fit = WidgetUi.verseFit(verse[0].length(), sz);
+        rv.setViewVisibility(R.id.widget_ref, sz.h < 90 ? View.GONE : View.VISIBLE);
+        rv.setTextViewTextSize(R.id.widget_text, TypedValue.COMPLEX_UNIT_SP, fit[1]);
+        rv.setInt(R.id.widget_text, "setMaxLines", fit[0]);
+        rv.setContentDescription(R.id.widget_header, verse[2]);
+        rv.setOnClickPendingIntent(R.id.widget_header, head);
+        rv.setContentDescription(R.id.widget_root, verse[2] + ". " + verse[0] + " " + verse[1]);
+        rv.setOnClickPendingIntent(R.id.widget_root, open);
+        return rv;
     }
 
     /** {texto, referencia, etiqueta, ruta del lector} del día. */

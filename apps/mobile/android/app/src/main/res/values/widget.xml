@@ -28,4 +28,13 @@
     <string name="widget_rosary_luminous">Misterios luminosos</string>
     <string name="widget_rosary_sorrowful">Misterios dolorosos</string>
     <string name="widget_rosary_glorious">Misterios gloriosos</string>
+    <string name="widget_loading_hint">Abre Lux para cargar el contenido de hoy.</string>
+    <string name="widget_preview_verse_text">Yo soy la luz del mundo; el que me sigue no caminará en tinieblas, sino que tendrá la luz de la vida.</string>
+    <string name="widget_preview_verse_ref">Juan 8,12 · BLL</string>
+    <string name="widget_preview_saint_title">San Agustín de Hipona</string>
+    <string name="widget_preview_saint_body">Obispo y doctor de la Iglesia · Memoria obligatoria</string>
+    <string name="widget_preview_gospel_title">Lucas 1,26-38 · BLL</string>
+    <string name="widget_preview_gospel_body">El ángel Gabriel fue enviado por Dios a una ciudad de Galilea llamada Nazaret, a una virgen desposada con un hombre de nombre José.</string>
+    <string name="widget_preview_rosary_title">Misterios gozosos</string>
+    <string name="widget_preview_rosary_body">1. La Anunciación\n2. La Visitación\n3. El Nacimiento</string>
 </resources>
