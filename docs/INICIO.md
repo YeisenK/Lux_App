@@ -60,3 +60,9 @@ Los ids son estables: no renombrarlos (un id desconocido se ignora).
 ## Pruebas manuales hechas (Playwright, 400×860 táctil y 1280×800)
 
 Pulsación larga táctil (CDP) entra en edición sin navegar; cambiar tamaño, arrastrar (ratón) reordena, quitar, añadir, «Listo», y persiste al recargar; botón «Editar» visible solo en escritorio.
+
+## Versículo del día y respuesta háptica (2026-12-06)
+
+- Tarjeta **«Versículo del día»** (`versiculo`, grande o pequeña; oculta por defecto, se añade desde «Añadir»). Muestra siempre el versículo del ciclo temático, aunque la tarjeta «Hoy» enseñe el Evangelio. Datos: `hooks/useDailyVerse.ts`; vista: `components/home/VerseCard.tsx`. El Inicio llama a `useDailyVerse()` siempre, de modo que el widget de Android se actualiza aunque no haya ninguna tarjeta con el versículo (sustituye al antiguo `TodayCard` oculto).
+- **Vibración**: `lib/native/haptics.ts` → `LuxWidget.haptic({type})` (Java, `performHapticFeedback` sobre el WebView: la háptica del sistema, sin permiso VIBRATE y respetando el ajuste «Respuesta táctil»). Tipos: `longPress` (entrar en edición), `dragStart` (empezar a arrastrar), `tick` (cada cambio de posición, cambiar tamaño, abrir «Añadir»), `drop` (soltar), `remove` (quitar), `confirm` (añadir, «Listo»). En Android 14+ usa las constantes nuevas (DRAG_START, SEGMENT_TICK, GESTURE_END, TOGGLE_OFF); en versiones anteriores, equivalentes. En la web, `navigator.vibrate`.
+- **Aspecto del modo edición**: la tarjeta que se arrastra se eleva (sombra y escala 1,04) y su hueco queda marcado con un contorno discontinuo; botones ⊖ (rojo) y de tamaño con área táctil de 44 px; «Añadir» indica cuántas tarjetas quedan por añadir.

@@ -15,6 +15,8 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -286,5 +288,31 @@ public class LuxWidgetPlugin extends Plugin {
     private static String safeName(String n) {
         String s = n.replaceAll("[\\\\/:*?\"<>|]", "_");
         return s.isEmpty() ? "lux.jpg" : s;
+    }
+
+    /**
+     * Respuesta háptica del sistema (la misma que usa One UI): `performHapticFeedback` sobre el WebView,
+     * sin permiso VIBRATE y respetando el ajuste «Respuesta táctil» del teléfono.
+     * Tipos: longPress, dragStart, tick, drop, confirm, remove.
+     */
+    @PluginMethod
+    public void haptic(PluginCall call) {
+        String type = call.getString("type", "tick");
+        int c;
+        int api = Build.VERSION.SDK_INT;
+        switch (type) {
+            case "longPress": c = HapticFeedbackConstants.LONG_PRESS; break;
+            case "dragStart": c = api >= 34 ? HapticFeedbackConstants.DRAG_START : HapticFeedbackConstants.LONG_PRESS; break;
+            case "drop": c = api >= 34 ? HapticFeedbackConstants.GESTURE_END : (api >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY); break;
+            case "confirm": c = api >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY; break;
+            case "remove": c = api >= 34 ? HapticFeedbackConstants.TOGGLE_OFF : (api >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS); break;
+            default: c = api >= 34 ? HapticFeedbackConstants.SEGMENT_TICK : HapticFeedbackConstants.CLOCK_TICK;
+        }
+        final int constant = c;
+        getActivity().runOnUiThread(() -> {
+            View v = getBridge().getWebView();
+            if (v != null) v.performHapticFeedback(constant);
+            call.resolve();
+        });
     }
 }

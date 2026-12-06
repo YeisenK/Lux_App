@@ -24,6 +24,8 @@ import { LAST_READ_KEY, type LastRead } from '@/lib/settings';
 import { lsGet } from '@/lib/storage';
 import { SimpleHome } from '@/components/simple/SimpleHome';
 import { HomeGrid } from '@/components/home/HomeGrid';
+import { SmallVerse, VerseCard } from '@/components/home/VerseCard';
+import { useDailyVerse } from '@/hooks/useDailyVerse';
 import { SmallFavorite, SmallNovena, SmallSaint, SmallSeason, SmallTile } from '@/components/home/SmallCards';
 import { layoutToSetting, resolveHomeLayout, type HomeCardSize } from '@/lib/home/cards';
 
@@ -130,9 +132,13 @@ function NormalHome() {
   const empty = versions.isSuccess && versions.data.length === 0;
   const set = todaySet(new Date(), settings.timeZone);
   const layout = useMemo(() => resolveHomeLayout(settings.homeLayout), [settings.homeLayout]);
+  // Mantiene al día el widget «Versículo del día» aunque no se muestre ninguna tarjeta con él.
+  useDailyVerse();
 
   const small = (id: string): ReactNode => {
     switch (id) {
+      case 'versiculo':
+        return <SmallVerse />;
       case 'santo':
         return <SmallSaint />;
       case 'temporada':
@@ -172,6 +178,8 @@ function NormalHome() {
     switch (id) {
       case 'hoy':
         return <TodayCard />;
+      case 'versiculo':
+        return <VerseCard />;
       case 'santo':
         return <SaintOfDayCard className="mb-8" />;
       case 'accesos':
@@ -260,8 +268,6 @@ function NormalHome() {
         onChange={(next) => update({ homeLayout: layoutToSetting(next) })}
         renderCard={(id, size) => card(id, size)}
       />
-      {/* El widget «Versículo del día» se actualiza desde la tarjeta Hoy: si está oculta, se monta sin mostrarse. */}
-      {!layout.some((s) => s.id === 'hoy') && <div hidden><TodayCard /></div>}
     </div>
   );
 }

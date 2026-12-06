@@ -27,6 +27,7 @@ const S: HomeCardSize[] = ['large', 'small'];
 
 export const HOME_CARDS: HomeCardDef[] = [
   { id: 'hoy', title: 'Hoy', description: 'Celebración del día y versículo o Evangelio', defaultOn: true },
+  { id: 'versiculo', title: 'Versículo del día', description: 'Una palabra de la Escritura para hoy', defaultOn: false, sizes: S },
   { id: 'santo', title: 'Santo del día', description: 'Imagen y vida del santo de hoy', defaultOn: true, sizes: S },
   { id: 'accesos', title: 'Accesos rápidos', description: 'Laudes, Rosario y novena en curso', defaultOn: true },
   { id: 'temporada', title: 'Tiempo litúrgico', description: 'Adviento, Cuaresma, Pascua…', defaultOn: true, sizes: S },
