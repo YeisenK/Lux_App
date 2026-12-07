@@ -24,8 +24,8 @@ export function SettingsRow({ icon, label, value, children }: { icon: ReactNode;
     <div className="px-4 py-3">
       <div className="flex min-h-[44px] items-center gap-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sunken text-muted" aria-hidden>{icon}</span>
-        <span className="min-w-0 flex-1 text-[15px] font-medium">{label}</span>
-        {value !== undefined && <span className="shrink-0 text-[14px] text-muted tabular-nums">{value}</span>}
+        <span className="min-w-[4.5rem] flex-1 text-[15px] font-medium">{label}</span>
+        {value !== undefined && <span className="min-w-0 max-w-[62%] text-right text-[14px] text-muted tabular-nums [overflow-wrap:anywhere]">{value}</span>}
       </div>
       {children && <div className="mt-1.5">{children}</div>}
     </div>

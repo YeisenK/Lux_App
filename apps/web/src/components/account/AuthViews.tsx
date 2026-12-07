@@ -259,7 +259,7 @@ export function RestablecerView() {
   }
   return (
     <AuthPage title="Nueva contraseña" subtitle="Elige una contraseña que no uses en otros sitios.">
-      <form onSubmit={submit} noValidate aria-label="Nueva contraseña">
+      <form onSubmit={submit} noValidate aria-label="Restablecer la contraseña">
         {error && (
           <Banner tone="error" className="mb-4">
             {error} <Link href={ACCOUNT_ROUTES.recuperar} className="font-semibold underline">Pedir un enlace nuevo</Link>

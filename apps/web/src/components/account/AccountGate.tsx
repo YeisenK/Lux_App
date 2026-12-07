@@ -48,8 +48,9 @@ export function AccountGate({ children }: { children: ReactNode }) {
       </Splash>
     );
   }
-  // Pantallas de acceso sin sesión: sin la barra de la app.
-  if (status !== 'authed' && (isAuthRoute(path) || publicRoute)) {
+  // Pantallas de acceso (siempre) y públicas sin sesión: sin la barra de la app. Las de acceso no cambian de
+  // envoltorio al iniciar sesión, para no remontarse (el registro enseña «Revisa tu correo» ya con sesión).
+  if (isAuthRoute(path) || (status !== 'authed' && publicRoute)) {
     return <main className="mx-auto min-h-dvh w-full max-w-5xl px-5 pb-10 pt-[max(1.25rem,var(--sat))] md:px-10 md:pt-10">{children}</main>;
   }
   return <AppShell>{children}</AppShell>;
