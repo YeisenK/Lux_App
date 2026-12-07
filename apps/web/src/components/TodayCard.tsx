@@ -66,7 +66,17 @@ export function TodayCard() {
           q.isSuccess ? (
             <p className="mt-1.5 text-[14px] text-muted">Descarga el ciclo del versículo del día en Contenido.</p>
           ) : (
-            <span role="status" className="mt-2 block space-y-2"><span className="sr-only">Cargando…</span><Skeleton className="skeleton-text w-full" /><Skeleton className="skeleton-text w-4/5" /><Skeleton className="skeleton-text w-1/2" /></span>
+            // Misma altura que la tarjeta cargada (título + 4 líneas de texto + «Leer»), para que el Inicio no salte.
+            <span role="status" className="block">
+              <span className="sr-only">Cargando…</span>
+              <span className="mt-1 flex h-[1.65rem] items-center"><Skeleton className="h-[1.1rem] w-28 rounded-md" /></span>
+              <span className="mt-1.5 block">
+                {['w-full', 'w-full', 'w-11/12', 'w-2/3'].map((w, i) => (
+                  <span key={i} className="flex h-[1.625em] items-center font-serif text-[16.5px] leading-relaxed"><Skeleton className={`h-[0.7em] ${w}`} /></span>
+                ))}
+              </span>
+              <span className="mt-3 flex h-[21px] items-center"><Skeleton className="h-3.5 w-12" /></span>
+            </span>
           )
         )}
       </Link>

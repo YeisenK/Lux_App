@@ -12,7 +12,7 @@ import { currentDay, doneCount, feastHint, startingSoon } from '@/lib/prayers/no
 import { todaySet } from '@/lib/rosary/flow';
 import { SearchIcon, CloseIcon } from '../Icons';
 import { RosaryCard } from '../rosary/RosaryCard';
-import { ArtCard, EmptyState, IconButton, ListGroup, ListRow, MOMENT_GREETING, PageHeader, PrayerScreen, Rail, Section, momentOf } from '../ui';
+import { ArtCard, EmptyState, IconButton, ListGroup, ListRow, MOMENT_GREETING, PageHeader, PrayerScreen, Rail, Section, Skeleton, SkeletonRail, momentOf } from '../ui';
 import { FavoritePrayers } from './FavoritePrayers';
 import { PrayerCollections } from './PrayerCollections';
 import { PrayerSearch } from './PrayerSearch';
@@ -105,6 +105,12 @@ export function PrayerHub() {
               </Rail>
             </Section>
 
+            {(isLoading || cat?.empty) && (
+              <div className="mb-8" aria-hidden>
+                <Skeleton className="mb-3 h-5 w-32 rounded-md" />
+                <SkeletonRail />
+              </div>
+            )}
             {novenas.length > 0 && (
               <Section title="Novenas" action={<Link href="/novenas/">Ver todo</Link>}>
                 <Rail>
@@ -115,7 +121,12 @@ export function PrayerHub() {
               </Section>
             )}
 
-            {isLoading ? null : !cat || cat.empty ? (
+            {isLoading || cat?.empty ? (
+              <div className="mb-8" aria-hidden>
+                <Skeleton className="mb-3 h-5 w-32 rounded-md" />
+                <SkeletonRail />
+              </div>
+            ) : !cat || cat.empty ? (
               <EmptyState title="Preparando el devocionario…">Las oraciones se están instalando. Vuelve en unos instantes.</EmptyState>
             ) : (
               <Section title="Oraciones" action={<Link href="/oraciones/">Ver todo</Link>}>

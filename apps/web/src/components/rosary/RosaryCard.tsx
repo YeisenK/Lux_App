@@ -1,5 +1,6 @@
 'use client';
 /** Tarjeta destacada del Santo Rosario de hoy (misterios del día o continuar el rezo en curso). Se usa en Inicio y en Orar. */
+import { HeroSkeleton } from '../home/HomeSkeletons';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { MYSTERY_SET_LABEL } from '@bc/shared';
@@ -32,6 +33,8 @@ export function RosaryCard() {
     return { label, href: plan.kind === 'resume' ? `/rosario/?s=${session.id}` : '/rosario/' };
   }, [rosary, session, settings]);
 
+  // Mientras carga el devocionario, un esqueleto del mismo tamaño (la pantalla Orar no salta).
+  if (catalog.isLoading || catalog.data?.empty) return <HeroSkeleton link={false} />;
   if (!rosary) return null;
   const set = todaySet(new Date(), settings.timeZone);
   const pill = 'flex min-h-[48px] items-center justify-center rounded-lg px-6 text-[15px] font-semibold';

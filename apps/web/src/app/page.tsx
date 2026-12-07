@@ -249,7 +249,7 @@ function NormalHome() {
     <div className="mx-auto max-w-2xl">
       {/* El saludo depende de la hora local: hasta saberla, un esqueleto del mismo alto (sin «Buenos días» → «Buen mediodía»). */}
       <PageHeader
-        eyebrow={<span className="flex items-center gap-2 whitespace-nowrap" data-testid="home-date"><span className="h-2 w-2 shrink-0 rounded-full bg-lit" aria-hidden />{shortDate(today, litDay?.seasonName) || ' '}</span>}
+        eyebrow={<span className="flex h-[1.25rem] items-center gap-2 whitespace-nowrap" data-testid="home-date"><span className="h-2 w-2 shrink-0 rounded-full bg-lit" aria-hidden />{shortDate(today, litDay?.seasonName) || ' '}</span>}
         title={moment ? MOMENT_GREETING[moment] : <><span className="skeleton inline-block h-[0.8em] w-56 rounded-md align-middle" aria-hidden /><span className="sr-only">Inicio</span></>}
         compactTitle={moment ? MOMENT_GREETING[moment] : ''}
         actions={

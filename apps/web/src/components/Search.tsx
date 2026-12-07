@@ -227,11 +227,11 @@ export function Search() {
             <section>
               {groupHead('Biblia', refs ? undefined : bd?.total, 'bible', refs ? 'Abrir en Biblia' : 'Ver todos')}
               {refs ? (
-                passagesQ.data ? (passagesQ.data.length ? <PassageList passages={passagesQ.data} metaOf={metaOf} /> : <p className="text-sm text-muted">Ese pasaje no está en tus versiones.</p>) : <Loading rows={2} />
+                passagesQ.data ? (passagesQ.data.length ? <PassageList passages={passagesQ.data} metaOf={metaOf} /> : <p className="text-sm text-muted">Ese pasaje no está en tus versiones.</p>) : <div className="flex flex-col gap-2" aria-hidden>{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[128px] w-full rounded-lg" />)}</div>
               ) : bd ? (
                 bd.total ? bibleHits(bd.hits) : <p className="text-sm text-muted">Ningún versículo con «{q}».</p>
               ) : (
-                <Loading rows={2} />
+                <div className="flex flex-col gap-2" aria-hidden>{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[128px] w-full rounded-lg" />)}</div>
               )}
             </section>
           )}
