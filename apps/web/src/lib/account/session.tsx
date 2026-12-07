@@ -53,14 +53,18 @@ interface MeData { user: ApiUser | null; offline: boolean }
 function readCache(): ApiUser | null {
   try {
     const raw = localStorage.getItem(ACCOUNT_CACHE_KEY);
-    return raw ? (JSON.parse(raw) as ApiUser) : null;
+    if (!raw) return null;
+    // Solo se confía en la forma esperada y se copian únicamente los campos conocidos (nunca un token ni otra cosa).
+    const o = JSON.parse(raw) as Record<string, unknown> | null;
+    if (!o || typeof o !== 'object' || (typeof o.id !== 'number' && typeof o.id !== 'string') || typeof o.email !== 'string') return null;
+    return { id: o.id, email: o.email, name: typeof o.name === 'string' ? o.name : null, verified: o.verified === true, createdAt: typeof o.createdAt === 'string' || typeof o.createdAt === 'number' ? o.createdAt : '' };
   } catch {
     return null;
   }
 }
 const writeCache = (u: ApiUser | null) => {
   try {
-    if (u) localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify(u));
+    if (u) localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({ id: u.id, email: u.email, name: u.name, verified: u.verified, createdAt: u.createdAt }));
     else localStorage.removeItem(ACCOUNT_CACHE_KEY);
   } catch { /* sin almacenamiento */ }
 };

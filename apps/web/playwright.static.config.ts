@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Pruebas sobre el export estático ya compilado: `PORT=4403 node scripts/serve-out.mjs` y E2E_BASE_URL=http://localhost:4403
 export default defineConfig({
   testDir: './e2e',
-  testMatch: /(library|features)\.spec\.ts/,
+  testMatch: /(library|features|security)\.spec\.ts/,
   timeout: 90_000,
   fullyParallel: false,
   // Gestos con tiempos (pulsación larga): en serie, para que la carga de la máquina no los altere.

@@ -13,7 +13,9 @@ import { resolve } from 'node:path';
 
 const apiDir = resolve(import.meta.dirname, '..');
 // LUX_BASE_PATH=/lux prepara la app para una subcarpeta (yeisen.dev/lux): todo va a dist-hostinger/lux/.
-const base = (process.env.LUX_BASE_PATH ?? '').replace(/\/+$/, '');
+// LUX_BASE_PATH (p. ej. /lux): solo segmentos simples, sin «..» ni barra final.
+const base = (process.env.LUX_BASE_PATH ?? '').trim().replace(/\/+$/, '');
+if (base && !/^(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$/.test(base)) throw new Error(`LUX_BASE_PATH no válido: ${base}`);
 const outRoot = resolve(apiDir, '../../dist-hostinger' + base);
 const out = resolve(outRoot, 'api');
 
@@ -36,15 +38,11 @@ await cp(resolve(apiDir, 'migrate.php'), resolve(out, 'migrate.php'));
 await cp(resolve(apiDir, 'config.example.php'), resolve(out, 'config.example.php'));
 await writeFile(resolve(out, 'src/.htaccess'), DENY);
 await writeFile(resolve(out, 'migrations/.htaccess'), DENY);
-let rootHt = await readFile(resolve(apiDir, 'hostinger/root.htaccess'), 'utf8');
-if (base) {
-  rootHt = rootHt
-    .replace('ErrorDocument 404 /404.html', `ErrorDocument 404 ${base}/404.html`)
-    // En una subcarpeta, HSTS sin includeSubDomains (es decisión del sitio principal) y sin heredar su CSP.
-    .replace(/max-age=31536000; includeSubDomains/g, 'max-age=31536000')
-    .replace('<IfModule mod_headers.c>\n', '<IfModule mod_headers.c>\n  # Las cabeceras del sitio principal se heredan: se quitan para poner las de Lux.\n  Header unset Content-Security-Policy\n  Header always unset Content-Security-Policy\n  Header unset X-Frame-Options\n  Header unset Strict-Transport-Security\n');
-}
-await writeFile(resolve(outRoot, '.htaccess'), rootHt);
+let htaccess = (await readFile(resolve(apiDir, 'hostinger/root.htaccess'), 'utf8')).replaceAll('__LUX_BASE__', base);
+// En una subcarpeta se heredan las cabeceras del sitio principal: se quitan para poner las de Lux.
+if (base) htaccess = htaccess.replace('<IfModule mod_headers.c>\n', '<IfModule mod_headers.c>\n  Header unset Content-Security-Policy\n  Header always unset Content-Security-Policy\n  Header unset X-Frame-Options\n  Header unset Strict-Transport-Security\n');
+if (htaccess.includes('__LUX_BASE__')) throw new Error('Quedó un marcador __LUX_BASE__ sin sustituir');
+await writeFile(resolve(outRoot, '.htaccess'), htaccess);
 
 console.log(`API preparada en ${out}`);
 console.log('Recuerda copiar apps/web/out/ a dist-hostinger/ para la web estática, y crear lux-config/config.local.php fuera de public_html.');

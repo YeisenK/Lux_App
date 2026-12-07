@@ -6,6 +6,7 @@
 import type { AppDb } from '../db';
 import type { SyncRecord } from '../account/api';
 import { hashOf } from './hash';
+import { sanitizeRecords } from './sanitize';
 import { packEntry, parseEntry, type SyncState } from './state';
 import { LOCAL_TABLE, SPECS, SYNC_TABLES, WIPE_TABLES, isLocalKey, type SyncTable } from './tables';
 
@@ -121,7 +122,9 @@ export interface ApplyResult { applied: number; kept: number }
  * Aplica registros recibidos. Si el registro local tiene cambios sin enviar, gana el más reciente
  * (a igualdad, el servidor). Actualiza `state.map`. Los cambios se escriben con bulkPut/bulkDelete.
  */
-export async function applyRecords(db: AppDb, storage: Storage, records: SyncRecord[], state: SyncState, now: number): Promise<ApplyResult> {
+export async function applyRecords(db: AppDb, storage: Storage, incoming: SyncRecord[], state: SyncState, now: number): Promise<ApplyResult> {
+  // Nada de lo recibido se escribe sin validar (ver sanitize.ts): tablas permitidas, forma, clave y claves envenenadas.
+  const records = sanitizeRecords(incoming);
   const known = records.filter((r) => r.table === LOCAL_TABLE ? isLocalKey(r.key) : (SYNC_TABLES as readonly string[]).includes(r.table));
   if (!known.length) return { applied: 0, kept: 0 };
   const scan = await scanLocal(db, storage, new Set(known.map((r) => r.table)));
@@ -213,6 +216,9 @@ export async function countPersonal(db: AppDb): Promise<LocalCounts> {
   return { favorites, bookmarks, notes: annotations, diary, routines, novenas, rosaries, books, history: history + prayerHistory, total };
 }
 
+/** Claves de localStorage con rastro personal que no se sincronizan pero también se borran al cerrar sesión. */
+const EXTRA_WIPE = ['bc.rezar.', 'lux.quoteImage', 'lux.prayer.groupMode', 'lux.widget.'];
+
 /** Borra los datos personales del dispositivo: tablas de la lista (y `bookFiles`) y claves de usuario de localStorage. No toca contenido ni paquetes. */
 export async function wipePersonal(db: AppDb, storage: Storage): Promise<void> {
   await quietly(async () => {
@@ -225,7 +231,7 @@ export async function wipePersonal(db: AppDb, storage: Storage): Promise<void> {
     const keys: string[] = [];
     for (let i = 0; i < storage.length; i++) {
       const k = storage.key(i);
-      if (k && isLocalKey(k)) keys.push(k);
+      if (k && (isLocalKey(k) || EXTRA_WIPE.some((p) => k.startsWith(p)))) keys.push(k);
     }
     keys.forEach((k) => storage.removeItem(k));
   });

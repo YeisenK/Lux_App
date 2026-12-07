@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { tryParseReference, type CccNode, type ChurchDoc, type FormationPack, type Itinerary, type Lesson, type Reading } from '@bc/shared';
 import { Banner, Chip, Tabs, ListGroup, ListRow, Loading, ScreenHeader, Section, ProgressBar } from '../ui';
 import { refHref } from '../../lib/links';
+import { safeHttpUrl } from '../../lib/safeUrl';
 import {
   DOC_CATEGORY_LABEL, compendioFor, compendioRange, findCcc, flatten, getCccNote, loadFormationEnsured, parseCccQuery, readLessons,
   saveCccNote, searchCcc, searchDocs, setLessonRead, toggleCccFavorite,
@@ -26,7 +27,9 @@ function Gate({ pack, children }: { pack: FormationPack | null | undefined; chil
 
 const NOTICE = 'Lux no incluye el texto del Catecismo (© Libreria Editrice Vaticana): ofrece su estructura, los números de párrafo, resúmenes propios y enlaces a vatican.va.';
 
-function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
+function ExtLink({ href: raw, children }: { href: string; children: React.ReactNode }) {
+  const href = safeHttpUrl(raw);
+  if (!href) return <span>{children}</span>;
   return <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">{children}</a>;
 }
 

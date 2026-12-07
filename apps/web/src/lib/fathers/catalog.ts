@@ -4,6 +4,7 @@
  */
 import type { Father, FatherGroup, FathersPack } from '@bc/shared';
 import { getDb, type AppDb } from '../db';
+import { safeHttpUrl } from '../safeUrl';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
 import { withBase } from '@/lib/base';
@@ -141,7 +142,7 @@ export function centuryLabel(century: number): string {
 }
 
 export function isSafeUrl(raw?: string): string | null {
-  return raw && /^https?:\/\//i.test(raw) ? raw : null;
+  return safeHttpUrl(raw) ? raw! : null;
 }
 
 export async function loadFathers(db: AppDb = getDb()): Promise<FathersPack | null> {

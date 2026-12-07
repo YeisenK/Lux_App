@@ -1,5 +1,6 @@
 import { LEGACY_OFFICIAL_CATALOG_URLS, OFFICIAL_CATALOG_URL, PACK_FORMAT_VERSION, type Catalog } from '@bc/shared';
 import type { AppDb, RepositoryRow } from './db';
+import { validRepoUrl } from './sync/sanitize';
 
 export const DEFAULT_CATALOG_URL = process.env.NEXT_PUBLIC_DEFAULT_CATALOG_URL?.trim() || OFFICIAL_CATALOG_URL;
 
@@ -33,7 +34,7 @@ export async function fetchCatalog(url: string, fetchImpl: typeof fetch = (...a)
 
 export async function addRepository(db: AppDb, url: string): Promise<Catalog> {
   const u = url.trim();
-  if (!/^https?:\/\//i.test(u)) throw new Error('La URL debe empezar por http:// o https://');
+  if (!validRepoUrl(u)) throw new Error('La URL debe empezar por https:// (http:// solo se admite para localhost) y no llevar usuario ni contraseña');
   const catalog = await fetchCatalog(u);
   await db.repositories.put({ url: u, name: catalog.name, addedAt: new Date().toISOString(), builtin: false });
   return catalog;

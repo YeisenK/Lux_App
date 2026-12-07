@@ -23,6 +23,7 @@ import { ArtImage, Banner, Tabs, EmptyState, ScreenHeader, Loading } from '../ui
 import { toast } from '@/lib/toast';
 import { hapticFor } from '@/lib/native/haptics';
 import { DownloadRing } from '@/components/ui/ActionIcons';
+import { safeHttpUrl } from '@/lib/safeUrl';
 
 const ALL = 'todos';
 const licenseLabel = (l: string) => (/^Public domain/i.test(l) ? 'Dominio público' : l);
@@ -235,7 +236,7 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
           <p className="font-display text-[1.4rem] leading-tight">{w.title}</p>
           <p className="mt-0.5 text-[13px] text-white/75">
             {w.artist} · {w.year} · {licenseLabel(w.license)} ·{' '}
-            <a href={w.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">Procedencia</a>
+            <a href={safeHttpUrl(w.sourceUrl) ?? undefined} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Procedencia</a>
           </p>
           {msg && <p role="status" className={`mt-3 rounded-md px-3 py-2 text-[14px] ${msg.tone === 'ok' ? 'bg-white/15' : 'bg-red-600/70'}`}>{msg.text}</p>}
           {!blob ? (

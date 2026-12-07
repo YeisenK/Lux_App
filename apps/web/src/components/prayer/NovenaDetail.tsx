@@ -32,6 +32,7 @@ import { isScheduled, nextFeastDate } from '@/lib/prayers/schedule';
 import { useNovenaProgress, useToday } from './RoutineData';
 import { plural } from './RoutineItems';
 import { FavoriteButton } from '../ui/FavoriteButton';
+import { safeHttpUrl } from '@/lib/safeUrl';
 
 const btnPrimary = 'tap inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-fg px-6 text-[16px] font-medium text-bg disabled:opacity-60';
 const btnGhost = 'tap inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-medium ring-1 ring-line hover:bg-sunken';
@@ -308,7 +309,7 @@ export function NovenaDetail() {
           {novena.attribution && <p className="mb-2 text-[14px] text-muted">{novena.attribution}</p>}
           {novena.sources && (
             <ul className="list-disc space-y-1 pl-5 text-[14px] text-muted">
-              {novena.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.label}</a> : s.label}</li>)}
+              {novena.sources.map((s, i) => <li key={i}>{safeHttpUrl(s.url) ? <a href={safeHttpUrl(s.url)!} target="_blank" rel="noreferrer" className="underline">{s.label}</a> : s.label}</li>)}
             </ul>
           )}
         </Section>

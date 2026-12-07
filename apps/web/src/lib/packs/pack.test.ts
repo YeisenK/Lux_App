@@ -29,6 +29,18 @@ describe('paquetes', () => {
     expect(resolvePackUrl('https://x.test/a/catalog.json', 'https://y.test/p.gz')).toBe('https://y.test/p.gz');
   });
 
+  it('rechaza esquemas peligrosos, descargas mayores de lo anunciado y bombas gzip', async () => {
+    for (const u of ['javascript:alert(1)', 'data:text/plain,x', 'file:///etc/passwd', 'blob:https://x.test/1', 'https://u:p@x.test/p.gz'])
+      expect(() => resolvePackUrl('https://x.test/c.json', u), u).toThrow(/no es válida/);
+    const { entry } = entryFor(testBible);
+    const big = vi.fn(async () => new Response(new Uint8Array(entry.bytes * 2 + 2 * 1024 * 1024), { status: 200 }));
+    await expect(downloadPack(entry, 'https://x.test/c.json', { fetchImpl: big as never })).rejects.toThrow(/mayor de lo anunciado/);
+    const bomb = gzipSync(Buffer.alloc(5 * 1024 * 1024, 0x61));
+    await expect(gunzipToText(new Uint8Array(bomb), 1024 * 1024)).rejects.toThrow(/demasiado grande/);
+    const noHash = vi.fn(async () => new Response(new Uint8Array(1), { status: 200 }));
+    await expect(downloadPack({ ...entry, sha256: '' }, 'https://x.test/c.json', { fetchImpl: noHash as never })).rejects.toThrow(/sha256/);
+  });
+
   it('downloadPack verifica hash y reporta progreso', async () => {
     const { entry, gz } = entryFor(testBible);
     const ok = vi.fn(async () => new Response(new Uint8Array(gz), { status: 200 }));

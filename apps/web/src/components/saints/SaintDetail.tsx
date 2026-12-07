@@ -14,6 +14,7 @@ import { ArtHeader, Banner, Loading, Section } from '../ui';
 const STATUS: Record<string, string> = { saint: 'Santo', blessed: 'Beato', venerable: 'Venerable', servant: 'Siervo de Dios', mystery: 'Misterio de la fe', marian: 'Advocación mariana' };
 
 import { SaintIndex } from './SaintIndex';
+import { safeHttpUrl } from '@/lib/safeUrl';
 
 export function SaintDetail() {
   const params = useSearchParams();
@@ -105,7 +106,7 @@ export function SaintDetail() {
       )}
       <Section title="Fuentes">
         <ul className="flex flex-col gap-1 text-[14px]" data-testid="saint-sources">
-          {saint.sources.map((s) => <li key={s.label}>{s.url ? <a className="text-accent underline" href={s.url} target="_blank" rel="noreferrer noopener">{s.label}</a> : s.label}</li>)}
+          {saint.sources.map((s) => <li key={s.label}>{safeHttpUrl(s.url) ? <a className="text-accent underline" href={safeHttpUrl(s.url)!} target="_blank" rel="noreferrer noopener">{s.label}</a> : s.label}</li>)}
         </ul>
         <p className="mt-2 text-[12.5px] text-muted">Texto de redacción propia a partir de las fuentes citadas; no es texto litúrgico oficial.</p>
       </Section>

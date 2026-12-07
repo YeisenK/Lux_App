@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { Father } from '@bc/shared';
 import { artForAny } from '@/lib/art';
 import { withBase } from '@/lib/base';
+import { safeHttpUrl } from '@/lib/safeUrl';
 
 export interface PortraitInfo {
   src: string;
@@ -66,7 +67,7 @@ export function FatherPortraitFigure({ father }: { father: Father }) {
   const [failed, setFailed] = useState(false);
   const p = portraitFor(father);
   if (!p || failed) return null;
-  const href = /^https?:\/\//i.test(p.sourceUrl) ? p.sourceUrl : null;
+  const href = safeHttpUrl(p.sourceUrl);
   return (
     <figure className="mb-6 flex items-start gap-4" data-testid="father-portrait">
       {/* eslint-disable-next-line @next/next/no-img-element */}
