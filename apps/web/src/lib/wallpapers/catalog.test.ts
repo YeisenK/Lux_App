@@ -29,3 +29,27 @@ describe('fondos de pantalla', () => {
     expect(existsSync(path.resolve(__dirname, '../../../public/wallpapers'))).toBe(false);
   });
 });
+
+describe('espejo de GitHub (jsDelivr)', () => {
+  it('traduce raw.githubusercontent.com al CDN y deja otras URLs', async () => {
+    const { mirrorOf } = await import('./catalog');
+    expect(mirrorOf('https://raw.githubusercontent.com/YeisenK/Lux_App/main/content/wallpapers/wallpapers.json')).toBe(
+      'https://cdn.jsdelivr.net/gh/YeisenK/Lux_App@main/content/wallpapers/wallpapers.json',
+    );
+    expect(mirrorOf('https://example.org/x.json')).toBeNull();
+  });
+  it('si GitHub falla, pide el espejo; si los dos fallan, lanza', async () => {
+    const { fetchWithMirror } = await import('./catalog');
+    const seen: string[] = [];
+    const f = (async (u: string) => {
+      seen.push(u);
+      if (u.includes('raw.githubusercontent')) throw new TypeError('Failed to fetch');
+      return new Response('ok');
+    }) as unknown as typeof fetch;
+    const r = await fetchWithMirror('https://raw.githubusercontent.com/a/b/main/c.json', {}, f);
+    expect(await r.text()).toBe('ok');
+    expect(seen).toHaveLength(2);
+    const down = (async () => new Response('', { status: 503 })) as unknown as typeof fetch;
+    await expect(fetchWithMirror('https://raw.githubusercontent.com/a/b/main/c.json', {}, down)).rejects.toThrow();
+  });
+});

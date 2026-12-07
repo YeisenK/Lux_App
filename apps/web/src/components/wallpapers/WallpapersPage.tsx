@@ -16,7 +16,7 @@ import {
   loadWallpaperCatalog,
   removeAllWallpapers,
   removeWallpaper,
-  thumbUrl,
+  localThumb,
   type Wallpaper,
 } from '@/lib/wallpapers/catalog';
 import { ArtImage, Banner, Tabs, EmptyState, ScreenHeader, Loading } from '../ui';
@@ -50,8 +50,17 @@ export function WallpapersPage() {
       <ScreenHeader back="/mas/" title="Fondos de pantalla" subtitle="Cuadros de dominio público en 1440 × 3120, la resolución de los Galaxy S Ultra. Se descargan aparte: solo ocupan espacio los que eliges." />
 
       {q.isLoading && <Loading variant="cards" rows={5}>Cargando el catálogo…</Loading>}
-      {q.isError && <EmptyState title="Sin conexión">Para ver el catálogo de fondos hace falta internet la primera vez. Los que descargues quedarán en tu dispositivo.</EmptyState>}
-      {q.data?.offline && <Banner tone="info" className="mb-4">Sin conexión: puedes ver y usar los fondos que ya descargaste.</Banner>}
+      {q.isError && (
+        <EmptyState title="No se pudo cargar el catálogo" action={<button type="button" className="btn" onClick={() => void q.refetch()}>Reintentar</button>}>
+          Revisa tu conexión a internet. Los fondos que descargues quedarán en tu dispositivo y se verán sin conexión.
+        </EmptyState>
+      )}
+      {q.data?.offline && (
+        <Banner tone="info" className="mb-4">
+          No se pudo conectar con el servidor de fondos: puedes ver y usar los que ya descargaste.{' '}
+          <button type="button" className="font-semibold underline underline-offset-2" onClick={() => void q.refetch()}>Reintentar</button>
+        </Banner>
+      )}
 
       {catalog && (
         <>
@@ -72,7 +81,7 @@ export function WallpapersPage() {
             {items.map((w) => (
               <li key={w.id}>
                 <button type="button" onClick={() => setOpen(w)} className="tap relative block aspect-[1440/3120] w-full overflow-hidden rounded-md border border-line bg-night" aria-label={`${w.title}, ${w.artist}`}>
-                  <ArtImage src={thumbUrl(w)} />
+                  <WallThumb w={w} />
                   {have.has(w.id) && <span className="absolute right-1 top-1 rounded-full bg-black/60 px-1.5 text-[11px] font-semibold text-white" aria-label="Descargado">✓</span>}
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-1.5 pb-1 pt-5 text-left text-[11px] font-medium leading-tight text-white">{w.title}</span>
                 </button>
@@ -95,8 +104,22 @@ export function WallpapersPage() {
   );
 }
 
+/** Miniatura guardada en el dispositivo (ver `localThumb`): visible sin conexión una vez vista o descargado el fondo. */
+function WallThumb({ w }: { w: Wallpaper }) {
+  const [src, setSrc] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    let alive = true;
+    void localThumb(w).then((u) => alive && setSrc(u)).catch(() => alive && setSrc(null));
+    return () => {
+      alive = false;
+    };
+  }, [w]);
+  if (src) return <ArtImage src={src} />;
+  return <span className={`absolute inset-0 block bg-night ${src === undefined ? 'skeleton !rounded-none opacity-40' : ''}`} aria-hidden />;
+}
+
 function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded: boolean; onClose: () => void; onChange: () => void }) {
-  const [src, setSrc] = useState<string>(thumbUrl(w));
+  const [src, setSrc] = useState<string>('');
   const [blob, setBlob] = useState<Blob | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [msg, setMsg] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
@@ -120,6 +143,14 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
       document.body.style.overflow = prev;
     };
   }, []);
+  // Mientras llega el archivo completo (o si no está descargado), la miniatura guardada en el dispositivo.
+  useEffect(() => {
+    let alive = true;
+    void localThumb(w).then((u) => alive && u && setSrc((cur) => cur || u));
+    return () => {
+      alive = false;
+    };
+  }, [w]);
   useEffect(() => {
     let url: string | null = null;
     let alive = true;
@@ -176,7 +207,7 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
   const remove = async () => {
     await removeWallpaper(w.id);
     setBlob(null);
-    setSrc(thumbUrl(w));
+    setSrc((await localThumb(w)) ?? '');
     onChange();
   };
 
@@ -186,7 +217,7 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
   return (
     <div role="dialog" aria-modal="true" aria-label={w.title} className="theme-prayer fixed inset-0 z-50 flex flex-col bg-black text-white" data-testid="wallpaper-viewer">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={w.title} className="absolute inset-0 h-full w-full object-cover" />
+      {src ? <img src={src} alt={w.title} className="absolute inset-0 h-full w-full object-cover" /> : <span className="skeleton absolute inset-0 !rounded-none opacity-40" aria-hidden />}
       {lockPreview && (
         <div className="pointer-events-none absolute inset-x-0 top-[14%] text-center drop-shadow-[0_1px_6px_rgba(0,0,0,.6)]" aria-hidden>
           <p className="text-[4.5rem] font-light leading-none tracking-tight">{time}</p>
