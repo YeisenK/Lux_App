@@ -79,7 +79,7 @@ final class MailTemplates
     private static function compose(array $m): array
     {
         $h = static fn (string $s): string => self::h($s);
-        $text = $m['title'] . "\n\n" . $m['greeting'] . "\n\n" . implode("\n\n", $m['intro']) . "\n\n" . $m['button'] . ":\n" . $m['link']
+        $text = $m['greeting'] . "\n\n" . implode("\n\n", $m['intro']) . "\n\n" . $m['button'] . ":\n" . $m['link']
             . "\n\n" . implode("\n\n", $m['outro']) . "\n\n— Lux\n";
 
         $sans = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
