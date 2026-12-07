@@ -28,6 +28,7 @@ export const CATALOG = [
   {keys:["mystery:glorious-2"], file:"La Ascensión, de Juan de Flandes (Museo del Prado).jpg", title:"La Ascensión", artist:"Juan de Flandes", year:"1514-1519", focus:"50% 45%"},
   {keys:["mystery:glorious-3","category:espiritu-santo","prayer:veni-creator"], file:"Pentecostés (El Greco, c. 1600) Prado.jpg", title:"Pentecostés", artist:"El Greco", year:"h. 1600", focus:"50% 40%"},
   {keys:["mystery:glorious-4","saint:asuncion-de-maria"], file:"Domenikos Theotokópoulos, called El Greco - The Assumption of the Virgin - Google Art Project.jpg", title:"La Asunción de la Virgen", artist:"El Greco", year:"1577-1579", focus:"50% 40%"},
+  {keys:["art:luz-del-mundo"], file:"Light of the World Hunt.jpg", title:"La luz del mundo", artist:"William Holman Hunt", year:"1851-1853", focus:"50% 30%"},
   {keys:["mystery:glorious-5","set:glorious","saint:santa-maria-reina"], file:"Diego Velázquez - Coronation of the Virgin - Prado.jpg", title:"La Coronación de la Virgen", artist:"Diego Velázquez", year:"h. 1635-1636", focus:"50% 40%"},
   {keys:["novena:inmaculada-concepcion","home:default","saint:inmaculada-concepcion"], file:"Murillo - Inmaculada Concepción de los Venerables o de Soult (Museo del Prado, 1678).jpg", title:"La Inmaculada Concepción de Soult", artist:"Bartolomé Esteban Murillo", year:"h. 1678", focus:"50% 35%"},
   {keys:["novena:virgen-del-rosario","saint:nuestra-senora-del-rosario"], file:"Virgen del Rosario (Murillo).jpg", title:"La Virgen del Rosario", artist:"Bartolomé Esteban Murillo", year:"h. 1650", focus:"50% 40%"},

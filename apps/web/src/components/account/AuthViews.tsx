@@ -170,7 +170,7 @@ function VerificationSent({ email, next }: { email: string; next: string }) {
     }
   }
   return (
-    <AuthPage art="set:glorious" title="Revisa tu correo" subtitle={<>Te hemos enviado un enlace de verificación a <strong className="text-fg">{email}</strong>.</>}>
+    <AuthPage art="art:luz-del-mundo" title="Revisa tu correo" subtitle={<>Te hemos enviado un enlace de verificación a <strong className="text-fg">{email}</strong>.</>}>
       <div data-testid="registro-ok" className="rounded-md border border-line bg-bg/40 p-4 md:bg-sunken/60">
         <StatusMark kind="mail" tone="info" className="!mb-3" />
         <p className="text-[15px] leading-relaxed">Tu cuenta ya está creada y puedes empezar a usarla. Verificar el correo nos permite ayudarte si olvidas la contraseña.</p>
@@ -313,7 +313,7 @@ export function VerificarView() {
   }, [mode, token, setUser]);
   if (mode === 'off') return <AccountsOff title="Verificar correo" />;
   return (
-    <AuthPage art="set:glorious" title="Verificar correo">
+    <AuthPage art="art:luz-del-mundo" title="Verificar correo">
       {state === 'loading' && <div role="status" className="rounded-md border border-line bg-surface p-4"><span className="sr-only">Verificando…</span><div className="skeleton h-5 w-2/3 rounded-md" /></div>}
       {state === 'ok' && (
         <div data-testid="verificar-ok" className="auth-err">

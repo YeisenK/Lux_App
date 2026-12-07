@@ -333,6 +333,18 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
+      "art:luz-del-mundo"
+    ],
+    "src": "/art/art-luz-del-mundo.webp",
+    "title": "La luz del mundo",
+    "artist": "William Holman Hunt",
+    "year": "1851-1853",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Light_of_the_World_Hunt.jpg",
+    "license": "Public domain",
+    "focus": "50% 30%"
+  },
+  {
+    "keys": [
       "mystery:glorious-5",
       "set:glorious",
       "saint:santa-maria-reina"
