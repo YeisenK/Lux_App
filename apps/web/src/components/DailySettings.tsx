@@ -165,7 +165,7 @@ export function DailySettings() {
       <Modal open={explain} onClose={() => setExplain(false)} title="Notificaciones" variant="dialog">
         <p className="mb-2 text-sm">Lux puede avisarte cada día con el versículo (la referencia y sus primeras palabras) y, si quieres, con un recordatorio de lectura y otro de oración.</p>
         <ul className="mb-3 list-disc pl-5 text-sm">
-          <li>Todo ocurre en tu dispositivo: no hay servidor ni cuenta, y no se envía ningún dato.</li>
+          <li>Los recordatorios se calculan en tu dispositivo: para ellos no se envía ningún dato.</li>
           <li>Tú eliges las horas y puedes desactivarlas cuando quieras.</li>
           <li>{native ? 'Android te pedirá permiso para mostrar notificaciones.' : 'Tu navegador te pedirá permiso para mostrar notificaciones; solo aparecerán con la app abierta.'}</li>
         </ul>

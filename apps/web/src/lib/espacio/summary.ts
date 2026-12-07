@@ -50,8 +50,8 @@ export function buildStats(c: EspacioCounts): Stat[] {
 }
 
 /** Frase corta bajo el título; invita a empezar si no hay nada. */
-export function headline(stats: Stat[]): string {
-  if (!stats.length) return 'Aquí irá lo tuyo: lo que reces, leas, guardes y descargues, solo en este dispositivo.';
+export function headline(stats: Stat[], synced = false): string {
+  if (!stats.length) return `Aquí irá lo tuyo: lo que reces, leas, guardes y descargues, ${synced ? 'guardado en tu cuenta' : 'solo en este dispositivo'}.`;
   return stats.slice(0, 2).map((s) => `${s.value} ${s.label}`).join(' · ');
 }
 

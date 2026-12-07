@@ -12,6 +12,7 @@ import {
   saveCccNote, searchCcc, searchDocs, setLessonRead, toggleCccFavorite,
 } from '../../lib/formation/catalog';
 import { getDb } from '../../lib/db';
+import { useSaveWhere } from '@/lib/account/wording';
 
 function useFormation() {
   const [pack, setPack] = useState<FormationPack | null | undefined>(undefined);
@@ -107,6 +108,7 @@ function Tree({ nodes, pack, depth = 0 }: { nodes: CccNode[]; pack: FormationPac
 }
 
 function CccDetail({ pack, n }: { pack: FormationPack; n: number }) {
+  const { synced } = useSaveWhere();
   const hit = findCcc(pack, n);
   const [fav, setFav] = useState(false);
   const [note, setNote] = useState('');
@@ -130,7 +132,7 @@ function CccDetail({ pack, n }: { pack: FormationPack; n: number }) {
       <div className="mt-3 flex flex-wrap gap-2">
         <Chip active={fav} onClick={() => void toggleCccFavorite(n, `CEC ${n}: ${hit.node.title}`).then(setFav)}>{fav ? 'En favoritos' : 'Añadir a favoritos'}</Chip>
       </div>
-      <label className="mt-3 block text-[13px] text-muted" htmlFor="ccc-note">Nota personal (solo en este dispositivo)</label>
+      <label className="mt-3 block text-[13px] text-muted" htmlFor="ccc-note">Nota personal ({synced ? 'se guarda en tu cuenta' : 'solo en este dispositivo'})</label>
       <textarea id="ccc-note" value={note} onChange={(e) => { setNote(e.target.value); setSaved(false); }} rows={3} className="mt-1 w-full rounded-xl border border-line bg-sunken p-3 text-[15px]" />
       <button type="button" className="tap mt-2 rounded-lg border border-line px-4 py-2 text-[14px]" onClick={() => void saveCccNote(n, note).then(() => setSaved(true))}>{saved ? 'Guardada' : 'Guardar nota'}</button>
     </div>

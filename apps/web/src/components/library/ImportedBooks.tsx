@@ -104,7 +104,7 @@ export function ImportedBooks() {
     <Section title="Mis libros" action={<ImportBook />} className="!mb-10">
       {books && books.length === 0 && (
         <EmptyState icon="book" title="Aún no has importado libros">
-          Importa un EPUB, PDF, texto, Markdown, HTML o FB2 para leerlo aquí, con índice, subrayados y notas. Todo se guarda solo en este dispositivo.
+          Importa un EPUB, PDF, texto, Markdown, HTML o FB2 para leerlo aquí, con índice, subrayados y notas. Los archivos se quedan solo en este dispositivo.
         </EmptyState>
       )}
       {books && books.length > 0 && (

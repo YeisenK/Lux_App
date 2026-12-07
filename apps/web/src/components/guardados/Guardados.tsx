@@ -15,6 +15,7 @@ import { documentHref } from '@/lib/links';
 import { itemHref } from '@/lib/prayers/catalog';
 import { formatMB } from '@/lib/wallpapers/catalog';
 import { BookmarksPanel } from './BookmarksPanel';
+import { useSaveWhere } from '@/lib/account/wording';
 
 export type GuardadosTab = 'favoritas' | 'marcadores' | 'notas' | 'citas' | 'fondos' | 'libros';
 const TABS: { id: GuardadosTab; label: string }[] = [
@@ -160,6 +161,7 @@ function Libros() {
 }
 
 export function Guardados({ initialTab }: { initialTab?: GuardadosTab }) {
+  const { synced, here } = useSaveWhere();
   const sp = useSearchParams();
   const router = useRouter();
   const t = sp.get('t');
@@ -178,7 +180,7 @@ export function Guardados({ initialTab }: { initialTab?: GuardadosTab }) {
   const go = (id: GuardadosTab) => router.replace(`/guardados/?t=${id}`, { scroll: false });
   return (
     <div className="mx-auto max-w-2xl">
-      <ScreenHeader back="/mas/" title="Guardados" subtitle="Lo que has marcado, guardado solo en este dispositivo. Haz una copia de seguridad en Ajustes." />
+      <ScreenHeader back="/mas/" title="Guardados" subtitle={synced ? `Lo que has marcado, guardado ${here}.` : `Lo que has marcado, guardado ${here}. Haz una copia de seguridad en Ajustes.`} />
       <Tabs
         className="mb-6"
         variant="underline"

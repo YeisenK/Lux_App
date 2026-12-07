@@ -215,7 +215,7 @@ export function MiEspacio() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Hero week={week} headline={data && !stats.length ? headline(stats) : user ? 'Tu oración, tus lecturas y tus descargas. Sincronizado con tu cuenta.' : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
+      <Hero week={week} headline={data && !stats.length ? headline(stats, !!user) : user ? 'Tu oración, tus lecturas y tus descargas. Sincronizado con tu cuenta.' : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
       <AccountCard />
       <PreloadNotice compact />
       <Stats stats={stats} />
@@ -233,7 +233,7 @@ export function MiEspacio() {
             { title: 'Empieza a leer', detail: 'Tu lectura y tus novenas en curso aparecerán aquí', href: '/leer/', done: !!(hasContinue) },
             { title: 'Guarda una oración favorita', detail: 'Toca el corazón en cualquier oración o novena', href: '/oraciones/', done: !!(data.favs.length) },
             { title: 'Marca un versículo', detail: 'Tócalo en el lector y pulsa «Marcador»', href: '/leer/', done: !!(data.bookmarks.length) },
-            { title: 'Escribe en tu diario', detail: 'Privado: no sale de tu dispositivo', href: '/diario/', done: !!(diaryView) },
+            { title: 'Escribe en tu diario', detail: user ? 'Privado: solo tú lo ves, en tus dispositivos' : 'Privado: no sale de tu dispositivo', href: '/diario/', done: !!(diaryView) },
             { title: 'Crea tu plan de oración', detail: 'Oraciones, Rosario o novena, con recordatorio', href: '/rutinas/', done: !!(routines?.length) },
             { title: 'Trae tus propios libros', detail: 'Importa EPUB, PDF o texto a tu biblioteca', href: '/biblioteca/', done: !!(data.books.length) },
             { title: 'Elige un fondo de pantalla', detail: 'San Miguel, la Virgen, los santos… en alta resolución', href: '/fondos/', done: !!(wall && wall.count) },
@@ -279,7 +279,7 @@ export function MiEspacio() {
             <ListRow title="Reflexiones e intenciones" detail={`${plural(counts.diaryEntries, 'entrada', 'entradas')} · solo para ti`} href="/diario/" />
           </ListGroup>
         ) : (
-          <EmptyLink href="/diario/" title="Tu diario está vacío">Anota una reflexión, una gratitud o una intención de oración. Es privado y no sale del dispositivo.</EmptyLink>
+          <EmptyLink href="/diario/" title="Tu diario está vacío">Anota una reflexión, una gratitud o una intención de oración. {user ? 'Es privado: solo tú lo ves, en tus dispositivos.' : 'Es privado y no sale del dispositivo.'}</EmptyLink>
         )}
       </Section></Rise>)}
 
@@ -353,7 +353,7 @@ export function MiEspacio() {
         <ListGroup>
           <ListRow title="Ajustes" detail="Apariencia, lectura, oración y copia de seguridad" href="/ajustes/" />
           <ListRow title="Fuentes y licencias" detail="Procedencia de cada texto" href="/fuentes/" />
-          <ListRow title="Acerca de Lux" detail="Código abierto, sin cuenta, todo en tu dispositivo" href="/fuentes/" />
+          <ListRow title="Acerca de Lux" detail={user ? 'Código abierto · sincronizado con tu cuenta' : 'Código abierto, sin cuenta, todo en tu dispositivo'} href="/fuentes/" />
         </ListGroup>
       </Section></Rise>
 

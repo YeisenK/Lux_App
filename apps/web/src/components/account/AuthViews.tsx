@@ -170,7 +170,7 @@ function VerificationSent({ email, next }: { email: string; next: string }) {
     }
   }
   return (
-    <AuthPage art="category:accion-de-gracias" title="Revisa tu correo" subtitle={<>Te hemos enviado un enlace de verificación a <strong className="text-fg">{email}</strong>.</>}>
+    <AuthPage art="set:glorious" title="Revisa tu correo" subtitle={<>Te hemos enviado un enlace de verificación a <strong className="text-fg">{email}</strong>.</>}>
       <div data-testid="registro-ok" className="rounded-md border border-line bg-bg/40 p-4 md:bg-sunken/60">
         <StatusMark kind="mail" tone="info" className="!mb-3" />
         <p className="text-[15px] leading-relaxed">Tu cuenta ya está creada y puedes empezar a usarla. Verificar el correo nos permite ayudarte si olvidas la contraseña.</p>
@@ -237,10 +237,10 @@ export function RestablecerView() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   if (mode === 'off') return <AccountsOff title="Nueva contraseña" />;
-  if (token === undefined) return <AuthPage art="category:manana" title="Nueva contraseña"><span className="sr-only" role="status">Cargando…</span></AuthPage>;
+  if (token === undefined) return <AuthPage art="category:espiritu-santo" title="Nueva contraseña"><span className="sr-only" role="status">Cargando…</span></AuthPage>;
   if (!token) {
     return (
-      <AuthPage art="category:manana" title="Nueva contraseña">
+      <AuthPage art="category:espiritu-santo" title="Nueva contraseña">
         <div className="auth-err"><StatusMark kind="alert" tone="error" /><Banner tone="error">Este enlace no es válido. Pide uno nuevo.</Banner></div>
         <Link href={ACCOUNT_ROUTES.recuperar} className="btn mt-4 w-full">Pedir un enlace nuevo</Link>
       </AuthPage>
@@ -267,7 +267,7 @@ export function RestablecerView() {
   }
   if (done) {
     return (
-      <AuthPage art="category:manana" title="Contraseña cambiada">
+      <AuthPage art="category:espiritu-santo" title="Contraseña cambiada">
         <div data-testid="restablecer-ok" className="auth-err">
           <StatusMark />
           <Banner tone="ok">Listo: ya puedes entrar con tu nueva contraseña. Hemos cerrado la sesión en tus otros dispositivos.</Banner>
@@ -277,7 +277,7 @@ export function RestablecerView() {
     );
   }
   return (
-    <AuthPage art="category:manana" title="Nueva contraseña" subtitle="Elige una contraseña que no uses en otros sitios.">
+    <AuthPage art="category:espiritu-santo" title="Nueva contraseña" subtitle="Elige una contraseña que no uses en otros sitios.">
       <form onSubmit={submit} noValidate aria-label="Restablecer la contraseña">
         {error && (
           <Banner tone="error" className="auth-err mb-4">
@@ -313,7 +313,7 @@ export function VerificarView() {
   }, [mode, token, setUser]);
   if (mode === 'off') return <AccountsOff title="Verificar correo" />;
   return (
-    <AuthPage art="category:accion-de-gracias" title="Verificar correo">
+    <AuthPage art="set:glorious" title="Verificar correo">
       {state === 'loading' && <div role="status" className="rounded-md border border-line bg-surface p-4"><span className="sr-only">Verificando…</span><div className="skeleton h-5 w-2/3 rounded-md" /></div>}
       {state === 'ok' && (
         <div data-testid="verificar-ok" className="auth-err">

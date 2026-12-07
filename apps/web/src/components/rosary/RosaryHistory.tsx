@@ -8,6 +8,7 @@ import { deleteSession, rosaryStats } from '@/lib/rosary/sessions';
 import { TrashIcon } from '../icons/Sacred';
 import { EmptyState, IconButton, ListGroup, ListRow, ScreenHeader, Section, Loading } from '../ui';
 import { ROSARY_HISTORY_KEY, useRosaryHistory } from './hooks';
+import { useSaveWhere } from '@/lib/account/wording';
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
@@ -19,6 +20,7 @@ function Stat({ value, label }: { value: number; label: string }) {
 }
 
 export function RosaryHistory() {
+  const { here } = useSaveWhere();
   const { settings } = useSettings();
   const qc = useQueryClient();
   const q = useRosaryHistory();
@@ -33,7 +35,7 @@ export function RosaryHistory() {
 
   return (
     <>
-      <ScreenHeader title="Mi historial" back="/rosario/" subtitle="Los Rosarios que has rezado, guardados solo en este dispositivo." />
+      <ScreenHeader title="Mi historial" back="/rosario/" subtitle={`Los Rosarios que has rezado, guardados ${here}.`} />
       {q.isLoading ? (
         <Loading rows={4} />
       ) : rows.length === 0 ? (
