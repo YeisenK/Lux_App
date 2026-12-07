@@ -7,6 +7,7 @@
 import { useEffect, useLayoutEffect, type RefObject } from 'react';
 import { markSwipeBack } from '@/lib/motion/useRouteTransition';
 import { routeDepth } from '@/lib/motion/routes';
+import { stripBase } from '@/lib/base';
 import { dur, EASE_OUT, inNative, reducedMotion } from '@/lib/motion/tokens';
 
 const EDGE = 20;
@@ -23,7 +24,7 @@ export function EdgeSwipeBack({ mainRef, path }: { mainRef: RefObject<HTMLElemen
     const main = mainRef.current;
     if (!main) return;
     let active = false, dragging = false, sx = 0, sy = 0, dx = 0, w = 1, v = 0, lt = 0, lx = 0;
-    const canGoBack = () => routeDepth(location.pathname) > 0 && history.length > 1 && document.body.style.overflow !== 'hidden';
+    const canGoBack = () => routeDepth(stripBase(location.pathname)) > 0 && history.length > 1 && document.body.style.overflow !== 'hidden';
 
     const reset = (animate: boolean) => {
       if (!animate) { main.style.transform = ''; main.style.opacity = ''; return; }
