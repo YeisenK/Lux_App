@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import { go } from './go';
 
 /**
  * e2e de cuentas y sincronización. Necesitan la API real:
@@ -9,6 +10,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
  *            API_PROXY=http://127.0.0.1:8787 PORT=46xx node scripts/serve-out.mjs
  *   3.       E2E_API=1 E2E_BASE_URL=http://localhost:46xx E2E_MAILDIR=<directorio de correos de la API> \
  *            npx playwright test -c playwright.accounts.config.ts
+ * En subcarpeta: compila con NEXT_PUBLIC_BASE_PATH=/lux, sirve con BASE_PATH=/lux y añade E2E_BASE_PATH=/lux.
  * Sin `E2E_API` se saltan (las e2e estáticas normales compilan en modo `off`).
  */
 test.skip(!process.env.E2E_API, 'Define E2E_API (y sirve la web con NEXT_PUBLIC_ACCOUNTS=required y API_PROXY) para ejecutar estas pruebas.');
@@ -23,7 +25,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function register(page: Page, email: string, password = PASSWORD) {
-  await page.goto('/registro/');
+  await go(page, '/registro/');
   await page.getByLabel('Correo', { exact: true }).fill(email);
   await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
@@ -33,7 +35,7 @@ async function register(page: Page, email: string, password = PASSWORD) {
 }
 
 async function login(page: Page, email: string, password = PASSWORD) {
-  await page.goto('/entrar/');
+  await go(page, '/entrar/');
   await page.getByLabel('Correo', { exact: true }).fill(email);
   await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
@@ -41,7 +43,7 @@ async function login(page: Page, email: string, password = PASSWORD) {
 }
 
 async function logout(page: Page) {
-  await page.goto('/cuenta/');
+  await go(page, '/cuenta/');
   await page.getByTestId('logout').click();
   await expect(page).toHaveURL(/\/entrar\//);
 }
@@ -80,7 +82,7 @@ async function idbAll(page: Page, store: string): Promise<Record<string, unknown
 }
 
 async function syncNow(page: Page) {
-  await page.goto('/cuenta/');
+  await go(page, '/cuenta/');
   const btn = page.getByRole('button', { name: /Sincronizar ahora/ });
   await expect(btn).toBeEnabled();
   await btn.click();
@@ -99,22 +101,22 @@ test('registro → recargar → sigue dentro', async ({ page }) => {
   await page.reload();
   await expect(page).not.toHaveURL(/\/entrar\//);
   await expect(page.getByTestId('home-grid')).toBeVisible();
-  await page.goto('/cuenta/');
+  await go(page, '/cuenta/');
   await expect(page.getByTestId('verified-state')).toContainText('sin verificar');
 });
 
 test('cerrar sesión → ruta privada → /entrar/', async ({ page }) => {
   await register(page, mail('out'));
   await logout(page);
-  await page.goto('/diario/');
+  await go(page, '/diario/');
   await expect(page).toHaveURL(/\/entrar\/\?next=/);
   // Las rutas públicas siguen abiertas.
-  await page.goto('/fuentes/');
+  await go(page, '/fuentes/');
   await expect(page).toHaveURL(/\/fuentes\//);
 });
 
 test('credenciales incorrectas muestran un error claro', async ({ page }) => {
-  await page.goto('/entrar/');
+  await go(page, '/entrar/');
   await page.getByLabel('Correo', { exact: true }).fill(mail('nadie'));
   await page.getByLabel('Contraseña', { exact: true }).fill('no-es-esta-1');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
@@ -162,7 +164,7 @@ test('recuperar la contraseña con el enlace del correo', async ({ page }) => {
   await logout(page);
 
   const before = Date.now() - 1000;
-  await page.goto('/recuperar/');
+  await go(page, '/recuperar/');
   await page.getByLabel('Correo', { exact: true }).fill(email);
   await page.getByRole('button', { name: 'Enviar enlace' }).click();
   await expect(page.getByTestId('recuperar-ok')).toContainText('Si existe una cuenta');
@@ -170,7 +172,7 @@ test('recuperar la contraseña con el enlace del correo', async ({ page }) => {
   let link: string | null = null;
   await expect.poll(async () => (link = await findResetLink(maildir!, email, before)), { timeout: 15_000 }).not.toBeNull();
   const url = new URL(link!);
-  await page.goto(`/restablecer/${url.search}`);
+  await go(page, `/restablecer/${url.search}`);
   const nueva = 'Otra-contraseña-2';
   await page.getByLabel('Nueva contraseña', { exact: true }).fill(nueva);
   await page.getByLabel('Repite la contraseña', { exact: true }).fill(nueva);

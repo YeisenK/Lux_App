@@ -10,6 +10,7 @@
  * También guarda y restaura el scroll de las listas (`scroll.ts`).
  */
 import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { stripBase } from '../base';
 import { hasShared } from './shared';
 import { navKind, restoresScroll } from './routes';
 import { loadScroll, restoreScroll, saveScroll, scrollKey } from './scroll';
@@ -96,7 +97,7 @@ function install() {
     if (a) {
       if (a.target && a.target !== '_self') return;
       if (a.origin !== location.origin || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.hasAttribute('download')) return;
-      if (norm(a.pathname) === norm(location.pathname)) return;
+      if (norm(stripBase(a.pathname)) === norm(stripBase(location.pathname))) return;
       flush();
       snapshot();
     } else if (t?.closest?.('button[aria-label="Volver"]')) {
@@ -106,8 +107,8 @@ function install() {
   }, true);
   window.addEventListener('scroll', () => {
     if (st.snap && performance.now() - st.snap.at > 50) dropSnap();
-    if (st.rendered == null || norm(location.pathname) !== st.rendered) return;
-    st.pend = { key: scrollKey(location.pathname, location.search), y: window.scrollY };
+    if (st.rendered == null || norm(stripBase(location.pathname)) !== st.rendered) return;
+    st.pend = { key: scrollKey(stripBase(location.pathname), location.search), y: window.scrollY };
     clearTimeout(st.timer);
     st.timer = setTimeout(flush, 150);
   }, { passive: true });
