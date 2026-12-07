@@ -47,7 +47,7 @@ export function HorasRoute() {
   const week = plan ? ['I', 'II', 'III', 'IV'][plan.psalterWeek - 1] : null;
   return (
     <PrayerScreen focus>
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-read">
         <PageHeader
           back="/orar/"
           title="Oración de las Horas"

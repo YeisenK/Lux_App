@@ -261,7 +261,7 @@ export function RoutinePlayer({ routine, initial }: { routine: RoutineRow; initi
 
 function Shell({ children, art }: { children: React.ReactNode; art?: string }) {
   return (
-    <div className="theme-prayer fixed inset-0 z-50 flex flex-col bg-bg text-fg" style={SAFE} role="region" aria-label="Rutina de oración">
+    <div className="theme-prayer fixed inset-0 z-50 flex flex-col overflow-hidden bg-bg text-fg" style={SAFE} role="region" aria-label="Rutina de oración">
       {art && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={art} alt="" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full scale-110 object-cover opacity-25 blur-2xl" />

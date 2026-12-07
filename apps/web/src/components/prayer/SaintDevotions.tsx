@@ -20,11 +20,11 @@ export function SaintDevotions() {
   const sel = s ? groups.find((g) => g.id === s) : null;
 
   if (s) {
-    if (!sel) return (<div className="mx-auto max-w-2xl"><ScreenHeader back="/oraciones/santos/" title="Santo o advocación" /><EmptyState icon="star" title="Sin devociones para este santo" /></div>);
+    if (!sel) return (<div className="mx-auto max-w-read"><ScreenHeader back="/oraciones/santos/" title="Santo o advocación" /><EmptyState icon="star" title="Sin devociones para este santo" /></div>);
     const info = SAINT_PATRONAGE[sel.id];
     const inSantoral = !!saints?.byId.has(sel.id);
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-read">
         <ScreenHeader back="/oraciones/santos/" eyebrow="Por santo o advocación" title={nameOf(sel.id)} subtitle={info?.patronage} />
         {inSantoral && <p className="mb-6"><Link href={`/santo/?id=${encodeURIComponent(sel.id)}`} className="tap inline-flex min-h-[44px] items-center rounded-lg px-5 text-sm ring-1 ring-line hover:bg-sunken">Ver su vida en el santoral</Link></p>}
         {sel.novenas.length > 0 && (
@@ -43,7 +43,7 @@ export function SaintDevotions() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ScreenHeader back="/orar/" title="Por santo o advocación" subtitle="Novenas, oraciones y letanías agrupadas por el santo o la advocación a quien se dirigen." />
       {groups.length === 0 ? <EmptyState icon="star" title="Aún no hay devociones por santo" /> : (
         <ListGroup>

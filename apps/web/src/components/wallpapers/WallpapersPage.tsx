@@ -47,7 +47,7 @@ export function WallpapersPage() {
   const usedBytes = (catalog?.items ?? []).filter((w) => have.has(w.id)).reduce((a, w) => a + w.bytes, 0);
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <ScreenHeader back="/mas/" title="Fondos de pantalla" subtitle="Cuadros de dominio público en 1440 × 3120, la resolución de los Galaxy S Ultra. Se descargan aparte: solo ocupan espacio los que eliges." />
 
       {q.isLoading && <Loading variant="cards" rows={5}>Cargando el catálogo…</Loading>}

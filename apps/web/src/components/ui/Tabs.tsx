@@ -14,6 +14,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { hapticFor } from '@/lib/native/haptics';
+import { ChevronLeft, ChevronRight } from '../Icons';
 
 export type TabOption<T extends string> = {
   value: T;
@@ -37,7 +38,7 @@ export type TabsProps<T extends string> = {
   className?: string;
 };
 
-const FADE = 28;
+const FADE = 44;
 /** Margen lateral de la línea del subrayado respecto al botón (px). */
 const LINE_INSET = 10;
 
@@ -136,6 +137,13 @@ export function Tabs<T extends string>({ value, options, onChange: onChangeProp,
     btnRefs.current.get(o.value)?.focus();
   };
 
+  /** Con ratón: desplaza la fila casi una pantalla hacia el lado que tiene más opciones. */
+  const nudge = (dir: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const arrowCls = 'absolute top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-raised text-muted shadow-card ring-1 ring-line hover:text-fg [@media(hover:hover)_and_(pointer:fine)]:grid';
+
   const mask = `linear-gradient(to right, ${edge.l ? 'transparent' : '#000'} 0, #000 ${FADE}px, #000 calc(100% - ${FADE}px), ${edge.r ? 'transparent' : '#000'} 100%)`;
   const scrollerCls = `overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${bleed ? '-mx-5 px-5 md:mx-0 md:px-0' : ''}`;
   const trackCls = seg
@@ -178,6 +186,17 @@ export function Tabs<T extends string>({ value, options, onChange: onChangeProp,
           })}
         </div>
       </div>
+      {/* Con ratón, flechas en los extremos que tienen más opciones (el difuminado ya avisa en táctil). */}
+      {edge.l && (
+        <button type="button" tabIndex={-1} aria-hidden onClick={() => nudge(-1)} className={`${arrowCls} left-1`}>
+          <ChevronLeft />
+        </button>
+      )}
+      {edge.r && (
+        <button type="button" tabIndex={-1} aria-hidden onClick={() => nudge(1)} className={`${arrowCls} right-1`}>
+          <ChevronRight />
+        </button>
+      )}
     </div>
   );
 }

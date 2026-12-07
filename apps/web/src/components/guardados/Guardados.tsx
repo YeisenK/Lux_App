@@ -179,7 +179,7 @@ export function Guardados({ initialTab }: { initialTab?: GuardadosTab }) {
   }, [tab]);
   const go = (id: GuardadosTab) => router.replace(`/guardados/?t=${id}`, { scroll: false });
   return (
-    <div className="mx-auto max-w-2xl">
+    <div>
       <ScreenHeader back="/mas/" title="Guardados" subtitle={synced ? `Lo que has marcado, guardado ${here}.` : `Lo que has marcado, guardado ${here}. Haz una copia de seguridad en Ajustes.`} />
       <Tabs
         className="mb-6"

@@ -206,7 +206,7 @@ export function Search() {
   const docsEmpty = dd?.total === 0;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <ScreenHeader title="Buscar" subtitle="Versículos, oraciones, novenas y obras de tu biblioteca, a la vez." />
       {(
         <form onSubmit={submit} role="search" className="mb-4 flex gap-2">

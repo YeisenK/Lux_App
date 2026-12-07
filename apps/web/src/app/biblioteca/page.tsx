@@ -59,7 +59,7 @@ export default function Page() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <ScreenHeader back="/mas/" title="Tu biblioteca" subtitle="Biblias y obras instaladas en este dispositivo, por colección, y tus libros propios." />
       <div className="-mt-2 mb-6 flex flex-wrap gap-2">
         <Link href="/guardados/?t=notas" className="tap inline-flex min-h-[40px] items-center rounded-lg border border-line px-4 text-[14px] hover:bg-sunken">Subrayados y notas</Link>

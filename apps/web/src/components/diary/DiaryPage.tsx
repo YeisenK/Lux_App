@@ -124,7 +124,7 @@ export function DiaryPage() {
   const hasAny = (monthEntries?.length ?? 0) > 0 || (allEntries?.length ?? 0) > 0;
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ScreenHeader back="/mas/" title="Mi diario" subtitle="Reflexiones, propósitos e intenciones. Solo tú lo ves: se guarda en este dispositivo." />
 
       <button type="button" onClick={() => setEditor({ date: editDate })} className="btn btn-primary mb-6 w-full">

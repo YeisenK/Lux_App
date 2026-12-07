@@ -27,7 +27,7 @@ export function TodaySkeleton() {
 export function HeroSkeleton({ link = true, className = 'mb-8' }: { link?: boolean; className?: string }) {
   return (
     <div className={className} aria-hidden="true">
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface shadow-card">
+      <div className="relative aspect-[16/10] w-full lg:aspect-[2/1] xl:aspect-[5/2] overflow-hidden rounded-md border border-line bg-surface shadow-card">
         <Skeleton className="absolute inset-0 rounded-none opacity-60" />
         <div className="absolute inset-x-4 bottom-4">
           <Skeleton className="h-6 w-3/5 rounded-md" />
