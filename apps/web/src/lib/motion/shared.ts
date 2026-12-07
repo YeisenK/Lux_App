@@ -10,6 +10,8 @@ interface Pending { src: string; rect: DOMRect; at: number; focus?: string; hold
 let pending: Pending | null = null;
 let flewAt = -1e9;
 const MAX_AGE = 800;
+/** Duración total del vuelo (incluye el fundido final de la capa). */
+const FLY_MS = 260;
 
 export function markShared(el: Element, src: string | undefined, focus?: string) {
   if (!src || reducedMotion()) return;
@@ -61,19 +63,21 @@ export function flyShared(src: string | undefined, target: HTMLElement, content?
   clearTimeout(p.timer);
   pending = null;
   flewAt = performance.now();
-  // El texto de la cabecera espera a que la imagen aterrice (la capa en vuelo lo taparía); se muestra con un fundido.
+  // El texto de la cabecera NO espera a que aterrice la imagen: entra a la vez que vuela (fundido con un pequeño
+  // retraso). Se oculta ya, de forma síncrona (estamos en un layout effect, antes de pintar), para que no parpadee.
   if (content) content.style.opacity = '0';
   const reveal = () => {
-    if (!content) return;
+    if (!content || content.style.opacity === '') return;
     content.style.opacity = '';
-    content.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: dur('fast', 180), easing: 'linear' });
+    content.animate?.([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: dur('fast', 180), delay: 40, easing: EASE_OUT, fill: 'backwards' });
   };
-  const safety = setTimeout(reveal, 900);
+  const safety = setTimeout(reveal, 600);
+  reveal();
   // Se mide en el siguiente cuadro: Next ya habrá puesto el scroll de la pantalla nueva arriba.
   requestAnimationFrame(() => {
     const d = target.getBoundingClientRect();
     const s = p.rect;
-    if (d.width < 8 || d.height < 8 || s.width < 8 || s.height < 8) { clearTimeout(safety); p.hold.remove(); reveal(); return; }
+    if (d.width < 8 || d.height < 8 || s.width < 8 || s.height < 8) { clearTimeout(safety); p.hold.remove(); return; }
     const layer = document.createElement('div');
     layer.setAttribute('aria-hidden', 'true');
     // Capa del tamaño del destino (la imagen cubre con object-fit); se encoge uniformemente hasta cubrir el origen
@@ -100,19 +104,15 @@ export function flyShared(src: string | undefined, target: HTMLElement, content?
     layer.style.clipPath = from;
     const grow = layer.animate(
       [
-        { transform: `translate(${tx}px, ${ty}px) scale(${k})`, clipPath: from },
-        { transform: 'translate(0, 0) scale(1)', clipPath: 'inset(0px 0px 0px 0px round 0px)' },
+        { transform: `translate(${tx}px, ${ty}px) scale(${k})`, clipPath: from, opacity: 1, easing: EASE_OUT },
+        { transform: 'translate(0, 0) scale(1)', clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1, offset: 0.4 },
+        // La cabecera real (misma imagen, nítida) queda debajo: la capa se funde en el último tramo, sin corte ni cambio de aspecto.
+        { transform: 'translate(0, 0) scale(1)', clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 0 },
       ],
-      { duration: dur('slow', 380), easing: EASE_OUT, fill: 'forwards' },
+      { duration: FLY_MS, easing: 'linear', fill: 'forwards' },
     );
-    grow.onfinish = () => {
-      clearTimeout(safety);
-      reveal();
-      // La cabecera real queda debajo; se funde la capa para no dejar un corte.
-      const out = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur('press', 140), easing: 'linear', fill: 'forwards' });
-      out.onfinish = out.oncancel = () => layer.remove();
-    };
-    grow.oncancel = () => { clearTimeout(safety); reveal(); layer.remove(); };
+    grow.onfinish = () => { clearTimeout(safety); layer.remove(); };
+    grow.oncancel = () => { clearTimeout(safety); layer.remove(); };
   });
   return true;
 }

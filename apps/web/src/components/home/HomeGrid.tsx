@@ -426,7 +426,7 @@ export function HomeGrid({ layout, editing, onEnterEdit, onExitEdit, onChange, r
       {!editing && hint && layout.length > 0 && <p className="mb-4 px-1 text-center text-[12.5px] text-muted" data-testid="home-hint">Mantén pulsada una tarjeta para personalizar tu Inicio</p>}
 
       {editing && (
-        <div className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95 backdrop-blur-xl" data-testid="home-edit-bar">
+        <div className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95" data-testid="home-edit-bar">
           <div className="mx-auto flex max-w-2xl items-center gap-3 px-5 py-3">
             <button type="button" className="btn flex-1 gap-2" onClick={() => { haptic('tick'); setSheet(true); }}>
               <PlusIcon small />Añadir{hidden.length > 0 && <span className="rounded-full bg-sunken px-1.5 text-[12px] text-muted">{hidden.length}</span>}
