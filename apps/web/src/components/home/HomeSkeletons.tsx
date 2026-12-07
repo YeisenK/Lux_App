@@ -8,12 +8,12 @@ import { Skeleton, SkeletonLines } from '../ui';
 export function TodaySkeleton() {
   return (
     <div className="mb-8" aria-hidden="true" data-testid="skeleton-today">
-      <div className="rounded-md border border-line border-t-2 border-t-line bg-surface p-4">
+      <div className="rounded-md border border-line border-t-2 border-t-line bg-surface p-4 shadow-card">
         <Skeleton className="h-3 w-40" />
         <Skeleton className="mt-2.5 h-[1.3rem] w-3/5 rounded-md" />
         <Skeleton className="mt-3 h-3 w-48" />
       </div>
-      <div className="mt-3 rounded-md border border-line bg-surface p-4">
+      <div className="mt-3 rounded-md border border-line bg-surface p-4 shadow-card">
         <Skeleton className="h-3 w-32" />
         <Skeleton className="mt-3 h-5 w-24 rounded-md" />
         <SkeletonLines lines={4} className="mt-4" />
@@ -27,7 +27,7 @@ export function TodaySkeleton() {
 export function HeroSkeleton({ link = true, className = 'mb-8' }: { link?: boolean; className?: string }) {
   return (
     <div className={className} aria-hidden="true">
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface shadow-card">
         <Skeleton className="absolute inset-0 rounded-none opacity-60" />
         <div className="absolute inset-x-4 bottom-4">
           <Skeleton className="h-6 w-3/5 rounded-md" />
@@ -43,7 +43,7 @@ export function HeroSkeleton({ link = true, className = 'mb-8' }: { link?: boole
 /** Tarjeta plana con filete (tiempo litúrgico). */
 export function FlatCardSkeleton({ className = 'mb-8' }: { className?: string }) {
   return (
-    <div className={`rounded-md border border-line border-t-2 border-t-line bg-surface p-5 ${className}`} aria-hidden="true">
+    <div className={`rounded-md border border-line border-t-2 border-t-line bg-surface p-5 shadow-card ${className}`} aria-hidden="true">
       <Skeleton className="h-3 w-44" />
       <Skeleton className="mt-3 h-6 w-2/3 rounded-md" />
       <SkeletonLines lines={2} className="mt-4" />
@@ -56,7 +56,7 @@ export function SectionRowsSkeleton({ rows = 2 }: { rows?: number }) {
   return (
     <div className="mb-8" aria-hidden="true">
       <Skeleton className="mb-3 h-5 w-40 rounded-md" />
-      <div className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface">
+      <div className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface shadow-card">
         {Array.from({ length: rows }, (_, i) => (
           <div key={i} className="flex min-h-[64px] items-center gap-3 px-4 py-3">
             <span className="min-w-0 flex-1 space-y-2">

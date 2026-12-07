@@ -65,7 +65,7 @@ export function SeasonHighlight({ date, className = '' }: { date?: string; class
   const others = seasons.slice(1, 3);
   return (
     <section className={`mb-8 ${className}`} data-testid="season-highlight" data-season={def.id} aria-label={`Temporada: ${def.name}`}>
-      <div className="rounded-md border border-line border-t-2 border-t-lit bg-surface p-5">
+      <div className="rounded-md border border-line border-t-2 border-t-lit bg-surface p-5 shadow-card">
         <p className="text-[12px] text-muted">
           {main.length > 1 ? `Día ${main.dayIndex} de ${main.length}` : 'Hoy'} · hasta el {formatLongDate(main.range.end).split(',')[1]?.trim()}
         </p>

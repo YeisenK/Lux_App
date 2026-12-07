@@ -65,16 +65,16 @@ function CountUp({ n }: { n: number }) {
 }
 
 /** Cabecera: resumen personal con las cifras reales (solo las que existen). El color viene del tiempo litúrgico (--lit). */
-function Hero({ stats, headline, week }: { stats: { id: string; value: string; label: string; href: string }[]; headline: string; week: ReturnType<typeof weekProgress> | null }) {
+function Hero({ headline, week }: { headline: string; week: ReturnType<typeof weekProgress> | null }) {
   return (
-    <section aria-label="Resumen" className="esp-hero esp-rise relative mb-6 overflow-hidden rounded-3xl border border-line bg-surface px-5 pb-5 pt-6 shadow-sm">
+    <section aria-label="Resumen" className="esp-hero esp-rise relative mb-3 overflow-hidden rounded-md border border-line bg-surface px-5 pb-5 pt-6 shadow-card">
       <div className="esp-grain pointer-events-none absolute inset-0" aria-hidden />
       <div className="esp-drift pointer-events-none absolute -right-6 -top-6 text-lit-text opacity-[0.12]" aria-hidden><LuxLogo size={150} showName={false} /></div>
       <p className="label-lit relative">Tu camino en Lux</p>
       <h1 className="h-page relative mt-1">Mi espacio</h1>
       <p className="relative mt-1 max-w-[34ch] text-[14px] leading-snug text-muted">{headline}</p>
       {week && week.count > 0 && (
-        <div className="relative mt-5 rounded-2xl border border-line bg-bg/50 px-4 py-3 backdrop-blur-sm" role="group" aria-label={`Oración de los últimos 7 días: ${week.count} de 7`}>
+        <div className="relative mt-5 rounded-md border border-line bg-bg/50 px-4 py-3 backdrop-blur-sm" role="group" aria-label={`Oración de los últimos 7 días: ${week.count} de 7`}>
           <div className="flex items-baseline justify-between">
             <span className="text-[13px] font-semibold">Esta semana</span>
             <span className="text-[12.5px] text-muted tabular-nums"><span className="font-semibold text-lit-text"><RollingNumber value={week.count} /></span> de 7 días rezados</span>
@@ -95,16 +95,21 @@ function Hero({ stats, headline, week }: { stats: { id: string; value: string; l
           </ol>
         </div>
       )}
-      {stats.length > 0 && (
-        <div className={`relative mt-4 grid overflow-hidden rounded-2xl border border-line bg-bg/50 backdrop-blur-sm ${stats.length >= 3 ? 'grid-cols-3' : stats.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-          {stats.slice(0, 6).map((s, i) => (
-            <Link key={s.id} href={s.href} className={`esp-press flex min-h-[76px] flex-col justify-center px-3 py-3 hover:bg-sunken/60 ${i % Math.min(3, stats.length) ? 'border-l border-line' : ''} ${i >= 3 ? 'border-t border-line' : ''}`}>
-              <span className="text-[1.7rem] font-semibold leading-none tabular-nums tracking-tight"><CountUp n={Number(s.value)} /></span>
-              <span className="mt-1 line-clamp-2 text-[11.5px] leading-tight text-muted">{s.label}</span>
-            </Link>
-          ))}
-        </div>
-      )}
+    </section>
+  );
+}
+
+/** Estadísticas: una tarjeta por cifra (rueda al entrar en pantalla), todas iguales y con la misma sombra fina. Solo las que existen. */
+function Stats({ stats }: { stats: { id: string; value: string; label: string; href: string }[] }) {
+  if (!stats.length) return <div className="mb-6" />;
+  return (
+    <section aria-label="Tus cifras" className="esp-rise mb-6 grid grid-cols-3 gap-3" style={{ ['--i' as string]: 1 }} data-testid="espacio-stats">
+      {stats.slice(0, 6).map((s) => (
+        <Link key={s.id} href={s.href} className="esp-press flex min-h-[84px] flex-col justify-between rounded-md border border-line bg-surface px-3 py-3 shadow-card hover:bg-sunken/60">
+          <span className="text-[1.6rem] font-semibold leading-none tabular-nums tracking-tight"><CountUp n={Number(s.value)} /></span>
+          <span className="mt-2 line-clamp-2 text-[12px] leading-tight text-muted">{s.label}</span>
+        </Link>
+      ))}
     </section>
   );
 }
@@ -115,7 +120,7 @@ function QuickActions({ items }: { items: { icon: string; label: string; href: s
     <nav aria-label="Accesos directos" className="mb-8 grid grid-cols-4 gap-2">
       {items.map((q, i) => (
         <Link key={q.href + q.label} href={q.href} style={{ ['--i' as string]: i }} className="esp-press esp-rise group flex min-h-[44px] flex-col items-center gap-1.5 rounded-xl py-1 text-center">
-          <span className="relative grid h-14 w-14 place-items-center rounded-[1.1rem] border border-line bg-gradient-to-b from-surface to-sunken text-lit-text shadow-[0_1px_2px_rgb(0_0_0/0.08),inset_0_1px_0_rgb(255_255_255/0.06)] transition-colors group-hover:bg-sunken">
+          <span className="relative grid h-14 w-14 place-items-center rounded-md border border-line bg-surface text-lit-text shadow-card transition-colors group-hover:bg-sunken">
             {QUICK_ICONS[q.icon]}
           </span>
           <span className="text-[12px] font-medium leading-tight">{q.label}</span>
@@ -206,7 +211,8 @@ export function MiEspacio() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Hero week={week} stats={stats} headline={data && !stats.length ? headline(stats) : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
+      <Hero week={week} headline={data && !stats.length ? headline(stats) : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
+      <Stats stats={stats} />
       <QuickActions
         items={[
           { icon: 'heart', label: 'Favoritas', href: '/guardados/?t=favoritas' },
@@ -298,7 +304,7 @@ export function MiEspacio() {
           <>
             <Rail>
               {wall.thumbs.map((t) => (
-                <Link key={t.id} href="/fondos/" className="esp-press relative block aspect-[9/16] w-[88px] shrink-0 overflow-hidden rounded-xl border border-line bg-night shadow-[0_4px_12px_rgb(0_0_0/0.22)] ring-1 ring-inset ring-white/10">
+                <Link key={t.id} href="/fondos/" className="esp-press relative block aspect-[9/16] w-[88px] shrink-0 overflow-hidden rounded-md border border-line bg-night shadow-card">
                   <ArtImage src={t.url} />
                   <span className="sr-only">Fondo descargado</span>
                 </Link>

@@ -3,7 +3,7 @@
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useSettings } from '@/hooks/useSettings';
 import { VoicePicker } from '../audio/VoicePicker';
-import { Toggle, TextSizeControl } from '../ui';
+import { SettingsGroup, Toggle, TextSizeControl } from '../ui';
 
 export function PrayerSettings() {
   const { settings: s, update } = useSettings();
@@ -18,8 +18,7 @@ export function PrayerSettings() {
   };
 
   return (
-    <section className="card mb-4" aria-labelledby="or">
-      <h2 id="or" className="mb-3 h-section leading-tight">Oración</h2>
+<SettingsGroup id="or" title="Oración">
 
       <div className="mb-4 flex items-center justify-between gap-3">
         <span className="text-sm font-medium">Tamaño de letra de las oraciones ({Math.round(s.prayerFontScale * 100)}%)</span>
@@ -52,6 +51,6 @@ export function PrayerSettings() {
       <div className="mt-4">
         <VoicePicker />
       </div>
-    </section>
+    </SettingsGroup>
   );
 }

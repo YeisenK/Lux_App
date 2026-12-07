@@ -67,12 +67,12 @@ function SearchBox() {
 }
 
 /** Esqueleto de una sección: título y su contenido con la forma real (`hero`, carrusel o lista). */
-function CardSkeleton({ shape = 'hero' }: { shape?: 'hero' | 'rail' | 'list' }) {
+function CardSkeleton({ shape = 'hero', kind = 'art' }: { shape?: 'hero' | 'rail' | 'list'; kind?: 'art' | 'cover' }) {
   return (
     <div aria-hidden className="mb-8">
       <Skeleton className="mb-3 h-[1.25rem] w-40 rounded" />
       {shape === 'hero' && <SkeletonHero />}
-      {shape === 'rail' && <SkeletonRail />}
+      {shape === 'rail' && <SkeletonRail kind={kind} />}
       {shape === 'list' && <SkeletonList rows={2} />}
     </div>
   );
@@ -80,15 +80,26 @@ function CardSkeleton({ shape = 'hero' }: { shape?: 'hero' | 'rail' | 'list' }) 
 
 const seeAll = (href: string, label: string) => <Link href={href} className="tap inline-flex min-h-[44px] items-center" aria-label={label}>Ver todo</Link>;
 
-/** Cuadro del día de la galería. */
-function ArtOfDay({ today }: { today: string }) {
-  const works = useMemo(() => pickMany(GALLERY, today, 6, 'galeria'), [today]);
-  const first = works[0];
-  if (!first) return null;
+/**
+ * Cuadro del día de la galería: cabecera a sangre bajo el buscador (el arte llega a los bordes de la pantalla;
+ * el degradado de lectura de `ArtCard` lleva el texto). Alto fijo (4:3) y, mientras no hay fecha, un esqueleto igual.
+ */
+const HERO_CLS = '-mx-5 !w-[calc(100%+2.5rem)] md:!w-full !aspect-[4/3] !rounded-none !border-x-0 md:mx-0 md:!rounded-md md:!border-x';
+function ArtOfDay({ today }: { today: string | null }) {
+  const first = useMemo(() => (today ? pickMany(GALLERY, today, 6, 'galeria')[0] : undefined), [today]);
+  if (!first) return <div aria-hidden className="-mx-5 mb-6 md:mx-0"><Skeleton className="aspect-[4/3] w-full !rounded-none md:!rounded-md" /></div>;
   return (
-    <Section title="Cuadro del día" action={seeAll('/galeria/', 'Ver la galería')}>
-      <ArtCard artKey={first.key} size="hero" title={first.title} subtitle={[first.artist || UNKNOWN_ARTIST, first.year].filter(Boolean).join(' · ')} label="Galería" href="/galeria/" />
-    </Section>
+    <div className="mb-6" data-testid="art-of-day">
+      <ArtCard
+        artKey={first.key}
+        size="hero"
+        className={HERO_CLS}
+        title={first.title}
+        subtitle={[first.artist || UNKNOWN_ARTIST, first.year].filter(Boolean).join(' · ')}
+        label={<span role="heading" aria-level={2}>Cuadro del día</span>}
+        href="/galeria/"
+      />
+    </div>
   );
 }
 
@@ -209,6 +220,7 @@ function Formation({ today }: { today: string }) {
 function LibraryPicks({ today }: { today: string }) {
   const packs = useInstalledPacks();
   const docs = useMemo(() => pickMany((packs.data ?? []).filter((p) => p.kind === 'document'), today, 8, 'biblioteca'), [packs.data, today]);
+  if (packs.isLoading) return <CardSkeleton shape="rail" kind="cover" />;
   if (!docs.length) return null;
   return (
     <Section title="De la biblioteca" action={seeAll('/biblioteca/', 'Ver toda la biblioteca')}>
@@ -280,17 +292,17 @@ export function Discover() {
     <div className="mx-auto max-w-2xl">
       <PageHeader eyebrow={today ? formatDayMonth(today) : ' '} title="Descubrir" className="animate-enter !mb-4" />
       <SearchBox />
+      {show('arte') && <ArtOfDay today={today} />}
       <Tabs className="mb-6" variant="underline" semantics="filter" bleed label="Categorías" value={cat} onChange={setCat} options={CATS.map((c) => ({ value: c.id, label: c.label }))} />
       {!today ? (
         <>
-          <CardSkeleton />
+          <CardSkeleton shape="rail" />
           <CardSkeleton shape="rail" />
         </>
       ) : (
         body(
           <>
             {show('santos') && <div key="santo"><SaintOfDayCard className="mb-8" backTo="/descubrir/" /></div>}
-            {show('arte') && <div key="arte"><ArtOfDay today={today} /></div>}
             {show('padres') && <div key="padres"><FatherQuote today={today} /></div>}
             {show('historia') && <div key="historia"><HistoryOfDay today={today} /></div>}
             {show('oracion') && <div key="practicas"><Practices /></div>}

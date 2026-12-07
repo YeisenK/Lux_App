@@ -14,7 +14,7 @@ export function liturgyLine(d: LiturgicalDay): string {
 export function LiturgyHeader({ day, compact = false }: { day: LiturgicalDay; compact?: boolean }) {
   const type = day.celebration ? TYPE[day.celebration.type] : '';
   return (
-    <div data-testid="liturgy-header" className="rounded-md border border-line border-t-2 border-t-lit bg-surface">
+    <div data-testid="liturgy-header" className="rounded-md border border-line border-t-2 border-t-lit bg-surface shadow-card">
       <div className="sr-only" role="img" aria-label={`Color litúrgico: ${day.colorName}`} data-color={day.color} />
       <div className={compact ? 'p-4' : 'p-5'}>
         <p className="text-[12px] text-muted">{liturgyLine(day)}</p>

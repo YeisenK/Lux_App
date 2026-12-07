@@ -21,7 +21,7 @@ import '../espacio/espacio.css';
 import { ArtCard } from '../ui';
 
 export function SmallTile({ title, subtitle, label, href, artKey = 'none:' }: { title: string; subtitle?: string; label?: string; href: string; artKey?: ArtKey }) {
-  return <ArtCard fluid size="tile" artKey={artKey} title={title} subtitle={subtitle} label={label} href={href} className="esp-press !aspect-[5/4] !rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.1),0_6px_16px_-8px_rgb(0_0_0/0.35)]" />;
+  return <ArtCard fluid size="tile" artKey={artKey} title={title} subtitle={subtitle} label={label} href={href} className="esp-press !aspect-[5/4] !rounded-md" />;
 }
 
 export function SmallSaint() {

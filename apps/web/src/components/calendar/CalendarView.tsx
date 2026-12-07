@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { getCalendar, MASS_READING_LABEL } from '@bc/shared';
 import { useSaintCatalog } from '@/hooks/useSaints';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
@@ -33,6 +33,12 @@ export function CalendarView() {
   const selected = isIsoDate(dParam) ? dParam : today;
   const options = useMemo(() => liturgyOptionsOf(settings), [settings]);
   const [year, month] = (selected ?? '2000-01').split('-').map(Number) as [number, number];
+  // Dirección del cambio de mes (1 = hacia delante, -1 = hacia atrás). Se deduce al renderizar, así sirve también
+  // para el «atrás» del navegador. La primera vez (mes aún sin conocer) no anima.
+  const ym = selected ? year * 12 + month : 0;
+  const [shown, setShown] = useState<{ ym: number; dir: 0 | 1 | -1 }>({ ym, dir: 0 });
+  if (shown.ym !== ym) setShown({ ym, dir: shown.ym === 0 ? 0 : ym > shown.ym ? 1 : -1 });
+  const swipe = useRef<{ x: number; y: number } | null>(null);
 
   const days = useMemo(() => (selected ? daysOfMonth(year, month).map((iso) => calendarDay(iso, options, cat)) : []), [selected, year, month, options, cat]);
   if (!selected || !today) return <Loading variant="calendar" header />;
@@ -52,24 +58,50 @@ export function CalendarView() {
       <ScreenHeader title="Calendario litúrgico" subtitle={cal.id === 'general' ? 'Calendario Romano General' : `Propio de ${cal.name}`} />
       <div className="mb-3 flex items-center justify-between">
         <button type="button" className="btn !min-h-[44px] !w-11 !px-0" aria-label="Mes anterior" onClick={() => shiftMonth(-1)}><ChevronLeft /></button>
-        <h2 className="h-section" aria-live="polite" data-testid="calendar-month">{MONTHS[month - 1]} {year}</h2>
+        <h2 key={ym} className="h-section cal-title" data-dir={shown.dir} aria-live="polite" data-testid="calendar-month">{MONTHS[month - 1]} {year}</h2>
         <button type="button" className="btn !min-h-[44px] !w-11 !px-0" aria-label="Mes siguiente" onClick={() => shiftMonth(1)}><ChevronRight /></button>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center" role="grid" aria-label={`${MONTHS[month - 1]} ${year}`}>
-        {WEEK.map((w) => <div key={w} className="pb-1 text-[12px] font-medium text-muted" role="columnheader">{w}</div>)}
-        {Array.from({ length: lead }, (_, i) => <div key={`e${i}`} role="gridcell" aria-hidden />)}
-        {days.map((d) => <DayCell key={d.iso} d={d} selected={d.iso === selected} isToday={d.iso === today} onPick={() => go(d.iso)} />)}
+      <ul className="mb-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] text-muted" aria-label="Leyenda" data-testid="calendar-legend">
+        <li className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-lit" aria-hidden />Color litúrgico</li>
+        <li className="flex items-center gap-1.5"><span className="grid h-3.5 w-3.5 place-items-center rounded-full border border-fg/45" aria-hidden><span className="h-1.5 w-1.5 rounded-full bg-lit" /></span>Solemnidad</li>
+        <li className="flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded-md bg-accent/15 ring-1 ring-accent/30" aria-hidden />Hoy</li>
+      </ul>
+      <div className="grid grid-cols-7 gap-1 text-center" aria-hidden>
+        {WEEK.map((w) => <div key={w} className="pb-1 text-[12px] font-medium text-muted">{w}</div>)}
       </div>
-      <p className="mt-2 text-center text-[12px] text-muted">El punto indica el color litúrgico; el borde, solemnidades y fiestas; la marca inferior, un santo ese día.</p>
+      {/* Alto reservado para seis semanas: al cambiar de mes lo de debajo no salta. El deslizamiento solo mueve esta capa. */}
+      <div
+        className="-mx-1 min-h-[336px] touch-pan-y overflow-hidden px-1 pb-1"
+        onPointerDown={(e: ReactPointerEvent) => { swipe.current = { x: e.clientX, y: e.clientY }; }}
+        onPointerCancel={() => { swipe.current = null; }}
+        onPointerUp={(e: ReactPointerEvent) => {
+          const s0 = swipe.current;
+          swipe.current = null;
+          if (!s0) return;
+          const dx = e.clientX - s0.x;
+          const dy = e.clientY - s0.y;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) shiftMonth(dx < 0 ? 1 : -1);
+        }}
+        data-testid="calendar-swipe"
+      >
+        <div key={ym} className="cal-grid grid grid-cols-7 gap-1 text-center" data-dir={shown.dir} role="grid" aria-label={`${MONTHS[month - 1]} ${year}`}>
+          {Array.from({ length: lead }, (_, i) => <div key={`e${i}`} role="gridcell" aria-hidden />)}
+          {days.map((d) => <DayCell key={d.iso} d={d} selected={d.iso === selected} isToday={d.iso === today} onPick={() => go(d.iso)} />)}
+        </div>
+      </div>
       {selected !== today && <div className="mt-2 text-center"><button type="button" className="btn" onClick={() => go(today)}>Ir a hoy</button></div>}
       <DayPanel info={info} />
     </div>
   );
 }
 
+/**
+ * Un único indicador por día: el punto del color litúrgico. Solo las solemnidades llevan un anillo alrededor del punto;
+ * hoy se marca con fondo y el día elegido con un anillo de acento. Nada de bordes ni marcas de santo (van en el panel).
+ */
 function DayCell({ d, selected, isToday, onPick }: { d: CalendarDayInfo; selected: boolean; isToday: boolean; onPick: () => void }) {
   const c = d.day.celebration;
-  const major = !!c && c.rank <= 8 && c.type !== 'sunday';
+  const solemn = c?.type === 'solemnity';
   const label = `${formatLongDate(d.iso).replace(/ de \d{4}$/, '')}. ${d.day.title}. Color ${d.day.colorName.toLowerCase()}.${d.primary ? ` Santo: ${d.primary.saint.name}.` : ''}`;
   return (
     <button
@@ -81,11 +113,13 @@ function DayCell({ d, selected, isToday, onPick }: { d: CalendarDayInfo; selecte
       onClick={onPick}
       data-date={d.iso}
       data-color={d.day.color}
-      className={`tap relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl text-[15px] ${selected ? 'bg-accent/20 ring-1 ring-accent/60' : 'hover:bg-sunken'} ${major ? 'border border-gold/70' : 'border border-transparent'} ${isToday ? 'font-bold' : ''}`}
+      data-solemn={solemn || undefined}
+      className={`tap relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl text-[15px] ${isToday ? 'bg-accent/15 font-bold' : 'hover:bg-sunken'} ${selected ? 'ring-2 ring-accent' : ''}`}
     >
-      <span className={isToday ? 'underline decoration-accent decoration-2 underline-offset-4' : ''}>{Number(d.iso.slice(8))}</span>
-      <span className="h-2 w-2 rounded-full ring-1 ring-white/30" style={{ backgroundColor: LITURGICAL_SWATCH[d.day.color] }} aria-hidden />
-      {d.primary && <span className="absolute bottom-0.5 h-0.5 w-3 rounded-full bg-muted" aria-hidden />}
+      <span>{Number(d.iso.slice(8))}</span>
+      <span className={`grid h-3.5 w-3.5 place-items-center rounded-full border ${solemn ? 'border-fg/45' : 'border-transparent'}`} aria-hidden>
+        <span className="h-2 w-2 rounded-full shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.22)]" style={{ backgroundColor: LITURGICAL_SWATCH[d.day.color] }} />
+      </span>
     </button>
   );
 }
@@ -110,7 +144,7 @@ function DayPanel({ info }: { info: CalendarDayInfo }) {
 
   return (
     <div className="mt-6" data-testid="day-panel" data-date={iso}>
-      <div className="relative overflow-hidden rounded-md border border-line border-t-2 border-t-lit bg-surface">
+      <div className="relative overflow-hidden rounded-md border border-line border-t-2 border-t-lit bg-surface shadow-card">
         <div className="p-5">
           <p className="text-[12px] text-muted">{formatLongDate(iso)}</p>
           <h2 className="mt-1 font-serif text-[1.5rem] font-semibold leading-[1.15]" data-testid="day-title">{day.title}</h2>

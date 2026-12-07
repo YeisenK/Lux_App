@@ -54,7 +54,7 @@ export function TodayCard() {
   return (
     <section className="mb-8" data-testid="today-card" aria-label="Evangelio del día">
       <LiturgyHeader day={day} compact />
-      <Link href={href} className="tap mt-3 block rounded-md border border-line bg-surface p-4" aria-label={href === '/hoy/' ? 'Abrir Hoy' : `Leer ${title ?? ''}`}>
+      <Link href={href} className="tap mt-3 block rounded-md border border-line bg-surface p-4 shadow-card" aria-label={href === '/hoy/' ? 'Abrir Hoy' : `Leer ${title ?? ''}`}>
         <p className="label-lit">{g ? 'Evangelio del día' : 'Versículo del día'}</p>
         {title ? (
           <>

@@ -26,6 +26,7 @@ export { Toaster } from './Toaster';
 /** Cabecera de pantalla: `PageHeader` (título serif que se encoge al hacer scroll, atrás uniforme). Ver ui/PageHeader.tsx. */
 export { PageHeader, BackButton, PageHeader as ScreenHeader } from './PageHeader';
 export { Tabs, Segmented, type TabOption, type TabsProps } from './Tabs';
+export { SettingsGroup, SettingsRow, MoreInfo, ThemePicker, SETTINGS_ICONS } from './Settings';
 
 export function Section({ title, action, children, className = '' }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -288,7 +289,7 @@ export function SkeletonLines({ lines = 4, className = '' }: { lines?: number; c
 /** Esqueleto de lista: `rows` filas con icono y dos líneas de texto (misma altura que `ListRow`). */
 export function SkeletonList({ rows = 4, className = '', icon = true }: { rows?: number; className?: string; icon?: boolean }) {
   return (
-    <div aria-hidden="true" className={`divide-y divide-line overflow-hidden rounded-md border border-line bg-surface ${className}`}>
+    <div aria-hidden="true" className={`divide-y divide-line overflow-hidden rounded-md border border-line bg-surface shadow-card ${className}`}>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="flex min-h-[56px] items-center gap-3.5 px-4 py-2">
           {icon && <Skeleton className="h-6 w-6 shrink-0 rounded-full" />}
@@ -327,11 +328,21 @@ export function SkeletonCards({ count = 4, className = '' }: { count?: number; c
   );
 }
 
-/** Carrusel (`Rail`) de teselas de ancho fijo. */
-export function SkeletonRail({ count = 3, className = '' }: { count?: number; className?: string }) {
+/**
+ * Carrusel (`Rail`) de teselas de ancho fijo, con el alto exacto del carrusel real (incluido su `pb-1`),
+ * para que al cargar no haya saltos. `kind`: `art` (teselas 4:5 de 156 px), `cover` (portadas 3:4 de 132 px con título debajo).
+ */
+export function SkeletonRail({ count = 3, className = '', kind = 'art' }: { count?: number; className?: string; kind?: 'art' | 'cover' }) {
   return (
-    <div aria-hidden="true" className={`-mx-5 flex gap-3 overflow-hidden px-5 md:mx-0 md:px-0 ${className}`}>
-      {Array.from({ length: count }, (_, i) => <Skeleton key={i} className="aspect-[4/5] w-[156px] shrink-0 rounded-md" />)}
+    <div aria-hidden="true" className={`-mx-5 flex gap-3 overflow-hidden px-5 pb-1 md:mx-0 md:px-0 ${className}`}>
+      {Array.from({ length: count }, (_, i) => kind === 'cover' ? (
+        <div key={i} className="w-[132px] shrink-0">
+          <Skeleton className="aspect-[3/4] w-full rounded-md" />
+          <Skeleton className="mt-2 h-[13px] w-3/4" />
+        </div>
+      ) : (
+        <Skeleton key={i} className="aspect-[4/5] w-[156px] shrink-0 rounded-md" />
+      ))}
     </div>
   );
 }
@@ -341,8 +352,9 @@ export function SkeletonCalendar() {
   return (
     <div aria-hidden="true">
       <div className="mb-3 flex items-center justify-between"><Skeleton className="h-11 w-11 rounded-lg" /><Skeleton className="h-5 w-36" /><Skeleton className="h-11 w-11 rounded-lg" /></div>
-      <div className="grid grid-cols-7 gap-1.5">
-        {Array.from({ length: 35 }, (_, i) => <Skeleton key={i} className="h-11 w-full rounded-lg" />)}
+      <Skeleton className="mx-auto mb-3 h-3 w-64" />
+      <div className="min-h-[360px] grid grid-cols-7 content-start gap-1">
+        {Array.from({ length: 35 }, (_, i) => <Skeleton key={i} className="h-[52px] w-full rounded-xl" />)}
       </div>
       <Skeleton className="mt-6 h-36 w-full rounded-md" />
     </div>

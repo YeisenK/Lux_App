@@ -159,3 +159,33 @@ Fase 3 del plan 0.9. Todo vive en `components/ui` (se reexporta desde `ui/index.
 - **Parallax** (`ui/Parallax.tsx`, dentro de `ArtHeader`): la imagen se desplaza a 0,4× del scroll (máx. 140 px) y escala al estirar arriba. Con `animation-timeline: scroll()` lo hace CSS en el compositor; si no existe, un listener pasivo con `requestAnimationFrame`. No duplica la barra compacta de `PageHeader`.
 - **Avisos** (`lib/toast.ts` + `ui/Toaster.tsx`, montado una vez en `app/layout.tsx`). Una sola API: `toast('Texto', { action: { label: 'Deshacer', onClick } })` y `toastError('Texto')`. Entran desde abajo por encima de la barra inferior y de la zona segura (suben si hay barra de selección de versículos), máximo 3 apilados (los de atrás, con escala y desplazamiento), se descartan deslizando hacia un lado, se van solos a los 3 s (5 s con acción; se pausan al tocarlos) y se anuncian con `aria-live="polite"`. Ya no hay avisos sueltos con `role="status"` para confirmar acciones (favoritas, copiar, marcador, instalación, cita).
 - **Vibración** (`lib/native/haptics.ts`): mapa semántico `hapticFor(intención)` sobre los tipos nativos existentes: `light` (longPress), `select` (tick), `success` (confirm), `warning` (remove) y `limit` (dragStart). Aplicado a `Tabs` (tick al cambiar de opción), interruptores, casillas y radios, favorita (confirmar al marcar, ligera al quitar), marcador, descarga terminada y errores (`toastError` vibra con `warning`). Regla: solo ante una acción directa del dedo; nunca en scroll, en cada render ni en bucle.
+
+## Pantallas
+
+Fase 5 del plan 0.9. Todas reutilizan las piezas anteriores (`Tabs`, `PageHeader`, `ArtCard`, `StepCheck`, `RollingNumber`…).
+
+- **Tarjeta única.** Todas las tarjetas de Inicio y de Mi espacio comparten `rounded-md` + `border-line` + `shadow-card`. La sombra es fina (doble capa de 1 px y 2/8 px) en claro y sepia, y `none` en los oscuros. No hay sombras escritas a mano. Los esqueletos de `HomeSkeletons.tsx` llevan las mismas clases.
+- **Inicio.** Una sola línea encima del saludo: punto del color litúrgico, «Domingo 6 · Adviento» (`data-testid="home-date"`). Ritmo vertical de 24 px bajo la cabecera, 32 px entre bloques y 12 px entre mosaicos pequeños. No hay transiciones sobre `[data-home-card]` ni `[data-lift]`; el modo edición no cambia.
+- **Calendario.** Un único indicador por día: el punto del color litúrgico (los blancos llevan un filete interior para verse en fondo claro). Solo las solemnidades llevan un anillo alrededor del punto (`data-solemn`). Hoy tiene fondo de acento al 15 %; el día elegido, anillo de acento. No hay marca de santo en la celda (va en el panel del día). Leyenda breve de tres elementos sobre la rejilla. Al cambiar de mes (botones, gesto de deslizar con puntero o «atrás» del navegador) la rejilla y el título entran deslizando desde el lado hacia el que se avanza, con fundido (`.cal-grid[data-dir]`, `--dur-base`); la primera carga no anima. La rejilla reserva alto para seis semanas (336 px): lo de debajo no salta.
+- **Descubrir.** Debajo del buscador, el cuadro del día a sangre (`ArtCard` hero 4:3 con `ArtScrim`; en categorías distintas de «Todo» y «Arte y fondos» no aparece). Los carriles tienen el alto exacto de su esqueleto (`SkeletonRail`, `kind="art" | "cover"`, incluido el `pb-1`). El buscador sigue siendo global.
+- **Mi espacio.** Las estadísticas salen de la cabecera y son una fila de tarjetas iguales (`RollingNumber`). Accesos rápidos **sin números ni insignias**. «Primeros pasos» con `StepCheck`. «Mi biblioteca» muestra una estantería: carril de portadas (libros propios y obras de la app) con sombra, apoyadas en una tabla continua (`.shelf-cover`, `.shelf-board`).
+- **Ajustes** (`ui/Settings.tsx`). `SettingsGroup` (título pequeño en el color de acento sobre una tarjeta; `flush` para filas con filetes), `SettingsRow` (icono a la izquierda, valor actual a la derecha, control debajo), `MoreInfo` («Más información», un `<details>` de 44 px) para las explicaciones largas, y `ThemePicker`: cuadrícula 3×2 de miniaturas de la app, cada una pintada con los colores de su tema (`.theme-preview[data-theme]` en `globals.css`; «Sistema» parte Negro y Claro por la mitad). `Oración`, `Versículo del día` y `Widgets` usan también `SettingsGroup`. El grupo del tema es `role="group"` con botones `aria-pressed`.
+
+## Temas
+
+Claro y Sepia revisados con contraste calculado (WCAG AA, texto ≥ 4,5:1; los números son sobre `bg`/`surface`/`sunken`):
+
+| Cambio | Antes | Ahora |
+|---|---|---|
+| Claro `muted` | 6,3 | 6,7 (`90 86 116`) |
+| Claro `gold` (texto) | 3,1 (fallaba) | 4,7 (`146 106 30`) |
+| Claro `line` | `230 228 240` | `217 214 232` (bordes visibles) |
+| Sepia `muted` | 5,2 (4,65 sobre `sunken`) | 5,75 (`104 88 62`) |
+| Sepia `gold` | 4,1 (fallaba) | 5,1 (`132 90 20`) |
+| Sepia `line` | `218 202 168` | `203 185 148` |
+| Sombras `--shadow-card` | doble capa de 16 px | `0 1px 1px` + `0 2px 8px -4px` (más fina) |
+
+- Texto litúrgico (`--lit-text`) ya cumplía AA en ambos (≥ 4,4 sobre `sunken`, ≥ 4,9 sobre `bg`).
+- Los bloques de tema también valen para `.theme-preview[data-theme]` (miniaturas de Ajustes): cualquier variable nueva de tema se añade ahí una sola vez.
+- Las pantallas de oración y el `ArtHeader` son siempre oscuros (`.theme-prayer`), y su degradado termina en ese fondo oscuro aunque el tema sea claro: el texto blanco de la cabecera exige fondo oscuro.
+- Los puntos blancos litúrgicos del calendario y de los mosaicos llevan un filete interior `fg/22 %` para no desaparecer sobre fondo claro.
