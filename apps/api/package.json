@@ -1,0 +1,16 @@
+{
+  "name": "@bc/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API de cuentas y sincronización de Lux (PHP 8.1+, sin framework ni Composer)",
+  "type": "module",
+  "scripts": {
+    "dev": "php migrate.php --config=config.dev.php && LUX_CONFIG=config.dev.php php -S localhost:8787 router-dev.php",
+    "test": "vitest run",
+    "migrate": "php migrate.php",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8"
+  }
+}

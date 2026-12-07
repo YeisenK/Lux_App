@@ -31,3 +31,9 @@ apps/web/public/packs/bible.*.pack
 apps/web/public/packs/audio.*.pack
 tools/wallpapers/.cache/
 .claude/worktrees/
+
+# API de Lux (apps/api)
+apps/api/var/
+apps/api/config.local.php
+dist-hostinger/
+lux-config/

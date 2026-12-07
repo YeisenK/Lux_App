@@ -1,0 +1,77 @@
+# Despliegue MANUAL de Lux en Hostinger (web estática + API PHP) por FTP/FTPS.
+# Solo se ejecuta a mano desde Actions > «Desplegar en Hostinger» > Run workflow.
+# Pasos y secretos: docs/DESPLIEGUE_HOSTINGER.md.
+#
+# Secretos del repositorio (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    p. ej. ftp.tu-dominio.com (o la IP que muestra hPanel > Archivos > Cuentas FTP)
+#   FTP_USERNAME  usuario FTP
+#   FTP_PASSWORD  contraseña FTP
+#   FTP_DIR       carpeta remota de destino, p. ej. /public_html/  (con barra final)
+#
+# La configuración con las claves (lux-config/config.local.php) NO se sube desde aquí:
+# vive fuera de public_html y se crea una sola vez a mano.
+name: Desplegar en Hostinger
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Escribe DESPLEGAR para confirmar'
+        required: true
+        default: ''
+      dry_run:
+        description: 'Simulacro: lista lo que se subiría sin subir nada'
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Compilar y subir
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: ${{ inputs.confirmar == 'DESPLEGAR' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @bc/shared build
+
+      - name: Compilar la web con cuentas obligatorias
+        env:
+          NEXT_PUBLIC_ACCOUNTS: required
+        run: pnpm --filter @bc/web build
+
+      - name: Preparar la API y juntarla con la web en dist-hostinger/
+        run: |
+          pnpm --filter @bc/api bundle
+          cp -a apps/web/out/. dist-hostinger/
+          # el .htaccess de la raíz ya lo dejó el bundle; la web no debe pisarlo
+          test -f dist-hostinger/.htaccess
+          test -f dist-hostinger/api/index.php
+          test -f dist-hostinger/index.html
+
+      - name: Subir a Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          local-dir: ./dist-hostinger/
+          protocol: ftps
+          dry-run: ${{ inputs.dry_run }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**

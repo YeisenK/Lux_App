@@ -31,6 +31,12 @@
     "test": {
       "dependsOn": [
         "^build"
+      ],
+      "passThroughEnv": [
+        "PHP_BIN",
+        "LUX_REQUIRE_PHP",
+        "LUX_SKIP_MARIADB",
+        "LUX_MARIADB_IMAGE"
       ]
     }
   }
