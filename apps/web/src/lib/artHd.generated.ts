@@ -3,7 +3,6 @@
 
 /** Cuadros (public/art/<nombre>.webp ↔ public-hd/art/<nombre>.webp). */
 export const ART_HD: Record<string, [number, number]> = {
-  "art-luz-del-mundo": [634, 1600],
   "book-bible.BLL": [720, 1600],
   "book-bible.DRA": [720, 1210],
   "book-bible.SBLM": [720, 1600],

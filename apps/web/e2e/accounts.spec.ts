@@ -198,7 +198,8 @@ async function loginTemp(page: Page, email: string, password: string) {
   await page.getByLabel('Correo', { exact: true }).fill(email);
   await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page.getByTestId('force-password-change')).toBeVisible();
+  // Con la precarga de contenido activa (compilación de producción), la página puede estar instalando paquetes.
+  await expect(page.getByTestId('force-password-change')).toBeVisible({ timeout: 15_000 });
 }
 
 test('contraseña temporal: pantalla obligatoria que no se puede saltar; al cambiarla entra', async ({ page, browser }) => {

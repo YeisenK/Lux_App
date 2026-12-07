@@ -339,9 +339,9 @@ const ENTRIES: ArtEntry[] = [
     "title": "La luz del mundo",
     "artist": "William Holman Hunt",
     "year": "1851-1853",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Light_of_the_World_Hunt.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hunt,_William_Homan_-_The_Light_of_the_World_-_1853-54.jpg",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 25%"
   },
   {
     "keys": [
