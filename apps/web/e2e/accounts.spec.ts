@@ -28,6 +28,7 @@ async function register(page: Page, email: string, password = PASSWORD) {
   await go(page, '/registro/');
   await page.getByLabel('Correo', { exact: true }).fill(email);
   await page.getByLabel('Contraseña', { exact: true }).fill(password);
+  await page.getByLabel('Repite la contraseña', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
   await expect(page.getByTestId('registro-ok')).toBeVisible();
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -113,6 +114,35 @@ test('cerrar sesión → ruta privada → /entrar/', async ({ page }) => {
   // Las rutas públicas siguen abiertas.
   await go(page, '/fuentes/');
   await expect(page).toHaveURL(/\/fuentes\//);
+});
+
+test('registro: si las contraseñas no coinciden no se crea la cuenta', async ({ page }) => {
+  await go(page, '/registro/');
+  await page.getByLabel('Correo', { exact: true }).fill(mail('norepite'));
+  await page.getByLabel('Contraseña', { exact: true }).fill(PASSWORD);
+  await page.getByLabel('Repite la contraseña', { exact: true }).fill(PASSWORD + 'x');
+  await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect(page.getByText('Las contraseñas no coinciden.')).toBeVisible();
+  await expect(page.getByTestId('registro-ok')).toHaveCount(0);
+});
+
+test('visitante: usa la app sin cuenta y luego puede entrar', async ({ page }) => {
+  await go(page, '/diario/');
+  await expect(page).toHaveURL(/\/entrar\//);
+  await page.getByRole('button', { name: 'Continuar como visitante' }).click();
+  // Vuelve a donde iba, con la app completa y sin pasar por Entrar.
+  await expect(page).toHaveURL(/\/diario\//);
+  await go(page, '/');
+  await expect(page.getByTestId('home-grid')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('home-grid')).toBeVisible();
+  await expect(page).not.toHaveURL(/\/entrar\//);
+  // Puede crear una cuenta (con su aviso de verificación); al cerrar sesión deja de ser visitante y vuelve a Entrar.
+  await register(page, mail('visita'));
+  await logout(page);
+  expect(await page.evaluate(() => localStorage.getItem('bc.guest.v1'))).toBeNull();
+  await go(page, '/diario/');
+  await expect(page).toHaveURL(/\/entrar\//);
 });
 
 test('credenciales incorrectas muestran un error claro', async ({ page }) => {

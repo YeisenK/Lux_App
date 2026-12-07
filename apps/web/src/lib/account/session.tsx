@@ -14,6 +14,7 @@ import { SyncFirstTimeSheet } from '@/components/account/SyncFirstTimeSheet';
 import { api, isApiError, onPasswordChangeRequired, onUnauthorized, type ApiUser } from './api';
 import type { AccountsMode } from './config';
 import { useAccountsMode } from './useAccountsMode';
+import { setGuest, useGuest } from './guest';
 import { ACCOUNT_CACHE_KEY, purgeLocal, signOutFlow, startSync, stopSync } from '../sync/controller';
 import { withBase } from '@/lib/base';
 
@@ -154,6 +155,8 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
     if (!res.ok) return res;
     setMe(null);
     qc.clear();
+    // Al salir deja de ser visitante (si lo fue): vuelve a Entrar y elige de nuevo.
+    setGuest(false);
     // Recarga completa: nada de la sesión anterior queda en memoria.
     window.location.assign(withBase('/entrar/'));
     return res;
@@ -162,6 +165,7 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
     await purgeLocal();
     setMe(null);
     qc.clear();
+    setGuest(false);
     window.location.assign(withBase(mode === 'required' ? '/entrar/' : '/'));
   }, [mode, qc, setMe]);
 
@@ -182,7 +186,10 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
 
 export function AccountProvider({ children }: { children: ReactNode }) {
   // En el APK el modo pasa de `off` (HTML exportado) a `optional` justo después de hidratar.
-  const mode = useAccountsMode();
+  const built = useAccountsMode();
+  // Visitante en la web con cuentas obligatorias: se comporta como `optional` (ver guest.ts).
+  const guest = useGuest();
+  const mode: AccountsMode = built === 'required' && guest ? 'optional' : built;
   if (mode === 'off') return <Ctx.Provider value={OFF}>{children}</Ctx.Provider>;
   return <ActiveProvider mode={mode}>{children}</ActiveProvider>;
 }

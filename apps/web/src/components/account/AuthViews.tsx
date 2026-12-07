@@ -8,6 +8,8 @@ import { Checkbox } from '@/components/ui/Switch';
 import { ACCOUNT_ROUTES, safeNext } from '@/lib/account/config';
 import { api, errorMessage } from '@/lib/account/api';
 import { useAccount } from '@/lib/account/session';
+import { setGuest } from '@/lib/account/guest';
+import { useAccountsMode } from '@/lib/account/useAccountsMode';
 import { emailError, MIN_PASSWORD, passwordError } from '@/lib/account/validate';
 import { AuthPage, Field, PasswordField, StatusMark, SubmitButton } from './forms';
 import { AccountsOff } from './AccountsOff';
@@ -49,6 +51,8 @@ function useLeaveIfAuthed(next: string) {
 
 export function EntrarView() {
   const { mode, login } = useAccount();
+  // Con cuentas obligatorias (la web), se puede seguir sin cuenta: modo visitante.
+  const guestAllowed = useAccountsMode() === 'required';
   const router = useRouter();
   const next = safeNext(useQueryParam('next'));
   const justReset = useQueryParam('reset') === '1';
@@ -96,7 +100,30 @@ export function EntrarView() {
       <p className="mt-4 text-center text-[15px] text-muted">
         ¿Aún no tienes cuenta? <Link href={ACCOUNT_ROUTES.registro} className={linkCls}>Crear cuenta</Link>
       </p>
+      {guestAllowed && <GuestEntry next={next} />}
     </AuthPage>
+  );
+}
+
+/** «Continuar como visitante»: usar Lux sin cuenta, con todo guardado solo en este dispositivo. */
+function GuestEntry({ next }: { next: string }) {
+  const router = useRouter();
+  return (
+    <div className="mt-6 border-t border-line pt-6 text-center" data-testid="guest-entry">
+      <button
+        type="button"
+        className="btn w-full"
+        onClick={() => {
+          setGuest(true);
+          router.replace(next);
+        }}
+      >
+        Continuar como visitante
+      </button>
+      <p className="mx-auto mt-3 max-w-sm text-[13px] leading-snug text-muted">
+        Sin cuenta, lo que guardes se queda solo en este dispositivo. Si después creas una cuenta, podrás unirlo a ella.
+      </p>
+    </div>
   );
 }
 
@@ -107,7 +134,8 @@ export function RegistroView() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [touched, setTouched] = useState({ email: false, password: false });
+  const [repeat, setRepeat] = useState('');
+  const [touched, setTouched] = useState({ email: false, password: false, repeat: false });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
@@ -121,10 +149,11 @@ export function RegistroView() {
   if (done) return <VerificationSent email={done} next={next} />;
   const eErr = touched.email ? emailError(email) : null;
   const pErr = touched.password || password ? passwordError(password) : null;
+  const rErr = repeat && repeat !== password ? 'Las contraseñas no coinciden.' : touched.repeat && !repeat ? 'Repite la contraseña.' : null;
   async function submit(e: FormEvent) {
     e.preventDefault();
-    setTouched({ email: true, password: true });
-    if (emailError(email) || passwordError(password)) return;
+    setTouched({ email: true, password: true, repeat: true });
+    if (emailError(email) || passwordError(password) || repeat !== password) return;
     setBusy(true);
     setError(null);
     registering.current = true;
@@ -145,6 +174,7 @@ export function RegistroView() {
         <Field label="Nombre (opcional)" name="name" autoComplete="name" value={name} onChange={setName} maxLength={80} />
         <Field label="Correo" type="email" name="email" autoComplete="username" inputMode="email" autoCapitalize="none" value={email} onChange={setEmail} error={eErr} onBlur={() => setTouched((t) => ({ ...t, email: true }))} />
         <PasswordField name="password" autoComplete="new-password" strength value={password} onChange={setPassword} error={pErr} hint={`Mínimo ${MIN_PASSWORD} caracteres.`} onBlur={() => setTouched((t) => ({ ...t, password: true }))} />
+        <PasswordField label="Repite la contraseña" name="repeat" autoComplete="new-password" value={repeat} onChange={setRepeat} error={rErr} onBlur={() => setTouched((t) => ({ ...t, repeat: true }))} />
         <SubmitButton loading={busy}>Crear cuenta</SubmitButton>
       </form>
       <p className="mt-4 text-center text-[15px] text-muted">
