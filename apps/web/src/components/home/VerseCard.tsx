@@ -29,7 +29,7 @@ export function VerseCard() {
       </Link>
     );
   return (
-    <Link href={v.href} className="esp-press relative mb-8 block overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-surface to-sunken px-5 pb-5 pt-6 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_-12px_rgb(0_0_0/0.25)]" data-testid="verse-card" aria-label={`Versículo del día: ${v.ref}`}>
+    <Link href={v.href} className="esp-press relative mb-8 block overflow-hidden rounded-md border border-line bg-gradient-to-br from-surface to-sunken px-5 pb-5 pt-6 shadow-card" data-testid="verse-card" aria-label={`Versículo del día: ${v.ref}`}>
       <div className="esp-grain pointer-events-none absolute inset-0" aria-hidden />
       <span className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-lit" aria-hidden />
       <Quote className="absolute right-4 top-4 h-10 w-12 text-lit-text/15" />
@@ -47,7 +47,7 @@ export function VerseCard() {
 export function SmallVerse() {
   const v = useDailyVerse().data;
   return (
-    <Link href={v?.href ?? '/hoy/'} className="esp-press relative block aspect-[5/4] overflow-hidden rounded-xl border border-line bg-gradient-to-br from-surface to-sunken p-3 shadow-sm" data-testid="verse-card-small">
+    <Link href={v?.href ?? '/hoy/'} className="esp-press relative block aspect-[5/4] overflow-hidden rounded-md border border-line bg-gradient-to-br from-surface to-sunken p-3 shadow-card" data-testid="verse-card-small">
       <span className="esp-grain pointer-events-none absolute inset-0" aria-hidden />
       <Quote className="absolute right-2.5 top-2.5 h-5 w-6 text-lit-text/20" />
       <span className="block text-[11px] font-semibold text-lit-text">Versículo del día</span>

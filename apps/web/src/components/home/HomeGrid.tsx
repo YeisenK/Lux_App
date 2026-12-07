@@ -382,7 +382,7 @@ export function HomeGrid({ layout, editing, onEnterEdit, onExitEdit, onChange, r
                   }
                 }}
                 style={{ order: visual.indexOf(id), WebkitTouchCallout: 'none', touchAction: dragging ? 'none' : undefined }}
-                className={`min-w-0 select-none outline-none ${small ? 'col-span-1' : 'col-span-2'} ${small && !editing ? 'mb-5' : ''} ${editing ? 'mb-4' : ''} ${dragging ? 'relative z-30 rounded-xl border-2 border-dashed border-accent/40 bg-accent/5' : ''} ${editing && !dragging ? 'focus-visible:[&>div]:ring-4 focus-visible:[&>div]:ring-accent/60' : ''}`}
+                className={`min-w-0 select-none outline-none ${small ? 'col-span-1' : 'col-span-2'} ${small && !editing ? 'mb-3' : ''} ${editing ? 'mb-4' : ''} ${dragging ? 'relative z-30 rounded-xl border-2 border-dashed border-accent/40 bg-accent/5' : ''} ${editing && !dragging ? 'focus-visible:[&>div]:ring-4 focus-visible:[&>div]:ring-accent/60' : ''}`}
               >
                 <div
                   data-lift

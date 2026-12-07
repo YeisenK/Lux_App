@@ -19,7 +19,7 @@
  * azul-violeta, texto blanco, secundario gris lavanda, acento violeta-lavanda y oro solo para progreso.
  * Claro: mismo acento (más profundo para AA). Sepia: solo como tema de lectura.
  */
-:root, :root[data-theme='dark'], .theme-prayer {
+:root, :root[data-theme='dark'], .theme-prayer, .theme-preview[data-theme='dark'] {
   --bg: 11 11 18; --surface: 21 21 31; --sunken: 26 26 38; --raised: 30 30 42;
   --fg: 244 243 250; --muted: 158 154 184; --line: 40 39 56;
   --accent: 169 155 255; --accent-fg: 11 11 18; --accent-fill: 139 124 246;
@@ -30,32 +30,32 @@
   --shadow-card: none; --shadow-lift: none;
   color-scheme: dark;
 }
-:root[data-theme='light'] {
+:root[data-theme='light'], .theme-preview[data-theme='light'] {
   --bg: 251 250 255; --surface: 255 255 255; --sunken: 243 242 249; --raised: 255 255 255;
-  --fg: 20 19 29; --muted: 94 90 120; --line: 230 228 240;
+  --fg: 20 19 29; --muted: 90 86 116; --line: 217 214 232;
   --accent: 97 81 217; --accent-fg: 255 255 255; --accent-fill: 110 92 230;
   --ink: 20 19 29; --ink-fg: 255 255 255;
-  --gold: 176 138 62; --gold-soft: 248 240 222;
+  --gold: 146 106 30; --gold-soft: 248 240 222;
   --mark: 226 220 255; --danger: 190 40 40; --warn: 150 90 0; --ok: 40 125 80;
   --night: 11 11 18; --night-2: 30 26 52;
-  --shadow-card: 0 1px 2px rgb(20 19 29 / .05), 0 6px 16px -8px rgb(20 19 29 / .10);
-  --shadow-lift: 0 2px 4px rgb(20 19 29 / .06), 0 12px 28px -10px rgb(20 19 29 / .18);
+  --shadow-card: 0 1px 1px rgb(20 19 29 / .04), 0 2px 8px -4px rgb(20 19 29 / .08);
+  --shadow-lift: 0 2px 4px rgb(20 19 29 / .06), 0 10px 24px -10px rgb(20 19 29 / .16);
   color-scheme: light;
 }
-:root[data-theme='sepia'] {
+:root[data-theme='sepia'], .theme-preview[data-theme='sepia'] {
   --bg: 244 234 212; --surface: 249 242 224; --sunken: 235 223 195; --raised: 252 247 232;
-  --fg: 59 44 28; --muted: 112 95 70; --line: 218 202 168;
+  --fg: 59 44 28; --muted: 104 88 62; --line: 203 185 148;
   --accent: 120 60 28; --accent-fg: 255 248 232; --accent-fill: 120 60 28;
   --ink: 59 44 28; --ink-fg: 249 242 224;
-  --gold: 150 104 30; --gold-soft: 236 218 174;
+  --gold: 132 90 20; --gold-soft: 236 218 174;
   --mark: 240 200 90; --danger: 150 30 30; --warn: 125 65 5; --ok: 60 100 50;
   --night: 30 22 14; --night-2: 58 42 28;
-  --shadow-card: 0 1px 2px rgb(59 44 28 / .07), 0 6px 16px -8px rgb(59 44 28 / .14);
-  --shadow-lift: 0 2px 4px rgb(59 44 28 / .08), 0 12px 28px -10px rgb(59 44 28 / .22);
+  --shadow-card: 0 1px 1px rgb(59 44 28 / .06), 0 2px 8px -4px rgb(59 44 28 / .12);
+  --shadow-lift: 0 2px 4px rgb(59 44 28 / .08), 0 10px 24px -10px rgb(59 44 28 / .20);
   color-scheme: light;
 }
 /* Negro: negro puro (OLED), grises neutros y acento plata (monocromo, sin dorado ni azul). También rige las pantallas de oración. */
-:root[data-theme='black'], :root[data-theme='black'] .theme-prayer {
+:root[data-theme='black'], :root[data-theme='black'] .theme-prayer, .theme-preview[data-theme='black'] {
   --bg: 0 0 0; --surface: 23 23 26; --sunken: 30 30 34; --raised: 36 36 40;
   --fg: 236 236 238; --muted: 160 160 168; --line: 38 38 42;
   --accent: 214 214 218; --accent-fg: 0 0 0; --accent-fill: 190 190 196;
@@ -66,7 +66,7 @@
   color-scheme: dark;
 }
 /* Grafito: gris carbón cálido, sin matiz azul, acento bronce. */
-:root[data-theme='graphite'], :root[data-theme='graphite'] .theme-prayer {
+:root[data-theme='graphite'], :root[data-theme='graphite'] .theme-prayer, .theme-preview[data-theme='graphite'] {
   --bg: 24 23 22; --surface: 33 32 30; --sunken: 40 38 36; --raised: 46 44 41;
   --fg: 234 230 222; --muted: 160 153 142; --line: 58 55 51;
   --accent: 200 170 120; --accent-fg: 24 23 22; --accent-fill: 176 146 96;
@@ -456,3 +456,23 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 
 /* Avisos: si hay una barra de selección de versículos abajo, se suben por encima de ella. */
 body:has([role='toolbar'][aria-label='Versículos seleccionados']) [data-testid='toaster'] { bottom: calc(8.5rem + var(--sab)); }
+
+/*
+ * Calendario: al cambiar de mes la rejilla entra deslizando desde el lado hacia el que se avanza y se funde
+ * (data-dir 1 = siguiente, -1 = anterior; 0 = primera carga, sin animar). Solo transform y opacity.
+ */
+@keyframes cal-in-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes cal-in-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.cal-grid[data-dir='1'] { animation: cal-in-next var(--dur-base) var(--ease-out) backwards; }
+.cal-grid[data-dir='-1'] { animation: cal-in-prev var(--dur-base) var(--ease-out) backwards; }
+.cal-title[data-dir='1'] { animation: cal-in-next var(--dur-base) var(--ease-out) backwards; }
+.cal-title[data-dir='-1'] { animation: cal-in-prev var(--dur-base) var(--ease-out) backwards; }
+
+/*
+ * Estantería de «Mi biblioteca»: portadas con sombra apoyadas en una tabla sutil que recorre todo el carril.
+ * La sombra de la portada cae sobre la tabla; la tabla usa el color de línea del tema para verse en claro, sepia y oscuro.
+ */
+.shelf-cover { box-shadow: 0 6px 10px -6px rgb(0 0 0 / .45), 0 1px 2px rgb(0 0 0 / .18); border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; }
+.shelf-board { display: block; height: 7px; margin: 0 -6px; border-radius: 0 0 3px 3px; background: linear-gradient(to bottom, rgb(var(--fg) / .16), rgb(var(--fg) / .06)); box-shadow: 0 1px 0 rgb(var(--line)); }
+
+:root[data-theme='light'] .shelf-cover, :root[data-theme='sepia'] .shelf-cover { box-shadow: 0 5px 8px -5px rgb(var(--fg) / .35), 0 1px 2px rgb(var(--fg) / .15); }

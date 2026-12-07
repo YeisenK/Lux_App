@@ -96,7 +96,7 @@ function QuickAccess({ set }: { set: ReturnType<typeof todaySet> }) {
   return (
     <nav aria-label="Accesos rápidos" className="mb-8 grid grid-cols-3 gap-2" data-testid="quick-access">
       {items.map((i) => (
-        <Link key={i.title} href={i.href} className="tap flex min-h-[76px] min-w-0 flex-col justify-between gap-1 rounded-md border border-line bg-surface px-2.5 py-3 hover:bg-sunken">
+        <Link key={i.title} href={i.href} className="tap flex min-h-[76px] min-w-0 flex-col justify-between gap-1 rounded-md border border-line bg-surface px-2.5 py-3 shadow-card hover:bg-sunken">
           <span className="text-[15px] font-semibold">{i.title}</span>
           <span className="line-clamp-2 text-[12px] leading-snug text-muted">{i.sub}</span>
         </Link>
@@ -249,10 +249,9 @@ function NormalHome() {
     <div className="mx-auto max-w-2xl">
       {/* El saludo depende de la hora local: hasta saberla, un esqueleto del mismo alto (sin «Buenos días» → «Buen mediodía»). */}
       <PageHeader
-        eyebrow={shortDate(today, litDay?.seasonName) || ' '}
+        eyebrow={<span className="flex items-center gap-2 whitespace-nowrap" data-testid="home-date"><span className="h-2 w-2 shrink-0 rounded-full bg-lit" aria-hidden />{shortDate(today, litDay?.seasonName) || ' '}</span>}
         title={moment ? MOMENT_GREETING[moment] : <><span className="skeleton inline-block h-[0.8em] w-56 rounded-md align-middle" aria-hidden /><span className="sr-only">Inicio</span></>}
         compactTitle={moment ? MOMENT_GREETING[moment] : ''}
-        className="!mb-5"
         actions={
           /* Solo con ratón (hover + puntero fino): en el móvil se edita con pulsación larga. */
           !editing ? (

@@ -21,7 +21,6 @@ import { CheckIcon, PauseIcon, PlayIcon, SacredIcon } from '../icons/Sacred';
 import { NatureBadge, ProgressBar, TextSizeControl, EmptyState, Segmented } from '../ui';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
 import { RosaryBeads, type BeadState, type BeadSweep } from './RosaryBeads';
-import { decadeTurn } from '@/lib/rosary/beads';
 import { hapticFor } from '@/lib/native/haptics';
 import { PrayerBody } from './PrayerBody';
 import { PassagePanel } from './PassagePanel';
@@ -329,7 +328,6 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
                   stateOf={stateOf}
                   onTap={canTapBeads ? () => { if (!swiped.current) next(); } : undefined}
                   tapLabel="Siguiente Ave María"
-                  turn={useDecadeView ? 0 : decadeTurn(step.decade ?? 0)}
                   sweep={sweep}
                   label={`Rosario: ${where}`}
                   className={useDecadeView ? 'aspect-[300/118]' : 'aspect-[300/430]'}

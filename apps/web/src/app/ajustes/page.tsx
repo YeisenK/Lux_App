@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { DailySettings } from '@/components/DailySettings';
 import { PrayerSettings } from '@/components/prayer/PrayerSettings';
-import { Banner, ScreenHeader, Tabs, Toggle } from '@/components/ui';
+import { Banner, MoreInfo, SETTINGS_ICONS, ScreenHeader, SettingsGroup, SettingsRow, Tabs, ThemePicker, Toggle } from '@/components/ui';
 import { Modal } from '@/components/Modal';
 import { SimpleModeSwitch } from '@/components/simple/SimpleModeSwitch';
 import { StorageUsage } from '@/components/StorageUsage';
@@ -19,13 +19,12 @@ import { type UserSettings, DEFAULT_SETTINGS } from '@/lib/settings';
 import { downloadText } from '@/lib/share';
 
 function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
-  return (
-    <div className="mb-4">
-      <p className="mb-1.5 text-sm font-medium">{label}</p>
-      <Tabs variant="segmented" semantics="filter" fill label={label} value={value} onChange={onChange} options={options.map((o) => ({ value: o.id, label: o.label }))} />
-    </div>
-  );
+  return <Tabs variant="segmented" semantics="filter" fill label={label} value={value} onChange={onChange} options={options.map((o) => ({ value: o.id, label: o.label }))} />;
 }
+
+const THEME_NAME: Record<UserSettings['theme'], string> = { black: 'Negro', dark: 'Azul noche', graphite: 'Grafito', light: 'Claro', sepia: 'Sepia', system: 'Sistema' };
+const MARGIN_NAME: Record<UserSettings['margin'], string> = { narrow: 'Estrechos', normal: 'Normales', wide: 'Amplios' };
+const MODE_NAME: Record<UserSettings['readingMode'], string> = { chapter: 'Capítulo', verse: 'Versículo', continuous: 'Continuo' };
 
 export default function Page() {
   const { settings: s, update } = useSettings();
@@ -115,37 +114,40 @@ export default function Page() {
     <div className="mx-auto max-w-2xl">
       <ScreenHeader back="/mas/" title="Ajustes" subtitle="Apariencia, lectura, oración y tus datos. Todo se guarda en este dispositivo." />
 
-      <section className="card-soft mb-5" aria-labelledby="sm">
-        <h2 id="sm" className="mb-2 h-section">Modo sencillo</h2>
-        <p className="mb-3 text-sm text-muted">Letra más grande, botones enormes y solo lo esencial: el versículo y Evangelio de hoy, el Rosario, las oraciones básicas y la Biblia. Pensado para quien prefiere menos opciones. Puedes volver al modo normal en cualquier momento desde aquí.</p>
-        <SimpleModeSwitch />
-      </section>
+      <SettingsGroup id="ap" title="Apariencia y lectura" flush>
+        <SettingsRow icon={SETTINGS_ICONS.theme} label="Tema" value={THEME_NAME[s.theme]}>
+          <div className="pb-1 pt-2"><ThemePicker value={s.theme} onChange={(theme) => update({ theme })} /></div>
+          <MoreInfo>Negro es el predeterminado: sobrio, con acento plata e ideal para pantallas OLED. Azul noche es el oscuro anterior, con acento dorado, y Grafito lleva acento bronce. Sepia está pensado para leer la Biblia con luz cálida. Con Claro o Sepia, la oración se muestra siempre en oscuro. Sistema usa Negro o Claro según el teléfono.</MoreInfo>
+        </SettingsRow>
+        <SettingsRow icon={SETTINGS_ICONS.size} label="Tamaño de letra" value={`${Math.round(s.fontScale * 100)} %`}>
+          <input type="range" aria-label="Tamaño de letra" min={0.8} max={1.8} step={0.05} value={s.fontScale} onChange={(e) => update({ fontScale: Number(e.target.value) })} className="block h-11 w-full" />
+        </SettingsRow>
+        <SettingsRow icon={SETTINGS_ICONS.lines} label="Interlineado" value={s.lineHeight.toFixed(2)}>
+          <input type="range" aria-label="Interlineado" min={1.3} max={2.2} step={0.05} value={s.lineHeight} onChange={(e) => update({ lineHeight: Number(e.target.value) })} className="block h-11 w-full" />
+        </SettingsRow>
+        <SettingsRow icon={SETTINGS_ICONS.margins} label="Márgenes" value={MARGIN_NAME[s.margin]}>
+          <div className="pb-1"><Seg<UserSettings['margin']> label="Márgenes" value={s.margin} onChange={(margin) => update({ margin })} options={[{ id: 'narrow', label: 'Estrechos' }, { id: 'normal', label: 'Normales' }, { id: 'wide', label: 'Amplios' }]} /></div>
+        </SettingsRow>
+        <SettingsRow icon={SETTINGS_ICONS.mode} label="Modo de lectura" value={MODE_NAME[s.readingMode]}>
+          <div className="pb-1"><Seg<UserSettings['readingMode']> label="Modo de lectura" value={s.readingMode} onChange={(readingMode) => update({ readingMode })} options={[{ id: 'chapter', label: 'Capítulo' }, { id: 'verse', label: 'Versículo' }, { id: 'continuous', label: 'Continuo' }]} /></div>
+        </SettingsRow>
+        <div className="px-4 py-3">
+          <p className="reading rounded-lg bg-sunken p-4" data-testid="reading-preview">
+            <sup className="verse-num">1</sup>Vista previa del texto de lectura con el tamaño e interlineado elegidos.
+          </p>
+        </div>
+      </SettingsGroup>
 
-      <section className="card-soft mb-5" aria-labelledby="ap">
-        <h2 id="ap" className="mb-3 h-section">Apariencia y lectura</h2>
-        <Seg<UserSettings['theme']> label="Tema" value={s.theme} onChange={(theme) => update({ theme })} options={[{ id: 'black', label: 'Negro' }, { id: 'dark', label: 'Azul noche' }, { id: 'graphite', label: 'Grafito' }, { id: 'light', label: 'Claro' }, { id: 'sepia', label: 'Sepia' }, { id: 'system', label: 'Sistema' }]} />
-        <p className="-mt-2 mb-4 text-[13px] text-muted">Negro es el predeterminado: sobrio, con acento plata e ideal para pantallas OLED. Azul noche es el oscuro anterior, con acento dorado, y Grafito lleva acento bronce. Sepia está pensado para leer la Biblia con luz cálida. Con Claro o Sepia, la oración se muestra siempre en oscuro. Sistema usa Negro o Claro según el teléfono.</p>
-        <label className="mb-4 block text-sm font-medium">
-          Tamaño de letra ({Math.round(s.fontScale * 100)}%)
-          <input type="range" min={0.8} max={1.8} step={0.05} value={s.fontScale} onChange={(e) => update({ fontScale: Number(e.target.value) })} className="mt-1 block h-11 w-full" />
-        </label>
-        <label className="mb-4 block text-sm font-medium">
-          Interlineado ({s.lineHeight.toFixed(2)})
-          <input type="range" min={1.3} max={2.2} step={0.05} value={s.lineHeight} onChange={(e) => update({ lineHeight: Number(e.target.value) })} className="mt-1 block h-11 w-full" />
-        </label>
-        <Seg<UserSettings['margin']> label="Márgenes" value={s.margin} onChange={(margin) => update({ margin })} options={[{ id: 'narrow', label: 'Estrechos' }, { id: 'normal', label: 'Normales' }, { id: 'wide', label: 'Amplios' }]} />
-        <Seg<UserSettings['readingMode']> label="Modo de lectura" value={s.readingMode} onChange={(readingMode) => update({ readingMode })} options={[{ id: 'chapter', label: 'Capítulo' }, { id: 'verse', label: 'Versículo' }, { id: 'continuous', label: 'Continuo' }]} />
-        <p className="reading mt-2 rounded-lg bg-sunken p-4">
-          <sup className="verse-num">1</sup>Vista previa del texto de lectura con el tamaño e interlineado elegidos.
-        </p>
-      </section>
+      <SettingsGroup id="sm" title="Modo sencillo">
+        <SimpleModeSwitch />
+        <MoreInfo className="mt-1">Letra más grande, botones enormes y solo lo esencial: el versículo y Evangelio de hoy, el Rosario, las oraciones básicas y la Biblia. Pensado para quien prefiere menos opciones. Puedes volver al modo normal en cualquier momento desde aquí.</MoreInfo>
+      </SettingsGroup>
 
       <PrayerSettings />
 
       <WidgetStyleSettings />
 
-      <section className="card-soft mb-5" aria-labelledby="vs">
-        <h2 id="vs" className="mb-3 h-section">Versiones</h2>
+      <SettingsGroup id="vs" title="Versiones">
         <div className="-mx-4 mb-3 border-b border-line pb-1">
           <Toggle checked={s.showOtherLanguageBibles} onChange={(showOtherLanguageBibles) => update({ showOtherLanguageBibles })} label="Mostrar Biblias en otros idiomas" detail="Por defecto solo se ven las Biblias en español y la Vulgata latina. Las demás siguen instaladas." />
         </div>
@@ -174,13 +176,12 @@ export default function Page() {
             </fieldset>
           </>
         )}
-      </section>
+      </SettingsGroup>
 
       <DailySettings />
 
-      <section className="card-soft mb-5" aria-labelledby="bk">
-        <h2 id="bk" className="mb-1 h-section">Copia de seguridad</h2>
-        <p className="mb-3 text-sm text-muted">Marcadores, historial, posición de lectura, ajustes y favoritos e historial del versículo del día (no incluye el contenido descargado). El diario solo se incluye si lo marcas, cifrado.</p>
+      <SettingsGroup id="bk" title="Copia de seguridad">
+        <MoreInfo className="-mt-1">Marcadores, historial, posición de lectura, ajustes y favoritos e historial del versículo del día (no incluye el contenido descargado). El diario solo se incluye si lo marcas, cifrado.</MoreInfo>
         <div className="flex flex-wrap gap-2">
           <button className="btn" onClick={() => void doExport()}>Exportar copia (JSON)</button>
           <label className="btn cursor-pointer">
@@ -196,13 +197,12 @@ export default function Page() {
           <DiaryExportOption value={diaryChoice} onChange={setDiaryChoice} />
         </div>
         {msg && <Banner tone={msg.ok ? 'ok' : 'error'} className="mt-3">{msg.text}</Banner>}
-      </section>
+      </SettingsGroup>
 
-      <section className="card-soft mb-5" aria-labelledby="st">
-        <h2 id="st" className="mb-1 h-section">Almacenamiento y datos</h2>
+      <SettingsGroup id="st" title="Almacenamiento y datos">
         <div className="mb-3"><StorageUsage refreshKey={usageKey} /></div>
         <button className="btn !text-danger" onClick={() => { setWipePacks(false); setWipe(true); }}>Borrar todos los datos…</button>
-      </section>
+      </SettingsGroup>
 
       <ul className="mt-6 flex flex-col gap-2 text-sm">
         <li><Link className="text-accent underline" href="/descargas/">Contenido y repositorios</Link></li>

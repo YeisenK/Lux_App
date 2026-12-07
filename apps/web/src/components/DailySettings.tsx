@@ -1,4 +1,5 @@
 'use client';
+import { SettingsGroup } from '@/components/ui';
 import { useEffect, useState } from 'react';
 import { getCalendar, listCalendars } from '@bc/shared';
 import { useVersions } from '@/hooks/useBible';
@@ -61,8 +62,7 @@ export function DailySettings() {
   }
 
   return (
-    <section className="card-soft mb-4" aria-labelledby="dv">
-      <h2 id="dv" className="mb-1 h-section">Versículo del día</h2>
+<SettingsGroup id="dv" title="Versículo del día">
       <p className="mb-3 text-sm text-muted">La cabecera litúrgica (tiempo, celebración y color) se muestra siempre. El versículo depende solo de la fecha, sin aleatoriedad.</p>
 
       <fieldset className="mb-4" data-testid="verse-mode">
@@ -174,6 +174,6 @@ export function DailySettings() {
           <button type="button" className="btn btn-primary" data-autofocus onClick={() => void confirmEnable()}>Continuar</button>
         </div>
       </Modal>
-    </section>
+    </SettingsGroup>
   );
 }

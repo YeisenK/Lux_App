@@ -270,3 +270,51 @@ test('Modo oración: al leer se oculta la barra inferior y vuelve al subir', asy
   await expect(page.locator('html')).not.toHaveAttribute('data-focus-mode', '');
   await expect.poll(arriba).toBeLessThan(alto);
 });
+
+test('Calendario: un solo indicador por día y el cambio de mes se desliza con dirección y gesto', async ({ page }) => {
+  await page.goto('/calendario/?d=2026-12-06');
+  const mes = page.getByTestId('calendar-month');
+  await expect(mes).toHaveText('Diciembre 2026');
+  await expect(page.getByTestId('calendar-legend')).toContainText('Solemnidad');
+  // Navidad es solemnidad: lleva anillo; un día ordinario no.
+  await expect(page.locator('[data-date="2026-12-25"]')).toHaveAttribute('data-solemn', 'true');
+  await expect(page.locator('[data-date="2026-12-10"]')).not.toHaveAttribute('data-solemn', 'true');
+  const grid = page.locator('.cal-grid');
+  await page.getByRole('button', { name: 'Mes siguiente' }).click();
+  await expect(mes).toHaveText('Enero 2027');
+  await expect(grid).toHaveAttribute('data-dir', '1');
+  await page.getByRole('button', { name: 'Mes anterior' }).click();
+  await expect(mes).toHaveText('Diciembre 2026');
+  await expect(grid).toHaveAttribute('data-dir', '-1');
+  // Gesto: deslizar a la izquierda = mes siguiente; a la derecha = anterior.
+  const b = (await page.getByTestId('calendar-swipe').boundingBox())!;
+  const y = b.y + 60;
+  await page.mouse.move(b.x + b.width - 30, y);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 30, y + 4, { steps: 6 });
+  await page.mouse.up();
+  await expect(mes).toHaveText('Enero 2027');
+  await expect(grid).toHaveAttribute('data-dir', '1');
+  await page.mouse.move(b.x + 30, y);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width - 30, y + 4, { steps: 6 });
+  await page.mouse.up();
+  await expect(mes).toHaveText('Diciembre 2026');
+  await expect(grid).toHaveAttribute('data-dir', '-1');
+});
+
+test('Ajustes: miniaturas de tema en vivo con los colores de cada tema y cambio al tocar', async ({ page }) => {
+  await page.goto('/ajustes/');
+  const picker = page.getByRole('group', { name: 'Tema' });
+  await expect(picker.getByRole('button')).toHaveCount(6);
+  const bg = (t: string) => picker.locator(`[data-theme-option="${t}"] .theme-preview`).first().evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await bg('black')).toBe('rgb(0, 0, 0)');
+  expect(await bg('light')).toBe('rgb(251, 250, 255)');
+  expect(await bg('sepia')).toBe('rgb(244, 234, 212)');
+  await picker.getByRole('button', { name: 'Sepia' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'sepia');
+  await expect(picker.getByRole('button', { name: 'Sepia' })).toHaveAttribute('aria-pressed', 'true');
+  // La explicación larga está plegada.
+  await expect(page.getByText('Más información').first()).toBeVisible();
+  await expect(page.getByText(/Azul noche es el oscuro anterior/)).toBeHidden();
+});
