@@ -29,6 +29,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @bc/shared build
+      # La API (apps/api) es PHP: sus pruebas arrancan php -S con SQLite
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring, openssl
       - name: Tipos
         run: pnpm typecheck
       - name: Lint
