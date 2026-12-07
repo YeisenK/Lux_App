@@ -7,9 +7,9 @@ final class Log
 {
     public static function error(string $msg, ?\Throwable $e = null): void
     {
-        $line = '[' . gmdate('c') . '] ' . $msg;
+        $line = '[' . gmdate('c') . '] ' . self::oneLine($msg);
         if ($e !== null) {
-            $line .= ' | ' . get_class($e) . ': ' . $e->getMessage() . ' en ' . basename($e->getFile()) . ':' . $e->getLine();
+            $line .= ' | ' . get_class($e) . ': ' . self::oneLine($e->getMessage()) . ' en ' . basename($e->getFile()) . ':' . $e->getLine();
             if (Config::isDev()) {
                 $line .= "\n" . $e->getTraceAsString();
             }
@@ -25,5 +25,12 @@ final class Log
             }
         }
         error_log($line);
+    }
+
+    /** Escapa saltos de línea y controles (la ruta o un mensaje externo no pueden falsificar entradas del log). */
+    private static function oneLine(string $s): string
+    {
+        $s = strtr($s, ["\r" => '\r', "\n" => '\n']);
+        return preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '?', $s) ?? $s;
     }
 }

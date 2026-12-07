@@ -16,7 +16,8 @@ const apiDir = resolve(import.meta.dirname, '..');
 // LUX_BASE_PATH (p. ej. /lux): solo segmentos simples, sin «..» ni barra final.
 const base = (process.env.LUX_BASE_PATH ?? '').trim().replace(/\/+$/, '');
 if (base && !/^(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$/.test(base)) throw new Error(`LUX_BASE_PATH no válido: ${base}`);
-const outRoot = resolve(apiDir, '../../dist-hostinger' + base);
+// LUX_BUNDLE_OUT cambia la carpeta de salida (lo usan las pruebas para no tocar dist-hostinger/).
+const outRoot = resolve(process.env.LUX_BUNDLE_OUT ?? resolve(apiDir, '../../dist-hostinger'), '.' + (base || '/'));
 const out = resolve(outRoot, 'api');
 
 const DENY = `# Acceso web denegado: este directorio solo lo lee PHP.

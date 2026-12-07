@@ -96,6 +96,13 @@ Todas las peticiones y respuestas son JSON. Los errores tienen la forma `{ "erro
   - `X-Content-Type-Options` y `Referrer-Policy`;
   - CSP compatible con la app;
   - bloqueo del acceso web a `api/src`, a `config.local.php` y a cualquier `.sql`.
+- **Auditoría de seguridad (2026-12):**
+  - el limitador anota cada intento antes de decidir (sin carreras entre peticiones simultáneas), agrupa las IPv6 por prefijo /64 y solo cree a `ip_header` si la conexión viene de `trusted_proxies`;
+  - el correo se valida como ASCII sin comillas ni dominios IP literales, también en el login, y en MySQL se compara en binario (migración 002); las claves de sincronización son `VARBINARY`;
+  - el registro **sí revela** si un correo ya existe (`409 email_in_use`): se acepta por usabilidad y queda limitado por IP (10/h). El login y la recuperación no lo revelan;
+  - restablecer la contraseña de una cuenta **nunca verificada** borra sus datos sincronizados (quien la creó no demostró ser dueño del correo) y cualquier cambio de contraseña anula los enlaces de restablecimiento pendientes;
+  - los cuerpos deben ser `application/json` (si no, `415`) y un objeto con más de 5000 claves se rechaza antes de decodificarlo (`400`), para evitar el DoS por colisiones de hash de PHP;
+  - la conexión MySQL fuerza el modo estricto y no admite varias sentencias; el saludo de los correos solo usa el nombre si parece un nombre (sin enlaces ni dominios).
 - **Secretos:** las credenciales de la base de datos y del SMTP van en `config.local.php` **fuera de `public_html`** (o en variables de entorno). Nunca están en git; hay una plantilla `config.example.php`.
 - **Errores:** en producción no se muestran trazas; se registran en un archivo de log fuera de `public_html`.
 

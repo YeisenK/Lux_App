@@ -11,6 +11,8 @@ require_once $root . '/src/App.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+header('Referrer-Policy: no-referrer');
 
 function lux_install_out(int $status, array $data): never
 {
@@ -28,8 +30,25 @@ try {
             'message' => 'El instalador está desactivado: define setup_token (mínimo 16 caracteres) en la configuración.',
         ]);
     }
-    $given = (string) ($_SERVER['HTTP_X_SETUP_TOKEN'] ?? ($_GET['token'] ?? ''));
+    $given = $_SERVER['HTTP_X_SETUP_TOKEN'] ?? ($_GET['token'] ?? '');
+    $given = is_string($given) ? $given : '';
+    // Límite de intentos fallidos por IP (si la tabla aún no existe, en la primera instalación, no hay límite).
+    $ipKey = 'setup:' . Lux\Http::ipKey();
+    try {
+        $retry = Lux\RateLimit::limited('setup_ip', $ipKey);
+    } catch (Throwable) {
+        $retry = null;
+    }
+    if ($retry !== null) {
+        header('Retry-After: ' . $retry);
+        lux_install_out(429, ['error' => 'rate_limited', 'message' => 'Demasiados intentos. Inténtalo más tarde.']);
+    }
     if (!hash_equals($expected, $given)) {
+        try {
+            Lux\RateLimit::record('setup_ip', $ipKey);
+        } catch (Throwable) {
+            // sin tabla rate_limits todavía
+        }
         usleep(500000);
         lux_install_out(403, ['error' => 'forbidden', 'message' => 'Token de instalación incorrecto.']);
     }

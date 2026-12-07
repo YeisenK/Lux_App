@@ -74,17 +74,12 @@ final class Auth
         ];
     }
 
-    private static function normEmailKey(string $e): string
-    {
-        return strtolower(trim($e));
-    }
-
     // ---------- Endpoints ----------
 
     public static function register(): void
     {
         $b = Http::body();
-        RateLimit::enforce('register_ip', Http::ip());
+        RateLimit::hit('register_ip', Http::ipKey());
         $email = Validation::email($b['email'] ?? null);
         $password = Validation::password($b['password'] ?? null, $email);
         $name = Validation::name($b['name'] ?? null);
@@ -114,25 +109,24 @@ final class Auth
     public static function login(): void
     {
         $b = Http::body();
-        $ip = Http::ip();
-        RateLimit::enforce('login_ip', $ip);
-        $emailRaw = is_string($b['email'] ?? null) ? self::normEmailKey($b['email']) : '';
+        RateLimit::hit('login_ip', Http::ipKey());
+        // Mismo formato que en el registro (ASCII, sin comillas ni IP literales). Así la clave del límite por
+        // correo es canónica: con la intercalación de MySQL, variantes Unicode («ｕ», «ß»…) podrían coincidir
+        // con la misma fila y saltarse el límite por correo.
+        $email = Validation::emailOrNull($b['email'] ?? null);
         $pw = is_string($b['password'] ?? null) ? $b['password'] : '';
-        if ($emailRaw === '' || $pw === '' || strlen($pw) > 1024 || strlen($emailRaw) > 190) {
+        if ($email === null || $pw === '' || strlen($pw) > 1024) {
             throw new ApiError(401, 'invalid_credentials', 'Correo o contraseña incorrectos.');
         }
-        $retry = RateLimit::limited('login_email', $emailRaw);
-        if ($retry !== null) {
-            RateLimit::fail($retry);
-        }
-        $user = Db::one('SELECT * FROM users WHERE email = ?', [$emailRaw]);
+        // Se anota el intento antes de comprobar la contraseña (sin carreras); un acierto lo borra.
+        RateLimit::hit('login_email', $email);
+        $user = Db::one('SELECT * FROM users WHERE email = ?', [$email]);
         $hash = $user ? (string) $user['password_hash'] : (self::algo() === 'argon2id' ? self::DUMMY_ARGON : self::DUMMY_BCRYPT);
         $ok = self::verify($pw, $hash);
-        if (!$user || !$ok) {
-            RateLimit::record('login_email', $emailRaw);
+        if (!$user || !$ok || !hash_equals(strtolower((string) $user['email']), $email)) {
             throw new ApiError(401, 'invalid_credentials', 'Correo o contraseña incorrectos.');
         }
-        RateLimit::clear('login_email', $emailRaw);
+        RateLimit::clear('login_email', $email);
         if (self::needsRehash($hash)) {
             Db::q('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?', [self::hash($pw), time(), $user['id']]);
         }
@@ -165,7 +159,7 @@ final class Auth
     public static function verifyEmail(): void
     {
         $b = Http::body();
-        RateLimit::enforce('verify_ip', Http::ip());
+        RateLimit::hit('verify_ip', Http::ipKey());
         $token = Validation::token($b['token'] ?? null);
         $uid = Tokens::consume($token, Tokens::VERIFY);
         if ($uid === null) {
@@ -181,14 +175,8 @@ final class Auth
         $u = $c['user'];
         if ($u['email_verified_at'] === null) {
             $key = (string) $u['id'];
-            foreach (['resend_cooldown', 'resend_user'] as $name) {
-                $r = RateLimit::limited($name, $key);
-                if ($r !== null) {
-                    RateLimit::fail($r);
-                }
-            }
-            RateLimit::record('resend_cooldown', $key);
-            RateLimit::record('resend_user', $key);
+            RateLimit::hit('resend_cooldown', $key);
+            RateLimit::hit('resend_user', $key);
             self::sendVerification($u);
         }
         Http::send(204);
@@ -198,8 +186,8 @@ final class Auth
     {
         $b = Http::body();
         $email = Validation::email($b['email'] ?? null);
-        RateLimit::enforce('forgot_ip', Http::ip());
-        RateLimit::enforce('forgot_email', $email);
+        RateLimit::hit('forgot_ip', Http::ipKey());
+        RateLimit::hit('forgot_email', $email);
         $user = Db::one('SELECT * FROM users WHERE email = ?', [$email]);
         if ($user) {
             $token = Tokens::create((int) $user['id'], Tokens::RESET);
@@ -217,19 +205,33 @@ final class Auth
     public static function reset(): void
     {
         $b = Http::body();
-        RateLimit::enforce('reset_ip', Http::ip());
+        RateLimit::hit('reset_ip', Http::ipKey());
         $token = Validation::token($b['token'] ?? null);
         $password = Validation::password($b['password'] ?? null);
         $uid = Tokens::consume($token, Tokens::RESET);
         if ($uid === null) {
             throw new ApiError(400, 'invalid_token', 'El enlace no es válido o ha caducado.');
         }
-        $now = time();
-        Db::q(
-            'UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?',
-            [self::hash($password), $now, $now, $uid]
-        );
-        Sessions::destroyAll($uid);
+        $hash = self::hash($password);
+        Db::transaction(static function () use ($uid, $hash): void {
+            $u = Db::lockUser($uid);
+            if (!$u) {
+                return;
+            }
+            // Pre-secuestro: si la cuenta nunca se verificó, quien la creó no demostró ser dueño del correo.
+            // Quien la recupera ahora sí: se descartan los datos que subió el creador (p. ej. repositorios de
+            // contenido maliciosos) y sus tokens pendientes. Las copias locales de sus dispositivos no se tocan.
+            if ($u['email_verified_at'] === null) {
+                Db::q('DELETE FROM records WHERE user_id = ?', [$uid]);
+            }
+            Db::q('DELETE FROM tokens WHERE user_id = ? AND used_at IS NULL', [$uid]);
+            $now = time();
+            Db::q(
+                'UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?',
+                [$hash, $now, $now, $uid]
+            );
+            Sessions::destroyAll($uid);
+        });
         Http::send(204);
     }
 
@@ -242,6 +244,8 @@ final class Auth
         $new = Validation::password($b['password'] ?? null, (string) $u['email']);
         Db::q('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?', [self::hash($new), time(), $u['id']]);
         Sessions::destroyAll((int) $u['id'], (int) $c['session']['id']);
+        // Un enlace de restablecimiento pedido antes del cambio ya no debe servir.
+        Db::q('DELETE FROM tokens WHERE user_id = ? AND type = ? AND used_at IS NULL', [$u['id'], Tokens::RESET]);
         Http::send(204);
     }
 
@@ -275,12 +279,8 @@ final class Auth
     private static function checkPassword(array $user, mixed $given): void
     {
         $key = (string) $user['id'];
-        $retry = RateLimit::limited('password_user', $key);
-        if ($retry !== null) {
-            RateLimit::fail($retry);
-        }
+        RateLimit::hit('password_user', $key); // se anota antes de comprobar (sin carreras); un acierto lo borra
         if (!is_string($given) || $given === '' || strlen($given) > 1024 || !self::verify($given, (string) $user['password_hash'])) {
-            RateLimit::record('password_user', $key);
             throw new ApiError(403, 'invalid_password', 'La contraseña no es correcta.');
         }
         RateLimit::clear('password_user', $key);

@@ -207,7 +207,7 @@ Cada usuario ya tiene además su copia local de los datos (la app funciona sin c
 | `/api/...` da 404 de Hostinger | No llegó `api/.htaccess` (los archivos que empiezan por punto se omiten a veces al subir/descomprimir; activa «mostrar archivos ocultos») o `mod_rewrite` no está activo. |
 | `403 csrf` al entrar | `app_url`/`allowed_origins` no coinciden con la dirección exacta del navegador (¿`www.` o no? ¿`https`?). Añade ambos y recarga. |
 | Entras pero al recargar vuelves a Entrar | La cookie `Secure` no se guarda por falta de HTTPS (paso 7), o el navegador bloquea cookies del sitio. |
-| `429` muy pronto, sobre todo con mucha gente | Detrás de un proxy/CDN todas las peticiones parecen venir de la misma IP. Si confías en el proxy, define `'ip_header' => 'HTTP_X_FORWARDED_FOR'` (o `HTTP_CF_CONNECTING_IP` con Cloudflare). |
+| `429` muy pronto, sobre todo con mucha gente | Detrás de un proxy/CDN todas las peticiones parecen venir de la misma IP. Define `'ip_header' => 'HTTP_CF_CONNECTING_IP'` y `'trusted_proxies' => ['cloudflare']` (o los rangos CIDR de tu proxy con `HTTP_X_FORWARDED_FOR`). Sin `trusted_proxies` la cabecera se ignora. Tras actualizar, ejecuta `install.php`: la migración 002 ajusta las columnas. |
 | No llegan los correos | Revisa spam; comprueba usuario y contraseña SMTP; puerto/cifrado (`465`+`ssl` o `587`+`tls`); registros SPF/DKIM; y `api.log` (un fallo SMTP no rompe el registro, solo queda registrado). `from` debe ser una dirección de tu dominio. |
 | `install.php` responde `setup_disabled` | Falta `setup_token` (mínimo 16 caracteres) en la configuración. |
 | `install.php` responde 403 `forbidden` | El `token` de la URL no coincide con `setup_token`. |
