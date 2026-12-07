@@ -128,8 +128,17 @@ jobs:
         if: steps.secrets.outputs.ok == 'true'
         run: |
           set -e
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$PUBLIC_URL/")
-          echo "Web: HTTP $code"; [ "$code" = 200 ]
+          # Cloudflare puede bloquear o desafiar las IP de los runners de GitHub (centros de datos): entonces
+          # responde 403 con la cabecera cf-mitigated o su página de bloqueo. No es un fallo del despliegue (la
+          # subida ya terminó): se avisa y se omite la comprobación, que se puede hacer a mano desde fuera.
+          hdr=$(curl -s -D - -o /tmp/body --max-time 30 "$PUBLIC_URL/" || true)
+          code=$(echo "$hdr" | awk 'toupper($1) ~ /^HTTP/ {c=$2} END {print c}')
+          echo "Web: HTTP $code"
+          if [ "$code" = 403 ] && { echo "$hdr" | grep -qi '^cf-mitigated:' || grep -qiE 'cloudflare|cf-error|Attention Required' /tmp/body; }; then
+            echo "::warning::Cloudflare bloquea a este runner (HTTP 403); la subida terminó. Comprueba $PUBLIC_URL a mano."
+            exit 0
+          fi
+          [ "$code" = 200 ]
           health=$(curl -s --max-time 30 "$PUBLIC_URL/api/health")
           echo "API: $health"; echo "$health" | grep -q '"ok":true'
           # Los archivos privados deben seguir bloqueados.
