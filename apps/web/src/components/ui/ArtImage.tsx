@@ -7,6 +7,7 @@
  * Las imágenes que ya estaban en caché del navegador, o que ya se pintaron en esta sesión, no animan.
  */
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { artImgAttrs } from '@/lib/artHd';
 
 /** Rutas ya pintadas en esta sesión: al volver a verlas aparecen sin animación. */
 const SEEN = new Set<string>();
@@ -22,6 +23,11 @@ export interface ArtImageProps {
   thumb?: string;
   /** Proporción CSS (`'16/10'`); si se indica, la imagen reserva su propio hueco en vez de rellenar al contenedor. */
   aspect?: string;
+  /**
+   * Ancho que ocupa la imagen en pantalla (atributo `sizes`). Solo con él, y con la web compilada con `NEXT_PUBLIC_ART_HD=1`,
+   * se ofrece también la versión HD (`srcset`); sin él (miniaturas, listas, avatares) se pide siempre la normal.
+   */
+  sizes?: string;
   /** `lazy` por defecto; `eager` solo para la imagen principal de la pantalla. */
   loading?: 'lazy' | 'eager';
   className?: string;
@@ -29,7 +35,7 @@ export interface ArtImageProps {
   style?: CSSProperties;
 }
 
-export function ArtImage({ src, alt = '', focus, color, thumb, aspect, loading = 'lazy', className = '', imgClassName = '', style }: ArtImageProps) {
+export function ArtImage({ src, alt = '', focus, color, thumb, aspect, sizes, loading = 'lazy', className = '', imgClassName = '', style }: ArtImageProps) {
   const ref = useRef<HTMLImageElement>(null);
   const [state, setState] = useState<'loading' | 'fade' | 'instant'>(() => (SEEN.has(src) ? 'instant' : 'loading'));
 
@@ -61,6 +67,7 @@ export function ArtImage({ src, alt = '', focus, color, thumb, aspect, loading =
       <img
         ref={ref}
         src={src}
+        {...artImgAttrs(src, sizes)}
         alt={alt}
         loading={loading}
         decoding="async"

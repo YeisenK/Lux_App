@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { Father } from '@bc/shared';
 import { artForAny } from '@/lib/art';
+import { artImgAttrs } from '@/lib/artHd';
 import { withBase } from '@/lib/base';
 import { safeHttpUrl } from '@/lib/safeUrl';
 
@@ -73,6 +74,7 @@ export function FatherPortraitFigure({ father }: { father: Father }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={p.src}
+        {...artImgAttrs(p.src, '160px')}
         alt={`Retrato de ${father.name}`}
         decoding="async"
         onError={() => setFailed(true)}

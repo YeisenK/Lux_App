@@ -24,6 +24,7 @@ apps/mobile/dist/
 .idea/
 tools/audio/.cache/
 tools/art/.cache/
+tools/art/.cache-hd/
 
 # Paquetes incluidos generados por scripts/sync-bundled-packs.mjs (prayers.es.pack sí se versiona)
 apps/web/public/packs/bundled.json
