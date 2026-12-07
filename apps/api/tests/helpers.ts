@@ -3,7 +3,7 @@ import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { request as httpRequest } from 'node:http';
 import { createRequire } from 'node:module';
-import { createServer } from 'node:net';
+import { createConnection, createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -259,5 +259,27 @@ export function rawRequest(srv: Server, method: string, path: string, headers: R
     req.on('error', reject);
     if (data) req.write(data);
     req.end();
+  });
+}
+
+/** Petición HTTP/1.1 escrita byte a byte por un socket: permite cabeceras con bytes que no son UTF-8. */
+export function rawBytesRequest(srv: Server, method: string, path: string, headers: Record<string, string | Buffer>, body?: unknown): Promise<{ status: number; text: string }> {
+  return new Promise((resolveP, reject) => {
+    const u = new URL(srv.url);
+    const data = body === undefined ? Buffer.alloc(0) : Buffer.from(JSON.stringify(body));
+    const all: Record<string, string | Buffer> = { Host: u.host, Connection: 'close', ...headers };
+    if (body !== undefined) Object.assign(all, { 'Content-Type': 'application/json', 'Content-Length': String(data.length) });
+    const head = Buffer.concat([
+      Buffer.from(`${method} ${path} HTTP/1.1\r\n`),
+      ...Object.entries(all).map(([k, v]) => Buffer.concat([Buffer.from(`${k}: `), Buffer.isBuffer(v) ? v : Buffer.from(v), Buffer.from('\r\n')])),
+      Buffer.from('\r\n'),
+    ]);
+    const sock = createConnection({ host: u.hostname, port: Number(u.port) }, () => {
+      sock.end(Buffer.concat([head, data]));
+    });
+    let buf = '';
+    sock.on('data', (d) => (buf += d.toString('latin1')));
+    sock.on('end', () => resolveP({ status: Number(/^HTTP\/1\.\d (\d{3})/.exec(buf)?.[1] ?? 0), text: buf }));
+    sock.on('error', reject);
   });
 }

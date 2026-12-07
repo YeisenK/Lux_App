@@ -3,7 +3,14 @@ declare(strict_types=1);
 
 namespace Lux;
 
-/** Limitador de intentos por ventana deslizante, guardado en la tabla `rate_limits`. */
+/**
+ * Limitador de intentos por ventana deslizante, guardado en la tabla `rate_limits`.
+ *
+ * Sin carreras: cada intento se anota ANTES de decidir (`hit`) y solo cuentan los intentos
+ * anteriores o iguales al propio (por id autoincremental). Así, N peticiones simultáneas no pueden
+ * pasar todas la comprobación antes de que ninguna se anote. Los intentos rechazados se borran para
+ * que insistir no alargue el bloqueo ni llene la tabla.
+ */
 final class RateLimit
 {
     /** @return array{0:int,1:int} [intentos, ventana] */
@@ -18,7 +25,7 @@ final class RateLimit
         return $name . ':' . hash('sha256', $key);
     }
 
-    /** Segundos hasta poder reintentar, o null si no está limitado. */
+    /** Segundos hasta poder reintentar, o null si no está limitado (solo consulta, no anota). */
     public static function limited(string $name, string $key): ?int
     {
         [$max, $win] = self::spec($name);
@@ -35,9 +42,35 @@ final class RateLimit
 
     public static function record(string $name, string $key): void
     {
-        Db::q('INSERT INTO rate_limits (bucket, ts) VALUES (?, ?)', [self::bucket($name, $key), time()]);
+        self::insert(self::bucket($name, $key));
+    }
+
+    private static function insert(string $bucket): int
+    {
+        Db::q('INSERT INTO rate_limits (bucket, ts) VALUES (?, ?)', [$bucket, time()]);
+        $id = (int) Db::pdo()->lastInsertId();
         if (random_int(1, 100) === 1) {
             Db::q('DELETE FROM rate_limits WHERE ts < ?', [time() - 86400]);
+        }
+        return $id;
+    }
+
+    /**
+     * Anota el intento y lo rechaza (429) si con él se supera el límite. Atómico frente a peticiones simultáneas.
+     */
+    public static function hit(string $name, string $key): void
+    {
+        [$max, $win] = self::spec($name);
+        $bucket = self::bucket($name, $key);
+        $id = self::insert($bucket);
+        $now = time();
+        $row = Db::one(
+            'SELECT COUNT(*) AS n, MIN(ts) AS oldest FROM rate_limits WHERE bucket = ? AND ts > ? AND id <= ?',
+            [$bucket, $now - $win, $id]
+        );
+        if ($row && (int) $row['n'] > $max) {
+            Db::q('DELETE FROM rate_limits WHERE id = ?', [$id]);
+            self::fail(max(1, (int) $row['oldest'] + $win - $now));
         }
     }
 
@@ -54,13 +87,9 @@ final class RateLimit
         );
     }
 
-    /** Comprueba el límite y, si no se ha superado, registra el intento. */
+    /** Comprueba el límite y anota el intento (equivale a `hit`). */
     public static function enforce(string $name, string $key): void
     {
-        $r = self::limited($name, $key);
-        if ($r !== null) {
-            self::fail($r);
-        }
-        self::record($name, $key);
+        self::hit($name, $key);
     }
 }

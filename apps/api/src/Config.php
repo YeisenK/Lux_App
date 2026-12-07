@@ -26,10 +26,11 @@ final class Config
             'setup_token' => '',
             'log_file' => null,
             'quota_bytes' => 50 * 1024 * 1024,
-            'cookie_secure' => null,         // null = automático (Secure salvo en localhost)
+            'cookie_secure' => null,         // null = automático (Secure salvo en localhost por loopback)
             'ip_header' => null,             // p. ej. 'HTTP_CF_CONNECTING_IP' detrás de Cloudflare
             // Solo se lee `ip_header` si la conexión viene de uno de estos rangos (CIDR) o de 'cloudflare';
-            // vacío = se confía siempre (solo si el servidor no es accesible sin pasar por el proxy).
+            // vacío = no se confía en ninguno (se usa REMOTE_ADDR); ['*'] = en todos (solo si el servidor
+            // no es accesible sin pasar por el proxy).
             'trusted_proxies' => [],
             'cookie_path' => '/',            // p. ej. '/lux/' si la app vive en una subcarpeta
             'db' => [
@@ -63,10 +64,12 @@ final class Config
                 'forgot_ip' => [10, 3600], 'forgot_email' => [3, 3600],
                 'resend_user' => [3, 3600], 'resend_cooldown' => [1, 60],
                 'password_user' => [10, 900], 'reset_ip' => [20, 900], 'verify_ip' => [30, 900],
+                'setup_ip' => [10, 3600],    // intentos fallidos de install.php
             ],
             'limits' => [
                 'record_bytes' => 256 * 1024, 'sync_body_bytes' => 2 * 1024 * 1024,
                 'sync_changes' => 1000, 'page_size' => 500, 'body_bytes' => 64 * 1024,
+                'json_object_keys' => 5000,  // claves por objeto JSON (evita DoS por colisiones de hash)
             ],
         ];
     }

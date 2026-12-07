@@ -19,16 +19,32 @@ final class Validation
         throw new ApiError(422, 'validation_error', $msg, ['field' => $field]);
     }
 
+    /**
+     * Correo normalizado (minúsculas) o null si no es válido. Solo ASCII, sin partes locales entre comillas
+     * ni dominios IP literales («a@[127.0.0.1]»): el correo acaba en RCPT TO y en la cabecera To del SMTP.
+     */
+    public static function emailOrNull(mixed $v): ?string
+    {
+        if (!is_string($v)) {
+            return null;
+        }
+        $e = strtolower(trim($v));
+        if ($e === '' || strlen($e) > 190 || !filter_var($e, FILTER_VALIDATE_EMAIL)) {
+            return null;
+        }
+        $label = '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?';
+        if (!preg_match('/^[a-z0-9.!#$%&\'*+\/=?^_`{|}~-]+@' . $label . '(?:\.' . $label . ')+$/D', $e)) {
+            return null;
+        }
+        return $e;
+    }
+
     public static function email(mixed $v): string
     {
         if (!is_string($v)) {
             self::fail('email', 'Indica un correo electrónico.');
         }
-        $e = strtolower(trim($v));
-        if ($e === '' || strlen($e) > 190 || !filter_var($e, FILTER_VALIDATE_EMAIL)) {
-            self::fail('email', 'El correo electrónico no es válido.');
-        }
-        return $e;
+        return self::emailOrNull($v) ?? self::fail('email', 'El correo electrónico no es válido.');
     }
 
     public static function password(mixed $v, ?string $email = null): string
@@ -59,7 +75,10 @@ final class Validation
         if (!is_string($v)) {
             self::fail('name', 'El nombre no es válido.');
         }
-        $n = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '');
+        // Controles C0/C1 → espacio. Marcas de dirección y caracteres de formato invisibles (U+200B-200F,
+        // U+202A-202E, U+2060-2069, U+FEFF) fuera: servirían para disfrazar el nombre en la cuenta o en un correo.
+        $n = preg_replace('/[\x{00}-\x{1F}\x{7F}-\x{9F}]+/u', ' ', $v) ?? '';
+        $n = trim(preg_replace('/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}]/u', '', $n) ?? '');
         if ($n === '') {
             return null;
         }

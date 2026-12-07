@@ -23,6 +23,11 @@ final class Sessions
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [$userId, hash('sha256', $raw), $now, $now, $exp, $abs, $remember ? 1 : 0, Http::ip(), Http::userAgent(), self::label(Http::userAgent())]
         );
+        // Limpieza ocasional: sesiones y tokens caducados no deben quedarse en la base de datos para siempre.
+        if (random_int(1, 50) === 1) {
+            Db::q('DELETE FROM sessions WHERE expires_at <= ? OR absolute_expires_at <= ?', [$now, $now]);
+            Db::q('DELETE FROM tokens WHERE expires_at < ?', [$now - 86400]);
+        }
         self::$current = false;
         self::setCookie($raw, $remember ? $exp : null);
         return $raw;

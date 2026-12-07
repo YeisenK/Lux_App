@@ -1,0 +1,3 @@
+-- Lux API: comparaciones exactas en las claves (SQLite).
+-- Nada que hacer: en SQLite el texto ya se compara byte a byte (BINARY) y sin relleno de espacios.
+-- El fichero existe para que el historial de migraciones sea el mismo en ambos dialectos.

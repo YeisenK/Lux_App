@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { registerDialectTests } from './dialect-flow';
-import { API_DIR, PHP, freePort, phpAvailable, sleep, startServer, type Server } from './helpers';
+import { API_DIR, Client, PHP, freePort, phpAvailable, rawBytesRequest, sleep, startServer, uniqueEmail, type Server } from './helpers';
 
 const dockerOk = (() => {
   const r = spawnSync('docker', ['info'], { encoding: 'utf8', timeout: 15000 });
@@ -55,4 +55,47 @@ describe.skipIf(!enabled)('MariaDB (docker)', () => {
   });
 
   registerDialectTests(() => srv);
+
+  // ---------- Hallazgos propios de MySQL/MariaDB (auditoría de seguridad) ----------
+
+  it('el correo no tiene alias Unicode: «ｕ…» de anchura completa no entra en la cuenta de «u…» (ni salta el límite por correo)', async () => {
+    const email = uniqueEmail('u');
+    expect((await new Client(srv).register(email)).status).toBe(201);
+    const wide = email.replace(/^u/, '\uFF55');
+    expect((await new Client(srv).login(wide)).status).toBe(401);
+    // Incluso si llegara a la consulta, la columna compara en binario
+    const sharp = uniqueEmail('strasse');
+    expect((await new Client(srv).register(sharp)).status).toBe(201);
+    expect((await new Client(srv).login(sharp.replace('ss', '\u00DF'))).status).toBe(401);
+  });
+
+  it('claves de sincronización exactas: «a» y «a » son registros distintos (sin relleno de espacios)', async () => {
+    const c = new Client(srv);
+    await c.register(uniqueEmail('pad'));
+    const now = Date.now();
+    const r = await c.post('/api/sync', { changes: [
+      { table: 'local', key: 'a', data: { v: 1 }, updatedAt: now, deleted: false },
+      { table: 'local', key: 'a ', data: { v: 2 }, updatedAt: now + 1, deleted: false },
+    ] });
+    expect(r.status).toBe(200);
+    expect(r.body.applied).toBe(2);
+    const got = (await c.get('/api/sync')).body.records.map((x: any) => [x.key, x.data.v]).sort((p: any, q: any) => (p[0] < q[0] ? -1 : 1));
+    expect(got).toEqual([['a', 1], ['a ', 2]]);
+  });
+
+  it('un User-Agent con bytes no UTF-8 no provoca un 500 al guardar la sesión (modo estricto)', async () => {
+    const ua = Buffer.concat([Buffer.from('Mozilla'), Buffer.from([0xff, 0xfe, 0xc3]), Buffer.from('/5.0')]);
+    const r = await rawBytesRequest(srv, 'POST', '/api/auth/register', { 'X-Lux': '1', Origin: srv.origin, 'User-Agent': ua }, { email: uniqueEmail('ua'), password: 'una-clave-larga-1' });
+    expect(r.status).toBe(201);
+  });
+
+  it('la conexión usa modo estricto y utf8mb4', () => {
+    const env = { ...process.env, LUX_CONFIG: srv.configPath };
+    const code = `require 'src/App.php'; Lux\\App::boot(getcwd()); $r = Lux\\Db::one('SELECT @@SESSION.sql_mode AS m, @@character_set_connection AS c'); echo json_encode($r);`;
+    const out = spawnSync(PHP, ['-r', code], { cwd: API_DIR, env, encoding: 'utf8' });
+    expect(out.status, out.stderr).toBe(0);
+    const r = JSON.parse(out.stdout);
+    expect(r.m).toContain('STRICT_ALL_TABLES');
+    expect(r.c).toBe('utf8mb4');
+  });
 });

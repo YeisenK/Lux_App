@@ -49,7 +49,16 @@ final class Db
                 Config::get('db.host'), (int) Config::get('db.port', 3306), Config::get('db.name'),
                 (string) Config::get('db.charset', 'utf8mb4')
             );
+            // Una sola sentencia por llamada: aunque algún día se colara una inyección, no se podrían apilar consultas.
+            if (class_exists('Pdo\\Mysql') && defined('Pdo\\Mysql::ATTR_MULTI_STATEMENTS')) {
+                $opts[constant('Pdo\\Mysql::ATTR_MULTI_STATEMENTS')] = false;
+            } elseif (defined('PDO::MYSQL_ATTR_MULTI_STATEMENTS')) {
+                $opts[constant('PDO::MYSQL_ATTR_MULTI_STATEMENTS')] = false;
+            }
             $pdo = new PDO($dsn, (string) Config::get('db.user'), (string) Config::get('db.pass'), $opts);
+            // Modo estricto explícito (no depender del de Hostinger): un valor demasiado largo o con bytes no
+            // válidos en utf8mb4 da error en vez de truncarse o alterarse en silencio.
+            $pdo->exec("SET SESSION sql_mode = 'STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ZERO_DATE,NO_ZERO_IN_DATE,NO_ENGINE_SUBSTITUTION'");
             $pdo->exec("SET time_zone = '+00:00'");
         }
         return self::$pdo = $pdo;

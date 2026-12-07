@@ -1,6 +1,6 @@
 import { createServer, type Server as NetServer } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { Client, freePort, phpAvailable, sleep, startServer, uniqueEmail, type Server } from './helpers';
+import { Client, freePort, phpAvailable, rawRequest, sleep, startServer, uniqueEmail, type Server } from './helpers';
 
 interface Captured {
   commands: string[];
@@ -43,7 +43,7 @@ function fakeSmtp(port: number, opts: { rejectRcpt?: boolean } = {}) {
           authStep = 0;
           sock.write('235 Authentication successful\r\n');
         } else if (/^EHLO/i.test(line)) {
-          cur.commands.push('EHLO');
+          cur.commands.push(line);
           sock.write('250-fake.smtp\r\n250-AUTH LOGIN PLAIN\r\n250 8BITMIME\r\n');
         } else if (/^AUTH LOGIN/i.test(line)) {
           authStep = 1;
@@ -118,6 +118,16 @@ describe.skipIf(!phpAvailable())('correo SMTP (servidor simulado)', () => {
     expect(r.status).toBe(422);
     await sleep(200);
     expect(smtp.mails.length).toBe(before);
+  });
+
+  it('el EHLO usa el host de app_url, no la cabecera Host del cliente', async () => {
+    const before = smtp.mails.length;
+    const r = await rawRequest(srv, 'POST', '/api/auth/register', { Host: 'evil.example', 'X-Lux': '1', Origin: srv.origin }, { email: uniqueEmail('ehlo'), password: 'una-clave-larga-1' });
+    expect(r.status).toBe(201);
+    for (let i = 0; i < 100 && smtp.mails.length === before; i++) await sleep(50);
+    const m = smtp.mails[smtp.mails.length - 1]!;
+    expect(m.commands).toContain('EHLO 127.0.0.1');
+    expect(m.commands.join('\n')).not.toContain('evil.example');
   });
 
   it('un fallo del SMTP no rompe el registro (se registra en el log)', async () => {

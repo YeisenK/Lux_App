@@ -11,9 +11,16 @@ final class MailTemplates
         return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
+    /**
+     * El nombre lo escribe quien se registra, y el correo de verificación llega a la dirección indicada, que puede
+     * ser de otra persona: un «nombre» como «tu cuenta caduca, entra en evil.example» convertiría a Lux en
+     * remitente de phishing. Solo se saluda por el nombre si parece un nombre (letras, espacios, apóstrofos y
+     * guiones; sin puntos, barras, @ ni dígitos, así que no puede formar un enlace ni un dominio).
+     */
     private static function greeting(?string $name): string
     {
-        return $name !== null && $name !== '' ? "Hola, $name:" : 'Hola:';
+        $ok = $name !== null && preg_match("/^\\p{L}[\\p{L}\\p{M} '’-]{0,59}$/uD", $name) === 1;
+        return $ok ? "Hola, $name:" : 'Hola:';
     }
 
     /** @return array{0:string,1:string,2:string} [asunto, texto, html] */

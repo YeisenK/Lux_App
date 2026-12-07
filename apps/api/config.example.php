@@ -40,8 +40,11 @@ return [
     ],
 
     // Opcionales (valores por defecto entre paréntesis):
-    // 'cookie_secure' => null,                  // null = Secure salvo en localhost
-    // 'ip_header' => 'HTTP_X_FORWARDED_FOR',    // solo si hay un proxy de confianza delante
+    // 'cookie_secure' => null,                  // null = Secure salvo en localhost (y conexión por loopback)
+    // 'ip_header' => 'HTTP_CF_CONNECTING_IP',   // IP real tras un proxy; solo se lee si la conexión viene
+    // 'trusted_proxies' => ['cloudflare'],      //   de estos rangos CIDR ('cloudflare' = sus rangos publicados).
+    //                                           //   Vacío = no se confía en ninguna cabecera; ['*'] = en todas.
+    //                                           //   Con X-Forwarded-For se toma la IP más a la derecha que no sea proxy.
     // 'password' => ['algo' => 'auto', 'bcrypt_cost' => 12],
     // 'session' => ['ttl_remember' => 2592000, 'ttl_session' => 86400, 'absolute_max' => 15552000],
     // 'rate_limits' => ['login_ip' => [30, 900], 'login_email' => [8, 900]], // [intentos, segundos]

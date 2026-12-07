@@ -16,6 +16,14 @@ DirectoryIndex index.php
   # Pasa la cabecera Authorization si algún día hiciera falta
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+  # Código, migraciones y datos nunca se sirven, aunque el servidor ignore los .htaccess «Require all denied»
+  # de esas carpetas (defensa en profundidad: mod_rewrite lo entienden Apache y LiteSpeed por igual).
+  RewriteRule ^(?:src|migrations|var)(?:/|$) - [R=404,L]
+  # Ningún .php salvo los dos puntos de entrada (migrate.php, router-dev.php, config*.php…)
+  RewriteCond %{REQUEST_URI} \.php$ [NC]
+  RewriteCond %{REQUEST_URI} !(?:^|/)(?:index|install)\.php$
+  RewriteRule ^ - [R=404,L]
+
   # Todo lo que no sea un fichero real (install.php) va al front controller
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^ index.php [L]
@@ -33,7 +41,8 @@ DirectoryIndex index.php
 </FilesMatch>
 
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Sin includeSubDomains: afectaría a todo el dominio (p. ej. yeisen.dev); eso lo decide el sitio principal.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "no-referrer"
   Header always set X-Frame-Options "DENY"

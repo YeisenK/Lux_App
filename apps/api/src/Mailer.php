@@ -124,7 +124,8 @@ final class Mailer
         stream_set_timeout($fp, (int) $timeout);
         try {
             self::cmd($fp, null, [220]);
-            $ehloName = preg_replace('/[^A-Za-z0-9.-]/', '', Http::host()) ?: 'localhost';
+            // Nombre del EHLO a partir de app_url (configuración), no de la cabecera Host que manda el cliente.
+            $ehloName = preg_replace('/[^A-Za-z0-9.-]/', '', (string) parse_url((string) Config::get('app_url'), PHP_URL_HOST)) ?: 'localhost';
             $caps = self::cmd($fp, "EHLO $ehloName", [250]);
             if ($secure === 'tls') {
                 self::cmd($fp, 'STARTTLS', [220]);

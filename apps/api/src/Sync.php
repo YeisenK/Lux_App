@@ -42,16 +42,17 @@ final class Sync
         if ($more) {
             array_pop($rows);
         }
-        $records = array_map(static fn (array $r) => [
-            'table' => $r['tbl'],
-            'key' => $r['rkey'],
-            'data' => $r['deleted'] ? null : json_decode((string) $r['data'], false),
-            'updatedAt' => (int) $r['updated_at'],
-            'deleted' => (bool) $r['deleted'],
-            'rev' => (int) $r['rev'],
-        ], $rows);
+        // `data` se guardó ya serializado por json_encode al subirlo: se inserta tal cual en la respuesta.
+        // Volver a decodificarlo costaría CPU (y permitiría el DoS por colisiones de hash con datos guardados).
+        $enc = static fn (mixed $v): string => json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        $records = array_map(static fn (array $r): string => '{"table":' . $enc((string) $r['tbl'])
+            . ',"key":' . $enc((string) $r['rkey'])
+            . ',"data":' . ($r['deleted'] || $r['data'] === null ? 'null' : (string) $r['data'])
+            . ',"updatedAt":' . (int) $r['updated_at']
+            . ',"deleted":' . ($r['deleted'] ? 'true' : 'false')
+            . ',"rev":' . (int) $r['rev'] . '}', $rows);
         $rev = $more ? (int) end($rows)['rev'] : $top;
-        Http::send(200, ['records' => $records, 'rev' => $rev, 'more' => $more]);
+        Http::sendJsonRaw(200, '{"records":[' . implode(',', $records) . '],"rev":' . $rev . ',"more":' . ($more ? 'true' : 'false') . '}');
     }
 
     /** POST /api/sync */
