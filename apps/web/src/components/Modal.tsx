@@ -177,7 +177,7 @@ export function Modal({ open, onClose, title, children, variant = 'sheet', wide 
   const round = variant === 'sheet' ? 'rounded-t-2xl md:rounded-lg' : 'rounded-lg';
   return (
     <div className={`fixed inset-0 z-50 flex justify-center ${pos}`}>
-      <div ref={backRef} className="absolute inset-0 animate-fade-in bg-black/50 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div ref={backRef} className="absolute inset-0 animate-fade-in bg-black/50" onClick={onClose} aria-hidden="true" />
       <div
         ref={ref}
         role="dialog"

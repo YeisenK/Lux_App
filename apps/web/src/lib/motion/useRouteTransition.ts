@@ -132,15 +132,20 @@ function focusHeading(main: HTMLElement) {
   setTimeout(() => mo.disconnect(), 800);
 }
 
-/** La pantalla que sale se va rápido; la que entra espera a que esté casi invisible, para no mezclar dos textos legibles. */
-const OUT_MS = 120;
-const IN_DELAY = 90;
+/**
+ * La pantalla que sale se va rápido (y sin mostrarse legible mucho tiempo); la que entra espera a que esté casi
+ * invisible, para no mezclar dos textos legibles. Con elemento compartido la cabecera nueva debe verse ya: la
+ * saliente se retira casi de golpe y la entrante no espera.
+ */
+const OUT_MS = 90;
+const IN_DELAY = 80;
+const SHARED_OUT_MS = 70;
 
-function playOld(snap: Snap, kind: 'forward' | 'back' | 'fade') {
+function playOld(snap: Snap, kind: 'forward' | 'back' | 'fade', shared: boolean) {
   clearTimeout(snap.timer);
   snap.wrap.style.visibility = '';
-  const to = kind === 'forward' ? 'translateX(-24px)' : kind === 'back' ? 'translateX(24px)' : 'none';
-  const a = snap.wrap.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: to }], { duration: OUT_MS, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+  const to = kind === 'forward' ? 'translateX(-20px)' : kind === 'back' ? 'translateX(20px)' : 'none';
+  const a = snap.wrap.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: to }], { duration: shared ? SHARED_OUT_MS : OUT_MS, easing: shared ? 'cubic-bezier(0, 0, 0.2, 1)' : 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
   a.onfinish = a.oncancel = () => snap.wrap.remove();
 }
 
@@ -174,16 +179,24 @@ export function useRouteTransition(mainRef: RefObject<HTMLElement | null>, path:
       if (swiped) {
         anim = el.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: dur('fast', 180), easing: EASE_OUT });
       } else {
-        if (kind !== 'fade' && hasShared()) kind = 'fade';
-        const x = kind === 'forward' ? 24 : -24;
+        const shared = hasShared();
+        if (kind !== 'fade' && shared) kind = 'fade';
+        const x = kind === 'forward' ? 20 : -20;
+        const delay = shared ? 0 : snap ? IN_DELAY : 0;
+        const ms = shared ? dur('press', 140) : kind === 'fade' ? dur('fast', 180) : dur('base', 260);
         anim = el.animate(
           kind === 'fade' ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${x}px)` }, { opacity: 1, transform: 'none' }],
-          { duration: kind === 'fade' ? dur('fast', 180) : dur('slow', 380), easing: EASE_OUT, delay: snap ? IN_DELAY : 0, fill: 'backwards' },
+          { duration: ms, easing: EASE_OUT, delay, fill: 'backwards' },
         );
-        if (snap) playOld(snap, kind);
+        if (snap) playOld(snap, kind, shared);
+        // Mientras la pantalla nueva aún no se ve, un segundo toque no debe «atravesar» y pulsar algo invisible.
+        el.style.pointerEvents = 'none';
+        const free = () => { el.style.pointerEvents = ''; };
+        setTimeout(free, delay + Math.min(ms, 140));
+        anim.addEventListener('cancel', free);
       }
     }
     focusHeading(el);
-    return () => { anim?.cancel(); };
+    return () => { anim?.cancel(); el.style.pointerEvents = ''; };
   }, [path, dest, mainRef]);
 }

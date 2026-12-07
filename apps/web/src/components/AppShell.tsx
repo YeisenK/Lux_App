@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useLayoutEffect, useMemo, useRef, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { useSettings } from '@/hooks/useSettings';
 import { EdgeSwipeBack } from './motion/EdgeSwipeBack';
@@ -105,7 +105,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   useLayoutEffect(() => { visited.add(path); }, [path]);
   // Transición de `<main>` con dirección, foco al h1 y scroll de listas (lib/motion/useRouteTransition.ts).
   useRouteTransition(mainRef, path, dest);
-  const activeIdx = items.findIndex((i) => i.id === dest);
+  // Respuesta inmediata al tocar una pestaña: el indicador se mueve ya, sin esperar a que cargue la ruta nueva.
+  const [tapped, setTapped] = useState<Dest | null>(null);
+  useEffect(() => { setTapped(null); }, [path]);
+  useEffect(() => {
+    if (!tapped) return;
+    const t = setTimeout(() => setTapped(null), 2500);
+    return () => clearTimeout(t);
+  }, [tapped]);
+  const shown = tapped ?? dest;
+  const activeIdx = items.findIndex((i) => i.id === shown);
   const secondaryActive = (href: string) => norm(path) === norm(href);
 
   return (
@@ -158,7 +167,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav
         aria-label="Principal"
         data-bottom-bar
-        className={`${dark ? 'theme-prayer ' : ''}pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur-xl transition-transform duration-200 md:hidden ${barHidden ? 'translate-y-full' : ''}`}
+        className={`${dark ? 'theme-prayer ' : ''}pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 transition-transform duration-200 md:hidden ${barHidden ? 'translate-y-full' : ''}`}
       >
         <ul className={`relative mx-auto grid max-w-xl ${simple ? 'grid-cols-4' : 'grid-cols-5'} px-1 pt-1`}>
           {/* Indicador que se desliza hasta la pestaña activa (solo transform). */}
@@ -168,11 +177,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             </li>
           )}
           {items.map((i) => {
-            const on = dest === i.id;
+            const on = shown === i.id;
             return (
               <li key={i.id}>
                 <Link
                   href={i.href}
+                  onClick={(e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && i.id !== dest) setTapped(i.id); }}
                   aria-current={on ? 'page' : undefined}
                   className={`tap flex ${simple ? 'min-h-[68px]' : 'min-h-[56px]'} flex-col items-center justify-center gap-0.5 ${simple ? 'text-[1rem]' : 'text-[11px]'} ${on ? `font-semibold text-lit-text${simple ? ' underline decoration-2 underline-offset-4' : ''}` : simple ? 'font-medium text-fg' : 'text-muted'} transition-colors duration-base`}
                 >

@@ -184,16 +184,14 @@ mark { background: rgb(var(--mark)); color: inherit; border-radius: 2px; padding
  */
 @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.animate-enter { animation: enter var(--dur-slow) var(--ease-out) var(--enter-delay, 0ms) backwards; }
-[data-first-visit] .stagger > * { animation: enter var(--dur-slow) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+.animate-enter { animation: enter var(--dur-base) var(--ease-out) var(--enter-delay, 0ms) backwards; }
+[data-first-visit] .stagger > * { animation: enter var(--dur-base) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 32ms); }
 [data-first-visit] .stagger > :nth-child(1) { --i: 0; }
 [data-first-visit] .stagger > :nth-child(2) { --i: 1; }
 [data-first-visit] .stagger > :nth-child(3) { --i: 2; }
 [data-first-visit] .stagger > :nth-child(4) { --i: 3; }
 [data-first-visit] .stagger > :nth-child(5) { --i: 4; }
-[data-first-visit] .stagger > :nth-child(6) { --i: 5; }
-[data-first-visit] .stagger > :nth-child(7) { --i: 6; }
-[data-first-visit] .stagger > :nth-child(n+8) { --i: 7; }
+[data-first-visit] .stagger > :nth-child(n+6) { --i: 5; }
 [data-home-card], [data-lift], [data-home-card] .stagger > *, [data-lift] .stagger > * { animation: none; }
 
 /* En la capa `components` para que `rounded-*` y `h-*` de Tailwind (utilidades) los puedan ajustar. */
@@ -326,12 +324,11 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
   @keyframes prayer-in-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
 
   /* Texto de oración: los párrafos aparecen en cascada, como si se fueran rezando. */
-  .prayer-reveal .prayer-text > * { animation: prayer-line 520ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
-  .prayer-reveal .prayer-text > :nth-child(2) { animation-delay: 70ms; }
-  .prayer-reveal .prayer-text > :nth-child(3) { animation-delay: 140ms; }
-  .prayer-reveal .prayer-text > :nth-child(4) { animation-delay: 210ms; }
-  .prayer-reveal .prayer-text > :nth-child(5) { animation-delay: 280ms; }
-  .prayer-reveal .prayer-text > :nth-child(n + 6) { animation-delay: 340ms; }
+  .prayer-reveal .prayer-text > * { animation: prayer-line 380ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+  .prayer-reveal .prayer-text > :nth-child(2) { animation-delay: 50ms; }
+  .prayer-reveal .prayer-text > :nth-child(3) { animation-delay: 100ms; }
+  .prayer-reveal .prayer-text > :nth-child(4) { animation-delay: 150ms; }
+  .prayer-reveal .prayer-text > :nth-child(n + 5) { animation-delay: 200ms; }
   @keyframes prayer-line { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   /* Cuentas: la actual crece al llegar y su halo «respira». */
@@ -358,10 +355,10 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
   .done-pop { animation: pop-check 420ms cubic-bezier(.34,1.56,.64,1) both; }
 }
 
-/* ---- Imágenes de arte: aparición suave (ui/ArtImage). Solo opacity y filter. ---- */
-.art-img[data-art-img='loading'] { opacity: 0; filter: blur(10px); }
-.art-img[data-art-img='fade'] { opacity: 1; filter: blur(0); transition: opacity 400ms var(--ease-out), filter 400ms var(--ease-out); }
-.art-img[data-art-img='instant'] { opacity: 1; filter: none; }
+/* ---- Imágenes de arte: aparición suave (ui/ArtImage). Solo opacity (el desenfoque animado era caro en listas con muchas imágenes). ---- */
+.art-img[data-art-img='loading'] { opacity: 0; }
+.art-img[data-art-img='fade'] { opacity: 1; transition: opacity 280ms var(--ease-out); }
+.art-img[data-art-img='instant'] { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .art-img[data-art-img] { opacity: 1; filter: none; transition: none; }
 }
@@ -433,7 +430,7 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 /* ---- Cifras que ruedan (ui/RollingNumber). ---- */
 .roll-col { position: relative; display: inline-block; height: 1.1em; line-height: 1.1em; clip-path: inset(0); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
 .roll-ghost { visibility: hidden; display: block; height: 1.1em; }
-.roll-strip { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(var(--d, 0) * -1.1em)); transition: transform 760ms var(--ease-out); transition-delay: var(--roll-delay, 0ms); }
+.roll-strip { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(var(--d, 0) * -1.1em)); transition: transform 520ms var(--ease-out); transition-delay: var(--roll-delay, 0ms); }
 .roll-strip > span { display: block; height: 1.1em; line-height: 1.1em; }
 
 /* ---- Parallax de las cabeceras de arte (ArtHeader). ---- */
