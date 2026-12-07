@@ -11,8 +11,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePathname, useRouter } from 'next/navigation';
 import { toast } from '@/lib/toast';
 import { SyncFirstTimeSheet } from '@/components/account/SyncFirstTimeSheet';
-import { api, isApiError, onUnauthorized, type ApiUser } from './api';
-import { accountsMode, type AccountsMode } from './config';
+import { api, isApiError, onPasswordChangeRequired, onUnauthorized, type ApiUser } from './api';
+import type { AccountsMode } from './config';
+import { useAccountsMode } from './useAccountsMode';
 import { ACCOUNT_CACHE_KEY, purgeLocal, signOutFlow, startSync, stopSync } from '../sync/controller';
 import { withBase } from '@/lib/base';
 
@@ -57,14 +58,18 @@ function readCache(): ApiUser | null {
     // Solo se confía en la forma esperada y se copian únicamente los campos conocidos (nunca un token ni otra cosa).
     const o = JSON.parse(raw) as Record<string, unknown> | null;
     if (!o || typeof o !== 'object' || (typeof o.id !== 'number' && typeof o.id !== 'string') || typeof o.email !== 'string') return null;
-    return { id: o.id, email: o.email, name: typeof o.name === 'string' ? o.name : null, verified: o.verified === true, createdAt: typeof o.createdAt === 'string' || typeof o.createdAt === 'number' ? o.createdAt : '' };
+    return {
+      id: o.id, email: o.email, name: typeof o.name === 'string' ? o.name : null, verified: o.verified === true,
+      createdAt: typeof o.createdAt === 'string' || typeof o.createdAt === 'number' ? o.createdAt : '',
+      ...(o.mustChangePassword === true ? { mustChangePassword: true } : {}),
+    };
   } catch {
     return null;
   }
 }
 const writeCache = (u: ApiUser | null) => {
   try {
-    if (u) localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({ id: u.id, email: u.email, name: u.name, verified: u.verified, createdAt: u.createdAt }));
+    if (u) localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({ id: u.id, email: u.email, name: u.name, verified: u.verified, createdAt: u.createdAt, ...(u.mustChangePassword ? { mustChangePassword: true } : {}) }));
     else localStorage.removeItem(ACCOUNT_CACHE_KEY);
   } catch { /* sin almacenamiento */ }
 };
@@ -121,12 +126,16 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
     });
   }, [status, warned, router, path]);
 
-  // Sincronización mientras haya sesión.
+  // El servidor exige cambiar la contraseña (403 password_change_required): se relee la sesión para que la guardia lo muestre.
+  useEffect(() => onPasswordChangeRequired(() => void qc.invalidateQueries({ queryKey: ME_KEY })), [qc]);
+
+  // Sincronización mientras haya sesión (no con una contraseña temporal pendiente de cambiar: la API la rechazaría).
   const uid = user ? String(user.id) : null;
+  const mustChange = !!user?.mustChangePassword;
   useEffect(() => {
-    if (status !== 'authed' || !uid) return;
+    if (status !== 'authed' || !uid || mustChange) return;
     return startSync(uid);
-  }, [status, uid]);
+  }, [status, uid, mustChange]);
 
   const login = useCallback(async (email: string, password: string, remember: boolean) => {
     const { user: u } = await api.login({ email, password, remember });
@@ -141,7 +150,7 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
     return u;
   }, [setMe]);
   const logout = useCallback(async (opts?: { force?: boolean }) => {
-    const res = await signOutFlow({ logoutRemote: () => api.logout(), force: opts?.force });
+    const res = await signOutFlow({ logoutRemote: () => api.logout(), force: opts?.force, userId: qc.getQueryData<MeData>(ME_KEY)?.user?.id });
     if (!res.ok) return res;
     setMe(null);
     qc.clear();
@@ -172,7 +181,8 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
 }
 
 export function AccountProvider({ children }: { children: ReactNode }) {
-  const mode = accountsMode();
+  // En el APK el modo pasa de `off` (HTML exportado) a `optional` justo después de hidratar.
+  const mode = useAccountsMode();
   if (mode === 'off') return <Ctx.Provider value={OFF}>{children}</Ctx.Provider>;
   return <ActiveProvider mode={mode}>{children}</ActiveProvider>;
 }

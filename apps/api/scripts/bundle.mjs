@@ -6,6 +6,7 @@
 //   dist-hostinger/api/src/         código PHP (con .htaccess «Require all denied»)
 //   dist-hostinger/api/migrations/  SQL (con .htaccess «Require all denied»)
 //   dist-hostinger/api/migrate.php  migración por SSH (bloqueado desde la web por api/.htaccess)
+//   dist-hostinger/api/admin.php    administración de cuentas por SSH (ídem)
 //
 // La web estática (apps/web/out) se copia aparte a dist-hostinger/ (ver docs/DESPLIEGUE_HOSTINGER.md).
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -36,6 +37,7 @@ await cp(resolve(apiDir, 'public'), out, { recursive: true });
 await cp(resolve(apiDir, 'src'), resolve(out, 'src'), { recursive: true });
 await cp(resolve(apiDir, 'migrations'), resolve(out, 'migrations'), { recursive: true });
 await cp(resolve(apiDir, 'migrate.php'), resolve(out, 'migrate.php'));
+await cp(resolve(apiDir, 'admin.php'), resolve(out, 'admin.php'));
 await cp(resolve(apiDir, 'config.example.php'), resolve(out, 'config.example.php'));
 await writeFile(resolve(out, 'src/.htaccess'), DENY);
 await writeFile(resolve(out, 'migrations/.htaccess'), DENY);

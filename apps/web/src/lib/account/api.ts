@@ -4,8 +4,11 @@
  * - Errores tipados (`ApiError`) con el `message` en español del servidor; mensajes propios para red caída y tiempo agotado.
  * - En modo `off` NO hace ninguna llamada: lanza antes de tocar la red.
  * - Un 401 en cualquier llamada (salvo credenciales incorrectas) avisa a los suscriptores (`onUnauthorized`).
+ * - App nativa (APK): base NEXT_PUBLIC_NATIVE_API_BASE (por defecto https://yeisen.dev/lux/api), sin cookies
+ *   (`credentials: 'omit'`), `X-Lux-Client: android` y el token de sesión como `Authorization: Bearer` (nativeAuth.ts).
  */
-import { accountsEnabled } from './config';
+import { accountsEnabled, isNativeApp } from './config';
+import { clearNativeToken, getNativeToken, setNativeToken } from './nativeAuth';
 import { withBase } from '@/lib/base';
 
 export interface ApiUser {
@@ -14,6 +17,8 @@ export interface ApiUser {
   name: string | null;
   verified: boolean;
   createdAt: string | number;
+  /** Contraseña temporal puesta por un administrador: hay que cambiarla antes de usar la cuenta. */
+  mustChangePassword?: boolean;
 }
 export interface ApiSession {
   id: number | string;
@@ -77,7 +82,9 @@ const STATUS_MSG: Record<number, string> = {
 };
 const msgFor = (status: number) => STATUS_MSG[status] ?? (status >= 500 ? 'El servidor tiene un problema. Inténtalo más tarde.' : 'Algo salió mal. Inténtalo de nuevo.');
 
-export const apiBase = (): string => (process.env.NEXT_PUBLIC_API_BASE ?? withBase('/api')).replace(/\/+$/, '');
+export const DEFAULT_NATIVE_API_BASE = 'https://yeisen.dev/lux/api';
+export const apiBase = (): string =>
+  (isNativeApp() ? process.env.NEXT_PUBLIC_NATIVE_API_BASE || DEFAULT_NATIVE_API_BASE : process.env.NEXT_PUBLIC_API_BASE ?? withBase('/api')).replace(/\/+$/, '');
 
 type Listener = () => void;
 const unauthorized = new Set<Listener>();
@@ -85,6 +92,12 @@ const unauthorized = new Set<Listener>();
 export function onUnauthorized(cb: Listener): () => void {
   unauthorized.add(cb);
   return () => void unauthorized.delete(cb);
+}
+const mustChange = new Set<Listener>();
+/** Suscripción a «el servidor exige cambiar la contraseña» (403 `password_change_required`). */
+export function onPasswordChangeRequired(cb: Listener): () => void {
+  mustChange.add(cb);
+  return () => void mustChange.delete(cb);
 }
 
 export interface RequestOptions {
@@ -98,14 +111,22 @@ export async function request<T = void>(method: string, path: string, body?: unk
   if (!accountsEnabled()) throw new ApiError('disabled', 0, 'disabled', 'Las cuentas no están activadas en esta versión.');
   const ctrl = new AbortController();
   let timedOut = false;
+  const native = isNativeApp();
+  const token = native ? await getNativeToken() : null;
   const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, o.timeoutMs ?? 20_000);
   o.signal?.addEventListener('abort', () => ctrl.abort(), { once: true });
+  const headers: Record<string, string> = { 'X-Lux': '1', Accept: 'application/json', ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) };
+  if (native) {
+    headers['X-Lux-Client'] = 'android';
+    if (token) headers.Authorization = `Bearer ${token}`;
+  }
   let res: Response;
   try {
     res = await fetch(`${apiBase()}${path}`, {
       method,
-      credentials: 'include',
-      headers: { 'X-Lux': '1', Accept: 'application/json', ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+      // En la app nativa no hay cookies: la sesión va en el Bearer.
+      credentials: native ? 'omit' : 'include',
+      headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
       signal: ctrl.signal,
       cache: 'no-store',
@@ -127,7 +148,10 @@ export async function request<T = void>(method: string, path: string, body?: unk
     const retryAfter = typeof j.retryAfter === 'number' && j.retryAfter > 0 ? j.retryAfter : undefined;
     // 429: se muestra cuánto esperar.
     if (res.status === 429 && retryAfter) message = `${message.replace(/[.\s]+$/, '')}. Espera ${retryAfter < 90 ? `${retryAfter} s` : `${Math.ceil(retryAfter / 60)} min`}.`;
+    // Un Bearer rechazado ya no vale para nada (caducado o cerrado en otro dispositivo): se olvida.
+    if (res.status === 401 && token && code !== 'invalid_credentials') await clearNativeToken();
     if (res.status === 401 && o.notify401 !== false && code !== 'invalid_credentials') unauthorized.forEach((l) => l());
+    if (res.status === 403 && code === 'password_change_required') mustChange.forEach((l) => l());
     const err = new ApiError('http', res.status, code, message);
     if (typeof j.field === 'string') err.field = j.field;
     err.retryAfter = retryAfter;
@@ -138,20 +162,56 @@ export async function request<T = void>(method: string, path: string, body?: unk
 
 const NO401 = { notify401: false } as const;
 
+/**
+ * Entrar o registrarse. En la app nativa la respuesta trae además `token`: se guarda y NO se devuelve (no debe acabar en
+ * la caché de React Query ni en ningún otro sitio). En la web la API nunca lo manda.
+ */
+async function withSession(p: Promise<{ user: ApiUser; token?: unknown }>): Promise<{ user: ApiUser }> {
+  const { user, token } = await p;
+  if (isNativeApp()) {
+    if (typeof token !== 'string') throw new ApiError('http', 0, 'no_token', 'El servidor no devolvió la sesión. Inténtalo de nuevo.');
+    await setNativeToken(token);
+  }
+  return { user };
+}
+
+/** Sin token guardado, la app nativa no tiene sesión: se responde «sin sesión» sin tocar la red (local primero). */
+async function nativeAnon(): Promise<boolean> {
+  return isNativeApp() && !(await getNativeToken());
+}
+const noSession = () => new ApiError('http', 401, 'unauthenticated', 'Necesitas iniciar sesión.');
+
 export const api = {
-  register: (b: { email: string; password: string; name?: string }) => request<{ user: ApiUser }>('POST', '/auth/register', b, NO401),
-  login: (b: { email: string; password: string; remember?: boolean }) => request<{ user: ApiUser }>('POST', '/auth/login', b, NO401),
-  logout: () => request('POST', '/auth/logout', undefined, { timeoutMs: 6000, notify401: false }),
-  logoutAll: () => request('POST', '/auth/logout-all'),
+  register: (b: { email: string; password: string; name?: string }) => withSession(request<{ user: ApiUser; token?: unknown }>('POST', '/auth/register', b, NO401)),
+  login: (b: { email: string; password: string; remember?: boolean }) => withSession(request<{ user: ApiUser; token?: unknown }>('POST', '/auth/login', b, NO401)),
+  logout: async () => {
+    try {
+      if (!(await nativeAnon())) await request('POST', '/auth/logout', undefined, { timeoutMs: 6000, notify401: false });
+    } finally {
+      if (isNativeApp()) await clearNativeToken();
+    }
+  },
+  logoutAll: async () => {
+    await request('POST', '/auth/logout-all');
+    if (isNativeApp()) await clearNativeToken();
+  },
   /** Estado de la sesión: un 401 aquí es «sin sesión», no «caducada». */
-  me: () => request<{ user: ApiUser }>('GET', '/auth/me', undefined, { ...NO401, timeoutMs: 10_000 }),
+  me: async () => {
+    if (await nativeAnon()) throw noSession();
+    return request<{ user: ApiUser }>('GET', '/auth/me', undefined, { ...NO401, timeoutMs: 10_000 });
+  },
+  /** Cambio de contraseña obligatorio (contraseña temporal): la única escritura que la API deja hacer en ese estado. */
+  changeTemporaryPassword: (current: string, password: string) => request('POST', '/auth/change-password', { current, password }),
   verify: (token: string) => request<{ user: ApiUser }>('POST', '/auth/verify', { token }, NO401),
   resendVerification: () => request('POST', '/auth/resend-verification'),
   forgot: (email: string) => request('POST', '/auth/forgot', { email }, NO401),
   reset: (token: string, password: string) => request('POST', '/auth/reset', { token, password }, NO401),
   changePassword: (current: string, password: string) => request('POST', '/account/password', { current, password }),
   sessions: () => request<{ sessions: ApiSession[] }>('GET', '/account/sessions'),
-  deleteAccount: (password: string) => request('DELETE', '/account', { password }),
+  deleteAccount: async (password: string) => {
+    await request('DELETE', '/account', { password });
+    if (isNativeApp()) await clearNativeToken();
+  },
   syncPull: (since: number, signal?: AbortSignal) => request<PullResponse>('GET', `/sync?since=${since}`, undefined, { timeoutMs: 30_000, signal }),
   syncPush: (changes: SyncChange[], signal?: AbortSignal) => request<PushResponse>('POST', '/sync', { changes }, { timeoutMs: 40_000, signal }),
 };

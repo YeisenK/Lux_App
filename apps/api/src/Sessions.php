@@ -3,7 +3,11 @@ declare(strict_types=1);
 
 namespace Lux;
 
-/** Sesiones: token aleatorio en cookie HttpOnly; en la base de datos solo se guarda su SHA-256. */
+/**
+ * Sesiones: token aleatorio en cookie HttpOnly (web) o en `Authorization: Bearer` (app nativa); en la base de datos
+ * solo se guarda su SHA-256. Es la misma tabla, con las mismas caducidades, para los dos transportes.
+ * Si una petición trae a la vez cookie y Bearer, manda el Bearer (y la cookie se ignora por completo).
+ */
 final class Sessions
 {
     public const COOKIE = 'lux_session';
@@ -11,7 +15,11 @@ final class Sessions
     /** @var array{session:array,user:array}|null|false */
     private static array|null|false $current = false;
 
-    public static function create(int $userId, bool $remember): string
+    /**
+     * Crea una sesión y devuelve el token en claro. Con $cookie=false (clientes nativos) no se pone cookie:
+     * el token se devuelve en la respuesta y el cliente lo manda como Bearer.
+     */
+    public static function create(int $userId, bool $remember, bool $cookie = true): string
     {
         $now = time();
         $ttl = (int) Config::get($remember ? 'session.ttl_remember' : 'session.ttl_session');
@@ -21,7 +29,7 @@ final class Sessions
         Db::q(
             'INSERT INTO sessions (user_id, token_hash, created_at, last_seen_at, expires_at, absolute_expires_at, remember, ip, user_agent, label)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            [$userId, hash('sha256', $raw), $now, $now, $exp, $abs, $remember ? 1 : 0, Http::ip(), Http::userAgent(), self::label(Http::userAgent())]
+            [$userId, hash('sha256', $raw), $now, $now, $exp, $abs, $remember ? 1 : 0, Http::ip(), Http::userAgent(), $cookie ? self::label(Http::userAgent()) : 'App Lux en Android']
         );
         // Limpieza ocasional: sesiones y tokens caducados no deben quedarse en la base de datos para siempre.
         if (random_int(1, 50) === 1) {
@@ -29,14 +37,42 @@ final class Sessions
             Db::q('DELETE FROM tokens WHERE expires_at < ?', [$now - 86400]);
         }
         self::$current = false;
-        self::setCookie($raw, $remember ? $exp : null);
+        if ($cookie) {
+            self::setCookie($raw, $remember ? $exp : null);
+        }
         return $raw;
     }
 
-    private static function cookieToken(): ?string
+    /** Valor crudo de la cabecera Authorization (Apache/LiteSpeed la pasan a veces como REDIRECT_HTTP_AUTHORIZATION). */
+    private static function authorizationHeader(): ?string
     {
+        foreach (['HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION'] as $k) {
+            if (isset($_SERVER[$k]) && is_string($_SERVER[$k]) && trim($_SERVER[$k]) !== '') {
+                return trim($_SERVER[$k]);
+            }
+        }
+        return null;
+    }
+
+    /** ¿La petición se autentica con `Authorization: Bearer …` (sea cual sea el valor)? */
+    public static function hasBearer(): bool
+    {
+        $h = self::authorizationHeader();
+        return $h !== null && preg_match('/^Bearer(\s|$)/i', $h) === 1;
+    }
+
+    /**
+     * Token de la petición. Con Bearer se usa SOLO el Bearer (aunque venga también una cookie); un Bearer mal formado
+     * cuenta como token inválido (401), nunca se recurre a la cookie.
+     */
+    private static function presentedToken(): ?string
+    {
+        if (self::hasBearer()) {
+            $t = trim(substr((string) self::authorizationHeader(), 6));
+            return preg_match('/^[a-f0-9]{64}$/D', $t) ? $t : null;
+        }
         $t = $_COOKIE[self::COOKIE] ?? null;
-        return is_string($t) && preg_match('/^[a-f0-9]{64}$/', $t) ? $t : null;
+        return is_string($t) && preg_match('/^[a-f0-9]{64}$/D', $t) ? $t : null;
     }
 
     /** Sesión actual (con renovación al usarla) o null. */
@@ -45,7 +81,7 @@ final class Sessions
         if (self::$current !== false) {
             return self::$current;
         }
-        $raw = self::cookieToken();
+        $raw = self::presentedToken();
         if ($raw === null) {
             return self::$current = null;
         }
@@ -68,7 +104,7 @@ final class Sessions
             Db::q('UPDATE sessions SET last_seen_at = ?, expires_at = ? WHERE id = ?', [$now, $exp, $s['id']]);
             $s['last_seen_at'] = $now;
             $s['expires_at'] = $exp;
-            if ($s['remember']) {
+            if ($s['remember'] && !self::hasBearer()) {
                 self::setCookie($raw, $exp);
             }
         }
@@ -87,12 +123,12 @@ final class Sessions
 
     public static function destroyCurrent(bool $clearCookie = true): void
     {
-        $raw = self::cookieToken();
+        $raw = self::presentedToken();
         if ($raw !== null) {
             Db::q('DELETE FROM sessions WHERE token_hash = ?', [hash('sha256', $raw)]);
         }
         self::$current = null;
-        if ($clearCookie) {
+        if ($clearCookie && !self::hasBearer()) {
             self::clearCookie();
         }
     }

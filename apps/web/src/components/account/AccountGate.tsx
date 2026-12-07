@@ -5,6 +5,8 @@ import { stripBase } from '@/lib/base';
  * - `off` y `optional`: deja pasar tal cual (en `off` es exactamente `<AppShell>` y nada más).
  * - `required`: sin sesión, lleva a `/entrar/?next=…` salvo en las rutas públicas; mientras se resuelve `me()`
  *   enseña una pantalla de carga con el logotipo, sin dejar ver nada privado.
+ * - Con sesión y contraseña temporal (`user.mustChangePassword`), en `optional` y `required`: la pantalla obligatoria
+ *   «Cambia tu contraseña» en cualquier ruta, sin la app detrás (solo se puede cambiar o cerrar sesión).
  */
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
@@ -12,6 +14,7 @@ import { AppShell } from '@/components/AppShell';
 import { LuxLogo } from '@/components/brand/LuxLogo';
 import { ACCOUNT_ROUTES, isAuthRoute, isPublicRoute } from '@/lib/account/config';
 import { useAccount } from '@/lib/account/session';
+import { ForcePasswordChange } from './ForcePasswordChange';
 
 export function Splash({ children }: { children?: ReactNode }) {
   return (
@@ -26,7 +29,7 @@ export function Splash({ children }: { children?: ReactNode }) {
 }
 
 export function AccountGate({ children }: { children: ReactNode }) {
-  const { mode, status, unreachable, refetch } = useAccount();
+  const { mode, status, user, unreachable, refetch } = useAccount();
   const path = usePathname() ?? '/';
   const router = useRouter();
   const publicRoute = isPublicRoute(path);
@@ -37,6 +40,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
     router.replace(`${ACCOUNT_ROUTES.entrar}?next=${encodeURIComponent(here)}`);
   }, [blocked, path, router]);
 
+  if (mode !== 'off' && status === 'authed' && user?.mustChangePassword) return <ForcePasswordChange />;
   if (mode !== 'required') return <AppShell>{children}</AppShell>;
   if (status === 'loading' || blocked) return <Splash />;
   if (unreachable && !publicRoute) {

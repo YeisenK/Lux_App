@@ -195,6 +195,8 @@ export interface SignOutOptions extends SyncDeps {
   force?: boolean;
   /** Tiempo máximo para sincronizar lo pendiente. */
   timeoutMs?: number;
+  /** Usuario que cierra sesión (por si la sincronización no llegó a arrancar, p. ej. con el cambio de contraseña pendiente). */
+  userId?: string | number;
 }
 /**
  * Cierre de sesión: 1) sincroniza lo pendiente (con tiempo máximo), 2) cierra en el servidor, 3) borra los datos
@@ -214,7 +216,8 @@ export async function signOutFlow(o: SignOutOptions): Promise<{ ok: true } | { o
   a?.stop();
   await o.logoutRemote().catch(() => undefined);
   // Si el usuario no había decidido unir los datos de este dispositivo, no son de la cuenta: no se borran.
-  if (!a || getOwner(deps.storage) === a.userId) await wipePersonal(deps.db, deps.storage);
+  const uid = a?.userId ?? (o.userId !== undefined ? String(o.userId) : null);
+  if (uid === null || getOwner(deps.storage) === uid) await wipePersonal(deps.db, deps.storage);
   clearAllState(deps.storage);
   deps.storage.removeItem(ACCOUNT_CACHE_KEY);
   setSyncStatus({ phase: 'inactive', lastSyncAt: null, choice: undefined, error: undefined });

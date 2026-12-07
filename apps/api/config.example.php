@@ -45,6 +45,7 @@ return [
     // 'trusted_proxies' => ['cloudflare'],      //   de estos rangos CIDR ('cloudflare' = sus rangos publicados).
     //                                           //   Vacío = no se confía en ninguna cabecera; ['*'] = en todas.
     //                                           //   Con X-Forwarded-For se toma la IP más a la derecha que no sea proxy.
+    // 'native_origins' => ['https://localhost', 'capacitor://localhost'], // app Android (Bearer, CORS sin credenciales); false = ninguno
     // 'password' => ['algo' => 'auto', 'bcrypt_cost' => 12],
     // 'session' => ['ttl_remember' => 2592000, 'ttl_session' => 86400, 'absolute_max' => 15552000],
     // 'rate_limits' => ['login_ip' => [30, 900], 'login_email' => [8, 900]], // [intentos, segundos]

@@ -194,6 +194,35 @@ final class Http
         return strtolower($p['scheme']) . '://' . strtolower($p['host']) . (isset($p['port']) ? ':' . $p['port'] : '');
     }
 
+    /** Orígenes de la app nativa (Capacitor sirve la web desde https://localhost en Android). */
+    public static function nativeOrigins(): array
+    {
+        $out = [];
+        foreach ((array) Config::get('native_origins', []) as $o) {
+            $n = self::originOf((string) $o);
+            if ($n !== null) {
+                $out[$n] = true;
+            }
+        }
+        return array_keys($out);
+    }
+
+    /**
+     * ¿Petición de la app nativa? `X-Lux-Client: android` y, si hay Origin, que sea uno de `native_origins`.
+     * Un navegador siempre manda Origin en un POST, así que ninguna página web puede hacerse pasar por la app.
+     */
+    public static function isNativeClient(): bool
+    {
+        if (strtolower(trim((string) ($_SERVER['HTTP_X_LUX_CLIENT'] ?? ''))) !== 'android') {
+            return false;
+        }
+        if (!isset($_SERVER['HTTP_ORIGIN'])) {
+            return true;
+        }
+        $o = self::originOf((string) $_SERVER['HTTP_ORIGIN']);
+        return $o !== null && in_array($o, self::nativeOrigins(), true);
+    }
+
     /** Cabeceras de seguridad, CORS y CSRF. Responde ya a los OPTIONS. */
     public static function guard(): void
     {
@@ -209,11 +238,16 @@ final class Http
         $allowed = self::allowedOrigins();
         $normOrigin = $origin !== null ? self::originOf($origin) : null;
         $originOk = $normOrigin !== null && in_array($normOrigin, $allowed, true);
+        // La app nativa: CORS sin credenciales (no hay cookies que enviar; se autentica con Bearer).
+        $nativeOrigin = !$originOk && $normOrigin !== null && in_array($normOrigin, self::nativeOrigins(), true);
         header('Vary: Origin');
         if ($originOk) {
             // Se devuelve el origen normalizado de la lista, nunca el texto tal cual lo mandó el cliente.
             header('Access-Control-Allow-Origin: ' . $normOrigin);
             header('Access-Control-Allow-Credentials: true');
+        } elseif ($nativeOrigin) {
+            header('Access-Control-Allow-Origin: ' . $normOrigin);
+            header('Access-Control-Expose-Headers: Retry-After');
         }
 
         $method = self::method();
@@ -221,6 +255,10 @@ final class Http
             if ($originOk) {
                 header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
                 header('Access-Control-Allow-Headers: Content-Type, X-Lux');
+                header('Access-Control-Max-Age: 600');
+            } elseif ($nativeOrigin) {
+                header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
+                header('Access-Control-Allow-Headers: Authorization, Content-Type, X-Lux, X-Lux-Client');
                 header('Access-Control-Max-Age: 600');
             }
             http_response_code(204);
@@ -232,6 +270,11 @@ final class Http
         // CSRF: cabecera propia obligatoria y origen permitido (Origin o, en su defecto, Referer).
         if (($_SERVER['HTTP_X_LUX'] ?? '') !== '1') {
             throw new ApiError(403, 'csrf', 'Falta la cabecera de seguridad X-Lux.');
+        }
+        // Con Bearer la sesión no viaja en una cookie: otra página no puede usarla sin conocer el token (no es CSRF-able),
+        // y la cookie se ignora. La app nativa (sin sesión todavía: entrar o registrarse) tampoco usa cookies.
+        if (Sessions::hasBearer() || self::isNativeClient()) {
+            return;
         }
         if ($origin !== null) {
             if (!$originOk) {

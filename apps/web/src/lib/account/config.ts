@@ -1,15 +1,42 @@
 /**
- * Modo de cuentas (docs/CUENTAS.md). Se fija al compilar con NEXT_PUBLIC_ACCOUNTS:
- * - `off` (por defecto): sin cuentas ni llamadas a la API; la app es exactamente la de siempre (APK, e2e estáticas).
+ * Modo de cuentas (docs/CUENTAS.md). En la web se fija al compilar con NEXT_PUBLIC_ACCOUNTS:
+ * - `off` (por defecto): sin cuentas ni llamadas a la API; la app es exactamente la de siempre (e2e estáticas).
  * - `optional`: la app funciona sin cuenta y ofrece iniciar sesión para sincronizar.
  * - `required`: sin sesión, toda ruta privada lleva a /entrar/.
- * Se lee en cada llamada (no al importar) para poder probarlo; Next sustituye la variable en la compilación.
+ * En la app nativa (APK) es `optional` aunque la compilación diga otra cosa (NEXT_PUBLIC_NATIVE_ACCOUNTS=off lo apaga):
+ * la app sigue funcionando sin cuenta, local primero, y se puede entrar para sincronizar con el servidor.
+ * Se lee en cada llamada (no al importar) para poder probarlo; Next sustituye las variables en la compilación.
  */
 export type AccountsMode = 'off' | 'optional' | 'required';
 
-export function accountsMode(): AccountsMode {
+/** Modo según la compilación (lo que se ve en el HTML exportado). */
+export function buildAccountsMode(): AccountsMode {
   const v = process.env.NEXT_PUBLIC_ACCOUNTS;
   return v === 'optional' || v === 'required' ? v : 'off';
+}
+
+/**
+ * ¿Dentro del contenedor nativo (Capacitor)? Síncrono, a partir de lo que inyecta el puente nativo antes de cargar la
+ * página (`androidBridge` en Android, el manejador `bridge` de WebKit en iOS, o una plataforma propia de Capacitor).
+ */
+export function isNativeApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window as unknown as {
+    Capacitor?: { isNativePlatform?: () => boolean };
+    CapacitorCustomPlatform?: unknown;
+    androidBridge?: unknown;
+    webkit?: { messageHandlers?: { bridge?: unknown } };
+  };
+  try {
+    return !!(w.androidBridge || w.webkit?.messageHandlers?.bridge || w.CapacitorCustomPlatform || w.Capacitor?.isNativePlatform?.());
+  } catch {
+    return false;
+  }
+}
+
+export function accountsMode(): AccountsMode {
+  if (isNativeApp()) return process.env.NEXT_PUBLIC_NATIVE_ACCOUNTS === 'off' ? 'off' : 'optional';
+  return buildAccountsMode();
 }
 export const accountsEnabled = (): boolean => accountsMode() !== 'off';
 

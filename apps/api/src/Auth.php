@@ -71,7 +71,18 @@ final class Auth
             'name' => $u['name'] !== null && $u['name'] !== '' ? (string) $u['name'] : null,
             'verified' => $u['email_verified_at'] !== null,
             'createdAt' => gmdate('c', (int) $u['created_at']),
-        ];
+        ] + ((int) ($u['must_change_password'] ?? 0) === 1 ? ['mustChangePassword' => true] : []);
+    }
+
+    /**
+     * Respuesta de entrar o registrarse. A la app nativa (`X-Lux-Client: android`) se le devuelve además el token de
+     * sesión, que mandará como Bearer (sin cookie). A los clientes web, nunca: su sesión vive solo en la cookie HttpOnly.
+     */
+    private static function sessionResponse(int $status, array $user, bool $remember): void
+    {
+        $native = Http::isNativeClient();
+        $token = Sessions::create((int) $user['id'], $remember, !$native);
+        Http::send($status, ['user' => self::userJson($user)] + ($native ? ['token' => $token] : []));
     }
 
     // ---------- Endpoints ----------
@@ -102,8 +113,7 @@ final class Auth
         }
         $user = Db::one('SELECT * FROM users WHERE email = ?', [$email]);
         self::sendVerification($user);
-        Sessions::create((int) $user['id'], true);
-        Http::send(201, ['user' => self::userJson($user)]);
+        self::sessionResponse(201, $user, true);
     }
 
     public static function login(): void
@@ -132,8 +142,8 @@ final class Auth
         }
         // Se regenera la sesión: la anterior (si venía una cookie) se descarta.
         Sessions::destroyCurrent(false);
-        Sessions::create((int) $user['id'], Validation::bool($b['remember'] ?? false));
-        Http::send(200, ['user' => self::userJson($user)]);
+        // La app nativa guarda la sesión como «recordarme» (no hay «cerrar el navegador» que la termine).
+        self::sessionResponse(200, $user, Http::isNativeClient() || Validation::bool($b['remember'] ?? false));
     }
 
     public static function logout(): void
@@ -227,7 +237,7 @@ final class Auth
             Db::q('DELETE FROM tokens WHERE user_id = ? AND used_at IS NULL', [$uid]);
             $now = time();
             Db::q(
-                'UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?',
+                'UPDATE users SET password_hash = ?, must_change_password = 0, email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?',
                 [$hash, $now, $now, $uid]
             );
             Sessions::destroyAll($uid);
@@ -242,7 +252,10 @@ final class Auth
         $b = Http::body();
         self::checkPassword($u, $b['current'] ?? null);
         $new = Validation::password($b['password'] ?? null, (string) $u['email']);
-        Db::q('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?', [self::hash($new), time(), $u['id']]);
+        if (hash_equals((string) $b['current'], $new)) {
+            throw new ApiError(422, 'validation_error', 'La nueva contraseña debe ser distinta de la actual.', ['field' => 'password']);
+        }
+        Db::q('UPDATE users SET password_hash = ?, must_change_password = 0, updated_at = ? WHERE id = ?', [self::hash($new), time(), $u['id']]);
         Sessions::destroyAll((int) $u['id'], (int) $c['session']['id']);
         // Un enlace de restablecimiento pedido antes del cambio ya no debe servir.
         Db::q('DELETE FROM tokens WHERE user_id = ? AND type = ? AND used_at IS NULL', [$u['id'], Tokens::RESET]);

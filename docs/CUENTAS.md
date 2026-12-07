@@ -7,7 +7,7 @@ Cliente de las cuentas de Lux y motor de sincronización. El contrato de la API 
 
 | Modo | Efecto |
 |---|---|
-| `off` (por defecto) | Sin cuentas. **Ninguna** llamada a la API (`request()` lanza antes de tocar la red), sin ganchos ni temporizadores. La app es la de siempre (APK y e2e estáticas). Las pantallas de cuenta existen pero muestran «esta versión no usa cuentas». |
+| `off` (por defecto) | Sin cuentas. **Ninguna** llamada a la API (`request()` lanza antes de tocar la red), sin ganchos ni temporizadores. La app es la de siempre (e2e estáticas). Las pantallas de cuenta existen pero muestran «esta versión no usa cuentas». |
 | `optional` | La app funciona sin cuenta. Mi espacio muestra una tarjeta («Inicia sesión para sincronizar» o el correo y el estado). |
 | `required` | Sin sesión, toda ruta lleva a `/entrar/?next=…`, salvo `/entrar/`, `/registro/`, `/recuperar/`, `/restablecer/`, `/verificar/` y `/fuentes/`. Mientras se resuelve `me()`, pantalla de carga con el logotipo (no se pinta nada privado). Las pantallas de acceso van sin barra de la app. |
 
@@ -20,6 +20,17 @@ Cliente de las cuentas de Lux y motor de sincronización. El contrato de la API 
 - `components/account/AccountGate.tsx`: guardia entre el layout y `AppShell` (en `off` es exactamente `<AppShell>`).
 - Pantallas: `AuthViews.tsx` (entrar, registro, recuperar, restablecer, verificar), `CuentaView.tsx`, `AccountCard.tsx` (Mi espacio), `SyncFirstTimeSheet.tsx`.
 - `src/sw.ts`: `/api/` es solo red (NetworkOnly); las pantallas nuevas son HTML estático precacheado y abren sin conexión.
+- `components/account/ForcePasswordChange.tsx`: pantalla obligatoria «Cambia tu contraseña» (contraseña actual, nueva y repetir). Si `user.mustChangePassword`, `AccountGate` la muestra en cualquier ruta y en `optional` y `required`, sin la app detrás; solo se puede cambiar (`POST /auth/change-password`) o cerrar sesión. Mientras tanto no se sincroniza, y un `403 password_change_required` en cualquier llamada relee la sesión.
+- `components/account/AccountSettingsGroup.tsx`: grupo «Cuenta» en Ajustes («Iniciar sesión para sincronizar» o el correo y el estado).
+
+## App de Android (APK)
+
+- **Detección** (`isNativeApp()` en `config.ts`, síncrona): `androidBridge`, el puente de WebKit o `CapacitorCustomPlatform`. En nativo el modo es `optional` (con `NEXT_PUBLIC_NATIVE_ACCOUNTS=off` se apaga): la app sigue funcionando sin cuenta, local primero. Para no desajustar la hidratación del HTML exportado (compilado en `off`), los componentes usan `useAccountsMode()` (`useSyncExternalStore`): al hidratar, el modo de la compilación; justo después, el real.
+- **API**: `NEXT_PUBLIC_NATIVE_API_BASE` (por defecto `https://yeisen.dev/lux/api`), `credentials: 'omit'`, `X-Lux-Client: android` y `Authorization: Bearer <token>`. Nada de cookies.
+- **Token** (`nativeAuth.ts`): lo devuelve la API al entrar o registrarse; se guarda en el almacenamiento privado de la app con `@capacitor/filesystem` (`Directory.Data`; `@capacitor/preferences` no está instalado y no se añade otra dependencia nativa), nunca en `localStorage` ni en la caché de React Query. Se borra al cerrar sesión, al cerrar en todos los dispositivos, al borrar la cuenta y con cualquier 401. Sin token, `me()` responde «sin sesión» sin tocar la red.
+- La sincronización y la hoja de «primera vez» son las mismas que en la web. Acceso: Mi espacio (`AccountCard`) y Ajustes (`AccountSettingsGroup`).
+- **Android**: `usesCleartextTraffic="false"` y sin `network_security_config`: HTTPS a `yeisen.dev` funciona con los certificados del sistema; no hace falta nada más (ni se permite texto plano).
+- **Probar en el navegador**: `window.CapacitorCustomPlatform = { name: 'e2e', plugins: {} }` en un script de inicio hace que la app (y Capacitor) se crean nativas, con las implementaciones web de los plugins (ver la e2e «app nativa» de `e2e/accounts.spec.ts`).
 
 ## Motor de sincronización (`src/lib/sync/`)
 
@@ -64,4 +75,6 @@ API_PROXY=http://127.0.0.1:8787 PORT=4620 node scripts/serve-out.mjs
 - Unitarias: `pnpm --filter @bc/web test` (motor con `fake-indexeddb` y `sync/mockServer.ts`, un servidor en memoria con varios usuarios que implementa el contrato).
 - e2e de cuentas (necesitan la API real; se saltan sin `E2E_API`):
   `E2E_API=1 E2E_BASE_URL=http://localhost:4620 E2E_MAILDIR=<directorio de correos de la API> npx playwright test -c playwright.accounts.config.ts`
+  - Contraseña temporal: añade `E2E_SETUP_TOKEN=<setup_token de la API>` (usa `install.php` por el proxy).
+  - App nativa simulada: compila además con `NEXT_PUBLIC_NATIVE_API_BASE=http://127.0.0.1:<puerto API>/api`, pon en la API `'native_origins' => ['http://127.0.0.1:4620']` y añade `E2E_NATIVE_BASE_URL=http://127.0.0.1:4620 E2E_NATIVE_API_BASE=http://127.0.0.1:<puerto API>/api` (la misma web en otro origen, que habla directamente con la API por Bearer).
 - e2e estáticas (modo `off`): `rm -rf .next && pnpm build`, `PORT=46xx node scripts/serve-out.mjs` y `CI=1 E2E_BASE_URL=http://localhost:46xx npx playwright test -c playwright.static.config.ts`.

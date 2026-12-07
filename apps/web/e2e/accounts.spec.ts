@@ -1,7 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { go } from './go';
+import { at, go } from './go';
 
 /**
  * e2e de cuentas y sincronización. Necesitan la API real:
@@ -180,6 +180,145 @@ test('recuperar la contraseña con el enlace del correo', async ({ page }) => {
   await expect(page).toHaveURL(/\/entrar\//);
   await expect(page.getByTestId('entrar-reset-ok')).toBeVisible();
   await login(page, email, nueva);
+});
+
+// ---------- Contraseña temporal: cambio obligatorio ----------
+
+/** Pone una contraseña temporal como lo haría el administrador (install.php con el setup_token, a través del proxy /api). */
+async function setTemporaryPassword(page: Page, email: string, password: string) {
+  const r = await page.request.post(at('/api/install.php'), {
+    headers: { 'X-Setup-Token': process.env.E2E_SETUP_TOKEN!, 'Content-Type': 'application/json' },
+    data: { action: 'set-temporary-password', email, password, verify: true },
+  });
+  expect(r.status(), await r.text()).toBe(200);
+}
+
+async function loginTemp(page: Page, email: string, password: string) {
+  await go(page, '/entrar/');
+  await page.getByLabel('Correo', { exact: true }).fill(email);
+  await page.getByLabel('Contraseña', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(page.getByTestId('force-password-change')).toBeVisible();
+}
+
+test('contraseña temporal: pantalla obligatoria que no se puede saltar; al cambiarla entra', async ({ page, browser }) => {
+  test.skip(!process.env.E2E_SETUP_TOKEN, 'Define E2E_SETUP_TOKEN (el setup_token de la API de pruebas).');
+  const email = mail('temp');
+  await register(page, email);
+  await setTemporaryPassword(page, email, 'Temporal-segura-7');
+  // La sesión anterior se cerró: al recargar, a Entrar.
+  await page.reload();
+  await expect(page).toHaveURL(/\/entrar\//);
+
+  await loginTemp(page, email, 'Temporal-segura-7');
+  await expect(page.getByRole('heading', { name: 'Cambia tu contraseña' })).toBeVisible();
+  // En cualquier ruta sigue ahí, sin la app detrás.
+  await go(page, '/diario/');
+  await expect(page.getByTestId('force-password-change')).toBeVisible();
+  await expect(page.getByTestId('home-grid')).toHaveCount(0);
+
+  const nueva = 'Mi-clave-propia-3';
+  await page.getByLabel('Contraseña actual', { exact: true }).fill('Temporal-segura-7');
+  await page.getByLabel('Nueva contraseña', { exact: true }).fill(nueva);
+  await page.getByLabel('Repite la nueva contraseña', { exact: true }).fill(nueva);
+  await page.getByRole('button', { name: 'Cambiar contraseña y entrar' }).click();
+  await expect(page.getByTestId('force-password-change')).toHaveCount(0);
+  await go(page, '/');
+  await expect(page.getByTestId('home-grid')).toBeVisible();
+
+  const d2 = await newDevice(browser);
+  await login(d2.page, email, nueva);
+  await d2.ctx.close();
+});
+
+test('contraseña temporal: desde la pantalla obligatoria solo se puede cerrar sesión', async ({ page }) => {
+  test.skip(!process.env.E2E_SETUP_TOKEN, 'Define E2E_SETUP_TOKEN (el setup_token de la API de pruebas).');
+  const email = mail('temp2');
+  await register(page, email);
+  await setTemporaryPassword(page, email, 'Temporal-segura-8');
+  await loginTemp(page, email, 'Temporal-segura-8');
+  await page.getByTestId('force-password-logout').click();
+  await expect(page).toHaveURL(/\/entrar\//);
+  await go(page, '/diario/');
+  await expect(page).toHaveURL(/\/entrar\/\?next=/);
+});
+
+// ---------- App nativa simulada (Capacitor): token Bearer contra la API, sin cookies ----------
+// La misma web se sirve también en E2E_NATIVE_BASE_URL (otro origen, p. ej. http://127.0.0.1:46xx), compilada con
+// NEXT_PUBLIC_NATIVE_API_BASE apuntando directamente a la API (E2E_NATIVE_API_BASE), y la API tiene ese origen en
+// `native_origins`. `window.CapacitorCustomPlatform` hace que Capacitor se crea nativo (plugins con su implementación web).
+
+async function nativeDevice(browser: Browser) {
+  const ctx = await browser.newContext({ baseURL: process.env.E2E_NATIVE_BASE_URL });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => {
+    localStorage.setItem('bc.onboarding.v1', 'true');
+    (window as unknown as { CapacitorCustomPlatform: unknown }).CapacitorCustomPlatform = { name: 'e2e', plugins: {} };
+  });
+  return { ctx, page };
+}
+
+test('app nativa: funciona sin cuenta, entra con Bearer (sin cookies), sincroniza con la web y cierra sesión', async ({ page, browser }) => {
+  test.skip(!process.env.E2E_NATIVE_BASE_URL || !process.env.E2E_NATIVE_API_BASE, 'Define E2E_NATIVE_BASE_URL y E2E_NATIVE_API_BASE (ver el comentario de arriba).');
+  const email = mail('nat');
+  await register(page, email);
+
+  const n = await nativeDevice(browser);
+  // Sin cuenta: la app funciona (modo optional, aunque la compilación sea «required») y ofrece entrar para sincronizar.
+  await go(n.page, '/');
+  await expect(n.page.getByTestId('home-grid')).toBeVisible();
+  await expect(n.page).not.toHaveURL(/\/entrar\//);
+  await go(n.page, '/mas/');
+  await expect(n.page.getByTestId('account-card')).toContainText('Inicia sesión para sincronizar');
+  await go(n.page, '/ajustes/');
+  await expect(n.page.getByTestId('settings-account')).toContainText('Iniciar sesión para sincronizar');
+
+  const apiCalls: { url: string; method: string; auth: string | null; cookie: string | null }[] = [];
+  n.page.on('request', (r) => {
+    if (r.url().startsWith(process.env.E2E_NATIVE_API_BASE!)) apiCalls.push({ url: r.url(), method: r.method(), auth: r.headers()['authorization'] ?? null, cookie: r.headers()['cookie'] ?? null });
+  });
+  await n.page.getByTestId('settings-account').click();
+  await expect(n.page).toHaveURL(/\/entrar\//);
+  await n.page.getByLabel('Correo', { exact: true }).fill(email);
+  await n.page.getByLabel('Contraseña', { exact: true }).fill(PASSWORD);
+  await n.page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(n.page).not.toHaveURL(/\/entrar\//);
+  // El teléfono ya tenía datos locales (rutinas predeterminadas): la hoja de «primera vez», igual que en la web.
+  const choice = n.page.getByTestId('sync-choice');
+  await expect(choice).toBeVisible();
+  await choice.getByRole('button').first().click();
+  await expect(choice).toHaveCount(0);
+
+  // Datos: la favorita del «teléfono» llega a la web.
+  const key = `saint:e2e-${uniq()}`;
+  await idbPut(n.page, 'luxFavorites', { key, title: 'Desde el teléfono', savedAt: new Date().toISOString() });
+  await syncNow(n.page);
+  await syncNow(page);
+  expect((await idbAll(page, 'luxFavorites')).map((f) => f.key)).toContain(key);
+
+  // Ni una cookie: todo va por Bearer, directamente a la API (otro origen).
+  expect((await n.ctx.cookies()).filter((c) => c.name === 'lux_session')).toEqual([]);
+  const authed = apiCalls.filter((c) => /\/auth\/me|\/sync/.test(c.url) && c.method !== 'OPTIONS');
+  expect(authed.length).toBeGreaterThan(0);
+  for (const c of authed) {
+    expect(c.auth).toMatch(/^Bearer [a-f0-9]{64}$/);
+    expect(c.cookie).toBeNull();
+  }
+
+  // La sesión sobrevive a reiniciar la app (el token está guardado).
+  await n.page.reload();
+  await go(n.page, '/cuenta/');
+  await expect(n.page.getByText(email).first()).toBeVisible();
+
+  // Cerrar sesión: el token deja de valer en el servidor y la app sigue funcionando sin cuenta.
+  const token = authed[authed.length - 1]!.auth!;
+  await n.page.getByTestId('logout').click();
+  await expect(n.page).toHaveURL(/\/entrar\//);
+  const after = await n.page.request.get(`${process.env.E2E_NATIVE_API_BASE}/auth/me`, { headers: { Authorization: token } });
+  expect(after.status()).toBe(401);
+  await go(n.page, '/');
+  await expect(n.page.getByTestId('home-grid')).toBeVisible();
+  await n.ctx.close();
 });
 
 /** Busca el correo más reciente para `email` creado después de `since` y devuelve el enlace de `/restablecer/?token=…`. */
