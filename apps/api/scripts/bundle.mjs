@@ -8,7 +8,7 @@
 //   dist-hostinger/api/migrate.php  migración por SSH (bloqueado desde la web por api/.htaccess)
 //
 // La web estática (apps/web/out) se copia aparte a dist-hostinger/ (ver docs/DESPLIEGUE_HOSTINGER.md).
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const apiDir = resolve(import.meta.dirname, '..');
@@ -34,7 +34,12 @@ await cp(resolve(apiDir, 'migrate.php'), resolve(out, 'migrate.php'));
 await cp(resolve(apiDir, 'config.example.php'), resolve(out, 'config.example.php'));
 await writeFile(resolve(out, 'src/.htaccess'), DENY);
 await writeFile(resolve(out, 'migrations/.htaccess'), DENY);
-await cp(resolve(apiDir, 'hostinger/root.htaccess'), resolve(outRoot, '.htaccess'));
+// LUX_BASE_PATH (p. ej. /lux): ruta donde se publica la web; solo segmentos simples, sin «..» ni barra final.
+const base = (process.env.LUX_BASE_PATH ?? '').trim().replace(/\/+$/, '');
+if (base && !/^(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$/.test(base)) throw new Error(`LUX_BASE_PATH no válido: ${base}`);
+const htaccess = (await readFile(resolve(apiDir, 'hostinger/root.htaccess'), 'utf8')).replaceAll('__LUX_BASE__', base);
+if (htaccess.includes('__LUX_BASE__')) throw new Error('Quedó un marcador __LUX_BASE__ sin sustituir');
+await writeFile(resolve(outRoot, '.htaccess'), htaccess);
 
 console.log(`API preparada en ${out}`);
 console.log('Recuerda copiar apps/web/out/ a dist-hostinger/ para la web estática, y crear lux-config/config.local.php fuera de public_html.');

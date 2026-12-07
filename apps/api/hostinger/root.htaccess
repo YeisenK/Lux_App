@@ -1,9 +1,11 @@
 # Lux en Hostinger: .htaccess de la raíz de public_html (web estática de Next + /api).
 # Apache / LiteSpeed.
 
-Options -Indexes
+# __LUX_BASE__ lo sustituye apps/api/scripts/bundle.mjs por LUX_BASE_PATH (p. ej. /lux; vacío si la web va en la raíz).
+Options -Indexes -MultiViews
+ServerSignature Off
 DirectoryIndex index.html
-ErrorDocument 404 /404.html
+ErrorDocument 404 __LUX_BASE__/404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -13,13 +15,21 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Nunca se sirven ficheros ni carpetas ocultas (.git, .env, .lux-secretos…; se permite /.well-known/) ni la carpeta de configuración.
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+  RewriteRule (^|/)(lux-config|node_modules|dist-hostinger)(/|$) - [F,L]
+  # Sin TRACE/TRACK
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)$ [NC]
+  RewriteRule ^ - [F,L]
+
   # Sin «www.» (opcional: descomenta si prefieres el dominio sin www)
   # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 </IfModule>
 
-# Ficheros que nunca deben servirse
-<FilesMatch "(^\.|\.(sql|sqlite|log|bak|lock|ini)$|^config.*\.php$)">
+# Ficheros que nunca deben servirse: ocultos, mapas de código, copias y restos de edición, bases de datos, registros,
+# configuración, manifiestos de paquetes y archivos comprimidos de trabajo. (Los paquetes .pack/.gz de contenido SÍ se sirven.)
+<FilesMatch "(^\.|~$|\.(map|sql|sqlite|sqlite3|db|log|bak|old|orig|save|swp|swo|tmp|dist|ini|env|pem|key|crt|lock|sh|yml|yaml|tar|tgz|zip|7z|rar)$|^config.*\.php$|^(composer|package|pnpm-lock|tsconfig)[^/]*$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -30,14 +40,24 @@ ErrorDocument 404 /404.html
 </FilesMatch>
 
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always unset X-Powered-By
+  # Sin includeSubDomains: la web vive en una ruta (/lux) de un dominio compartido con otros subdominios.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  # CSP compatible con la app (Next exportado necesita scripts en línea; los paquetes de contenido se descargan por HTTPS).
-  # Si añades otros orígenes (p. ej. un catálogo en otro dominio), amplía connect-src.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  # geolocation=(self): el mapa de santuarios ofrece «mi ubicación» (solo si la persona lo pide).
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(self), camera=(), display-capture=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), interest-cohort=()"
+  # CSP: orígenes concretos. Next exportado necesita scripts en línea (los datos de la página y el script del tema), por eso
+  # 'unsafe-inline' en script-src; todo lo demás queda cerrado. Orígenes que usa la app:
+  #   raw.githubusercontent.com y cdn.jsdelivr.net  catálogo y paquetes de contenido, fondos de pantalla (con sha256)
+  #   commons/upload/thumb.wikimedia.org             cuadros en alta calidad y miniaturas de santuarios
+  #   tile.openstreetmap.org                         teselas del mapa de santuarios
+  # Si añades un repositorio de paquetes en otro dominio, añádelo a connect-src (y a img-src si sirve imágenes).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://raw.githubusercontent.com https://cdn.jsdelivr.net; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob:; child-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
 
   # Caché: los recursos con hash son inmutables; el service worker y el HTML se revalidan siempre.
   <FilesMatch "\.(html|webmanifest)$">
@@ -55,6 +75,9 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 
+# AddOutputFilterByType pertenece a mod_filter en Apache 2.4: sin él, un 500 en todo el sitio.
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+  </IfModule>
 </IfModule>

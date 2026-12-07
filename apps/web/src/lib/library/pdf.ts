@@ -21,7 +21,7 @@ export async function openPdf(data: Uint8Array | ArrayBuffer) {
   const pdfjs = await loadPdfjs();
   const copy = data instanceof Uint8Array ? data.slice() : new Uint8Array(data.slice(0));
   try {
-    return await pdfjs.getDocument({ data: copy, isEvalSupported: false }).promise;
+    return await pdfjs.getDocument({ data: copy, isEvalSupported: false, enableXfa: false, maxImageSize: 64 * 1024 * 1024 }).promise;
   } catch (e) {
     const name = (e as { name?: string })?.name;
     if (name === 'PasswordException') throw new ImportError('drm', 'El PDF está protegido con contraseña o cifrado y no se puede abrir.');

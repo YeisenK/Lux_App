@@ -1,4 +1,5 @@
 import type { Authority, PackSource } from '@bc/shared';
+import { safeHttpUrl } from '../lib/safeUrl';
 
 export const AUTHORITY_LABEL: Record<Authority, string> = {
   scripture: 'Sagrada Escritura',
@@ -26,18 +27,24 @@ export function LicenseBadge({ license, authority }: { license: string; authorit
 }
 
 export function PackSourceInfo({ source, edition }: { source: PackSource; edition?: string | null }) {
-  const link = (u: string) => (
-    <a className="break-all text-accent underline" href={u} target="_blank" rel="noopener noreferrer">
-      {u}
-    </a>
-  );
+  const link = (u: string) => {
+    const href = safeHttpUrl(u);
+    return href ? (
+      <a className="break-all text-accent underline" href={href} target="_blank" rel="noopener noreferrer">
+        {u}
+      </a>
+    ) : (
+      <span className="break-all">{u}</span>
+    );
+  };
+  const licenseHref = safeHttpUrl(source.licenseUrl);
   return (
     <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
       {edition && (<><dt className="text-muted">Edición</dt><dd>{edition}</dd></>)}
       <dt className="text-muted">Fuente</dt>
       <dd>{source.name}</dd>
       <dt className="text-muted">Licencia</dt>
-      <dd>{source.licenseUrl ? <a className="text-accent underline" href={source.licenseUrl} target="_blank" rel="noopener noreferrer">{source.license}</a> : source.license}</dd>
+      <dd>{licenseHref ? <a className="text-accent underline" href={licenseHref} target="_blank" rel="noopener noreferrer">{source.license}</a> : source.license}</dd>
       <dt className="text-muted">Procedencia</dt>
       <dd>{link(source.provenanceUrl)}</dd>
       <dt className="text-muted">Obtenida</dt>

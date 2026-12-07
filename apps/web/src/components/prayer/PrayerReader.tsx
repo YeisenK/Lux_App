@@ -26,6 +26,7 @@ import { hasResponses, useGroupMode } from '@/lib/prayers/groupMode';
 import { relatedFeastNovenas, saintLabel, SAINT_PATRONAGE } from '@/lib/prayers/devotions';
 import { FavoriteButton } from '../ui/FavoriteButton';
 import { toast, toastError } from '@/lib/toast';
+import { safeHttpUrl } from '@/lib/safeUrl';
 
 export function PrayerReader() {
   const id = useSearchParams().get('id') ?? '';
@@ -187,7 +188,7 @@ export function PrayerReader() {
             <ul className="space-y-1 text-[14px]">
               {p.sources.map((s, i) => (
                 <li key={i}>
-                  {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[36px] items-center text-accent underline underline-offset-2">{s.label}</a> : <span className="text-muted">{s.label}</span>}
+                  {safeHttpUrl(s.url) ? <a href={safeHttpUrl(s.url)!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[36px] items-center text-accent underline underline-offset-2">{s.label}</a> : <span className="text-muted">{s.label}</span>}
                 </li>
               ))}
             </ul>

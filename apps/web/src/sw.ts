@@ -16,7 +16,7 @@ const serwist = new Serwist({
   // Las pantallas de cuenta (/entrar/, /cuenta/…) son HTML estático y van en el precaché, así que abren sin conexión.
   // Los cuadros en alta calidad de Wikimedia se descargan al vuelo y nunca se guardan.
   runtimeCaching: [
-    { matcher: ({ url }: { url: URL }) => url.pathname === '/api' || url.pathname.startsWith('/api/'), handler: new NetworkOnly() },
+    { matcher: ({ url }: { url: URL }) => /(^|\/)api(\/|$)/.test(url.pathname), handler: new NetworkOnly() },
     { matcher: ({ url }: { url: URL }) => /(^|\.)wikimedia\.org$/.test(url.hostname), handler: new NetworkOnly() },
   ],
 });

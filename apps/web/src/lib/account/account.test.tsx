@@ -135,6 +135,14 @@ describe('utilidades', () => {
     expect(safeNext('https://malo.com')).toBe('/');
     expect(safeNext('/entrar/')).toBe('/');
   });
+  it('safeNext rechaza redirecciones abiertas y variantes codificadas', () => {
+    const malos = ['//evil.com', '/\\evil.com', '/\\/evil.com', '\\\\evil.com', 'https://evil.com', 'javascript:alert(1)', '/\t/evil.com', '/\n/evil.com', '/\r/evil.com',
+      '/%2F/evil.com', '/%5Cevil.com', '/%255Cevil.com', '/%252F/evil.com', '/%09/evil.com', '/%0a/evil.com', '%2F%2Fevil.com', '/%E2%80%8B/evil.com', 'evil.com', '/ok/%E0%A4%A', '/a\u0000b',
+      '/entrar/%3Fx', '/%65ntrar/'.replace('%65', 'e'), 'x'.repeat(3000)];
+    for (const m of malos) expect(safeNext(m), m).toBe('/');
+    expect(safeNext('/leer/?v=BLL&b=gen&c=1')).toBe('/leer/?v=BLL&b=gen&c=1');
+    expect(safeNext('/diario/?q=a%20b')).toBe('/diario/?q=a%20b');
+  });
   it('validación y fuerza', () => {
     expect(emailError('')).toBeTruthy();
     expect(emailError('a@b')).toBeTruthy();

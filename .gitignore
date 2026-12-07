@@ -37,3 +37,13 @@ apps/api/var/
 apps/api/config.local.php
 dist-hostinger/
 lux-config/
+
+# Secretos y claves: nunca al repositorio
+.lux-secretos
+.lux-secretos*
+**/config.local.php
+*.pem
+*.p12
+id_rsa*
+.env.*
+!.env.example

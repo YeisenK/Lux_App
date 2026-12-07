@@ -12,10 +12,26 @@ import { emailError, MIN_PASSWORD, passwordError } from '@/lib/account/validate'
 import { AuthPage, Field, PasswordField, SubmitButton } from './forms';
 import { AccountsOff } from './AccountsOff';
 
-/** Parámetro de la dirección (se lee tras montar: la exportación estática no conoce la consulta). */
-export function useQueryParam(name: string): string | null | undefined {
+/**
+ * Parámetro de la dirección (se lee tras montar: la exportación estática no conoce la consulta).
+ * Con `scrub` el parámetro se quita de la barra de direcciones y del historial en cuanto se lee (`history.replaceState`):
+ * los tokens de /verificar y /restablecer no deben quedar en el historial, en capturas ni en el `Referer`. El valor
+ * sigue disponible en memoria mientras la pantalla esté montada.
+ */
+export function useQueryParam(name: string, scrub = false): string | null | undefined {
   const [v, setV] = useState<string | null | undefined>(undefined);
-  useEffect(() => setV(new URLSearchParams(window.location.search).get(name)), [name]);
+  const seen = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (seen.current === undefined) {
+      const url = new URL(window.location.href);
+      seen.current = url.searchParams.get(name);
+      if (scrub && url.searchParams.has(name)) {
+        url.searchParams.delete(name);
+        try { window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash); } catch { /* sin History API */ }
+      }
+    }
+    setV(seen.current);
+  }, [name, scrub]);
   return v;
 }
 
@@ -211,7 +227,7 @@ export function RecuperarView() {
 export function RestablecerView() {
   const { mode } = useAccount();
   const router = useRouter();
-  const token = useQueryParam('token');
+  const token = useQueryParam('token', true);
   const [password, setPassword] = useState('');
   const [repeat, setRepeat] = useState('');
   const [touched, setTouched] = useState(false);
@@ -275,7 +291,7 @@ export function RestablecerView() {
 
 export function VerificarView() {
   const { mode, user, setUser } = useAccount();
-  const token = useQueryParam('token');
+  const token = useQueryParam('token', true);
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
   const [error, setError] = useState<string | null>(null);
   const started = useRef(false);

@@ -32,11 +32,27 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
 export const isPublicRoute = (path: string): boolean => PUBLIC_ROUTES.some((r) => norm(path) === r || norm(path).startsWith(r + '/'));
 export const isAuthRoute = (path: string): boolean => AUTH_ROUTES.some((r) => norm(path) === r);
 
-/** Destino tras entrar: solo rutas internas (nada de `//otro-sitio` ni esquemas). */
+/**
+ * Destino tras entrar: solo rutas internas. Se rechaza todo lo que un navegador pueda interpretar como otro sitio:
+ * `//host`, `/\host`, esquemas, caracteres de control (los navegadores ignoran tabuladores y saltos de línea dentro de la
+ * URL, así que `/\t/host` equivale a `//host`), barras invertidas en cualquier punto y codificaciones repetidas
+ * (`%252F%252F`). Se devuelve la ruta TAL CUAL llegó (sin decodificar), ya validada en su forma decodificada.
+ */
 export function safeNext(raw: string | null | undefined): string {
-  if (!raw) return '/';
+  if (!raw || raw.length > 2000) return '/';
   let v = raw;
-  try { v = decodeURIComponent(raw); } catch { /* se usa tal cual */ }
-  if (!v.startsWith('/') || v.startsWith('//') || v.startsWith('/\\')) return '/';
-  return isAuthRoute(v.split(/[?#]/)[0] ?? v) ? '/' : v;
+  // Se decodifica hasta que no cambie (máx. 3 veces): si en cualquier paso aparece algo peligroso, se descarta.
+  for (let i = 0; i < 4; i++) {
+    if (!v.startsWith('/') || v.startsWith('//')) return '/';
+    // eslint-disable-next-line no-control-regex
+    if (/[\u0000-\u001f\u007f-\u009f\\\u2028\u2029\u200b-\u200f\ufeff]/.test(v)) return '/';
+    let d: string;
+    try { d = decodeURIComponent(v); } catch { return '/'; }
+    if (d === v) break;
+    v = d;
+    if (i === 3) return '/';
+  }
+  const path = v.split(/[?#]/)[0] ?? v;
+  if (isAuthRoute(path)) return '/';
+  return raw;
 }
