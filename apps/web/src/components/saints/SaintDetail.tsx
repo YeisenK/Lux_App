@@ -53,7 +53,7 @@ export function SaintDetail() {
           Algunos datos de esta ficha están pendientes de verificación. Contrástalos con las fuentes citadas antes de darlos por seguros.
         </Banner>
       )}
-      <p className="mb-6 font-serif text-[17px] leading-relaxed">{saint.summary}</p>
+      <p className="mb-6 max-w-[68ch] font-serif text-[17px] leading-relaxed">{saint.summary}</p>
       {(saint.categories.includes('doctor') || saint.categories.includes('church_father')) && (
         <p className="-mt-3 mb-6 text-[15px]">
           <Link className="text-accent underline" href={`/padres/?id=${encodeURIComponent(saint.id)}`}>

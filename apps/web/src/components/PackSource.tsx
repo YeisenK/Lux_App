@@ -39,7 +39,7 @@ export function PackSourceInfo({ source, edition }: { source: PackSource; editio
   };
   const licenseHref = safeHttpUrl(source.licenseUrl);
   return (
-    <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
+    <dl className="grid grid-cols-[minmax(0,1fr)] gap-x-4 gap-y-1 text-sm [&_dd]:min-w-0 [&_dd]:[overflow-wrap:anywhere] sm:grid-cols-[8rem_minmax(0,1fr)] [&_dt]:mt-1.5 sm:[&_dt]:mt-0">
       {edition && (<><dt className="text-muted">Edición</dt><dd>{edition}</dd></>)}
       <dt className="text-muted">Fuente</dt>
       <dd>{source.name}</dd>
@@ -48,7 +48,7 @@ export function PackSourceInfo({ source, edition }: { source: PackSource; editio
       <dt className="text-muted">Procedencia</dt>
       <dd>{link(source.provenanceUrl)}</dd>
       <dt className="text-muted">Obtenida</dt>
-      <dd>{new Date(source.retrievedAt).toLocaleDateString('es')}</dd>
+      <dd>{Number.isNaN(Date.parse(source.retrievedAt)) ? source.retrievedAt.slice(0, 10) : new Date(source.retrievedAt).toLocaleDateString('es')}</dd>
       {source.notes && (<><dt className="text-muted">Notas</dt><dd>{source.notes}</dd></>)}
     </dl>
   );

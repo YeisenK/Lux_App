@@ -113,8 +113,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <LitColor />
       {/* Franja de fondo bajo la barra de estado (Android edge-to-edge): en lectura el texto no se dibuja bajo ella. */}
       {reading && <div aria-hidden="true" data-testid="status-strip" className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-bg md:hidden" style={{ height: 'var(--sat)' }} />}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-bg px-4 py-6 md:flex">
-        <div className="mb-8 px-2">
+      <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-line bg-bg px-2 py-6 md:flex lg:w-64 lg:px-4">
+        <div className="mb-8 flex justify-center lg:justify-start lg:px-2">
           <Brand />
         </div>
         <nav aria-label="Principal" className="flex flex-col gap-1">
@@ -125,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={i.id}
                 href={i.href}
                 aria-current={on ? 'page' : undefined}
-                className={`tap flex min-h-[44px] items-center gap-3 rounded-md px-3 text-[15px] transition-colors hover:bg-sunken ${on ? 'font-semibold text-lit-text' : 'font-medium text-muted'}`}
+                className={`tap flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[10.5px] leading-tight transition-colors hover:bg-sunken lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-[15px] ${on ? 'font-semibold text-lit-text' : 'font-medium text-muted'}`}
               >
                 <i.Icon />
                 <span>{i.label}</span>
@@ -133,8 +133,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
-        <p className="eyebrow mb-2 mt-8 px-3">Atajos</p>
-        <nav aria-label="Secundaria" className="flex flex-1 flex-col gap-0.5 overflow-y-auto">
+        <p className="eyebrow mb-2 mt-8 hidden px-3 lg:block">Atajos</p>
+        <nav aria-label="Secundaria" className="hidden flex-1 flex-col gap-0.5 overflow-y-auto lg:flex">
           {secondary.map((i) => (
             <Link
               key={i.href}
