@@ -12,8 +12,10 @@ const res = await injectManifest({
   swSrc: bundled,
   swDest: 'out/sw.js',
   globDirectory: 'out',
-  globPatterns: ['**/*.{html,js,css,svg,png,webmanifest,woff2}'],
-  globIgnores: ['sw.js', '**/*.map'],
+  // index.txt = datos RSC de cada pantalla: la navegación dentro de la app los pide en cada cambio de pantalla.
+  // Precacheados, pasar de pantalla a pantalla no espera al servidor (y funciona sin conexión). ~0,5 MB en total.
+  globPatterns: ['**/*.{html,txt,js,css,svg,png,webmanifest,woff2}'],
+  globIgnores: ['sw.js', '**/*.map', 'content/**', 'api/**'],
   maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
 });
 console.log(`sw.js: ${res.count} recursos precacheados (${(res.size / 1024).toFixed(0)} KiB)`);
