@@ -8,7 +8,8 @@ import { EdgeSwipeBack } from './motion/EdgeSwipeBack';
 import { useRouteTransition } from '@/lib/motion/useRouteTransition';
 import { LuxLogo } from './brand/LuxLogo';
 import { LitColor } from './LitColor';
-import { BookmarkIcon, ColumnsIcon, CompassIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon } from './Icons';
+import { accountsEnabled } from '@/lib/account/config';
+import { BookmarkIcon, ColumnsIcon, CompassIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon, UserIcon } from './Icons';
 import { BookOpenIcon, HandsIcon, MoreIcon } from './icons/Sacred';
 
 type Dest = 'inicio' | 'orar' | 'biblia' | 'descubrir' | 'mas';
@@ -50,6 +51,7 @@ const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
   { href: '/guardados/', label: 'Guardados', Icon: () => <BookmarkIcon /> },
   { href: '/biblioteca/', label: 'Biblioteca', Icon: () => <LibraryIcon /> },
   { href: '/descargas/', label: 'Contenido', Icon: () => <DownloadIcon /> },
+  { href: '/cuenta/', label: 'Cuenta', Icon: () => <UserIcon /> },
   { href: '/ajustes/', label: 'Ajustes', Icon: () => <SettingsIcon /> },
   { href: '/fuentes/', label: 'Fuentes y licencias', Icon: () => <InfoIcon /> },
 ];
@@ -59,7 +61,7 @@ const GROUPS: Record<Dest, string[]> = {
   orar: ['/orar', '/misa', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
   biblia: ['/leer', '/comparar'],
   descubrir: ['/descubrir', '/buscar', '/formacion', '/catecismo', '/documentos', '/documento-iglesia', '/diccionario', '/latin', '/itinerario', '/galeria', '/historia', '/padres', '/santuarios'],
-  mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],
+  mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/cuenta', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],
 };
 
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
@@ -95,7 +97,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const reading = within(norm(path), '/leer') || within(norm(path), '/documento') || within(norm(path), '/libro');
   const barHidden = reading && hide && !simple;
   const dark = dest === 'orar' && !within(norm(path), '/rosario');
-  const secondary = SECONDARY.filter((i) => ROUTE_READY[i.href] ?? true);
+  const accounts = accountsEnabled();
+  const secondary = SECONDARY.filter((i) => (ROUTE_READY[i.href] ?? true) && (accounts || i.href !== '/cuenta/'));
   const mainRef = useRef<HTMLElement>(null);
   // Primera visita a esta ruta (para `.stagger`).
   const first = useMemo(() => !visited.has(path), [path]);

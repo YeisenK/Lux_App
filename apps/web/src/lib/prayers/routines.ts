@@ -2,6 +2,7 @@
  * Rutinas de oración: listas ordenadas de elementos (oraciones, novenas, Rosario, Evangelio, versículo)
  * con registro diario de lo rezado. Datos personales en Dexie (`routines`, `routineLog`).
  */
+import { accountsMode } from '../account/config';
 import type { PrayerMoment, RoutineTemplate } from '@bc/shared';
 import { getDb, type AppDb, type RoutineLogRow, type RoutineRow } from '../db';
 import { shiftIso, prayerDayIso } from '../daily/date';
@@ -210,6 +211,8 @@ const SEEDED_KEY = 'bc.routines.seeded';
  */
 export async function ensureDefaultRoutines(templates: RoutineTemplate[], db: AppDb = getDb(), storage: Pick<Storage, 'getItem' | 'setItem'> | null = typeof localStorage === 'undefined' ? null : localStorage): Promise<boolean> {
   if (storage?.getItem(SEEDED_KEY)) return false;
+  // Con cuentas obligatorias, lo de siempre llega de la cuenta: se espera a la primera sincronización (evita rutinas duplicadas entre dispositivos).
+  if (accountsMode() === 'required' && !storage?.getItem('lux.sync.owner')) return false;
   const picked = DEFAULT_ROUTINE_TEMPLATES.map((id) => templates.find((t) => t.id === id)).filter((t): t is RoutineTemplate => !!t);
   if (!picked.length) return false;
   if ((await db.routines.count()) === 0) {

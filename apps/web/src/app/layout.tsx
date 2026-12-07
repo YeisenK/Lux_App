@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
-import { AppShell } from '@/components/AppShell';
+import { AccountGate } from '@/components/account/AccountGate';
 import { Toaster } from '@/components/ui/Toaster';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Providers>
-          <AppShell>{children}</AppShell>
+          <AccountGate>{children}</AccountGate>
           <Toaster />
         </Providers>
       </body>

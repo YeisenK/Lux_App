@@ -69,6 +69,12 @@ Toques: 1 = un enlace visible en la pestaña; 2 = un toque más desde esa pantal
 | `/descargas/` | Mi espacio | Mi espacio > Descargas (1). |
 | `/ajustes/` | Mi espacio | Mi espacio > Aplicación (1). |
 | `/fuentes/` | Mi espacio | Mi espacio > Aplicación (1). |
+| `/cuenta/` | Mi espacio | Mi espacio > tarjeta de cuenta (1); barra lateral > Cuenta. Solo con cuentas (`NEXT_PUBLIC_ACCOUNTS`, ver [CUENTAS.md](CUENTAS.md)); en modo `off` muestra un aviso. |
+| `/entrar/` | Mi espacio | Mi espacio > tarjeta de cuenta > Entrar (1); con cuentas obligatorias, es la pantalla inicial sin sesión. |
+| `/registro/` | Mi espacio | Mi espacio > tarjeta de cuenta > Crear cuenta (1); desde Entrar. |
+| `/recuperar/` | Mi espacio | Entrar > «¿Olvidaste tu contraseña?» (1). |
+| `/restablecer/` | Mi espacio | Enlace del correo de recuperación (`?token=`); si caduca, desde Recuperar. |
+| `/verificar/` | Mi espacio | Enlace del correo de verificación (`?token=`); «Reenviar» en Cuenta. |
 
 ## Reglas para añadir pantallas
 
