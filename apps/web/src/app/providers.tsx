@@ -7,6 +7,7 @@ import { WidgetSync } from '@/components/WidgetSync';
 import { BundledPrayersBootstrap } from '@/hooks/usePrayers';
 import { BundledPacksBootstrap } from '@/hooks/useBundled';
 import { Welcome } from '@/components/onboarding/Welcome';
+import { AccountProvider } from '@/lib/account/session';
 import { initNative } from '@/lib/native/init';
 import { isNative } from '@/lib/native/platform';
 
@@ -36,7 +37,7 @@ export function Providers({ children }: { children: ReactNode }) {
         <WidgetSync />
         <BundledPrayersBootstrap />
         <BundledPacksBootstrap />
-        {children}
+        <AccountProvider>{children}</AccountProvider>
         <Welcome />
       </SettingsProvider>
     </QueryClientProvider>

@@ -6,6 +6,8 @@ import type { ReactNode } from 'react';
 import { formatReference } from '@bc/shared';
 import { ROUTE_READY } from '@/components/AppShell';
 import { LuxLogo } from '@/components/brand/LuxLogo';
+import { AccountCard } from '@/components/account/AccountCard';
+import { useAccount } from '@/lib/account/session';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
 import { useNovenasInProgress, useRoutines } from '@/components/prayer/RoutineData';
 import { RowChevron } from '../Icons';
@@ -181,6 +183,7 @@ export function MiEspacio() {
   const novenasNow = useNovenasInProgress();
   const routines = useRoutines();
   const today = useToday();
+  const { user } = useAccount();
 
   const counts: EspacioCounts | null = data
     ? {
@@ -211,7 +214,8 @@ export function MiEspacio() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Hero week={week} headline={data && !stats.length ? headline(stats) : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
+      <Hero week={week} headline={data && !stats.length ? headline(stats) : user ? 'Tu oración, tus lecturas y tus descargas. Sincronizado con tu cuenta.' : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
+      <AccountCard />
       <Stats stats={stats} />
       <QuickActions
         items={[
