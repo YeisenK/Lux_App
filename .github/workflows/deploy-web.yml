@@ -1,0 +1,138 @@
+# Despliegue AUTOMÁTICO de la página web de Lux (https://yeisen.dev/lux) en Hostinger.
+#
+# Cuándo: cada vez que el workflow «CI» termina EN VERDE sobre un push a main (así nunca se publica algo
+# que no pasa tipos, lint, pruebas unitarias, pruebas de la API y e2e). También a mano desde Actions.
+# Qué sube: la web estática compilada para /lux, la API PHP y el contenido. Sube solo lo que cambió
+# (FTP-Deploy-Action guarda un índice en el servidor), así que un despliegue normal tarda poco.
+# Qué NO sube ni toca: domains/yeisen.dev/lux-config/ (la configuración con las claves vive fuera de la web)
+# ni el resto de public_html (la web principal de yeisen.dev).
+#
+# Secretos del repositorio (Settings → Secrets and variables → Actions → Secrets):
+#   LUX_FTP_USER      usuario FTP (hPanel → Detalles de acceso)
+#   LUX_FTP_PASSWORD  contraseña FTP
+# Variables (Settings → Secrets and variables → Actions → Variables), opcionales:
+#   LUX_FTP_IP        IP del servidor (por defecto 5.183.10.142)
+#   LUX_REMOTE_DIR    carpeta remota (por defecto /domains/yeisen.dev/public_html/lux/)
+#   LUX_PUBLIC_URL    URL pública (por defecto https://yeisen.dev/lux)
+#
+# Certificado: el FTP de Hostinger presenta un certificado *.hstgr.io. Para verificarlo de verdad (sin aceptar
+# cualquier certificado) se resuelve un nombre *.hstgr.io a la IP del servidor en /etc/hosts del runner.
+#
+# Migraciones de base de datos: no se ejecutan solas (el código de instalación está desactivado en producción).
+# Si un cambio trae una migración nueva, sigue docs/DESPLIEGUE_HOSTINGER.md («Migraciones»).
+name: Desplegar web
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Compilar y publicar en yeisen.dev/lux
+    # Automático: solo si CI pasó y fue un push (no una pull request) a main del propio repositorio.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: produccion
+      url: ${{ vars.LUX_PUBLIC_URL || 'https://yeisen.dev/lux' }}
+    env:
+      FTP_IP: ${{ vars.LUX_FTP_IP || '5.183.10.142' }}
+      FTP_NAME: lux-deploy.hstgr.io
+      REMOTE_DIR: ${{ vars.LUX_REMOTE_DIR || '/domains/yeisen.dev/public_html/lux/' }}
+      PUBLIC_URL: ${{ vars.LUX_PUBLIC_URL || 'https://yeisen.dev/lux' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # El commit exacto que pasó CI (no el último de main, que podría no haber pasado aún).
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Comprobar secretos
+        id: secrets
+        env:
+          U: ${{ secrets.LUX_FTP_USER }}
+          P: ${{ secrets.LUX_FTP_PASSWORD }}
+        run: |
+          if [ -n "$U" ] && [ -n "$P" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Sin los secretos LUX_FTP_USER y LUX_FTP_PASSWORD no se despliega (ver la cabecera de este archivo)."; fi
+
+      - uses: pnpm/action-setup@v4
+        if: steps.secrets.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: steps.secrets.outputs.ok == 'true'
+      - run: pnpm --filter @bc/shared build
+        if: steps.secrets.outputs.ok == 'true'
+
+      # El mismo empaquetado que el despliegue local (compila la web para /lux con cuentas, la API y el
+      # contenido, y deja todo en dist-hostinger/lux); --dry-run = preparar sin subir.
+      - name: Preparar el paquete
+        if: steps.secrets.outputs.ok == 'true'
+        run: scripts/deploy-hostinger.sh --dry-run
+
+      - name: Comprobar el paquete
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          D=dist-hostinger/lux
+          for f in index.html .htaccess sw.js api/index.php api/.htaccess api/src/.htaccess api/migrations/.htaccess; do
+            test -f "$D/$f" || { echo "::error::Falta $f en el paquete"; exit 1; }
+          done
+          # Nunca publicar secretos ni bases de datos locales.
+          if find "$D" \( -name 'config.local.php' -o -name '.env*' -o -name '*.sqlite' -o -name '.lux-secretos' \) | grep -q .; then
+            echo "::error::El paquete contiene archivos sensibles"; exit 1
+          fi
+          echo "Archivos: $(find "$D" -type f | wc -l) · Tamaño: $(du -sh "$D" | cut -f1)"
+
+      - name: Resolver el nombre del certificado de Hostinger
+        if: steps.secrets.outputs.ok == 'true'
+        run: echo "$FTP_IP $FTP_NAME" | sudo tee -a /etc/hosts >/dev/null
+
+      - name: Subir a Hostinger (solo cambios, FTPS con certificado verificado)
+        if: steps.secrets.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ env.FTP_NAME }}
+          username: ${{ secrets.LUX_FTP_USER }}
+          password: ${{ secrets.LUX_FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./dist-hostinger/lux/
+          server-dir: ${{ env.REMOTE_DIR }}
+          # El índice de cambios queda en el servidor con nombre oculto (el .htaccess de /lux bloquea los ocultos).
+          state-name: .ftp-deploy-sync-state.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+
+      - name: Comprobar que la web y la API responden
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          set -e
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$PUBLIC_URL/")
+          echo "Web: HTTP $code"; [ "$code" = 200 ]
+          health=$(curl -s --max-time 30 "$PUBLIC_URL/api/health")
+          echo "API: $health"; echo "$health" | grep -q '"ok":true'
+          # Los archivos privados deben seguir bloqueados.
+          for p in api/src/Db.php api/migrations/ api/migrate.php .ftp-deploy-sync-state.json; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$PUBLIC_URL/$p")
+            echo "$p → $c"; case "$c" in 403|404) ;; *) echo "::error::$p es accesible ($c)"; exit 1;; esac
+          done

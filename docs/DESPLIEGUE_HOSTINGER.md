@@ -305,3 +305,19 @@ La acción de GitHub ([`deploy-hostinger.yml`](../.github/workflows/deploy-hosti
 Claves de `config.local.php` (ver `apps/api/config.example.php`): `env`, `app_url`, `allowed_origins`, `setup_token`, `log_file`, `quota_bytes`, `cookie_secure`, `ip_header`, `trusted_proxies`, `cookie_path`, `db.*`, `mail.*`, y opcionalmente `password.*`, `session.*`, `tokens.*`, `rate_limits.*`, `limits.*`.
 
 Desarrollo local: `pnpm --filter @bc/api dev` arranca la API en `http://localhost:8787` con SQLite en `apps/api/var/dev.sqlite` y los correos como archivos en `apps/api/var/mail/`. Pruebas: `pnpm --filter @bc/api test` (necesita PHP 8.1+ con `pdo_sqlite`; la prueba de MariaDB se salta sin Docker).
+
+## Despliegue automático desde GitHub
+
+`.github/workflows/deploy-web.yml` publica https://yeisen.dev/lux cada vez que **CI termina en verde** tras un push a `main`
+(nunca se publica un commit que no pasa las pruebas). También se puede lanzar a mano: Actions → «Desplegar web» → Run workflow.
+
+- Usa el mismo empaquetado que `scripts/deploy-hostinger.sh` (`--dry-run` = preparar sin subir) y sube **solo los archivos que
+  cambiaron** con FTPS y el certificado de Hostinger verificado (`security: strict`; el nombre `lux-deploy.hstgr.io` se resuelve a la
+  IP del servidor en el runner).
+- Al terminar comprueba que la web responde, que `/api/health` da `ok` y que `api/src`, `api/migrations`, `migrate.php` y el índice
+  de cambios siguen bloqueados.
+- No toca `domains/yeisen.dev/lux-config/` ni el resto de `public_html`.
+- **Secretos** (Settings → Secrets and variables → Actions): `LUX_FTP_USER` y `LUX_FTP_PASSWORD`. Sin ellos el workflow no despliega
+  (deja un aviso). Variables opcionales: `LUX_FTP_IP`, `LUX_REMOTE_DIR`, `LUX_PUBLIC_URL`.
+- Las **migraciones** de base de datos no se aplican solas: si un cambio trae una migración nueva, actívala con el `setup_token`
+  temporal como en «Migraciones» y vacíalo justo después.

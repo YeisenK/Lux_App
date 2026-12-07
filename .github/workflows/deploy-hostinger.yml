@@ -1,4 +1,4 @@
-# Despliegue MANUAL de Lux en Hostinger (web estática + API PHP) por FTP/FTPS.
+# (Alternativa manual; el despliegue normal es automático: deploy-web.yml.) Despliegue MANUAL de Lux en Hostinger (web estática + API PHP) por FTP/FTPS.
 # Solo se ejecuta a mano desde Actions > «Desplegar en Hostinger» > Run workflow.
 # Pasos y secretos: docs/DESPLIEGUE_HOSTINGER.md.
 #
