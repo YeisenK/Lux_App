@@ -11,13 +11,17 @@ import { AppShell } from '@/components/AppShell';
 import { LuxLogo } from '@/components/brand/LuxLogo';
 import { ACCOUNT_ROUTES, isAuthRoute, isPublicRoute } from '@/lib/account/config';
 import { useAccount } from '@/lib/account/session';
+import './account.css';
 
 export function Splash({ children }: { children?: ReactNode }) {
   return (
     <div role="status" data-testid="account-splash" className="grid min-h-dvh place-items-center bg-bg px-6 text-fg">
       <span className="sr-only">Cargando…</span>
       <div className="flex flex-col items-center gap-6">
-        <LuxLogo size={56} stacked className="animate-fade-in" />
+        <div className="relative">
+          <span aria-hidden className="auth-halo absolute left-1/2 top-[28px] h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25" />
+          <LuxLogo size={56} stacked className="relative animate-fade-in" />
+        </div>
         {children ?? <span aria-hidden className="skeleton h-1.5 w-24 rounded-full" />}
       </div>
     </div>

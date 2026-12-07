@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Modal } from '@/components/Modal';
-import { Banner, Loading, PageHeader, SettingsGroup, SettingsRow } from '@/components/ui';
+import { RowChevron } from '@/components/Icons';
+import { ArtHeader, Banner, Loading, SettingsGroup, SettingsRow } from '@/components/ui';
 import { ACCOUNT_ROUTES } from '@/lib/account/config';
 import { api, errorMessage, type ApiSession } from '@/lib/account/api';
 import { useAccount } from '@/lib/account/session';
@@ -15,12 +16,17 @@ import { hapticFor } from '@/lib/native/haptics';
 import { toast, toastError } from '@/lib/toast';
 import { AccountsOff } from './AccountsOff';
 import { PasswordField, SubmitButton } from './forms';
+import './account.css';
 
 const tsOf = (v: string | number) => (typeof v === 'number' ? (v < 1e12 ? v * 1000 : v) : Date.parse(v));
 const dateOf = (v: string | number) => {
   const t = tsOf(v);
   return Number.isFinite(t) ? new Date(t).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 };
+
+const ART = 'category:vida-personal';
+/** Aparición escalonada de cada bloque. */
+const rise = (i: number) => ({ className: 'auth-rise', style: { ['--i' as string]: i } });
 
 const ic = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
 const ICON = {
@@ -37,15 +43,24 @@ export function CuentaView() {
   if (status === 'loading') return <Loading header back>Cargando tu cuenta…</Loading>;
   if (!user) {
     return (
-      <div className="mx-auto max-w-md">
-        <PageHeader title="Cuenta" back={true} subtitle="Inicia sesión para guardar tus datos en tu cuenta y usarlos en todos tus dispositivos." />
-        <Link href={ACCOUNT_ROUTES.entrar} className="btn btn-primary w-full">Entrar</Link>
-        <Link href={ACCOUNT_ROUTES.registro} className="btn mt-3 w-full">Crear cuenta</Link>
+      <div>
+        <ArtHeader artKey={ART} back={true} title="Cuenta" subtitle="Inicia sesión para guardar tus datos en tu cuenta y usarlos en todos tus dispositivos." />
+        <div className="auth-rise mx-auto max-w-md">
+          <Link href={ACCOUNT_ROUTES.entrar} className="btn btn-primary w-full">Entrar</Link>
+          <Link href={ACCOUNT_ROUTES.registro} className="btn mt-3 w-full">Crear cuenta</Link>
+        </div>
       </div>
     );
   }
   return <Signed user={user} expired={status === 'expired'} offline={offline} />;
 }
+
+const SYNC_TONE = {
+  ok: { box: 'bg-ok/10 text-ok' },
+  syncing: { box: 'bg-accent/10 text-accent' },
+  offline: { box: 'bg-warn/10 text-warn' },
+  error: { box: 'bg-danger/10 text-danger' },
+};
 
 function Signed({ user, expired, offline }: { user: NonNullable<ReturnType<typeof useAccount>['user']>; expired: boolean; offline: boolean }) {
   const acct = useAccount();
@@ -71,12 +86,20 @@ function Signed({ user, expired, offline }: { user: NonNullable<ReturnType<typeo
     if (!r.ok) setPendingOpen(r.pending);
   });
 
+  const tone = SYNC_TONE[sync.phase === 'error' || expired ? 'error' : sync.phase === 'offline' ? 'offline' : sync.phase === 'syncing' ? 'syncing' : 'ok'];
   return (
-    <div className="mx-auto max-w-2xl">
-      <PageHeader title="Cuenta" back={true} subtitle={user.name ? `Hola, ${user.name}` : undefined} />
-      {expired && <Banner tone="warn" className="mb-4">Tu sesión ha caducado. Tus cambios se guardan en este dispositivo. <Link href={`${ACCOUNT_ROUTES.entrar}?next=${encodeURIComponent(ACCOUNT_ROUTES.cuenta)}`} className="font-semibold underline">Entrar de nuevo</Link></Banner>}
-      {offline && !expired && <Banner tone="info" className="mb-4">Sin conexión: mostramos los datos recordados de tu cuenta.</Banner>}
+    <div>
+      <ArtHeader artKey={ART} back={true} title="Cuenta" subtitle={user.name ? `Hola, ${user.name}` : undefined}>
+        <div className="flex items-center gap-3">
+          <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-lit font-display text-[18px] text-lit-fg">{(user.name || user.email).trim().charAt(0).toUpperCase()}</span>
+          <span className="min-w-0 truncate text-[14px] text-white/85">{user.email}</span>
+        </div>
+      </ArtHeader>
+      <div className="mx-auto max-w-2xl">
+      {expired && <Banner tone="warn" className="auth-err mb-4">Tu sesión ha caducado. Tus cambios se guardan en este dispositivo. <Link href={`${ACCOUNT_ROUTES.entrar}?next=${encodeURIComponent(ACCOUNT_ROUTES.cuenta)}`} className="font-semibold underline">Entrar de nuevo</Link></Banner>}
+      {offline && !expired && <Banner tone="info" className="auth-err mb-4">Sin conexión: mostramos los datos recordados de tu cuenta.</Banner>}
 
+      <div {...rise(0)}>
       <SettingsGroup id="cta-datos" title="Tus datos" flush>
         <SettingsRow icon={ICON.user} label="Nombre" value={user.name || 'Sin nombre'} />
         <SettingsRow icon={ICON.mail} label="Correo" value={<span className="break-all text-right">{user.email}</span>} />
@@ -92,13 +115,19 @@ function Signed({ user, expired, offline }: { user: NonNullable<ReturnType<typeo
         </div>
         <p className="px-4 py-3 text-[13px] text-muted">Cuenta creada el {dateOf(user.createdAt)}.</p>
       </SettingsGroup>
+      </div>
 
+      <div {...rise(1)}>
       <SettingsGroup id="cta-sync" title="Sincronización">
         <div className="flex items-center gap-3" role="status" data-testid="sync-status" data-phase={sync.phase}>
-          <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full ${sync.phase === 'error' ? 'bg-danger' : sync.phase === 'offline' ? 'bg-warn' : sync.phase === 'syncing' ? 'animate-pulse bg-accent' : 'bg-ok'}`} />
-          <p className="min-w-0 flex-1 text-[15px]">{describeSync(sync)}</p>
+          <span aria-hidden className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors duration-base ease-out ${tone.box}`}>
+            {sync.phase === 'syncing' && <span className="auth-ping absolute inset-0 rounded-lg bg-accent/30" />}
+            <span className={`relative ${sync.phase === 'syncing' ? 'animate-spin' : ''}`}>{ICON.sync}</span>
+          </span>
+          {/* La clave cambia con la fase: el texto entra con un fundido corto cada vez que cambia el estado. */}
+          <p key={sync.phase} className="auth-err min-w-0 flex-1 text-[15px] font-medium">{describeSync(sync)}</p>
         </div>
-        {sync.phase === 'error' && sync.error && <p className="mt-2 text-[13px] text-muted">{sync.error}</p>}
+        {sync.phase === 'error' && sync.error && <p className="auth-err mt-2 text-[13px] text-muted">{sync.error}</p>}
         <button type="button" onClick={doSync} disabled={busy === 'sync' || sync.phase === 'syncing' || expired || sync.phase === 'choice'} className="btn mt-3 w-full">
           <span className={sync.phase === 'syncing' ? 'animate-spin' : ''} aria-hidden>{ICON.sync}</span>
           {sync.phase === 'syncing' ? 'Sincronizando…' : 'Sincronizar ahora'}
@@ -107,27 +136,35 @@ function Signed({ user, expired, offline }: { user: NonNullable<ReturnType<typeo
           Se guardan en tu cuenta tus favoritas, marcadores, notas, rutinas, progreso, ajustes y diario. Los archivos de libros importados se quedan en el dispositivo donde los importaste.
         </p>
       </SettingsGroup>
+      </div>
 
+      <div {...rise(2)}>
       <SettingsGroup id="cta-seguridad" title="Seguridad" flush>
         <div className="px-4 py-2">
           <button type="button" onClick={() => setPwOpen(true)} className="tap flex min-h-[48px] w-full items-center gap-3 text-left" disabled={expired || offline}>
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sunken text-muted" aria-hidden>{ICON.key}</span>
             <span className="flex-1 text-[15px] font-medium">Cambiar contraseña</span>
+            <RowChevron />
           </button>
         </div>
         <SessionsBlock disabled={expired || offline} />
       </SettingsGroup>
+      </div>
 
-      <div className="mb-6 space-y-3">
+      <div {...rise(3)} className="auth-rise mb-6 space-y-3">
         <button type="button" onClick={() => void signOut()} disabled={busy === 'logout'} className="btn w-full" data-testid="logout">{busy === 'logout' ? 'Cerrando sesión…' : 'Cerrar sesión'}</button>
         <p className="px-1 text-center text-[13px] text-muted">Al cerrar sesión, sincronizamos lo pendiente y quitamos tus datos personales de este dispositivo. En tu cuenta siguen a salvo.</p>
       </div>
 
-      <SettingsGroup id="cta-borrar" title="Zona delicada">
-        <p className="text-[14px] leading-relaxed text-muted">Borrar la cuenta elimina de nuestro servidor tu correo y todos los datos sincronizados. No se puede deshacer.</p>
-        <button type="button" onClick={() => setDelOpen(true)} disabled={expired || offline} className="btn mt-3 w-full border-danger/40 text-danger" data-testid="delete-account">Borrar mi cuenta</button>
-      </SettingsGroup>
+      <section {...rise(4)} className="auth-rise mb-6" aria-labelledby="cta-borrar">
+        <h2 id="cta-borrar" className="mb-2 px-1 text-[13px] font-semibold text-danger">Zona delicada</h2>
+        <div className="rounded-md border border-danger/30 bg-surface p-4 shadow-card">
+          <p className="text-[14px] leading-relaxed text-muted">Borrar la cuenta elimina de nuestro servidor tu correo y todos los datos sincronizados. No se puede deshacer.</p>
+          <button type="button" onClick={() => setDelOpen(true)} disabled={expired || offline} className="btn mt-3 w-full border-danger/40 text-danger" data-testid="delete-account">Borrar mi cuenta</button>
+        </div>
+      </section>
 
+      </div>
       <PasswordSheet open={pwOpen} onClose={() => setPwOpen(false)} />
       <DeleteSheet open={delOpen} onClose={() => setDelOpen(false)} />
       <Modal open={pendingOpen !== null} onClose={() => setPendingOpen(null)} title="Hay cambios sin sincronizar">
