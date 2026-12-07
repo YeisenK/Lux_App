@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import type { Book, NavItem, Rendition } from 'epubjs';
 import { FONT_STACK, MARGIN_PX, PALETTE, type Look, type SearchHit, type TocItem, type ViewHandle, type ViewProps } from '@/lib/library/reader';
 import { colorCss } from '@/lib/library/store';
+import { addSectionCsp } from '@/lib/library/epubCsp';
 
 function themeRules(look: Look) {
   const p = PALETTE[look.theme];
@@ -79,6 +80,8 @@ export const EpubView = forwardRef<ViewHandle, ViewProps>(function EpubView(prop
         const buf = await props.blob.arrayBuffer();
         if (!alive || !host.current) return;
         book = ePub(buf);
+        // Ningún recurso de fuera: CSP propia en cada capítulo (ver epubCsp.ts).
+        (book.spine as unknown as { hooks: { content: { register(f: (doc: Document) => void): void } } }).hooks.content.register(addSectionCsp);
         bookRef.current = book;
         const r = host.current.getBoundingClientRect();
         const rendition = book.renderTo(host.current, { width: Math.max(200, r.width), height: Math.max(200, r.height), flow: 'paginated', spread: 'none', allowScriptedContent: false });

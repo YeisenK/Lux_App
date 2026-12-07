@@ -6,7 +6,11 @@ import { makeEpub } from '../src/lib/library/fixtures';
  * Seguridad sobre el export estático. Para que valga como prueba de la CSP de producción, sírvelo con ella:
  *   CSP_FILE=../api/hostinger/root.htaccess PORT=4403 node scripts/serve-out.mjs   (o el Apache de prueba)
  * Ninguna llamada sale a internet: la API se simula y los dominios «malos» se registran.
+ * El EPUB hostil no depende de la CSP del servidor (cada capítulo lleva la suya, ver lib/library/epubCsp.ts), así
+ * que pasa también en CI, que sirve sin cabeceras. Las pruebas de cuentas (tokens, next, sync) necesitan una
+ * compilación con NEXT_PUBLIC_ACCOUNTS=optional y E2E_ACCOUNTS=1; en CI (cuentas apagadas) se saltan.
  */
+const needsAccounts = () => test.skip(process.env.E2E_ACCOUNTS !== '1', 'Necesita una compilación con cuentas (NEXT_PUBLIC_ACCOUNTS=optional o required) y E2E_ACCOUNTS=1.');
 const user = { id: 1, email: 'prueba@example.com', name: 'Prueba', verified: true, createdAt: '2026-01-01T00:00:00Z' };
 const evilRequests: string[] = [];
 
@@ -75,6 +79,7 @@ test('HTML importado hostil se convierte en texto inerte', async ({ page }) => {
 });
 
 test('el token de /restablecer y /verificar sale de la URL y del historial', async ({ page }) => {
+  needsAccounts();
   await setup(page);
   await page.goto('/restablecer/?token=SECRETO123&otro=1');
   await expect(page.getByRole('heading', { name: 'Nueva contraseña' })).toBeVisible();
@@ -91,17 +96,19 @@ test('el token de /restablecer y /verificar sale de la URL y del historial', asy
   await expect.poll(() => page.url()).not.toContain('OTRO456');
 });
 
-test('next no permite redirecciones abiertas', async ({ page }) => {
+test('next no permite redirecciones abiertas', async ({ page, baseURL }) => {
+  needsAccounts();
   await setup(page);
   for (const next of ['//evil.example/x', '/\\evil.example', 'https://evil.example', '/%09/evil.example', '/%2F/evil.example']) {
     await page.goto('/entrar/?next=' + encodeURIComponent(next));
     await page.waitForLoadState('networkidle');
-    expect(new URL(page.url()).hostname, next).toBe('127.0.0.1');
+    expect(new URL(page.url()).hostname, next).toBe(new URL(baseURL!).hostname);
   }
   expect(evilRequests).toEqual([]);
 });
 
 test('sync hostil: no contamina prototipos ni escribe tablas ajenas', async ({ page }) => {
+  needsAccounts();
   const poison = JSON.parse('{"id":"bm1","version":null,"book":"Gen","chapter":1,"verse":1,"label":"x","createdAt":"2026-01-01T00:00:00.000Z","__proto__":{"polluted":"si"},"constructor":{"prototype":{"polluted2":"si"}}}');
   await setup(page, [
     { table: 'bookmarks', key: 'bm1', data: poison, updatedAt: Date.now(), deleted: false, rev: 1 },
