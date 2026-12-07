@@ -447,10 +447,10 @@ export function SettingsSection({ title, hint, children }: { title: ReactNode; h
 /* ---- Arte (v2) ---- */
 
 /** Imagen de arte para una clave, o superficie lisa si no hay. Rellena a su contenedor (posicionado). */
-function ArtByKey({ artKey, blur = false, sizes }: { artKey: ArtKey; blur?: boolean; sizes?: string }) {
+function ArtByKey({ artKey, blur = false, eager = false, sizes }: { artKey: ArtKey; blur?: boolean; eager?: boolean; sizes?: string }) {
   const art = artFor(artKey);
   if (!art) return <span className={`absolute inset-0 border-t-2 border-t-lit ${blur ? 'bg-night' : 'bg-surface'}`} aria-hidden />;
-  return <ArtImage src={art.src} focus={art.focus} sizes={blur ? undefined : sizes} className={blur ? 'scale-110 blur-2xl' : ''} />;
+  return <ArtImage src={art.src} focus={art.focus} sizes={blur ? undefined : sizes} loading={eager ? 'eager' : 'lazy'} className={blur ? 'scale-110 blur-2xl' : ''} />;
 }
 
 /** `sizes` de las tarjetas: las grandes ocupan el ancho de la columna; las pequeñas no piden HD. */
@@ -503,7 +503,7 @@ export function ArtCard({ artKey, title, subtitle, label, progress, size = 'tile
   return <div className={cls}>{body}</div>;
 }
 
-/** Cabecera de pantalla inmersiva: arte difuminado detrás del título, siempre oscura. */
+/** Cabecera de pantalla inmersiva: cuadro nítido a sangre con velo de lectura bajo el título, siempre oscura. */
 export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, actions, children, className = '' }: {
   artKey: ArtKey;
   title: ReactNode;
@@ -527,23 +527,26 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
   return (
     <>
     {bar}
-    <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 overflow-hidden bg-transparent px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:-mx-10 md:-mt-10 md:px-10 md:pt-10 ${className}`}>
-      <div ref={artRef} className="absolute inset-0 opacity-60" aria-hidden>
+    <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 flex min-h-[19.5rem] flex-col overflow-hidden rounded-b-[28px] bg-night px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:-mx-10 md:-mt-10 md:min-h-[17rem] md:rounded-b-[32px] md:px-10 md:pt-10 ${className}`}>
+      {/* Arte nítido y a opacidad completa, a sangre; respeta el `focus` del cuadro. Sin desenfoque. */}
+      <div ref={artRef} className="absolute inset-0" aria-hidden>
         <ParallaxLayer>
-          <ArtByKey artKey={artKey} blur />
+          <ArtByKey artKey={artKey} eager />
         </ParallaxLayer>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-[rgb(var(--bg))]" aria-hidden />
-      <div ref={contentRef} className="relative">
+      {/* Velo superior suave (Volver/acciones) y velo de lectura abajo, donde va el texto. */}
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" aria-hidden />
+      <ArtScrim height="82%" />
+      <div ref={contentRef} className="relative flex flex-1 flex-col">
         <div className="flex min-h-[44px] items-center justify-between">
           {back ? <BackButton back={back} tone="light" /> : <span />}
-          {actions && <div className="-mr-2 flex items-center gap-0.5">{actions}</div>}
+          {actions && <div className="-mr-2 flex items-center gap-0.5 drop-shadow-[0_1px_3px_rgb(0_0_0/0.5)]">{actions}</div>}
         </div>
-        <div className="mt-6">
-          {eyebrow && <p className="mb-1 text-[12px] font-medium text-white/70">{eyebrow}</p>}
-          <h1 ref={h1Ref} className="h-page">{title}</h1>
+        <div className="mt-auto pt-24">
+          {eyebrow && <p className={`mb-1 text-[12px] font-medium text-white/90 ${ART_TEXT_SHADOW}`}>{eyebrow}</p>}
+          <h1 ref={h1Ref} className={`h-page ${ART_TEXT_SHADOW}`}>{title}</h1>
           <span ref={sentinelRef} aria-hidden="true" className="block h-0" />
-          {subtitle && <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{subtitle}</p>}
+          {subtitle && <p className={`mt-1.5 text-[15px] leading-relaxed text-white/90 ${ART_TEXT_SHADOW}`}>{subtitle}</p>}
           {meta && <div className="mt-3">{meta}</div>}
           {children && <div className="mt-4">{children}</div>}
         </div>
@@ -559,9 +562,10 @@ export function PrayerScreen({ children, artKey, className = '', focus = false }
   return (
     <div className={`theme-prayer relative -mx-5 -mb-[calc(7rem+var(--sab))] -mt-[max(1.25rem,var(--sat))] min-h-dvh overflow-hidden px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:-mx-10 md:-mb-16 md:-mt-10 md:px-10 md:pb-16 md:pt-10 ${className}`}>
       {artKey && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-40" aria-hidden>
-          <ArtByKey artKey={artKey} blur />
-          <span className="absolute inset-0 bg-gradient-to-b from-transparent to-[rgb(var(--bg))]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[18rem] md:h-80" aria-hidden>
+          <ArtByKey artKey={artKey} eager />
+          {/* Velo superior para Volver/acciones y fundido al fondo antes de que empiece el texto de la oración. */}
+          <span className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.45) 22%, rgb(0 0 0 / 0.72) 45%, rgb(var(--bg) / 0.88) 70%, rgb(var(--bg)) 100%)' }} />
         </div>
       )}
       <div className="relative">{children}</div>
