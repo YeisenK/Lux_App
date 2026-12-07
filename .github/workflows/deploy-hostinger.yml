@@ -59,6 +59,7 @@ jobs:
         env:
           NEXT_PUBLIC_ACCOUNTS: required
           NEXT_PUBLIC_BASE_PATH: ${{ inputs.base_path }}
+          NEXT_PUBLIC_ART_HD: "1"
         run: pnpm --filter @bc/web build
 
       - name: Preparar la API y juntarla con la web en dist-hostinger/

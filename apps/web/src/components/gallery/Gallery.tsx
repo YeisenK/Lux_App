@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { ArtImage, ScreenHeader, Tabs, EmptyState } from '@/components/ui';
 import { Modal } from '@/components/Modal';
+import { artImgAttrs } from '@/lib/artHd';
 import { GALLERY, GALLERY_CATEGORIES, fullResUrl, type GalleryCategory, type GalleryWork } from '@/lib/art';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -59,7 +60,7 @@ export function Gallery() {
         {sel && (
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={sel.src} alt={`${sel.title}, ${sel.artist}`} className="mx-auto max-h-[55dvh] w-auto max-w-full rounded-lg" />
+            <img src={sel.src} {...artImgAttrs(sel.src, '(min-width: 768px) 640px, 100vw')} alt={`${sel.title}, ${sel.artist}`} className="mx-auto max-h-[55dvh] w-auto max-w-full rounded-lg" />
             <p className="mt-3 font-display text-lg">{sel.title}</p>
             <p className="text-sm text-muted">{sel.artist}{sel.year ? `, ${sel.year}` : ''}</p>
             <p className="mt-1 text-[12px] text-muted">Licencia: {sel.license}</p>

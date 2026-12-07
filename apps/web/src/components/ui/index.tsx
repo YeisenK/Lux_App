@@ -447,11 +447,14 @@ export function SettingsSection({ title, hint, children }: { title: ReactNode; h
 /* ---- Arte (v2) ---- */
 
 /** Imagen de arte para una clave, o superficie lisa si no hay. Rellena a su contenedor (posicionado). */
-function ArtByKey({ artKey, blur = false }: { artKey: ArtKey; blur?: boolean }) {
+function ArtByKey({ artKey, blur = false, sizes }: { artKey: ArtKey; blur?: boolean; sizes?: string }) {
   const art = artFor(artKey);
   if (!art) return <span className={`absolute inset-0 border-t-2 border-t-lit ${blur ? 'bg-night' : 'bg-surface'}`} aria-hidden />;
-  return <ArtImage src={art.src} focus={art.focus} className={blur ? 'scale-110 blur-2xl' : ''} />;
+  return <ArtImage src={art.src} focus={art.focus} sizes={blur ? undefined : sizes} className={blur ? 'scale-110 blur-2xl' : ''} />;
 }
+
+/** `sizes` de las tarjetas: las grandes ocupan el ancho de la columna; las pequeñas no piden HD. */
+const ART_SIZES = { hero: '(min-width: 768px) 720px, 100vw', wide: '(min-width: 768px) 720px, 100vw', tile: '(min-width: 768px) 240px, 50vw' } as const;
 
 const ART_SIZE = { hero: 'aspect-[16/10] w-full', tile: 'aspect-[4/5] w-[156px] shrink-0', wide: 'aspect-[16/9] w-full' } as const;
 
@@ -475,7 +478,7 @@ export function ArtCard({ artKey, title, subtitle, label, progress, size = 'tile
   const hasArt = !!artFor(artKey);
   const body = (
     <>
-      <ArtByKey artKey={artKey} />
+      <ArtByKey artKey={artKey} sizes={ART_SIZES[size]} />
       {hasArt && <ArtScrim height={big ? '78%' : '72%'} />}
       {label && <span className={`absolute left-2.5 top-2.5 max-w-[calc(100%-1.25rem)] truncate rounded-full px-2.5 py-1 text-[11px] font-medium leading-none ${hasArt ? 'bg-black/50 text-white/95 ring-1 ring-white/15 backdrop-blur-sm' : 'text-lit-text'}`}>{label}</span>}
       <span className={`absolute inset-x-0 bottom-0 block text-left ${hasArt ? 'text-white' : 'text-fg'} ${big ? 'p-4' : 'p-3'}`}>

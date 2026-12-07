@@ -84,6 +84,7 @@ jobs:
 
       # El mismo empaquetado que el despliegue local (compila la web para /lux con cuentas, la API y el
       # contenido, y deja todo en dist-hostinger/lux); --dry-run = preparar sin subir.
+      # (El script compila con NEXT_PUBLIC_ART_HD=1: cuadros en HD de apps/web/public-hd/.)
       - name: Preparar el paquete
         if: steps.secrets.outputs.ok == 'true'
         run: scripts/deploy-hostinger.sh --dry-run

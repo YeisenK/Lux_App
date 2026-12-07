@@ -3,7 +3,7 @@
 #
 # Qué hace:
 #   1. Compila la web (NEXT_PUBLIC_BASE_PATH=/lux, NEXT_PUBLIC_ACCOUNTS=required, NEXT_PUBLIC_CONTENT_BASE=/lux/content/,
-#      NEXT_PUBLIC_PRELOAD_ALL=1); el build copia content/ a out/content/ (≈ 120 MB) y se sube con el resto.
+#      NEXT_PUBLIC_PRELOAD_ALL=1, NEXT_PUBLIC_ART_HD=1); el build copia content/ a out/content/ (≈ 120 MB) y los cuadros en HD (public-hd/) a out/art-hd/ y out/portraits-hd/, y se sube con el resto.
 #   2. Empaqueta la API con apps/api/scripts/bundle.mjs (LUX_BASE_PATH=/lux) en dist-hostinger/lux/.
 #   3. Copia apps/web/out/ a dist-hostinger/lux/.
 #   4. Sube todo con UNA sola invocación de curl (archivo -K con pares upload-file/url y
@@ -64,7 +64,7 @@ rm -rf "$DIST"
 if [[ "$ONLY" != api ]]; then
   echo "==> Compilando la web (base $BASE_PATH, cuentas obligatorias, contenido en $BASE_PATH/content/ y precarga)"
   pnpm --filter @bc/shared build >/dev/null
-  NEXT_PUBLIC_BASE_PATH="$BASE_PATH" NEXT_PUBLIC_ACCOUNTS=required NEXT_PUBLIC_CONTENT_BASE="$BASE_PATH/content/" NEXT_PUBLIC_PRELOAD_ALL=1 pnpm --filter @bc/web build >/dev/null
+  NEXT_PUBLIC_BASE_PATH="$BASE_PATH" NEXT_PUBLIC_ACCOUNTS=required NEXT_PUBLIC_CONTENT_BASE="$BASE_PATH/content/" NEXT_PUBLIC_PRELOAD_ALL=1 NEXT_PUBLIC_ART_HD=1 pnpm --filter @bc/web build >/dev/null
   test -f apps/web/out/index.html || { echo "No existe apps/web/out/index.html" >&2; exit 1; }
 fi
 echo "==> Empaquetando la API"
