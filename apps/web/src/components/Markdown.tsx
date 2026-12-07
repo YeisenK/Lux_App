@@ -39,5 +39,5 @@ function block(b: Block, i: number): ReactNode {
 /** `wrap` (opcional) envuelve cada bloque de primer nivel: lo usa el lector de libros para anotar por bloque. */
 export function Markdown({ text, wrap, style }: { text: string; wrap?: (node: ReactNode, index: number, b: Block) => ReactNode; style?: CSSProperties }) {
   const blocks = parseMarkdown(text);
-  return <div className="reading" style={style}>{blocks.map((b, i) => (wrap ? wrap(block(b, i), i, b) : block(b, i)))}</div>;
+  return <div className="reading max-w-[72ch]" style={style}>{blocks.map((b, i) => (wrap ? wrap(block(b, i), i, b) : block(b, i)))}</div>;
 }

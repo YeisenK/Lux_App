@@ -69,7 +69,7 @@ export function useCompactBar(compactTitle?: string) {
       aria-hidden="true"
       data-top-bar
       style={{ paddingTop: 'var(--sat)' }}
-      className={`pointer-events-none fixed inset-x-0 top-0 z-30 border-b bg-bg/95 transition-opacity duration-base ease-out md:left-64 ${stuck && text ? 'border-line opacity-100' : 'border-transparent opacity-0'}`}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-30 border-b bg-bg/95 transition-opacity duration-base ease-out md:left-[4.75rem] lg:left-64 ${stuck && text ? 'border-line opacity-100' : 'border-transparent opacity-0'}`}
     >
       <div className="mx-auto flex h-12 max-w-5xl items-center px-5 md:px-10">
         {/* El texto va en un atributo y se pinta con ::before: así no duplica el título en el DOM (lectores, pruebas). */}
