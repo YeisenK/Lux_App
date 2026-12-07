@@ -52,6 +52,38 @@ try {
         usleep(500000);
         lux_install_out(403, ['error' => 'forbidden', 'message' => 'Token de instalación incorrecto.']);
     }
+    // Acciones de administración (sin SSH en el hosting): POST JSON, token solo en la cabecera X-Setup-Token.
+    //   {"action":"set-temporary-password","email":"…","password":"…","verify":true}
+    // Hace lo mismo que `php admin.php user:set-password <correo> --temporary [--verify]`.
+    if (strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) === 'POST') {
+        if (!isset($_SERVER['HTTP_X_SETUP_TOKEN'])) {
+            lux_install_out(400, ['error' => 'token_header_required', 'message' => 'En las acciones POST el token va en la cabecera X-Setup-Token.']);
+        }
+        $ct = strtolower(trim(explode(';', (string) ($_SERVER['CONTENT_TYPE'] ?? ''))[0]));
+        $raw = (string) file_get_contents('php://input', false, null, 0, 16384);
+        $b = $ct === 'application/json' ? json_decode($raw, true) : null;
+        if (!is_array($b)) {
+            lux_install_out(400, ['error' => 'invalid_json', 'message' => 'El cuerpo debe ser un objeto JSON (application/json).']);
+        }
+        $action = $b['action'] ?? null;
+        try {
+            if ($action === 'set-temporary-password') {
+                $r = Lux\Admin::setTemporaryPassword(
+                    is_string($b['email'] ?? null) ? $b['email'] : '',
+                    is_string($b['password'] ?? null) ? $b['password'] : '',
+                    ($b['verify'] ?? false) === true
+                );
+                lux_install_out(200, ['ok' => true, 'user' => $r, 'aviso' => 'Vacía setup_token en la configuración ahora mismo.']);
+            }
+            if ($action === 'verify-user') {
+                $r = Lux\Admin::verify(is_string($b['email'] ?? null) ? $b['email'] : '');
+                lux_install_out(200, ['ok' => true, 'user' => $r, 'aviso' => 'Vacía setup_token en la configuración ahora mismo.']);
+            }
+        } catch (Lux\ApiError $e) {
+            lux_install_out($e->status, ['error' => $e->errorCode, 'message' => $e->getMessage()] + $e->extra);
+        }
+        lux_install_out(400, ['error' => 'unknown_action', 'message' => 'Acción desconocida.']);
+    }
     $applied = Lux\Migrator::run($root . '/migrations');
     lux_install_out(200, [
         'ok' => true,

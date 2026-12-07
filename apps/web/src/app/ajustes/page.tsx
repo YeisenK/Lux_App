@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
+import { AccountSettingsGroup } from '@/components/account/AccountSettingsGroup';
 import { DailySettings } from '@/components/DailySettings';
 import { PrayerSettings } from '@/components/prayer/PrayerSettings';
 import { Banner, MoreInfo, SETTINGS_ICONS, ScreenHeader, SettingsGroup, SettingsRow, Tabs, ThemePicker, Toggle } from '@/components/ui';
@@ -113,6 +114,7 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-2xl">
       <ScreenHeader back="/mas/" title="Ajustes" subtitle="Apariencia, lectura, oración y tus datos. Todo se guarda en este dispositivo." />
+      <AccountSettingsGroup />
 
       <SettingsGroup id="ap" title="Apariencia y lectura" flush>
         <SettingsRow icon={SETTINGS_ICONS.theme} label="Tema" value={THEME_NAME[s.theme]}>

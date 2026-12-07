@@ -2,9 +2,11 @@
  * Servidor simulado EN MEMORIA que implementa el contrato de docs/PLAN_WEB_MULTIUSUARIO.md §3, solo para pruebas.
  * Varios usuarios, cada «dispositivo» con su propio bote de cookies (`server.client()`), CSRF por `X-Lux`,
  * último en escribir gana (a igualdad, el servidor), tombstones, `rev` por usuario y paginación.
+ * App nativa: con `X-Lux-Client: android` entrar devuelve `token` (sin cookie) y se acepta `Authorization: Bearer`
+ * (si viene, manda sobre la cookie). Contraseña temporal: `setTemporaryPassword` y 403 `password_change_required`.
  */
 interface Rec { data: unknown; updatedAt: number; deleted: boolean; rev: number }
-interface User { id: number; email: string; name: string | null; password: string; verified: boolean; createdAt: string; rev: number; records: Map<string, Rec> }
+interface User { id: number; email: string; name: string | null; password: string; verified: boolean; createdAt: string; rev: number; records: Map<string, Rec>; mustChange?: boolean }
 
 export interface MockMail { to: string; kind: 'verify' | 'reset'; token: string }
 export interface MockServer {
@@ -21,11 +23,14 @@ export interface MockServer {
   down: boolean;
   /** Fuerza que la sesión de todos deje de valer. */
   expireAll(): void;
+  /** Como admin.php: contraseña temporal, cambio obligatorio y cierre de todas sus sesiones. */
+  setTemporaryPassword(email: string, password: string): void;
 }
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const err = (status: number, error: string, message: string) => json(status, { error, message });
-const publicUser = (u: User) => ({ id: u.id, email: u.email, name: u.name, verified: u.verified, createdAt: u.createdAt });
+const publicUser = (u: User) => ({ id: u.id, email: u.email, name: u.name, verified: u.verified, createdAt: u.createdAt, ...(u.mustChange ? { mustChangePassword: true } : {}) });
+const PASSWORD_CHANGE_ROUTES = ['/health', '/auth/me', '/auth/logout', '/auth/logout-all', '/auth/change-password'];
 
 export function createMockServer(): MockServer {
   const users = new Map<number, User>();
@@ -42,6 +47,12 @@ export function createMockServer(): MockServer {
     set down(v: boolean) { state.down = v; },
     recordsOf: (email) => [...users.values()].find((u) => u.email === email)!.records,
     expireAll: () => sessions.clear(),
+    setTemporaryPassword(email, password) {
+      const u = [...users.values()].find((x) => x.email === email)!;
+      u.password = password;
+      u.mustChange = true;
+      for (const [k, s] of sessions) if (s.userId === u.id) sessions.delete(k);
+    },
     client() {
       let cookie: string | null = null;
       return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
@@ -49,16 +60,24 @@ export function createMockServer(): MockServer {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, 'http://localhost');
         const method = (init?.method ?? 'GET').toUpperCase();
         const headers = new Headers(init?.headers);
-        const path = url.pathname.replace(/^\/api/, '');
+        const path = url.pathname.replace(/^(?:\/[^/]+)*?\/api(?=\/|$)/, '');
         calls.push(`${method} ${path}`);
         if (method !== 'GET' && headers.get('X-Lux') !== '1') return err(403, 'csrf', 'Petición no permitida.');
         const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
-        const sess = cookie ? sessions.get(cookie) : undefined;
+        const native = headers.get('X-Lux-Client') === 'android';
+        const bearer = /^Bearer\s+(\S+)$/i.exec(headers.get('Authorization') ?? '')?.[1];
+        // Con Bearer, solo cuenta el Bearer; sin credenciales («omit») no viaja la cookie.
+        const key = headers.has('Authorization') ? bearer ?? null : init?.credentials === 'omit' ? null : cookie;
+        const sess = key ? sessions.get(key) : undefined;
         const me = sess ? users.get(sess.userId) : undefined;
+        let issued: string | null = null;
         const login = (u: User, label = 'Navegador de pruebas') => {
-          cookie = `s${nextTok++}`;
-          sessions.set(cookie, { userId: u.id, label, createdAt: new Date().toISOString() });
+          const t = (nextTok++).toString(16).padStart(64, 'a');
+          sessions.set(t, { userId: u.id, label: native ? 'App Lux en Android' : label, createdAt: new Date().toISOString() });
+          if (native) issued = t;
+          else cookie = t;
         };
+        const withToken = (o: Record<string, unknown>) => (issued ? { ...o, token: issued } : o);
         const mail = (u: User, kind: MockMail['kind']) => {
           const token = `tok${nextTok++}`;
           tokens.set(token, { userId: u.id, kind });
@@ -77,17 +96,17 @@ export function createMockServer(): MockServer {
           users.set(u.id, u);
           login(u);
           mail(u, 'verify');
-          return json(201, { user: publicUser(u) });
+          return json(201, withToken({ user: publicUser(u) }));
         }
         if (path === '/auth/login' && method === 'POST') {
           const u = [...users.values()].find((x) => x.email === String(body.email ?? '').trim().toLowerCase());
           if (!u || u.password !== body.password) return err(401, 'invalid_credentials', 'Correo o contraseña incorrectos.');
           login(u);
-          return json(200, { user: publicUser(u) });
+          return json(200, withToken({ user: publicUser(u) }));
         }
         if (path === '/auth/logout' && method === 'POST') {
-          if (cookie) sessions.delete(cookie);
-          cookie = null;
+          if (key) sessions.delete(key);
+          if (key === cookie) cookie = null;
           return new Response(null, { status: 204 });
         }
         if (path === '/auth/forgot' && method === 'POST') {
@@ -102,6 +121,7 @@ export function createMockServer(): MockServer {
           if (password.length < 8) return err(422, 'validation_error', 'La contraseña debe tener al menos 8 caracteres.');
           tokens.delete(String(body.token));
           users.get(t.userId)!.password = password;
+          users.get(t.userId)!.mustChange = false;
           for (const [k, s] of sessions) if (s.userId === t.userId) sessions.delete(k);
           return new Response(null, { status: 204 });
         }
@@ -116,6 +136,7 @@ export function createMockServer(): MockServer {
         // A partir de aquí hace falta sesión.
         const u = auth();
         if (u instanceof Response) return u;
+        if (u.mustChange && !PASSWORD_CHANGE_ROUTES.includes(path)) return err(403, 'password_change_required', 'Tienes que cambiar tu contraseña antes de continuar.');
         if (path === '/auth/me') return json(200, { user: publicUser(u) });
         if (path === '/auth/logout-all' && method === 'POST') {
           for (const [k, s] of sessions) if (s.userId === u.id) sessions.delete(k);
@@ -126,15 +147,17 @@ export function createMockServer(): MockServer {
           if (!u.verified) mail(u, 'verify');
           return new Response(null, { status: 204 });
         }
-        if (path === '/account/password' && method === 'POST') {
+        if ((path === '/account/password' || path === '/auth/change-password') && method === 'POST') {
           if (u.password !== body.current) return err(403, 'invalid_password', 'La contraseña actual no es correcta.');
           if (String(body.password ?? '').length < 8) return err(422, 'validation_error', 'La contraseña debe tener al menos 8 caracteres.');
+          if (body.password === body.current) return err(422, 'validation_error', 'La nueva contraseña debe ser distinta de la actual.');
           u.password = String(body.password);
-          for (const [k, s] of sessions) if (s.userId === u.id && k !== cookie) sessions.delete(k);
+          u.mustChange = false;
+          for (const [k, s] of sessions) if (s.userId === u.id && k !== key) sessions.delete(k);
           return new Response(null, { status: 204 });
         }
         if (path === '/account/sessions') {
-          return json(200, { sessions: [...sessions].filter(([, s]) => s.userId === u.id).map(([k, s], i) => ({ id: i + 1, label: s.label, createdAt: s.createdAt, lastSeenAt: s.createdAt, current: k === cookie })) });
+          return json(200, { sessions: [...sessions].filter(([, s]) => s.userId === u.id).map(([k, s], i) => ({ id: i + 1, label: s.label, createdAt: s.createdAt, lastSeenAt: s.createdAt, current: k === key })) });
         }
         if (path === '/account' && method === 'DELETE') {
           if (u.password !== body.password) return err(403, 'invalid_password', 'La contraseña no es correcta.');

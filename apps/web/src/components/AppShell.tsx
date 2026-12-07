@@ -8,7 +8,7 @@ import { EdgeSwipeBack } from './motion/EdgeSwipeBack';
 import { useRouteTransition } from '@/lib/motion/useRouteTransition';
 import { LuxLogo } from './brand/LuxLogo';
 import { LitColor } from './LitColor';
-import { accountsEnabled } from '@/lib/account/config';
+import { useAccountsMode } from '@/lib/account/useAccountsMode';
 import { BookmarkIcon, ColumnsIcon, CompassIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon, UserIcon } from './Icons';
 import { BookOpenIcon, HandsIcon, MoreIcon } from './icons/Sacred';
 
@@ -97,7 +97,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const reading = within(norm(path), '/leer') || within(norm(path), '/documento') || within(norm(path), '/libro');
   const barHidden = reading && hide && !simple;
   const dark = dest === 'orar' && !within(norm(path), '/rosario');
-  const accounts = accountsEnabled();
+  const accounts = useAccountsMode() !== 'off';
   const secondary = SECONDARY.filter((i) => (ROUTE_READY[i.href] ?? true) && (accounts || i.href !== '/cuenta/'));
   const mainRef = useRef<HTMLElement>(null);
   // Primera visita a esta ruta (para `.stagger`).

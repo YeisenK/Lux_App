@@ -19,7 +19,7 @@ DirectoryIndex index.php
   # Código, migraciones y datos nunca se sirven, aunque el servidor ignore los .htaccess «Require all denied»
   # de esas carpetas (defensa en profundidad: mod_rewrite lo entienden Apache y LiteSpeed por igual).
   RewriteRule ^(?:src|migrations|var)(?:/|$) - [R=404,L]
-  # Ningún .php salvo los dos puntos de entrada (migrate.php, router-dev.php, config*.php…)
+  # Ningún .php salvo los dos puntos de entrada (migrate.php, admin.php, router-dev.php, config*.php…)
   RewriteCond %{REQUEST_URI} \.php$ [NC]
   RewriteCond %{REQUEST_URI} !(?:^|/)(?:index|install)\.php$
   RewriteRule ^ - [R=404,L]
@@ -30,7 +30,7 @@ DirectoryIndex index.php
 </IfModule>
 
 # Nunca servir configuración, SQL, logs ni copias
-<FilesMatch "(^\.|\.(sql|sqlite|log|bak|md|json|lock|ini|example\.php)$|^config.*\.php$|^migrate\.php$|^router-dev\.php$)">
+<FilesMatch "(^\.|\.(sql|sqlite|log|bak|md|json|lock|ini|example\.php)$|^config.*\.php$|^migrate\.php$|^admin\.php$|^router-dev\.php$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

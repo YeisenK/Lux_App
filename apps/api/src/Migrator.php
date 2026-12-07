@@ -26,12 +26,29 @@ final class Migrator
                 continue;
             }
             foreach (self::statements((string) file_get_contents($f)) as $sql) {
-                $pdo->exec($sql); // DDL fijo del repositorio, sin datos externos
+                try {
+                    $pdo->exec($sql); // DDL fijo del repositorio, sin datos externos
+                } catch (\PDOException $e) {
+                    // Idempotencia de ADD COLUMN (ni SQLite ni MySQL tienen «IF NOT EXISTS» para columnas):
+                    // si la columna ya existe, la sentencia ya estaba aplicada.
+                    if (!self::isDuplicateColumn($sql, $e)) {
+                        throw $e;
+                    }
+                }
             }
             Db::q('INSERT INTO schema_migrations (name, applied_at) VALUES (?, ?)', [$name, time()]);
             $applied[] = $name;
         }
         return $applied;
+    }
+
+    private static function isDuplicateColumn(string $sql, \PDOException $e): bool
+    {
+        if (!preg_match('/^\s*ALTER\s+TABLE\s+\S+\s+ADD\s+COLUMN\b/i', $sql)) {
+            return false;
+        }
+        // MySQL/MariaDB: error 1060 «Duplicate column name»; SQLite: «duplicate column name».
+        return (int) ($e->errorInfo[1] ?? 0) === 1060 || stripos($e->getMessage(), 'duplicate column name') !== false;
     }
 
     /** @return list<string> */

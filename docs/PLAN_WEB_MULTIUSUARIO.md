@@ -52,13 +52,22 @@ Todas las peticiones y respuestas son JSON. Los errores tienen la forma `{ "erro
 | `POST /api/auth/forgot` | `{ email }` | `204` siempre, para no revelar si el correo existe |
 | `POST /api/auth/reset` | `{ token, password }` | `204`: cambia la contraseña y cierra todas las sesiones |
 | `POST /api/account/password` | `{ current, password }` | `204`: cierra las demás sesiones |
+| `POST /api/auth/change-password` | `{ current, password }` | Igual que la anterior (y la única permitida con el cambio obligatorio pendiente). La nueva debe ser distinta (`422`) |
 | `GET /api/account/sessions` | | `{ sessions: [{ id, label, createdAt, lastSeenAt, current }] }` |
 | `DELETE /api/account` | `{ password }` | `204`: borra la cuenta y todos sus datos |
 | `GET /api/sync?since=<rev>` | | `{ records: [{ table, key, data, updatedAt, deleted, rev }], rev, more }`, hasta 500 por página |
 | `POST /api/sync` | `{ changes: [{ table, key, data, updatedAt, deleted }] }` | `{ rev, applied, rejected: [{ table, key, reason }] }` |
 | `GET /api/health` | | `{ ok: true, db: true }` |
 
-`user` tiene la forma `{ id, email, name, verified, createdAt }`.
+`user` tiene la forma `{ id, email, name, verified, createdAt }` y, solo si hay que cambiar la contraseña, `mustChangePassword: true`.
+
+**Cambio de contraseña obligatorio.** `users.must_change_password` (migración 003) se activa cuando un administrador pone una contraseña temporal (`php admin.php user:set-password <correo> --temporary`, o `install.php` con el `setup_token`: ver `DESPLIEGUE_HOSTINGER.md`). Con él activo, la sesión solo sirve para `/auth/me`, `/auth/logout`, `/auth/logout-all`, `/auth/change-password` y `/health`; todo lo demás responde `403 password_change_required`. Cambiarla (o restablecerla por correo) lo desactiva.
+
+**App nativa (APK): token Bearer.** En el APK (origen `https://localhost`) las cookies de la API no sirven.
+- `register` y `login` con `X-Lux-Client: android` (y `Origin` de `native_origins` o sin `Origin`) responden además `{ token }` y no ponen cookie. A los clientes web nunca se les devuelve.
+- `Authorization: Bearer <token>` vale como alternativa a la cookie: misma tabla de sesiones y caducidades; `logout` y `logout-all` lo invalidan. Si llegan cookie y Bearer, manda el Bearer. Un Bearer mal formado, desconocido o caducado es `401`.
+- Las peticiones con Bearer no dependen de cookies (no son CSRF-ables): no exigen `Origin` de la lista, pero sí `X-Lux`.
+- CORS para `native_origins` (`https://localhost`, `capacitor://localhost`): `Allow-Origin` de ese origen, cabeceras `Authorization, Content-Type, X-Lux, X-Lux-Client` y **sin** `Allow-Credentials`. Ningún otro origen recibe CORS.
 
 **Reglas de sincronización.**
 - Cada registro es `(user_id, table, key)`, con `data` en JSON.
@@ -119,7 +128,7 @@ Todas las peticiones y respuestas son JSON. Los errores tienen la forma `{ "erro
 - **Modo de cuentas** según una variable de compilación, `NEXT_PUBLIC_ACCOUNTS`:
   - `required` (la web pública): sin sesión, toda ruta lleva a `/entrar/`, salvo las pantallas de cuenta y las legales;
   - `optional`: la app funciona sin cuenta y Mi espacio ofrece «Inicia sesión para sincronizar»;
-  - `off` (el APK y las pruebas e2e actuales, por defecto): todo como hoy.
+  - `off` (las pruebas e2e estáticas, por defecto): todo como hoy. En el APK el modo es siempre `optional` (se detecta en tiempo de ejecución) y la sesión va por token Bearer contra `NEXT_PUBLIC_NATIVE_API_BASE`.
 - **Primera vez que alguien entra en un dispositivo con datos locales:** se le pregunta «Este dispositivo tiene N favoritas, M notas…: ¿unirlas a tu cuenta o empezar con lo que ya hay en tu cuenta?».
 - **Al cerrar sesión:**
   1. se sincroniza lo pendiente;
@@ -163,7 +172,4 @@ Todo esto se detalla en `docs/DESPLIEGUE_HOSTINGER.md`, con la actualización, l
 ## 8. Fuera de esta fase
 
 - **Subir los archivos de libros importados (`bookFiles`):** el siguiente paso, con almacenamiento por usuario y cuota.
-- **Cuenta en el APK:**
-  - Android WebView bloquea las cookies de terceros, así que la app nativa necesitará un token Bearer (el endpoint lo admitirá más adelante);
-  - el APK sigue funcionando como hoy, en local.
 - **Inicio de sesión con Google y otros:** se pueden añadir sobre esta misma base.

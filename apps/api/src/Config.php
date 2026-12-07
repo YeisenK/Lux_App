@@ -33,6 +33,8 @@ final class Config
             // no es accesible sin pasar por el proxy).
             'trusted_proxies' => [],
             'cookie_path' => '/',            // p. ej. '/lux/' si la app vive en una subcarpeta
+            // Orígenes de la app nativa (Capacitor). Solo reciben CORS sin credenciales: se autentican con Bearer.
+            'native_origins' => ['https://localhost', 'capacitor://localhost'],
             'db' => [
                 'driver' => 'mysql', 'host' => 'localhost', 'port' => 3306, 'name' => '',
                 'user' => '', 'pass' => '', 'charset' => 'utf8mb4', 'path' => null,

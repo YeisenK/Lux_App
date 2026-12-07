@@ -44,11 +44,30 @@ final class App
             '/auth/resend-verification' => ['POST' => [Auth::class, 'resendVerification']],
             '/auth/forgot' => ['POST' => [Auth::class, 'forgot']],
             '/auth/reset' => ['POST' => [Auth::class, 'reset']],
+            '/auth/change-password' => ['POST' => [Auth::class, 'changePassword']],
             '/account/password' => ['POST' => [Auth::class, 'changePassword']],
             '/account/sessions' => ['GET' => [Auth::class, 'sessions']],
             '/account' => ['DELETE' => [Auth::class, 'deleteAccount']],
             '/sync' => ['GET' => [Sync::class, 'pull'], 'POST' => [Sync::class, 'push']],
         ];
+    }
+
+    /** Rutas permitidas mientras la sesión tenga pendiente el cambio de contraseña obligatorio. */
+    public const PASSWORD_CHANGE_ROUTES = ['/health', '/auth/me', '/auth/logout', '/auth/logout-all', '/auth/change-password'];
+
+    /**
+     * Con `users.must_change_password` activo (contraseña temporal puesta por un administrador), la sesión solo sirve
+     * para ver quién es, cerrar sesión y cambiar la contraseña: todo lo demás responde 403 `password_change_required`.
+     */
+    private static function mustChangeGate(string $path): void
+    {
+        if (in_array($path, self::PASSWORD_CHANGE_ROUTES, true)) {
+            return;
+        }
+        $c = Sessions::current();
+        if ($c !== null && (int) ($c['user']['must_change_password'] ?? 0) === 1) {
+            throw new ApiError(403, 'password_change_required', 'Tienes que cambiar tu contraseña antes de continuar.');
+        }
     }
 
     public static function health(): void
@@ -81,6 +100,7 @@ final class App
             if ($handler === null) {
                 throw new ApiError(405, 'method_not_allowed', 'Método no permitido.', [], ['Allow' => implode(', ', array_keys($routes[$path]))]);
             }
+            self::mustChangeGate($path);
             $handler();
         } catch (ApiError $e) {
             Db::rollback();

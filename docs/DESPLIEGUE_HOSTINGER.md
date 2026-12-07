@@ -13,7 +13,7 @@ Resumen de lo que acabarás teniendo:
     ├── .htaccess               ← HTTPS, cabeceras y caché de la web
     ├── index.html, _next/, …   ← web estática (apps/web/out)
     └── api/
-        ├── index.php  install.php  migrate.php  .htaccess
+        ├── index.php  install.php  migrate.php  admin.php  .htaccess
         ├── src/        (acceso web denegado)
         └── migrations/ (acceso web denegado)
 ```
@@ -267,6 +267,34 @@ Sin SSH no se puede ejecutar `php migrate.php`. Se usa `install.php`, que el des
 
 Solo hace falta cuando una versión trae migraciones nuevas; la migración es idempotente.
 
+### Contraseña temporal para una cuenta (sin SSH)
+
+Si alguien no puede entrar (o hay que darle una cuenta ya creada), el administrador le pone una **contraseña temporal**: la persona entra con ella y la app le muestra la pantalla obligatoria «Cambia tu contraseña»; hasta cambiarla, la API solo deja `/auth/me`, `/auth/logout`, `/auth/logout-all` y `/auth/change-password` (el resto responde `403 password_change_required`). Poner la temporal cierra todas sus sesiones y anula los enlaces de restablecimiento pendientes.
+
+Con SSH: `printf '%s' 'Temporal-segura-7' | php api/admin.php user:set-password ana@example.com --temporary --verify` (la contraseña se lee de STDIN, nunca como argumento; `user:verify <correo>` solo verifica el correo). `admin.php` solo funciona por línea de órdenes: por web da 404 y el `.htaccess` lo bloquea.
+
+Sin SSH (yeisen.dev), con el mismo `setup_token` de `install.php`:
+
+1. Pon un `setup_token` aleatorio (32+ caracteres) en `lux-config/config.local.php`.
+2. Desde tu ordenador (el token **solo** en la cabecera; la contraseña la apuntas tú y se la das a la persona por un canal privado):
+
+   ```bash
+   curl -sS -X POST https://yeisen.dev/lux/api/install.php \
+     -H "X-Setup-Token: $TOKEN" -H 'Content-Type: application/json' \
+     --data '{"action":"set-temporary-password","email":"ana@example.com","password":"Temporal-segura-7","verify":true}'
+   ```
+
+   Respuesta: `{"ok":true,"user":{"email":…,"verified":true,"mustChangePassword":true}}`. Errores: `404 user_not_found`, `422 validation_error` (contraseña débil), `403` (token incorrecto; los intentos fallidos se limitan por IP, `429`). También existe `{"action":"verify-user","email":…}`.
+3. **Vacía `setup_token` justo después** (`''`). Mientras tenga valor, quien lo conozca puede cambiar la contraseña de cualquier cuenta: es una llave maestra. Con el token vacío, `install.php` responde `setup_disabled` a todo.
+
+### App de Android (APK) contra esta API
+
+El APK sirve la web desde `https://localhost` (Capacitor), así que la cookie de `yeisen.dev` no le sirve. Al entrar o registrarse con la cabecera `X-Lux-Client: android` (desde `https://localhost`, `capacitor://localhost` o sin `Origin`), la API devuelve además `token` y no pone cookie; la app lo guarda en su almacenamiento privado y lo manda como `Authorization: Bearer`. Es la misma tabla de sesiones, con las mismas caducidades; cerrar sesión (o «en todos los dispositivos») lo invalida. Las peticiones con Bearer no dependen de cookies, así que no exigen `Origin` de `allowed_origins` (sí `X-Lux`), y el CORS para los orígenes nativos va sin `Allow-Credentials`.
+
+- No hace falta tocar `config.local.php`: `native_origins` vale `['https://localhost', 'capacitor://localhost']` por defecto (`false` para desactivarlo).
+- El `.htaccess` de la API ya pasa `Authorization` a PHP (`E=HTTP_AUTHORIZATION`), y Cloudflare la reenvía tal cual.
+- La API base del APK se fija al compilar con `NEXT_PUBLIC_NATIVE_API_BASE` (por defecto `https://yeisen.dev/lux/api`).
+
 ### SSL en Hostinger + Cloudflare en Full (strict)
 
 1. En hPanel → **Seguridad → SSL**, instala el certificado del dominio (Let's Encrypt gratuito) en el origen.
@@ -302,7 +330,7 @@ La acción de GitHub ([`deploy-hostinger.yml`](../.github/workflows/deploy-hosti
 
 ## Referencia rápida de configuración
 
-Claves de `config.local.php` (ver `apps/api/config.example.php`): `env`, `app_url`, `allowed_origins`, `setup_token`, `log_file`, `quota_bytes`, `cookie_secure`, `ip_header`, `trusted_proxies`, `cookie_path`, `db.*`, `mail.*`, y opcionalmente `password.*`, `session.*`, `tokens.*`, `rate_limits.*`, `limits.*`.
+Claves de `config.local.php` (ver `apps/api/config.example.php`): `env`, `app_url`, `allowed_origins`, `native_origins`, `setup_token`, `log_file`, `quota_bytes`, `cookie_secure`, `ip_header`, `trusted_proxies`, `cookie_path`, `db.*`, `mail.*`, y opcionalmente `password.*`, `session.*`, `tokens.*`, `rate_limits.*`, `limits.*`.
 
 Desarrollo local: `pnpm --filter @bc/api dev` arranca la API en `http://localhost:8787` con SQLite en `apps/api/var/dev.sqlite` y los correos como archivos en `apps/api/var/mail/`. Pruebas: `pnpm --filter @bc/api test` (necesita PHP 8.1+ con `pdo_sqlite`; la prueba de MariaDB se salta sin Docker).
 
