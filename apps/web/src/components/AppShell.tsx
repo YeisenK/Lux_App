@@ -154,6 +154,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Principal"
+        data-bottom-bar
         className={`${dark ? 'theme-prayer ' : ''}pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur-xl transition-transform duration-200 md:hidden ${barHidden ? 'translate-y-full' : ''}`}
       >
         <ul className={`relative mx-auto grid max-w-xl ${simple ? 'grid-cols-4' : 'grid-cols-5'} px-1 pt-1`}>

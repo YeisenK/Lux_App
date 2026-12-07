@@ -2,7 +2,7 @@
 /** /novena/?id=<id>[&day=N]: introducción, día de la novena, progreso y navegación entre días. */
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { NATURE_HELP, NATURE_LABEL, NOVENA_GROUP_LABEL, type Novena, type PrayerStep } from '@bc/shared';
 import { useDefaultVersion, useVersions } from '@/hooks/useBible';
@@ -19,7 +19,7 @@ import { abandonNovena, calendarDay, currentDay, daysBehind, doneCount, feastTim
 import { Markdown } from '../Markdown';
 import { Modal } from '../Modal';
 import { CheckIcon } from '../icons/Sacred';
-import { ArtHeader, EmptyState, HeroCard, IconButton, NatureBadge, ProgressBar, RollingNumber, ScreenHeader, Section, TextSizeControl } from '../ui';
+import { ArtHeader, EmptyState, HeroCard, IconButton, NatureBadge, NineDays, RollingNumber, ScreenHeader, Section, TextSizeControl } from '../ui';
 import { PrayerAddToCollection } from './PrayerAddToCollection';
 import { PrayerAddToRoutine } from './PrayerAddToRoutine';
 import { PrayerText } from './PrayerText';
@@ -129,6 +129,13 @@ export function NovenaDetail() {
   const [busy, setBusy] = useState(false);
   const [schedule, setSchedule] = useState(false);
   const [group] = useGroupMode();
+  // Dirección del cambio de día: al volver a un día anterior el texto entra desde la izquierda.
+  const prevDay = useRef(dayParam);
+  const dayDir = useRef<'fwd' | 'back'>('fwd');
+  if (prevDay.current !== dayParam) {
+    dayDir.current = dayParam < prevDay.current ? 'back' : 'fwd';
+    prevDay.current = dayParam;
+  }
 
   if (isLoading || progress === undefined) return <div className="skeleton h-40 rounded-lg" aria-hidden />;
   const novena: Novena | undefined = cat?.novenaById.get(id);
@@ -181,7 +188,7 @@ export function NovenaDetail() {
     };
     return (
       <div className="mx-auto max-w-2xl">
-        <ArtHeader artKey={`novena:${id}`} back={href()} eyebrow={`${novena.title} · Día ${dayParam} de ${total}`} title={d.title ?? `Día ${dayParam}`} actions={actions} />
+        <ArtHeader artKey={`novena:${id}`} back={href()} eyebrow={`${novena.title} · Día ${dayParam} de ${total}`} title={d.title ?? `Día ${dayParam}`} actions={actions} meta={p ? <NineDays className="text-white" done={p.done} current={dayParam} total={total} look={settings.rosaryLook} /> : undefined} />
         <div className="mb-6 flex items-center gap-1.5" role="group" aria-label="Días de la novena">
           {novena.days.map((x) => (
             <Link key={x.day} href={href(x.day)} aria-label={`Día ${x.day}${p?.done[x.day] ? ' (hecho)' : ''}`} aria-current={x.day === dayParam ? 'page' : undefined} className={`tap grid h-9 min-w-0 flex-1 place-items-center rounded-full text-[12px] font-semibold ring-1 ${x.day === dayParam ? 'bg-fg text-bg ring-fg' : p?.done[x.day] ? 'bg-ok/15 text-ok ring-ok/30' : 'bg-surface ring-line'}`}>
@@ -197,7 +204,7 @@ export function NovenaDetail() {
           {/* Audio: clip por día generado en la ola 2 con Juglar (clave `novena:<id>:day:<n>`); no se muestra si no existe */}
           <PrayerAudioButton clipKey={`novena:${id}:day:${dayParam}`} />
         </div>
-        <article key={dayParam} className="prayer-step-fwd space-y-10 pb-4">
+        <article key={dayParam} className={`${dayDir.current === 'back' ? 'prayer-step-back' : 'prayer-step-fwd'} space-y-10 pb-4`}>
           {novena.opening.length > 0 && (
             <Section title="Oraciones iniciales" className="!mb-0"><Steps steps={novena.opening} cat={cat} variants={settings.prayerVariants} group={group} /></Section>
           )}
@@ -246,7 +253,7 @@ export function NovenaDetail() {
       />
 
       <HeroCard tone="sacred" eyebrow={finished ? 'Novena completada' : running ? 'En curso' : scheduled ? 'Programada' : 'Para empezar'} title={finished ? 'Has terminado la novena' : running ? <>Día <RollingNumber value={cur ?? total} /> de {total}</> : 'Nueve días de oración'} subtitle={scheduled && p ? `Empieza el ${new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(p.startedAt))}. Puedes empezarla antes.` : running && p ? <><RollingNumber value={doneCount(p)} /> de {total} días hechos</> : timing && timing.daysUntilStart > 0 ? `Para la fiesta (${novena.feast!.label}) conviene empezar el ${new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${timing.startDate}T00:00:00Z`))}.` : undefined} className="mb-6">
-        {running && p && <ProgressBar value={doneCount(p) / total} className="mb-4 !bg-white/30" />}
+        {running && p && <NineDays className="mb-4 text-white" done={p.done} current={cur} total={total} look={settings.rosaryLook} />}
         {!running && !finished && (
           <>
             <label htmlFor="intention" className="mb-1 block text-[13px] font-medium opacity-80">Tu intención (opcional)</label>

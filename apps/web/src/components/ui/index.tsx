@@ -14,6 +14,7 @@ import { flyShared, markShared } from '@/lib/motion/shared';
 import { ART_TEXT_SHADOW, ArtScrim } from './ArtScrim';
 import { Switch } from './Switch';
 import { ParallaxLayer } from './Parallax';
+import { useReadingFocus } from '@/lib/motion/focusMode';
 
 export { ArtImage } from './ArtImage';
 export { StepCheck } from './StepCheck';
@@ -21,6 +22,7 @@ export { Switch, Checkbox, Radio } from './Switch';
 export { FavoriteButton } from './FavoriteButton';
 export { BookmarkIcon as BookmarkToggleIcon, DownloadRing, CopyCheck } from './ActionIcons';
 export { RollingNumber } from './RollingNumber';
+export { NineDays } from './NineDays';
 export { Toaster } from './Toaster';
 
 /** Cabecera de pantalla: `PageHeader` (título serif que se encoge al hacer scroll, atrás uniforme). Ver ui/PageHeader.tsx. */
@@ -537,7 +539,8 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
 }
 
 /** Contenedor oscuro inmersivo para superficies de oración: fuerza la paleta oscura y sangra hasta los bordes. */
-export function PrayerScreen({ children, artKey, className = '' }: { children: ReactNode; artKey?: ArtKey; className?: string }) {
+export function PrayerScreen({ children, artKey, className = '', focus = false }: { children: ReactNode; artKey?: ArtKey; className?: string; /** Modo oración: al leer se retiran las barras (lib/motion/focusMode.ts). */ focus?: boolean }) {
+  useReadingFocus(focus);
   return (
     <div className={`theme-prayer relative -mx-5 -mb-[calc(7rem+var(--sab))] -mt-[max(1.25rem,var(--sat))] min-h-dvh overflow-hidden px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:-mx-10 md:-mb-16 md:-mt-10 md:px-10 md:pb-16 md:pt-10 ${className}`}>
       {artKey && (

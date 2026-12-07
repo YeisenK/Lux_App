@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { NOVENA_GROUP_LABEL, type Novena, type NovenaGroup } from '@bc/shared';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
-import { currentDay, doneCount, feastHint, startingSoon } from '@/lib/prayers/novenas';
-import { ArtCard, Tabs, EmptyState, ScreenHeader, Section } from '../ui';
+import { currentDay, feastHint, startingSoon } from '@/lib/prayers/novenas';
+import { ArtCard, NineDays, Tabs, EmptyState, ScreenHeader, Section } from '../ui';
+import { useSettings } from '@/hooks/useSettings';
 import Link from 'next/link';
 import { useFavorites } from '@/lib/prayers/favorites';
 import { useNovenasInProgress, useNovenasScheduled, useToday } from './RoutineData';
@@ -13,6 +14,7 @@ const GROUPS = Object.keys(NOVENA_GROUP_LABEL) as NovenaGroup[];
 
 export function NovenasPage() {
   const { data: cat, isLoading } = usePrayerCatalog();
+  const { settings } = useSettings();
   const progress = useNovenasInProgress();
   const today = useToday();
   const scheduledRows = useNovenasScheduled();
@@ -49,7 +51,7 @@ export function NovenasPage() {
                   if (!n) return null;
                   const total = n.days.length;
                   const day = currentDay(p, total) ?? total;
-                  return <ArtCard key={p.novenaId} fluid artKey={`novena:${n.id}`} href={`/novena/?id=${encodeURIComponent(n.id)}&day=${day}`} title={n.title} subtitle={`Día ${day} de ${total}`} label="En curso" progress={doneCount(p) / total} />;
+                  return <ArtCard key={p.novenaId} fluid artKey={`novena:${n.id}`} href={`/novena/?id=${encodeURIComponent(n.id)}&day=${day}`} title={n.title} subtitle={`Día ${day} de ${total}`} label="En curso"><NineDays className="mt-2 text-white" done={p.done} current={day} total={total} look={settings.rosaryLook} /></ArtCard>;
                 })}
               </div>
             </Section>

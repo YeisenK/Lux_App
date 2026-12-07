@@ -233,3 +233,40 @@ test('Volver a Galería restaura el scroll y el foco va al título', async ({ pa
   await expect(page.getByTestId('gallery-grid')).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 }).toBeGreaterThan(y0 - 40);
 });
+
+test('Horas: los ajustes viven en una hoja que se abre desde la cabecera', async ({ page }) => {
+  await page.goto('/horas/');
+  const abrir = page.getByRole('button', { name: 'Ajustes de las Horas' });
+  await expect(abrir).toBeVisible({ timeout: 20_000 });
+  // En la página ya no hay ajustes sueltos.
+  await expect(page.getByText('Salmodia complementaria')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^(Rezar|Continuar)/ })).toBeVisible();
+  await abrir.click();
+  const hoja = page.getByRole('dialog');
+  await expect(hoja).toBeVisible();
+  await expect(hoja.getByText('Invitatorio')).toBeVisible();
+  await hoja.getByRole('button', { name: 'Latín' }).click();
+  await expect(hoja.getByRole('button', { name: 'Latín' })).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(hoja).toHaveCount(0);
+});
+
+test('Modo oración: al leer se oculta la barra inferior y vuelve al subir', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'pixel-7', 'la barra inferior solo existe en móvil');
+  await page.goto('/oracion/?id=padre-nuestro');
+  const barra = page.locator('nav[data-bottom-bar]');
+  await expect(page.locator('.prayer-text').first()).toBeVisible({ timeout: 20_000 });
+  const alto = page.viewportSize()!.height;
+  const arriba = async () => (await barra.boundingBox())!.y;
+  expect(await arriba()).toBeLessThan(alto);
+  for (let y = 100; y <= 700; y += 100) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(60);
+  }
+  await expect(page.locator('html')).toHaveAttribute('data-focus-mode', '');
+  await expect.poll(arriba).toBeGreaterThanOrEqual(alto - 1);
+  // Al subir vuelve.
+  await page.evaluate(() => window.scrollTo(0, 560));
+  await expect(page.locator('html')).not.toHaveAttribute('data-focus-mode', '');
+  await expect.poll(arriba).toBeLessThan(alto);
+});

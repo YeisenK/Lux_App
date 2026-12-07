@@ -5,7 +5,7 @@ import { PrayerScreen, ScreenHeader, EmptyState } from '../ui';
 
 export function PracticeScreen({ artKey, title, subtitle, back = '/orar/', children }: { artKey: string; title: string; subtitle?: ReactNode; back?: string; children: ReactNode }) {
   return (
-    <PrayerScreen artKey={artKey}>
+    <PrayerScreen artKey={artKey} focus>
       <div className="mx-auto max-w-2xl">
         <ScreenHeader back={back} title={title} subtitle={subtitle} />
         {children}

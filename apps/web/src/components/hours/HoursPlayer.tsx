@@ -1,6 +1,6 @@
 'use client';
 /** Reproductor paso a paso de una hora: progreso, pausa y continuar, lectura continua, tamaño de letra. Audio: solo claves (`audioKey`), sin clips todavía. */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { HOURS_NOTICE, formatReference, psalmHebrewToVulgate, tryParseReference, type HourPart, type HourPlan, type HoursPack, type HourText } from '@bc/shared';
 import { getDb } from '@/lib/db';
@@ -11,7 +11,7 @@ import { clearHoursProgress, saveHoursProgress, type HoursLang, type HoursPrefs 
 import { ChevronLeft, ChevronRight, CloseIcon } from '../Icons';
 import { PauseIcon, PlayIcon } from '../icons/Sacred';
 import { Loading, ProgressBar, Segmented, TextSizeControl } from '../ui';
-import { PrayerBody } from '../rosary/PrayerBody';
+import { PrayerText } from '../prayer/PrayerText';
 import { Checkbox } from '@/components/ui/Switch';
 
 const SAFE = { paddingTop: 'var(--sat)', paddingBottom: 'var(--sab)' } as const;
@@ -40,9 +40,35 @@ function RefBlock({ refs, lang, antiphon }: { refs: string[]; lang: 'es' | 'la';
   const ver = q.data[0]!.version;
   return (
     <div>
-      {antiphon && verses[0] && <p className="mb-3 rounded-xl bg-sunken/60 p-3 text-[15px] italic"><span className="eyebrow mr-2 not-italic">Antífona</span>{verses[0].text.trim()}</p>}
+      {antiphon && verses[0] && <Antiphon>{verses[0].text.trim()}</Antiphon>}
       <p className="prayer-text">{verses.map((v) => <span key={`${v.chapter}:${v.verse}`}><span className="verse-num">{v.verse}</span>{v.text.trim()} </span>)}</p>
       <p className="mt-2 text-[12px] text-muted">{ver.name}</p>
+    </div>
+  );
+}
+
+/** Antífona: sangría con filete de acento, cursiva y etiqueta, para distinguirla del salmo que enmarca. */
+function Antiphon({ title, children }: { title?: string; children: ReactNode }) {
+  return (
+    <aside data-testid="antiphon" className="mb-5 ml-1 border-l-2 border-accent py-0.5 pl-4">
+      <p className="eyebrow mb-1 !text-accent">{title ? `Antífona · ${title}` : 'Antífona'}</p>
+      <div className="font-serif text-[0.98em] italic leading-relaxed">{children}</div>
+    </aside>
+  );
+}
+
+const DOXOLOGY = {
+  es: 'Gloria al Padre, y al Hijo, y al Espíritu Santo.\nComo era en el principio, ahora y siempre,\npor los siglos de los siglos. Amén.',
+  la: 'Gloria Patri, et Filio, et Spiritui Sancto.\nSicut erat in principio, et nunc, et semper,\net in saecula saeculorum. Amen.',
+} as const;
+
+/** Doxología «Gloria al Padre» que cierra cada salmo y cántico: aparte, con filete y en tono más suave. */
+function Doxology({ lang }: { lang: HoursLang }) {
+  return (
+    <div data-testid="doxology" className="mt-7 border-t border-line/70 pt-4 text-fg/80">
+      <p className="eyebrow mb-2">Gloria</p>
+      {lang !== 'la' && <PrayerText text={DOXOLOGY.es.replace(/\n/g, '  \n')} className="text-[0.95em]" />}
+      {lang !== 'es' && <PrayerText text={DOXOLOGY.la.replace(/\n/g, '  \n')} className={`text-[0.95em] ${lang === 'both' ? 'mt-3 italic text-muted' : ''}`} />}
     </div>
   );
 }
@@ -50,8 +76,8 @@ function RefBlock({ refs, lang, antiphon }: { refs: string[]; lang: 'es' | 'la';
 function Bilingual({ es, la, lang }: { es?: string; la?: string; lang: HoursLang }) {
   return (
     <>
-      {lang !== 'la' && es && <PrayerBody text={es.replace(/\n/g, '  \n')} />}
-      {lang !== 'es' && la && <PrayerBody text={la.replace(/\n/g, '  \n')} className={lang === 'both' ? 'mt-5 italic text-muted' : ''} />}
+      {lang !== 'la' && es && <PrayerText text={es.replace(/\n/g, '  \n')} />}
+      {lang !== 'es' && la && <PrayerText text={la.replace(/\n/g, '  \n')} className={lang === 'both' ? 'mt-5 italic text-muted' : ''} />}
     </>
   );
 }
@@ -64,12 +90,12 @@ function PartBody({ part, pack, lang }: { part: HourPart; pack: HoursPack; lang:
     case 'opening': { const t = T(part.textId); return <Bilingual es={t?.es} la={t?.la} lang={lang} />; }
     case 'invitatory': return <>{refs(part.refs, true)}<p className="mt-3 text-[12px] text-muted">Alternativas: Sal 100, 67 o 24.</p></>;
     case 'hymn': { const h = pack.hymns.find((x) => x.id === part.hymnId); return h ? <><p className="eyebrow mb-1">{h.title}</p><p className="mb-3 text-[13px] text-muted">{h.author}</p><Bilingual es={h.es} la={h.la} lang={lang} /><p className="mt-3 text-[12px] text-muted">{h.source}</p></> : null; }
-    case 'psalm': case 'canticle': return <><p className="eyebrow mb-2">{psalmLabel(part.refs)}</p>{refs(part.refs, part.antiphon === 'first-verse')}{part.antiphon === 'alleluia' && <p className="mt-3 text-[15px] italic">Aleluya.</p>}</>;
+    case 'psalm': case 'canticle': return <><p className="num mb-3 text-[13px] font-medium tracking-wide text-muted">{psalmLabel(part.refs)}</p>{part.antiphon === 'alleluia' && <Antiphon>Aleluya.</Antiphon>}{refs(part.refs, part.antiphon === 'first-verse')}<Doxology lang={lang} /></>;
     case 'reading': return refs(part.refs);
     case 'versicle': return refs([part.ref]);
     case 'gospel-canticle': {
       const o = part.antiphonId ? (pack.texts['o-antiphons'] as unknown as Record<string, { title: string; la: string; es: string }>)[part.antiphonId] : null;
-      return <>{o && <div className="mb-4 rounded-xl bg-sunken/60 p-3"><p className="eyebrow mb-1">Antífona · {o.title}</p><Bilingual es={o.es} la={o.la} lang={lang} /></div>}{refs(part.refs)}</>;
+      return <>{o && <Antiphon title={o.title}><Bilingual es={o.es} la={o.la} lang={lang} /></Antiphon>}{refs(part.refs)}</>;
     }
     case 'preces': { const s = pack.preces.find((x) => x.id === part.setId); return s ? <><p className="mb-3">{s.intro}</p><ul className="list-disc space-y-2 pl-5">{s.items.map((i) => <li key={i}>{i}</li>)}</ul><p className="mt-3 text-muted">{s.closing}</p><p className="mt-3 text-[12px] text-muted">Composición de Lux; no es el texto oficial.</p></> : null; }
     case 'text': { const t = T(part.textId); return t ? <Bilingual es={t.es} la={t.la} lang={lang} /> : null; }
@@ -103,6 +129,13 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
     const on = (e: KeyboardEvent) => { if (paused || done) return; if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'Escape') setPaused(true); };
     window.addEventListener('keydown', on); return () => window.removeEventListener('keydown', on);
   }, [i, go, paused, done]);
+  // Dirección del último cambio de parte, para que la nueva entre desde el lado correcto (como en el Rosario).
+  const prevI = useRef(i);
+  const dir = useRef<'fwd' | 'back'>('fwd');
+  if (prevI.current !== i) {
+    dir.current = i < prevI.current ? 'back' : 'fwd';
+    prevI.current = i;
+  }
   const part = parts[i];
   const frac = useMemo(() => (parts.length ? (i + 1) / parts.length : 0), [i, parts.length]);
   const style = { fontSize: `${settings.prayerFontScale}rem` } as const;
@@ -130,7 +163,7 @@ export function HoursPlayer({ plan, pack, prefs, onPrefs, startStep, onExit }: {
         <ProgressBar value={frac} className="mx-1" />
       </header>
       <div ref={mainRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div key={part.id} className="mx-auto w-full max-w-2xl px-5 py-6 animate-rise-in" style={style}>
+        <div key={part.id} className={`prayer-reveal mx-auto w-full max-w-2xl px-5 py-6 ${dir.current === 'back' ? 'prayer-step-back' : 'prayer-step-fwd'}`} style={style}>
           <h2 className="mb-4 font-display text-[1.6rem] font-semibold leading-tight">{part.label}</h2>
           <PartBody part={part} pack={pack} lang={prefs.lang} />
           <p className="mt-8 text-[11px] text-muted">{HOURS_NOTICE}</p>

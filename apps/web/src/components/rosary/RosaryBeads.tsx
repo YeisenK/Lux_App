@@ -5,7 +5,7 @@
  * las pendientes tenues. Se adapta a su contenedor (el SVG escala con el ancho).
  */
 import { useId } from 'react';
-import { decadeLayout, fullLayout, type BeadPos, type Layout } from '@/lib/rosary/beads';
+import { FULL_CENTER, FULL_MEDAL, decadeLayout, fullLayout, type BeadPos, type Layout } from '@/lib/rosary/beads';
 import { rosaryLook, type RosaryLook } from '@/lib/rosary/looks';
 
 export type BeadState = 'done' | 'current' | 'pending';
@@ -13,7 +13,17 @@ export type BeadState = 'done' | 'current' | 'pending';
 const FULL = fullLayout();
 const DECADE = decadeLayout();
 
-function Bead({ b, state, glow, spark, look }: { b: BeadPos; state: BeadState; glow: string; spark: string; look: RosaryLook }) {
+/** Resplandor en cascada al completar una decena: `first` es la primera cuenta pequeña y `key` reinicia la animación. */
+export interface BeadSweep {
+  key: number;
+  first: number;
+}
+/** Milisegundos entre una cuenta y la siguiente en el resplandor. */
+export const SWEEP_STEP_MS = 40;
+/** Duración del giro del rosario al cambiar de decena. */
+const TURN_MS = 600;
+
+function Bead({ b, state, glow, spark, look, sweep }: { b: BeadPos; state: BeadState; glow: string; spark: string; look: RosaryLook; sweep?: BeadSweep }) {
   const style = { transition: 'opacity .45s ease, fill .45s ease, stroke .45s ease' } as const;
   const op = state === 'pending' ? look.pendingOpacity : 1;
   const filter = state === 'current' ? `url(#${glow})` : undefined;
@@ -41,8 +51,16 @@ function Bead({ b, state, glow, spark, look }: { b: BeadPos; state: BeadState; g
         <circle cx={b.x} cy={b.y} r={r} fill={look.bead} stroke={look.rim} strokeWidth={look.rim ? 0.8 : undefined} />
         <circle cx={b.x} cy={b.y} r={r} fill={`url(#${spark})`} />
       </g>
+      {sweep && b.index >= sweep.first && b.index < sweep.first + 10 && (
+        <circle key={sweep.key} cx={b.x} cy={b.y} r={b.r * 1.5} fill={look.metal} opacity={0} className="bead-sweep" style={{ animationDelay: `${(b.index - sweep.first) * SWEEP_STEP_MS}ms` }} />
+      )}
     </g>
   );
+}
+
+/** Giro CSS de un grupo SVG sobre `origin` (por defecto, el centro del lazo); `--ease-out`, sin animación si se reduce el movimiento. */
+function turnStyle(deg: number, origin: { x: number; y: number } = FULL_CENTER) {
+  return { transform: `rotate(${deg}deg)`, transformOrigin: `${origin.x}px ${origin.y}px`, transition: `transform ${TURN_MS}ms var(--ease-out)` } as const;
 }
 
 export function RosaryBeads({
@@ -53,6 +71,8 @@ export function RosaryBeads({
   className = '',
   label,
   look: lookId,
+  turn = 0,
+  sweep,
 }: {
   view?: 'full' | 'decade';
   /** Estado de la cuenta según su índice en el dibujo elegido */
@@ -63,6 +83,10 @@ export function RosaryBeads({
   label?: string;
   /** Modelo de rosario (`ROSARY_LOOKS`); por defecto, el rojo granate */
   look?: string;
+  /** Giro (grados) del rosario completo para dejar la decena actual arriba; no tiene efecto en la vista de decena. */
+  turn?: number;
+  /** Resplandor en cascada sobre las diez cuentas de una decena recién completada. */
+  sweep?: BeadSweep | null;
 }) {
   const look = rosaryLook(lookId);
   const uid = useId().replace(/:/g, '');
@@ -85,12 +109,35 @@ export function RosaryBeads({
           </feMerge>
         </filter>
       </defs>
-      {L.chain.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke={look.chain} strokeOpacity={0.55} strokeWidth={1} />
-      ))}
-      {L.beads.map((b) => (
-        <Bead key={b.index} b={b} state={stateOf(b.index)} glow={glow} spark={spark} look={look} />
-      ))}
+      {view === 'full' ? (
+        <>
+          {/* El lazo (cuentas desde la medalla) gira sobre su centro. */}
+          <g style={turnStyle(turn)}>
+            <path d={L.chain[0]} fill="none" stroke={look.chain} strokeOpacity={0.55} strokeWidth={1} />
+            {L.beads.filter((b) => b.index >= 5).map((b) => (
+              <Bead key={b.index} b={b} state={stateOf(b.index)} glow={glow} spark={spark} look={look} sweep={sweep ?? undefined} />
+            ))}
+          </g>
+          {/* El colgante acompaña a la medalla por el lazo pero sigue colgando derecho: se gira en sentido contrario sobre su anclaje. */}
+          <g style={turnStyle(turn)}>
+            <g style={turnStyle(-turn, FULL_MEDAL)}>
+              <path d={L.chain[1]} fill="none" stroke={look.chain} strokeOpacity={0.55} strokeWidth={1} />
+              {L.beads.filter((b) => b.index < 5).map((b) => (
+                <Bead key={b.index} b={b} state={stateOf(b.index)} glow={glow} spark={spark} look={look} />
+              ))}
+            </g>
+          </g>
+        </>
+      ) : (
+        <>
+          {L.chain.map((d, i) => (
+            <path key={i} d={d} fill="none" stroke={look.chain} strokeOpacity={0.55} strokeWidth={1} />
+          ))}
+          {L.beads.map((b) => (
+            <Bead key={b.index} b={b} state={stateOf(b.index)} glow={glow} spark={spark} look={look} sweep={sweep ?? undefined} />
+          ))}
+        </>
+      )}
     </svg>
   );
   if (!onTap) return <div className={className}>{svg}</div>;

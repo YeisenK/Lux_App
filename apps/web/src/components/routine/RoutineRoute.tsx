@@ -63,7 +63,7 @@ function RoutineIntro({ routine, doneSet, onStart }: { routine: RoutineRow; done
   const tone = routine.moment === 'any' ? momentOf() : routine.moment;
   const label = startLabel(routine.items, doneSet);
   return (
-    <PrayerScreen>
+    <PrayerScreen focus>
       <div className="mx-auto max-w-2xl">
         <ArtHeader artKey={`moment:${tone}`} back="/orar/" eyebrow={routine.moment === 'any' ? 'Rutina' : `Rutina · ${MOMENT_LABEL[routine.moment].toLowerCase()}`} title={routine.title} subtitle={`${plural(n, 'oración', 'oraciones')} · unos ${minutes} min${d > 0 ? ` · ${d} de ${n} hechas hoy` : ''}`} />
         <ListGroup>

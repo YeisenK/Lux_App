@@ -6,7 +6,7 @@ import { PrayerReader } from '@/components/prayer/PrayerReader';
 export const metadata: Metadata = { title: 'Oración' };
 export default function Page() {
   return (
-    <PrayerScreen>
+    <PrayerScreen focus>
       <Suspense fallback={<Loading variant="article" header back />}>
         <PrayerReader />
       </Suspense>

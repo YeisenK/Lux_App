@@ -20,7 +20,9 @@ import { ChevronLeft, ChevronRight, CloseIcon } from '../Icons';
 import { CheckIcon, PauseIcon, PlayIcon, SacredIcon } from '../icons/Sacred';
 import { NatureBadge, ProgressBar, TextSizeControl, EmptyState, Segmented } from '../ui';
 import { PrayerAudioButton } from '../audio/PrayerAudio';
-import { RosaryBeads, type BeadState } from './RosaryBeads';
+import { RosaryBeads, type BeadState, type BeadSweep } from './RosaryBeads';
+import { decadeTurn } from '@/lib/rosary/beads';
+import { hapticFor } from '@/lib/native/haptics';
 import { PrayerBody } from './PrayerBody';
 import { PassagePanel } from './PassagePanel';
 import { markItemDone } from '@/lib/prayers/routines';
@@ -117,6 +119,19 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
     dir.current = idx < prevIdx.current ? 'back' : 'fwd';
     prevIdx.current = idx;
   }
+  // Resplandor en cascada al terminar la décima Ave María de una decena (solo en el rosario digital).
+  const [sweep, setSweep] = useState<BeadSweep | null>(null);
+  const sweepKey = useRef(0);
+  const lastIdx = useRef(idx);
+  useEffect(() => {
+    const from = lastIdx.current;
+    lastIdx.current = idx;
+    const done = steps[from];
+    if (idx !== from + 1 || !done || done.aveIndex !== 10 || !done.decade || session.mode !== 'digital') return;
+    hapticFor('success');
+    setSweep({ key: ++sweepKey.current, first: view === 'decade' ? 1 : decadeLargeBead(done.decade) + 1 });
+    window.setTimeout(() => setSweep(null), 1500);
+  }, [idx]); // eslint-disable-line react-hooks/exhaustive-deps
   const next = useCallback(() => goRef.current(idxRef.current + 1), []);
   const prev = useCallback(() => goRef.current(idxRef.current - 1), []);
 
@@ -286,7 +301,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
             <CloseIcon /> <span className="hidden sm:inline">Salir</span>
           </button>
           <div className="min-w-0 flex-1 text-center">
-            <p className="truncate font-display text-[1.05rem] font-semibold leading-tight">{topLine}</p>
+            <p className="truncate font-display text-[1.05rem] font-semibold leading-tight">{heading ?? topLine}</p>
             <p className="truncate text-[12px] font-medium text-muted">
               {prog.decade ? `Misterio ${prog.decade} de 5 · ` : ''}
               <RollingNumber value={Math.round(prog.fraction * 100)} /> % del Rosario
@@ -314,6 +329,8 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
                   stateOf={stateOf}
                   onTap={canTapBeads ? () => { if (!swiped.current) next(); } : undefined}
                   tapLabel="Siguiente Ave María"
+                  turn={useDecadeView ? 0 : decadeTurn(step.decade ?? 0)}
+                  sweep={sweep}
                   label={`Rosario: ${where}`}
                   className={useDecadeView ? 'aspect-[300/118]' : 'aspect-[300/430]'}
                 />
@@ -321,7 +338,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
               <div className="mt-2 flex items-center justify-between gap-2">
                 <p className="text-[13px] text-muted" aria-live="polite">{where}</p>
                 {step.decade && (
-                  <button type="button" onClick={() => setView((v) => (v === 'full' ? 'decade' : 'full'))} className="min-h-[44px] rounded-lg px-3 text-[12px] text-accent underline underline-offset-4">
+                  <button type="button" onClick={() => { setSweep(null); setView((v) => (v === 'full' ? 'decade' : 'full')); }} className="min-h-[44px] rounded-lg px-3 text-[12px] text-accent underline underline-offset-4">
                     {view === 'full' ? 'Ver solo la decena' : 'Ver el rosario completo'}
                   </button>
                 )}

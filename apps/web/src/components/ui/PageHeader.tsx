@@ -67,6 +67,7 @@ export function useCompactBar(compactTitle?: string) {
     <div
       ref={barRef}
       aria-hidden="true"
+      data-top-bar
       style={{ paddingTop: 'var(--sat)' }}
       className={`pointer-events-none fixed inset-x-0 top-0 z-30 border-b bg-bg/80 backdrop-blur-xl transition-opacity duration-base ease-out md:left-64 ${stuck && text ? 'border-line opacity-100' : 'border-transparent opacity-0'}`}
     >

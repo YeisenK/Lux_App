@@ -72,3 +72,18 @@ export function decadeLayout(): Layout {
 export const localDecadeBead = (decade: number, beadIndex: number) => beadIndex - decadeLargeBead(decade);
 
 export const TOTAL_BEADS = BEAD_COUNT;
+
+/** Centro del lazo del rosario completo (punto sobre el que gira) y posición de la medalla sin girar. */
+export const FULL_CENTER = { x: 150, y: 148 } as const;
+export const FULL_MEDAL = { x: 150, y: 268 } as const;
+
+/**
+ * Giro (en grados, sentido horario positivo) que lleva el centro de la decena `decade` (1–5) a la parte de arriba
+ * del lazo. Con 0 (cuentas iniciales y final) no gira. El lazo tiene 56 posiciones y la decena `d` ocupa las
+ * posiciones 11(d−1)+1 … 11d: su centro está en la 11(d−1)+6; la medalla (posición 0) empieza abajo.
+ */
+export function decadeTurn(decade: number): number {
+  if (!Number.isInteger(decade) || decade < 1 || decade > 5) return 0;
+  const centre = 11 * (decade - 1) + 6;
+  return 180 - (360 * centre) / 56;
+}

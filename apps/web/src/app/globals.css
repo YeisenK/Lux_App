@@ -314,6 +314,11 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 
 /* ── Movimiento en las oraciones (0.8). Solo transform/opacity; nada con «reducir movimiento». ── */
 @media (prefers-reduced-motion: no-preference) {
+  /* Modo oración (lib/motion/focusMode.ts): al leer, la barra inferior se desliza fuera y la superior se atenúa.
+     Con «reducir movimiento» esta regla no existe: las barras se quedan donde están. */
+  html[data-focus-mode] [data-bottom-bar] { transform: translateY(100%); transition: transform var(--dur-slow) var(--ease-out); }
+  html[data-focus-mode] [data-top-bar] > div { opacity: 0.3; }
+
   /* Paso del Rosario: entra desde la dirección en que se avanza. */
   .prayer-step-fwd { animation: prayer-in-fwd 340ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
   .prayer-step-back { animation: prayer-in-back 340ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
@@ -332,6 +337,10 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
   /* Cuentas: la actual crece al llegar y su halo «respira». */
   .bead-arrive { transform-box: fill-box; transform-origin: center; animation: bead-arrive 420ms cubic-bezier(.34,1.56,.64,1) both; }
   .bead-halo { transform-box: fill-box; transform-origin: center; animation: bead-breathe 2.6s ease-in-out infinite; }
+  /* Decena completada: un resplandor recorre las diez cuentas en cascada (40 ms entre cuentas; el retraso va en línea). */
+  [data-top-bar] > div { transition: opacity var(--dur-slow) var(--ease-out); }
+  .bead-sweep { transform-box: fill-box; transform-origin: center; animation: bead-sweep 720ms var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+  @keyframes bead-sweep { 0% { opacity: 0; transform: scale(.7); } 35% { opacity: .75; transform: scale(1.35); } 100% { opacity: 0; transform: scale(1.1); } }
   @keyframes bead-arrive { from { transform: scale(.6); } to { transform: scale(1); } }
   @keyframes bead-breathe { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.12); } }
 
