@@ -14,6 +14,7 @@ import { SyncFirstTimeSheet } from '@/components/account/SyncFirstTimeSheet';
 import { api, isApiError, onUnauthorized, type ApiUser } from './api';
 import { accountsMode, type AccountsMode } from './config';
 import { ACCOUNT_CACHE_KEY, purgeLocal, signOutFlow, startSync, stopSync } from '../sync/controller';
+import { withBase } from '@/lib/base';
 
 export type AccountStatus = 'loading' | 'anon' | 'authed' | 'expired';
 export interface AccountCtx {
@@ -141,14 +142,14 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
     setMe(null);
     qc.clear();
     // Recarga completa: nada de la sesión anterior queda en memoria.
-    window.location.assign('/entrar/');
+    window.location.assign(withBase('/entrar/'));
     return res;
   }, [qc, setMe]);
   const afterDelete = useCallback(async () => {
     await purgeLocal();
     setMe(null);
     qc.clear();
-    window.location.assign(mode === 'required' ? '/entrar/' : '/');
+    window.location.assign(withBase(mode === 'required' ? '/entrar/' : '/'));
   }, [mode, qc, setMe]);
 
   const value = useMemo<AccountCtx>(() => ({

@@ -4,6 +4,7 @@ import './globals.css';
 import { Providers } from './providers';
 import { AccountGate } from '@/components/account/AccountGate';
 import { Toaster } from '@/components/ui/Toaster';
+import { withBase } from '@/lib/base';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
@@ -11,8 +12,8 @@ const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif', dis
 export const metadata: Metadata = {
   title: { default: 'Lux', template: '%s · Lux' },
   description: 'Biblia, oración, Rosario y novenas: lectura, comparación de versiones, búsqueda y vida de oración católica.',
-  manifest: '/manifest.webmanifest',
-  icons: { icon: '/icons/icon.svg', apple: '/icons/apple-touch-icon.png' },
+  manifest: withBase('/manifest.webmanifest'),
+  icons: { icon: withBase('/icons/icon.svg'), apple: withBase('/icons/apple-touch-icon.png') },
   appleWebApp: { capable: true, title: 'Lux', statusBarStyle: 'black-translucent' },
 };
 export const viewport: Viewport = { themeColor: '#000000', width: 'device-width', initialScale: 1, viewportFit: 'cover' };

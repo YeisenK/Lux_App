@@ -6,8 +6,9 @@ import type { HoursPack } from '@bc/shared';
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { withBase } from '@/lib/base';
 
-export const BUNDLED_HOURS_URL = '/packs/hours.es.pack';
+export const BUNDLED_HOURS_URL = withBase('/packs/hours.es.pack');
 export const BUNDLED_HOURS_ID = 'hours.es';
 
 /** Instala o actualiza el paquete incluido. Devuelve true si escribió. */

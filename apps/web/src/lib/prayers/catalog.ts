@@ -7,6 +7,7 @@ import type { Practice, Mystery, MysterySet, Novena, Prayer, PrayerCategory, Pra
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { withBase } from '@/lib/base';
 
 export interface PrayerCatalog {
   packs: { id: string; title: string; version: string }[];
@@ -95,7 +96,7 @@ export function itemHref(key: string): string {
 
 /** Paquete de oraciones oficial incluido en la app (contenido propio del proyecto, CC BY-SA 4.0). */
 /** Extensión `.pack` (gzip): Android descomprime y renombra los `.gz` de los assets. */
-export const BUNDLED_PRAYERS_URL = '/packs/prayers.es.pack';
+export const BUNDLED_PRAYERS_URL = withBase('/packs/prayers.es.pack');
 export const BUNDLED_PRAYERS_ID = 'prayers.es';
 
 /**

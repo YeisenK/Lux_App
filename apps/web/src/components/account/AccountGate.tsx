@@ -1,4 +1,5 @@
 'use client';
+import { stripBase } from '@/lib/base';
 /**
  * Guardia de cuentas. Va entre el layout y AppShell:
  * - `off` y `optional`: deja pasar tal cual (en `off` es exactamente `<AppShell>` y nada más).
@@ -32,7 +33,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
   const blocked = mode === 'required' && (status === 'anon' || status === 'expired') && !publicRoute && !unreachable;
   useEffect(() => {
     if (!blocked) return;
-    const here = typeof window === 'undefined' ? path : window.location.pathname + window.location.search;
+    const here = typeof window === 'undefined' ? path : stripBase(window.location.pathname) + window.location.search;
     router.replace(`${ACCOUNT_ROUTES.entrar}?next=${encodeURIComponent(here)}`);
   }, [blocked, path, router]);
 

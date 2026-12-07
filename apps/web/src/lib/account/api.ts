@@ -6,6 +6,7 @@
  * - Un 401 en cualquier llamada (salvo credenciales incorrectas) avisa a los suscriptores (`onUnauthorized`).
  */
 import { accountsEnabled } from './config';
+import { withBase } from '@/lib/base';
 
 export interface ApiUser {
   id: number | string;
@@ -76,7 +77,7 @@ const STATUS_MSG: Record<number, string> = {
 };
 const msgFor = (status: number) => STATUS_MSG[status] ?? (status >= 500 ? 'El servidor tiene un problema. Inténtalo más tarde.' : 'Algo salió mal. Inténtalo de nuevo.');
 
-export const apiBase = (): string => (process.env.NEXT_PUBLIC_API_BASE ?? '/api').replace(/\/+$/, '');
+export const apiBase = (): string => (process.env.NEXT_PUBLIC_API_BASE ?? withBase('/api')).replace(/\/+$/, '');
 
 type Listener = () => void;
 const unauthorized = new Set<Listener>();

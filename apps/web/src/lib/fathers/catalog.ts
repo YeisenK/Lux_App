@@ -6,8 +6,9 @@ import type { Father, FatherGroup, FathersPack } from '@bc/shared';
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { withBase } from '@/lib/base';
 
-export const BUNDLED_FATHERS_URL = '/packs/fathers.es.pack';
+export const BUNDLED_FATHERS_URL = withBase('/packs/fathers.es.pack');
 export const FATHERS_ID = 'fathers.es';
 
 export const GROUP_ORDER: FatherGroup[] = ['apostolico', 'griego', 'latino', 'sirio', 'doctor'];

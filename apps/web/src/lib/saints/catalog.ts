@@ -6,8 +6,9 @@ import type { Saint, SaintCelebration, SaintRank, SaintsPack } from '@bc/shared'
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { withBase } from '@/lib/base';
 
-export const BUNDLED_SAINTS_URL = '/packs/saints.es.pack';
+export const BUNDLED_SAINTS_URL = withBase('/packs/saints.es.pack');
 export const BUNDLED_SAINTS_ID = 'saints.es';
 
 export interface SaintCatalog {

@@ -13,6 +13,7 @@ import { Tabs, EmptyState, ListGroup, MOMENT_LABEL, ScreenHeader, Section, Toggl
 import { useRoutine } from './RoutineData';
 import { DAY_LABEL, DAY_NAME } from './RoutineItems';
 import { RoutineItemPicker } from './RoutineItemPicker';
+import { withBase } from '@/lib/base';
 
 const MOMENTS: PrayerMoment[] = ['morning', 'midday', 'afternoon', 'night', 'any'];
 
@@ -93,7 +94,7 @@ export function RoutineEditor() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <ScreenHeader back="/rutinas/" title={routine.title || 'Rutina'} actions={list.length > 0 ? <a href={`/rezar/?r=${encodeURIComponent(routine.id)}`} className="tap mr-2 inline-flex min-h-[44px] items-center rounded-lg bg-ink px-5 text-sm font-semibold text-ink-fg">Rezar</a> : undefined} />
+      <ScreenHeader back="/rutinas/" title={routine.title || 'Rutina'} actions={list.length > 0 ? <a href={withBase(`/rezar/?r=${encodeURIComponent(routine.id)}`)} className="tap mr-2 inline-flex min-h-[44px] items-center rounded-lg bg-ink px-5 text-sm font-semibold text-ink-fg">Rezar</a> : undefined} />
 
       <Section>
         <label htmlFor="routine-title" className="eyebrow mb-1.5 block">Nombre</label>

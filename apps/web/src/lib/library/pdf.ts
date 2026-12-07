@@ -1,9 +1,10 @@
 import { baseName } from './detect';
 import { ImportError } from './errors';
 import type { BookMeta } from './metadata';
+import { withBase } from '@/lib/base';
 
 /** Versión de pdf.js (fijada en package.json). El worker se copia a `public/` (scripts/copy-pdf-worker.mjs). */
-export const PDF_WORKER_URL = '/pdf.worker.min.js';
+export const PDF_WORKER_URL = withBase('/pdf.worker.min.js');
 
 type Pdfjs = typeof import('pdfjs-dist');
 let lib: Promise<Pdfjs> | null = null;

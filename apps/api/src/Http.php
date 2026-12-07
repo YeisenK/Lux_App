@@ -20,9 +20,8 @@ final class Http
     {
         $p = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
         $p = rawurldecode($p);
-        if ($p === '/api' || str_starts_with($p, '/api/')) {
-            $p = substr($p, 4);
-        }
+        // Quita todo hasta el segmento «/api» (vale para /api/… y para una subcarpeta como /lux/api/…).
+        $p = preg_replace('#^(?:/[^/]+)*?/api(?=/|$)#', '', $p, 1) ?? $p;
         $p = '/' . trim($p, '/');
         return $p;
     }
@@ -53,13 +52,66 @@ final class Http
     public static function ip(): string
     {
         $hdr = Config::get('ip_header');
-        if (is_string($hdr) && $hdr !== '' && !empty($_SERVER[$hdr])) {
+        $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        if (is_string($hdr) && $hdr !== '' && !empty($_SERVER[$hdr]) && self::fromTrustedProxy($remote)) {
             $v = trim(explode(',', (string) $_SERVER[$hdr])[0]);
             if (filter_var($v, FILTER_VALIDATE_IP)) {
                 return $v;
             }
         }
-        return (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        return $remote;
+    }
+
+    /** Rangos publicados por Cloudflare (https://www.cloudflare.com/ips/). */
+    public const CLOUDFLARE = [
+        '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18',
+        '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13',
+        '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+        '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
+    ];
+
+    /** ¿La conexión viene de un proxy de confianza? Sin `trusted_proxies` configurado, sí (comportamiento anterior). */
+    public static function fromTrustedProxy(string $remote): bool
+    {
+        $list = Config::get('trusted_proxies') ?? [];
+        if (!is_array($list) || $list === []) {
+            return true;
+        }
+        $ranges = [];
+        foreach ($list as $r) {
+            if ($r === 'cloudflare') {
+                array_push($ranges, ...self::CLOUDFLARE);
+            } elseif (is_string($r)) {
+                $ranges[] = $r;
+            }
+        }
+        foreach ($ranges as $cidr) {
+            if (self::inCidr($remote, $cidr)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static function inCidr(string $ip, string $cidr): bool
+    {
+        [$net, $bits] = array_pad(explode('/', $cidr, 2), 2, null);
+        $a = @inet_pton($ip);
+        $b = @inet_pton((string) $net);
+        if ($a === false || $b === false || strlen($a) !== strlen($b)) {
+            return false;
+        }
+        $bits = $bits === null ? strlen($a) * 8 : (int) $bits;
+        $bytes = intdiv($bits, 8);
+        if (strncmp($a, $b, $bytes) !== 0) {
+            return false;
+        }
+        $rest = $bits % 8;
+        if ($rest === 0) {
+            return true;
+        }
+        $mask = (0xFF << (8 - $rest)) & 0xFF;
+        return (ord($a[$bytes]) & $mask) === (ord($b[$bytes]) & $mask);
     }
 
     public static function userAgent(): string

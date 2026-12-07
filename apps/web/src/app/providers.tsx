@@ -10,6 +10,7 @@ import { Welcome } from '@/components/onboarding/Welcome';
 import { AccountProvider } from '@/lib/account/session';
 import { initNative } from '@/lib/native/init';
 import { isNative } from '@/lib/native/platform';
+import { withBase } from '@/lib/base';
 
 export function Providers({ children }: { children: ReactNode }) {
   const [qc] = useState(() => new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } }));
@@ -22,7 +23,7 @@ export function Providers({ children }: { children: ReactNode }) {
         // En Android el contenido ya va empaquetado: sin service worker.
         void initNative().then((c) => (alive ? (cleanup = c) : c())).catch(() => undefined);
       } else if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
-        navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+        navigator.serviceWorker.register(withBase('/sw.js'), { scope: withBase('/') }).catch(() => undefined);
       }
     });
     return () => {

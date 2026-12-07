@@ -1,4 +1,5 @@
 // Arte sacro de dominio público (Wikimedia Commons). Ver docs/DISENO_V2.md («Arte»).
+import { withBase } from '@/lib/base';
 // El bloque entre los marcadores GENERADO lo escribe `node tools/art/fetch-art.mjs`; no editar a mano.
 
 export interface Art {
@@ -5758,6 +5759,9 @@ const ENTRIES: ArtEntry[] = [
   }
 ];
 // </GENERADO>
+
+// En una subcarpeta (yeisen.dev/lux) las imágenes de public/ llevan el prefijo.
+for (const e of ENTRIES) e.src = withBase(e.src);
 
 const BY_KEY = new Map<string, Art>();
 for (const { keys, ...art } of ENTRIES) for (const k of keys) BY_KEY.set(k, { ...art, artist: cleanArtist(art.artist) });

@@ -6,8 +6,9 @@ import type { CccNode, ChurchDoc, CompendioNode, DictCategory, DictEntry, Format
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { withBase } from '@/lib/base';
 
-export const BUNDLED_FORMATION_URL = '/packs/formation.es.pack';
+export const BUNDLED_FORMATION_URL = withBase('/packs/formation.es.pack');
 export const FORMATION_ID = 'formation.es';
 
 export interface CccHit {

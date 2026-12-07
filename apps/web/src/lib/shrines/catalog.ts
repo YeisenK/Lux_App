@@ -8,8 +8,9 @@ import type { DedicationGroup, Shrine, ShrineType, ShrinesPack } from '@bc/share
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { withBase } from '@/lib/base';
 
-export const BUNDLED_SHRINES_URL = '/packs/shrines.es.pack';
+export const BUNDLED_SHRINES_URL = withBase('/packs/shrines.es.pack');
 export const SHRINES_ID = 'shrines.es';
 
 export type RegionScope = 'all' | 'mx' | 'latam' | 'es' | 'world';

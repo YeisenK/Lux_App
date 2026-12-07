@@ -7,11 +7,12 @@ declare(strict_types=1);
 
 $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
 
-if ($path === '/api/install.php') {
+// También bajo una subcarpeta (/lux/api/…), como en yeisen.dev/lux.
+if (preg_match('#^(?:/[^/]+)*?/api/install\.php$#', $path)) {
     require __DIR__ . '/public/install.php';
     return true;
 }
-if ($path === '/api' || str_starts_with($path, '/api/')) {
+if (preg_match('#^(?:/[^/]+)*?/api(?:/|$)#', $path)) {
     require __DIR__ . '/public/index.php';
     return true;
 }

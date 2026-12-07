@@ -27,7 +27,11 @@ final class Config
             'log_file' => null,
             'quota_bytes' => 50 * 1024 * 1024,
             'cookie_secure' => null,         // null = automático (Secure salvo en localhost)
-            'ip_header' => null,             // p. ej. 'HTTP_X_FORWARDED_FOR' si hay proxy de confianza
+            'ip_header' => null,             // p. ej. 'HTTP_CF_CONNECTING_IP' detrás de Cloudflare
+            // Solo se lee `ip_header` si la conexión viene de uno de estos rangos (CIDR) o de 'cloudflare';
+            // vacío = se confía siempre (solo si el servidor no es accesible sin pasar por el proxy).
+            'trusted_proxies' => [],
+            'cookie_path' => '/',            // p. ej. '/lux/' si la app vive en una subcarpeta
             'db' => [
                 'driver' => 'mysql', 'host' => 'localhost', 'port' => 3306, 'name' => '',
                 'user' => '', 'pass' => '', 'charset' => 'utf8mb4', 'path' => null,
@@ -79,6 +83,8 @@ final class Config
             $candidates[] = $explicit;
         }
         $candidates[] = $root . '/../../lux-config/config.local.php';
+        // API en una subcarpeta (public_html/lux/api): la configuración va junto a public_html, fuera de la web.
+        $candidates[] = $root . '/../../../lux-config/config.local.php';
         $candidates[] = $root . '/config.local.php';
         $user = null;
         foreach ($candidates as $f) {

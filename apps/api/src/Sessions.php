@@ -121,7 +121,7 @@ final class Sessions
     private static function setCookie(string $raw, ?int $expires): void
     {
         $opts = [
-            'path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => Http::cookieSecure(),
+            'path' => (string) (Config::get('cookie_path') ?? '/'), 'httponly' => true, 'samesite' => 'Lax', 'secure' => Http::cookieSecure(),
         ];
         if ($expires !== null) {
             $opts['expires'] = $expires;
@@ -132,7 +132,7 @@ final class Sessions
     private static function clearCookie(): void
     {
         setcookie(self::COOKIE, '', [
-            'path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => Http::cookieSecure(), 'expires' => 1,
+            'path' => (string) (Config::get('cookie_path') ?? '/'), 'httponly' => true, 'samesite' => 'Lax', 'secure' => Http::cookieSecure(), 'expires' => 1,
         ]);
     }
 

@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'out');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const proxy = process.env.API_PROXY ? new URL(process.env.API_PROXY) : null;
+// BASE_PATH=/lux sirve out/ bajo /lux (como yeisen.dev/lux); compila con NEXT_PUBLIC_BASE_PATH igual.
+const base = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
 function forward(req, res) {
   const send = proxy.protocol === 'https:' ? httpsRequest : httpRequest;
   const headers = { ...req.headers, host: proxy.host };
@@ -21,8 +23,11 @@ function forward(req, res) {
   req.pipe(up);
 }
 createServer(async (req, res) => {
-  if (proxy && /^\/api(\/|\?|$)/.test(req.url ?? '')) return forward(req, res);
-  let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  const url = req.url ?? '/';
+  if (base && !(url === base || url.startsWith(base + '/') || url.startsWith(base + '?'))) { res.writeHead(404); return res.end('Fuera de ' + base); }
+  const rel = base ? url.slice(base.length) || '/' : url;
+  if (proxy && /^\/api(\/|\?|$)/.test(rel)) return forward(req, res);
+  let p = normalize(decodeURIComponent(new URL(rel, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
   let file = join(root, p);
   try { if ((await stat(file)).isDirectory()) file = join(file, 'index.html'); } catch { file = join(root, p + '.html'); }
   try { const b = await readFile(file); res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }); res.end(b); }

@@ -1,5 +1,6 @@
 import { isNative } from '../native/platform';
 import type { PlannedNotification } from './plan';
+import { withBase } from '@/lib/base';
 
 export type PermissionState = 'granted' | 'denied' | 'prompt' | 'unsupported';
 export const CHANNEL_ID = 'daily';
@@ -65,7 +66,7 @@ function scheduleWeb(plan: PlannedNotification[], now: Date) {
     timers.push(
       setTimeout(() => {
         try {
-          const n = new Notification(p.title, { body: p.body, tag: `bc-${p.id}`, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png' });
+          const n = new Notification(p.title, { body: p.body, tag: `bc-${p.id}`, icon: withBase('/icons/icon-192.png'), badge: withBase('/icons/icon-192.png') });
           n.onclick = () => {
             window.focus();
             window.dispatchEvent(new CustomEvent('bc:open-path', { detail: p.path }));

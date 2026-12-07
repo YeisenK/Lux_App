@@ -8,11 +8,13 @@
 //   dist-hostinger/api/migrate.php  migración por SSH (bloqueado desde la web por api/.htaccess)
 //
 // La web estática (apps/web/out) se copia aparte a dist-hostinger/ (ver docs/DESPLIEGUE_HOSTINGER.md).
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const apiDir = resolve(import.meta.dirname, '..');
-const outRoot = resolve(apiDir, '../../dist-hostinger');
+// LUX_BASE_PATH=/lux prepara la app para una subcarpeta (yeisen.dev/lux): todo va a dist-hostinger/lux/.
+const base = (process.env.LUX_BASE_PATH ?? '').replace(/\/+$/, '');
+const outRoot = resolve(apiDir, '../../dist-hostinger' + base);
 const out = resolve(outRoot, 'api');
 
 const DENY = `# Acceso web denegado: este directorio solo lo lee PHP.
@@ -34,7 +36,15 @@ await cp(resolve(apiDir, 'migrate.php'), resolve(out, 'migrate.php'));
 await cp(resolve(apiDir, 'config.example.php'), resolve(out, 'config.example.php'));
 await writeFile(resolve(out, 'src/.htaccess'), DENY);
 await writeFile(resolve(out, 'migrations/.htaccess'), DENY);
-await cp(resolve(apiDir, 'hostinger/root.htaccess'), resolve(outRoot, '.htaccess'));
+let rootHt = await readFile(resolve(apiDir, 'hostinger/root.htaccess'), 'utf8');
+if (base) {
+  rootHt = rootHt
+    .replace('ErrorDocument 404 /404.html', `ErrorDocument 404 ${base}/404.html`)
+    // En una subcarpeta, HSTS sin includeSubDomains (es decisión del sitio principal) y sin heredar su CSP.
+    .replace(/max-age=31536000; includeSubDomains/g, 'max-age=31536000')
+    .replace('<IfModule mod_headers.c>\n', '<IfModule mod_headers.c>\n  # Las cabeceras del sitio principal se heredan: se quitan para poner las de Lux.\n  Header unset Content-Security-Policy\n  Header always unset Content-Security-Policy\n  Header unset X-Frame-Options\n  Header unset Strict-Transport-Security\n');
+}
+await writeFile(resolve(outRoot, '.htaccess'), rootHt);
 
 console.log(`API preparada en ${out}`);
 console.log('Recuerda copiar apps/web/out/ a dist-hostinger/ para la web estática, y crear lux-config/config.local.php fuera de public_html.');

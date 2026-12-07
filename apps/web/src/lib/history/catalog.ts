@@ -8,8 +8,9 @@ import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
 import { refHref } from '../links';
+import { withBase } from '@/lib/base';
 
-export const BUNDLED_HISTORY_URL = '/packs/history.es.pack';
+export const BUNDLED_HISTORY_URL = withBase('/packs/history.es.pack');
 export const HISTORY_ID = 'history.es';
 
 /** Etiquetas legibles del vocabulario cerrado de etiquetas del generador. */

@@ -4,10 +4,11 @@ import { useState } from 'react';
 import { shareOrDownloadImage } from '@/lib/share';
 import { Banner, ScreenHeader } from '../ui';
 import { Booklet } from './Booklet';
+import { withBase } from '@/lib/base';
 
 const FILES = {
-  folleto: { href: '/misa/lux-misa-folleto.pdf', name: 'La Santa Misa - folleto para imprimir.pdf' },
-  paginas: { href: '/misa/lux-misa-paginas.pdf', name: 'La Santa Misa - páginas.pdf' },
+  folleto: { href: withBase('/misa/lux-misa-folleto.pdf'), name: 'La Santa Misa - folleto para imprimir.pdf' },
+  paginas: { href: withBase('/misa/lux-misa-paginas.pdf'), name: 'La Santa Misa - páginas.pdf' },
 } as const;
 
 export function BookletScreen() {

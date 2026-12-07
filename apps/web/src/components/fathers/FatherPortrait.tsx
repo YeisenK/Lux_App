@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { Father } from '@bc/shared';
 import { artForAny } from '@/lib/art';
+import { withBase } from '@/lib/base';
 
 export interface PortraitInfo {
   src: string;
@@ -24,7 +25,7 @@ export function portraitFor(f: Pick<Father, 'saintId' | 'portrait'>): PortraitIn
   }
   const p = f.portrait;
   if (p && p.src.startsWith('/')) {
-    return { src: p.src, artist: p.artist, license: p.license, sourceUrl: p.sourceUrl, title: p.title, year: p.year };
+    return { src: withBase(p.src), artist: p.artist, license: p.license, sourceUrl: p.sourceUrl, title: p.title, year: p.year };
   }
   return null;
 }

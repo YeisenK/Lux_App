@@ -12,6 +12,7 @@ import { lsGet, lsSet } from '../storage';
 import { dropIndexCache, ensureIndex } from '../search/engine';
 import { entryFromPack, installPack } from './install';
 import { gunzipToText, parsePack, verifySha256 } from './pack';
+import { withBase } from '@/lib/base';
 
 /** Paquetes incluidos que el usuario quitó a propósito: no se reinstalan solos. */
 export const BUNDLED_DISMISSED_KEY = 'bc.bundled.dismissed';
@@ -21,7 +22,7 @@ export function setBundledDismissed(id: string, dismissed: boolean) {
   lsSet(BUNDLED_DISMISSED_KEY, dismissed ? [...cur, id] : cur);
 }
 
-export const BUNDLED_MANIFEST_URL = '/packs/bundled.json';
+export const BUNDLED_MANIFEST_URL = withBase('/packs/bundled.json');
 
 export interface BundledItem {
   id: string;
@@ -93,7 +94,7 @@ export interface InstallBundledOptions {
 export async function installBundledItem(item: BundledItem, o: Required<Pick<InstallBundledOptions, 'db' | 'fetcher'>> & Pick<InstallBundledOptions, 'indexer'>, onProgress: (f: number) => void): Promise<boolean> {
   const cur = await o.db.installedPacks.get(item.id);
   if (cur && compareVersions(cur.version, item.version) >= 0) return false;
-  const res = await o.fetcher(`/packs/${item.file}`, { cache: 'no-cache' });
+  const res = await o.fetcher(withBase(`/packs/${item.file}`), { cache: 'no-cache' });
   if (!res.ok) throw new Error(`No se pudo leer ${item.file} (${res.status})`);
   const data = new Uint8Array(await res.arrayBuffer());
   onProgress(0.2);
