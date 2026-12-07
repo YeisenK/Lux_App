@@ -230,7 +230,7 @@ describe('oraciones y novena por la vida', () => {
     expect(c.context).toMatch(/adapta solo la frase final/);
   });
   it('las oraciones por la vida están en la categoría «vida»', () => {
-    for (const id of ['oh-maria-aurora-del-mundo-nuevo', 'oracion-de-esperanza-despues-de-un-aborto', 'a-guadalupe-por-los-ninos-por-nacer', 'por-los-ancianos-y-enfermos-graves', 'oracion-a-santa-gianna-beretta-molla', 'oracion-por-un-embarazo']) {
+    for (const id of ['oh-maria-aurora-del-mundo-nuevo', 'oracion-de-esperanza-despues-de-un-aborto', 'a-guadalupe-por-los-ninos-por-nacer', 'por-los-ancianos-y-enfermos-graves', 'oracion-a-santa-gianna-beretta-molla', 'oracion-por-un-embarazo', 'adopcion-espiritual']) {
       expect(p(id).categories, id).toContain('vida');
     }
   });

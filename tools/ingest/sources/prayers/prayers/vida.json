@@ -156,6 +156,52 @@
     "minutes": 2
   },
   {
+    "id": "adopcion-espiritual",
+    "title": "Oración de adopción espiritual",
+    "altTitles": [
+      "Spiritual Adoption Prayer",
+      "Adopción espiritual de un niño por nacer"
+    ],
+    "categories": [
+      "vida"
+    ],
+    "moments": [
+      "any"
+    ],
+    "nature": "popular_piety",
+    "text": "Jesús, María y José,\nlos amo mucho.\nLes suplico que salven la vida\ndel niño por nacer\nque he adoptado espiritualmente\ny que está en peligro de ser abortado.",
+    "context": "Es la oración de la **adopción espiritual**, una práctica difundida por el venerable Fulton J. Sheen (1895-1979), arzobispo y gran predicador estadounidense, a quien se atribuye su propuesta.\n\nConsiste en «adoptar» en la oración a un niño concebido cuya vida está en peligro de ser abortada, a quien solo Dios conoce, y rezar por él cada día durante **nueve meses**, el tiempo de un embarazo. Muchos le ponen un nombre al empezar. La oración pide a la Sagrada Familia que proteja su vida y la de su madre.\n\nSe suele rezar una vez al día, y quien quiere añade cada día una decena del Rosario o la Coronilla con la misma intención. Puedes hacerlo con el Rosario guiado de Lux, en la sección Orar.\n\nLa Iglesia enseña que «la vida humana debe ser respetada y protegida de manera absoluta desde el momento de la concepción» (CIC 2270). Si has vivido un aborto, la oración de esperanza después de un aborto, en esta misma sección, es para ti: la misericordia de Dios es más grande.",
+    "attribution": "Oración tradicional de la adopción espiritual, difundida por el venerable Fulton J. Sheen. Traducción de Lux.",
+    "rubric": "Se reza cada día durante nueve meses por un niño por nacer en peligro de ser abortado, al que puedes poner un nombre.",
+    "sources": [
+      {
+        "label": "Oración tradicional de la adopción espiritual (Spiritual Adoption Prayer), difundida por el venerable Fulton J. Sheen; traducción de Lux"
+      },
+      {
+        "label": "Catecismo de la Iglesia Católica, 2270-2275",
+        "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html"
+      },
+      {
+        "label": "Sagrada Escritura (referencias indicadas)"
+      }
+    ],
+    "scripture": [
+      "Jr 1,5",
+      "Sal 139,13-16",
+      "Lc 1,39-45"
+    ],
+    "tags": [
+      "vida",
+      "adopción espiritual",
+      "Fulton Sheen",
+      "niños por nacer",
+      "aborto",
+      "Sagrada Familia",
+      "nueve meses"
+    ],
+    "minutes": 1
+  },
+  {
     "id": "por-los-ancianos-y-enfermos-graves",
     "title": "Por los ancianos y los enfermos graves",
     "categories": [

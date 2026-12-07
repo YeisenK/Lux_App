@@ -2,7 +2,7 @@
   "format": 1,
   "name": "Libre Biblia — repositorio oficial",
   "homepage": "https://github.com/YeisenK/Lux_App",
-  "updatedAt": "2026-12-06T20:02:01.499Z",
+  "updatedAt": "2026-12-07-1T00:00:00.000Z",
   "packs": [
     {
       "id": "audio.oraciones.fraile",
@@ -832,13 +832,13 @@
     {
       "id": "prayers.es",
       "kind": "prayers",
-      "version": "2026.12.05.1",
+      "version": "2026.12.07.1",
       "title": "Oraciones y Rosario",
       "description": "Oraciones tradicionales de la Iglesia, devociones, novenas, Santo Rosario con sus veinte misterios y rutinas de oración, en español.",
       "language": "es",
       "url": "packs/prayers.es.json.gz",
-      "bytes": 245305,
-      "sha256": "110f4ea944aaff6a7109a6954cd6fb635eb850bea892eacb7be31145d8d75240",
+      "bytes": 245872,
+      "sha256": "4526551dae9adce84fb2800fc1f6f1507049920a5fb4568096f97ad4907b8413",
       "authority": "devotional",
       "collection": "Oraciones",
       "source": {
@@ -846,7 +846,7 @@
         "license": "CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-05-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-07-1T00:00:00.000Z",
         "notes": "Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial."
       }
     },
