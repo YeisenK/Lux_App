@@ -1,6 +1,6 @@
 # Despliegue de Lux en Hostinger (web + API)
 
-Guía paso a paso para publicar Lux como plataforma multiusuario en un plan de **Hostinger** (Web Hosting Premium/Business o Cloud). Sirve la web estática y la API PHP desde el mismo dominio. Contrato y decisiones: [`PLAN_WEB_MULTIUSUARIO.md`](PLAN_WEB_MULTIUSUARIO.md).
+Guía paso a paso para publicar Lux como plataforma multiusuario en un plan de **Hostinger** (Web Hosting Premium/Business o Cloud). Sirve la web estática y la API PHP desde el mismo dominio. Contrato y decisiones: [`PLAN_WEB_MULTIUSUARIO.md`](PLAN_WEB_MULTIUSUARIO.md). Para publicar en una subcarpeta detrás de Cloudflare (`yeisen.dev/lux`, sin SSH) salta a la sección 13.
 
 Resumen de lo que acabarás teniendo:
 
@@ -217,8 +217,91 @@ Cada usuario ya tiene además su copia local de los datos (la app funciona sin c
 | Pantalla en blanco con CSP bloqueada | La CSP del `.htaccess` raíz es estricta; si añades un catálogo en otro dominio, amplía `connect-src`/`img-src`/`media-src`. |
 | Error al desplegar por FTP | Prueba `protocol: ftp` si tu plan no admite FTPS explícito, y comprueba que `FTP_DIR` termina en `/`. |
 
+## 13. yeisen.dev/lux (subcarpeta, Cloudflare, sin SSH)
+
+Caso real de producción: Lux vive en **https://yeisen.dev/lux** dentro de un dominio que ya tiene otro sitio, en un plan **Hostinger Single** (sin SSH, solo FTP con TLS) y con el dominio **detrás de Cloudflare**. Los pasos 1 a 4 (base de datos, buzón SMTP, PHP) valen igual; lo que cambia es lo siguiente.
+
+### Estructura en el servidor
+
+La raíz FTP es el home del usuario (`u989580920`):
+
+```
+domains/yeisen.dev/
+├── lux-config/
+│   └── config.local.php        ← secretos, FUERA de la web; existe ya y los despliegues NO lo tocan
+└── public_html/
+    └── lux/                    ← web estática (apps/web/out) + .htaccess propio
+        ├── index.html, _next/, sw.js, …
+        └── api/                ← API PHP (index.php, install.php, migrate.php, src/, migrations/)
+```
+
+La API busca la configuración en `api/../../../lux-config/config.local.php` (es decir, `domains/yeisen.dev/lux-config/`). La web se compila con `NEXT_PUBLIC_BASE_PATH=/lux` (todas las rutas, el service worker y el manifest cuelgan de `/lux`) y `NEXT_PUBLIC_ACCOUNTS=required`; la API se empaqueta con `LUX_BASE_PATH=/lux`, que deja todo en `dist-hostinger/lux/`.
+
+### `config.local.php` para la subcarpeta
+
+```php
+<?php
+return [
+    'env' => 'production',
+    'app_url' => 'https://yeisen.dev/lux',
+    'allowed_origins' => ['https://yeisen.dev'],      // el origen (sin ruta) que envía el navegador
+    'cookie_path' => '/lux/',                          // la cookie de sesión solo viaja a /lux/*
+    'ip_header' => 'HTTP_CF_CONNECTING_IP',            // IP real del visitante (Cloudflare)
+    'trusted_proxies' => ['cloudflare'],               // solo se lee ip_header si la conexión viene de Cloudflare
+    'setup_token' => '',                               // vacío salvo mientras ejecutas install.php (ver abajo)
+    // db, mail, log_file… como en el paso 4
+];
+```
+
+- `ip_header` + `trusted_proxies`: sin ellos, todas las peticiones parecen venir de las IP de Cloudflare y el límite de intentos (429) afectaría a todo el mundo a la vez. Con `'cloudflare'` la API solo cree en `CF-Connecting-IP` si la conexión llega desde los rangos publicados de Cloudflare; así nadie puede falsear su IP saltándose el proxy.
+- `cookie_path => '/lux/'` evita que la cookie de sesión se envíe al resto de `yeisen.dev`.
+- `app_url` y `allowed_origins` deben coincidir exactamente con lo que ve el navegador (esquema, `www.` o no). Un desajuste da `403 csrf`.
+
+### Migraciones sin SSH (`install.php`)
+
+Sin SSH no se puede ejecutar `php migrate.php`. Se usa `install.php`, que el despliegue sube con la API:
+
+1. En `lux-config/config.local.php` pon `'setup_token' => '<cadena aleatoria de 32+ caracteres>'` (por el Administrador de archivos de hPanel).
+2. Abre `https://yeisen.dev/lux/api/install.php?token=<ese token>`. Debe responder `{"ok": true, …, "applied": [...]}`.
+3. **Vacía otra vez `setup_token`** (déjalo en `''`). Con el token vacío `install.php` se niega a ejecutarse (`setup_disabled`), así que queda inerte aunque el archivo siga ahí.
+
+Solo hace falta cuando una versión trae migraciones nuevas; la migración es idempotente.
+
+### SSL en Hostinger + Cloudflare en Full (strict)
+
+1. En hPanel → **Seguridad → SSL**, instala el certificado del dominio (Let's Encrypt gratuito) en el origen.
+2. En Cloudflare → **SSL/TLS → Resumen**, modo **Full (strict)**: Cloudflare cifra hasta el origen *y* valida su certificado. «Flexible» provocaría bucles de redirección (el `.htaccess` fuerza HTTPS) y dejaría el tramo Cloudflare-origen en claro; «Full» sin strict no valida el certificado.
+3. El `.htaccess` ya acepta `X-Forwarded-Proto: https` para no redirigir en bucle detrás del proxy.
+
+### Por qué el `.htaccess` de `/lux` quita la CSP heredada
+
+El sitio principal (`public_html/.htaccess`) puede enviar su propia `Content-Security-Policy`, `X-Frame-Options` y HSTS con `includeSubDomains`. Apache las **hereda** en las subcarpetas y, si Lux añadiera la suya, el navegador aplicaría *ambas* y se quedaría con la intersección: una CSP ajena y más estricta rompería los scripts en línea y el WASM de Lux (pantalla en blanco). Por eso, con `LUX_BASE_PATH` definido, `bundle.mjs` genera un `.htaccess` que primero hace `Header unset` de esas cabeceras y luego pone las de Lux, y que emite HSTS **sin** `includeSubDomains` (esa decisión pertenece al sitio principal). Además, `ErrorDocument 404` apunta a `/lux/404.html`.
+
+### Desplegar con `scripts/deploy-hostinger.sh`
+
+Sube por FTPS con `curl` en **una sola conexión** (archivo `-K` con pares `upload-file`/`url` y `--ftp-create-dirs`). El certificado del FTP es `*.hstgr.io`, así que el script conecta a `ftp://ftp.hstgr.io/` fijando la IP con `--resolve`.
+
+```bash
+# la contraseña va en ~/.lux-secretos (chmod 600), una línea:  FTP_PASS=…
+scripts/deploy-hostinger.sh --dry-run     # compila y empaqueta, muestra el resumen y NO sube nada
+scripts/deploy-hostinger.sh               # compila, sube y consulta /lux/api/health
+scripts/deploy-hostinger.sh --only-api    # solo lux/api/ (no compila la web)
+scripts/deploy-hostinger.sh --only-web    # solo la web y el .htaccess
+```
+
+Variables opcionales: `LUX_FTP_HOST` (`5.183.10.142`), `LUX_FTP_USER` (`u989580920`), `LUX_REMOTE_DIR` (`domains/yeisen.dev/public_html/lux`), `LUX_FTP_NAME` (`ftp.hstgr.io`), `LUX_PUBLIC_URL` (`https://yeisen.dev/lux`).
+
+- La contraseña se lee de `FTP_PASS` en `~/.lux-secretos` (formato `CLAVE=valor`), se escribe en un `.netrc` temporal con permisos 600 y se borra al salir (`trap`). No se imprime nunca.
+- **Orden de subida**: primero todo lo demás y al final los `index.html` y, el último, `sw.js`, para no servir HTML que apunte a JS que aún no está en el servidor.
+- **No borra nada remoto.** Los `_next/static/` con hash de versiones antiguas se quedan: son inofensivos (nada los referencia y pesan poco). Si algún día hace falta limpiar, hazlo a mano desde hPanel.
+- No toca `lux-config/` ni sube nunca un `config.local.php` (el script aborta si lo encuentra en el paquete).
+- Tras subir, si hay migraciones nuevas, ejecuta `install.php` como se explica arriba. Al final el script muestra la respuesta de `https://yeisen.dev/lux/api/health` (`{"ok":true,"db":true}`).
+- Cloudflare puede cachear `index.html`/`sw.js` según tus reglas; si tras desplegar ves la versión vieja, purga la caché de esas rutas.
+
+La acción de GitHub ([`deploy-hostinger.yml`](../.github/workflows/deploy-hostinger.yml)) también admite la subcarpeta: tiene un input `base_path` (por defecto `/lux`; vacío = raíz del dominio). El secreto `FTP_DIR` sigue siendo la carpeta de `public_html` (p. ej. `/domains/yeisen.dev/public_html/`) y la acción sube a `FTP_DIR + base_path`.
+
 ## Referencia rápida de configuración
 
-Claves de `config.local.php` (ver `apps/api/config.example.php`): `env`, `app_url`, `allowed_origins`, `setup_token`, `log_file`, `quota_bytes`, `cookie_secure`, `ip_header`, `db.*`, `mail.*`, y opcionalmente `password.*`, `session.*`, `tokens.*`, `rate_limits.*`, `limits.*`.
+Claves de `config.local.php` (ver `apps/api/config.example.php`): `env`, `app_url`, `allowed_origins`, `setup_token`, `log_file`, `quota_bytes`, `cookie_secure`, `ip_header`, `trusted_proxies`, `cookie_path`, `db.*`, `mail.*`, y opcionalmente `password.*`, `session.*`, `tokens.*`, `rate_limits.*`, `limits.*`.
 
 Desarrollo local: `pnpm --filter @bc/api dev` arranca la API en `http://localhost:8787` con SQLite en `apps/api/var/dev.sqlite` y los correos como archivos en `apps/api/var/mail/`. Pruebas: `pnpm --filter @bc/api test` (necesita PHP 8.1+ con `pdo_sqlite`; la prueba de MariaDB se salta sin Docker).

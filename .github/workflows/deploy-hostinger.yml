@@ -6,7 +6,11 @@
 #   FTP_SERVER    p. ej. ftp.tu-dominio.com (o la IP que muestra hPanel > Archivos > Cuentas FTP)
 #   FTP_USERNAME  usuario FTP
 #   FTP_PASSWORD  contraseña FTP
-#   FTP_DIR       carpeta remota de destino, p. ej. /public_html/  (con barra final)
+#   FTP_DIR       carpeta remota de la RAÍZ del sitio, p. ej. /public_html/  (con barra final).
+#                 Si se publica en una subcarpeta (input base_path, por defecto /lux), la app se sube a
+#                 FTP_DIR + base_path, p. ej. /domains/yeisen.dev/public_html/ + lux/.
+#                 Con Hostinger Single (sin SSH, detrás de Cloudflare) suele ser más cómodo
+#                 scripts/deploy-hostinger.sh en local (ver docs/DESPLIEGUE_HOSTINGER.md).
 #
 # La configuración con las claves (lux-config/config.local.php) NO se sube desde aquí:
 # vive fuera de public_html y se crea una sola vez a mano.
@@ -19,6 +23,10 @@ on:
         description: 'Escribe DESPLEGAR para confirmar'
         required: true
         default: ''
+      base_path:
+        description: 'Subcarpeta donde vive la app (p. ej. /lux). Vacío = raíz del dominio'
+        required: false
+        default: '/lux'
       dry_run:
         description: 'Simulacro: lista lo que se subiría sin subir nada'
         type: boolean
@@ -50,16 +58,25 @@ jobs:
       - name: Compilar la web con cuentas obligatorias
         env:
           NEXT_PUBLIC_ACCOUNTS: required
+          NEXT_PUBLIC_BASE_PATH: ${{ inputs.base_path }}
         run: pnpm --filter @bc/web build
 
       - name: Preparar la API y juntarla con la web en dist-hostinger/
+        env:
+          LUX_BASE_PATH: ${{ inputs.base_path }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
         run: |
           pnpm --filter @bc/api bundle
-          cp -a apps/web/out/. dist-hostinger/
-          # el .htaccess de la raíz ya lo dejó el bundle; la web no debe pisarlo
-          test -f dist-hostinger/.htaccess
-          test -f dist-hostinger/api/index.php
-          test -f dist-hostinger/index.html
+          # Con base_path=/lux el bundle deja todo en dist-hostinger/lux; sin él, en dist-hostinger
+          OUT="dist-hostinger${LUX_BASE_PATH%/}"
+          cp -a apps/web/out/. "$OUT/"
+          # el .htaccess ya lo dejó el bundle; la web no debe pisarlo
+          test -f "$OUT/.htaccess"
+          test -f "$OUT/api/index.php"
+          test -f "$OUT/index.html"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          # carpeta remota: FTP_DIR + base_path, siempre con una sola barra entre medias y barra final
+          echo "SERVER_DIR=${FTP_DIR%/}${LUX_BASE_PATH%/}/" >> "$GITHUB_ENV"
 
       - name: Subir a Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -67,8 +84,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_DIR }}
-          local-dir: ./dist-hostinger/
+          server-dir: ${{ env.SERVER_DIR }}
+          local-dir: ./${{ env.OUT }}/
           protocol: ftps
           dry-run: ${{ inputs.dry_run }}
           exclude: |
