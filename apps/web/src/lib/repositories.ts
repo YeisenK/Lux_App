@@ -1,13 +1,15 @@
 import { LEGACY_OFFICIAL_CATALOG_URLS, OFFICIAL_CATALOG_URL, PACK_FORMAT_VERSION, type Catalog } from '@bc/shared';
+import { officialCatalogUrl } from './content';
 import type { AppDb, RepositoryRow } from './db';
 import { validRepoUrl } from './sync/sanitize';
 
-export const DEFAULT_CATALOG_URL = process.env.NEXT_PUBLIC_DEFAULT_CATALOG_URL?.trim() || OFFICIAL_CATALOG_URL;
+export const DEFAULT_CATALOG_URL = process.env.NEXT_PUBLIC_DEFAULT_CATALOG_URL?.trim() || officialCatalogUrl();
 
 /** Asegura que el repositorio por defecto exista y devuelve la lista. */
 export async function listRepositories(db: AppDb): Promise<RepositoryRow[]> {
-  // El repositorio se renombró: se quita la entrada oficial antigua para no duplicarla.
-  for (const old of LEGACY_OFFICIAL_CATALOG_URLS) {
+  // El repositorio se renombró: se quita la entrada oficial antigua para no duplicarla. Con el contenido servido
+  // desde el propio sitio (NEXT_PUBLIC_CONTENT_BASE) también el de GitHub es una fuente antigua.
+  for (const old of [...LEGACY_OFFICIAL_CATALOG_URLS, OFFICIAL_CATALOG_URL]) {
     if (old !== DEFAULT_CATALOG_URL && (await db.repositories.get(old))?.builtin) await db.repositories.delete(old);
   }
   const builtin = await db.repositories.get(DEFAULT_CATALOG_URL);

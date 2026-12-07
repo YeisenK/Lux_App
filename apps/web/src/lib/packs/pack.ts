@@ -57,7 +57,9 @@ export function parsePack(text: string): ContentPack {
 }
 
 export function resolvePackUrl(catalogUrl: string, entryUrl: string): string {
-  const u = new URL(entryUrl, catalogUrl);
+  // El catálogo puede ser una ruta del propio sitio (`/lux/content/catalog.json`): se resuelve contra la página.
+  const page = typeof location !== 'undefined' && /^https?:/.test(location.href) ? location.href : 'http://localhost/';
+  const u = new URL(entryUrl, new URL(catalogUrl, page));
   // Solo http(s): un catálogo no puede apuntar a `javascript:`, `data:`, `file:`, `blob:`…
   if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error('La dirección del paquete no es válida');
   if (u.username || u.password) throw new Error('La dirección del paquete no es válida');
