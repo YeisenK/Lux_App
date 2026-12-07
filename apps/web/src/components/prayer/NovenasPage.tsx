@@ -34,7 +34,7 @@ export function NovenasPage() {
   );
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div>
       <ScreenHeader back="/orar/" title="Novenas" subtitle="Nueve días de oración perseverante. Una devoción libre, que no sustituye la liturgia ni los sacramentos." />
 
       {isLoading || !cat ? (
@@ -45,7 +45,7 @@ export function NovenasPage() {
         <>
           {running.size > 0 && (
             <Section title="En curso">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {[...running.values()].map((p) => {
                   const n = cat.novenaById.get(p.novenaId);
                   if (!n) return null;
@@ -59,7 +59,7 @@ export function NovenasPage() {
 
           {scheduledRows && scheduledRows.length > 0 && (
             <Section title="Programadas">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {scheduledRows.map((p) => {
                   const n = cat.novenaById.get(p.novenaId);
                   if (!n) return null;
@@ -71,7 +71,7 @@ export function NovenasPage() {
 
           {soon.length > 0 && (
             <Section title="Conviene empezar pronto">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {soon.map(({ novena: n, timing }) => (
                   <ArtCard key={n.id} fluid artKey={`novena:${n.id}`} href={`/novena/?id=${encodeURIComponent(n.id)}`} title={n.title} subtitle={feastHint(timing)} />
                 ))}
@@ -94,7 +94,7 @@ export function NovenasPage() {
 
           {visible.map((g) => (
             <Section key={g} title={NOVENA_GROUP_LABEL[g]}>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{novenas.filter((n) => n.group === g).map(tile)}</div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">{novenas.filter((n) => n.group === g).map(tile)}</div>
             </Section>
           ))}
         </>

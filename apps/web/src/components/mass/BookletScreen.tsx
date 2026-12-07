@@ -29,7 +29,7 @@ export function BookletScreen() {
     }
   };
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <div className="no-print">
         <ScreenHeader back="/misa/" title="Librito de la Misa" subtitle="Para imprimir y llevar a Misa: las respuestas, las posturas y una breve explicación de cada momento." />
         <div className="grid gap-3">

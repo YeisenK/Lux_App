@@ -100,6 +100,18 @@ export function AppShell({ children }: { children: ReactNode }) {
   const accounts = useAccountsMode() !== 'off';
   const secondary = SECONDARY.filter((i) => (ROUTE_READY[i.href] ?? true) && (accounts || i.href !== '/cuenta/'));
   const mainRef = useRef<HTMLElement>(null);
+  // Ancho real del área principal (sin la barra lateral ni la barra de desplazamiento): las cabeceras a sangre lo usan (.bleed-x).
+  const areaRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = areaRef.current;
+    if (!el) return;
+    const set = () => el.style.setProperty('--area-w', `${el.clientWidth}px`);
+    set();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   // Primera visita a esta ruta (para `.stagger`).
   const first = useMemo(() => !visited.has(path), [path]);
   useLayoutEffect(() => { visited.add(path); }, [path]);
@@ -158,8 +170,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </aside>
 
-      <div className="min-w-0 flex-1">
-        <main ref={mainRef} data-first-visit={first ? '' : undefined} className="mx-auto w-full max-w-5xl px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:px-10 md:pb-16 md:pt-10">{children}</main>
+      <div ref={areaRef} className="min-w-0 flex-1">
+        <main ref={mainRef} data-first-visit={first ? '' : undefined} className="mx-auto w-full max-w-6xl px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:px-10 md:pb-16 md:pt-10">{children}</main>
       </div>
 
       <EdgeSwipeBack mainRef={mainRef} path={path} />

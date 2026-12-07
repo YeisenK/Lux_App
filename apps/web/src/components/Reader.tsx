@@ -186,6 +186,8 @@ function ReaderInner() {
         </div>
       </header>
       <header className="sticky top-0 z-30 -mx-5 hidden border-b border-line bg-bg/95 px-5 pb-2 pt-1 backdrop-blur-xl md:-mx-10 md:block md:px-10">
+        {/* La barra comparte columna con el texto (mismo ancho y márgenes que el artículo). */}
+        <div className={`mx-auto ${margin}`}>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className="btn !px-2" aria-label="Capítulo anterior" disabled={!prev} onClick={goPrev}>
             <ChevronLeft />
@@ -216,6 +218,7 @@ function ReaderInner() {
         </div>
         <div className={gotoOpen ? 'mt-2' : 'hidden'}>
           <GoToBox version={version} label="Ir a" />
+        </div>
         </div>
       </header>
 

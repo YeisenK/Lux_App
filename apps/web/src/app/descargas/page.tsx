@@ -200,7 +200,7 @@ export default function Page() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-read">
       <ScreenHeader back="/mas/" title="Contenido" subtitle="Biblias, obras y el ciclo del versículo del día. Se guardan en este dispositivo y funcionan sin conexión. Las oraciones y el Rosario ya vienen incluidos." />
       <div className="mb-6">
         <StorageUsage refreshKey={usageKey} />

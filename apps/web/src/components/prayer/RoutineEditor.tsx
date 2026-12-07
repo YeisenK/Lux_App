@@ -42,7 +42,7 @@ export function RoutineEditor() {
   if (routine === undefined) return <div className="skeleton h-40 rounded-lg" aria-hidden />;
   if (routine === null || !id) {
     return (
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-read">
         <ScreenHeader back="/rutinas/" title="Rutina" />
         <EmptyState icon="hours" title="No encontramos esta rutina">Puede que se haya borrado. Vuelve a tus rutinas.</EmptyState>
       </div>
@@ -93,7 +93,7 @@ export function RoutineEditor() {
   const name = (k: string) => (cat ? itemTitle(cat, k) : k);
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-read">
       <ScreenHeader back="/rutinas/" title={routine.title || 'Rutina'} actions={list.length > 0 ? <a href={withBase(`/rezar/?r=${encodeURIComponent(routine.id)}`)} className="tap mr-2 inline-flex min-h-[44px] items-center rounded-lg bg-ink px-5 text-sm font-semibold text-ink-fg">Rezar</a> : undefined} />
 
       <Section>

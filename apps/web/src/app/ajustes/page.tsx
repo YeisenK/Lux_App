@@ -112,7 +112,7 @@ export default function Page() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ScreenHeader back="/mas/" title="Ajustes" subtitle="Apariencia, lectura, oración y tus datos. Todo se guarda en este dispositivo." />
       <AccountSettingsGroup />
 

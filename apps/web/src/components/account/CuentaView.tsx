@@ -95,7 +95,7 @@ function Signed({ user, expired, offline }: { user: NonNullable<ReturnType<typeo
           <span className="min-w-0 truncate text-[14px] text-white/85">{user.email}</span>
         </div>
       </ArtHeader>
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-read">
       {expired && <Banner tone="warn" className="auth-err mb-4">Tu sesión ha caducado. Tus cambios se guardan en este dispositivo. <Link href={`${ACCOUNT_ROUTES.entrar}?next=${encodeURIComponent(ACCOUNT_ROUTES.cuenta)}`} className="font-semibold underline">Entrar de nuevo</Link></Banner>}
       {offline && !expired && <Banner tone="info" className="auth-err mb-4">Sin conexión: mostramos los datos recordados de tu cuenta.</Banner>}
 

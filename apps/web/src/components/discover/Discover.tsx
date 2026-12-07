@@ -84,10 +84,10 @@ const seeAll = (href: string, label: string) => <Link href={href} className="tap
  * Cuadro del día de la galería: cabecera a sangre bajo el buscador (el arte llega a los bordes de la pantalla;
  * el degradado de lectura de `ArtCard` lleva el texto). Alto fijo (4:3) y, mientras no hay fecha, un esqueleto igual.
  */
-const HERO_CLS = '-mx-5 !w-[calc(100%+2.5rem)] md:!w-full !aspect-[4/3] !rounded-none !border-x-0 md:mx-0 md:!rounded-md md:!border-x';
+const HERO_CLS = '-mx-5 !w-[calc(100%+2.5rem)] md:!w-full !aspect-[4/3] lg:!aspect-[2/1] xl:!aspect-[5/2] !rounded-none !border-x-0 md:mx-0 md:!rounded-md md:!border-x';
 function ArtOfDay({ today }: { today: string | null }) {
   const first = useMemo(() => (today ? pickMany(GALLERY, today, 6, 'galeria')[0] : undefined), [today]);
-  if (!first) return <div aria-hidden className="-mx-5 mb-6 md:mx-0"><Skeleton className="aspect-[4/3] w-full !rounded-none md:!rounded-md" /></div>;
+  if (!first) return <div aria-hidden className="-mx-5 mb-6 md:mx-0"><Skeleton className="aspect-[4/3] w-full lg:aspect-[2/1] xl:aspect-[5/2] !rounded-none md:!rounded-md" /></div>;
   return (
     <div className="mb-6" data-testid="art-of-day">
       <ArtCard
@@ -289,7 +289,7 @@ export function Discover() {
   const show = (...ids: Cat[]) => cat === 'todo' || ids.includes(cat);
   const body = (children: ReactNode) => <div className="stagger">{children}</div>;
   return (
-    <div className="mx-auto max-w-2xl">
+    <div>
       <PageHeader eyebrow={today ? formatDayMonth(today) : ' '} title="Descubrir" className="animate-enter !mb-4" />
       <SearchBox />
       {show('arte') && <ArtOfDay today={today} />}

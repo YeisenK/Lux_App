@@ -18,7 +18,7 @@ export function Gallery() {
   }, [q, cat]);
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div>
       <ScreenHeader eyebrow="Arte sacro" title="Galería" subtitle={`${GALLERY.length} obras de dominio público que acompañan tu oración.`} back />
       <input
         type="search"
@@ -41,7 +41,7 @@ export function Gallery() {
       {list.length === 0 ? (
         <EmptyState title="Sin resultados">Prueba con otro título o autor.</EmptyState>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4" data-testid="gallery-grid">
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" data-testid="gallery-grid">
           {list.map((a) => (
             <li key={a.src}>
               <button type="button" onClick={() => setSel(a)} className="group block w-full text-left" aria-label={`${a.title}, ${a.artist}`}>

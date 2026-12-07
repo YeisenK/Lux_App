@@ -49,7 +49,7 @@ export function PrayerReader() {
   if (!cat || cat.empty) return <EmptyState icon="candle" title="Preparando el devocionario…">Las oraciones aún no están disponibles. Vuelve en unos instantes.</EmptyState>;
   if (!p) {
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-read">
         <ScreenHeader back="/orar/" title="Oración no encontrada" />
         <EmptyState icon="book" title="No encontramos esa oración" action={<Link href="/oraciones/" className="tap inline-flex min-h-[44px] items-center rounded-lg bg-fg px-5 text-sm font-medium text-bg">Ver todas las oraciones</Link>} />
       </div>
@@ -79,7 +79,7 @@ export function PrayerReader() {
   };
 
   return (
-    <article className="mx-auto max-w-2xl pb-8">
+    <article className="mx-auto max-w-read pb-8">
       <ArtHeader
         artKey={[`prayer:${p.id}`, `category:${p.categories[0] ?? 'default'}`, 'home:default']}
         back="/orar/"

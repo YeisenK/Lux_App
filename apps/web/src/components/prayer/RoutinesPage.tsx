@@ -62,7 +62,7 @@ export function RoutinesPage() {
   const missing = templates.filter((t) => !mine.some((r) => r.title === t.title));
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-read">
       <ScreenHeader back="/orar/" title="Mis rutinas" subtitle="Tu oración de cada día, ordenada a tu ritmo." />
 
       {!routines ? (

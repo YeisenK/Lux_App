@@ -45,7 +45,9 @@ const config: Config = {
         meta: ['0.8125rem', { lineHeight: '1.35' }],
         prayer: ['1.125rem', { lineHeight: '1.75' }],
       },
-      maxWidth: { reading: '65ch' },
+      // Sistema de anchos (docs/DISENO.md): `main` mide como máximo `6xl` (pantallas de listas y tarjetas, ancho de «página»);
+      // `read` es el ancho de lectura y oración (~65–72 caracteres) y `form` el de formularios y ajustes.
+      maxWidth: { reading: '65ch', read: '42rem', form: '36rem' },
       // Escala de radios (docs/DISENO.md): sm = etiquetas e insignias; md y lg = tarjetas, listas, botones y campos (14 px);
       // xl = hojas y piezas grandes; 2xl = buscadores y tarjetas protagonistas.
       borderRadius: { sm: '0.5rem', DEFAULT: '0.5rem', md: '0.875rem', lg: '0.875rem', xl: '1.125rem', '2xl': '1.375rem' },

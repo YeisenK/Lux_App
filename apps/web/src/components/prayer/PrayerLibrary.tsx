@@ -23,7 +23,7 @@ export function PrayerLibrary() {
   if (isLoading) return <Loading header back rows={6} />;
   if (!cat || cat.empty) {
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-read">
         <ScreenHeader back="/orar/" title="Oraciones" actions={<Link href="/oraciones/santos/" className="tap inline-flex min-h-[44px] items-center rounded-lg px-4 text-[14px] ring-1 ring-line hover:bg-sunken">Por santo</Link>} />
         <EmptyState icon="candle" title="Preparando el devocionario…">Las oraciones aún no están disponibles. Vuelve en unos instantes.</EmptyState>
       </div>
@@ -36,7 +36,7 @@ export function PrayerLibrary() {
   const groups = (current ? [current] : cat.categories).map((c) => ({ c, list: byCat(c.id) })).filter((g) => g.list.length);
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ArtHeader
         artKey={current ? `category:${current.id}` : 'home:default'}
         back="/orar/"

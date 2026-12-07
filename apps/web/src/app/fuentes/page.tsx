@@ -40,7 +40,7 @@ export default function Page() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-read">
       <ScreenHeader back="/mas/" title="Fuentes y licencias" subtitle="Cada paquete declara su edición, procedencia y licencia. El texto bíblico se distingue siempre de cualquier otro contenido por su categoría de autoridad." />
 
       <h2 className="mb-3 h-section">Instalados en este dispositivo</h2>

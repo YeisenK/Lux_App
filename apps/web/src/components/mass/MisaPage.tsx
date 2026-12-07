@@ -42,7 +42,7 @@ export function MisaPage() {
 
 function IndexView() {
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ArtHeader artKey={ART} back="/orar/" eyebrow="Formación y oración" title="La Santa Misa" subtitle="Qué decimos, por qué lo decimos y de qué pasajes de la Biblia viene cada momento." />
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -144,7 +144,7 @@ function PartView({ part }: { part: MassPart }) {
   const section = MASS_SECTIONS.find((s) => s.id === part.section)!;
   const firstOfSection = partsOf(section.id)[0]?.id === part.id;
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ArtHeader
         artKey={ART}
         back="/misa/"
@@ -242,7 +242,7 @@ function BibleItem({ refText, note }: { refText: string; note: string }) {
 
 function TopicView({ topic }: { topic: GuideTopic }) {
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ArtHeader artKey={ART} back="/misa/" eyebrow="La Santa Misa" title={topic.title} subtitle={topic.summary} />
       {topic.paragraphs && (
         <div className="space-y-4 text-[16px] leading-[1.7]">
@@ -289,7 +289,7 @@ function TopicView({ topic }: { topic: GuideTopic }) {
 
 function FollowView() {
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ArtHeader artKey={ART} back="/misa/" eyebrow="La Santa Misa" title="Seguir la Misa" subtitle="Las respuestas de todos van en negrita. Junto a cada momento, la postura." />
       <nav aria-label="Partes" className="sticky top-[var(--sat)] z-10 -mx-5 mb-4 flex gap-2 overflow-x-auto border-b border-line bg-bg/95 px-5 py-2 backdrop-blur md:-mx-10 md:px-10">
         {MASS_SECTIONS.map((s) => (

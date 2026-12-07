@@ -39,7 +39,7 @@ export function RoutineRoute() {
   if (routine === undefined || !done || !cat) return <div className="h-60 animate-pulse rounded-lg bg-sunken" aria-hidden />;
   if (!routine || routine.items.length === 0) {
     return (
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-read">
         <EmptyState icon="hours" title={routine ? 'Esta rutina está vacía' : 'No encontramos esa rutina'} action={<Link href="/rutinas/" className="btn btn-primary">Ir a Mis rutinas</Link>}>
           {routine ? 'Añade oraciones para poder rezarla paso a paso.' : 'Puede que se haya borrado. Elige o crea una en Mis rutinas.'}
         </EmptyState>
@@ -64,7 +64,7 @@ function RoutineIntro({ routine, doneSet, onStart }: { routine: RoutineRow; done
   const label = startLabel(routine.items, doneSet);
   return (
     <PrayerScreen focus>
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-read">
         <ArtHeader artKey={`moment:${tone}`} back="/orar/" eyebrow={routine.moment === 'any' ? 'Rutina' : `Rutina · ${MOMENT_LABEL[routine.moment].toLowerCase()}`} title={routine.title} subtitle={`${plural(n, 'oración', 'oraciones')} · unos ${minutes} min${d > 0 ? ` · ${d} de ${n} hechas hoy` : ''}`} />
         <ListGroup>
           {routine.items.map((k, i) => {

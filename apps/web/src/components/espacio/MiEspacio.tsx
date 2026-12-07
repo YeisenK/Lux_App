@@ -214,7 +214,7 @@ export function MiEspacio() {
   const dlLines = dl ? downloadsLines(dl) : [];
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div>
       <Hero week={week} headline={data && !stats.length ? headline(stats, !!user) : user ? 'Tu oración, tus lecturas y tus descargas. Sincronizado con tu cuenta.' : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
       <AccountCard />
       <PreloadNotice compact />
@@ -227,6 +227,8 @@ export function MiEspacio() {
           { icon: 'image', label: 'Fondos', href: '/fondos/' },
         ]}
       />
+      {/* En escritorio ancho, las secciones fluyen en dos columnas (.cols-flow). */}
+      <div className="cols-flow">
       {data && (
         <Rise i={3}><FirstSteps
           steps={[
@@ -356,6 +358,8 @@ export function MiEspacio() {
           <ListRow title="Acerca de Lux" detail={user ? 'Código abierto · sincronizado con tu cuenta' : 'Código abierto, sin cuenta, todo en tu dispositivo'} href="/fuentes/" />
         </ListGroup>
       </Section></Rise>
+
+      </div>
 
       <p className="mt-2 flex items-center justify-center gap-2 pb-2 text-[12px] text-muted">
         <LuxLogo size={16} showName={false} className="text-muted" /> Lux · «Yo soy la luz del mundo» (Jn 8,12)

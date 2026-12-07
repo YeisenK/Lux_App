@@ -433,6 +433,27 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 .roll-strip { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(var(--d, 0) * -1.1em)); transition: transform 520ms var(--ease-out); transition-delay: var(--roll-delay, 0ms); }
 .roll-strip > span { display: block; height: 1.1em; line-height: 1.1em; }
 
+/*
+ * Cabeceras a sangre (ArtHeader, PrayerScreen) en tableta y escritorio: ocupan todo el ancho del área principal aunque
+ * `main` y la columna de la pantalla sean más estrechas, y el relleno devuelve el contenido a la columna.
+ * Se usa como `md:bleed-x`. Debe ir dentro de una columna centrada en el área. `--area-w` lo mide AppShell (sin barra de desplazamiento).
+ */
+:root { --area-w: 100vw; }
+@media (min-width: 768px) { :root { --area-w: calc(100vw - 4.75rem); } }
+@media (min-width: 1024px) { :root { --area-w: calc(100vw - 16rem); } }
+@layer utilities {
+  .bleed-x { width: var(--area-w); margin-inline: calc(50% - var(--area-w) / 2); padding-inline: calc(var(--area-w) / 2 - 50%); }
+}
+
+/*
+ * Secciones apiladas que fluyen en dos columnas cuando el área es ancha (≥ 1280 px de ventana). Cada hijo directo
+ * es un bloque indivisible; el orden de lectura baja por la primera columna y sigue por la segunda.
+ */
+@media (min-width: 1280px) {
+  .cols-flow { column-count: 2; column-gap: 2.5rem; }
+  .cols-flow > * { break-inside: avoid; }
+}
+
 /* ---- Parallax de las cabeceras de arte (ArtHeader). ---- */
 .art-parallax { will-change: transform; transform-origin: 50% 0; }
 

@@ -142,7 +142,7 @@ export function NovenaDetail() {
   const novena: Novena | undefined = cat?.novenaById.get(id);
   if (!cat || !novena) {
     return (
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-read">
         <ScreenHeader back="/novenas/" title="Novena" />
         <EmptyState icon="candle" title="No encontramos esta novena" action={<Link href="/novenas/" className={btnGhost}>Ver todas las novenas</Link>}>Puede que el devocionario todavía se esté instalando.</EmptyState>
       </div>
@@ -188,7 +188,7 @@ export function NovenaDetail() {
       else router.replace(href());
     };
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-read">
         <ArtHeader artKey={`novena:${id}`} back={href()} eyebrow={`${novena.title} · Día ${dayParam} de ${total}`} title={d.title ?? `Día ${dayParam}`} actions={actions} meta={p ? <NineDays className="text-white" done={p.done} current={dayParam} total={total} look={settings.rosaryLook} /> : undefined} />
         <div className="mb-6 flex items-center gap-1.5" role="group" aria-label="Días de la novena">
           {novena.days.map((x) => (
@@ -238,7 +238,7 @@ export function NovenaDetail() {
 
   // ── Introducción ──────────────────────────────────────────────────
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <ArtHeader
         artKey={`novena:${id}`}
         back="/novenas/"

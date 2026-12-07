@@ -318,7 +318,7 @@ export function SkeletonHeader({ back = false, subtitle = true }: { back?: boole
 
 /** Tarjeta protagonista (`ArtCard` hero / `HeroCard`). */
 export function SkeletonHero({ className = '', art = true }: { className?: string; art?: boolean }) {
-  return <Skeleton className={`w-full rounded-md ${art ? 'aspect-[16/10]' : 'h-40'} ${className}`} />;
+  return <Skeleton className={`w-full rounded-md ${art ? 'aspect-[16/10] lg:aspect-[2/1] xl:aspect-[5/2]' : 'h-40'} ${className}`} />;
 }
 
 /** Cuadrícula de teselas de arte (`ArtCard` fluid, 4:5) a dos columnas. */
@@ -388,7 +388,7 @@ export function Loading({ children = 'Cargando…', rows = 3, variant = 'list', 
   search?: boolean;
 }) {
   return (
-    <div role="status" className="mx-auto max-w-2xl py-2">
+    <div role="status" className="mx-auto max-w-read py-2">
       <span className="sr-only">{children}</span>
       {header && <SkeletonHeader back={back} subtitle={variant !== 'reader'} />}
       {search && <Skeleton className="mb-5 h-[52px] w-full rounded-2xl" />}
@@ -456,7 +456,7 @@ function ArtByKey({ artKey, blur = false, eager = false, sizes }: { artKey: ArtK
 /** `sizes` de las tarjetas: las grandes ocupan el ancho de la columna; las pequeñas no piden HD. */
 const ART_SIZES = { hero: '(min-width: 768px) 720px, 100vw', wide: '(min-width: 768px) 720px, 100vw', tile: '(min-width: 768px) 240px, 50vw' } as const;
 
-const ART_SIZE = { hero: 'aspect-[16/10] w-full', tile: 'aspect-[4/5] w-[156px] shrink-0', wide: 'aspect-[16/9] w-full' } as const;
+const ART_SIZE = { hero: 'aspect-[16/10] w-full lg:aspect-[2/1] xl:aspect-[5/2]', tile: 'aspect-[4/5] w-[156px] shrink-0', wide: 'aspect-[16/9] w-full lg:aspect-[2/1] xl:aspect-[5/2]' } as const;
 
 /** Tarjeta con arte a sangre y velo inferior bajo el texto; sin arte, superficie lisa con filete litúrgico. */
 export function ArtCard({ artKey, title, subtitle, label, progress, size = 'tile', fluid, href, onClick, children, className = '' }: {
@@ -527,7 +527,7 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
   return (
     <>
     {bar}
-    <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 flex min-h-[19.5rem] flex-col overflow-hidden rounded-b-[28px] bg-night px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:-mx-10 md:-mt-10 md:min-h-[17rem] md:rounded-b-[32px] md:px-10 md:pt-10 ${className}`}>
+    <header className={`theme-prayer relative -mx-5 -mt-[max(1.25rem,var(--sat))] mb-6 flex min-h-[19.5rem] flex-col overflow-hidden rounded-b-[28px] bg-night px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:bleed-x md:-mt-10 md:min-h-[17rem] md:rounded-none md:pt-10 ${className}`}>
       {/* Arte nítido y a opacidad completa, a sangre; respeta el `focus` del cuadro. Sin desenfoque. */}
       <div ref={artRef} className="absolute inset-0" aria-hidden>
         <ParallaxLayer>
@@ -560,7 +560,7 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
 export function PrayerScreen({ children, artKey, className = '', focus = false }: { children: ReactNode; artKey?: ArtKey; className?: string; /** Modo oración: al leer se retiran las barras (lib/motion/focusMode.ts). */ focus?: boolean }) {
   useReadingFocus(focus);
   return (
-    <div className={`theme-prayer relative -mx-5 -mb-[calc(7rem+var(--sab))] -mt-[max(1.25rem,var(--sat))] min-h-dvh overflow-hidden px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:-mx-10 md:-mb-16 md:-mt-10 md:px-10 md:pb-16 md:pt-10 ${className}`}>
+    <div className={`theme-prayer relative -mx-5 -mb-[calc(7rem+var(--sab))] -mt-[max(1.25rem,var(--sat))] min-h-dvh overflow-hidden px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:bleed-x md:-mb-16 md:-mt-10 md:pb-16 md:pt-10 ${className}`}>
       {artKey && (
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[18rem] md:h-80" aria-hidden>
           <ArtByKey artKey={artKey} eager />

@@ -70,7 +70,7 @@ export function PrayerHub() {
 
   return (
     <PrayerScreen artKey={`set:${today}`}>
-      <div className="mx-auto max-w-3xl">
+      <div>
         <PageHeader
           title={moment ? MOMENT_GREETING[moment] : 'Orar'}
           className="!mb-5"

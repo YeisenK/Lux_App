@@ -110,7 +110,7 @@ function TodayInner({ date, today }: { date: string; today: string }) {
   };
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-read">
       <PageHeader eyebrow="Hoy" title={formatLongDate(date)} titleTestId="today-date" className="animate-rise-in !mb-5" />
 
       <nav aria-label="Días" className="mb-4 flex items-center justify-between gap-2">
