@@ -36,7 +36,9 @@ export function parsePack(text: string): ContentPack {
 }
 
 export function resolvePackUrl(catalogUrl: string, entryUrl: string): string {
-  return new URL(entryUrl, catalogUrl).toString();
+  // El catálogo puede ser una ruta del propio sitio (`/lux/content/catalog.json`): se resuelve contra la página.
+  const page = typeof location !== 'undefined' && /^https?:/.test(location.href) ? location.href : 'http://localhost/';
+  return new URL(entryUrl, new URL(catalogUrl, page)).toString();
 }
 
 export interface DownloadOptions {

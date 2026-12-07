@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/sync-bundled-packs.mjs && next dev -p 3000",
     "sync-packs": "node scripts/sync-bundled-packs.mjs",
-    "build": "node scripts/sync-bundled-packs.mjs && node scripts/copy-pdf-worker.mjs && next build && node scripts/build-sw.mjs",
+    "build": "node scripts/sync-bundled-packs.mjs && node scripts/copy-pdf-worker.mjs && next build && node scripts/build-sw.mjs && node scripts/copy-content.mjs",
     "start": "node scripts/serve-out.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "next lint",

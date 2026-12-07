@@ -2,10 +2,10 @@
  * Fondos de pantalla descargables (no vienen en el APK). Catálogo y archivos en `content/wallpapers/`
  * del repositorio, servidos desde GitHub como los paquetes de contenido. Ver docs/FONDOS.md.
  */
-import { OFFICIAL_CATALOG_URL } from '@bc/shared';
+import { wallpapersBase } from '../content';
 import { sha256Hex } from '../packs/pack';
 
-export const WALLPAPERS_BASE = new URL('wallpapers/', OFFICIAL_CATALOG_URL).toString();
+export const WALLPAPERS_BASE = wallpapersBase();
 export const WALLPAPERS_CATALOG_URL = WALLPAPERS_BASE + 'wallpapers.json';
 const CACHE = 'lux-wallpapers-v1';
 const CATALOG_KEY = 'https://lux.local/wallpapers/catalog.json';

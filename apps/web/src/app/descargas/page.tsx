@@ -12,7 +12,8 @@ import { useSettings } from '@/hooks/useSettings';
 import { formatBytes } from '@/lib/chapters';
 import { BUSY_BACK_EVENT, setBusy } from '@/lib/native/busy';
 import { getDb } from '@/lib/db';
-import { installFromCatalog, installFromFile, uninstall, type Phase } from '@/lib/packs/service';
+import { PreloadNotice } from '@/components/PreloadNotice';
+import { installFromCatalog,installFromFile, uninstall, type Phase } from '@/lib/packs/service';
 import { addRepository, fetchCatalog, listRepositories, removeRepository } from '@/lib/repositories';
 import { toast } from '@/lib/toast';
 import { hapticFor } from '@/lib/native/haptics';
@@ -204,6 +205,7 @@ export default function Page() {
       <div className="mb-6">
         <StorageUsage refreshKey={usageKey} />
       </div>
+      <PreloadNotice />
 
       {catalogs.some((c) => c.isLoading) && <Loading rows={4}>Cargando catálogos…</Loading>}
       {catalogs.map((c, i) =>

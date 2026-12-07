@@ -20,6 +20,7 @@ import { streak as prayerStreak } from '@/lib/prayers/routines';
 import { listFavorites } from '@/lib/prayers/favorites';
 import { totalBookBytes } from '@/lib/library/store';
 import { formatMB } from '@/lib/wallpapers/catalog';
+import { PreloadNotice } from '@/components/PreloadNotice';
 import { LibrarySection } from './LibrarySection';
 import { useWallpapers } from './useWallpapers';
 import './espacio.css';
@@ -216,6 +217,7 @@ export function MiEspacio() {
     <div className="mx-auto max-w-2xl">
       <Hero week={week} headline={data && !stats.length ? headline(stats) : user ? 'Tu oración, tus lecturas y tus descargas. Sincronizado con tu cuenta.' : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
       <AccountCard />
+      <PreloadNotice compact />
       <Stats stats={stats} />
       <QuickActions
         items={[
