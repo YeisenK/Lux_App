@@ -1,0 +1,19 @@
+/* Movimiento de las pantallas de acceso y cuenta. Solo transform y opacity; «reducir movimiento» lo anula todo. */
+@keyframes auth-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes auth-err { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes auth-pop { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+@keyframes auth-halo { 0% { opacity: .5; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes auth-ping { 0% { opacity: .6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
+
+.auth-rise { animation: auth-rise var(--dur-slow) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+.auth-err { animation: auth-err var(--dur-base) var(--ease-out) backwards; }
+.auth-pop { animation: auth-pop var(--dur-base) var(--ease-spring) backwards; animation-delay: 120ms; }
+.auth-halo { animation: auth-halo 2.4s var(--ease-out) infinite; }
+.auth-ping { animation: auth-ping 1.4s var(--ease-out) infinite; }
+/* El cuadro de la cabecera respira muy despacio (parallax mínimo, sin reflow). */
+.auth-art img { transform-origin: 50% 40%; animation: auth-zoom 18s ease-out both; }
+@keyframes auth-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-rise, .auth-err, .auth-pop, .auth-halo, .auth-ping, .auth-art img { animation: none !important; }
+}
