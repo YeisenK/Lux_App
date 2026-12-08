@@ -92,13 +92,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Inmaculada Concepción",
     "artist": "Giovanni Battista Tiepolo",
     "year": "h. 1767-1768",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_The_Immaculate_Conception_-_WGA22365.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Immaculate_Conception,_by_Giovanni_Battista_Tiepolo,_from_Prado_in_Google_EarthFXD.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.47,
-      0.223
+      0.46,
+      0.28
     ]
   },
   {
@@ -145,13 +145,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Visitación",
     "artist": "Rogier van der Weyden",
     "year": "1435-1440",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Visitation_-_WGA25716.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Heimsuchung.jpeg",
     "license": "Public domain",
     "focus": "50% 45%",
     "ratio": 0.799,
     "poi": [
-      0.44,
-      0.309
+      0.45,
+      0.328
     ]
   },
   {
@@ -267,13 +267,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Transfiguración",
     "artist": "Rafael Sanzio",
     "year": "1516-1520",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl,_La_Transfiguration,_1518%E2%80%931520,_huile_sur_bois,_405_%C3%97_278_cm,_Mus%C3%A9es_du_Vatican,_Pinacoth%C3%A8que,_inv._4.jpg",
     "license": "Public domain",
     "focus": "50% 30%",
     "ratio": 0.8,
     "poi": [
-      0.48,
-      0.108
+      0.42,
+      0.166
     ]
   },
   {
@@ -455,13 +455,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La luz del mundo",
     "artist": "William Holman Hunt",
     "year": "1851-1853",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hunt,_William_Homan_-_The_Light_of_the_World_-_1853-54.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hunt-light-of-the-world.jpeg",
     "license": "Public domain",
     "focus": "50% 25%",
-    "ratio": 0.8,
+    "ratio": 0.799,
     "poi": [
-      0.51,
-      0.392
+      0.52,
+      0.365
     ]
   },
   {
@@ -598,16 +598,16 @@ const ENTRIES: ArtEntry[] = [
       "saint:antonio-de-padua"
     ],
     "src": "/art/novena-san-antonio-de-padua.webp",
-    "title": "La visión de san Antonio de Padua",
-    "artist": "Bartolomé Esteban Murillo",
-    "year": "1656",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_visi%C3%B3n_de_San_Antonio,_de_Bartolom%C3%A9_Esteban_Murillo_(Capilla_de_San_Antonio_de_la_catedral_de_Sevilla).jpg",
+    "title": "San Antonio de Padua con el Niño",
+    "artist": "Francisco de Zurbarán",
+    "year": "h. 1640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_034.jpg",
     "license": "Public domain",
     "focus": "50% 45%",
     "ratio": 0.8,
     "poi": [
-      0.7,
-      0.603
+      0.31,
+      0.355
     ]
   },
   {
@@ -638,13 +638,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Francisco de Asís en éxtasis",
     "artist": "Francisco de Zurbarán",
     "year": "h. 1635-1640",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_San_francisco_de_As%C3%ADs_en_%C3%A9xtasis.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_de_Asis_en_%C3%A9xtasis_-_Francisco_de_Zurbar%C3%A1n.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.49,
-      0.187
+      0.48,
+      0.18
     ]
   },
   {
@@ -672,15 +672,15 @@ const ENTRIES: ArtEntry[] = [
     ],
     "src": "/art/novena-san-jose.webp",
     "title": "San José con el Niño",
-    "artist": "Bartolomé Esteban Murillo",
-    "year": "h. 1670-1675",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo-san_jose_con_el_ni%C3%B1o.jpg",
+    "artist": "Guido Reni",
+    "year": "h. 1640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Saint_Joseph_and_the_Christ_Child_-_96.1565_-_Museum_of_Fine_Arts.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.8,
+    "ratio": 0.83,
     "poi": [
-      0.46,
-      0.348
+      0.45,
+      0.36
     ]
   },
   {
@@ -764,13 +764,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Tobías y el ángel (san Rafael)",
     "artist": "Taller de Verrocchio",
     "year": "h. 1470-1475",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Verrocchio_workshop_-_Tobias_and_the_Angel_-_NG.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Verocchio_-_Tobias_and_the_Angel.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.43,
-      0.154
+      0.42,
+      0.163
     ]
   },
   {
@@ -1198,13 +1198,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Las muy ricas horas del duque de Berry",
     "artist": "Hermanos de Limbourg",
     "year": "h. 1412-1416",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_-_Janvier.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_Janvier-2.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.89,
+    "ratio": 0.815,
     "poi": [
-      0.47,
-      0.34
+      0.51,
+      0.35
     ]
   },
   {
@@ -1215,13 +1215,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La institución de la Eucaristía",
     "artist": "Fra Angelico",
     "year": "h. 1442",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_Institution_of_the_Eucharist_(Cell_35)_-_WGA00549.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Comunione_degli_apostoli,_cella_35.jpg",
     "license": "Public domain",
     "focus": "50% 50%",
-    "ratio": 1.233,
+    "ratio": 1.314,
     "poi": [
-      0.6,
-      0.44
+      0.61,
+      0.4
     ]
   },
   {
@@ -1250,13 +1250,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "El regreso del hijo pródigo",
     "artist": "Rembrandt",
     "year": "h. 1669",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.21,
-      0.439
+      0.16,
+      0.492
     ]
   },
   {
@@ -1361,8 +1361,8 @@ const ENTRIES: ArtEntry[] = [
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.2,
-      0.423
+      0.4,
+      0.38
     ]
   },
   {
@@ -1575,13 +1575,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "El filósofo en meditación",
     "artist": "Rembrandt",
     "year": "1632",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Philosopher_in_Meditation_(cleaned).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_038.jpg",
     "license": "Public domain",
     "focus": "50% 50%",
-    "ratio": 1.204,
+    "ratio": 1.167,
     "poi": [
-      0.9,
-      0.69
+      0.67,
+      0.62
     ]
   },
   {
@@ -1626,13 +1626,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Magdalena de la llama humeante",
     "artist": "Georges de La Tour",
     "year": "h. 1640",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_-_La_Madeleine_%C3%A0_la_veilleuse_dite_La_Madeleine_Terff,_vers_1642_-_1644,_RF_1949_11.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_007.jpg",
     "license": "Public domain",
     "focus": "50% 45%",
     "ratio": 0.8,
     "poi": [
-      0.27,
-      0.321
+      0.43,
+      0.243
     ]
   },
   {
@@ -1742,13 +1742,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Sagrada Familia con ángeles",
     "artist": "Rembrandt",
     "year": "1645",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Holy_Family_with_Angels_-_WGA19128.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holy_family_with_angels.jpeg",
     "license": "Public domain",
     "focus": "50% 50%",
     "ratio": 0.8,
     "poi": [
-      0.56,
-      0.52
+      0.63,
+      0.417
     ]
   },
   {
@@ -1823,10 +1823,10 @@ const ENTRIES: ArtEntry[] = [
     "title": "El Bautismo de Cristo",
     "artist": "Verrocchio y Leonardo da Vinci",
     "year": "h. 1475",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Verrocchio,_Leonardo_da_Vinci_-_Baptism_of_Christ_-_Uffizi.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Verrocchio,_Leonardo_da_Vinci_-_Battesimo_di_Cristo.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.84,
+    "ratio": 0.851,
     "poi": [
       0.48,
       0.29
@@ -1908,13 +1908,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Miguel y el dragón",
     "artist": "Rafael Sanzio",
     "year": "h. 1503-1505",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_St_Michael_and_the_Dragon_-_WGA18633.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Michel_et_le_Dragon_-_Rapha%C3%ABl_-_Mus%C3%A9e_du_Louvre_Peintures_INV_608_;_MR_439.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.865,
+    "ratio": 0.869,
     "poi": [
       0.47,
-      0.29
+      0.32
     ]
   },
   {
@@ -2027,13 +2027,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Cristo bendiciendo",
     "artist": "Giovanni Bellini",
     "year": "h. 1500",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Bellini_-_Blessing_Christ_-_WGA1635.jpg",
-    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blessing_Christ_by_Giovanni_Bellini_(Louvre_RF_2039).jpg",
+    "license": "CC0",
     "focus": "50% 40%",
-    "ratio": 0.8,
+    "ratio": 0.799,
     "poi": [
-      0.46,
-      0.295
+      0.47,
+      0.297
     ]
   },
   {
@@ -2092,13 +2092,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "El Santo Entierro",
     "artist": "Caravaggio",
     "year": "1603-1604",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Entombment_of_Christ.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
       0.45,
-      0.434
+      0.285
     ]
   },
   {
@@ -2160,13 +2160,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La casa de Nazaret",
     "artist": "Francisco de Zurbarán",
     "year": "h. 1640",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_casa_de_Nazaret,_por_Zurbar%C3%A1n.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_054.jpg",
     "license": "Public domain",
     "focus": "50% 50%",
     "ratio": 1.333,
     "poi": [
       0.449,
-      0.38
+      0.37
     ]
   },
   {
@@ -2194,13 +2194,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Los desposorios de la Virgen",
     "artist": "Rafael Sanzio",
     "year": "1504",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_-_Spozalizio_-_Web_Gallery_of_Art.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D1%84%D0%B0%D1%8D%D0%BB%D1%8C._%D0%9E%D0%B1%D1%80%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B4%D0%B5%D0%B2%D1%8B_%D0%9C%D0%B0%D1%80%D0%B8%D0%B8.png",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.4,
-      0.484
+      0.55,
+      0.485
     ]
   },
   {
@@ -2297,13 +2297,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La vocación de san Mateo",
     "artist": "Caravaggio",
     "year": "1599-1600",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio,_Michelangelo_Merisi_da_-_The_Calling_of_Saint_Matthew_-_1599-1600_(hi_res).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_(1571-1610)_-_De_roeping_van_Matte%C3%BCs_(1599-1600)_-_Rome_San_Luigi_dei_Francesi_10-01-2011_12-07-56.png",
     "license": "Public domain",
     "focus": "50% 50%",
-    "ratio": 1.068,
+    "ratio": 0.99,
     "poi": [
-      0.31,
-      0.47
+      0.41,
+      0.49
     ]
   },
   {
@@ -2382,13 +2382,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Cristo curando a un ciego",
     "artist": "El Greco",
     "year": "h. 1570",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Christ_Healing_the_Blind_-_WGA10420.jpg",
-    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christ_Healing_the_Blind_MET_DT407.jpg",
+    "license": "CC0",
     "focus": "50% 50%",
-    "ratio": 1.277,
+    "ratio": 1.222,
     "poi": [
-      0.64,
-      0.75
+      0.63,
+      0.72
     ]
   },
   {
@@ -2518,13 +2518,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Última Cena",
     "artist": "Tintoretto",
     "year": "1592-1594",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacopo_Tintoretto_-_The_Last_Supper_-_WGA22649.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tintoretto,_Jacopo_-_Ultima_cena_-_San_Giorgio_Maggiore.jpg",
     "license": "Public domain",
     "focus": "50% 50%",
     "ratio": 1.333,
     "poi": [
-      0.216,
-      0.44
+      0.444,
+      0.43
     ]
   },
   {
@@ -2552,13 +2552,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Agustín",
     "artist": "Philippe de Champaigne",
     "year": "h. 1645-1650",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_Saint_Augustine_-_LACMA_-_without_frame.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
     "license": "Public domain",
     "focus": "50% 35%",
     "ratio": 0.8,
     "poi": [
-      0.57,
-      0.206
+      0.56,
+      0.214
     ]
   },
   {
@@ -2586,13 +2586,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Mateo y el ángel",
     "artist": "Rembrandt",
     "year": "1661",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Evangelist_Matthew_Inspired_by_an_Angel.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_049.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.8,
+    "ratio": 0.806,
     "poi": [
-      0.48,
-      0.327
+      0.35,
+      0.29
     ]
   },
   {
@@ -2620,13 +2620,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Los cuatro evangelistas",
     "artist": "Pedro Pablo Rubens",
     "year": "h. 1614",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Four_Evangelists_-_WGA20197.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_four_Evangelists_(1614).jpg",
     "license": "Public domain",
     "focus": "50% 45%",
-    "ratio": 1.227,
+    "ratio": 1.216,
     "poi": [
-      0.66,
-      0.25
+      0.51,
+      0.33
     ]
   },
   {
@@ -2781,14 +2781,14 @@ const ENTRIES: ArtEntry[] = [
     ],
     "src": "/art/book-doc.libro-de-la-vida-teresa.webp",
     "title": "Santa Teresa de Jesús",
-    "artist": "Fray Juan de la Miseria",
-    "year": "1576",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teresa_de_Jes%C3%BAs_(cropped).jpg",
+    "artist": "Alfred Dehodencq, según fray Juan de la Miseria",
+    "year": "h. 1850-1860",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Teresa_de_Jes%C3%BAs_(Ayuntamiento_de_Sevilla).jpg",
     "license": "Public domain",
     "focus": "50% 35%",
-    "ratio": 0.816,
+    "ratio": 0.95,
     "poi": [
-      0.5,
+      0.49,
       0.32
     ]
   },
@@ -2994,10 +2994,10 @@ const ENTRIES: ArtEntry[] = [
     "title": "El Llanto sobre Cristo muerto",
     "artist": "Giotto",
     "year": "h. 1305",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-36-_-_Lamentation_(The_Mourning_of_Christ)_adj.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Compianto_sul_Cristo_morto.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 1.082,
+    "ratio": 1.064,
     "poi": [
       0.49,
       0.54
@@ -3114,13 +3114,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La visión de san Agustín",
     "artist": "Vittore Carpaccio",
     "year": "h. 1502",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vittore_carpaccio,_visione_di_sant%27agostino_01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vittore_Carpaccio_026.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 1.332,
     "poi": [
-      0.76,
-      0.36
+      0.746,
+      0.38
     ]
   },
   {
@@ -3229,13 +3229,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "El arcángel Rafael deja a Tobías y su familia",
     "artist": "Rembrandt",
     "year": "1637",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_De_aartsengel_verlaat_Tobias_en_zijn_gezin._1637.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_036.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.8,
+    "ratio": 0.799,
     "poi": [
-      0.31,
-      0.547
+      0.32,
+      0.541
     ]
   },
   {
@@ -3582,13 +3582,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Lucas pintando a la Virgen",
     "artist": "El Greco",
     "year": "1560-1567",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_St_Luke_Painting_the_Virgin.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_St_Luke_Painting_the_Virgin_-_Google_Art_Project.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.799,
     "poi": [
       0.72,
-      0.304
+      0.311
     ]
   },
   {
@@ -3599,10 +3599,14 @@ const ENTRIES: ArtEntry[] = [
     "title": "La consumación del Imperio",
     "artist": "Thomas Cole",
     "year": "1836",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Consummation_of_the_Empire_-_WGA05143.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 1.332
+    "ratio": 1.333,
+    "poi": [
+      0.223,
+      0.71
+    ]
   },
   {
     "keys": [
@@ -3697,13 +3701,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Cristo en Getsemaní",
     "artist": "Carl Heinrich Bloch",
     "year": "1873",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_Gethsemane.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gethsemane_Carl_Bloch.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.8,
+    "ratio": 0.834,
     "poi": [
-      0.54,
-      0.47
+      0.52,
+      0.43
     ]
   },
   {
@@ -3727,10 +3731,10 @@ const ENTRIES: ArtEntry[] = [
     "title": "Moisés rompe las Tablas de la Ley",
     "artist": "Rembrandt",
     "year": "1659",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_Smashing_the_Tablets_of_the_Law_-_WGA19132.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.813,
+    "ratio": 0.801,
     "poi": [
       0.5,
       0.46
@@ -3897,13 +3901,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Virgen Dolorosa",
     "artist": "Tiziano",
     "year": "h. 1555",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Mater_Dolorosa_-_WGA22818.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Mater_Dolorosa_with_her_Hands_apart.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.815,
+    "ratio": 0.799,
     "poi": [
       0.44,
-      0.28
+      0.275
     ]
   },
   {
@@ -3948,13 +3952,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "El triunfo del Nombre de Jesús",
     "artist": "Baciccio",
     "year": "1676-1679",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baciccio,_The_Triumph_of_the_Name_of_Jesus,_1676-79.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Triumph_of_the_Name_of_Jesus,_by_Il_Baciccio_(Giovanni_Battista_Gaulli),_1676-1679,_oil_on_paper,_study_for_ceiling_of_Il_Gesu_in_Rome_-_Princeton_University_Art_Museum_-_DSC06514.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.799,
     "poi": [
-      0.53,
-      0.459
+      0.55,
+      0.291
     ]
   },
   {
@@ -4012,13 +4016,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Jerónimo en su estudio",
     "artist": "Antonello da Messina",
     "year": "h. 1475",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_St_Jerome_in_his_Study_-_WGA0759.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_St_Jerome_in_his_study_-_National_Gallery_LondonFXD.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.799,
     "poi": [
-      0.59,
-      0.514
+      0.58,
+      0.573
     ]
   },
   {
@@ -4028,14 +4032,14 @@ const ENTRIES: ArtEntry[] = [
     "src": "/art/prayer-suscipe-san-ignacio.webp",
     "title": "La gloria de san Ignacio de Loyola",
     "artist": "Pedro Pablo Rubens",
-    "year": "1616",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Detail_-_Glory_of_St_Ignatius_of_Loyola_-_Rubens_-_1616_-_KHM_-_Vienna.jpg",
+    "year": "h. 1617-1618",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens33.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.799,
     "poi": [
-      0.41,
-      0.548
+      0.43,
+      0.26
     ]
   },
   {
@@ -4059,10 +4063,10 @@ const ENTRIES: ArtEntry[] = [
     "title": "Las espigadoras",
     "artist": "Jean-François Millet",
     "year": "1857",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_(II)_-_The_Gleaners_-_WGA15691.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 1.328
+    "ratio": 1.333
   },
   {
     "keys": [
@@ -4089,12 +4093,12 @@ const ENTRIES: ArtEntry[] = [
     "title": "El juicio de Salomón",
     "artist": "Nicolas Poussin",
     "year": "1649",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Jugement_de_Salomon_-_1649_-_Nicolas_Poussin_-_Louvre_-_INV_7277_;_MR_2316.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Jugement_de_Salomon_-_1649_-_Nicolas_Poussin_-_Louvre_-_INV_7277_;_MR_2316_(2).jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 1.333,
+    "ratio": 1.332,
     "poi": [
-      0.59,
+      0.589,
       0.56
     ]
   },
@@ -4119,13 +4123,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Niño con peonza",
     "artist": "Jean-Siméon Chardin",
     "year": "1738",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_A_Child_with_a_Teetotum_-_WGA04755.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%27Enfant_au_toton_-_Jean_Baptiste_Sim%C3%A9on_Chardin_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1705.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 1.156,
+    "ratio": 1.144,
     "poi": [
       0.61,
-      0.3
+      0.31
     ]
   },
   {
@@ -4153,13 +4157,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Sebastián cuidado por santa Irene",
     "artist": "Georges de La Tour",
     "year": "h. 1649",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_St_Sebastien_Attended_by_St_Irene_-_WGA12342.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_003.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
       0.49,
-      0.296
+      0.288
     ]
   },
   {
@@ -4187,13 +4191,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La novia judía",
     "artist": "Rembrandt",
     "year": "h. 1665",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_Portret_van_een_paar_als_oudtestamentische_figuren,_genaamd_%27Het_Joodse_bruidje%27_-_Google_Art_ProjectFXD.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 1.332,
+    "ratio": 1.333,
     "poi": [
-      0.457,
-      0.22
+      0.468,
+      0.23
     ]
   },
   {
@@ -4204,13 +4208,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Ana y Tobit ciego",
     "artist": "Rembrandt",
     "year": "h. 1630",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27Anna_and_the_Blind_Tobit%27_by_Rembrandt,_c._1630_(1).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_160.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.44,
-      0.598
+      0.91,
+      0.808
     ]
   },
   {
@@ -4220,14 +4224,14 @@ const ENTRIES: ArtEntry[] = [
     "src": "/art/prayer-oracion-por-los-amigos.webp",
     "title": "La Visitación",
     "artist": "Pontormo",
-    "year": "1514-1516",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pontormo-visitation-after-restorationRGB.jpg",
+    "year": "1528-1529",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacopo_Pontormo_037.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
     "ratio": 0.8,
     "poi": [
-      0.46,
-      0.18
+      0.47,
+      0.273
     ]
   },
   {
@@ -4468,13 +4472,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Noli me tangere",
     "artist": "Tiziano",
     "year": "h. 1514",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Noli_me_tangere_-_WGA22737.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Noli_me_Tangere_-_Google_Art_ProjectFXD.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.831,
+    "ratio": 0.834,
     "poi": [
-      0.55,
-      0.48
+      0.44,
+      0.57
     ]
   },
   {
@@ -4519,13 +4523,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Sagrada Familia con san Juanito",
     "artist": "Bartolomé Esteban Murillo",
     "year": "h. 1650",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_-_Holy_Family_with_the_Infant_St_John_-_WGA16368.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_007.jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.809,
+    "ratio": 0.811,
     "poi": [
-      0.45,
-      0.48
+      0.47,
+      0.79
     ]
   },
   {
@@ -4536,13 +4540,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "La Adoración de los Reyes Magos",
     "artist": "Diego Velázquez",
     "year": "1619",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_The_Adoration_of_the_Magi_-_WGA24359.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_Adoraci%C3%B3n_de_los_Reyes_(Museo_del_Prado,_1619).jpg",
     "license": "Public domain",
     "focus": "50% 40%",
-    "ratio": 0.8,
+    "ratio": 0.799,
     "poi": [
-      0.3,
-      0.581
+      0.29,
+      0.579
     ]
   },
   {
@@ -4652,7 +4656,7 @@ const ENTRIES: ArtEntry[] = [
     "src": "/art/saint-vicente-de-zaragoza.webp",
     "title": "San Vicente de Zaragoza",
     "artist": "Anónimo",
-    "year": "1650-00",
+    "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vicente_de_Zaragoza_(School_of_Francisco_Ribalta)_XVII_century.jpeg",
     "license": "Public domain",
     "focus": "35% 55%",
@@ -5070,7 +5074,7 @@ const ENTRIES: ArtEntry[] = [
     "src": "/art/saint-francisco-de-paula.webp",
     "title": "San Francisco de Paula",
     "artist": "Bartolomé Esteban Murillo",
-    "year": "1650-00",
+    "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_de_Paula,_de_Bartolom%C3%A9_Esteban_Murillo_(Museo_del_Prado).jpg",
     "license": "Public domain",
     "focus": "35% 53%",
@@ -5172,13 +5176,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Jorge",
     "artist": "Bernat Martorell",
     "year": "1434",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martorell_-_Sant_Jordi.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bernat_Martorell_-_Saint_George_Killing_the_Dragon_-_Google_Art_Project.jpg",
     "license": "Public domain",
     "focus": "65% 34%",
     "ratio": 0.8,
     "poi": [
-      0.35,
-      0.09
+      0.23,
+      0.076
     ]
   },
   {
@@ -5335,13 +5339,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Matías, apóstol",
     "artist": "Taller de Simone Martini",
     "year": "1317",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Matthias.PNG",
-    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Matthias_MET_DP168805.jpg",
+    "license": "CC0",
     "focus": "35% 25%",
-    "ratio": 0.799,
+    "ratio": 0.8,
     "poi": [
-      0.51,
-      0.3
+      0.52,
+      0.301
     ]
   },
   {
@@ -6501,13 +6505,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Mateo, apóstol y evangelista",
     "artist": "Anthony van Dyck",
     "year": "1618",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_De_apostel_Mattheus_-_L%27apotre_Matthieu_-_Fonds_Generet_-_Koning_Boudewijnstichting_-_Fondation_Roi_Baudouin.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Heilige_Matheus_-_RH.LBI.2016.006.1_-_Rubenshuis.jpg",
     "license": "Public domain",
     "focus": "43% 27%",
-    "ratio": 0.807,
+    "ratio": 0.819,
     "poi": [
       0.47,
-      0.29
+      0.3
     ]
   },
   {
@@ -6534,13 +6538,13 @@ const ENTRIES: ArtEntry[] = [
     "src": "/art/saint-vicente-de-paul.webp",
     "title": "San Vicente de Paúl",
     "artist": "Simon François de Tours (1606-1671)",
-    "year": "1650-00",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_de_Paul.PNG",
+    "year": "s. XVII",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simon_Fran%C3%A7ois_de_Tours_-_Portrait_Vincent_de_Paul_(4x5_cropped).jpeg",
     "license": "Public domain",
     "focus": "46% 37%",
-    "ratio": 0.826,
+    "ratio": 0.807,
     "poi": [
-      0.52,
+      0.49,
       0.36
     ]
   },
@@ -6900,7 +6904,7 @@ const ENTRIES: ArtEntry[] = [
     "src": "/art/saint-leon-magno.webp",
     "title": "San León Magno",
     "artist": "Francisco Herrera the Younger",
-    "year": "1650-00",
+    "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herrera_mozo_San_Le%C3%B3n_magno_Lienzo._%C3%93valo._164_x_105_cm._Museo_del_Prado.png",
     "license": "Public domain",
     "focus": "46% 22%",
@@ -7266,12 +7270,12 @@ const ENTRIES: ArtEntry[] = [
     "title": "San Silvestre I",
     "artist": "Anónimo",
     "year": "1247",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sylvester_I_and_Constantine.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unknown_painter_-_The_Donation_of_Constantine_-_WGA23883.jpg",
     "license": "Public domain",
     "focus": "65% 55%",
-    "ratio": 1.333,
+    "ratio": 1.334,
     "poi": [
-      0.428,
+      0.418,
       0.27
     ]
   },
@@ -7332,13 +7336,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "Nuestra Señora de los Dolores",
     "artist": "Taller de Dieric Bouts",
     "year": "1468",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atelier_van_Dieric_Bouts_-_Maria_als_Mater_Dolorosa_-_NG711_-_National_Gallery.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Workshop_of_Dirk_Bouts_-_Mater_Dolorosa_NG_711.jpg",
     "license": "Public domain",
     "focus": "59% 22%",
     "ratio": 0.8,
     "poi": [
-      0.58,
-      0.406
+      0.6,
+      0.396
     ]
   },
   {
@@ -7415,10 +7419,10 @@ const ENTRIES: ArtEntry[] = [
     "title": "Dedicación de las Basílicas de San Pedro y San Pablo",
     "artist": "El Greco",
     "year": "1592",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Apostles_Peter_and_Paul_-_WGA10496.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_%D0%90%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D0%BB%D1%8B_%D0%9F%D0%B5%D1%82%D1%80_%D0%B8_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_-_Google_Art_Project.jpg",
     "license": "Public domain",
     "focus": "35% 55%",
-    "ratio": 0.85,
+    "ratio": 0.854,
     "poi": [
       0.45,
       0.25
@@ -7465,14 +7469,14 @@ const ENTRIES: ArtEntry[] = [
     "src": "/art/saint-santisimo-nombre-de-jesus.webp",
     "title": "El Santísimo Nombre de Jesús",
     "artist": "El Greco",
-    "year": "1577",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco,_The_Adoration_of_the_Name_of_Jesus.png",
+    "year": "h. 1578-1580",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_The_Adoration_of_the_Name_of_Jesus_-_WGA10433.jpg",
     "license": "Public domain",
     "focus": "59% 22%",
     "ratio": 0.8,
     "poi": [
-      0.31,
-      0.508
+      0.5,
+      0.35
     ]
   },
   {
@@ -7594,13 +7598,13 @@ const ENTRIES: ArtEntry[] = [
     "title": "San José Obrero",
     "artist": "Guido Reni",
     "year": "1620",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_St_Joseph_with_the_Infant_Jesus_-_WGA19304.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reni_-_St_Joseph_and_Child_Jesus,_circa_1635,_%D0%93%D0%AD-58.jpg",
     "license": "Public domain",
     "focus": "40% 47%",
     "ratio": 0.819,
     "poi": [
-      0.44,
-      0.19
+      0.33,
+      0.32
     ]
   },
   {
