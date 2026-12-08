@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generatedAt": "2026-12-06",
+ "generatedAt": "2026-12-08",
  "width": 1440,
  "height": 3120,
  "categories": [
@@ -35,7 +35,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 906244,
-   "sha256": "2dc2c582542bca436190b71d6846f2171211c98b80e0dcad16b8da0c099d3562"
+   "sha256": "2dc2c582542bca436190b71d6846f2171211c98b80e0dcad16b8da0c099d3562",
+   "desktop": {
+    "file": "desktop/zurbaran-cristo-crucificado.jpg",
+    "thumb": "desktop/thumbs/zurbaran-cristo-crucificado.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 452858,
+    "sha256": "0c15b27ea4ce49f8ebf9a44583fe1cb81b95074f4693ce9790a0ac9c352e2963"
+   }
   },
   {
    "id": "greco-cristo-en-la-cruz",
@@ -50,7 +58,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 782491,
-   "sha256": "02a1b032a8863393a077b13b189842aaa30aa5f38e04f6b8e56787b5f72acb10"
+   "sha256": "02a1b032a8863393a077b13b189842aaa30aa5f38e04f6b8e56787b5f72acb10",
+   "desktop": {
+    "file": "desktop/greco-cristo-en-la-cruz.jpg",
+    "thumb": "desktop/thumbs/greco-cristo-en-la-cruz.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 391094,
+    "sha256": "a71a3b783231bf1ba372aa16051274eb661fb4b1463bc0ac3e0481f56a02b0d8"
+   }
   },
   {
    "id": "greco-cristo-salvador",
@@ -65,7 +81,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 643667,
-   "sha256": "51840f70a2445cec406c091860c5973fed42e3dc96550ce1dd80e56365fd0e64"
+   "sha256": "51840f70a2445cec406c091860c5973fed42e3dc96550ce1dd80e56365fd0e64",
+   "desktop": {
+    "file": "desktop/greco-cristo-salvador.jpg",
+    "thumb": "desktop/thumbs/greco-cristo-salvador.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 464818,
+    "sha256": "2ec4f86a4696c2e25d149168109eccc8ef1e8d2909c8b4494b5940bad1d1c8df"
+   }
   },
   {
    "id": "batoni-sagrado-corazon",
@@ -80,7 +104,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 639419,
-   "sha256": "f0034494ab28d663591dc95ab6b5b6bd7d9ad4d955c5b42fcaf4501a0317baf8"
+   "sha256": "f0034494ab28d663591dc95ab6b5b6bd7d9ad4d955c5b42fcaf4501a0317baf8",
+   "desktop": {
+    "file": "desktop/batoni-sagrado-corazon.jpg",
+    "thumb": "desktop/thumbs/batoni-sagrado-corazon.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 640070,
+    "sha256": "b110643e99a8eaabc68b5f5b28fd3cd439115a65e467de58a2a3c604338cad7e"
+   }
   },
   {
    "id": "murillo-buen-pastor",
@@ -95,7 +127,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1351168,
-   "sha256": "ca5809f808339356ab3addf18c07af19766e9ef7f84a708f44bd41b368a894b0"
+   "sha256": "ca5809f808339356ab3addf18c07af19766e9ef7f84a708f44bd41b368a894b0",
+   "desktop": {
+    "file": "desktop/murillo-buen-pastor.jpg",
+    "thumb": "desktop/thumbs/murillo-buen-pastor.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 995954,
+    "sha256": "42ade17a856db3c220880bac7286e3ab068542cf9d85abac907d7579b90331fd"
+   }
   },
   {
    "id": "murillo-bautismo",
@@ -110,7 +150,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 760812,
-   "sha256": "7a8f6ed9cd31891ca3b11788b77270f9e7af8505729737c9f93d7ede03dc3504"
+   "sha256": "7a8f6ed9cd31891ca3b11788b77270f9e7af8505729737c9f93d7ede03dc3504",
+   "desktop": {
+    "file": "desktop/murillo-bautismo.jpg",
+    "thumb": "desktop/thumbs/murillo-bautismo.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 472339,
+    "sha256": "fd572264bf7349201c0fe0fb72da345eb6ae39557f251b262e4fcaa1758b5331"
+   }
   },
   {
    "id": "murillo-natividad",
@@ -125,7 +173,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 571114,
-   "sha256": "857ca47cf53236b0bd061e7edce7e9bfb5f18f877bb6b5a3805c93d61fce1121"
+   "sha256": "857ca47cf53236b0bd061e7edce7e9bfb5f18f877bb6b5a3805c93d61fce1121",
+   "desktop": {
+    "file": "desktop/murillo-natividad.jpg",
+    "thumb": "desktop/thumbs/murillo-natividad.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 405661,
+    "sha256": "1a577eda416296732b80557495f50a116abaaaa9e93de8400c23cc49d29f1f53"
+   }
   },
   {
    "id": "murillo-adoracion-magos",
@@ -140,7 +196,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 671190,
-   "sha256": "1df36d1d2d27b885175c2f326cfdf3f594f8c35aacd5433489e909915854c29c"
+   "sha256": "1df36d1d2d27b885175c2f326cfdf3f594f8c35aacd5433489e909915854c29c",
+   "desktop": {
+    "file": "desktop/murillo-adoracion-magos.jpg",
+    "thumb": "desktop/thumbs/murillo-adoracion-magos.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 497749,
+    "sha256": "fe778420a1e7c5508aed2e50a56e7ac7f0a8bd272b1094ebbc7c29ec25774fa2"
+   }
   },
   {
    "id": "murillo-huida-egipto",
@@ -155,7 +219,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1337651,
-   "sha256": "b6de278aa8b185810c0567bc44f2472ca8613b9a50545f4e16e7c5d9ccbba770"
+   "sha256": "b6de278aa8b185810c0567bc44f2472ca8613b9a50545f4e16e7c5d9ccbba770",
+   "desktop": {
+    "file": "desktop/murillo-huida-egipto.jpg",
+    "thumb": "desktop/thumbs/murillo-huida-egipto.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 928290,
+    "sha256": "f67c705325322bd2917c5c4b2ec3b81047e38498d6efb9c7e7877375574a90a8"
+   }
   },
   {
    "id": "murillo-inmaculada-venerables",
@@ -170,7 +242,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 663678,
-   "sha256": "bb1647c1352771ae2b990dd225a0bec1f9c2288178a6d29932e522f93030d6a0"
+   "sha256": "bb1647c1352771ae2b990dd225a0bec1f9c2288178a6d29932e522f93030d6a0",
+   "desktop": {
+    "file": "desktop/murillo-inmaculada-venerables.jpg",
+    "thumb": "desktop/thumbs/murillo-inmaculada-venerables.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 454074,
+    "sha256": "17c16ecb37478967ffcca1d6d5262db3ad2ba60e6274d2bcf03b8850866db8a3"
+   }
   },
   {
    "id": "guadalupe",
@@ -185,7 +265,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 881569,
-   "sha256": "35d4f82ee465c0cefda091c2da3c8563deafd9172c4f607303d5e8093f0d9854"
+   "sha256": "35d4f82ee465c0cefda091c2da3c8563deafd9172c4f607303d5e8093f0d9854",
+   "desktop": {
+    "file": "desktop/guadalupe.jpg",
+    "thumb": "desktop/thumbs/guadalupe.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 500356,
+    "sha256": "f78203c93f3383b96424e0111180e68b1ca333b5cddb653f4cdc7e16bd4b23cd"
+   }
   },
   {
    "id": "rafael-madonna-sixtina",
@@ -200,7 +288,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1233781,
-   "sha256": "bb7bcb3d45011468363e6e6a239e1d98dc18cd5ce5415d2e235d79caef44e429"
+   "sha256": "bb7bcb3d45011468363e6e6a239e1d98dc18cd5ce5415d2e235d79caef44e429",
+   "desktop": {
+    "file": "desktop/rafael-madonna-sixtina.jpg",
+    "thumb": "desktop/thumbs/rafael-madonna-sixtina.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 644011,
+    "sha256": "27c60fc5d6698ed71ca4a730a876cbd7a892aa0c51a36f9463f28feb962a59dc"
+   }
   },
   {
    "id": "sassoferrato-virgen-orando",
@@ -215,7 +311,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 974540,
-   "sha256": "2df98601902cd4efa77ea675f114ef966fd0fb265cf8be37e2cf3075e9fc06c1"
+   "sha256": "2df98601902cd4efa77ea675f114ef966fd0fb265cf8be37e2cf3075e9fc06c1",
+   "desktop": {
+    "file": "desktop/sassoferrato-virgen-orando.jpg",
+    "thumb": "desktop/thumbs/sassoferrato-virgen-orando.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 455055,
+    "sha256": "25075031475db8430d2aad8fd95c81eb715154059132f98a2a0b3ddcd8ee0a4e"
+   }
   },
   {
    "id": "murillo-virgen-gloria",
@@ -230,7 +334,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 809811,
-   "sha256": "c3a77598bd3e2ea8fc34d2ed2ccee7372b7fa49963d8863c889a144d0acfb3e6"
+   "sha256": "c3a77598bd3e2ea8fc34d2ed2ccee7372b7fa49963d8863c889a144d0acfb3e6",
+   "desktop": {
+    "file": "desktop/murillo-virgen-gloria.jpg",
+    "thumb": "desktop/thumbs/murillo-virgen-gloria.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 464560,
+    "sha256": "e78c8535fc93d73cc285c8a082f12a31fd8eb291b952b5d3db043185b3bdffbe"
+   }
   },
   {
    "id": "bouguereau-canto-angeles",
@@ -245,7 +357,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 910788,
-   "sha256": "a26341bdc482ab75710570540232482dc911f6a50260f7e8da68b06c0cb10396"
+   "sha256": "a26341bdc482ab75710570540232482dc911f6a50260f7e8da68b06c0cb10396",
+   "desktop": {
+    "file": "desktop/bouguereau-canto-angeles.jpg",
+    "thumb": "desktop/thumbs/bouguereau-canto-angeles.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 532399,
+    "sha256": "2ae660cc19cc22e1179e188876c1518d1890cfe31d8825537cd8262e40f27df3"
+   }
   },
   {
    "id": "greco-anunciacion",
@@ -260,7 +380,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1070582,
-   "sha256": "8684f681a24289f55ae8994ed0ae2dec88a2a6b07f91416f408527159103cde5"
+   "sha256": "8684f681a24289f55ae8994ed0ae2dec88a2a6b07f91416f408527159103cde5",
+   "desktop": {
+    "file": "desktop/greco-anunciacion.jpg",
+    "thumb": "desktop/thumbs/greco-anunciacion.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 689939,
+    "sha256": "6e0a7722004c74400e64591a753e4aa9b4e6cd50f70f3c86d07ca541889adfd0"
+   }
   },
   {
    "id": "fra-angelico-anunciacion",
@@ -275,7 +403,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 920057,
-   "sha256": "c7e5c33304eb0700b63ae4d560e94cd9f4c03aca5fc81cc2f2d8dd9693d8567b"
+   "sha256": "c7e5c33304eb0700b63ae4d560e94cd9f4c03aca5fc81cc2f2d8dd9693d8567b",
+   "desktop": {
+    "file": "desktop/fra-angelico-anunciacion.jpg",
+    "thumb": "desktop/thumbs/fra-angelico-anunciacion.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1215774,
+    "sha256": "f5c1ff8947b297fdb2816524e1d5e50d89517ae75e7ede8cc23f131472401dfc"
+   }
   },
   {
    "id": "bellini-madonna-querubines",
@@ -290,7 +426,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 906128,
-   "sha256": "c27943f6a8ca5490057477ac9b958955cd1ed9e6a85fa7d7979a8238251c7b42"
+   "sha256": "c27943f6a8ca5490057477ac9b958955cd1ed9e6a85fa7d7979a8238251c7b42",
+   "desktop": {
+    "file": "desktop/bellini-madonna-querubines.jpg",
+    "thumb": "desktop/thumbs/bellini-madonna-querubines.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 526197,
+    "sha256": "9c23d399835d7258f0ef1a8915c54ab91793f5650722671acc3b21a6f331d90a"
+   }
   },
   {
    "id": "veronese-asuncion",
@@ -305,7 +449,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 934765,
-   "sha256": "f79125a611fb235a19f3eda34ed085e0c6375bb118a8f6b9b56cfc0d67b831eb"
+   "sha256": "f79125a611fb235a19f3eda34ed085e0c6375bb118a8f6b9b56cfc0d67b831eb",
+   "desktop": {
+    "file": "desktop/veronese-asuncion.jpg",
+    "thumb": "desktop/thumbs/veronese-asuncion.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 519758,
+    "sha256": "9516c008cdf79abade2634ffc6fa6ca8f55030cc79d4db0a349005da90d23d44"
+   }
   },
   {
    "id": "angelico-san-nicolas",
@@ -320,7 +472,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 950363,
-   "sha256": "9a8a561f9be76cfe429303ca21a5e9633e59a42ff2e091030971c1b6646fb780"
+   "sha256": "9a8a561f9be76cfe429303ca21a5e9633e59a42ff2e091030971c1b6646fb780",
+   "desktop": {
+    "file": "desktop/angelico-san-nicolas.jpg",
+    "thumb": "desktop/thumbs/angelico-san-nicolas.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 419413,
+    "sha256": "7eff399d96a3e6243f05e4a6ab5bd3a30a50c3eb85a49adcfe69b402bb78e318"
+   }
   },
   {
    "id": "toscano-san-nicolas",
@@ -335,7 +495,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1221057,
-   "sha256": "88c68e63e6d424b3707fba482b6d1b816d4f10d42944036b96b159eb6b262c02"
+   "sha256": "88c68e63e6d424b3707fba482b6d1b816d4f10d42944036b96b159eb6b262c02",
+   "desktop": {
+    "file": "desktop/toscano-san-nicolas.jpg",
+    "thumb": "desktop/thumbs/toscano-san-nicolas.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 548749,
+    "sha256": "e191b8d2f11b01e2757af0538f65bd59e0382c0e5e871794f543635e963547d3"
+   }
   },
   {
    "id": "greco-san-martin",
@@ -350,7 +518,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1008359,
-   "sha256": "480eabd2ddd76600e2f76624e5dade6960f4af52d2277971335c15eadf6b4cad"
+   "sha256": "480eabd2ddd76600e2f76624e5dade6960f4af52d2277971335c15eadf6b4cad",
+   "desktop": {
+    "file": "desktop/greco-san-martin.jpg",
+    "thumb": "desktop/thumbs/greco-san-martin.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 524027,
+    "sha256": "aff17601f2b353d2845b38fd24b70d295b9d432f9e471e6ada79c2366145693f"
+   }
   },
   {
    "id": "murillo-santa-rosa",
@@ -365,7 +541,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1084972,
-   "sha256": "3fed9907857f947af00088a86be354cd6be9a2b879f9f76b9d7c140b516e083e"
+   "sha256": "3fed9907857f947af00088a86be354cd6be9a2b879f9f76b9d7c140b516e083e",
+   "desktop": {
+    "file": "desktop/murillo-santa-rosa.jpg",
+    "thumb": "desktop/thumbs/murillo-santa-rosa.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 576504,
+    "sha256": "5106a57bad0be60ff9cc43bda478ba0885bad27b56900312da15d1f28b53ad0d"
+   }
   },
   {
    "id": "zurbaran-san-francisco",
@@ -380,7 +564,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 758937,
-   "sha256": "1a44d104939b7b47c0bc73b34b4d59b983f746343872a30882677d595c6d97a4"
+   "sha256": "1a44d104939b7b47c0bc73b34b4d59b983f746343872a30882677d595c6d97a4",
+   "desktop": {
+    "file": "desktop/zurbaran-san-francisco.jpg",
+    "thumb": "desktop/thumbs/zurbaran-san-francisco.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 381527,
+    "sha256": "a09dda3c1b0cd3e3de81b502ae5f8686c8dbffba5ebb8384d332dda87c4e8934"
+   }
   },
   {
    "id": "greco-san-francisco",
@@ -395,7 +587,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 558328,
-   "sha256": "edcc40736f312a20133428a547ce9e362bee4d350aaea4d6e42505732d7d631f"
+   "sha256": "edcc40736f312a20133428a547ce9e362bee4d350aaea4d6e42505732d7d631f",
+   "desktop": {
+    "file": "desktop/greco-san-francisco.jpg",
+    "thumb": "desktop/thumbs/greco-san-francisco.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 387784,
+    "sha256": "af4d33544de2a4263f9dc06ee6ee0b2c63f57c4f73c6bd680df36062ab8f727b"
+   }
   },
   {
    "id": "caravaggio-san-jeronimo",
@@ -410,7 +610,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1023422,
-   "sha256": "b21c77aab0a2c0c9dc5d0375dfacc0ede9f1ca815a13fd1b7217e20434ffe654"
+   "sha256": "b21c77aab0a2c0c9dc5d0375dfacc0ede9f1ca815a13fd1b7217e20434ffe654",
+   "desktop": {
+    "file": "desktop/caravaggio-san-jeronimo.jpg",
+    "thumb": "desktop/thumbs/caravaggio-san-jeronimo.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1128227,
+    "sha256": "2e4cfc7b15b21c84c99387ad2bbd54b5411b668b363e4d8b758529e09cc8ffb3"
+   }
   },
   {
    "id": "champaigne-san-agustin",
@@ -425,7 +633,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 979878,
-   "sha256": "b243d37107b69b3cd82ab1e16963459fb9390b7181c463ee19da4967a48ed4e6"
+   "sha256": "b243d37107b69b3cd82ab1e16963459fb9390b7181c463ee19da4967a48ed4e6",
+   "desktop": {
+    "file": "desktop/champaigne-san-agustin.jpg",
+    "thumb": "desktop/thumbs/champaigne-san-agustin.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 666771,
+    "sha256": "9bf0a9aafb65e58dc84b076063ec9152a4e51a9c992c1adec0962f73adf52318"
+   }
   },
   {
    "id": "greco-san-pedro",
@@ -440,7 +656,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 664341,
-   "sha256": "45e8629da6746647bffe09042bc7bcb9b21229a6f521b54f9e1942fab775e9d4"
+   "sha256": "45e8629da6746647bffe09042bc7bcb9b21229a6f521b54f9e1942fab775e9d4",
+   "desktop": {
+    "file": "desktop/greco-san-pedro.jpg",
+    "thumb": "desktop/thumbs/greco-san-pedro.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 446129,
+    "sha256": "3b5028fb9e19fa9bac31c0c05ea6e4262b349c9fcbd17b0c3a73affab71d67b5"
+   }
   },
   {
    "id": "greco-san-pablo",
@@ -455,7 +679,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 573339,
-   "sha256": "0f60fb042c5b77807e2cc153499f859fed704a34bffacddb31f7db375241dadb"
+   "sha256": "0f60fb042c5b77807e2cc153499f859fed704a34bffacddb31f7db375241dadb",
+   "desktop": {
+    "file": "desktop/greco-san-pablo.jpg",
+    "thumb": "desktop/thumbs/greco-san-pablo.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 431576,
+    "sha256": "fa4a85dc9dada00da96f047c697579375230d97571ffacd99f8798c37b6c57ce"
+   }
   },
   {
    "id": "zurbaran-santa-isabel",
@@ -470,7 +702,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 984166,
-   "sha256": "e01efc994d3578b3cc583842eddbc98ba0d21d20127a5966fdc6dd807b65c54e"
+   "sha256": "e01efc994d3578b3cc583842eddbc98ba0d21d20127a5966fdc6dd807b65c54e",
+   "desktop": {
+    "file": "desktop/zurbaran-santa-isabel.jpg",
+    "thumb": "desktop/thumbs/zurbaran-santa-isabel.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 534700,
+    "sha256": "af0856a7865fe2ea65043a7eb049305a0edd74c580be89c377e0b3dbe9968528"
+   }
   },
   {
    "id": "zurbaran-santa-ursula",
@@ -485,7 +725,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1729632,
-   "sha256": "cd9bd2d422f3c6ccd4ac96925e05cbb7100ed6ffbf35fb373e9b63a3407e397c"
+   "sha256": "cd9bd2d422f3c6ccd4ac96925e05cbb7100ed6ffbf35fb373e9b63a3407e397c",
+   "desktop": {
+    "file": "desktop/zurbaran-santa-ursula.jpg",
+    "thumb": "desktop/thumbs/zurbaran-santa-ursula.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 894022,
+    "sha256": "f4b26adbdd2cea2eb78dce9799c64bd7877e588f9ba1fe4a700b13960b74e960"
+   }
   },
   {
    "id": "murillo-magdalena",
@@ -500,7 +748,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 459829,
-   "sha256": "3718b3ac6cd8b81e4f83a944c27890b8dfb53fa4eda61a9fa4fa48fa66345c87"
+   "sha256": "3718b3ac6cd8b81e4f83a944c27890b8dfb53fa4eda61a9fa4fa48fa66345c87",
+   "desktop": {
+    "file": "desktop/murillo-magdalena.jpg",
+    "thumb": "desktop/thumbs/murillo-magdalena.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 301261,
+    "sha256": "be660972cf67bb17effb778813521ecd7695138394d81b6b45c4d4e3150ce926"
+   }
   },
   {
    "id": "reni-san-jose",
@@ -515,7 +771,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 704877,
-   "sha256": "446936979f5525f0ba6801b485bcd1e5424298afe8417249971571e91b28ff17"
+   "sha256": "446936979f5525f0ba6801b485bcd1e5424298afe8417249971571e91b28ff17",
+   "desktop": {
+    "file": "desktop/reni-san-jose.jpg",
+    "thumb": "desktop/thumbs/reni-san-jose.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 492689,
+    "sha256": "039d0d5e10bfaed70ae731782ca2e869755b1551c848c1b4ca7d0f1660debc79"
+   }
   },
   {
    "id": "rubens-milagros-san-ignacio",
@@ -530,7 +794,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 933125,
-   "sha256": "0ef493e7eba1203b0ed4072d0c28786686ed3c67d69452ba7dd96f8fab2c5be8"
+   "sha256": "0ef493e7eba1203b0ed4072d0c28786686ed3c67d69452ba7dd96f8fab2c5be8",
+   "desktop": {
+    "file": "desktop/rubens-milagros-san-ignacio.jpg",
+    "thumb": "desktop/thumbs/rubens-milagros-san-ignacio.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 566026,
+    "sha256": "3bd5b5096031295a14daff777836c46a5d31a157b9873378367d8d4fd6e1c464"
+   }
   },
   {
    "id": "tiepolo-inmaculada",
@@ -545,7 +817,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 932897,
-   "sha256": "1d52eb663df8f36d70d4957bc28b9eb1051b47110c87c2f6e41e593fe8a06db5"
+   "sha256": "1d52eb663df8f36d70d4957bc28b9eb1051b47110c87c2f6e41e593fe8a06db5",
+   "desktop": {
+    "file": "desktop/tiepolo-inmaculada.jpg",
+    "thumb": "desktop/thumbs/tiepolo-inmaculada.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 442063,
+    "sha256": "e8a284641933f699814d6ab854c45e49bd7e5204f59211a06b4569a7f10c81e1"
+   }
   },
   {
    "id": "rubens-mujer-apocalipsis",
@@ -560,7 +840,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1587023,
-   "sha256": "beaf34f87e68c68ff318e517ff43160c9b9b1188f56c2565d9f67c5244b70ffc"
+   "sha256": "beaf34f87e68c68ff318e517ff43160c9b9b1188f56c2565d9f67c5244b70ffc",
+   "desktop": {
+    "file": "desktop/rubens-mujer-apocalipsis.jpg",
+    "thumb": "desktop/thumbs/rubens-mujer-apocalipsis.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 971961,
+    "sha256": "f9429e0d5d88c4963e7a07348fb0bd1358c5acb2b55c62a66363dffcf2ea034e"
+   }
   },
   {
    "id": "santa-marina-demonio",
@@ -575,7 +863,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1237708,
-   "sha256": "d88149ba1024f897d7d101cdd7f0c8f7d39cbc9ef2b5ca34bf02cd409775d45c"
+   "sha256": "d88149ba1024f897d7d101cdd7f0c8f7d39cbc9ef2b5ca34bf02cd409775d45c",
+   "desktop": {
+    "file": "desktop/santa-marina-demonio.jpg",
+    "thumb": "desktop/thumbs/santa-marina-demonio.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 816215,
+    "sha256": "88e7a0f64b38d56f132ae0eb709cd7afc0014b04534d4a4bfe7e0951f0972eb5"
+   }
   },
   {
    "id": "giordano-san-miguel",
@@ -590,7 +886,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 742454,
-   "sha256": "1b3c0c2d494e3ce437b5023f4af0849f7a8876919d4a7df34ee59eb44afb5b73"
+   "sha256": "1b3c0c2d494e3ce437b5023f4af0849f7a8876919d4a7df34ee59eb44afb5b73",
+   "desktop": {
+    "file": "desktop/giordano-san-miguel.jpg",
+    "thumb": "desktop/thumbs/giordano-san-miguel.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 488463,
+    "sha256": "a85b0a830eadfa42bb26bcacb7a78ef3821340759dc3c3ce5578f1d58f38557d"
+   }
   },
   {
    "id": "vargas-san-miguel",
@@ -605,7 +909,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 942355,
-   "sha256": "1309af64772cfa2e54714a408f9ce811b60cbe4ed4867ff7c947e331848455b8"
+   "sha256": "1309af64772cfa2e54714a408f9ce811b60cbe4ed4867ff7c947e331848455b8",
+   "desktop": {
+    "file": "desktop/vargas-san-miguel.jpg",
+    "thumb": "desktop/thumbs/vargas-san-miguel.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 762230,
+    "sha256": "a392d6f3313e402fb1da4cc34c8d829fcdb3f210c7fe7b90960e17b5113c2cdb"
+   }
   },
   {
    "id": "granen-san-miguel",
@@ -620,7 +932,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1798218,
-   "sha256": "cc4514c85bd2475163e2f059bea9950863397d6d5ed823caa35a4d6379bd140e"
+   "sha256": "cc4514c85bd2475163e2f059bea9950863397d6d5ed823caa35a4d6379bd140e",
+   "desktop": {
+    "file": "desktop/granen-san-miguel.jpg",
+    "thumb": "desktop/thumbs/granen-san-miguel.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 682702,
+    "sha256": "c1beac531177fb848ff232e2dc537f26d3be59da0f2462109b125fe346292957"
+   }
   },
   {
    "id": "rafael-san-jorge",
@@ -635,7 +955,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1379215,
-   "sha256": "61a535eef1f4632c3bdad6d8099c45d250d798cadaedb55d0dae815bbfb6d40d"
+   "sha256": "61a535eef1f4632c3bdad6d8099c45d250d798cadaedb55d0dae815bbfb6d40d",
+   "desktop": {
+    "file": "desktop/rafael-san-jorge.jpg",
+    "thumb": "desktop/thumbs/rafael-san-jorge.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 742318,
+    "sha256": "c80f91466b3076b54a734b6d7e3986c7c36eabffb294dd50b97923a4d5765d68"
+   }
   },
   {
    "id": "martorell-san-jorge",
@@ -650,7 +978,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1396417,
-   "sha256": "0f54a3307e2732a4622670737659f55899af84ecbef25f0458f95107bfad62f8"
+   "sha256": "0f54a3307e2732a4622670737659f55899af84ecbef25f0458f95107bfad62f8",
+   "desktop": {
+    "file": "desktop/martorell-san-jorge.jpg",
+    "thumb": "desktop/thumbs/martorell-san-jorge.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 752037,
+    "sha256": "51ea43e6512aaa6e9148abd2ff44cf6dfcf09af6f015c4426592285d7b31ab3a"
+   }
   },
   {
    "id": "crivelli-san-jorge",
@@ -665,7 +1001,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1346767,
-   "sha256": "0256c9976ae2762a23b30a4fd1af183fb3a0f1c9797d50b0cbb0f69dd20a3db2"
+   "sha256": "0256c9976ae2762a23b30a4fd1af183fb3a0f1c9797d50b0cbb0f69dd20a3db2",
+   "desktop": {
+    "file": "desktop/crivelli-san-jorge.jpg",
+    "thumb": "desktop/thumbs/crivelli-san-jorge.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 542031,
+    "sha256": "f5a7aef0bfb21f2c3dfdf7c7d82059a093f5104b86ebdcc1d26fb4cc204095bf"
+   }
   },
   {
    "id": "rafael-gran-san-miguel",
@@ -680,7 +1024,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1438441,
-   "sha256": "57a094bc9354d801309151b20d6cc61191c21c6e427a80a8f28a0606777e0d57"
+   "sha256": "57a094bc9354d801309151b20d6cc61191c21c6e427a80a8f28a0606777e0d57",
+   "desktop": {
+    "file": "desktop/rafael-gran-san-miguel.jpg",
+    "thumb": "desktop/thumbs/rafael-gran-san-miguel.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 728064,
+    "sha256": "38871c3baafd5750d95874d8f5c8cf10c1c57915d050c6ced18cbdfbbbf3cc3c"
+   }
   },
   {
    "id": "zurbaran-san-miguel",
@@ -695,7 +1047,15 @@
    "width": 1440,
    "height": 3120,
    "bytes": 1109423,
-   "sha256": "2dda1688f5fde58c5c8169db2ba7bc129caead6072b8b009a3a86c3fbcc8f0b3"
+   "sha256": "2dda1688f5fde58c5c8169db2ba7bc129caead6072b8b009a3a86c3fbcc8f0b3",
+   "desktop": {
+    "file": "desktop/zurbaran-san-miguel.jpg",
+    "thumb": "desktop/thumbs/zurbaran-san-miguel.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 579964,
+    "sha256": "309904edfdaec1dbf5439be6a693c3c82f827ecdd6f7d24e253ae221d0f58f80"
+   }
   }
  ]
 }

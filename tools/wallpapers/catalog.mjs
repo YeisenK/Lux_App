@@ -3,14 +3,16 @@
  * id → archivo de Commons, categoría, título/artista/año en español y foco del recorte vertical (x, y en %).
  * `maxUpscale` (opcional, ≤ 1,15): permite ampliar un poco una obra única que no llega a 3120 px.
  * `zoom` (opcional, ≥ 1) acerca el recorte sin bajar de 3120 px de alto en el original.
- * Requisito: el recorte 1440×3120 (Galaxy S Ultra) debe salir del original sin ampliar.
+ * Requisito: el recorte vertical 1440×3120 debe salir del original sin ampliar.
+ * Versión para computadora (3840×2160, ver desktop.mjs): `desktopCrop` [x, y, ancho, alto] en % recorta antes el original
+ * (retablo, marco o bordes blancos de la fotografía); `desktopFocus` y `desktopZoom` para obras apaisadas (≥ 1,5:1).
  */
 export const WALLPAPERS = [
   // ── Jesucristo
   { id: 'zurbaran-cristo-crucificado', cat: 'cristo', file: 'Francisco de Zurbarán - Christ Crucified - Google Art Project.jpg', title: 'Cristo crucificado', artist: 'Francisco de Zurbarán y taller', year: '1655', focus: [50, 45] },
   { id: 'greco-cristo-en-la-cruz', cat: 'cristo', file: 'El Greco (Domenico Theotocopuli) - Christ on the Cross - Google Art Project.jpg', title: 'Cristo en la cruz', artist: 'El Greco', year: 'h. 1600-1610', focus: [50, 45] },
   { id: 'greco-cristo-salvador', cat: 'cristo', file: 'El Greco - Christ as Saviour - Google Art Project.jpg', title: 'Cristo Salvador', artist: 'El Greco', year: 'h. 1610-1614', focus: [50, 45] },
-  { id: 'batoni-sagrado-corazon', cat: 'cristo', file: 'Sacred Heart of Jesus, Gesu Church, Rome.jpg', title: 'Sagrado Corazón de Jesús', artist: 'Pompeo Batoni', year: 'h. 1760-1767', focus: [50, 36], zoom: 1.6 },
+  { id: 'batoni-sagrado-corazon', cat: 'cristo', file: 'Sacred Heart of Jesus, Gesu Church, Rome.jpg', title: 'Sagrado Corazón de Jesús', artist: 'Pompeo Batoni', year: 'h. 1760-1767', focus: [50, 36], zoom: 1.6, desktopCrop: [5, 9, 90, 65] },
   { id: 'murillo-buen-pastor', cat: 'cristo', file: 'Murillo, Bartolomé Estéban - The Infant Christ as the Good Shepherd - Google Art Project.jpg', title: 'El Niño Jesús, Buen Pastor', artist: 'Bartolomé Esteban Murillo', year: 'h. 1650', focus: [50, 50] },
   { id: 'murillo-bautismo', cat: 'cristo', file: 'Bartolomé Esteban Murillo - The Baptism of Christ - Google Art Project.jpg', title: 'El Bautismo de Cristo', artist: 'Bartolomé Esteban Murillo', year: 'siglo XVII', focus: [50, 45] },
   { id: 'murillo-natividad', cat: 'cristo', file: 'Bartolomé Esteban Murillo - The Nativity - Google Art Project.jpg', title: 'La Natividad', artist: 'Bartolomé Esteban Murillo', year: 'h. 1665-1670', focus: [50, 50] },
@@ -18,7 +20,7 @@ export const WALLPAPERS = [
   { id: 'murillo-huida-egipto', cat: 'cristo', file: 'Bartolomé Esteban Murillo - The Flight into Egypt - Google Art Project.jpg', title: 'La huida a Egipto', artist: 'Bartolomé Esteban Murillo', year: 'h. 1647-1650', focus: [50, 50] },
   // ── Virgen María
   { id: 'murillo-inmaculada-venerables', cat: 'virgen', file: 'Immaculate Conception of the Venerable Ones - leveled.jpg', title: 'Inmaculada Concepción de los Venerables', artist: 'Bartolomé Esteban Murillo', year: '1678', focus: [50, 45] },
-  { id: 'guadalupe', cat: 'virgen', file: '1531 Nuestra Señora de Guadalupe anagoria.jpg', title: 'Nuestra Señora de Guadalupe', artist: 'Imagen de la tilma de san Juan Diego', year: '1531', focus: [50, 50] },
+  { id: 'guadalupe', cat: 'virgen', file: '1531 Nuestra Señora de Guadalupe anagoria.jpg', title: 'Nuestra Señora de Guadalupe', artist: 'Imagen de la tilma de san Juan Diego', year: '1531', focus: [50, 50], desktopCrop: [2, 0, 96, 96.5] },
   { id: 'rafael-madonna-sixtina', cat: 'virgen', file: 'Raphael - The Sistine Madonna - Google Arts & Culture.jpg', title: 'La Virgen de San Sixto', artist: 'Rafael', year: '1512-1513', focus: [50, 45] },
   { id: 'sassoferrato-virgen-orando', cat: 'virgen', file: 'SASSOFERRATO - Virgen rezando (National Gallery, Londres, 1640-50).jpg', title: 'La Virgen en oración', artist: 'Sassoferrato', year: '1640-1650', focus: [50, 50] },
   { id: 'murillo-virgen-gloria', cat: 'virgen', file: 'Bartolomé Esteban Murillo - Virgin and Child in Glory - Google Art Project.jpg', title: 'La Virgen con el Niño en la gloria', artist: 'Bartolomé Esteban Murillo', year: '1673', focus: [50, 45] },
@@ -48,7 +50,7 @@ export const WALLPAPERS = [
   { id: 'rubens-mujer-apocalipsis', cat: 'batalla', file: 'Peter Paul Rubens - The Virgin as the Woman of the Apocalypse - 85.PB.146 - J. Paul Getty Museum Color Corrected.jpg', title: 'La Virgen, Mujer del Apocalipsis', artist: 'Pedro Pablo Rubens', year: 'h. 1623-1624', focus: [50, 50] },
   { id: 'santa-marina-demonio', cat: 'batalla', file: 'Margaret the Virgin.jpg', title: 'Santa Marina vence al demonio', artist: 'Lázaros (iconógrafo griego)', year: '1857', focus: [42, 45], maxUpscale: 1.1 },
   { id: 'giordano-san-miguel', cat: 'batalla', file: 'Fa Presto - St. Michael - Google Art Project.jpg', title: 'San Miguel vence a Satanás', artist: 'Luca Giordano', year: 'h. 1663', focus: [50, 45] },
-  { id: 'vargas-san-miguel', cat: 'batalla', file: 'Saint Michael Archangel (1660) by Baltasar Vargas de Figueroa.jpg', title: 'San Miguel Arcángel', artist: 'Baltasar Vargas de Figueroa', year: '1660', focus: [50, 48], zoom: 1.35 },
+  { id: 'vargas-san-miguel', cat: 'batalla', file: 'Saint Michael Archangel (1660) by Baltasar Vargas de Figueroa.jpg', title: 'San Miguel Arcángel', artist: 'Baltasar Vargas de Figueroa', year: '1660', focus: [50, 48], zoom: 1.35, desktopCrop: [4, 3.5, 92, 93] },
   { id: 'granen-san-miguel', cat: 'batalla', file: 'Blasco de Grañén - Saint Michael the Archangel - Google Art Project.jpg', title: 'San Miguel Arcángel', artist: 'Blasco de Grañén', year: 'h. 1435-1445', focus: [50, 45] },
   { id: 'rafael-san-jorge', cat: 'batalla', file: 'Raphael, Saint George and the Dragon, c. 1506, NGA 28.jpg', title: 'San Jorge y el dragón', artist: 'Rafael', year: 'h. 1506', focus: [50, 50] },
   { id: 'martorell-san-jorge', cat: 'batalla', file: 'Bernat Martorell - Saint George Killing the Dragon - Google Art Project.jpg', title: 'San Jorge mata al dragón', artist: 'Bernat Martorell', year: '1434-1435', focus: [50, 45] },

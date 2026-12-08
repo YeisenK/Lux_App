@@ -3,9 +3,12 @@
  * Genera los fondos de pantalla descargables (no se incluyen en el APK):
  *   content/wallpapers/<id>.jpg           1440×3120 (Galaxy S Ultra), JPEG
  *   content/wallpapers/thumbs/<id>.webp   360×780, vista previa del catálogo
- *   content/wallpapers/wallpapers.json    catálogo (metadatos, licencia, sha256, bytes)
+ *   content/wallpapers/desktop/<id>.jpg           3840×2160 para computadora (ver desktop.mjs)
+ *   content/wallpapers/desktop/thumbs/<id>.webp   640×360
+ *   content/wallpapers/wallpapers.json    catálogo (metadatos, licencia, sha256, bytes; `desktop` por fondo)
  * Solo acepta Public domain / CC0 y originales que permitan el recorte sin ampliar.
  *   node tools/wallpapers/fetch-wallpapers.mjs [id…]
+ *   node tools/wallpapers/fetch-wallpapers.mjs --desktop [id…]   rehace solo la versión de computadora
  */
 import dns from 'node:dns';
 import { createHash } from 'node:crypto';
@@ -15,6 +18,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WALLPAPERS, CATEGORIES } from './catalog.mjs';
+import { cachedOriginal, makeDesktop } from './desktop.mjs';
 
 dns.setDefaultResultOrder('ipv4first');
 const require = createRequire(import.meta.url);
@@ -26,7 +30,8 @@ const CACHE = path.join(here, '.cache');
 const W = 1440, H = 3120, TW = 360, TH = 780;
 const UA = 'LuxApp-wallpapers/1.0 (https://github.com/YeisenK/Lux_App)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const only = new Set(process.argv.slice(2));
+const desktopOnly = process.argv.includes('--desktop');
+const only = new Set(process.argv.slice(2).filter((a) => !a.startsWith('--')));
 
 async function get(url, tries = 6) {
   for (let i = 0; ; i++) {
@@ -58,7 +63,7 @@ const known = new Set(WALLPAPERS.map((w) => w.id));
 for (const w of WALLPAPERS) {
   const old = prev.items.find((x) => x.id === w.id);
   const jpg = path.join(OUT, `${w.id}.jpg`);
-  if (old && existsSync(jpg) && !only.size) { items.push({ ...old, ...pick(w, old) }); continue; }
+  if (old && existsSync(jpg) && (!only.size || desktopOnly)) { items.push({ ...old, ...pick(w, old) }); continue; }
   if (only.size && !only.has(w.id) && old) { items.push({ ...old, ...pick(w, old) }); continue; }
   const info = await meta(w.file);
   const lic = info.extmetadata?.LicenseShortName?.value ?? '';
@@ -96,10 +101,28 @@ for (const w of WALLPAPERS) {
   });
   console.log(`✓ ${w.id} ${(out.length / 1024).toFixed(0)} KB (original ${info.width}×${info.height})`);
 }
+// Versión para computadora: se genera si falta, si se rehízo el fondo o con --desktop.
+for (const it of items) {
+  const w = WALLPAPERS.find((x) => x.id === it.id);
+  const fresh = it.desktop && existsSync(path.join(OUT, it.desktop.file));
+  if (fresh && !(desktopOnly && (!only.size || only.has(it.id)))) continue;
+  let src = await cachedOriginal(CACHE, w.id);
+  if (!src) {
+    const info = await meta(w.file);
+    const tw = Math.min(info.width, 3840);
+    src = path.join(CACHE, `${w.id}-${tw}.jpg`);
+    const url = tw < info.width ? (await meta(w.file, tw)).thumburl : info.url;
+    await writeFile(src, Buffer.from(await (await get(url)).arrayBuffer()));
+    await sleep(5000);
+  }
+  it.desktop = await makeDesktop(src, w, OUT);
+  console.log(`✓ ${w.id} (computadora) ${(it.desktop.bytes / 1024).toFixed(0)} KB`);
+}
 function pick(w, old) {
   return { category: w.cat, title: w.title, artist: w.artist, year: w.year };
 }
 const catalog = { format: 1, generatedAt: new Date().toISOString().slice(0, 10), width: W, height: H, categories: CATEGORIES, items };
 await writeFile(path.join(OUT, 'wallpapers.json'), JSON.stringify(catalog, null, 1) + '\n');
 const total = items.reduce((a, b) => a + b.bytes, 0);
-console.log(`${items.length} fondos, ${(total / 1048576).toFixed(1)} MB`);
+const totalD = items.reduce((a, b) => a + (b.desktop?.bytes ?? 0), 0);
+console.log(`${items.length} fondos, ${(total / 1048576).toFixed(1)} MB (celular) + ${(totalD / 1048576).toFixed(1)} MB (computadora)`);
