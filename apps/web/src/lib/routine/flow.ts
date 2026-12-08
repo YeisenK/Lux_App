@@ -148,7 +148,7 @@ export function getVolver(now = Date.now(), s: Store | null = store()): string |
     const raw = s?.getItem(VOLVER_KEY);
     if (!raw) return null;
     const v = JSON.parse(raw) as { url?: unknown; at?: unknown };
-    if (typeof v.url !== 'string' || !v.url.startsWith('/rezar/') || typeof v.at !== 'number' || now - v.at > VOLVER_TTL_MS) return null;
+    if (typeof v.url !== 'string' || !/^\/(rezar|momento)\//.test(v.url) || typeof v.at !== 'number' || now - v.at > VOLVER_TTL_MS) return null;
     return v.url;
   } catch {
     return null;

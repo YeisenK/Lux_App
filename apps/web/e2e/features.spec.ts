@@ -328,14 +328,24 @@ test('Momentos de gracia: la Hora de Gracia sale en Inicio el 8 de diciembre a m
   const card = page.getByTestId('grace-moments').getByRole('link', { name: /Hora de Gracia/ });
   await expect(card).toBeVisible({ timeout: 15000 });
   await expect(card).toContainText('Ahora · hasta las 13:00');
+  // Mientras dura, la tarjeta abre el rezo guiado.
   await card.click();
+  await expect(page.getByTestId('guide-step')).toHaveText(/^Paso 1 de \d+$/);
+  const next = page.getByTestId('guide-next');
+  for (let n = 0; n < 12 && !(await page.getByTestId('guide-intentions').isVisible()); n++) await next.click();
+  await page.getByTestId('guide-intentions').getByRole('textbox').first().fill('Dejar la impaciencia');
+  await next.click();
+  await expect(page.getByTestId('guide-offer')).toContainText('Dejar la impaciencia');
+  // Detalle del momento.
+  await page.goto('./momento/?id=hora-de-gracia');
   await expect(page.getByRole('heading', { level: 1, name: 'Hora de Gracia' })).toBeVisible();
   await expect(page.getByTestId('moment-when')).toHaveText('Ahora · hasta las 13:00');
   await expect(page.getByTestId('moment-steps').locator('li')).toHaveCount(6);
-  // Terminada, sigue el resto del día.
-  await page.clock.setFixedTime(new Date('2026-12-08T19:30:00Z'));
+  await expect(page.getByTestId('moment-guide')).toBeVisible();
+  // Terminada, sigue 10 minutos.
+  await page.clock.setFixedTime(new Date('2026-12-08T19:05:00Z'));
   await page.goto('./');
-  await expect(page.getByTestId('grace-moments')).toContainText('Fue hoy de 12:00 a 13:00', { timeout: 15000 });
+  await expect(page.getByTestId('grace-moments')).toContainText('Terminó a las 13:00', { timeout: 15000 });
   await ctx.close();
 });
 
@@ -343,7 +353,7 @@ test('Momentos de gracia: fuera de fecha no hay tarjeta', async ({ browser }) =>
   const ctx = await browser.newContext({ timezoneId: 'America/Mexico_City' });
   await ctx.addInitScript(() => localStorage.setItem('bc.onboarding.v1', 'true'));
   const page = await ctx.newPage();
-  await page.clock.setFixedTime(new Date('2026-12-09T07:00:00Z')); // 01:00 del 9: ya pasó el día
+  await page.clock.setFixedTime(new Date('2026-12-08T19:15:00Z')); // 13:15: pasaron más de 10 min
   await page.goto('./');
   await expect(page.getByTestId('home-date')).toBeVisible();
   await page.waitForTimeout(800);

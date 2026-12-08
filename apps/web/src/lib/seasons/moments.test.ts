@@ -19,15 +19,15 @@ describe('momentos de gracia', () => {
     expect(show('2026-12-06T12:00:00Z')).not.toContain('hora-de-gracia');
     expect(show('2026-12-07T18:00:00Z')).toContain('hora-de-gracia');
     expect(show('2026-12-08T18:30:00Z')).toContain('hora-de-gracia');
-    // Terminada, sigue el resto del día («Fue hoy…») y desaparece a medianoche.
-    expect(show('2026-12-08T19:00:01Z')).toContain('hora-de-gracia');
-    expect(show('2026-12-09T06:00:01Z')).not.toContain('hora-de-gracia');
+    // Terminada, sigue 10 minutos («Terminó a las 13:00») y desaparece.
+    expect(show('2026-12-08T19:09:00Z')).toContain('hora-de-gracia');
+    expect(show('2026-12-08T19:10:01Z')).not.toContain('hora-de-gracia');
     const o = relevantMoments(at('2026-12-08T18:30:00Z'), { tz: MX }).find((x) => x.def.id === 'hora-de-gracia')!;
     expect(momentPhase(o, at('2026-12-08T18:30:00Z'))).toBe('live');
     expect(momentWhen(o, at('2026-12-08T18:30:00Z'), MX)).toBe('Ahora · hasta las 13:00');
     expect(momentWhen(o, at('2026-12-07T18:00:00Z'), MX)).toBe('Mañana de 12:00 a 13:00');
     expect(momentWhen(o, at('2026-12-08T15:00:00Z'), MX)).toBe('Hoy de 12:00 a 13:00');
-    expect(momentWhen(o, at('2026-12-08T20:00:00Z'), MX)).toBe('Fue hoy de 12:00 a 13:00');
+    expect(momentWhen(o, at('2026-12-08T19:05:00Z'), MX)).toBe('Terminó a las 13:00');
   });
 
   it('la Porciúncula va del mediodía del 1 de agosto a la medianoche del 2', () => {
@@ -55,6 +55,14 @@ describe('momentos de gracia', () => {
     const now = at('2026-12-11T20:00:00Z');
     expect(relevantMoments(now, { tz: MX, calendar: 'mx' }).map((o) => o.def.id)).toContain('mananitas-guadalupe');
     expect(relevantMoments(now, { tz: MX, calendar: 'general' }).map((o) => o.def.id)).not.toContain('mananitas-guadalupe');
+  });
+
+  it('la Hora de Gracia tiene rezo guiado: salmo 51 tres veces, peticiones y Rosario', () => {
+    const g = momentById('hora-de-gracia')!.guide!;
+    expect(g.filter((x) => x.kind === 'psalm')).toHaveLength(3);
+    expect(g.some((x) => x.kind === 'intentions')).toBe(true);
+    expect(g.some((x) => x.kind === 'rosary')).toBe(true);
+    expect(g.findIndex((x) => x.kind === 'intentions')).toBeLessThan(g.findIndex((x) => x.kind === 'offer'));
   });
 
   it('cada momento tiene pasos, arte y textos', () => {

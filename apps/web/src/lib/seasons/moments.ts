@@ -12,6 +12,26 @@ import { shiftIso, zonedInstant } from '../daily/date';
 
 export type MomentDate = { kind: 'fixed'; month: number; day: number } | { kind: 'easter'; offset: number };
 
+/** Paso del rezo guiado de un momento. */
+export type GuideStep =
+  | { kind: 'text'; eyebrow: string; title: string; text: string; rubric?: string }
+  | { kind: 'prayer'; id: string; rubric?: string }
+  | { kind: 'psalm'; ref: string; title: string; rubric?: string }
+  | { kind: 'rosary'; rubric?: string }
+  /** Pedir las gracias: por temas, con espacio para escribir; luego se presentan todas en una oración. */
+  | { kind: 'intentions' }
+  | { kind: 'offer'; title: string; before: string; after: string };
+
+/** Temas para pedir gracias (paso «intentions»). Redacción propia. */
+export const INTENTION_AREAS: { id: string; title: string; hint: string; prayer: string }[] = [
+  { id: 'conversion', title: 'Tu conversión', hint: '¿Qué pecado o qué costumbre quieres dejar? ¿Qué virtud necesitas?', prayer: 'Madre, alcánzame un corazón nuevo y la gracia de volver siempre a tu Hijo.' },
+  { id: 'familia', title: 'Tu familia', hint: 'Esposo o esposa, hijos, padres, hermanos: nombra a cada uno y lo que necesita.', prayer: 'Cubre con tu manto a los míos: que en nuestra casa haya paz, perdón y fe.' },
+  { id: 'salud', title: 'Enfermos y sufrimientos', hint: 'Quién está enfermo, solo, triste o atraviesa una prueba.', prayer: 'Tú que estuviste al pie de la cruz, consuela a los que sufren y dales salud si es para su bien.' },
+  { id: 'necesidades', title: 'Necesidades concretas', hint: 'Trabajo, estudios, dinero, una decisión, un problema que no sabes resolver.', prayer: 'Tú conoces lo que necesito antes de que lo diga: preséntalo a Jesús como en Caná.' },
+  { id: 'mundo', title: 'La Iglesia y el mundo', hint: 'El Papa, los sacerdotes, la paz, tu país, los que no conocen a Dios.', prayer: 'Reina de la paz, ruega por la Iglesia y por la conversión de los pecadores.' },
+  { id: 'difuntos', title: 'Tus difuntos', hint: 'Los que ya partieron y quieres encomendar.', prayer: 'Llévalos a la casa del Padre, donde ya no hay llanto ni dolor.' },
+];
+
 export interface GraceMomentDef {
   id: string;
   name: string;
@@ -38,6 +58,8 @@ export interface GraceMomentDef {
   readings: { label: string; ref: string }[];
   /** Nota de prudencia (piedad popular, revelaciones privadas…) */
   note?: string;
+  /** Rezo guiado paso a paso (/momento/rezar/) */
+  guide?: GuideStep[];
 }
 
 /** Condiciones habituales de la indulgencia plenaria (Enchiridion Indulgentiarum, normas 20 y 23). */
@@ -52,7 +74,7 @@ export const MOMENTS: GraceMomentDef[] = [
     date: { kind: 'fixed', month: 12, day: 8 },
     start: '12:00',
     end: '13:00',
-    art: ['virgen:inmaculada-tiepolo', 'saint:inmaculada-concepcion', 'novena:inmaculada-concepcion'],
+    art: ['novena:inmaculada-concepcion', 'virgen:inmaculada-rubens'],
     about:
       'El 8 de diciembre de 1947, en Montichiari (Italia), la vidente Pierina Gilli refirió que la Virgen pedía dedicar a la oración la hora del mediodía de la fiesta de la Inmaculada: la «Hora de Gracia». Desde entonces muchos fieles en todo el mundo se recogen a esa hora, cada uno en su hora local, para pedir la conversión propia y la del mundo.',
     steps: [
@@ -72,6 +94,50 @@ export const MOMENTS: GraceMomentDef[] = [
     ],
     note:
       'Es una devoción privada nacida de las experiencias de Pierina Gilli (Rosa Mística). La Iglesia no obliga a creer en revelaciones privadas; en 2024 el Dicasterio para la Doctrina de la Fe dio el nihil obstat a la espiritualidad de María Rosa Mística. La hora no sustituye a la Misa de la solemnidad, que es de precepto.',
+    guide: [
+      {
+        kind: 'text',
+        eyebrow: 'Antes de empezar',
+        title: 'Tu Hora de Gracia',
+        text: 'Durante esta hora te acompañamos paso a paso: un ofrecimiento, el salmo 51 rezado tres veces, tus peticiones a la Virgen, el Rosario y un rato de silencio con ella. Ve a tu ritmo; si sales, guardamos dónde vas.\n\nSilencia el teléfono (deja abierta solo esta pantalla), busca un lugar tranquilo y, si puedes, ponte ante una imagen de la Virgen o ante el Santísimo.',
+      },
+      { kind: 'prayer', id: 'senal-de-la-cruz', rubric: 'Empieza en presencia de Dios.' },
+      {
+        kind: 'text',
+        eyebrow: 'Ofrecimiento',
+        title: 'Te ofrezco esta hora',
+        rubric: 'Reza despacio, en voz baja o en el corazón.',
+        text: 'Virgen María Inmaculada, Madre de Dios y Madre mía: en esta hora que tantos hijos tuyos te dedican en todo el mundo, vengo a ti tal como soy.\n\nTe ofrezco este tiempo, mi corazón y todo lo que llevo dentro. Enséñame a orar como tú oraste, alcánzame un corazón arrepentido y llévame a tu Hijo Jesús.\n\nQue esta hora sea para mí, para los míos y para el mundo entero una hora de gracia. Amén.',
+      },
+      { kind: 'prayer', id: 'ven-espiritu-santo', rubric: 'Pide al Espíritu Santo que guíe tu oración.' },
+      { kind: 'psalm', ref: 'Sal 51,3-19', title: 'Salmo 51 · primera vez', rubric: 'Si puedes, reza con los brazos en cruz. Esta primera vez, pide perdón por tus pecados.' },
+      { kind: 'psalm', ref: 'Sal 51,3-19', title: 'Salmo 51 · segunda vez', rubric: 'Con los brazos en cruz si puedes. Ahora por tu familia y por los que más quieres.' },
+      { kind: 'psalm', ref: 'Sal 51,3-19', title: 'Salmo 51 · tercera vez', rubric: 'Una última vez, por la conversión de los pecadores y la paz del mundo.' },
+      { kind: 'intentions' },
+      {
+        kind: 'offer',
+        title: 'Presenta tus peticiones',
+        before: 'Madre Inmaculada, en esta Hora de Gracia pongo en tus manos todo lo que te he pedido:',
+        after: 'Tú sabes mejor que yo lo que de verdad necesito. Presenta estas peticiones a tu Hijo y alcánzame la gracia de aceptar su voluntad con paz. Amén.',
+      },
+      { kind: 'prayer', id: 'acordaos', rubric: 'Con confianza de hijo.' },
+      { kind: 'rosary', rubric: 'Reza el Rosario con la Virgen. Al terminar volverás aquí.' },
+      {
+        kind: 'text',
+        eyebrow: 'Silencio',
+        title: 'Quédate con ella',
+        rubric: 'Unos minutos, sin prisa.',
+        text: 'Ya no hace falta decir nada. Quédate en silencio junto a María, como los discípulos en el cenáculo.\n\nEscucha. Si te viene a la mente una persona, encomiéndasela. Si te viene una preocupación, déjala en sus manos. Si te distraes, vuelve sencillamente a mirarla.',
+      },
+      { kind: 'prayer', id: 'magnificat', rubric: 'Da gracias con las palabras de la Virgen.' },
+      { kind: 'prayer', id: 'salve' },
+      {
+        kind: 'text',
+        eyebrow: 'Para terminar',
+        title: 'Gracias, Madre',
+        text: 'Gracias, Madre, por esta hora. Guarda en tu corazón lo que te he confiado y no me sueltes de tu mano.\n\nQue el Señor nos bendiga, nos guarde de todo mal y nos lleve a la vida eterna. Amén.\n\nSi puedes, participa hoy en la Misa de la Inmaculada.',
+      },
+    ],
   },
   {
     id: 'porciuncula',
@@ -239,13 +305,12 @@ export function occurrence(def: GraceMomentDef, year: number, tz?: string | null
 
 const calOk = (def: GraceMomentDef, calendar?: string) => !def.calendars || def.calendars.includes(calendar ?? 'general');
 
-/** Fin del día local en que termina el momento: hasta entonces se sigue mostrando («Fue hoy…»). */
-export function shownUntil(o: MomentOccurrence, tz?: string | null): Date {
-  return zonedInstant(shiftIso(localDay(new Date(o.endAt.getTime() - 1), tz), 1), '00:00', tz);
-}
+/** Minutos que la tarjeta sigue visible al terminar («Terminó a las…»). */
+export const SHOWN_AFTER_MIN = 10;
+export const shownUntil = (o: MomentOccurrence): Date => new Date(o.endAt.getTime() + SHOWN_AFTER_MIN * 60_000);
 
 /**
- * Momentos que conviene mostrar ahora: en curso, terminados hoy, o que empiezan antes de `aheadHours` (por omisión, 36 h: la víspera).
+ * Momentos que conviene mostrar ahora: en curso, terminados hace menos de SHOWN_AFTER_MIN minutos, o que empiezan antes de `aheadHours` (por omisión, 36 h: la víspera).
  * Ordenados por inicio.
  */
 export function relevantMoments(now: Date, opts: { tz?: string | null; calendar?: string; aheadHours?: number } = {}, defs: GraceMomentDef[] = MOMENTS): MomentOccurrence[] {
@@ -256,7 +321,7 @@ export function relevantMoments(now: Date, opts: { tz?: string | null; calendar?
     if (!calOk(def, opts.calendar)) continue;
     for (const yy of [y - 1, y, y + 1]) {
       const o = occurrence(def, yy, opts.tz);
-      if (shownUntil(o, opts.tz) > now && o.startAt.getTime() - now.getTime() <= ahead) out.push(o);
+      if (shownUntil(o) > now && o.startAt.getTime() - now.getTime() <= ahead) out.push(o);
     }
   }
   return out.sort((a, b) => a.startAt.getTime() - b.startAt.getTime());
@@ -295,7 +360,7 @@ export function momentWhen(o: MomentOccurrence, now: Date, tz?: string | null): 
   const endLabel = longDay(new Date(o.endAt.getTime() - 1), tz);
   const phase = momentPhase(o, now);
   if (phase === 'live') return multi ? `Ahora · hasta el ${endLabel}` : `Ahora · hasta las ${localTime(o.endAt, tz)}`;
-  if (phase === 'past') return o.allDay || multi ? `Terminó el ${endLabel}` : `Fue hoy de ${localTime(o.startAt, tz)} a ${localTime(o.endAt, tz)}`;
+  if (phase === 'past') return o.allDay || multi ? `Terminó el ${endLabel}` : `Terminó a las ${localTime(o.endAt, tz)}`;
   const startDay = localDay(o.startAt, tz);
   const rel = startDay === localDay(now, tz) ? 'Hoy' : startDay === localDay(new Date(now.getTime() + 86400_000), tz) ? 'Mañana' : `El ${longDay(o.startAt, tz)}`;
   if (o.allDay) return multi ? `${rel}, hasta el ${endLabel}` : `${rel}, todo el día`;

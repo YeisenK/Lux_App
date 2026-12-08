@@ -10,6 +10,7 @@ import { itemHref } from '@/lib/prayers/catalog';
 import { momentById, momentPhase, momentWhen, occurrence, relevantMoments, type GraceMomentDef, type MomentOccurrence } from '@/lib/seasons/moments';
 import { ReadingLinks } from '../calendar/ReadingLinks';
 import { ArtCard, ArtHeader, EmptyState, Section } from '../ui';
+import { guideHref } from './MomentGuide';
 
 /** Reloj que se actualiza cada 30 s (null hasta montar: la hora no existe en el HTML exportado). */
 function useNow(): Date | null {
@@ -49,7 +50,7 @@ export function GraceMomentCards({ className = '' }: { className?: string }) {
             }
             title={o.def.name}
             subtitle={o.def.summary}
-            href={momentHref(o.def.id)}
+            href={live && o.def.guide ? guideHref(o.def.id) : momentHref(o.def.id)}
           />
         );
       })}
@@ -75,6 +76,11 @@ export function GraceMomentDetail() {
   return (
     <div className="mx-auto max-w-read">
       <ArtHeader artKey={def.art} back eyebrow="Momento de gracia" title={def.name} subtitle={def.summary} meta={occ && now ? <span data-testid="moment-when">{momentWhen(occ, now, tz)}</span> : undefined} />
+      {def.guide && (
+        <Link href={guideHref(def.id)} className="mb-8 flex min-h-[56px] items-center justify-center rounded-lg bg-ink px-6 text-base font-semibold text-ink-fg" data-testid="moment-guide">
+          Rezar guiado, paso a paso
+        </Link>
+      )}
       <MomentBody def={def} />
     </div>
   );

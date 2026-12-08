@@ -31,6 +31,7 @@ Toques: 1 = un enlace visible en la pestaña; 2 = un toque más desde esa pantal
 | `/novenas/` | Orar | Orar > Novenas (1). |
 | `/novena/` | Orar | Novena concreta desde Orar, Inicio o Mi espacio (2). |
 | `/momento/` | Inicio | Momento de gracia (Hora de Gracia, Porciúncula, Urbi et Orbi…): tarjeta de Inicio la víspera y durante el momento (1); aviso 15 min antes. |
+| `/momento/rezar/` | Inicio | Rezo guiado del momento (Hora de Gracia): desde la tarjeta de Inicio mientras dura, o «Rezar guiado» en `/momento/` (2). |
 | `/rutinas/` | Orar | Orar > Mis rutinas (1); Mi espacio > Mis rutinas (1). |
 | `/rutina/` | Orar | Rutina concreta desde Orar o Mi espacio (2). |
 | `/rezar/` | Orar | Reproductor de una rutina: «Rezar» en `/rutina/` (2). |
