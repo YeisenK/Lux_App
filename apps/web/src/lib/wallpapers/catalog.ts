@@ -56,6 +56,18 @@ export interface Wallpaper {
   height: number;
   bytes: number;
   sha256: string;
+  /** Versión para computadora (3840 × 2160). Opcional: catálogos anteriores no la traen. */
+  desktop?: WallpaperFile;
+}
+
+/** Un archivo descargable de un fondo (la versión de celular son los campos de `Wallpaper`). */
+export interface WallpaperFile {
+  file: string;
+  thumb: string;
+  width: number;
+  height: number;
+  bytes: number;
+  sha256: string;
 }
 
 export interface WallpaperCatalog {
@@ -69,6 +81,20 @@ export interface WallpaperCatalog {
 
 export const thumbUrl = (w: Wallpaper) => WALLPAPERS_BASE + w.thumb;
 export const fileUrl = (w: Wallpaper) => WALLPAPERS_BASE + w.file;
+
+/** Versión para computadora del fondo, si el catálogo la trae y está bien formada (si no, null). */
+export function desktopOf(w: Wallpaper): WallpaperFile | null {
+  const d = w.desktop as Partial<WallpaperFile> | undefined;
+  if (!d || typeof d !== 'object') return null;
+  const ok =
+    typeof d.file === 'string' && !!d.file && typeof d.thumb === 'string' && !!d.thumb &&
+    typeof d.width === 'number' && typeof d.height === 'number' && typeof d.bytes === 'number' &&
+    typeof d.sha256 === 'string' && /^[0-9a-f]{64}$/.test(d.sha256);
+  return ok ? (d as WallpaperFile) : null;
+}
+
+/** Versión de celular como `WallpaperFile`. */
+export const phoneOf = (w: Wallpaper): WallpaperFile => ({ file: w.file, thumb: w.thumb, width: w.width, height: w.height, bytes: w.bytes, sha256: w.sha256 });
 
 function cacheApi(): CacheStorage | null {
   return typeof caches === 'undefined' ? null : caches;
@@ -98,9 +124,9 @@ export async function downloadedIds(): Promise<Set<string>> {
   return new Set(keys.map((k) => /\/wallpapers\/([^/]+)\.jpg$/.exec(k.url)?.[1]).filter((x): x is string => !!x));
 }
 
-/** Descarga un fondo, verifica su sha256 y lo guarda en el dispositivo. */
-export async function downloadWallpaper(w: Wallpaper, onProgress?: (f: number) => void, fetchImpl: typeof fetch = fetch): Promise<Blob> {
-  const r = await fetchWithMirror(fileUrl(w), {}, fetchImpl, 60_000);
+/** Descarga un archivo de fondo (celular o computadora) con progreso y verifica su sha256. No lo guarda. */
+export async function fetchWallpaperFile(f: WallpaperFile, onProgress?: (f: number) => void, fetchImpl: typeof fetch = fetch): Promise<Blob> {
+  const r = await fetchWithMirror(WALLPAPERS_BASE + f.file, {}, fetchImpl, 60_000);
   if (!r.body) throw new Error(`No se pudo descargar (${r.status})`);
   const reader = r.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -110,7 +136,7 @@ export async function downloadWallpaper(w: Wallpaper, onProgress?: (f: number) =
     if (done) break;
     chunks.push(value);
     got += value.length;
-    onProgress?.(Math.min(1, got / (w.bytes || got)));
+    onProgress?.(Math.min(1, got / (f.bytes || got)));
   }
   const buf = new Uint8Array(got);
   let off = 0;
@@ -118,8 +144,13 @@ export async function downloadWallpaper(w: Wallpaper, onProgress?: (f: number) =
     buf.set(c, off);
     off += c.length;
   }
-  if ((await sha256Hex(buf)) !== w.sha256) throw new Error('El archivo descargado no coincide con el catálogo');
-  const blob = new Blob([buf], { type: 'image/jpeg' });
+  if ((await sha256Hex(buf)) !== f.sha256) throw new Error('El archivo descargado no coincide con el catálogo');
+  return new Blob([buf], { type: 'image/jpeg' });
+}
+
+/** Descarga un fondo (versión de celular), verifica su sha256 y lo guarda en el dispositivo. */
+export async function downloadWallpaper(w: Wallpaper, onProgress?: (f: number) => void, fetchImpl: typeof fetch = fetch): Promise<Blob> {
+  const blob = await fetchWallpaperFile(phoneOf(w), onProgress, fetchImpl);
   const store = await cacheApi()?.open(CACHE);
   await store?.put(fileKey(w.id), new Response(blob, { headers: { 'content-type': 'image/jpeg' } }));
   // Su miniatura queda también en el dispositivo, para verla sin conexión.
@@ -164,25 +195,31 @@ const thumbUrls = new Map<string, string>();
 /**
  * URL local (blob:) de la miniatura de un fondo, guardada en el dispositivo: primero la del caché, luego la red
  * (GitHub o su espejo, y se guarda) y, si no hay red pero el fondo está descargado, la genera desde el archivo.
+ * Con `desktop`, la miniatura 16:9 de la versión para computadora (null si el catálogo no la trae).
  * Null si no se puede obtener de ninguna forma.
  */
-export async function localThumb(w: Wallpaper, fetchImpl: typeof fetch = fetch): Promise<string | null> {
-  const mem = thumbUrls.get(w.id);
+export async function localThumb(w: Wallpaper, fetchImpl: typeof fetch = fetch, desktop = false): Promise<string | null> {
+  const d = desktop ? desktopOf(w) : null;
+  if (desktop && !d) return null;
+  const memKey = desktop ? `desktop:${w.id}` : w.id;
+  const mem = thumbUrls.get(memKey);
   if (mem) return mem;
   const store = await cacheApi()?.open(CACHE);
+  const key = desktop ? `https://lux.local/wallpapers/thumbs/desktop/${w.id}` : thumbKey(w.id);
   const remember = (b: Blob) => {
     const u = URL.createObjectURL(b);
-    thumbUrls.set(w.id, u);
+    thumbUrls.set(memKey, u);
     return u;
   };
-  const hit = await store?.match(thumbKey(w.id));
+  const hit = await store?.match(key);
   if (hit) return remember(await hit.blob());
   try {
-    const r = await fetchWithMirror(thumbUrl(w), {}, fetchImpl);
+    const r = await fetchWithMirror(d ? WALLPAPERS_BASE + d.thumb : thumbUrl(w), {}, fetchImpl);
     const b = await r.blob();
-    await store?.put(thumbKey(w.id), new Response(b));
+    await store?.put(key, new Response(b));
     return remember(b);
   } catch {
+    if (desktop) return null;
     const full = await store?.match(fileKey(w.id));
     if (!full) return null;
     const t = await thumbFromBlob(await full.blob()).catch(() => null);

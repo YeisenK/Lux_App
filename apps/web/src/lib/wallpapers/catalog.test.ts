@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { WALLPAPERS_BASE, WALLPAPERS_CATALOG_URL } from './catalog';
+import { createHash } from 'node:crypto';
+import { WALLPAPERS_BASE, WALLPAPERS_CATALOG_URL, desktopOf, fetchWallpaperFile, phoneOf } from './catalog';
 
 const dir = path.resolve(__dirname, '../../../../../content/wallpapers');
 
@@ -10,7 +11,7 @@ describe('fondos de pantalla', () => {
     expect(WALLPAPERS_CATALOG_URL).toBe(WALLPAPERS_BASE + 'wallpapers.json');
     expect(WALLPAPERS_BASE).toMatch(/\/content\/wallpapers\/$/);
   });
-  it.skipIf(!existsSync(path.join(dir, 'wallpapers.json')))('catálogo coherente: licencias libres, 1440×3120, archivos presentes', () => {
+  it.skipIf(!existsSync(path.join(dir, 'wallpapers.json')))('catálogo coherente: licencias libres, 1440×3120 y 3840×2160, archivos presentes', () => {
     const cat = JSON.parse(readFileSync(path.join(dir, 'wallpapers.json'), 'utf8'));
     const cats = new Set(cat.categories.map((c: { id: string }) => c.id));
     const ids = new Set<string>();
@@ -23,7 +24,36 @@ describe('fondos de pantalla', () => {
       expect(statSync(path.join(dir, w.file)).size).toBe(w.bytes);
       expect(existsSync(path.join(dir, w.thumb))).toBe(true);
       expect(w.sha256).toMatch(/^[0-9a-f]{64}$/);
+      // Versión para computadora: 3840×2160, archivo y miniatura presentes, sha256 del archivo.
+      const d = w.desktop;
+      expect([d.width, d.height]).toEqual([3840, 2160]);
+      const buf = readFileSync(path.join(dir, d.file));
+      expect(buf.length).toBe(d.bytes);
+      expect(createHash('sha256').update(buf).digest('hex')).toBe(d.sha256);
+      expect(existsSync(path.join(dir, d.thumb))).toBe(true);
+      expect(desktopOf(w)).toEqual(d);
     }
+  });
+  it('desktopOf: tolera catálogos sin versión para computadora o mal formados', () => {
+    const base = { id: 'x', category: 'santos', title: 'X', artist: 'Y', year: '1600', license: 'Public domain', sourceUrl: 'https://commons.wikimedia.org/', file: 'x.jpg', thumb: 'thumbs/x.webp', width: 1440, height: 3120, bytes: 1, sha256: 'a'.repeat(64) };
+    expect(desktopOf(base)).toBeNull();
+    expect(desktopOf({ ...base, desktop: { file: 'desktop/x.jpg' } as never })).toBeNull();
+    const d = { file: 'desktop/x.jpg', thumb: 'desktop/thumbs/x.webp', width: 3840, height: 2160, bytes: 2, sha256: 'b'.repeat(64) };
+    expect(desktopOf({ ...base, desktop: d })).toEqual(d);
+    expect(phoneOf(base)).toEqual({ file: 'x.jpg', thumb: 'thumbs/x.webp', width: 1440, height: 3120, bytes: 1, sha256: 'a'.repeat(64) });
+  });
+  it('descarga verificada de la versión para computadora (sha256) sin guardarla', async () => {
+    const body = new TextEncoder().encode('jpeg');
+    const sha = createHash('sha256').update(body).digest('hex');
+    const seen: string[] = [];
+    const f = (async (u: string) => {
+      seen.push(u);
+      return new Response(body);
+    }) as unknown as typeof fetch;
+    const blob = await fetchWallpaperFile({ file: 'desktop/x.jpg', thumb: '', width: 3840, height: 2160, bytes: body.length, sha256: sha }, undefined, f);
+    expect(blob.size).toBe(body.length);
+    expect(seen[0]).toBe(WALLPAPERS_BASE + 'desktop/x.jpg');
+    await expect(fetchWallpaperFile({ file: 'desktop/x.jpg', thumb: '', width: 3840, height: 2160, bytes: 4, sha256: 'c'.repeat(64) }, undefined, f)).rejects.toThrow(/no coincide/);
   });
   it('los fondos no se copian a la app (public/)', () => {
     expect(existsSync(path.resolve(__dirname, '../../../public/wallpapers'))).toBe(false);
