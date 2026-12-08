@@ -1,6 +1,6 @@
 # Google Play: Seguridad de los datos, clasificación y público
 
-Última actualización: 2026-12-07 (v0.9.0, versión 11: cuentas opcionales para sincronizar).
+Última actualización: 2026-12-07 (v0.9.0, versión 12: cuentas opcionales para sincronizar).
 
 ## Formulario «Seguridad de los datos» (Play Console > Contenido de la aplicación)
 
@@ -26,6 +26,8 @@ Desde la 0.9.0 la app ofrece **cuenta opcional** (correo + contraseña) para sin
 | Actividad en la app | **Interacciones con la app** / **Otras acciones** | Historial y posición de lectura, rutinas, progreso de novenas y rosarios, favoritos |
 | Información y rendimiento de la app | — | **No** (sin registros de fallos ni diagnósticos) |
 | Identificadores de dispositivo u otros | **Opcional declararlo**: la IP y el user agent de cada sesión se guardan para mostrar las sesiones activas y frenar abusos. Lo prudente es marcar *Identificadores de dispositivo u otros* con finalidad **Prevención de fraudes, seguridad y cumplimiento**. |
+
+Ubicación: **no se declara**. La app pide solo ubicación **aproximada** (`ACCESS_COARSE_LOCATION`) cuando pulsas «Cerca de mí» en Santuarios; se usa en el dispositivo para ordenar por distancia y no se envía a ningún servidor. No usa ubicación precisa ni en segundo plano.
 
 No se recogen: ubicación, contactos, fotos, audio, archivos (los libros importados no se suben), datos financieros ni de salud.
 

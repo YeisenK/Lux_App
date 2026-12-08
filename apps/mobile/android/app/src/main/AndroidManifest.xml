@@ -118,9 +118,11 @@
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- «Guardar imagen» en Pictures/Lux: solo hace falta en Android 9 o anterior (API 29+ usa MediaStore). -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
-    <!-- Santuarios «Cerca de mí»: solo se pide al pulsar el botón; la ubicación no sale del dispositivo. -->
+    <!-- Santuarios «Cerca de mí»: solo se pide al pulsar el botón; la ubicación no sale del dispositivo.
+         Solo aproximada: basta para ordenar por distancia y evita la declaración de ubicación precisa en Google Play.
+         FINE se quita también si algún plugin la declarara. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
     <!-- Android 13+: permiso en ejecución para avisos (versículo, oración, rutinas, liturgia). Lo declara también el plugin. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Notificaciones locales (el plugin añade POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED y WAKE_LOCK).
