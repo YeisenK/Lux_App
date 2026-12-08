@@ -365,7 +365,9 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
 
 /* ---- Encuadre por punto de interés (lib/artFocus.ts): la cara queda a --art-ay de la altura visible en cualquier
    proporción (4:5, 16:9, 5:2, cabecera 5:1) sin salirse del cuadro. --art-top: px del contenedor que quedan ocultos
-   por arriba (la capa de parallax de ArtHeader). Sin unidades de contenedor, el object-position de siempre. ---- */
+   por arriba (la capa de parallax de ArtHeader): la imagen puede bajar hasta ahí (ese margen solo asoma cuando la
+   cabecera ya salió de pantalla), así una cara muy arriba no queda tapada en móvil. Sin unidades de contenedor, el
+   object-position de siempre. ---- */
 .art-cq { container-type: size; }
 .art-poi { object-position: var(--art-op, center); }
 @supports (width: 1cqw) {
@@ -373,7 +375,7 @@ ol.bk-list { list-style: decimal; } ul.bk-list { list-style: disc; }
     --art-dw: max(100cqw, 100cqh * var(--art-r));
     object-position:
       clamp(100cqw - var(--art-dw), 50cqw - var(--art-px) * var(--art-dw), 0px)
-      clamp(100cqh - var(--art-dw) / var(--art-r), var(--art-top, 0px) + var(--art-ay, 0.4) * (100cqh - var(--art-top, 0px)) - var(--art-py) * var(--art-dw) / var(--art-r), 0px);
+      clamp(100cqh - var(--art-dw) / var(--art-r), var(--art-top, 0px) + var(--art-ay, 0.4) * (100cqh - var(--art-top, 0px)) - var(--art-py) * var(--art-dw) / var(--art-r), var(--art-top, 0px));
   }
 }
 

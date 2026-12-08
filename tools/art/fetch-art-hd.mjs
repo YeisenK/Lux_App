@@ -29,7 +29,7 @@ const sharp = createRequire(join(WEB, 'package.json'))('sharp');
 
 const UA = 'LuxArtFetcher/1.0 (https://github.com/YeisenK/Lux_App)';
 const API = 'https://commons.wikimedia.org/w/api.php';
-const ART_WIDTH = 1600;
+const ART_WIDTH = 1600; // `hdWidth` en el catálogo lo sube (2400) para las obras fijas de las tarjetas grandes de Inicio
 const PORTRAIT_WIDTH = 640;
 const MIN_GAIN = 1.3; // solo se genera HD si es al menos 1,3 veces más ancha que la normal
 const PAUSE = 2000; // ms mínimos entre peticiones
@@ -68,7 +68,7 @@ async function request(url, asJson) {
 
 // Tareas: cuadros (nombre = clave principal) y retratos (id).
 const tasks = [
-  ...CATALOG.map((c) => ({ kind: 'art', name: slug(c.keys[0]), file: c.file, focus: c.focus, face: c.face, width: ART_WIDTH })),
+  ...CATALOG.map((c) => ({ kind: 'art', name: slug(c.keys[0]), file: c.file, focus: c.focus, face: c.face, width: c.hdWidth ?? ART_WIDTH })),
   ...PORTRAITS.map((p) => ({ kind: 'portraits', name: p.id, file: p.file, focus: p.focus ?? '50% 30%', width: PORTRAIT_WIDTH })),
 ];
 const dirOf = (t) => join(OUT, t.kind);
@@ -112,7 +112,7 @@ async function encode(buf, focus, target, portrait, face) {
   }
   const cropped = await pipeline.toBuffer();
   let q = 80, webp;
-  do { webp = await sharp(cropped).webp({ quality: q, effort: 6 }).toBuffer(); q -= 4; } while (webp.length > 650 * 1024 && q > 56);
+  do { webp = await sharp(cropped).webp({ quality: q, effort: 6 }).toBuffer(); q -= 4; } while (webp.length > (target > ART_WIDTH ? 1100 : 650) * 1024 && q > 56);
   return webp;
 }
 
@@ -157,9 +157,10 @@ for (const t of tasks) {
   const target = Math.min(t.width, m.width);
   if (target < normal.width * MIN_GAIN) { console.log(`sin versión mayor: ${t.name} (fuente ${m.width} px, normal ${normal.width} px)`); noHd.push(`${t.name} (fuente ${m.width} px)`); continue; }
   // La caché lleva una huella del archivo de Commons: si la obra cambia de archivo, se descarga de nuevo.
-  const raw = join(CACHE, `${t.kind}-${t.name}-${createHash('sha1').update(t.file).digest('hex').slice(0, 8)}.img`);
+  const raw = join(CACHE, `${t.kind}-${t.name}-${createHash('sha1').update(`${t.file}@${t.width}`).digest('hex').slice(0, 8)}.img`);
   if (!(await exists(raw))) {
-    const url = m.thumb ?? m.url;
+    // Para más de 1600 px: el original si no es enorme; si no, la miniatura estándar de 3840 px.
+    const url = t.width > ART_WIDTH ? (m.width > 4000 && m.thumb ? m.thumb.replace(/\/\d+px-/, '/3840px-') : m.url) : (m.thumb ?? m.url);
     try { await writeFile(raw + '.part', await request(url, false)); await rename(raw + '.part', raw); }
     catch (e) { console.error(`FALLO ${t.name}: ${e.message}`); noHd.push(`${t.name} (descarga fallida)`); continue; }
   }
