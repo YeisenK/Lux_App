@@ -1,41 +1,71 @@
 # Política de privacidad / Privacy Policy
 
-Última actualización / Last updated: 2026-11-30
+Última actualización / Last updated: 2026-12-07
 
 ## Español
 
-**Lux** (`io.github.yeisenk.lux`) no recoge, transmite ni comparte datos personales.
+**Lux** (`io.github.yeisenk.lux`, y la web https://yeisen.dev/lux) funciona sin cuenta. Si no creas una, nada de lo tuyo sale de tu dispositivo. Si creas una cuenta (es **opcional**), guardamos lo necesario para sincronizar tus datos entre dispositivos, como se explica abajo.
 
-- **No hay cuentas, ni servidor propio, ni anuncios, ni analítica, ni rastreadores.**
-- Todo lo que generas (marcadores, historial de lectura, posición, ajustes, paquetes de contenido descargados) se guarda **únicamente en tu dispositivo**, en el almacenamiento local de la aplicación. Los desarrolladores no tenemos acceso a esos datos.
+### Sin cuenta
+
+- **No hay anuncios, ni analítica, ni rastreadores.**
+- Todo lo que generas (marcadores, historial de lectura, posición, ajustes, diario, rutinas, paquetes de contenido descargados) se guarda **únicamente en tu dispositivo**, en el almacenamiento local de la aplicación. No tenemos acceso a esos datos.
 - Los **avisos** (versículo, oración, rutinas, liturgia) son notificaciones **locales** programadas en tu teléfono; no pasan por ningún servidor. Android te pide permiso para mostrarlas y puedes negarlo o desactivarlas.
-- Los **libros que importas** a tu biblioteca personal (EPUB, PDF, texto…) se leen y guardan solo en tu dispositivo; no se envían a ningún sitio.
+- Los **libros que importas** (EPUB, PDF, texto…) se leen y guardan solo en tu dispositivo; nunca se suben, tampoco con cuenta.
 - El widget «Versículo del día» muestra texto guardado en tu dispositivo y no hace peticiones de red.
-- Las referencias de las lecturas de la Misa, el santo del día y el calendario vienen incluidos en la app (no se consultan en línea).
-- La aplicación solo hace **peticiones de descarga** a los repositorios de contenido que tú elijas (por defecto el repositorio oficial `github.com/YeisenK/Lux_App`, servido directamente por GitHub). Esas peticiones no contienen datos personales, pero, como en cualquier servidor web, los servidores de esos repositorios (por ejemplo GitHub) pueden registrar tu dirección IP y los datos técnicos habituales de la conexión, según sus propias políticas. Si añades repositorios de terceros, rigen las políticas de sus operadores.
-- Los enlaces externos (por ejemplo, la procedencia de una fuente) se abren en el navegador del sistema; a partir de ahí se aplica la política del sitio visitado.
-- Las copias de seguridad se crean solo cuando tú las pides y las guardas o compartes tú donde elijas.
-- El sistema Android puede incluir los datos de la aplicación en las copias de seguridad automáticas del dispositivo (por ejemplo, Copia de seguridad de Google), según los ajustes de tu teléfono. Eso lo gestiona Android, no la aplicación.
-- Puedes borrar todos tus datos desde Ajustes o desinstalando la aplicación.
-- La aplicación no está dirigida específicamente a menores y no recoge información de nadie.
+- La aplicación hace **peticiones de descarga** a los repositorios de contenido que elijas (por defecto `github.com/YeisenK/Lux_App`, servido por GitHub). No contienen datos personales, pero esos servidores pueden registrar tu dirección IP y los datos técnicos habituales de la conexión según sus propias políticas.
+
+### Con cuenta (opcional)
+
+Si creas una cuenta para sincronizar, nuestro servidor (alojado en Hostinger, con Cloudflare delante como red de entrega y protección) guarda:
+
+- **Tu correo electrónico**, para identificarte, verificar la cuenta y recuperar la contraseña. Solo te escribimos para eso; no enviamos publicidad.
+- **Tu contraseña**, únicamente como resumen criptográfico (hash Argon2id); nunca en claro.
+- **Los datos que sincronizas**: marcadores, subrayados y notas, historial y posición de lectura, ajustes, favoritos, rutinas y su registro, progreso de novenas y rosarios, colecciones, la lista de libros importados (título y metadatos, no los archivos) y las **entradas de tu diario**. El diario se guarda en el servidor sin cifrado de extremo a extremo; si prefieres que no salga del dispositivo, no uses la cuenta o no escribas ahí nada que no quieras sincronizar.
+- **Datos de las sesiones**: dirección IP, navegador o dispositivo (user agent) y fechas de inicio de sesión, para que puedas ver y cerrar tus sesiones activas y para proteger la cuenta frente a abusos.
+
+Estos datos se usan **solo** para el funcionamiento de la cuenta y la sincronización. **No se venden ni se comparten con terceros**, salvo los proveedores que alojan y protegen el servicio (Hostinger y Cloudflare), y lo que exija la ley. Todo viaja cifrado (HTTPS).
+
+### Borrar tus datos
+
+- **Cuenta**: en la app o en la web, *Mi espacio → Cuenta → Borrar mi cuenta*. Se borran de inmediato del servidor tu correo, tus sesiones y todos tus datos sincronizados. También puedes hacerlo desde el navegador en https://yeisen.dev/lux/cuenta/ (tras iniciar sesión), o pedirlo abriendo una incidencia en GitHub o escribiendo al correo de contacto de la ficha de Google Play.
+- **Datos locales**: desde Ajustes o desinstalando la aplicación.
+- Las copias de seguridad se crean solo cuando tú las pides. Android puede incluir los datos de la app en las copias automáticas del dispositivo (por ejemplo, Copia de seguridad de Google) según tus ajustes; eso lo gestiona Android.
+
+La aplicación no está dirigida a menores de 13 años.
 
 Contacto: abre una incidencia en https://github.com/YeisenK/Lux_App/issues
 
 ## English
 
-**Lux** (`io.github.yeisenk.lux`) does not collect, transmit or share personal data.
+**Lux** (`io.github.yeisenk.lux`, and the web app at https://yeisen.dev/lux) works without an account. Without one, nothing of yours leaves your device. If you create an account (it is **optional**), we store what is needed to sync your data across devices, as described below.
 
-- **No accounts, no backend server, no ads, no analytics, no trackers.**
-- Everything you create (bookmarks, reading history, position, settings, downloaded content packs) is stored **only on your device**, in the app's local storage. The developers have no access to it.
-- **Reminders** (verse, prayer, routines, liturgy) are **local** notifications scheduled on your phone; they go through no server. Android asks your permission to show them and you may deny or turn them off.
-- **Books you import** into your personal library (EPUB, PDF, text…) are read and stored only on your device; they are never uploaded.
-- The "Verse of the day" widget shows text stored on your device and makes no network requests.
-- Mass reading references, saint of the day and the calendar ship inside the app (not looked up online).
-- The app only makes **download requests** to the content repositories you choose (by default the official repository `github.com/YeisenK/Lux_App`, served directly by GitHub). Those requests carry no personal data, but, as with any web server, the servers behind those repositories (e.g. GitHub) may log your IP address and the usual technical connection data under their own policies. If you add third-party repositories, their operators' policies apply.
-- External links (e.g. a source's provenance) open in the system browser; the visited site's policy applies from there.
-- Backups are created only when you ask for them, and you save or share them wherever you choose.
-- Android may include the app's data in the device's automatic backups (e.g. Google backup), depending on your phone settings. That is handled by Android, not by the app.
-- You can delete all your data from Settings or by uninstalling the app.
-- The app is not specifically directed at children and does not collect information from anyone.
+### Without an account
+
+- **No ads, no analytics, no trackers.**
+- Everything you create (bookmarks, reading history, position, settings, journal, routines, downloaded content packs) is stored **only on your device**. We have no access to it.
+- **Reminders** are **local** notifications scheduled on your phone; they go through no server.
+- **Books you import** (EPUB, PDF, text…) stay on your device; they are never uploaded, not even with an account.
+- The "Verse of the day" widget makes no network requests.
+- The app makes **download requests** to the content repositories you choose (by default `github.com/YeisenK/Lux_App`, served by GitHub). They carry no personal data, but those servers may log your IP address under their own policies.
+
+### With an account (optional)
+
+If you create an account to sync, our server (hosted at Hostinger, behind Cloudflare as CDN and protection) stores:
+
+- **Your email address**, to identify you, verify the account and reset your password. We only email you for that; no marketing.
+- **Your password**, only as a cryptographic hash; never in plain text.
+- **The data you sync**: bookmarks, highlights and notes, reading history and position, settings, favorites, routines and their log, novena and rosary progress, collections, the list of imported books (title and metadata, not the files) and your **journal entries**. The journal is stored on the server without end-to-end encryption.
+- **Session data**: IP address, browser/device (user agent) and sign-in dates, so you can see and close your active sessions and to protect the account from abuse.
+
+This data is used **only** to run your account and sync. **It is not sold or shared with third parties**, except the providers that host and protect the service (Hostinger and Cloudflare) and where required by law. Everything travels encrypted (HTTPS).
+
+### Deleting your data
+
+- **Account**: in the app or on the web, *My space → Account → Delete my account*. Your email, sessions and all synced data are deleted from the server immediately. You can also do it from a browser at https://yeisen.dev/lux/cuenta/ (after signing in), or request it by opening a GitHub issue or emailing the contact address in the Google Play listing.
+- **Local data**: from Settings or by uninstalling the app.
+- Android may include the app's data in device backups depending on your settings; that is handled by Android.
+
+The app is not directed at children under 13.
 
 Contact: open an issue at https://github.com/YeisenK/Lux_App/issues

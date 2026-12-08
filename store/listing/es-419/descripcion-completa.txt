@@ -1,4 +1,4 @@
-Lux es una aplicación católica para leer la Biblia, rezar cada día y seguir el año litúrgico. Es software libre, no tiene cuentas, no muestra anuncios y no recoge ningún dato tuyo.
+Lux es una aplicación católica para leer la Biblia, rezar cada día y seguir el año litúrgico. Es software libre y no muestra anuncios. Funciona sin cuenta: lo tuyo se queda en tu teléfono. Si quieres, crea una cuenta opcional para sincronizar con la web.
 
 ORACIÓN
 • Devocionario con oraciones clásicas organizadas por categorías.
@@ -36,7 +36,7 @@ AJUSTES
 Los textos incluidos o descargables proceden de fuentes de dominio público o de licencia libre; cada uno muestra su fuente y licencia en «Fuentes y licencias». Algunas traducciones modernas son borradores sin aprobación eclesiástica y así se indica.
 
 PRIVACIDAD Y LIBERTAD
-• Sin cuentas ni registro.
+• Sin registro obligatorio: la cuenta es opcional y solo sirve para sincronizar.
 • Sin anuncios.
 • Sin rastreo ni analítica.
 • Tus marcadores, notas, historial, rutinas y libros importados se guardan solo en tu dispositivo.

@@ -1,22 +1,40 @@
 # Google Play: Seguridad de los datos, clasificación y público
 
-Última actualización: 2026-11-30 (v0.6.0).
+Última actualización: 2026-12-07 (v0.9.0, versión 11: cuentas opcionales para sincronizar).
 
 ## Formulario «Seguridad de los datos» (Play Console > Contenido de la aplicación)
 
+Desde la 0.9.0 la app ofrece **cuenta opcional** (correo + contraseña) para sincronizar con https://yeisen.dev/lux. Hay que declararlo.
+
+**Recopilación y seguridad**
+
 | Pregunta | Respuesta |
 |---|---|
-| ¿Tu app recopila o comparte alguno de los tipos de datos de usuario requeridos? | **No** |
-| ¿Todos los datos de usuario recopilados se cifran en tránsito? | La app no recopila datos; las descargas de contenido usan solo **HTTPS** (`usesCleartextTraffic=false`). Si el formulario lo pregunta: **Sí**. |
-| ¿Ofreces una forma de solicitar la eliminación de los datos? | No aplica (no se recopilan datos). Los datos locales se borran desde Ajustes o desinstalando. |
+| ¿Tu app recopila o comparte alguno de los tipos de datos requeridos? | **Sí** |
+| ¿Todos los datos se cifran en tránsito? | **Sí** (HTTPS) |
+| ¿Cómo se crean las cuentas? | **Nombre de usuario/correo y contraseña** (no OAuth). Marca también que **se puede usar la app sin cuenta** si lo pregunta. |
+| ¿Ofreces una forma de solicitar la eliminación de la cuenta/datos? | **Sí**. URL para borrar la cuenta: `https://yeisen.dev/lux/cuenta/` (también vale la de la política: `https://github.com/YeisenK/Lux_App/blob/main/PRIVACY.md#borrar-tus-datos`). |
 | Política de privacidad (URL) | https://github.com/YeisenK/Lux_App/blob/main/PRIVACY.md |
 
-Justificación: marcadores, historial y ajustes viven solo en el almacenamiento local del dispositivo (IndexedDB del WebView) y no salen de él. No hay SDK de analítica, publicidad, fallos ni autenticación. Las únicas peticiones de red son descargas opcionales de paquetes de contenido (GitHub u otros repositorios que el usuario añada). Los avisos son notificaciones locales (sin servidor) y los libros importados se quedan en el dispositivo (selector de archivos del sistema, sin permiso de almacenamiento). El widget «Versículo del día» no usa red. Permisos declarados: `INTERNET` y `POST_NOTIFICATIONS` (más `RECEIVE_BOOT_COMPLETED` y `WAKE_LOCK` del plugin de notificaciones locales, para reprogramar avisos tras reiniciar; sin alarmas exactas).
+**Tipos de datos** (para todos: *Recopilados* = Sí, *Compartidos* = **No**, *Procesados de forma efímera* = No, *Obligatorio u opcional* = **Opcional**, finalidad = **Funcionalidad de la app** y **Gestión de la cuenta**):
+
+| Categoría Play | Tipo | Por qué |
+|---|---|---|
+| Información personal | **Dirección de correo electrónico** | Identificar la cuenta, verificarla, recuperar la contraseña |
+| Información personal | **ID de usuario** | Id interno de la cuenta |
+| Mensajes (o «Otro contenido generado por el usuario») | **Otro contenido generado por el usuario** | Diario, notas, subrayados, marcadores y colecciones sincronizados |
+| Actividad en la app | **Interacciones con la app** / **Otras acciones** | Historial y posición de lectura, rutinas, progreso de novenas y rosarios, favoritos |
+| Información y rendimiento de la app | — | **No** (sin registros de fallos ni diagnósticos) |
+| Identificadores de dispositivo u otros | **Opcional declararlo**: la IP y el user agent de cada sesión se guardan para mostrar las sesiones activas y frenar abusos. Lo prudente es marcar *Identificadores de dispositivo u otros* con finalidad **Prevención de fraudes, seguridad y cumplimiento**. |
+
+No se recogen: ubicación, contactos, fotos, audio, archivos (los libros importados no se suben), datos financieros ni de salud.
+
+Justificación del resto: sin cuenta, todo sigue solo en el dispositivo (IndexedDB del WebView). No hay SDK de analítica, publicidad ni fallos. Las descargas de contenido van a GitHub u otros repositorios que el usuario añada. Permisos declarados: `INTERNET` y `POST_NOTIFICATIONS` (más `RECEIVE_BOOT_COMPLETED` y `WAKE_LOCK` del plugin de notificaciones locales; sin alarmas exactas).
 
 ## Otras declaraciones de contenido
 
 - **Anuncios**: No contiene anuncios.
-- **Acceso a la aplicación**: todas las funciones están disponibles sin credenciales ni restricciones.
+- **Acceso a la aplicación**: casi todo funciona sin cuenta, pero la sincronización requiere iniciar sesión. Elige «Todas o algunas funciones están restringidas» y da a Google una **cuenta de prueba** (correo y contraseña de una cuenta ya verificada en yeisen.dev/lux, sin cambio de contraseña pendiente), con la instrucción: «Mi espacio → Iniciar sesión para sincronizar».
 - **ID de publicidad**: No se usa (no declara `AD_ID`).
 - **Aplicación gubernamental / financiera / salud / noticias**: No.
 - **Compras dentro de la aplicación**: No. App gratuita.
