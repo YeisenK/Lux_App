@@ -9,8 +9,12 @@ export interface Art {
   year?: string;
   sourceUrl: string;
   license: string;
-  /** object-position CSS, p. ej. '50% 30%' */
+  /** object-position CSS, p. ej. '50% 30%' (respaldo sin `poi`). */
   focus?: string;
+  /** Ancho/alto del WebP. */
+  ratio?: number;
+  /** Punto de interés (cara principal) en fracciones del WebP; ver lib/artFocus.ts. */
+  poi?: [number, number];
 }
 
 interface ArtEntry extends Art {
@@ -43,7 +47,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1605-1606",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_La_Madonna_dei_Palafrenieri,_1605,_110.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.275
+    ]
   },
   {
     "keys": [
@@ -55,7 +64,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1623-1624",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Virgin_as_the_Woman_of_the_Apocalypse_-_85.PB.146_-_J._Paul_Getty_Museum.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -67,7 +77,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1623-1624",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Virgin_as_the_apocalyptic_woman_on_the_moon.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.23,
+      0.396
+    ]
   },
   {
     "keys": [
@@ -79,7 +94,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1767-1768",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Tiepolo_-_The_Immaculate_Conception_-_WGA22365.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.223
+    ]
   },
   {
     "keys": [
@@ -91,7 +111,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1628",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Immaculate_Conception_-_WGA20251.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.194
+    ]
   },
   {
     "keys": [
@@ -104,7 +129,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1660",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_anunciaci%C3%B3n_(Murillo,_h._1660).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.828,
+    "poi": [
+      0.66,
+      0.5
+    ]
   },
   {
     "keys": [
@@ -117,7 +147,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1435-1440",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_Visitation_-_WGA25716.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.799,
+    "poi": [
+      0.44,
+      0.309
+    ]
   },
   {
     "keys": [
@@ -130,7 +165,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adoraci%C3%B3n_de_los_pastores_(Murillo).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.214,
+    "poi": [
+      0.57,
+      0.27
+    ]
   },
   {
     "keys": [
@@ -143,7 +183,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1440-1442",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_Presentation_of_Jesus_in_the_Temple_(Cell_10)_-_WGA00544.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.41,
+      0.42
+    ]
   },
   {
     "keys": [
@@ -155,7 +200,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1506",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Jesus_among_the_Doctors_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.246,
+    "poi": [
+      0.67,
+      0.14
+    ]
   },
   {
     "keys": [
@@ -167,7 +217,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1596-1600",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_bautismo_de_Cristo_(El_Greco,_1597).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.49,
+      0.38
+    ]
   },
   {
     "keys": [
@@ -179,7 +234,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1563",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veronese,_The_Marriage_at_Cana_(1563).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.522,
+      0.74
+    ]
   },
   {
     "keys": [
@@ -191,7 +251,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1877",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bloch-SermonOnTheMount.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.891,
+    "poi": [
+      0.45,
+      0.4
+    ]
   },
   {
     "keys": [
@@ -204,7 +269,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1516-1520",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.108
+    ]
   },
   {
     "keys": [
@@ -216,7 +286,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1562",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_%C3%9Altima_Cena_(Juan_de_Juanes)_(restaurada).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.489,
+      0.32
+    ]
   },
   {
     "keys": [
@@ -229,7 +304,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1600-1607",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Jes%C3%BAs_en_el_Huerto_de_los_Olivos,_1600-1607.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.31
+    ]
   },
   {
     "keys": [
@@ -241,7 +321,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1607",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Flagellation_of_Christ-Caravaggio_(1607).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.305
+    ]
   },
   {
     "keys": [
@@ -253,7 +338,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ribera_-_La_Coronaci%C3%B3n_de_espinas,_D005984.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.053
   },
   {
     "keys": [
@@ -265,7 +351,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1590-1595",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Christ_Carrying_the_Cross_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.39,
+      0.262
+    ]
   },
   {
     "keys": [
@@ -278,7 +369,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1631-1632",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristo_crucificado.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.239
+    ]
   },
   {
     "keys": [
@@ -290,7 +386,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650-1660",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_Resurrecci%C3%B3n_del_Se%C3%B1or_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.176
+    ]
   },
   {
     "keys": [
@@ -302,7 +403,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1514-1519",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Ascensi%C3%B3n,_de_Juan_de_Flandes_(Museo_del_Prado).jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.73,
+      0.237
+    ]
   },
   {
     "keys": [
@@ -316,7 +422,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1600",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.291
+    ]
   },
   {
     "keys": [
@@ -329,7 +440,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1577-1579",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domenikos_Theotok%C3%B3poulos,_called_El_Greco_-_The_Assumption_of_the_Virgin_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.125
+    ]
   },
   {
     "keys": [
@@ -341,7 +457,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1851-1853",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hunt,_William_Homan_-_The_Light_of_the_World_-_1853-54.jpg",
     "license": "Public domain",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.392
+    ]
   },
   {
     "keys": [
@@ -355,7 +476,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635-1636",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Coronation_of_the_Virgin_-_Prado.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.352
+    ]
   },
   {
     "keys": [
@@ -369,7 +495,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1678",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo_-_Inmaculada_Concepci%C3%B3n_de_los_Venerables_o_de_Soult_(Museo_del_Prado,_1678).jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.199
+    ]
   },
   {
     "keys": [
@@ -382,7 +513,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgen_del_Rosario_(Murillo).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.239
+    ]
   },
   {
     "keys": [
@@ -395,7 +531,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1665",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lienzo_del_altar_del_%C3%81ngel_de_la_Guarda_(Catedral_de_Sevilla).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.246
+    ]
   },
   {
     "keys": [
@@ -407,7 +548,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1600",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_(Domenikos_Theotokopoulos)_-_Christ_Blessing_(%27The_Saviour_of_the_World%27)_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.799,
+    "poi": [
+      0.53,
+      0.308
+    ]
   },
   {
     "keys": [
@@ -420,7 +566,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1660",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:BuenPastorMurillo1660.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.803,
+    "poi": [
+      0.56,
+      0.43
+    ]
   },
   {
     "keys": [
@@ -434,7 +585,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1767",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:SacredHeartBatoni.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.268
+    ]
   },
   {
     "keys": [
@@ -447,7 +603,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1656",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_visi%C3%B3n_de_San_Antonio,_de_Bartolom%C3%A9_Esteban_Murillo_(Capilla_de_San_Antonio_de_la_catedral_de_Sevilla).jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.7,
+      0.603
+    ]
   },
   {
     "keys": [
@@ -460,7 +621,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1438",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angelico_-_Perugia_Altarpiece_%E2%80%93_Saint_Benedict_and_Peter_the_Martyr.jpg",
     "license": "Public domain",
-    "focus": "30% 40%"
+    "focus": "30% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.75,
+      0.201
+    ]
   },
   {
     "keys": [
@@ -474,7 +640,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635-1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_San_francisco_de_As%C3%ADs_en_%C3%A9xtasis.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.187
+    ]
   },
   {
     "keys": [
@@ -487,7 +658,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1426",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angelico,_prado.jpg",
     "license": "Public domain",
-    "focus": "25% 45%"
+    "focus": "25% 45%",
+    "ratio": 1.05,
+    "poi": [
+      0.55,
+      0.35
+    ]
   },
   {
     "keys": [
@@ -500,7 +676,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1670-1675",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo-san_jose_con_el_ni%C3%B1o.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.348
+    ]
   },
   {
     "keys": [
@@ -512,7 +693,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_del_pajarito_(Murillo).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.62,
+      0.18
+    ]
   },
   {
     "keys": [
@@ -525,7 +711,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1751",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miguel_Cabrera_-_Altarpiece_of_the_Virgin_of_Guadalupe_with_Saint_John_the_Baptist,_Fray_Juan_de_Zum%C3%A1rraga_and_Juan_Diego_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.48,
+      0.189
+    ]
   },
   {
     "keys": [
@@ -538,7 +729,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ribera_-_San_Judas_Tadeo,_P001092.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.843,
+    "poi": [
+      0.38,
+      0.32
+    ]
   },
   {
     "keys": [
@@ -552,7 +748,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1636",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:GuidoReni_MichaelDefeatsSatan.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.38,
+      0.224
+    ]
   },
   {
     "keys": [
@@ -565,7 +766,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1470-1475",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Verrocchio_workshop_-_Tobias_and_the_Angel_-_NG.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.154
+    ]
   },
   {
     "keys": [
@@ -578,7 +784,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1683",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sta_Rosa_de_Lima_por_Claudio_Coello.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.56,
+      0.192
+    ]
   },
   {
     "keys": [
@@ -591,7 +802,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1895",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teresa-de-Lisieux.jpg",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.439
+    ]
   },
   {
     "keys": [
@@ -604,7 +820,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1700",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juan_Rodr%C3%ADguez_Ju%C3%A1rez_-_The_Virgin_of_the_Carmen_with_Saint_Theresa_and_Saint_John_of_the_Cross_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.852,
+    "poi": [
+      0.47,
+      0.34
+    ]
   },
   {
     "keys": [
@@ -616,7 +837,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVIII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venida_de_la_Virgen_del_Pilar_a_Zaragoza_(boceto)_por_Francisco_de_Goya.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.178
+    ]
   },
   {
     "keys": [
@@ -630,7 +856,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1672",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juan_de_Vald%C3%A9s_Leal_-_In_Ictu_Oculi_-_WGA24214.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.984,
+    "poi": [
+      0.63,
+      0.14
+    ]
   },
   {
     "keys": [
@@ -643,7 +874,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1877",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgilio_Tojetti_1877_Our_Lady_of_Lourdes.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.859,
+    "poi": [
+      0.65,
+      0.21
+    ]
   },
   {
     "keys": [
@@ -656,7 +892,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVI",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgen_de_Guadalupe_mirando_de_frente.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1,
+    "poi": [
+      0.51,
+      0.56
+    ]
   },
   {
     "keys": [
@@ -667,7 +908,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Icono de tradición bizantino-cretense",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nuestra_Se%C3%B1ora_del_Perpetuo_Socorro.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.86,
+    "poi": [
+      0.52,
+      0.39
+    ]
   },
   {
     "keys": [
@@ -679,7 +925,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1605-1606",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Jerome_Writing-Caravaggio_(1605-6).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333
   },
   {
     "keys": [
@@ -692,7 +939,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1646-1647",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amanecer,_1646%E2%80%9347,_Claude_Lorrain.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.304,
+    "poi": [
+      0.52,
+      0.77
+    ]
   },
   {
     "keys": [
@@ -704,7 +956,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1889",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheat_Field_with_Cypresses_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.273
   },
   {
     "keys": [
@@ -717,7 +970,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1857-1859",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.202,
+    "poi": [
+      0.34,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -729,7 +987,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1889",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.294
   },
   {
     "keys": [
@@ -741,7 +1000,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635-1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnus_Dei_Zurbar%C3%A1n.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333
   },
   {
     "keys": [
@@ -753,7 +1013,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1614",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Aurora_-_WGA19273.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.332,
+    "poi": [
+      0.462,
+      0.32
+    ]
   },
   {
     "keys": [
@@ -765,7 +1030,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1888",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Le_Semeur_dans_un_champ_de_bl%C3%A9_au_soleil_couchant_(1888).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.291
   },
   {
     "keys": [
@@ -777,7 +1043,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1822",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.307,
+    "poi": [
+      0.43,
+      0.44
+    ]
   },
   {
     "keys": [
@@ -789,7 +1060,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1655",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Hugo_en_el_refectorio_de_los_cartujos.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.142,
+    "poi": [
+      0.55,
+      0.33
+    ]
   },
   {
     "keys": [
@@ -804,7 +1080,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1512",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Sistine_Madonna_-_Google_Arts_%26_Culture.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.163
+    ]
   },
   {
     "keys": [
@@ -816,7 +1097,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1480",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Memling_-_Christ_with_Singing_and_Music-Making_Angels_-_KMSKA_778-780.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.5,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -828,7 +1114,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1660",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zurbar%C3%A1n,_Francisco_de_-_The_Childhood_of_the_Virgin.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.31,
+      0.21
+    ]
   },
   {
     "keys": [
@@ -840,7 +1131,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1430-1435",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronation_of_the_Virgin_-_Fra_Angelico_-_Louvre.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.194,
+    "poi": [
+      0.47,
+      0.4
+    ]
   },
   {
     "keys": [
@@ -853,7 +1149,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1633",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.804,
+    "poi": [
+      0.52,
+      0.61
+    ]
   },
   {
     "keys": [
@@ -865,7 +1166,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1506",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Feast_of_Rose_Garlands_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.183,
+    "poi": [
+      0.5,
+      0.31
+    ]
   },
   {
     "keys": [
@@ -877,7 +1183,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1509-1510",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Disputa_del_Sacramento_(Rafael).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.489,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -889,7 +1200,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1412-1416",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_-_Janvier.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.89,
+    "poi": [
+      0.47,
+      0.34
+    ]
   },
   {
     "keys": [
@@ -901,7 +1217,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1442",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_Institution_of_the_Eucharist_(Cell_35)_-_WGA00549.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.233,
+    "poi": [
+      0.6,
+      0.44
+    ]
   },
   {
     "keys": [
@@ -913,7 +1234,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1512-1516",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matthias_Gr%C3%BCnewald_-_The_Crucifixion_-_WGA10723.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.159,
+    "poi": [
+      0.2,
+      0.45
+    ]
   },
   {
     "keys": [
@@ -926,7 +1252,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1669",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.21,
+      0.439
+    ]
   },
   {
     "keys": [
@@ -939,7 +1270,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1546",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiziano_Pentecost%C3%A9s.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.618
+    ]
   },
   {
     "keys": [
@@ -953,7 +1289,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1643",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fotoreproductie_van_schilderij_Madonna_del_Rosario_door_Sassoferrato_in_de_S._Sabina_te_Rome,_RP-F-1993-7-32.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.262
+    ]
   },
   {
     "keys": [
@@ -966,7 +1307,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1646",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolome_murillo-diego_de_alcala.JPG",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.064,
+    "poi": [
+      0.43,
+      0.33
+    ]
   },
   {
     "keys": [
@@ -978,7 +1324,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1627",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Crucifixion_-_The_Art_Institute_of_Chicago.jpg",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.44,
+      0.385
+    ]
   },
   {
     "keys": [
@@ -990,7 +1341,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1890",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Lord%27s_Prayer_(Le_Pater_Noster)_-_James_Tissot.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.4,
+      0.219
+    ]
   },
   {
     "keys": [
@@ -1002,7 +1358,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1597-1600",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_The_Annunciation_(Anunciacion)_Prado_1597-1600.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.2,
+      0.423
+    ]
   },
   {
     "keys": [
@@ -1014,7 +1375,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1577-1579",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Trinidad_(El_Greco,_1577-1579).jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.799,
+    "poi": [
+      0.64,
+      0.181
+    ]
   },
   {
     "keys": [
@@ -1026,7 +1392,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1526",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_The_Four_Apostles,_Saints_John,_Peter,_Mark_and_Paul.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.146
+    ]
   },
   {
     "keys": [
@@ -1038,7 +1409,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVI",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_Council_of_Nicaea_Michael_Damaskinos.png",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.33,
+      0.419
+    ]
   },
   {
     "keys": [
@@ -1050,7 +1426,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1601-1602",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Incredulity_of_Saint_Thomas.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.333,
+    "poi": [
+      0.59,
+      0.35
+    ]
   },
   {
     "keys": [
@@ -1063,7 +1444,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1886",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assistants_and_George_Frederic_Watts_-_Hope_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.63,
+      0.293
+    ]
   },
   {
     "keys": [
@@ -1075,7 +1461,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1672",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Isabel_de_Hungr%C3%ADa_curando_ti%C3%B1osos..jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.3,
+      0.666
+    ]
   },
   {
     "keys": [
@@ -1087,7 +1478,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1432",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghent_Altarpiece_D_-_Adoration_of_the_Lamb_1.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.831,
+    "poi": [
+      0.69,
+      0.45
+    ]
   },
   {
     "keys": [
@@ -1099,7 +1495,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1670",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Ni%C3%B1o_Jes%C3%BAs_dormido_sobre_la_cruz,_de_Bartolom%C3%A9_Esteban_Murillo_(Museo_del_Prado).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.753,
+      0.65
+    ]
   },
   {
     "keys": [
@@ -1111,7 +1512,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1460",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Resurrection_-_WGA17609.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.942,
+    "poi": [
+      0.5,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -1123,7 +1529,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1641",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guercino,_Angelo_custode,_Pinacoteca_civica_(Fano)_25.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.45,
+      0.46
+    ]
   },
   {
     "keys": [
@@ -1135,7 +1546,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1531-1536",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fernandez-Virgin_of_the_Navigators_(proper_inversion).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.146
+    ]
   },
   {
     "keys": [
@@ -1147,7 +1563,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1890",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Noon_%E2%80%93_Rest_from_Work_(after_Millet).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.278
   },
   {
     "keys": [
@@ -1160,7 +1577,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1632",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Philosopher_in_Meditation_(cleaned).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.204,
+    "poi": [
+      0.9,
+      0.69
+    ]
   },
   {
     "keys": [
@@ -1172,7 +1594,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1624",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Adoration_of_the_Magi_-_WGA20244.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.88,
+      0.589
+    ]
   },
   {
     "keys": [
@@ -1184,7 +1611,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1565",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian,_Christ_Carrying_the_Cross._Oil_on_canvas,_67_x_77_cm,_c._1565._Madrid,_Museo_Nacional_del_Prado.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.158,
+    "poi": [
+      0.68,
+      0.46
+    ]
   },
   {
     "keys": [
@@ -1196,7 +1628,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_-_La_Madeleine_%C3%A0_la_veilleuse_dite_La_Madeleine_Terff,_vers_1642_-_1644,_RF_1949_11.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.27,
+      0.321
+    ]
   },
   {
     "keys": [
@@ -1208,7 +1645,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Penitent_Magdalen_MET_DT7252.jpg",
     "license": "CC0",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.31,
+      0.165
+    ]
   },
   {
     "keys": [
@@ -1221,7 +1663,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1667-1670",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Return_of_the_Prodigal_Son_1667-1670_Murillo.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.108,
+    "poi": [
+      0.44,
+      0.34
+    ]
   },
   {
     "keys": [
@@ -1233,7 +1680,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1822",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Moonrise_by_the_Sea_-_WGA08266.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.316,
+    "poi": [
+      0.48,
+      0.45
+    ]
   },
   {
     "keys": [
@@ -1245,7 +1697,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1780",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristo_en_la_cruz_(Goya).jpg",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -1257,7 +1710,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1627-1628",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Simeon_and_Anna_in_the_Temple@Kunsthalle_Hamburg.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.84,
+    "poi": [
+      0.37,
+      0.19
+    ]
   },
   {
     "keys": [
@@ -1269,7 +1727,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1665-1666",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgen_de_la_servilleta,_Bartolom%C3%A9_Esteban_Murillo.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.067,
+    "poi": [
+      0.43,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -1281,7 +1744,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1645",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Holy_Family_with_Angels_-_WGA19128.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.56,
+      0.52
+    ]
   },
   {
     "keys": [
@@ -1293,7 +1761,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1305",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_02._Joachim_among_the_Shepherds_-_Capella_degli_Scrovegni_Padua.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.216,
+    "poi": [
+      0.43,
+      0.5
+    ]
   },
   {
     "keys": [
@@ -1305,7 +1778,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1601",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_(1601).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.563,
+      0.33
+    ]
   },
   {
     "keys": [
@@ -1317,7 +1795,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1670",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milagro_de_la_multiplicaci%C3%B3n_de_los_panes_y_los_peces.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.356,
+      0.37
+    ]
   },
   {
     "keys": [
@@ -1329,7 +1812,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1732",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Restout_-_La_Pentec%C3%B4te_01.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.333
   },
   {
     "keys": [
@@ -1341,7 +1825,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1475",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_del_Verrocchio,_Leonardo_da_Vinci_-_Baptism_of_Christ_-_Uffizi.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.84,
+    "poi": [
+      0.48,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -1353,7 +1842,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1445-1462",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piero_della_francesca,_madonna_della_misericordia.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.273
+    ]
   },
   {
     "keys": [
@@ -1365,7 +1859,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1438-1440",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_The_Madonna_in_the_Church_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "ratio": 0.799,
+    "poi": [
+      0.58,
+      0.38
+    ]
   },
   {
     "keys": [
@@ -1377,7 +1876,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1481",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madonna_of_the_Magnificat.png",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.999,
+    "poi": [
+      0.51,
+      0.39
+    ]
   },
   {
     "keys": [
@@ -1389,7 +1893,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1640-1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vierge_en_oraison_(Il_Sassoferrato).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.55,
+      0.331
+    ]
   },
   {
     "keys": [
@@ -1401,7 +1910,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1503-1505",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_St_Michael_and_the_Dragon_-_WGA18633.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.865,
+    "poi": [
+      0.47,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -1413,7 +1927,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1472-1476",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "25% 50%"
+    "focus": "25% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.501,
+      0.28
+    ]
   },
   {
     "keys": [
@@ -1425,7 +1944,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1542",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madonna_dell%27Orto_(Venice)_-_Chapel_Vendramin_-_Arcangel_Raphael_and_Tobias_by_Titien.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.62,
+      0.375
+    ]
   },
   {
     "keys": [
@@ -1437,7 +1961,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1642",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Joseph_charpentier_(La_Tour).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.81,
+      0.362
+    ]
   },
   {
     "keys": [
@@ -1449,7 +1978,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XIX",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simone_Barabino_-_The_Death_of_Saint_Joseph_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.488,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -1461,7 +1995,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1505-1508",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sodoma_-_Life_of_St_Benedict,_Scene_12_-_Benedict_Receives_Maurus_and_Placidus_-_WGA21573.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.895,
+    "poi": [
+      0.25,
+      0.55
+    ]
   },
   {
     "keys": [
@@ -1473,7 +2012,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1473",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_Ecce_Homo.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.363
+    ]
   },
   {
     "keys": [
@@ -1485,7 +2029,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1500",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Bellini_-_Blessing_Christ_-_WGA1635.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.295
+    ]
   },
   {
     "keys": [
@@ -1498,7 +2047,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1510-1516",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bosch_-_Christ_Carrying_the_Cross,_ca._1510_-_ca._1516,_Inv._1902-H.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.073,
+    "poi": [
+      0.45,
+      0.53
+    ]
   },
   {
     "keys": [
@@ -1510,7 +2064,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_The_Sudarium_of_St_Veronica_-_WGA26079.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -1522,7 +2077,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1672",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juan_de_Vald%C3%A9s_Leal_-_Finis_Gloriae_Mundi_-_WGA24215.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.986,
+    "poi": [
+      0.09,
+      0.78
+    ]
   },
   {
     "keys": [
@@ -1534,7 +2094,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1603-1604",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Entombment_of_Christ.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.434
+    ]
   },
   {
     "keys": [
@@ -1546,7 +2111,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1460",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Bellini_-_Piet%C3%A0,_1460_circa.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.257,
+    "poi": [
+      0.64,
+      0.22
+    ]
   },
   {
     "keys": [
@@ -1558,7 +2128,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1480",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_-_Lamentation_of_Christ_-_Pinacoteca_di_Brera_(Milan).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.192,
+    "poi": [
+      0.09,
+      0.15
+    ]
   },
   {
     "keys": [
@@ -1570,7 +2145,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1636-1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%27Extr%C3%AAme_onction_I,_vers_1640,_Grantham,_Belvoir_Castle.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.274,
+    "poi": [
+      0.52,
+      0.5
+    ]
   },
   {
     "keys": [
@@ -1582,7 +2162,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_casa_de_Nazaret,_por_Zurbar%C3%A1n.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.449,
+      0.38
+    ]
   },
   {
     "keys": [
@@ -1594,7 +2179,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1507",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_Santi_-_Sacra_Famiglia_Canigiani_(Alte_Pinakothek).jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.58,
+      0.441
+    ]
   },
   {
     "keys": [
@@ -1606,7 +2196,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1504",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_-_Spozalizio_-_Web_Gallery_of_Art.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.4,
+      0.484
+    ]
   },
   {
     "keys": [
@@ -1618,7 +2213,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1540",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christ_Blessing_the_Children_MET_DP280362.jpg",
     "license": "CC0",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.396,
+      0.23
+    ]
   },
   {
     "keys": [
@@ -1630,7 +2230,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1849-1850",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Christ_in_the_House_of_his_Parents_(1849-50)_(Tate_Britain).jpg",
     "license": "CC0",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.38,
+      0.27
+    ]
   },
   {
     "keys": [
@@ -1642,7 +2247,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Murillo_-_The_Flight_into_Egypt_-_48.96_-_Detroit_Institute_of_Arts.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.806,
+    "poi": [
+      0.6,
+      0.18
+    ]
   },
   {
     "keys": [
@@ -1654,7 +2264,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1834",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edward_Hicks_-_Peaceable_Kingdom.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.196,
+    "poi": [
+      0.53,
+      0.49
+    ]
   },
   {
     "keys": [
@@ -1666,7 +2281,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1481-1482",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.562,
+      0.7
+    ]
   },
   {
     "keys": [
@@ -1679,7 +2299,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1599-1600",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caravaggio,_Michelangelo_Merisi_da_-_The_Calling_of_Saint_Matthew_-_1599-1600_(hi_res).jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.068,
+    "poi": [
+      0.31,
+      0.47
+    ]
   },
   {
     "keys": [
@@ -1691,7 +2316,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1295-1300",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Legend_of_St_Francis_-_-15-_-_Sermon_to_the_Birds.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.799,
+    "poi": [
+      0.27,
+      0.57
+    ]
   },
   {
     "keys": [
@@ -1703,7 +2333,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1306",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Last-judgment-scrovegni-chapel-giotto-1306.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.073,
+    "poi": [
+      0.79,
+      0.77
+    ]
   },
   {
     "keys": [
@@ -1715,7 +2350,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1607",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Merisi,_called_Caravaggio_-_Madonna_of_the_Rosary_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.349
+    ]
   },
   {
     "keys": [
@@ -1727,7 +2367,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1512",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Mass_at_Bolsena.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.331,
+    "poi": [
+      0.37,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -1739,7 +2384,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1570",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Christ_Healing_the_Blind_-_WGA10420.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.277,
+    "poi": [
+      0.64,
+      0.75
+    ]
   },
   {
     "keys": [
@@ -1751,7 +2401,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1630",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Raising_of_Lazarus_-_WGA19118.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 0.838,
+    "poi": [
+      0.39,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -1763,7 +2418,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1458-1460",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mantegna,_Andrea_-_Agony_in_the_Garden_-_National_Gallery,_London.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.29,
+    "poi": [
+      0.33,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -1775,7 +2435,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1435",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Weyden-descendimiento-prado-Ca-1435.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.259,
+    "poi": [
+      0.82,
+      0.43
+    ]
   },
   {
     "keys": [
@@ -1787,7 +2452,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1587-1596",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Saint_Peter_in_Tears_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.801,
+    "poi": [
+      0.47,
+      0.32
+    ]
   },
   {
     "keys": [
@@ -1799,7 +2469,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1565",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Penitent_Magdalene_(Galleria_Palatina).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.194
+    ]
   },
   {
     "keys": [
@@ -1811,7 +2486,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1667-1670",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo_-_The_Return_of_the_Prodigal_Son,_NGI.4545.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.293,
+    "poi": [
+      0.38,
+      0.34
+    ]
   },
   {
     "keys": [
@@ -1823,7 +2503,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1570",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juan_de_Juanes_002.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.387
+    ]
   },
   {
     "keys": [
@@ -1835,7 +2520,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1592-1594",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacopo_Tintoretto_-_The_Last_Supper_-_WGA22649.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.216,
+      0.44
+    ]
   },
   {
     "keys": [
@@ -1847,7 +2537,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1442",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Comunione_degli_apostoli,_cella_35.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.314,
+    "poi": [
+      0.61,
+      0.4
+    ]
   },
   {
     "keys": [
@@ -1859,7 +2554,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1645-1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_Saint_Augustine_-_LACMA_-_without_frame.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.57,
+      0.206
+    ]
   },
   {
     "keys": [
@@ -1871,7 +2571,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1659",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.801,
+    "poi": [
+      0.5,
+      0.46
+    ]
   },
   {
     "keys": [
@@ -1883,7 +2588,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1661",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Evangelist_Matthew_Inspired_by_an_Angel.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.327
+    ]
   },
   {
     "keys": [
@@ -1895,7 +2605,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1553-1555",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_John_the_Evangelist_on_Patmos.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.101,
+    "poi": [
+      0.24,
+      0.1
+    ]
   },
   {
     "keys": [
@@ -1907,7 +2622,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1614",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Four_Evangelists_-_WGA20197.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.227,
+    "poi": [
+      0.66,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -1919,7 +2639,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1610",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Jerome_as_Scholar_MET_DT3103.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.825,
+    "poi": [
+      0.52,
+      0.22
+    ]
   },
   {
     "keys": [
@@ -1931,7 +2656,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1511-1512",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sistine_Chapel_ceiling,_Creation_of_Adam.jpg",
     "license": "Public domain",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "ratio": 1.333,
+    "poi": [
+      0.613,
+      0.71
+    ]
   },
   {
     "keys": [
@@ -1943,7 +2673,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1850",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Spitzweg_Der_B%C3%BCcherwurm_537.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -1955,7 +2686,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1892",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruben_Dario_retrato_BNC_1892.jpg",
     "license": "CC0",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.314
+    ]
   },
   {
     "keys": [
@@ -1967,7 +2703,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inca_Garcilaso_1879.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.799,
+    "poi": [
+      0.43,
+      0.466
+    ]
   },
   {
     "keys": [
@@ -1979,7 +2720,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1494",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Saint_Augustin.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799
   },
   {
     "keys": [
@@ -1991,7 +2733,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sassoferrato_-_The_Virgin_In_Prayer_-_Walters_371861.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.357
+    ]
   },
   {
     "keys": [
@@ -2003,7 +2750,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1895",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Celine_and_therese_martin_1895.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.871,
+    "poi": [
+      0.51,
+      0.19
+    ]
   },
   {
     "keys": [
@@ -2015,7 +2767,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portret_van_Thomas_%C3%A0_Kempis,_RP-P-1906-2490.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.831,
+    "poi": [
+      0.45,
+      0.35
+    ]
   },
   {
     "keys": [
@@ -2028,7 +2785,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1576",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teresa_de_Jes%C3%BAs_(cropped).jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.816,
+    "poi": [
+      0.5,
+      0.32
+    ]
   },
   {
     "keys": [
@@ -2040,7 +2802,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Retrato_del_padre_fray_Juan_de_la_Cruz_OFM.jpg",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.799
   },
   {
     "keys": [
@@ -2053,7 +2816,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Teresa_of_Avila%27s_Vision_of_the_Dove_MET_DP878530.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799
   },
   {
     "keys": [
@@ -2065,7 +2829,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1750",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sor_Juana_by_Miguel_Cabrera.png",
     "license": "Public domain",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.56,
+      0.369
+    ]
   },
   {
     "keys": [
@@ -2077,7 +2846,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1880",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juan_Manuel_Blanes_-_Dos_gauchos_en_el_palenque.png",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.803,
+    "poi": [
+      0.57,
+      0.41
+    ]
   },
   {
     "keys": [
@@ -2089,7 +2863,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1843",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juan_Mauricio_Rugendas_-_Study_for_Lima%E2%80%99s_Main_Square_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.182,
+    "poi": [
+      0.54,
+      0.55
+    ]
   },
   {
     "keys": [
@@ -2101,7 +2880,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1891",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mart%C3%AD_(1853-1895).jpg",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.799
   },
   {
     "keys": [
@@ -2113,7 +2893,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XIII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cantigas_1.jpg",
     "license": "Public domain",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1.313,
+    "poi": [
+      0.49,
+      0.38
+    ]
   },
   {
     "keys": [
@@ -2125,7 +2910,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1853",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Christ_Endormi_pendant_la_Temp%C3%AAte.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.204,
+    "poi": [
+      0.55,
+      0.42
+    ]
   },
   {
     "keys": [
@@ -2137,7 +2927,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_de_Ribera_027.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.36,
+      0.193
+    ]
   },
   {
     "keys": [
@@ -2149,7 +2944,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1600-1601",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Conversion_of_Saint_Paul-Caravaggio_(c._1600-1).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.801,
+    "poi": [
+      0.67,
+      0.14
+    ]
   },
   {
     "keys": [
@@ -2161,7 +2961,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1464-1468",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dieric_Bouts_-_Prophet_Elijah_in_the_Desert_-_WGA03015.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.35,
+      0.393
+    ]
   },
   {
     "keys": [
@@ -2174,7 +2979,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1306",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto._Allegorie%C3%ABn_van_de_deugden_en_ondeugden_Temperantia_en_ira_(woede),_GD015961.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.161,
+    "poi": [
+      0.3,
+      0.31
+    ]
   },
   {
     "keys": [
@@ -2186,7 +2996,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1305",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-36-_-_Lamentation_(The_Mourning_of_Christ)_adj.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.082,
+    "poi": [
+      0.49,
+      0.54
+    ]
   },
   {
     "keys": [
@@ -2198,7 +3013,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Saint_Joseph_with_the_Flowering_Rod_-_Jusepe_de_Ribera_-_overall.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.216
+    ]
   },
   {
     "keys": [
@@ -2210,7 +3030,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1670",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curacion_del_paralitico_Murillo_1670.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.099,
+    "poi": [
+      0.27,
+      0.24
+    ]
   },
   {
     "keys": [
@@ -2223,7 +3048,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1648",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_The_Hundred_Guilder_Print.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.561,
+      0.56
+    ]
   },
   {
     "keys": [
@@ -2235,7 +3065,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1627",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Parable_of_the_Rich_Fool.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.53,
+      0.32
+    ]
   },
   {
     "keys": [
@@ -2247,7 +3082,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Willem_de_Poorter%27s_The_Parable_of_The_Talents_or_Minas.png",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.22,
+    "poi": [
+      0.63,
+      0.46
+    ]
   },
   {
     "keys": [
@@ -2259,7 +3099,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1631",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_001.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.51,
+      0.142
+    ]
   },
   {
     "keys": [
@@ -2271,7 +3116,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1502",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vittore_carpaccio,_visione_di_sant%27agostino_01.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.76,
+      0.36
+    ]
   },
   {
     "keys": [
@@ -2283,7 +3133,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1888",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_vision_apr%C3%A8s_le_sermon_(Paul_Gauguin).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.253,
+    "poi": [
+      0.06,
+      0.36
+    ]
   },
   {
     "keys": [
@@ -2295,7 +3150,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1470",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Fortitudo_-_Uffizi.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.56,
+      0.262
+    ]
   },
   {
     "keys": [
@@ -2307,7 +3167,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1849",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Good_Samaritan_(Delacroix_1849).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.807,
+    "poi": [
+      0.65,
+      0.18
+    ]
   },
   {
     "keys": [
@@ -2319,7 +3184,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1846",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_and_Saint_Monica.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.4,
+      0.351
+    ]
   },
   {
     "keys": [
@@ -2331,7 +3201,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635-1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agnus_Dei_(The_Lamb_of_God)_by_Zurbar%C3%A1n,_San_Diego_Museum_of_Art.JPG",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333
   },
   {
     "keys": [
@@ -2343,7 +3214,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27Saint_Rita_of_Cascia%27_by_Antonio_de_Torres,_c._1720.JPG",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.71,
+      0.434
+    ]
   },
   {
     "keys": [
@@ -2355,7 +3231,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1637",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_De_aartsengel_verlaat_Tobias_en_zijn_gezin._1637.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.31,
+      0.547
+    ]
   },
   {
     "keys": [
@@ -2367,7 +3248,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1481",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The.Calling.of.the.First.Apostles.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.5,
+      0.56
+    ]
   },
   {
     "keys": [
@@ -2379,7 +3265,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVIII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_de_Sales,_de_Francisco_Bayeu_(Museo_del_Prado).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.34,
+      0.552
+    ]
   },
   {
     "keys": [
@@ -2391,7 +3282,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1305",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_No._6_Scenes_from_the_Life_of_Joachim_-_6._Meeting_at_the_Golden_Gate_-_WGA09176.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.101,
+    "poi": [
+      0.31,
+      0.52
+    ]
   },
   {
     "keys": [
@@ -2403,7 +3299,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1434",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.241
+    ]
   },
   {
     "keys": [
@@ -2415,7 +3316,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1500-1504",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pietro_Perugino_-_Marriage_of_the_Virgin_-_WGA17301.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.588
+    ]
   },
   {
     "keys": [
@@ -2427,7 +3333,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo_Descanso_en_la_huida_a_Egipto.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.328,
+    "poi": [
+      0.45,
+      0.27
+    ]
   },
   {
     "keys": [
@@ -2439,7 +3350,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Promenade_de_l%27Enfant_J%C3%A9sus_par_Francisco_Zurbaran,_env.1635.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.37,
+      0.444
+    ]
   },
   {
     "keys": [
@@ -2451,7 +3367,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_ontmoeting_van_Jacob_en_Ezau_Rijksmuseum_SK-A-3510.jpeg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.208,
+    "poi": [
+      0.81,
+      0.83
+    ]
   },
   {
     "keys": [
@@ -2463,7 +3384,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1512-1516",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matthias_Gr%C3%BCnewald_-_The_Temptation_of_St_Anthony_-_WGA10765.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.22,
+      0.761
+    ]
   },
   {
     "keys": [
@@ -2475,7 +3401,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1620",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerrit_van_Honthorst_-_Childhood_of_Christ_-_WGA11656.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.306,
+      0.23
+    ]
   },
   {
     "keys": [
@@ -2487,7 +3418,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1765",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corrado_Giaquinto_-_St_Margaret_Mary_Alacoque_Contemplating_the_Sacred_Heart_of_Jesus_-_WGA8959.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.322
+    ]
   },
   {
     "keys": [
@@ -2499,7 +3435,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1642-1643",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_(1602-1674)_-_The_Dream_of_Saint_Joseph_-_NG6276_-_National_Gallery.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.16,
+      0.575
+    ]
   },
   {
     "keys": [
@@ -2511,7 +3452,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1621",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Calling_of_St_Matthew_-_WGA22168.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.233,
+    "poi": [
+      0.81,
+      0.15
+    ]
   },
   {
     "keys": [
@@ -2523,7 +3469,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1565",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder-_The_Harvesters_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.747,
+      0.78
+    ]
   },
   {
     "keys": [
@@ -2535,7 +3486,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1668",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.88,
+    "poi": [
+      0.59,
+      0.43
+    ]
   },
   {
     "keys": [
@@ -2547,7 +3503,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1560",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.644,
+      0.86
+    ]
   },
   {
     "keys": [
@@ -2559,7 +3520,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1491",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Visitation_avec_Marie-Jacobie_et_Marie-Salom%C3%A9_-_Domenico_Ghirlandaio_-_Mus%C3%A9e_du_Louvre_Peintures_INV_297_;_MR_240.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.972,
+    "poi": [
+      0.47,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -2571,7 +3537,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635-1639",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_francis_in_meditation_075217.JPG",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.394
+    ]
   },
   {
     "keys": [
@@ -2583,7 +3554,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1818",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -2595,7 +3567,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1432",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghent_Altarpiece_E_-_Just_Judges_(original_painting).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.6,
+      0.38
+    ]
   },
   {
     "keys": [
@@ -2607,7 +3584,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1560-1567",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_St_Luke_Painting_the_Virgin.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.72,
+      0.304
+    ]
   },
   {
     "keys": [
@@ -2619,7 +3601,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1836",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Consummation_of_the_Empire_-_WGA05143.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332
   },
   {
     "keys": [
@@ -2631,7 +3614,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1509-1511",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.289,
+    "poi": [
+      0.45,
+      0.63
+    ]
   },
   {
     "keys": [
@@ -2643,7 +3631,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1664",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Woman_Holding_a_Balance_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.883,
+    "poi": [
+      0.75,
+      0.28
+    ]
   },
   {
     "keys": [
@@ -2655,7 +3648,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1626",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Victory_of_Eucharistic_Truth_over_Heresy_-_WGA20433.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.217,
+    "poi": [
+      0.77,
+      0.57
+    ]
   },
   {
     "keys": [
@@ -2667,7 +3665,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1516-1517",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Christ_Falls_on_the_Way_to_Calvary_-_WGA18828.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.41,
+      0.4
+    ]
   },
   {
     "keys": [
@@ -2679,7 +3682,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1873-1879",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_The_Resurrection.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.235
+    ]
   },
   {
     "keys": [
@@ -2691,7 +3699,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1873",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_Gethsemane.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.54,
+      0.47
+    ]
   },
   {
     "keys": [
@@ -2703,7 +3716,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1712",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Confession,_from_%22The_Seven_Sacraments%22_Met_DP889632.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799
   },
   {
     "keys": [
@@ -2715,7 +3729,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1659",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_Smashing_the_Tablets_of_the_Law_-_WGA19132.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.813,
+    "poi": [
+      0.5,
+      0.46
+    ]
   },
   {
     "keys": [
@@ -2727,7 +3746,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1442",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_Die_Bergpredigt.jpeg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.953,
+    "poi": [
+      0.56,
+      0.22
+    ]
   },
   {
     "keys": [
@@ -2739,7 +3763,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1594-1596",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penitent_Magdalene-Caravaggio_(1594-6).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.818,
+    "poi": [
+      0.53,
+      0.39
+    ]
   },
   {
     "keys": [
@@ -2751,7 +3780,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1473-1474",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giusto_di_gand,_comunione_degli_apostoli,_1473-1474.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.071,
+    "poi": [
+      0.3,
+      0.34
+    ]
   },
   {
     "keys": [
@@ -2763,7 +3797,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1467-1468",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paolo_Uccello_-_Miracle_of_the_Desecrated_Host_(Scene_3)_-_WGA23224.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.188,
+      0.52
+    ]
   },
   {
     "keys": [
@@ -2775,7 +3814,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1431",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_-_The_Last_Judgement_(Winged_Altar)_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.208,
+    "poi": [
+      0.65,
+      0.14
+    ]
   },
   {
     "keys": [
@@ -2787,7 +3831,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1750",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miguel_Cabrera_-_Allegory_of_the_Holy_Eucharist_-_1750.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.077
+    ]
   },
   {
     "keys": [
@@ -2799,7 +3848,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1655",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_Zurbar%C3%A1n_(1598-1664)_-_La_Virgen_de_las_Cuevas_(1655)_-_Sevilla_Bellas_Artes_22-03-2011_12-14-30.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.277,
+    "poi": [
+      0.49,
+      0.24
+    ]
   },
   {
     "keys": [
@@ -2811,7 +3865,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1635",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Saint_Joseph_and_the_Christ_Child_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.83,
+    "poi": [
+      0.45,
+      0.35
+    ]
   },
   {
     "keys": [
@@ -2823,7 +3882,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1663",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:1663_Giordano_Der_Heilige_Michael_anagoria.JPG",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.58,
+      0.15
+    ]
   },
   {
     "keys": [
@@ -2835,7 +3899,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1555",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Mater_Dolorosa_-_WGA22818.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.815,
+    "poi": [
+      0.44,
+      0.28
+    ]
   },
   {
     "keys": [
@@ -2847,7 +3916,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1500",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:1492_Mantegna_Christus_als_Schmerzensmann_Statens_Museum_for_Kunst,_Kopenhagen_anagoria.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.47,
+      0.167
+    ]
   },
   {
     "keys": [
@@ -2859,7 +3933,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1770",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_1770.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.817,
+    "poi": [
+      0.39,
+      0.08
+    ]
   },
   {
     "keys": [
@@ -2871,7 +3950,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1676-1679",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baciccio,_The_Triumph_of_the_Name_of_Jesus,_1676-79.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.53,
+      0.459
+    ]
   },
   {
     "keys": [
@@ -2883,7 +3967,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XV",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Fountain_of_Life_after_van_Eyck_2.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.41,
+      0.703
+    ]
   },
   {
     "keys": [
@@ -2895,7 +3984,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1575",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacopo_Tintoretto_-_Christ_Washing_the_Feet_of_His_Disciples_-_WGA22427.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.714,
+      0.37
+    ]
   },
   {
     "keys": [
@@ -2907,7 +4001,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1638",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscape_with_the_Good_Samaritan_-_Rembrandt.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333
   },
   {
     "keys": [
@@ -2919,7 +4014,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1475",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_St_Jerome_in_his_Study_-_WGA0759.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.59,
+      0.514
+    ]
   },
   {
     "keys": [
@@ -2931,7 +4031,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1616",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Detail_-_Glory_of_St_Ignatius_of_Loyola_-_Rubens_-_1616_-_KHM_-_Vienna.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.41,
+      0.548
+    ]
   },
   {
     "keys": [
@@ -2943,7 +4048,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1648",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Supper_at_Emmaus,_by_Rembrandt.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.106
   },
   {
     "keys": [
@@ -2955,7 +4061,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1857",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_(II)_-_The_Gleaners_-_WGA15691.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.328
   },
   {
     "keys": [
@@ -2967,7 +4074,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1637",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_The_parable_of_the_Labourers_in_the_Vineyard.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.552,
+      0.52
+    ]
   },
   {
     "keys": [
@@ -2979,7 +4091,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1649",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Jugement_de_Salomon_-_1649_-_Nicolas_Poussin_-_Louvre_-_INV_7277_;_MR_2316.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.59,
+      0.56
+    ]
   },
   {
     "keys": [
@@ -2991,7 +4108,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1514",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Saint_Jerome_in_His_Study,_1514,_NGA_35095.jpg",
     "license": "CC0",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799
   },
   {
     "keys": [
@@ -3003,7 +4121,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1738",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_A_Child_with_a_Teetotum_-_WGA04755.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.156,
+    "poi": [
+      0.61,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -3015,7 +4138,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonio_Gherardi_-_Saint_Anne_Teaching_the_Virgin_to_Read_-_1957.125_-_Fogg_Museum.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.244,
+    "poi": [
+      0.54,
+      0.5
+    ]
   },
   {
     "keys": [
@@ -3027,7 +4155,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1649",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_St_Sebastien_Attended_by_St_Irene_-_WGA12342.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.296
+    ]
   },
   {
     "keys": [
@@ -3039,7 +4172,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1490",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghirlandaio,_Domenico_-_An_Old_Man_and_His_Grandson_-_Louvre_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.4,
+      0.532
+    ]
   },
   {
     "keys": [
@@ -3051,7 +4189,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1665",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Jewish_Bride_-_WGA19158.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.457,
+      0.22
+    ]
   },
   {
     "keys": [
@@ -3063,7 +4206,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1630",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27Anna_and_the_Blind_Tobit%27_by_Rembrandt,_c._1630_(1).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.44,
+      0.598
+    ]
   },
   {
     "keys": [
@@ -3075,7 +4223,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1514-1516",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pontormo-visitation-after-restorationRGB.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.18
+    ]
   },
   {
     "keys": [
@@ -3087,7 +4240,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1460",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madonna_del_parto_piero_della_Francesca.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.952,
+    "poi": [
+      0.5,
+      0.27
+    ]
   },
   {
     "keys": [
@@ -3099,7 +4257,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1609",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Rubens_and_Isabella_Brant_in_the_honeysuckle_bower.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.799,
+    "poi": [
+      0.53,
+      0.202
+    ]
   },
   {
     "keys": [
@@ -3111,7 +4274,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1854",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ary_Scheffer_-_The_Temptation_of_Christ_(1854).jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.218
+    ]
   },
   {
     "keys": [
@@ -3123,7 +4291,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1875",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_Consolator.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.146
+    ]
   },
   {
     "keys": [
@@ -3135,7 +4308,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1880",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A9on_Bonnat_-_Job.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.883,
+    "poi": [
+      0.49,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -3147,7 +4325,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1886-1894",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Healing_of_Ten_Lepers_(Gu%C3%A9rison_de_dix_l%C3%A9preux)_-_James_Tissot_-_overall.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.227,
+      0.8
+    ]
   },
   {
     "keys": [
@@ -3159,7 +4342,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1644",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Christ_and_the_Woman_Taken_in_Adultery.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.42,
+      0.653
+    ]
   },
   {
     "keys": [
@@ -3171,7 +4359,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1852-1856",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jesus_washing_Peter%27s_feet.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.134,
+    "poi": [
+      0.66,
+      0.1
+    ]
   },
   {
     "keys": [
@@ -3183,7 +4376,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1808-1810",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Monk_by_the_Sea.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333
   },
   {
     "keys": [
@@ -3195,7 +4389,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1647",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn,_Landscape_with_the_Rest_on_the_Flight_into_Egypt.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.289,
+      0.74
+    ]
   },
   {
     "keys": [
@@ -3207,7 +4406,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1563",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.332,
+    "poi": [
+      0.203,
+      0.74
+    ]
   },
   {
     "keys": [
@@ -3219,7 +4423,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1515-1516",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_St_Paul_Preaching_at_Athens_c.1515-6.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.294,
+    "poi": [
+      0.28,
+      0.28
+    ]
   },
   {
     "keys": [
@@ -3231,7 +4440,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1634",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_Annunciation_to_the_shepherds.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.845
   },
   {
     "keys": [
@@ -3243,7 +4453,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bril_Jesus_walking_on_the_Sea_of_Galilee.JPG",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.333,
+    "poi": [
+      0.425,
+      0.75
+    ]
   },
   {
     "keys": [
@@ -3255,7 +4470,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1514",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titian_-_Noli_me_tangere_-_WGA22737.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.831,
+    "poi": [
+      0.55,
+      0.48
+    ]
   },
   {
     "keys": [
@@ -3267,7 +4487,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murillo-ni%C3%B1o_jesus_dormido-luton.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.326,
+    "poi": [
+      0.27,
+      0.51
+    ]
   },
   {
     "keys": [
@@ -3279,7 +4504,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1632",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.328,
+    "poi": [
+      0.43,
+      0.46
+    ]
   },
   {
     "keys": [
@@ -3291,7 +4521,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "h. 1650",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_-_Holy_Family_with_the_Infant_St_John_-_WGA16368.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.809,
+    "poi": [
+      0.45,
+      0.48
+    ]
   },
   {
     "keys": [
@@ -3303,7 +4538,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1619",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_The_Adoration_of_the_Magi_-_WGA24359.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.3,
+      0.581
+    ]
   },
   {
     "keys": [
@@ -3315,7 +4555,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1634-1635",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Velazquez-The_Surrender_of_Breda.jpg",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 1.212,
+    "poi": [
+      0.56,
+      0.46
+    ]
   },
   {
     "keys": [
@@ -3326,7 +4571,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "PravoslavnyChristianin",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hilary_of_Poitiers.png",
     "license": "CC0",
-    "focus": "43% 55%"
+    "focus": "43% 55%",
+    "ratio": 0.846,
+    "poi": [
+      0.5,
+      0.28
+    ]
   },
   {
     "keys": [
@@ -3338,7 +4588,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1550",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Anthony_(Damaskinos).png",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.257
+    ]
   },
   {
     "keys": [
@@ -3349,7 +4604,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Giovanni di Paolo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Fabian1.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.59,
+      0.302
+    ]
   },
   {
     "keys": [
@@ -3361,7 +4621,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1520",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giacomo_Francia,_San_Sebastian,_Google_Arts_and_Culture.jpg",
     "license": "Public domain",
-    "focus": "50% 55%"
+    "focus": "50% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.178
+    ]
   },
   {
     "keys": [
@@ -3373,7 +4638,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1635",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alonso_Cano_-_Saint_Agnes_-_c._1624%E2%80%931638.jpg",
     "license": "Public domain",
-    "focus": "43% 31%"
+    "focus": "43% 31%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.267
+    ]
   },
   {
     "keys": [
@@ -3385,7 +4655,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1650-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vicente_de_Zaragoza_(School_of_Francisco_Ribalta)_XVII_century.jpeg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.186
+    ]
   },
   {
     "keys": [
@@ -3396,7 +4671,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Benjamin Gavaudo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Bussy-Rabutin_-_Saint_Fran%C3%A7ois_de_Sales,_%C3%A9v%C3%AAque_de_Gen%C3%A8ve_(bgw19_0375)_(cropped).jpg",
     "license": "Public domain",
-    "focus": "43% 28%"
+    "focus": "43% 28%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.342
+    ]
   },
   {
     "keys": [
@@ -3407,7 +4687,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Guercino",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Francesco_Barbieri_-_Saint_Paul.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.55,
+      0.236
+    ]
   },
   {
     "keys": [
@@ -3419,7 +4704,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1476",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinasFXD.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.42,
+      0.177
+    ]
   },
   {
     "keys": [
@@ -3431,7 +4721,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1887",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Bosco.jpg",
     "license": "Public domain",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.315
+    ]
   },
   {
     "keys": [
@@ -3443,7 +4738,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1601",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Blas,_Vicente_Carducho.jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.42,
+      0.194
+    ]
   },
   {
     "keys": [
@@ -3455,7 +4755,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1630",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Agueda_-_Zurbar%C3%A1n_(detalle).png",
     "license": "Public domain",
-    "focus": "56% 43%"
+    "focus": "56% 43%",
+    "ratio": 1.203,
+    "poi": [
+      0.49,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -3467,7 +4772,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1636",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Titus,_Bishop_Met_DP890793.jpg",
     "license": "CC0",
-    "focus": "65% 28%"
+    "focus": "65% 28%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.617
+    ]
   },
   {
     "keys": [
@@ -3478,7 +4788,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Felipe_de_Jes%C3%BAs,_m%C3%A1rtir_del_Jap%C3%B3n.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.133
+    ]
   },
   {
     "keys": [
@@ -3490,7 +4805,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1862",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calvary-of-Nagasaki-1597-by-Eustaquio-Maria-de-Nenclares-(1862).png",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 1.333,
+    "poi": [
+      0.547,
+      0.67
+    ]
   },
   {
     "keys": [
@@ -3501,7 +4821,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Didier Descouens",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ca%27_Rezzonico_-_Cappella_di_Zianigo_-_San_Girolamo_Miani_-_Giandomenico_Tiepolo.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 1.216,
+    "poi": [
+      0.49,
+      0.27
+    ]
   },
   {
     "keys": [
@@ -3513,7 +4838,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1910",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photograph_of_Saint_Josephine_Bakhita_(c._1910).jpg",
     "license": "CC0",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "ratio": 1,
+    "poi": [
+      0.61,
+      0.33
+    ]
   },
   {
     "keys": [
@@ -3525,7 +4855,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1453",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_019.jpg",
     "license": "Public domain",
-    "focus": "37% 22%"
+    "focus": "37% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.32,
+      0.318
+    ]
   },
   {
     "keys": [
@@ -3537,7 +4872,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1885",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cyril_and_Methodius.jpg",
     "license": "Public domain",
-    "focus": "35% 53%"
+    "focus": "35% 53%",
+    "ratio": 0.8,
+    "poi": [
+      0.55,
+      0.213
+    ]
   },
   {
     "keys": [
@@ -3549,7 +4889,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1750-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierodamiani2.JPG",
     "license": "Public domain",
-    "focus": "40% 47%"
+    "focus": "40% 47%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -3561,7 +4906,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1610",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope-peter_pprubens.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.179
+    ]
   },
   {
     "keys": [
@@ -3572,7 +4922,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polycarp.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.235
+    ]
   },
   {
     "keys": [
@@ -3584,7 +4939,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1520",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%A0ventasis_Kazimieras,_1520.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.31,
+      0.156
+    ]
   },
   {
     "keys": [
@@ -3596,7 +4956,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1280",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perpetua.jpg",
     "license": "Public domain",
-    "focus": "50% 37%"
+    "focus": "50% 37%",
+    "ratio": 0.816,
+    "poi": [
+      0.52,
+      0.47
+    ]
   },
   {
     "keys": [
@@ -3607,7 +4972,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Claudio Coello",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Juan_de_Dios_con_un_%C3%A1ngel_-_Claudio_Coello.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.859,
+    "poi": [
+      0.57,
+      0.37
+    ]
   },
   {
     "keys": [
@@ -3619,7 +4989,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1600",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Galli_-_Santa_Francesca_Romana_con_l%E2%80%99angelo.jpg",
     "license": "Public domain",
-    "focus": "43% 34%"
+    "focus": "43% 34%",
+    "ratio": 0.799,
+    "poi": [
+      0.53,
+      0.442
+    ]
   },
   {
     "keys": [
@@ -3631,7 +5006,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1925",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harry_Clarke,_Saint_Patrick_(detail)_(1925).jpg",
     "license": "CC0",
-    "focus": "43% 37%"
+    "focus": "43% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.323
+    ]
   },
   {
     "keys": [
@@ -3643,7 +5023,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1350-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Cyril_of_Jerusalem.jpg",
     "license": "Public domain",
-    "focus": "59% 55%"
+    "focus": "59% 55%",
+    "ratio": 1.137,
+    "poi": [
+      0.5,
+      0.22
+    ]
   },
   {
     "keys": [
@@ -3654,7 +5039,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "MNBAArgentina",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santo_Toribio_Alfonso_de_Mogrovejo,_Arzobispo_de_Lima.jpg",
     "license": "Public domain",
-    "focus": "59% 55%"
+    "focus": "59% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.342
+    ]
   },
   {
     "keys": [
@@ -3666,7 +5056,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1978",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monse%C3%B1or_Romero_(colour).jpg",
     "license": "Public domain",
-    "focus": "50% 28%"
+    "focus": "50% 28%",
+    "ratio": 0.879,
+    "poi": [
+      0.54,
+      0.27
+    ]
   },
   {
     "keys": [
@@ -3678,7 +5073,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1650-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_de_Paula,_de_Bartolom%C3%A9_Esteban_Murillo_(Museo_del_Prado).jpg",
     "license": "Public domain",
-    "focus": "35% 53%"
+    "focus": "35% 53%",
+    "ratio": 0.8,
+    "poi": [
+      0.44,
+      0.165
+    ]
   },
   {
     "keys": [
@@ -3690,7 +5090,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1655",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isidor_von_Sevilla.jpeg",
     "license": "Public domain",
-    "focus": "46% 55%"
+    "focus": "46% 55%",
+    "ratio": 0.899,
+    "poi": [
+      0.41,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -3702,7 +5107,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1600",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DeLasalle_Leger.jpg",
     "license": "Public domain",
-    "focus": "59% 37%"
+    "focus": "59% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.66,
+      0.467
+    ]
   },
   {
     "keys": [
@@ -3714,7 +5124,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1490",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanctus_Stanislaus.JPG",
     "license": "Public domain",
-    "focus": "56% 55%"
+    "focus": "56% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.151
+    ]
   },
   {
     "keys": [
@@ -3726,7 +5141,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1879",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martinus_I._Martino_I,_santo_e_papa.jpg",
     "license": "CC0",
-    "focus": "50% 55%"
+    "focus": "50% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.453
+    ]
   },
   {
     "keys": [
@@ -3737,7 +5157,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anselm-CanterburyVit.jpg",
     "license": "Public domain",
-    "focus": "46% 38%"
+    "focus": "46% 38%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.5
+    ]
   },
   {
     "keys": [
@@ -3749,7 +5174,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1434",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martorell_-_Sant_Jordi.jpg",
     "license": "Public domain",
-    "focus": "65% 34%"
+    "focus": "65% 34%",
+    "ratio": 0.8,
+    "poi": [
+      0.35,
+      0.09
+    ]
   },
   {
     "keys": [
@@ -3760,7 +5190,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Photo: Andreas Praefcke",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pf%C3%A4rrenbach_Wandmalerei_Fidelis_von_Sigmaringen.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.246
+    ]
   },
   {
     "keys": [
@@ -3772,7 +5207,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1657",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emmanuel_Tzanes_-_St._Mark_the_Evangelist_-_1657.jpg",
     "license": "Public domain",
-    "focus": "35% 25%"
+    "focus": "35% 25%",
+    "ratio": 0.808
   },
   {
     "keys": [
@@ -3784,7 +5220,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1946-10",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mar%C3%ADa_Lupita_Garc%C3%ADa_Zavala_(1946).png",
     "license": "Public domain",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "ratio": 0.816,
+    "poi": [
+      0.49,
+      0.19
+    ]
   },
   {
     "keys": [
@@ -3796,7 +5237,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1885",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_de_Pierre_Chanel_jeune_-_Nicolet_1885_(cropped).png",
     "license": "Public domain",
-    "focus": "53% 28%"
+    "focus": "53% 28%",
+    "ratio": 0.8,
+    "poi": [
+      0.57,
+      0.426
+    ]
   },
   {
     "keys": [
@@ -3808,7 +5254,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1838",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Hasslwander_-_Die_heilige_Katharina_mit_Monstranz_-_4506_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
     "license": "Public domain",
-    "focus": "46% 40%"
+    "focus": "46% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.299
+    ]
   },
   {
     "keys": [
@@ -3820,7 +5271,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1566",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolomeo_Passarotti_-_Pius_V.jpg",
     "license": "Public domain",
-    "focus": "43% 55%"
+    "focus": "43% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.213
+    ]
   },
   {
     "keys": [
@@ -3831,7 +5287,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikone_Athanasius_von_Alexandria.jpg",
     "license": "Public domain",
-    "focus": "56% 55%"
+    "focus": "56% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.206
+    ]
   },
   {
     "keys": [
@@ -3843,7 +5304,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1624",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_053.jpg",
     "license": "Public domain",
-    "focus": "46% 55%"
+    "focus": "46% 55%",
+    "ratio": 0.818,
+    "poi": [
+      0.5,
+      0.34
+    ]
   },
   {
     "keys": [
@@ -3854,7 +5320,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Didier Descouens",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Albi)_Saint_Jacques_le_Mineur_1620_-_Georges_de_La_Tour_Inv.169.jpg",
     "license": "Public domain",
-    "focus": "56% 53%"
+    "focus": "56% 53%",
+    "ratio": 0.802,
+    "poi": [
+      0.46,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -3866,7 +5337,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1317",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Matthias.PNG",
     "license": "Public domain",
-    "focus": "35% 25%"
+    "focus": "35% 25%",
+    "ratio": 0.799,
+    "poi": [
+      0.51,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -3878,7 +5354,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1580",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Attributed_to_el_Greco_-_Portrait_of_Juan_de_%C3%81vila_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "46% 27%"
+    "focus": "46% 27%",
+    "ratio": 0.806,
+    "poi": [
+      0.5,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -3890,7 +5371,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1450-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Bernardino_of_Siena_(15._century,_National_Museum_of_Serbia).jpg",
     "license": "Public domain",
-    "focus": "40% 25%"
+    "focus": "40% 25%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.344
+    ]
   },
   {
     "keys": [
@@ -3901,7 +5387,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "James Doyle Penrose",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Doyle_Penrose_-_The_last_chapter_(Bonhams_2010).jpg",
     "license": "Public domain",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 1.247,
+    "poi": [
+      0.6,
+      0.4
+    ]
   },
   {
     "keys": [
@@ -3913,7 +5404,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1969",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope_Paul_VI_1969_Portrait_(4x5_cropped).jpg",
     "license": "Public domain",
-    "focus": "50% 46%"
+    "focus": "50% 46%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.33
+    ]
   },
   {
     "keys": [
@@ -3925,7 +5421,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1845",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Retrato_de_Mariana_de_Jes%C3%BAs.jpg",
     "license": "Public domain",
-    "focus": "46% 27%"
+    "focus": "46% 27%",
+    "ratio": 0.859,
+    "poi": [
+      0.51,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -3936,7 +5437,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Man vyi",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:V%C3%A8rrinne_%C3%A9glyise_d%C3%A9_Saint_Thomas_J%C3%A8rri_33.jpg",
     "license": "Public domain",
-    "focus": "65% 37%"
+    "focus": "65% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.74,
+      0.311
+    ]
   },
   {
     "keys": [
@@ -3948,7 +5454,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1879",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ioannes_I._Giovanni_I,_santo_e_papa.jpg",
     "license": "CC0",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.418
+    ]
   },
   {
     "keys": [
@@ -3959,7 +5470,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Véronique PAGNIER",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_de_Mazenod.JPG",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.57,
+      0.232
+    ]
   },
   {
     "keys": [
@@ -3970,7 +5486,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:S.Rita_da_Cascia.jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.394
+    ]
   },
   {
     "keys": [
@@ -3982,7 +5503,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1580",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gregorius_VII._Gregorio_VII.jpg",
     "license": "CC0",
-    "focus": "37% 55%"
+    "focus": "37% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.41,
+      0.308
+    ]
   },
   {
     "keys": [
@@ -3994,7 +5520,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1628",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Mar%C3%ADa_Magdalena_de_Pazzi_(detalle),_Alonso_Cano.jpg",
     "license": "Public domain",
-    "focus": "53% 55%"
+    "focus": "53% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.425
+    ]
   },
   {
     "keys": [
@@ -4005,7 +5536,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augustinus_von_Canterbury.jpg",
     "license": "Public domain",
-    "focus": "46% 37%"
+    "focus": "46% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.254
+    ]
   },
   {
     "keys": [
@@ -4017,7 +5553,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1750-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%9Aw._Izydor_Oracz.jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.36,
+      0.232
+    ]
   },
   {
     "keys": [
@@ -4029,7 +5570,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1550-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Justin_Martyr.jpg",
     "license": "Public domain",
-    "focus": "46% 55%"
+    "focus": "46% 55%",
+    "ratio": 0.828,
+    "poi": [
+      0.4,
+      0.19
+    ]
   },
   {
     "keys": [
@@ -4040,7 +5586,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Barnaba.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.799,
+    "poi": [
+      0.52,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -4051,7 +5602,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Didier Descouens",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collection_Motais_de_Narbonne_-_Saint_Louis_de_Gonzague_adorant_le_crucifix_-_Mazzanti.jpg",
     "license": "Public domain",
-    "focus": "40% 44%"
+    "focus": "40% 44%",
+    "ratio": 0.8,
+    "poi": [
+      0.38,
+      0.303
+    ]
   },
   {
     "keys": [
@@ -4063,7 +5619,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1540",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Accademia_-_St_John_the_Baptist_by_Titian_Cat314.jpg",
     "license": "Public domain",
-    "focus": "50% 37%"
+    "focus": "50% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.19
+    ]
   },
   {
     "keys": [
@@ -4075,7 +5636,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1527",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hans_Holbein,_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "62% 25%"
+    "focus": "62% 25%",
+    "ratio": 0.804,
+    "poi": [
+      0.58,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -4087,7 +5653,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1497",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Fisher_(painting).jpg",
     "license": "Public domain",
-    "focus": "46% 37%"
+    "focus": "46% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.363
+    ]
   },
   {
     "keys": [
@@ -4098,7 +5669,8 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Exanx777",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Irenaeus_of_Lyons.png",
     "license": "Public domain",
-    "focus": "35% 28%"
+    "focus": "35% 28%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -4110,7 +5682,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1170",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Codex_Bodmer_127_073r_Detail_1.jpg",
     "license": "Public domain",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 1.333,
+    "poi": [
+      0.796,
+      0.23
+    ]
   },
   {
     "keys": [
@@ -4122,7 +5699,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1630",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cornelis_Bloemaert_-_S._Bonifacius.jpg",
     "license": "Public domain",
-    "focus": "46% 55%"
+    "focus": "46% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.54,
+      0.252
+    ]
   },
   {
     "keys": [
@@ -4133,7 +5715,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Norbert_siegreich_ca1750.JPG",
     "license": "Public domain",
-    "focus": "65% 43%"
+    "focus": "65% 43%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.221
+    ]
   },
   {
     "keys": [
@@ -4145,7 +5732,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1050-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ephrem_the_Syrian_(mosaic_in_Nea_Moni).jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 1.024,
+    "poi": [
+      0.53,
+      0.31
+    ]
   },
   {
     "keys": [
@@ -4157,7 +5749,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1441",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fra_Angelico_032.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.816,
+    "poi": [
+      0.44,
+      0.43
+    ]
   },
   {
     "keys": [
@@ -4169,7 +5766,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1910",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linz_Dom_Fenster_09_img03.jpg",
     "license": "Public domain",
-    "focus": "46% 49%"
+    "focus": "46% 49%",
+    "ratio": 0.883,
+    "poi": [
+      0.48,
+      0.43
+    ]
   },
   {
     "keys": [
@@ -4180,7 +5782,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "User:Erud",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rousanu16.jpg",
     "license": "Public domain",
-    "focus": "35% 28%"
+    "focus": "35% 28%",
+    "ratio": 0.8,
+    "poi": [
+      0.41,
+      0.428
+    ]
   },
   {
     "keys": [
@@ -4192,7 +5799,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1913",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jun%C3%ADpero_Serra.jpg",
     "license": "Public domain",
-    "focus": "59% 28%"
+    "focus": "59% 28%",
+    "ratio": 1.12,
+    "poi": [
+      0.61,
+      0.35
+    ]
   },
   {
     "keys": [
@@ -4204,7 +5816,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1601-1602",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Incredulity_of_Saint_Thomas-Caravaggio_(1601-2).jpg",
     "license": "Public domain",
-    "focus": "35% 50%"
+    "focus": "35% 50%",
+    "ratio": 1.333,
+    "poi": [
+      0.457,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -4216,7 +5833,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1655",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois,_Claude_(dit_Fr%C3%A8re_Luc)_-_Saint_Bonaventure.jpg",
     "license": "Public domain",
-    "focus": "37% 55%"
+    "focus": "37% 55%",
+    "ratio": 1.098,
+    "poi": [
+      0.54,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -4228,7 +5850,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1648",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_The_Repentant_Magdalen_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "40% 50%"
+    "focus": "40% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.55,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -4240,7 +5867,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1480",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heliga_Birgitta_p%C3%A5_ett_altarsk%C3%A5p_i_Salems_kyrka.jpg",
     "license": "Public domain",
-    "focus": "37% 55%"
+    "focus": "37% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.453
+    ]
   },
   {
     "keys": [
@@ -4252,7 +5884,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1520",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heiliger_Jakobus,_um_1520_01.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.257
+    ]
   },
   {
     "keys": [
@@ -4264,7 +5901,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1303",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giotto_-_Expulsion_of_Joachim_from_the_Temple_detail3_Joachim_-_Cappella_degli_Scrovegni.jpg",
     "license": "Public domain",
-    "focus": "37% 55%"
+    "focus": "37% 55%",
+    "ratio": 0.853,
+    "poi": [
+      0.4,
+      0.48
+    ]
   },
   {
     "keys": [
@@ -4276,7 +5918,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1556",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Ignatius_by_del_Conte.jpg",
     "license": "Public domain",
-    "focus": "43% 31%"
+    "focus": "43% 31%",
+    "ratio": 0.819,
+    "poi": [
+      0.53,
+      0.37
+    ]
   },
   {
     "keys": [
@@ -4288,7 +5935,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1800-01",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Francis_Solano.png",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.293
+    ]
   },
   {
     "keys": [
@@ -4300,7 +5952,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1919",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teresa_de_Los_Andes_con_habito_de_Carmelita_Descalza.jpg",
     "license": "Public domain",
-    "focus": "56% 50%"
+    "focus": "56% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.289
+    ]
   },
   {
     "keys": [
@@ -4312,7 +5969,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1877",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Queen_Isabel,_passing_between_the_ranks_of_the_king_and_the_prince,_prevents_the_battle_of_Alvalade,_1323.jpg",
     "license": "Public domain",
-    "focus": "65% 40%"
+    "focus": "65% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.36,
+      0.569
+    ]
   },
   {
     "keys": [
@@ -4324,7 +5986,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1002-1014",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kronung_Heinrich_II.jpg",
     "license": "Public domain",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.286
+    ]
   },
   {
     "keys": [
@@ -4335,7 +6002,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lellis2.jpg",
     "license": "Public domain",
-    "focus": "53% 22%"
+    "focus": "53% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.57,
+      0.231
+    ]
   },
   {
     "keys": [
@@ -4346,7 +6018,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Apollenaris.jpg",
     "license": "Public domain",
-    "focus": "43% 37%"
+    "focus": "43% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.182
+    ]
   },
   {
     "keys": [
@@ -4358,7 +6035,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1750-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slorenzo5.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.801,
+    "poi": [
+      0.72,
+      0.248
+    ]
   },
   {
     "keys": [
@@ -4370,7 +6052,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1943",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_Henryk_de_Rosen,_Saint_Kateri_Tekakwitha_(detail)_(1943).webp",
     "license": "CC0",
-    "focus": "65% 47%"
+    "focus": "65% 47%",
+    "ratio": 0.799,
+    "poi": [
+      0.49,
+      0.108
+    ]
   },
   {
     "keys": [
@@ -4382,7 +6069,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1920",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_Volks-Missionaris_vol_057_no_009_p_259_De_Heilige_Alfonsus.jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.237
+    ]
   },
   {
     "keys": [
@@ -4393,7 +6085,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Richard de Montbaston",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:EusebiodiVercelli.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.64,
+      0.311
+    ]
   },
   {
     "keys": [
@@ -4405,7 +6102,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1710",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiepolo_-_S%C3%A3o_Caetano_de_Tiene.jpg",
     "license": "Public domain",
-    "focus": "65% 34%"
+    "focus": "65% 34%",
+    "ratio": 0.807,
+    "poi": [
+      0.43,
+      0.21
+    ]
   },
   {
     "keys": [
@@ -4417,7 +6119,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1480",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_%E2%80%93_Sixtus_II.jpg",
     "license": "Public domain",
-    "focus": "40% 55%"
+    "focus": "40% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -4429,7 +6136,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1685",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaintDominic.jpg",
     "license": "Public domain",
-    "focus": "53% 55%"
+    "focus": "53% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.161
+    ]
   },
   {
     "keys": [
@@ -4441,7 +6153,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1938",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edith_Stein_(ca._1938-1939).jpg",
     "license": "Public domain",
-    "focus": "53% 37%"
+    "focus": "53% 37%",
+    "ratio": 0.879,
+    "poi": [
+      0.56,
+      0.33
+    ]
   },
   {
     "keys": [
@@ -4453,7 +6170,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1616",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Lorenzo_-_1616_-_Luis_Lagarto.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.189
+    ]
   },
   {
     "keys": [
@@ -4465,7 +6187,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1322–1326",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simone_Martini_047.jpg",
     "license": "Public domain",
-    "focus": "46% 37%"
+    "focus": "46% 37%",
+    "ratio": 0.82,
+    "poi": [
+      0.54,
+      0.36
+    ]
   },
   {
     "keys": [
@@ -4477,7 +6204,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1850-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joanna_de_Chantal.jpg",
     "license": "Public domain",
-    "focus": "43% 50%"
+    "focus": "43% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.374
+    ]
   },
   {
     "keys": [
@@ -4489,7 +6221,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1879",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pontianus._Ponziano,_santo_e_papa.jpg",
     "license": "CC0",
-    "focus": "56% 55%"
+    "focus": "56% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.55,
+      0.373
+    ]
   },
   {
     "keys": [
@@ -4501,7 +6238,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1940",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fr.Maximilian_Kolbe_1939.jpg",
     "license": "Public domain",
-    "focus": "50% 43%"
+    "focus": "50% 43%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.404
+    ]
   },
   {
     "keys": [
@@ -4513,7 +6255,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1930",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:StefanIHongarije.jpeg",
     "license": "Public domain",
-    "focus": "65% 28%"
+    "focus": "65% 28%",
+    "ratio": 0.8,
+    "poi": [
+      0.42,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -4524,7 +6271,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Juan Carreño de Miranda",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Virgen_lactante_con_san_Bernardo_-_Juan_Carre%C3%B1o_de_Miranda.jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.55,
+      0.169
+    ]
   },
   {
     "keys": [
@@ -4536,7 +6288,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1914",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pius_X,_by_Ernest_Walter_Histed_(retouched).jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.43,
+      0.268
+    ]
   },
   {
     "keys": [
@@ -4548,7 +6305,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1643",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circle_of_Jusepe_de_Ribera_-_Saint_Bartholomew,_1961.1.52,_1643.jpg",
     "license": "Public domain",
-    "focus": "62% 55%"
+    "focus": "62% 55%",
+    "ratio": 0.831,
+    "poi": [
+      0.47,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -4560,7 +6322,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1879",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Jos%C3%A9_de_Calasanz_(Museo_del_Prado).jpg",
     "license": "Public domain",
-    "focus": "43% 34%"
+    "focus": "43% 34%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.42
+    ]
   },
   {
     "keys": [
@@ -4572,7 +6339,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1250-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saintlouis.jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.439
+    ]
   },
   {
     "keys": [
@@ -4584,7 +6356,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1455",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piero,_santa_monaca.jpg",
     "license": "Public domain",
-    "focus": "59% 55%"
+    "focus": "59% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.245
+    ]
   },
   {
     "keys": [
@@ -4596,7 +6373,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1645",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
     "license": "Public domain",
-    "focus": "40% 55%"
+    "focus": "40% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.56,
+      0.194
+    ]
   },
   {
     "keys": [
@@ -4608,7 +6390,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1150-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope_Gregory_I_illustration.jpg",
     "license": "Public domain",
-    "focus": "40% 55%"
+    "focus": "40% 55%",
+    "ratio": 0.799,
+    "poi": [
+      0.49,
+      0.23
+    ]
   },
   {
     "keys": [
@@ -4619,7 +6406,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johnchrysostom.jpg",
     "license": "Public domain",
-    "focus": "59% 44%"
+    "focus": "59% 44%",
+    "ratio": 0.842,
+    "poi": [
+      0.51,
+      0.16
+    ]
   },
   {
     "keys": [
@@ -4631,7 +6423,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1535",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heiliger_Cornelius.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.62,
+      0.38
+    ]
   },
   {
     "keys": [
@@ -4643,7 +6440,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1535",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heiliger_Cyprianus.jpg",
     "license": "Public domain",
-    "focus": "35% 37%"
+    "focus": "35% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.307
+    ]
   },
   {
     "keys": [
@@ -4655,7 +6457,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1622",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portret_van_kardinaal_Robertus_Bellarminus,_onbekend,_schilderij,_Museum_Plantin-Moretus_(Antwerpen)_-_MPM_V_IV_110_(cropped).jpg",
     "license": "CC0",
-    "focus": "43% 40%"
+    "focus": "43% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.426
+    ]
   },
   {
     "keys": [
@@ -4666,7 +6473,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.4,
+      0.278
+    ]
   },
   {
     "keys": [
@@ -4678,7 +6490,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1924-1920",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:V%C3%A9n%C3%A9rable_Andr%C3%A9_Kim,_photographie_d%E2%80%99une_peinture_%C3%A0_l%E2%80%99huile_de_Tjyang_Louis_-_1920.jpg",
     "license": "Public domain",
-    "focus": "62% 55%"
+    "focus": "62% 55%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -4690,7 +6503,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1618",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_De_apostel_Mattheus_-_L%27apotre_Matthieu_-_Fonds_Generet_-_Koning_Boudewijnstichting_-_Fondation_Roi_Baudouin.jpg",
     "license": "Public domain",
-    "focus": "43% 27%"
+    "focus": "43% 27%",
+    "ratio": 0.807,
+    "poi": [
+      0.47,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -4702,7 +6520,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1919",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padre-Pio-young.jpg",
     "license": "Public domain",
-    "focus": "46% 22%"
+    "focus": "46% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.266
+    ]
   },
   {
     "keys": [
@@ -4714,7 +6537,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1650-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_de_Paul.PNG",
     "license": "Public domain",
-    "focus": "46% 37%"
+    "focus": "46% 37%",
+    "ratio": 0.826,
+    "poi": [
+      0.52,
+      0.36
+    ]
   },
   {
     "keys": [
@@ -4725,7 +6553,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Judgefloro",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:03973jfCubao_Cathedral_Interior_Quezon_Cityfvf_09_(cropped).jpg",
     "license": "Public domain",
-    "focus": "65% 34%"
+    "focus": "65% 34%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.238
+    ]
   },
   {
     "keys": [
@@ -4737,7 +6570,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_041.jpg",
     "license": "CC0",
-    "focus": "46% 28%"
+    "focus": "46% 28%",
+    "ratio": 0.8,
+    "poi": [
+      0.74,
+      0.224
+    ]
   },
   {
     "keys": [
@@ -4749,7 +6587,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1636",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Bruno,_Carthusian_Monk_Met_DP891147.jpg",
     "license": "CC0",
-    "focus": "56% 40%"
+    "focus": "56% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.329
+    ]
   },
   {
     "keys": [
@@ -4761,7 +6604,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1475",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:StDenis.jpg",
     "license": "Public domain",
-    "focus": "53% 55%"
+    "focus": "53% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.456
+    ]
   },
   {
     "keys": [
@@ -4773,7 +6621,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1610",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Januarius.jpg",
     "license": "Public domain",
-    "focus": "50% 55%"
+    "focus": "50% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.41,
+      0.229
+    ]
   },
   {
     "keys": [
@@ -4785,7 +6638,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1503–1508",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_C%C3%B4me_%26_Saint_Damien_Grandes_Heures_Anne_de_Bretagne_XVIe.jpg",
     "license": "Public domain",
-    "focus": "35% 46%"
+    "focus": "35% 46%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.403
+    ]
   },
   {
     "keys": [
@@ -4797,7 +6655,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1370",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Votivni_obraz_Ocko_-_Vaclav.jpg",
     "license": "Public domain",
-    "focus": "43% 44%"
+    "focus": "43% 44%",
+    "ratio": 0.8,
+    "poi": [
+      0.42,
+      0.572
+    ]
   },
   {
     "keys": [
@@ -4808,7 +6671,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Emmanuel Laffon",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaintJeanLeonardi02.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.61,
+      0.396
+    ]
   },
   {
     "keys": [
@@ -4820,7 +6688,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1640",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_Bertrand.jpg",
     "license": "Public domain",
-    "focus": "35% 43%"
+    "focus": "35% 43%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.163
+    ]
   },
   {
     "keys": [
@@ -4832,7 +6705,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1958",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ioannes_XXIII,_by_De_Agostini,_1958%E2%80%931963.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.336
+    ]
   },
   {
     "keys": [
@@ -4843,7 +6721,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresco_of_Pope_Callixtus_I_-_Basilica_of_Saint_Paul_Outside_the_Walls_(Before_1823).jpg",
     "license": "Public domain",
-    "focus": "41% 55%"
+    "focus": "41% 55%",
+    "ratio": 1.009,
+    "poi": [
+      0.5,
+      0.43
+    ]
   },
   {
     "keys": [
@@ -4855,7 +6738,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1615",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_138.jpg",
     "license": "Public domain",
-    "focus": "47% 37%"
+    "focus": "47% 37%",
+    "ratio": 1.009,
+    "poi": [
+      0.48,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -4866,7 +6754,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(south_west_chapel,_south_side)_-_Ignatios.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.274
+    ]
   },
   {
     "keys": [
@@ -4877,7 +6770,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Petr Ivanov",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luke_Evangelist.png",
     "license": "Public domain",
-    "focus": "35% 50%"
+    "focus": "35% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.284
+    ]
   },
   {
     "keys": [
@@ -4888,7 +6786,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Plet philippe",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_de_la_croix.jpg",
     "license": "Public domain",
-    "focus": "43% 22%"
+    "focus": "43% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.309
+    ]
   },
   {
     "keys": [
@@ -4899,7 +6802,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:SANTA_LAURA.jpg",
     "license": "Public domain",
-    "focus": "46% 27%"
+    "focus": "46% 27%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.388
+    ]
   },
   {
     "keys": [
@@ -4911,7 +6819,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1991",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_H_W_Bush_and_Pope_John_Paul_II_(cropped).jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.42,
+      0.228
+    ]
   },
   {
     "keys": [
@@ -4923,7 +6836,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1470",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:82Johannes_von_Capestrano.jpg",
     "license": "Public domain",
-    "focus": "65% 47%"
+    "focus": "65% 47%",
+    "ratio": 0.8,
+    "poi": [
+      0.33,
+      0.37
+    ]
   },
   {
     "keys": [
@@ -4935,7 +6853,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1860",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonio_Mar%C3%ADa_Claret,_c.1860.jpg",
     "license": "Public domain",
-    "focus": "35% 47%"
+    "focus": "35% 47%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.229
+    ]
   },
   {
     "keys": [
@@ -4946,7 +6869,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Gregorio_Hern%C3%A1ndez.jpg",
     "license": "Public domain",
-    "focus": "46% 22%"
+    "focus": "46% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.203
+    ]
   },
   {
     "keys": [
@@ -4958,7 +6886,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1575",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlo_Borromeo.jpg",
     "license": "Public domain",
-    "focus": "53% 55%"
+    "focus": "53% 55%",
+    "ratio": 0.867,
+    "poi": [
+      0.37,
+      0.5
+    ]
   },
   {
     "keys": [
@@ -4970,7 +6903,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1650-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herrera_mozo_San_Le%C3%B3n_magno_Lienzo._%C3%93valo._164_x_105_cm._Museo_del_Prado.png",
     "license": "Public domain",
-    "focus": "46% 22%"
+    "focus": "46% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.389
+    ]
   },
   {
     "keys": [
@@ -4982,7 +6920,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1322-1326",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simone_Martini_040.jpg",
     "license": "Public domain",
-    "focus": "37% 22%"
+    "focus": "37% 22%",
+    "ratio": 0.816,
+    "poi": [
+      0.42,
+      0.43
+    ]
   },
   {
     "keys": [
@@ -4993,7 +6936,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:JKuncewicz.jpg",
     "license": "Public domain",
-    "focus": "46% 22%"
+    "focus": "46% 22%",
+    "ratio": 0.865,
+    "poi": [
+      0.48,
+      0.31
+    ]
   },
   {
     "keys": [
@@ -5005,7 +6953,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1352",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tommaso_da_modena,_ritratti_di_domenicani_(vescovo)_1352_150cm,_treviso,_ex_convento_di_san_niccol%C3%B2,_sala_del_capitolo.jpg",
     "license": "Public domain",
-    "focus": "56% 47%"
+    "focus": "56% 47%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.245
+    ]
   },
   {
     "keys": [
@@ -5017,7 +6970,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1330",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Wings_of_the_Altenberg_Altarpiece_(SM_sg358-361)_(Elizabeth_of_Thuringia).png",
     "license": "PDM-owner",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.254
+    ]
   },
   {
     "keys": [
@@ -5029,7 +6987,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1626",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vouet,_Simon_-_Saint_Cecilia_-_c._1626.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.208
+    ]
   },
   {
     "keys": [
@@ -5041,7 +7004,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1927-11",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miguel_Agustin_Pro_(1891-1927).jpg",
     "license": "Public domain",
-    "focus": "40% 22%"
+    "focus": "40% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.412
+    ]
   },
   {
     "keys": [
@@ -5053,7 +7021,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1595-1596",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelangelo_Caravaggio_060.jpg",
     "license": "Public domain",
-    "focus": "53% 31%"
+    "focus": "53% 31%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.198
+    ]
   },
   {
     "keys": [
@@ -5065,7 +7038,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1611",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_andreas_grt.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.4,
+      0.184
+    ]
   },
   {
     "keys": [
@@ -5077,7 +7055,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1763",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miguel_Cabrera,_Santa_Gertrudis,_1763_Mexico.jpg",
     "license": "Public domain",
-    "focus": "56% 55%"
+    "focus": "56% 55%",
+    "ratio": 0.816,
+    "poi": [
+      0.53,
+      0.29
+    ]
   },
   {
     "keys": [
@@ -5089,7 +7072,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1000",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clemens_Romanus.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.28
+    ]
   },
   {
     "keys": [
@@ -5101,7 +7089,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1850-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Colombano.jpg",
     "license": "Public domain",
-    "focus": "43% 55%"
+    "focus": "43% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.205
+    ]
   },
   {
     "keys": [
@@ -5112,7 +7105,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franciscus_de_Xabier.jpg",
     "license": "Public domain",
-    "focus": "65% 28%"
+    "focus": "65% 28%",
+    "ratio": 0.8,
+    "poi": [
+      0.41,
+      0.306
+    ]
   },
   {
     "keys": [
@@ -5123,7 +7121,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_John_of_Damascus_2.jpg",
     "license": "Public domain",
-    "focus": "50% 55%"
+    "focus": "50% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.169
+    ]
   },
   {
     "keys": [
@@ -5134,7 +7137,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Nicholas_Icon_Sinai_13th_century.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.349
+    ]
   },
   {
     "keys": [
@@ -5146,7 +7154,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1150",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pope_Damasus.jpg",
     "license": "Public domain",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -5158,7 +7167,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1625",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n,_Saint_Lucy,_c._1625-1630,_NGA_12209.jpg",
     "license": "CC0",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.221
+    ]
   },
   {
     "keys": [
@@ -5170,7 +7184,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1656",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zurbar%C3%A1n_(atribuido)-John_of_the_Cross-1656.jpg",
     "license": "Public domain",
-    "focus": "43% 31%"
+    "focus": "43% 31%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.183
+    ]
   },
   {
     "keys": [
@@ -5182,7 +7201,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1699",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Petrus_Canisius.jpg",
     "license": "Public domain",
-    "focus": "40% 22%"
+    "focus": "40% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.36,
+      0.538
+    ]
   },
   {
     "keys": [
@@ -5194,7 +7218,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1476",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Stephen_(Carlo_Crivelli).jpg",
     "license": "Public domain",
-    "focus": "37% 31%"
+    "focus": "37% 31%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.355
+    ]
   },
   {
     "keys": [
@@ -5206,7 +7235,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1610",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubens_apostel_johannes_grt.jpg",
     "license": "Public domain",
-    "focus": "65% 50%"
+    "focus": "65% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.221
+    ]
   },
   {
     "keys": [
@@ -5217,7 +7251,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Creator:Kerald (Meister des Codex Egberti)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kerald_(Meister_des_Codex_Egberti)_001.jpg",
     "license": "Public domain",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 1.292,
+    "poi": [
+      0.35,
+      0.57
+    ]
   },
   {
     "keys": [
@@ -5229,7 +7268,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1247",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sylvester_I_and_Constantine.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 1.333,
+    "poi": [
+      0.428,
+      0.27
+    ]
   },
   {
     "keys": [
@@ -5240,7 +7284,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_visi%C3%B3n_de_Sebasti%C3%A1n_de_Aparicio,_de_Mariano_Salvador_Maella_(Museo_del_Prado).jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.69,
+      0.466
+    ]
   },
   {
     "keys": [
@@ -5252,7 +7301,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1488",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adoration_of_the_Magi_Spedale_degli_Innocenti.jpg",
     "license": "Public domain",
-    "focus": "56% 34%"
+    "focus": "56% 34%",
+    "ratio": 0.844,
+    "poi": [
+      0.64,
+      0.65
+    ]
   },
   {
     "keys": [
@@ -5263,7 +7317,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "LossRom",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salus_Populi_Romani_after_restoration.jpg",
     "license": "Public domain",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -5275,7 +7334,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1468",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atelier_van_Dieric_Bouts_-_Maria_als_Mater_Dolorosa_-_NG711_-_National_Gallery.jpg",
     "license": "Public domain",
-    "focus": "59% 22%"
+    "focus": "59% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.58,
+      0.406
+    ]
   },
   {
     "keys": [
@@ -5287,7 +7351,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1690",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Birth_of_the_Virgin_MET_DT11676.jpg",
     "license": "CC0",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.829,
+    "poi": [
+      0.59,
+      0.38
+    ]
   },
   {
     "keys": [
@@ -5298,7 +7367,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Giovanni Battista Salvi da Sassoferrato",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Virgin_praying_(Sassoferrato_(eg._Giovanni_Battista_Salvi))_-_Nationalmuseum_-_19839.tif",
     "license": "Public domain",
-    "focus": "43% 55%"
+    "focus": "43% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.454
+    ]
   },
   {
     "keys": [
@@ -5309,7 +7383,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Carl Josef Ruff jr., Winklarn, Bayerischer Wald",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Josef_Ruff_jr_Herz_Mariens_2_c1900.jpg",
     "license": "Public domain",
-    "focus": "46% 34%"
+    "focus": "46% 34%",
+    "ratio": 0.813,
+    "poi": [
+      0.46,
+      0.26
+    ]
   },
   {
     "keys": [
@@ -5321,7 +7400,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1511",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adoration_of_the_Trinity_(Landauer_Altar)_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "65% 25%"
+    "focus": "65% 25%",
+    "ratio": 0.914,
+    "poi": [
+      0.54,
+      0.59
+    ]
   },
   {
     "keys": [
@@ -5333,7 +7417,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1592",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Apostles_Peter_and_Paul_-_WGA10496.jpg",
     "license": "Public domain",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.85,
+    "poi": [
+      0.45,
+      0.25
+    ]
   },
   {
     "keys": [
@@ -5345,7 +7434,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1604-1606",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg",
     "license": "Public domain",
-    "focus": "50% 55%"
+    "focus": "50% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.301
+    ]
   },
   {
     "keys": [
@@ -5357,7 +7451,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XIX",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gege_Erscheinung_der_Hl_Maria_zu_Paris_1830_Hinterglasbild_19Jh.jpg",
     "license": "Public domain",
-    "focus": "60% 35%"
+    "focus": "60% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.73,
+      0.316
+    ]
   },
   {
     "keys": [
@@ -5369,7 +7468,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1577",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco,_The_Adoration_of_the_Name_of_Jesus.png",
     "license": "Public domain",
-    "focus": "59% 22%"
+    "focus": "59% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.31,
+      0.508
+    ]
   },
   {
     "keys": [
@@ -5381,7 +7485,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1861",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Ramon_de_Pe%C3%B1afort_admirms_James_I_of_Aragon_and_Teresa_Vidaure,_c._1255.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 1.333,
+    "poi": [
+      0.437,
+      0.44
+    ]
   },
   {
     "keys": [
@@ -5393,7 +7502,8 @@ const ENTRIES: ArtEntry[] = [
     "year": "1636",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Timothy_Met_DP890815.jpg",
     "license": "CC0",
-    "focus": "35% 55%"
+    "focus": "35% 55%",
+    "ratio": 0.8
   },
   {
     "keys": [
@@ -5404,7 +7514,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "OscarM19B",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:SanJoseSanchez.png",
     "license": "CC0",
-    "focus": "50% 37%"
+    "focus": "50% 37%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.499
+    ]
   },
   {
     "keys": [
@@ -5415,7 +7530,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "FranchiscoPersuaJal",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santo_Toribio_Romo_Gonzalez.jpg",
     "license": "Public domain",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.206
+    ]
   },
   {
     "keys": [
@@ -5426,7 +7546,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D1%8E%D0%B4%D0%BE%D0%B2%D0%B8%D0%BA_%D0%9C%D0%B0%D1%80%D0%B8%D1%8F_%D0%93%D1%80%D0%B8%D0%BD%D1%8C%D0%BE%D0%BD_%D0%B4%D0%B5_%D0%9C%D0%BE%D0%BD%D1%84%D0%BE%D1%80.jpg",
     "license": "Public domain",
-    "focus": "40% 30%"
+    "focus": "40% 30%",
+    "ratio": 0.799,
+    "poi": [
+      0.51,
+      0.3
+    ]
   },
   {
     "keys": [
@@ -5437,7 +7562,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Pedro Ruiz González",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aparici%C3%B3n_de_la_Virgen_con_el_Ni%C3%B1o_a_san_Felipe_Neri_-_Pedro_Ruiz_Gonz%C3%A1lez.jpg",
     "license": "Public domain",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "ratio": 1.327,
+    "poi": [
+      0.44,
+      0.11
+    ]
   },
   {
     "keys": [
@@ -5449,7 +7579,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1981",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pancratius_van_Rome_(tg-uact-1094).jpg",
     "license": "CC0",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.196
+    ]
   },
   {
     "keys": [
@@ -5461,7 +7596,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1620",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_St_Joseph_with_the_Infant_Jesus_-_WGA19304.jpg",
     "license": "Public domain",
-    "focus": "40% 47%"
+    "focus": "40% 47%",
+    "ratio": 0.819,
+    "poi": [
+      0.44,
+      0.19
+    ]
   },
   {
     "keys": [
@@ -5472,7 +7612,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Judgefloro",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_Tchao.png",
     "license": "CC0",
-    "focus": "59% 31%"
+    "focus": "59% 31%",
+    "ratio": 1.038,
+    "poi": [
+      0.56,
+      0.33
+    ]
   },
   {
     "keys": [
@@ -5484,7 +7629,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1630",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ribera-san_simon.jpg",
     "license": "Public domain",
-    "focus": "40% 22%"
+    "focus": "40% 22%",
+    "ratio": 0.826,
+    "poi": [
+      0.46,
+      0.2
+    ]
   },
   {
     "keys": [
@@ -5496,7 +7646,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1887",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardinal_Newman_Portrait_(cropped).jpg",
     "license": "Public domain",
-    "focus": "62% 34%"
+    "focus": "62% 34%",
+    "ratio": 0.8,
+    "poi": [
+      0.68,
+      0.382
+    ]
   },
   {
     "keys": [
@@ -5508,7 +7663,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1660",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Portrait_de_Louise_Legras,_n%C3%A9e_de_Marillac_(1591-1622)._-_P849_-_Mus%C3%A9e_Carnavalet.jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.388
+    ]
   },
   {
     "keys": [
@@ -5520,7 +7680,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1644",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alonso_Cano_Valencia.JPG",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.368
+    ]
   },
   {
     "keys": [
@@ -5532,7 +7697,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1887",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wojciech_Gerson_-_%C5%9Awi%C4%99ty_Wojciech_1887.jpg",
     "license": "Public domain",
-    "focus": "53% 50%"
+    "focus": "53% 50%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.132
+    ]
   },
   {
     "keys": [
@@ -5544,7 +7714,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1654",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannes_(Jan)_Vermeer_-_Christ_in_the_House_of_Martha_and_Mary_-_Google_Art_Project.jpg",
     "license": "Public domain",
-    "focus": "43% 41%"
+    "focus": "43% 41%",
+    "ratio": 0.865,
+    "poi": [
+      0.66,
+      0.18
+    ]
   },
   {
     "keys": [
@@ -5556,7 +7731,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1920",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Marie_Vianney.png",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.319
+    ]
   },
   {
     "keys": [
@@ -5568,7 +7748,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1923",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padre_Alberto_Hurtado_en_el_noviciado_de_Chill%C3%A1n,_ca._1923.jpg",
     "license": "CC0",
-    "focus": "65% 22%"
+    "focus": "65% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.482
+    ]
   },
   {
     "keys": [
@@ -5579,7 +7764,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Matthias Stom",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matthias_Stom_-_St_Ambrose_-_WGA21804.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 1.333,
+    "poi": [
+      0.455,
+      0.35
+    ]
   },
   {
     "keys": [
@@ -5590,7 +7780,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Thomas Stothard",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Stothard_(1755-1834)_-_The_Martyrdom_of_St_Thomas_Becket_-_CANCM-1988.51_-_Canterbury_Museums_and_Galleries.jpg",
     "license": "Public domain",
-    "focus": "35% 40%"
+    "focus": "35% 40%",
+    "ratio": 0.822,
+    "poi": [
+      0.46,
+      0.4
+    ]
   },
   {
     "keys": [
@@ -5602,7 +7797,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1907",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Isaac_Jogues.jpg",
     "license": "Public domain",
-    "focus": "50% 31%"
+    "focus": "50% 31%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.431
+    ]
   },
   {
     "keys": [
@@ -5614,7 +7814,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1915-01",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Parsons_St._Margaret_window,_St_Giles_Cathedral.jpg",
     "license": "Public domain",
-    "focus": "65% 44%"
+    "focus": "65% 44%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.363
+    ]
   },
   {
     "keys": [
@@ -5625,7 +7830,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "MarshallBagramyan",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grigor_Narekatsi_1.jpg",
     "license": "Public domain",
-    "focus": "65% 53%"
+    "focus": "65% 53%",
+    "ratio": 0.801,
+    "poi": [
+      0.54,
+      0.217
+    ]
   },
   {
     "keys": [
@@ -5636,7 +7846,8 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Anónimo",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sv_Gr_Bogoslov_Simonopetra_kr18v.jpg",
     "license": "Public domain",
-    "focus": "65% 55%"
+    "focus": "65% 55%",
+    "ratio": 0.799
   },
   {
     "keys": [
@@ -5648,7 +7859,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1050-00",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basil_of_Caesarea.jpg",
     "license": "Public domain",
-    "focus": "53% 46%"
+    "focus": "53% 46%",
+    "ratio": 0.8,
+    "poi": [
+      0.51,
+      0.271
+    ]
   },
   {
     "keys": [
@@ -5660,7 +7876,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1898",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charbel.jpg",
     "license": "Public domain",
-    "focus": "35% 44%"
+    "focus": "35% 44%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.545
+    ]
   },
   {
     "keys": [
@@ -5672,7 +7893,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1673",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:JeanEudes.png",
     "license": "Public domain",
-    "focus": "40% 22%"
+    "focus": "40% 22%",
+    "ratio": 0.8,
+    "poi": [
+      0.45,
+      0.286
+    ]
   },
   {
     "keys": [
@@ -5683,7 +7909,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Pietro Calzavacca (1855-1890)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Angela_Merici.jpg",
     "license": "Public domain",
-    "focus": "65% 40%"
+    "focus": "65% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.42,
+      0.428
+    ]
   },
   {
     "keys": [
@@ -5695,7 +7926,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1868",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eymard.jpg",
     "license": "Public domain",
-    "focus": "46% 43%"
+    "focus": "46% 43%",
+    "ratio": 0.801,
+    "poi": [
+      0.52,
+      0.418
+    ]
   },
   {
     "keys": [
@@ -5707,7 +7943,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1919",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anacleto_Gonz%C3%A1lez_Flores_(1919).jpg",
     "license": "Public domain",
-    "focus": "35% 22%"
+    "focus": "35% 22%",
+    "ratio": 0.846,
+    "poi": [
+      0.52,
+      0.2
+    ]
   },
   {
     "keys": [
@@ -5720,7 +7961,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1957",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:GiannaBerettaMolla-2.jpg",
     "license": "Public domain",
-    "focus": "60% 40%"
+    "focus": "60% 40%",
+    "ratio": 0.844,
+    "poi": [
+      0.54,
+      0.45
+    ]
   },
   {
     "keys": [
@@ -5731,7 +7977,12 @@ const ENTRIES: ArtEntry[] = [
     "artist": "AndyScott",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Covent_Garden,_Corpus_Christi_Catholic_Church,_Carlo_Acutis_memorial_(cropped).jpg",
     "license": "CC BY-SA 4.0",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.427
+    ]
   },
   {
     "keys": [
@@ -5743,7 +7994,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "s. XVII",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Peter_Chrysologus.jpg",
     "license": "Public domain",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "ratio": 0.8,
+    "poi": [
+      0.63,
+      0.421
+    ]
   },
   {
     "keys": [
@@ -5755,7 +8011,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "antes de 1927",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristobal.jpg",
     "license": "Public domain",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "ratio": 0.801,
+    "poi": [
+      0.53,
+      0.417
+    ]
   },
   {
     "keys": [
@@ -5767,7 +8028,12 @@ const ENTRIES: ArtEntry[] = [
     "year": "1838",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrest_of_three_martyrs,_Ninh_B%C3%ACnh.png",
     "license": "Public domain",
-    "focus": "50% 40%"
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.57,
+      0.379
+    ]
   }
 ];
 // </GENERADO>

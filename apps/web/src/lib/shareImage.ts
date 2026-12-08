@@ -1,6 +1,7 @@
 import type { Art } from './art';
 import { coverRect, creditLine, firstVerseNumber, layoutMetrics, liturgicalRuleColor, parseFocus, stripQuotes, type ImageFormat, type ImageStyle } from './shareStyles';
 import { superscript } from './shareQuote';
+import { artObjectPosition, type ArtFraming } from './artFocus';
 import type { LiturgicalColor } from '@bc/shared';
 
 export type { ImageFormat, ImageStyle } from './shareStyles';
@@ -140,6 +141,8 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 interface Pic {
   img: CanvasImageSource & { width: number; height: number };
+  /** Encuadre por punto de interés del cuadro (si lo tiene). */
+  frame?: ArtFraming;
   focus: { x: number; y: number };
   credit: string;
 }
@@ -216,8 +219,10 @@ function drawSpaced(r: R, text: string, x: number, y: number, o: { px: number; w
   return w;
 }
 
-function drawPic(r: R, x: number, y: number, w: number, h: number, focus = r.pic?.focus) {
+function drawPic(r: R, x: number, y: number, w: number, h: number, focus?: { x: number; y: number }) {
   const p = r.pic!;
+  // Con punto de interés (cara), el encuadre se calcula para esta caja, como en la app (lib/artFocus.ts).
+  focus ??= p.frame?.poi ? artObjectPosition(p.frame, p.img.width, p.img.height, w, h) : p.focus;
   const s = coverRect(p.img.width, p.img.height, w, h, focus);
   r.c.imageSmoothingQuality = 'high';
   r.c.drawImage(p.img, s.sx, s.sy, s.sw, s.sh, x, y, w, h);
@@ -459,7 +464,7 @@ function drawRetablo(r: R): boolean {
   c.fillRect(0, 0, W, H);
   const artH = m.retabloArt;
   if (r.pic) {
-    drawPic(r, 0, 0, W, artH, { x: r.pic.focus.x, y: r.pic.focus.y });
+    drawPic(r, 0, 0, W, artH);
     const fh = Math.round(artH * 0.4);
     const g = c.createLinearGradient(0, artH - fh, 0, artH);
     g.addColorStop(0, 'rgba(23,19,15,0)');
@@ -589,7 +594,7 @@ async function resolvePic(art?: ArtInput | null): Promise<Pic | null> {
   if (art.kind === 'photo') return { img: art.bitmap, focus: { x: 0.5, y: Math.min(1, Math.max(0, art.focusY)) }, credit: '' };
   try {
     const img = art.hd ?? (await loadImage(art.work.src));
-    return { img, focus: parseFocus(art.work.focus), credit: creditLine(art.work) };
+    return { img, focus: parseFocus(art.work.focus), frame: art.work, credit: creditLine(art.work) };
   } catch {
     return null; // sin cuadro: se dibuja el estilo sin él
   }

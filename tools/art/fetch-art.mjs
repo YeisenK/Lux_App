@@ -13,6 +13,7 @@ import { mkdir, readFile, writeFile, access, rename } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOG } from './catalog.mjs';
+import { cropBox, poiInCrop } from './geometry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CACHE = join(ROOT, 'tools/art/.cache');
@@ -33,6 +34,8 @@ const profile = (c) => {
 const PASSES = 4;
 const META_ONLY = process.argv.includes('--meta');
 const FORCE = process.argv.includes('--force'); // reescribe también los WebP que ya existen
+// --only=a,b: reescribe solo esos WebP (nombres de archivo sin .webp), p. ej. tras cambiar su `face`, `focus` o archivo.
+const ONLY = new Set((process.argv.find((a) => a.startsWith('--only='))?.slice(7) ?? '').split(',').filter(Boolean));
 const PD = /^(PD|Public domain|CC0)/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -120,23 +123,17 @@ async function metadata(files) {
   return out;
 }
 
-// Recorte entre 4:5 (retrato) y 4:3 (apaisado) alrededor del foco; ancho final 720 px.
-async function encode(buf, focus, MAX_BYTES = DEFAULT_MAX, TARGET = 720) {
-  const [fx, fy] = focus.split(' ').map((s) => parseFloat(s) / 100);
+// Recorte entre 4:5 (retrato) y 4:3 (apaisado) alrededor del foco (y que incluya la cara, si se indica); ancho final 720 px.
+async function encode(buf, focus, MAX_BYTES = DEFAULT_MAX, TARGET = 720, face) {
   // Las fuentes pequeñas (p. ej. fotografías antiguas de 300 px) no se amplían.
   const { data, info } = await sharp(buf).rotate().resize({ width: TARGET, withoutEnlargement: true }).toBuffer({ resolveWithObject: true });
   const WIDTH = info.width;
-  const MAX_HEIGHT = Math.round(WIDTH * 1.25); // 4:5 como máximo; el sobrante se recorta alrededor del foco
-  const MIN_HEIGHT = Math.round((WIDTH * 3) / 4);
+  const box = cropBox(info.width, info.height, focus, face);
   let pipeline = sharp(data);
-  if (info.height > MAX_HEIGHT) {
-    const top = Math.round(Math.min(Math.max(fy * info.height - MAX_HEIGHT / 2, 0), info.height - MAX_HEIGHT));
-    pipeline = pipeline.extract({ left: 0, top, width: info.width, height: MAX_HEIGHT });
-  } else if (info.height < MIN_HEIGHT) {
-    const w = Math.round((info.width * MIN_HEIGHT) / info.height);
-    const wide = await sharp(data).resize({ height: MIN_HEIGHT }).toBuffer();
-    const left = Math.round(Math.min(Math.max(fx * w - WIDTH / 2, 0), w - WIDTH));
-    pipeline = sharp(wide).extract({ left, top: 0, width: WIDTH, height: MIN_HEIGHT });
+  if (box.mode === 'v') pipeline = pipeline.extract({ left: 0, top: box.top, width: box.width, height: box.height });
+  else if (box.mode === 'h') {
+    const wide = await sharp(data).resize({ height: box.height }).toBuffer();
+    pipeline = sharp(wide).extract({ left: box.left, top: 0, width: box.width, height: box.height });
   }
   const cropped = await pipeline.toBuffer();
   let q = 70, webp;
@@ -168,10 +165,16 @@ let total = 0;
 let missing = 0;
 const entries = [];
 const todo = new Set(CATALOG.map((c) => slug(c.keys[0])));
+// Archivo de Commons del que salió cada copia en caché (nombre → archivo).
+const SOURCES = join(CACHE, 'sources.json');
+const sources = (await exists(SOURCES)) ? JSON.parse(await readFile(SOURCES, 'utf8')) : Object.fromEntries(CATALOG.map((c) => [slug(c.keys[0]), c.file]));
 for (let pass = 1; pass <= PASSES; pass++) {
   for (const c of CATALOG) {
     const name = slug(c.keys[0]);
     const raw = join(CACHE, `${name}.jpg`);
+    // Si la obra cambió de archivo de Commons, la copia en caché ya no vale.
+    if (sources[name] && sources[name] !== c.file && (await exists(raw))) await rename(raw, `${raw}.old`);
+    sources[name] = c.file;
     if (await exists(raw)) { todo.delete(name); continue; }
     const m = meta.get(c.file);
     let ok = false;
@@ -181,6 +184,7 @@ for (let pass = 1; pass <= PASSES; pass++) {
     }
     if (ok) todo.delete(name);
   }
+  await writeFile(SOURCES, JSON.stringify(sources));
   if (!todo.size) break;
   if (pass < PASSES) { console.error(`${todo.size} pendientes; nueva pasada en 60 s`); await sleep(60000); }
 }
@@ -191,18 +195,24 @@ for (const c of CATALOG) {
   if (!(await exists(raw))) { console.error(`PENDIENTE: ${name}`); missing++; continue; }
   const dest = join(OUT, `${name}.webp`);
   let webp;
-  if (!FORCE && (await exists(dest))) {
+  if (!FORCE && !ONLY.has(name) && (await exists(dest))) {
     webp = await readFile(dest); // ya generado: no se reescribe (añadir arte nunca toca los archivos previos)
   } else {
     const prof = profile(c);
-    webp = await encode(await readFile(raw), c.focus, prof.max, prof.width);
+    webp = await encode(await readFile(raw), c.focus, prof.max, prof.width, c.face);
     await writeFile(dest, webp);
     console.log(`${name}.webp ${(webp.length / 1024).toFixed(0)} KB`);
   }
   total += webp.length;
+  // Proporción del WebP y punto de interés dentro de él (la app coloca la imagen con ellos; ver lib/artFocus.ts).
+  const out = await sharp(webp).metadata();
+  const src = await sharp(raw).rotate().metadata();
+  const sw = Math.min(profile(c).width, src.width);
+  const poi = poiInCrop(cropBox(sw, Math.round((src.height * sw) / src.width), c.focus, c.face), sw, Math.round((src.height * sw) / src.width), c.face);
   entries.push({
     keys: c.keys, src: `/art/${name}.webp`, title: c.title, artist: c.artist,
     ...(c.year ? { year: c.year } : {}), sourceUrl: m.page, license: m.license, focus: c.focus,
+    ratio: Math.round((out.width / out.height) * 1000) / 1000, ...(poi ? { poi } : {}),
   });
 }
 console.log(`Total: ${(total / 1024 / 1024).toFixed(2)} MB en ${entries.length} imágenes`);

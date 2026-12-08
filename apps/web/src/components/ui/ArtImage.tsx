@@ -8,6 +8,7 @@
  */
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { artImgAttrs } from '@/lib/artHd';
+import { artFraming } from '@/lib/artFocus';
 
 /** Rutas ya pintadas en esta sesión: al volver a verlas aparecen sin animación. */
 const SEEN = new Set<string>();
@@ -15,8 +16,12 @@ const SEEN = new Set<string>();
 export interface ArtImageProps {
   src: string;
   alt?: string;
-  /** `object-position` (p. ej. `'50% 30%'`). */
+  /** `object-position` (p. ej. `'50% 30%'`); con `poi` y `ratio`, solo respaldo para navegadores sin unidades de contenedor. */
   focus?: string;
+  /** Punto de interés (cara principal) en fracciones del WebP: la imagen se coloca para que se vea en cualquier proporción. */
+  poi?: [number, number];
+  /** Ancho/alto del WebP (necesario con `poi`). */
+  ratio?: number;
   /** Color dominante (CSS) del hueco mientras carga. */
   color?: string;
   /** Miniatura pequeña: se pinta desenfocada como fondo hasta que llega la imagen. */
@@ -35,7 +40,7 @@ export interface ArtImageProps {
   style?: CSSProperties;
 }
 
-export function ArtImage({ src, alt = '', focus, color, thumb, aspect, sizes, loading = 'lazy', className = '', imgClassName = '', style }: ArtImageProps) {
+export function ArtImage({ src, alt = '', focus, poi, ratio, color, thumb, aspect, sizes, loading = 'lazy', className = '', imgClassName = '', style }: ArtImageProps) {
   const ref = useRef<HTMLImageElement>(null);
   const [state, setState] = useState<'loading' | 'fade' | 'instant'>(() => (SEEN.has(src) ? 'instant' : 'loading'));
 
@@ -54,14 +59,15 @@ export function ArtImage({ src, alt = '', focus, color, thumb, aspect, sizes, lo
   }, [done]);
 
   const box: CSSProperties = aspect ? { aspectRatio: aspect, width: '100%' } : {};
+  const frame = artFraming({ focus, poi, ratio });
   return (
     <span
-      className={`${aspect ? 'relative block' : 'absolute inset-0 block'} overflow-hidden bg-night ${className}`}
+      className={`${aspect ? 'relative block' : 'absolute inset-0 block'} art-cq overflow-hidden bg-night ${className}`}
       style={{ ...(color ? { backgroundColor: color } : {}), ...box, ...style }}
     >
       {thumb && state === 'loading' && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={thumb} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" style={{ objectPosition: focus ?? 'center' }} />
+        <img src={thumb} alt="" aria-hidden className={`absolute inset-0 h-full w-full scale-110 object-cover blur-xl ${frame.className}`} style={frame.style} />
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -74,8 +80,8 @@ export function ArtImage({ src, alt = '', focus, color, thumb, aspect, sizes, lo
         onLoad={() => done(false)}
         onError={() => done(true)}
         data-art-img={state}
-        className={`art-img absolute inset-0 h-full w-full object-cover ${imgClassName}`}
-        style={{ objectPosition: focus ?? 'center' }}
+        className={`art-img absolute inset-0 h-full w-full object-cover ${frame.className} ${imgClassName}`}
+        style={frame.style}
       />
     </span>
   );
