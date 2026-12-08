@@ -19,12 +19,15 @@ describe('momentos de gracia', () => {
     expect(show('2026-12-06T12:00:00Z')).not.toContain('hora-de-gracia');
     expect(show('2026-12-07T18:00:00Z')).toContain('hora-de-gracia');
     expect(show('2026-12-08T18:30:00Z')).toContain('hora-de-gracia');
-    expect(show('2026-12-08T19:00:01Z')).not.toContain('hora-de-gracia');
+    // Terminada, sigue el resto del día («Fue hoy…») y desaparece a medianoche.
+    expect(show('2026-12-08T19:00:01Z')).toContain('hora-de-gracia');
+    expect(show('2026-12-09T06:00:01Z')).not.toContain('hora-de-gracia');
     const o = relevantMoments(at('2026-12-08T18:30:00Z'), { tz: MX }).find((x) => x.def.id === 'hora-de-gracia')!;
     expect(momentPhase(o, at('2026-12-08T18:30:00Z'))).toBe('live');
     expect(momentWhen(o, at('2026-12-08T18:30:00Z'), MX)).toBe('Ahora · hasta las 13:00');
     expect(momentWhen(o, at('2026-12-07T18:00:00Z'), MX)).toBe('Mañana de 12:00 a 13:00');
     expect(momentWhen(o, at('2026-12-08T15:00:00Z'), MX)).toBe('Hoy de 12:00 a 13:00');
+    expect(momentWhen(o, at('2026-12-08T20:00:00Z'), MX)).toBe('Fue hoy de 12:00 a 13:00');
   });
 
   it('la Porciúncula va del mediodía del 1 de agosto a la medianoche del 2', () => {

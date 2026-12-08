@@ -332,6 +332,10 @@ test('Momentos de gracia: la Hora de Gracia sale en Inicio el 8 de diciembre a m
   await expect(page.getByRole('heading', { level: 1, name: 'Hora de Gracia' })).toBeVisible();
   await expect(page.getByTestId('moment-when')).toHaveText('Ahora · hasta las 13:00');
   await expect(page.getByTestId('moment-steps').locator('li')).toHaveCount(6);
+  // Terminada, sigue el resto del día.
+  await page.clock.setFixedTime(new Date('2026-12-08T19:30:00Z'));
+  await page.goto('./');
+  await expect(page.getByTestId('grace-moments')).toContainText('Fue hoy de 12:00 a 13:00', { timeout: 15000 });
   await ctx.close();
 });
 
@@ -339,7 +343,7 @@ test('Momentos de gracia: fuera de fecha no hay tarjeta', async ({ browser }) =>
   const ctx = await browser.newContext({ timezoneId: 'America/Mexico_City' });
   await ctx.addInitScript(() => localStorage.setItem('bc.onboarding.v1', 'true'));
   const page = await ctx.newPage();
-  await page.clock.setFixedTime(new Date('2026-12-08T19:30:00Z')); // 13:30: ya terminó
+  await page.clock.setFixedTime(new Date('2026-12-09T07:00:00Z')); // 01:00 del 9: ya pasó el día
   await page.goto('./');
   await expect(page.getByTestId('home-date')).toBeVisible();
   await page.waitForTimeout(800);

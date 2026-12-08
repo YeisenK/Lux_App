@@ -239,8 +239,13 @@ export function occurrence(def: GraceMomentDef, year: number, tz?: string | null
 
 const calOk = (def: GraceMomentDef, calendar?: string) => !def.calendars || def.calendars.includes(calendar ?? 'general');
 
+/** Fin del día local en que termina el momento: hasta entonces se sigue mostrando («Fue hoy…»). */
+export function shownUntil(o: MomentOccurrence, tz?: string | null): Date {
+  return zonedInstant(shiftIso(localDay(new Date(o.endAt.getTime() - 1), tz), 1), '00:00', tz);
+}
+
 /**
- * Momentos que conviene mostrar ahora: en curso, o que empiezan antes de `aheadHours` (por omisión, 36 h: la víspera).
+ * Momentos que conviene mostrar ahora: en curso, terminados hoy, o que empiezan antes de `aheadHours` (por omisión, 36 h: la víspera).
  * Ordenados por inicio.
  */
 export function relevantMoments(now: Date, opts: { tz?: string | null; calendar?: string; aheadHours?: number } = {}, defs: GraceMomentDef[] = MOMENTS): MomentOccurrence[] {
@@ -251,7 +256,7 @@ export function relevantMoments(now: Date, opts: { tz?: string | null; calendar?
     if (!calOk(def, opts.calendar)) continue;
     for (const yy of [y - 1, y, y + 1]) {
       const o = occurrence(def, yy, opts.tz);
-      if (o.endAt > now && o.startAt.getTime() - now.getTime() <= ahead) out.push(o);
+      if (shownUntil(o, opts.tz) > now && o.startAt.getTime() - now.getTime() <= ahead) out.push(o);
     }
   }
   return out.sort((a, b) => a.startAt.getTime() - b.startAt.getTime());
@@ -288,7 +293,9 @@ export function localTime(d: Date, tz?: string | null): string {
 export function momentWhen(o: MomentOccurrence, now: Date, tz?: string | null): string {
   const multi = o.endAt.getTime() - o.startAt.getTime() > 24 * 3600_000;
   const endLabel = longDay(new Date(o.endAt.getTime() - 1), tz);
-  if (momentPhase(o, now) === 'live') return multi ? `Ahora · hasta el ${endLabel}` : `Ahora · hasta las ${localTime(o.endAt, tz)}`;
+  const phase = momentPhase(o, now);
+  if (phase === 'live') return multi ? `Ahora · hasta el ${endLabel}` : `Ahora · hasta las ${localTime(o.endAt, tz)}`;
+  if (phase === 'past') return o.allDay || multi ? `Terminó el ${endLabel}` : `Fue hoy de ${localTime(o.startAt, tz)} a ${localTime(o.endAt, tz)}`;
   const startDay = localDay(o.startAt, tz);
   const rel = startDay === localDay(now, tz) ? 'Hoy' : startDay === localDay(new Date(now.getTime() + 86400_000), tz) ? 'Mañana' : `El ${longDay(o.startAt, tz)}`;
   if (o.allDay) return multi ? `${rel}, hasta el ${endLabel}` : `${rel}, todo el día`;
