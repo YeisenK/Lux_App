@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Genera los fondos de pantalla descargables (no se incluyen en el APK):
- *   content/wallpapers/<id>.jpg           1440×3120 (Galaxy S Ultra), JPEG
+ *   content/wallpapers/<id>.jpg           1440×3120 para celular, JPEG
  *   content/wallpapers/thumbs/<id>.webp   360×780, vista previa del catálogo
  *   content/wallpapers/desktop/<id>.jpg           3840×2160 para computadora (ver desktop.mjs)
  *   content/wallpapers/desktop/thumbs/<id>.webp   640×360

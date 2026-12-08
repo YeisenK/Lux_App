@@ -20,7 +20,7 @@ export const WALLPAPERS = [
   { id: 'murillo-huida-egipto', cat: 'cristo', file: 'Bartolomé Esteban Murillo - The Flight into Egypt - Google Art Project.jpg', title: 'La huida a Egipto', artist: 'Bartolomé Esteban Murillo', year: 'h. 1647-1650', focus: [50, 50] },
   // ── Virgen María
   { id: 'murillo-inmaculada-venerables', cat: 'virgen', file: 'Immaculate Conception of the Venerable Ones - leveled.jpg', title: 'Inmaculada Concepción de los Venerables', artist: 'Bartolomé Esteban Murillo', year: '1678', focus: [50, 45] },
-  { id: 'guadalupe', cat: 'virgen', file: '1531 Nuestra Señora de Guadalupe anagoria.jpg', title: 'Nuestra Señora de Guadalupe', artist: 'Imagen de la tilma de san Juan Diego', year: '1531', focus: [50, 50], desktopCrop: [2, 0, 96, 96.5] },
+  { id: 'guadalupe', cat: 'virgen', file: '1531 Nuestra Señora de Guadalupe anagoria.jpg', title: 'Nuestra Señora de Guadalupe', artist: 'Imagen de la tilma de san Juan Diego', year: '1531', focus: [50, 50], desktopCrop: [3, 0, 94, 95] },
   { id: 'rafael-madonna-sixtina', cat: 'virgen', file: 'Raphael - The Sistine Madonna - Google Arts & Culture.jpg', title: 'La Virgen de San Sixto', artist: 'Rafael', year: '1512-1513', focus: [50, 45] },
   { id: 'sassoferrato-virgen-orando', cat: 'virgen', file: 'SASSOFERRATO - Virgen rezando (National Gallery, Londres, 1640-50).jpg', title: 'La Virgen en oración', artist: 'Sassoferrato', year: '1640-1650', focus: [50, 50] },
   { id: 'murillo-virgen-gloria', cat: 'virgen', file: 'Bartolomé Esteban Murillo - Virgin and Child in Glory - Google Art Project.jpg', title: 'La Virgen con el Niño en la gloria', artist: 'Bartolomé Esteban Murillo', year: '1673', focus: [50, 45] },
