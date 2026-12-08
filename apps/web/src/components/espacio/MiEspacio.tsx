@@ -238,7 +238,6 @@ export function MiEspacio() {
             { title: 'Escribe en tu diario', detail: user ? 'Privado: solo tú lo ves, en tus dispositivos' : 'Privado: no sale de tu dispositivo', href: '/diario/', done: !!(diaryView) },
             { title: 'Crea tu plan de oración', detail: 'Oraciones, Rosario o novena, con recordatorio', href: '/rutinas/', done: !!(routines?.length) },
             { title: 'Trae tus propios libros', detail: 'Importa EPUB, PDF o texto a tu biblioteca', href: '/biblioteca/', done: !!(data.books.length) },
-            { title: 'Elige un fondo de pantalla', detail: 'San Miguel, la Virgen, los santos… en alta resolución', href: '/fondos/', done: !!(wall && wall.count) },
           ]}
         /></Rise>
       )}
