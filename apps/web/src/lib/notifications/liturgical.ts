@@ -6,12 +6,14 @@
  * Reglas para no saturar:
  *  - como máximo MAX_PER_DAY (2) de estas notificaciones por día, por orden de prioridad;
  *  - cada categoría se activa o desactiva por separado y tiene su hora;
+ *  - los momentos de gracia (Hora de Gracia, Porciúncula…) avisan 15 min antes de empezar, fuera de ese límite
+ *    (tienen hora propia); se activan con «Inicio de tiempos» o con «Celebraciones»;
  *  - se programan con antelación (LITURGICAL_DAYS) para llegar sin conexión; la app reprograma al abrirse.
  */
 import { celebrationsOfYear, easterSunday, liturgicalDay, liturgicalColorName, type LiturgyOptions } from '@bc/shared';
 import { shiftIso, todayIso, zonedInstant, isTime } from '../daily/date';
 import type { UserSettings } from '../settings';
-import { activeSeasons, seasonsStartingOn } from '../seasons';
+import { activeSeasons, momentsStartingBetween, seasonsStartingOn } from '../seasons';
 import type { PlannedNotification } from './plan';
 
 export type LiturgicalKind = 'saint' | 'celebration' | 'season' | 'content' | 'novena' | 'rosary';
@@ -20,6 +22,9 @@ export type LiturgicalKind = 'saint' | 'celebration' | 'season' | 'content' | 'n
 export const LITURGICAL_PRIORITY: Record<LiturgicalKind, number> = { season: 1, celebration: 2, novena: 3, rosary: 4, saint: 5, content: 6 };
 const SLOT: Record<LiturgicalKind, number> = { saint: 0, celebration: 1, season: 2, content: 3, novena: 4, rosary: 5 };
 export const MAX_PER_DAY = 2;
+/** Momentos de gracia: minutos de antelación del aviso y casilla de id propia (0-5 son las categorías de arriba). */
+export const MOMENT_LEAD_MIN = 15;
+const MOMENT_SLOT = 6;
 export const LITURGICAL_DAYS = 28;
 export const LITURGICAL_ID_BASE = 1_000_000;
 /** Novenas: empiezan 9 días antes de la fiesta (terminan la víspera). */
@@ -146,6 +151,17 @@ export async function buildLiturgicalPlan(input: { now: Date; settings: Liturgic
       const at = zonedInstant(iso, c.time, s.timeZone);
       if (at <= now) continue;
       out.push({ id: LITURGICAL_ID_BASE + dn * 10 + SLOT[c.kind], kind: c.kind, at, title: c.title, body: c.body, path: c.path });
+    }
+  }
+  if (on.season || on.celebration) {
+    const until = zonedInstant(shiftIso(start, days), '00:00', s.timeZone);
+    for (const o of momentsStartingBetween(now, until, { tz: s.timeZone, calendar: options.calendar })) {
+      // Todo el día: a la hora de los avisos de tiempos; con hora: 15 min antes.
+      const at = o.allDay ? zonedInstant(o.date, times.season, s.timeZone) : new Date(o.startAt.getTime() - MOMENT_LEAD_MIN * 60_000);
+      if (at <= now) continue;
+      const dn = Math.round(Date.parse(o.date) / 86400000);
+      const body = o.allDay ? o.def.summary : `${o.def.summary} Empieza en ${MOMENT_LEAD_MIN} minutos.`;
+      out.push({ id: LITURGICAL_ID_BASE + dn * 10 + MOMENT_SLOT, kind: 'moment', at, title: `${o.def.name} ✨`, body, path: `/momento/?id=${encodeURIComponent(o.def.id)}` });
     }
   }
   return out;

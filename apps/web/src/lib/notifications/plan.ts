@@ -3,7 +3,7 @@ import type { RoutineRow } from '../db';
 import type { UserSettings } from '../settings';
 import { buildLiturgicalPlan, LITURGICAL_DAYS, type LiturgicalKind, type LiturgicalSettings, type NovenaRef, type SaintFor } from './liturgical';
 
-export type NotificationKind = 'verse' | 'reading' | 'prayer' | 'routine' | LiturgicalKind;
+export type NotificationKind = 'verse' | 'reading' | 'prayer' | 'routine' | 'moment' | LiturgicalKind;
 
 export interface PlannedNotification {
   /** Entero estable: tipo × 100 + día (rutinas: 10000 + posición × 10 + día). Se cancelan todos antes de reprogramar. */

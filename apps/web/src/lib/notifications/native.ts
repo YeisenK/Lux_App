@@ -24,6 +24,7 @@ const STYLE: Record<PlannedNotification['kind'], { channel: string; summary: str
   season: { channel: 'liturgy', summary: 'Tiempo litúrgico' },
   content: { channel: 'liturgy', summary: 'Para meditar' },
   novena: { channel: 'liturgy', summary: 'Novena' },
+  moment: { channel: 'liturgy', summary: 'Momento de gracia' },
 };
 /** Icono monocromo de la barra de estado (res/drawable/ic_stat_lux.xml) y su color de acento. */
 const SMALL_ICON = 'ic_stat_lux';

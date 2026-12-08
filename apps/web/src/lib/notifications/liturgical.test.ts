@@ -67,7 +67,10 @@ describe('plan litúrgico', () => {
     expect(sa[0]!.path).toBe('/santo/?id=juan-diego&from=/');
     expect(sa[1]!.title).toBe('Hoy celebramos a Nuestra Señora de Guadalupe 🕯️');
     expect(sa[1]!.at.toISOString()).toBe(at('2026-12-12', '07:30'));
-    const ce = await one('notifyCelebrations', { notifyCelebrationsTime: '08:00' });
+    const ceAll = await one('notifyCelebrations', { notifyCelebrationsTime: '08:00' });
+    // Los momentos de gracia (Hora de Gracia el 8, Mañanitas el 11) van aparte: moments.test.ts
+    expect(ceAll.filter((p) => p.kind === 'moment').map((p) => p.path)).toEqual(['/momento/?id=hora-de-gracia', '/momento/?id=mananitas-guadalupe']);
+    const ce = ceAll.filter((p) => p.kind !== 'moment');
     expect(ce.map((p) => [p.at.toISOString(), p.title])).toEqual([
       [at('2026-12-08', '08:00'), 'Inmaculada Concepción de la Virgen María ⛪'],
       [at('2026-12-12', '08:00'), 'Nuestra Señora de Guadalupe, patrona de México ⛪'],
@@ -79,7 +82,8 @@ describe('plan litúrgico', () => {
     expect(ro.map((p) => p.body)).toEqual(['Hoy meditamos los misterios dolorosos. ¿Te unes?', 'Hoy meditamos los misterios gloriosos. ¿Te unes?', 'Hoy meditamos los misterios luminosos. ¿Te unes?']);
   });
   it('máximo 2 por día, por prioridad', async () => {
-    const plan = await buildLiturgicalPlan({ now, days: 28, settings: { ...on }, saintFor, novenas });
+    // Los momentos de gracia tienen hora propia y no cuentan para el límite diario.
+    const plan = (await buildLiturgicalPlan({ now, days: 28, settings: { ...on }, saintFor, novenas })).filter((p) => p.kind !== 'moment');
     for (const [day, list] of byDay(plan)) expect(list.length, day).toBeLessThanOrEqual(MAX_PER_DAY);
     // 8 dic: celebración (prioridad 2) y Rosario (4) desplazan al santo (5)
     const d8 = plan.filter((p) => localDay(p) === '2026-12-08');

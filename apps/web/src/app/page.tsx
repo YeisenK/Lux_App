@@ -8,6 +8,7 @@ import { TodayCard } from '@/components/TodayCard';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
 import { TodayInHistory } from '@/components/history';
 import { SeasonHighlight } from '@/components/seasons/SeasonHighlight';
+import { GraceMomentCards } from '@/components/seasons/GraceMoment';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
 import { useNovenasInProgress } from '@/components/prayer/RoutineData';
 import { TodayAgenda } from '@/components/prayer/TodayAgenda';
@@ -261,6 +262,9 @@ function NormalHome() {
           ) : undefined
         }
       />
+
+      {/* Momentos de gracia (Hora de Gracia, Porciúncula…): fuera de la rejilla editable, solo cuando tocan. */}
+      {!editing && <GraceMomentCards className="mb-8" />}
 
       <HomeGrid
         layout={layout}

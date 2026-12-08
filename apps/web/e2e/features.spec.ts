@@ -318,3 +318,31 @@ test('Ajustes: miniaturas de tema en vivo con los colores de cada tema y cambio 
   await expect(page.getByText('Más información').first()).toBeVisible();
   await expect(page.getByText(/Azul noche es el oscuro anterior/)).toBeHidden();
 });
+
+test('Momentos de gracia: la Hora de Gracia sale en Inicio el 8 de diciembre a mediodía y abre su pantalla', async ({ browser }) => {
+  const ctx = await browser.newContext({ timezoneId: 'America/Mexico_City' });
+  await ctx.addInitScript(() => localStorage.setItem('bc.onboarding.v1', 'true'));
+  const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date('2026-12-08T18:30:00Z')); // 12:30 en México
+  await page.goto('./');
+  const card = page.getByTestId('grace-moments').getByRole('link', { name: /Hora de Gracia/ });
+  await expect(card).toBeVisible({ timeout: 15000 });
+  await expect(card).toContainText('Ahora · hasta las 13:00');
+  await card.click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Hora de Gracia' })).toBeVisible();
+  await expect(page.getByTestId('moment-when')).toHaveText('Ahora · hasta las 13:00');
+  await expect(page.getByTestId('moment-steps').locator('li')).toHaveCount(6);
+  await ctx.close();
+});
+
+test('Momentos de gracia: fuera de fecha no hay tarjeta', async ({ browser }) => {
+  const ctx = await browser.newContext({ timezoneId: 'America/Mexico_City' });
+  await ctx.addInitScript(() => localStorage.setItem('bc.onboarding.v1', 'true'));
+  const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date('2026-12-08T19:30:00Z')); // 13:30: ya terminó
+  await page.goto('./');
+  await expect(page.getByTestId('home-date')).toBeVisible();
+  await page.waitForTimeout(800);
+  await expect(page.getByTestId('grace-moments')).toHaveCount(0);
+  await ctx.close();
+});
