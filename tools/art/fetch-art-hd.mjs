@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Versiones de alta resolución (hasta 1600 px de ancho) de los cuadros de apps/web/public/art/ y de los retratos de
 // apps/web/public/portraits/, para la web de escritorio (ver apps/web/src/lib/artHd.ts). Mismo archivo de Commons y
-// MISMO recorte que la versión normal (misma lógica que fetch-art.mjs / fetch-portraits.mjs), a más resolución:
+// MISMO recorte que la versión normal (geometry.mjs, la misma que fetch-art.mjs; y la de fetch-portraits.mjs), a más resolución:
 //   apps/web/public-hd/art/<nombre>.webp   y   apps/web/public-hd/portraits/<id>.webp
 // Con NEXT_PUBLIC_ART_HD=1 el build de la web copia public-hd/ a out/ (scripts/copy-art-hd.mjs); el APK no lo incluye.
 // Uso:
@@ -11,11 +11,13 @@
 // caché en tools/art/.cache-hd/ (ignorada por git) para reanudar. Si no hay versión mayor que la normal, no se genera HD.
 import { createRequire } from 'node:module';
 import dns from 'node:dns';
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, access, rename, readdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOG } from './catalog.mjs';
 import { PORTRAITS } from './portraits.mjs';
+import { cropBox } from './geometry.mjs';
 dns.setDefaultResultOrder('ipv4first');
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -27,11 +29,13 @@ const sharp = createRequire(join(WEB, 'package.json'))('sharp');
 
 const UA = 'LuxArtFetcher/1.0 (https://github.com/YeisenK/Lux_App)';
 const API = 'https://commons.wikimedia.org/w/api.php';
-const ART_WIDTH = 1600;
+const ART_WIDTH = 1600; // `hdWidth` en el catálogo lo sube (2400) para las obras fijas de las tarjetas grandes de Inicio
 const PORTRAIT_WIDTH = 640;
 const MIN_GAIN = 1.3; // solo se genera HD si es al menos 1,3 veces más ancha que la normal
 const PAUSE = 2000; // ms mínimos entre peticiones
 const INDEX_ONLY = process.argv.includes('--index');
+// --only=a,b: regenera solo esos (nombre sin .webp), aunque ya existan (p. ej. tras cambiar su archivo, `focus` o `face`).
+const ONLY = new Set((process.argv.find((a) => a.startsWith('--only='))?.slice(7) ?? '').split(',').filter(Boolean));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const exists = async (p) => { try { await access(p); return true; } catch { return false; } };
@@ -64,7 +68,7 @@ async function request(url, asJson) {
 
 // Tareas: cuadros (nombre = clave principal) y retratos (id).
 const tasks = [
-  ...CATALOG.map((c) => ({ kind: 'art', name: slug(c.keys[0]), file: c.file, focus: c.focus, width: ART_WIDTH })),
+  ...CATALOG.map((c) => ({ kind: 'art', name: slug(c.keys[0]), file: c.file, focus: c.focus, face: c.face, width: c.hdWidth ?? ART_WIDTH })),
   ...PORTRAITS.map((p) => ({ kind: 'portraits', name: p.id, file: p.file, focus: p.focus ?? '50% 30%', width: PORTRAIT_WIDTH })),
 ];
 const dirOf = (t) => join(OUT, t.kind);
@@ -96,26 +100,19 @@ async function metadata(files) {
   return cached;
 }
 
-// Misma geometría que `encode` de fetch-art.mjs (recorte entre 4:3 y 4:5 alrededor del foco), pero a `target` px de ancho.
-async function encode(buf, focus, target, portrait) {
-  const [fx, fy] = focus.split(' ').map((s) => parseFloat(s) / 100);
+// Misma geometría que `encode` de fetch-art.mjs (geometry.mjs: recorte entre 4:3 y 4:5 alrededor del foco y la cara), pero a `target` px de ancho.
+async function encode(buf, focus, target, portrait, face) {
   const { data, info } = await sharp(buf).rotate().resize({ width: target, withoutEnlargement: true }).toBuffer({ resolveWithObject: true });
-  const WIDTH = info.width;
-  const MAX_HEIGHT = Math.round(WIDTH * 1.25);
-  const MIN_HEIGHT = Math.round((WIDTH * 3) / 4);
+  const box = cropBox(info.width, info.height, focus, face, portrait);
   let pipeline = sharp(data);
-  if (info.height > MAX_HEIGHT) {
-    const top = Math.round(Math.min(Math.max(fy * info.height - MAX_HEIGHT / 2, 0), info.height - MAX_HEIGHT));
-    pipeline = pipeline.extract({ left: 0, top, width: info.width, height: MAX_HEIGHT });
-  } else if (!portrait && info.height < MIN_HEIGHT) {
-    const w = Math.round((info.width * MIN_HEIGHT) / info.height);
-    const wide = await sharp(data).resize({ height: MIN_HEIGHT }).toBuffer();
-    const left = Math.round(Math.min(Math.max(fx * w - WIDTH / 2, 0), w - WIDTH));
-    pipeline = sharp(wide).extract({ left, top: 0, width: WIDTH, height: MIN_HEIGHT });
+  if (box.mode === 'v') pipeline = pipeline.extract({ left: 0, top: box.top, width: box.width, height: box.height });
+  else if (box.mode === 'h') {
+    const wide = await sharp(data).resize({ height: box.height }).toBuffer();
+    pipeline = sharp(wide).extract({ left: box.left, top: 0, width: box.width, height: box.height });
   }
   const cropped = await pipeline.toBuffer();
   let q = 80, webp;
-  do { webp = await sharp(cropped).webp({ quality: q, effort: 6 }).toBuffer(); q -= 4; } while (webp.length > 650 * 1024 && q > 56);
+  do { webp = await sharp(cropped).webp({ quality: q, effort: 6 }).toBuffer(); q -= 4; } while (webp.length > (target > ART_WIDTH ? 1100 : 650) * 1024 && q > 56);
   return webp;
 }
 
@@ -152,19 +149,22 @@ let made = 0, skipped = 0, total = 0;
 const noHd = [];
 for (const t of tasks) {
   const dest = destOf(t);
-  if (await exists(dest)) { skipped++; continue; }
+  if (ONLY.size && !ONLY.has(t.name)) { skipped++; continue; }
+  if (!ONLY.has(t.name) && (await exists(dest))) { skipped++; continue; }
   const m = meta[t.file];
   if (!m) { console.error(`SIN METADATOS: ${t.name}`); noHd.push(`${t.name} (sin metadatos)`); continue; }
   const normal = await sharp(normalOf(t)).metadata();
   const target = Math.min(t.width, m.width);
   if (target < normal.width * MIN_GAIN) { console.log(`sin versión mayor: ${t.name} (fuente ${m.width} px, normal ${normal.width} px)`); noHd.push(`${t.name} (fuente ${m.width} px)`); continue; }
-  const raw = join(CACHE, `${t.kind}-${t.name}.img`);
+  // La caché lleva una huella del archivo de Commons: si la obra cambia de archivo, se descarga de nuevo.
+  const raw = join(CACHE, `${t.kind}-${t.name}-${createHash('sha1').update(`${t.file}@${t.width}`).digest('hex').slice(0, 8)}.img`);
   if (!(await exists(raw))) {
-    const url = m.thumb ?? m.url;
+    // Para más de 1600 px: el original si no es enorme; si no, la miniatura estándar de 3840 px.
+    const url = t.width > ART_WIDTH ? (m.width > 4000 && m.thumb ? m.thumb.replace(/\/\d+px-/, '/3840px-') : m.url) : (m.thumb ?? m.url);
     try { await writeFile(raw + '.part', await request(url, false)); await rename(raw + '.part', raw); }
     catch (e) { console.error(`FALLO ${t.name}: ${e.message}`); noHd.push(`${t.name} (descarga fallida)`); continue; }
   }
-  const webp = await encode(await readFile(raw), t.focus, t.width, t.kind === 'portraits');
+  const webp = await encode(await readFile(raw), t.focus, t.width, t.kind === 'portraits', t.face);
   const hd = await sharp(webp).metadata();
   const dA = Math.abs(hd.width / hd.height - normal.width / normal.height) / (normal.width / normal.height);
   if (dA > 0.03) console.error(`AVISO encuadre ${t.name}: proporción HD ${(hd.width / hd.height).toFixed(3)} vs normal ${(normal.width / normal.height).toFixed(3)}`);

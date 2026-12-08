@@ -54,7 +54,7 @@ export function DocumentReader() {
         <p className="mb-3 text-sm"><Link className="text-muted hover:text-fg" href="/biblioteca/">← Biblioteca</Link></p>
         <div className="mb-6 flex items-start gap-4">
           {!cur && cover && (
-            <span className="relative block h-28 w-[5.25rem] shrink-0 overflow-hidden rounded-lg shadow-sm"><ArtImage src={cover.src} focus={cover.focus} /></span>
+            <span className="relative block h-28 w-[5.25rem] shrink-0 overflow-hidden rounded-lg shadow-sm"><ArtImage src={cover.src} focus={cover.focus} poi={cover.poi} ratio={cover.ratio} /></span>
           )}
           <div className="min-w-0">
             <h1 className="h-page">{doc.data.title}</h1>

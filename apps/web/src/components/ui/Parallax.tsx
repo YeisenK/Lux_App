@@ -5,7 +5,8 @@
  * - Navegadores con `animation-timeline: scroll()`: lo hace el compositor con CSS (`.art-parallax`), sin JS.
  * - Resto: un único listener de scroll pasivo con `requestAnimationFrame`.
  * - Con `prefers-reduced-motion` no se mueve nada.
- * La capa se extiende `RANGE` px por encima de la cabecera para que al bajar no asome un hueco arriba.
+ * La capa se extiende `RANGE` px por encima de la cabecera para que al bajar no asome un hueco arriba (`--art-top`: el
+ * encuadre por punto de interés, lib/artFocus.ts, coloca la cara respecto a la parte visible).
  */
 import { useEffect, useRef, type ReactNode } from 'react';
 
@@ -37,7 +38,7 @@ export function ParallaxLayer({ children, className = '' }: { children: ReactNod
     };
   }, []);
   return (
-    <div ref={ref} className={`art-parallax absolute inset-x-0 bottom-0 ${className}`} style={{ top: -RANGE }} aria-hidden>
+    <div ref={ref} className={`art-parallax absolute inset-x-0 bottom-0 ${className}`} style={{ top: -RANGE, ['--art-top' as string]: `${RANGE}px` }} aria-hidden>
       {children}
     </div>
   );

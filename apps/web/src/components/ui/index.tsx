@@ -420,7 +420,7 @@ export function Cover({ title, subtitle, icon = 'book', artKey, className = '' }
   const art = artKey ? artForAny(artKey) : null;
   return (
     <div className={`relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-md border-t-2 border-t-lit p-3 ${art ? 'bg-night text-[#f0f0f4]' : 'border border-line border-t-2 bg-surface text-fg'} ${className}`}>
-      {art && <ArtImage src={art.src} focus={art.focus} />}
+      {art && <ArtImage src={art.src} focus={art.focus} poi={art.poi} ratio={art.ratio} />}
       {art && <ArtScrim height="75%" />}
       <span className="relative opacity-60" aria-hidden>
         <SacredIcon name={icon} size={16} />
@@ -450,11 +450,15 @@ export function SettingsSection({ title, hint, children }: { title: ReactNode; h
 function ArtByKey({ artKey, blur = false, eager = false, sizes }: { artKey: ArtKey; blur?: boolean; eager?: boolean; sizes?: string }) {
   const art = artFor(artKey);
   if (!art) return <span className={`absolute inset-0 border-t-2 border-t-lit ${blur ? 'bg-night' : 'bg-surface'}`} aria-hidden />;
-  return <ArtImage src={art.src} focus={art.focus} sizes={blur ? undefined : sizes} loading={eager ? 'eager' : 'lazy'} className={blur ? 'scale-110 blur-2xl' : ''} />;
+  return <ArtImage src={art.src} focus={art.focus} poi={art.poi} ratio={art.ratio} sizes={blur ? undefined : sizes} loading={eager ? 'eager' : 'lazy'} className={blur ? 'scale-110 blur-2xl' : ''} />;
 }
 
-/** `sizes` de las tarjetas: las grandes ocupan el ancho de la columna; las pequeñas no piden HD. */
-const ART_SIZES = { hero: '(min-width: 768px) 720px, 100vw', wide: '(min-width: 768px) 720px, 100vw', tile: '(min-width: 768px) 240px, 50vw' } as const;
+/**
+ * `sizes` de las tarjetas: las grandes ocupan el ancho de la columna (hasta 1072 px: max-w-6xl menos el relleno; con la
+ * barra lateral, unas tres cuartas partes de la ventana); las pequeñas no piden HD.
+ */
+const BIG_SIZES = '(min-width: 1440px) 1072px, (min-width: 768px) 75vw, 100vw';
+const ART_SIZES = { hero: BIG_SIZES, wide: BIG_SIZES, tile: '(min-width: 768px) 240px, 50vw' } as const;
 
 const ART_SIZE = { hero: 'aspect-[16/10] w-full lg:aspect-[2/1] xl:aspect-[5/2]', tile: 'aspect-[4/5] w-[156px] shrink-0', wide: 'aspect-[16/9] w-full lg:aspect-[2/1] xl:aspect-[5/2]' } as const;
 
@@ -497,7 +501,7 @@ export function ArtCard({ artKey, title, subtitle, label, progress, size = 'tile
   const cls = `tap relative block overflow-hidden rounded-md border border-line bg-night shadow-card ${fluid && size === 'tile' ? 'aspect-[4/5] w-full' : ART_SIZE[size]} ${className}`;
   // Elemento compartido: al tocar, se guarda el rect y la imagen para que la ArtHeader de destino la haga crecer.
   const art = artFor(artKey);
-  const mark = (e: MouseEvent<HTMLElement>) => markShared(e.currentTarget, art?.src, art?.focus);
+  const mark = (e: MouseEvent<HTMLElement>) => markShared(e.currentTarget, art?.src, art ?? undefined);
   if (href) return <Link href={href} className={cls} onClick={mark}>{body}</Link>;
   if (onClick) return <button type="button" onClick={(e) => { mark(e); onClick(); }} className={cls}>{body}</button>;
   return <div className={cls}>{body}</div>;
@@ -531,7 +535,7 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
       {/* Arte nítido y a opacidad completa, a sangre; respeta el `focus` del cuadro. Sin desenfoque. */}
       <div ref={artRef} className="absolute inset-0" aria-hidden>
         <ParallaxLayer>
-          <ArtByKey artKey={artKey} eager />
+          <ArtByKey artKey={artKey} eager sizes="100vw" />
         </ParallaxLayer>
       </div>
       {/* Velo superior suave (Volver/acciones) y velo de lectura abajo, donde va el texto. */}
@@ -562,8 +566,9 @@ export function PrayerScreen({ children, artKey, className = '', focus = false }
   return (
     <div className={`theme-prayer relative -mx-5 -mb-[calc(7rem+var(--sab))] -mt-[max(1.25rem,var(--sat))] min-h-dvh overflow-hidden px-5 pb-[calc(7rem+var(--sab))] pt-[max(1.25rem,var(--sat))] md:bleed-x md:-mb-16 md:-mt-10 md:pb-16 md:pt-10 ${className}`}>
       {artKey && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[18rem] md:h-80" aria-hidden>
-          <ArtByKey artKey={artKey} eager />
+        // Solo se ve nítida la mitad superior (luego se funde al fondo): la cara se coloca a un 30 % de la altura.
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[18rem] md:h-80" style={{ ['--art-ay' as string]: 0.3 }} aria-hidden>
+          <ArtByKey artKey={artKey} eager sizes="100vw" />
           {/* Velo superior para Volver/acciones y fundido al fondo antes de que empiece el texto de la oración. */}
           <span className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.45) 22%, rgb(0 0 0 / 0.72) 45%, rgb(var(--bg) / 0.88) 70%, rgb(var(--bg)) 100%)' }} />
         </div>

@@ -46,7 +46,7 @@ export function Gallery() {
             <li key={a.src}>
               <button type="button" onClick={() => setSel(a)} className="group block w-full text-left" aria-label={`${a.title}, ${a.artist}`}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-sunken">
-                  <ArtImage src={a.src} focus={a.focus} />
+                  <ArtImage src={a.src} focus={a.focus} poi={a.poi} ratio={a.ratio} />
                 </div>
                 <p className="mt-1.5 line-clamp-2 font-display text-[0.95rem] leading-snug">{a.title}</p>
                 <p className="line-clamp-1 text-[12px] text-muted">{a.artist}</p>

@@ -22,7 +22,7 @@ export function AuthPage({ title, subtitle, back, art = 'home:default', children
     <div className="mx-auto pb-6 md:max-w-4xl md:pb-0 md:pt-4">
       <div className="md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:overflow-hidden md:rounded-lg md:border md:border-line md:bg-surface md:shadow-card">
         <header className="theme-prayer relative flex flex-col -mx-5 -mt-[max(1.25rem,var(--sat))] min-h-[18rem] overflow-hidden rounded-b-[28px] bg-night px-5 pb-6 pt-[max(1.25rem,var(--sat))] text-white md:m-0 md:min-h-[580px] md:rounded-none md:p-8">
-          {a && <ArtImage src={a.src} focus={a.focus} loading="eager" className="auth-art" />}
+          {a && <ArtImage src={a.src} focus={a.focus} poi={a.poi} ratio={a.ratio} loading="eager" className="auth-art" />}
           <ArtScrim height="90%" />
           <span className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 to-transparent" aria-hidden />
           <div className="relative flex flex-1 flex-col">

@@ -12,6 +12,15 @@ node tools/art/fetch-art.mjs --meta   # solo comprobar licencias
 
 Usa `sharp` de `apps/web`. Envía un `User-Agent` descriptivo genérico, espera ~5 s entre peticiones a `upload.wikimedia.org`, reintenta con espera exponencial ante 429/5xx/«fetch failed» y hace hasta 4 pasadas (60 s entre ellas); si quedan imágenes pendientes sale con código 2 y basta volver a ejecutarlo. Fuerza IPv4 primero (`dns.setDefaultResultOrder`). Lo descargado se reutiliza de la caché.
 
+## Encuadre: punto de interés (`face`)
+
+Cada entrada puede llevar `face:"x% y%"`: la cara principal (o el centro de un grupo de caras) en % del archivo **original** de Commons. Sirve para dos cosas:
+
+- **Recorte** (`geometry.mjs`, común a `fetch-art.mjs` y `fetch-art-hd.mjs`): si el recorte 4:5/4:3 alrededor de `focus` dejaría la cara fuera o pegada a un borde, se desplaza para incluirla.
+- **Colocación en la app**: `fetch-art.mjs` escribe en `art.ts` la proporción del WebP (`ratio`) y la cara ya traducida al recorte (`poi`). `lib/artFocus.ts` + `.art-poi`/`.art-cq` (globals.css) colocan la imagen con unidades de contenedor para que la cara quede al 40 % de la altura visible (30 % en el fondo de `PrayerScreen`; descontando la capa oculta del parallax en `ArtHeader`) en cualquier proporción: tarjetas 4:5, 16:9, 2:1, 5:2 y cabeceras a sangre de 5:1. Sin `poi` (paisajes, obras sin caras) se usa `focus` como object-position. La imagen para compartir (`shareImage.ts`) y el vuelo tarjeta→cabecera (`motion/shared.ts`) usan el mismo cálculo.
+
+Los puntos se detectaron con YuNet (OpenCV) sobre las copias de `.cache/` y se revisaron a ojo con montajes en 16:9, 2:1 y 5:2; unas 35 obras se corrigieron a mano (la cara mayor no siempre es la del protagonista: querubines, demonios, figuras secundarias). Al cambiar `face`, `focus` o `file` de una obra, regenerar solo esa: `node tools/art/fetch-art.mjs --only=<nombre>` y `node tools/art/fetch-art-hd.mjs --only=<nombre>` (`<nombre>` = clave principal con guiones). `.cache/sources.json` recuerda de qué archivo salió cada copia en caché y la descarta si la obra cambia de archivo.
+
 ## Claves
 
 - `set:<conjunto>`, `mystery:<conjunto>-<n>`, `novena:<id>`, `moment:morning|midday|afternoon|night`, `category:<id>`, `home:default`.

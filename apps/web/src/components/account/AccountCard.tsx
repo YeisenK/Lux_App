@@ -24,7 +24,7 @@ export function AccountCard() {
       <section aria-label="Cuenta" data-testid="account-card" className={`${card} overflow-hidden`}>
         {/* Cabecera de arte con degradado de lectura: la misma familia que las pantallas de acceso. */}
         <div className="theme-prayer relative bg-night px-4 pb-4 pt-16 text-white">
-          {art && <ArtImage src={art.src} focus={art.focus} />}
+          {art && <ArtImage src={art.src} focus={art.focus} poi={art.poi} ratio={art.ratio} />}
           <ArtScrim height="100%" />
           <div className="relative">
             <p className={`font-serif text-[1.2rem] font-semibold leading-tight ${ART_TEXT_SHADOW}`}>Inicia sesión para sincronizar</p>

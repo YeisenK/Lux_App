@@ -5,15 +5,16 @@
  * destino; luego se retira. Si la imagen no coincide o pasaron más de ~800 ms, no hace nada.
  */
 import { dur, EASE_OUT, reducedMotion } from './tokens';
+import { artFraming, type ArtFraming } from '@/lib/artFocus';
 
-interface Pending { src: string; rect: DOMRect; at: number; focus?: string; hold: HTMLElement; timer: ReturnType<typeof setTimeout> }
+interface Pending { src: string; rect: DOMRect; at: number; frame?: ArtFraming; hold: HTMLElement; timer: ReturnType<typeof setTimeout> }
 let pending: Pending | null = null;
 let flewAt = -1e9;
 const MAX_AGE = 800;
 /** Duración total del vuelo (incluye el fundido final de la capa). */
 const FLY_MS = 260;
 
-export function markShared(el: Element, src: string | undefined, focus?: string) {
+export function markShared(el: Element, src: string | undefined, frame?: ArtFraming) {
   if (!src || reducedMotion()) return;
   dropHold();
   // El rect es el de la imagen de la tarjeta (rellena toda la tarjeta); se mide en el clic.
@@ -27,7 +28,7 @@ export function markShared(el: Element, src: string | undefined, focus?: string)
   const img = document.createElement('img');
   img.src = src;
   img.alt = '';
-  Object.assign(img.style, { width: '100%', height: '100%', objectFit: 'cover', objectPosition: focus ?? 'center', display: 'block' });
+  frameImg(hold, img, frame);
   hold.appendChild(img);
   document.body.appendChild(hold);
   const timer = setTimeout(() => {
@@ -36,7 +37,19 @@ export function markShared(el: Element, src: string | undefined, focus?: string)
     const out = hold.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur('base', 260), easing: 'linear', fill: 'forwards' });
     out.onfinish = out.oncancel = () => hold.remove();
   }, MAX_AGE);
-  pending = { src, rect, at: performance.now(), focus, hold, timer };
+  pending = { src, rect, at: performance.now(), frame, hold, timer };
+}
+
+/** Imagen que cubre su capa con el mismo encuadre que la tarjeta/cabecera (punto de interés o `focus`; lib/artFocus.ts). */
+function frameImg(box: HTMLElement, img: HTMLImageElement, frame?: ArtFraming) {
+  const { className, style } = artFraming(frame);
+  box.classList.add('art-cq');
+  if (className) img.className = className;
+  Object.assign(img.style, { width: '100%', height: '100%', objectFit: 'cover', display: 'block' });
+  for (const [k, v] of Object.entries(style)) {
+    if (k.startsWith('--')) img.style.setProperty(k, String(v));
+    else img.style.setProperty('object-position', String(v));
+  }
 }
 
 function dropHold() {
@@ -90,7 +103,7 @@ export function flyShared(src: string | undefined, target: HTMLElement, content?
     img.src = p.src;
     img.alt = '';
     img.decoding = 'sync';
-    Object.assign(img.style, { width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.focus ?? 'center', display: 'block' });
+    frameImg(layer, img, p.frame);
     layer.appendChild(img);
     document.body.appendChild(layer);
     p.hold.remove(); // la capa de vuelo ocupa exactamente su lugar

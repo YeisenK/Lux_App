@@ -26,7 +26,7 @@ export function ArtPicker({ selected, onPick, onClose }: { selected?: string | n
             <li key={a.src}>
               <button type="button" onClick={() => onPick(a)} aria-label={`${a.title}, ${a.artist}`} aria-pressed={selected === a.src} className={`block w-full rounded-lg text-left ${selected === a.src ? 'ring-2 ring-accent' : ''}`}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-sunken">
-                  <ArtImage src={a.src} focus={a.focus} />
+                  <ArtImage src={a.src} focus={a.focus} poi={a.poi} ratio={a.ratio} />
                 </div>
                 <p className="mt-1 line-clamp-2 text-[11px] leading-tight text-muted">{a.title}</p>
               </button>
