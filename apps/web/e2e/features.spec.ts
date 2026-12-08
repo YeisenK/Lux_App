@@ -106,7 +106,7 @@ test('Misa: índice, explicación de un momento con citas bíblicas y librito', 
   }
 });
 
-test('Fondos: catálogo, descarga verificada y «Descargados» (archivos del repositorio)', async ({ page }) => {
+test('Fondos (web): versión para computadora por defecto, descarga directa y opción de celular', async ({ page }) => {
   const dir = path.resolve(__dirname, '../../../content/wallpapers');
   await page.route('https://raw.githubusercontent.com/**/content/wallpapers/**', async (route) => {
     const rel = new URL(route.request().url()).pathname.split('/content/wallpapers/')[1]!;
@@ -114,16 +114,29 @@ test('Fondos: catálogo, descarga verificada y «Descargados» (archivos del rep
     await route.fulfill({ body: await readFile(path.join(dir, rel)), contentType: type, headers: { 'access-control-allow-origin': '*' } });
   });
   await page.goto('/fondos/');
+  await expect(page.getByText(/Galaxy|1440 × 3120/)).toHaveCount(0);
+  await expect(page.getByTestId('wallpaper-grid')).toHaveAttribute('data-format', 'desktop');
+  // En la web no se guardan en el dispositivo: no hay pestaña «Descargados».
+  await expect(page.getByRole('button', { name: /Descargados/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Batalla espiritual' }).click();
   await page.getByRole('button', { name: /^San Miguel vence a Satanás/ }).click();
   const viewer = page.getByTestId('wallpaper-viewer');
-  await expect(viewer).toBeVisible();
-  await viewer.getByRole('button', { name: /Descargar \(/ }).click();
-  await expect(viewer.getByRole('button', { name: 'Eliminar descarga' })).toBeVisible({ timeout: 30_000 });
+  await expect(viewer).toHaveAttribute('data-format', 'desktop');
+  await expect(viewer.getByTestId('wallpaper-image')).toHaveAttribute('src', /\/desktop\/giordano-san-miguel\.jpg$/);
   await expect(viewer.getByText('Dominio público')).toBeVisible();
+  // Un toque: descarga el archivo al equipo.
+  const [dl] = await Promise.all([page.waitForEvent('download'), viewer.getByRole('button', { name: /^Descargar para computadora \(3840 × 2160 · / }).click()]);
+  expect(dl.suggestedFilename()).toBe('Lux - San Miguel vence a Satanás.jpg');
+  // Versión de celular: imagen vertical, entera, en el marco del teléfono.
+  await viewer.getByRole('button', { name: 'Celular' }).click();
+  await expect(viewer).toHaveAttribute('data-format', 'phone');
+  await expect(viewer.getByTestId('wallpaper-image')).toHaveAttribute('src', /\/giordano-san-miguel\.jpg$/);
+  const box = await viewer.getByTestId('wallpaper-image').boundingBox();
+  expect(box!.height / box!.width).toBeGreaterThan(2);
+  const [dl2] = await Promise.all([page.waitForEvent('download'), viewer.getByRole('button', { name: /^Descargar para celular \(1440 × 3120 · / }).click()]);
+  expect(dl2.suggestedFilename()).toBe('Lux - San Miguel vence a Satanás.jpg');
   await viewer.getByRole('button', { name: 'Cerrar' }).click();
-  await page.getByRole('button', { name: /Descargados \(1\)/ }).click();
-  await expect(page.getByTestId('wallpaper-grid').locator('> li')).toHaveCount(1);
+  await expect(page.getByTestId('wallpaper-grid')).toHaveAttribute('data-format', 'phone');
 });
 
 test('Descubrir: pestaña activa, contenido del día, categorías y buscador', async ({ page }) => {
