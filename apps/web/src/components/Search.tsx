@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { CANON, formatReference } from '@bc/shared';
-import { didYouMean, searchBible, searchDocuments, type SearchMode } from '@/lib/search/engine';
+import { didYouMean, normalize, searchBible, searchDocuments, tokenize, type SearchMode } from '@/lib/search/engine';
 import { SEARCH_GROUPS } from '@/lib/search/groups';
 import { lookupPassages } from '@/lib/search/passages';
 import { resolveQuery, suggest, type Suggestion } from '@/lib/search/resolve';
@@ -80,19 +80,30 @@ export function Search() {
     queryFn: () => searchBible({ q, mode, versions, testament, group, book, page: all ? 1 : page, pageSize: all ? 4 : PAGE_SIZE, variants, order: all || byRelevance ? 'relevance' : 'canon' }),
     enabled: (scope === 'bible' || all) && !!q.trim() && !refs && versions.length > 0,
   });
+  // Vocabulario de oraciones y novenas (títulos, alias, texto y latín): lo que sale ahí no se «corrige».
+  const knownWords = useMemo(() => {
+    const set = new Set<string>();
+    if (!cat) return set;
+    const add = (...t: (string | undefined)[]) => { for (const x of t) if (x) for (const w of tokenize(normalize(x))) set.add(w); };
+    for (const p of cat.prayers) add(p.title, ...(p.altTitles ?? []), p.text, p.latin, ...(p.variants ?? []).map((v) => v.text));
+    for (const n of cat.novenas) add(n.title, n.description);
+    return set;
+  }, [cat]);
+  // Con un mejor resultado u oraciones encontradas, la consulta ya se entendió: no se propone otra.
+  const understood = resolved.kind === 'best' || prayerHits > 0;
   // Sin resultados exactos pasa sola a «Aproximada» y propone una corrección con el vocabulario del índice
   const exactEmpty = mode === 'words' && !refs && !!q.trim() && bibleQ.data?.total === 0;
   const fuzzyQ = useQuery({
     queryKey: ['search-bible-fuzzy', q, versions.join(','), testament, group, book, page, byRelevance, all],
     queryFn: () => searchBible({ q, mode: 'fuzzy', versions, testament, group, book, page: all ? 1 : page, pageSize: all ? 4 : PAGE_SIZE, variants: false, order: all || byRelevance ? 'relevance' : 'canon' }),
-    enabled: exactEmpty,
+    enabled: exactEmpty && !(all && understood),
   });
   const dymQ = useQuery({
-    queryKey: ['search-dym', q, versions.join(',')],
-    queryFn: () => didYouMean(q, versions),
-    enabled: exactEmpty,
+    queryKey: ['search-dym', q, versions.join(','), knownWords.size],
+    queryFn: () => didYouMean(q, versions, undefined, knownWords),
+    enabled: exactEmpty && !(all && understood),
   });
-  const approx = exactEmpty && (fuzzyQ.data?.total ?? 0) > 0;
+  const approx = exactEmpty && !(all && understood) && (fuzzyQ.data?.total ?? 0) > 0;
   const docsQ = useQuery({
     queryKey: ['search-docs', q, mode, docId, page, all],
     queryFn: () => searchDocuments({ q, mode, page: all ? 1 : page, ...(all ? { pageSize: 3 } : {}), ...(docId && !all ? { docId } : {}) }),
@@ -293,7 +304,7 @@ export function Search() {
       )}
       {approx && (
         <Banner tone="info" className="mb-4">
-          Sin coincidencias exactas con «{q}»: se muestran resultados aproximados.
+          Sin coincidencias exactas en la Biblia con «{q}»: se muestran versículos aproximados.
           {dymQ.data && (
             <>
               {' '}¿Quisiste decir{' '}

@@ -1,4 +1,4 @@
-import { CANON, CanonBook, resolveBookLoose, type LooseBook, type LooseOptions } from './canon';
+import { CANON, CanonBook, compactBookName, normalizeBookToken, resolveBookLoose, type LooseBook } from './canon';
 
 /**
  * Referencia bíblica normalizada. Los capítulos/versículos son 1-based.
@@ -169,11 +169,34 @@ export function parseReferencesDetailed(input: string): { refs: BibleRef[]; gues
  * No es una cita (`tryParseReferences` sigue dando null); sirve para la tarjeta «Abrir libro».
  * Más estricto que en las citas: prefijo de ≥3 letras y faltas solo en nombres de ≥5.
  */
-export function detectBook(q: string, opts: LooseOptions = {}): LooseBook | null {
+export function detectBook(q: string): LooseBook | null {
   const s = q.trim();
-  if (!s || /\d\s*$/.test(s.replace(/^\s*(?:[1-3]|i{1,3})[\s.]/i, '')) || s.length > 40) return null;
-  return resolveBookLoose(s, { minPrefix: 3, minFuzzy: 5, ...opts });
+  if (!s || s.length > 40 || /\d\s*$/.test(s.replace(/^\s*(?:[1-3]|i{1,3})[\s.]/i, ''))) return null;
+  // Sin capítulo la consulta puede ser una palabra corriente («amo», «mi»), un nombre («Michael») o un santo
+  // («san Judas», «Juan Pablo»): solo vale el nombre completo del libro, sin prefijos ni faltas de ortografía.
+  const direct = FULL_NAMES.get(normalizeBookToken(s));
+  if (direct) return { book: direct, alternatives: [], how: 'exact' };
+  // Con relleno, solo las formas que nombran un libro sin duda: «evangelio de (san) juan», «carta a los romanos»,
+  // «libro del génesis», «profeta isaías», «primera de juan». «San Judas» o «san Pablo» a secas son santos.
+  if (/^(?:evangelio|carta|ep[ií]stola|libro|profeta|primera|primer|segunda|tercera|[1-3]\.?\s*(?:ª|a\b)?)/i.test(s)) {
+    const key = compactBookName(s);
+    const book = key ? FULL_NAMES.get(key) : undefined;
+    if (book) return { book, alternatives: [], how: 'exact' };
+  }
+  return null;
 }
+
+/** Nombres completos (es/en/la) y alias largos (≥5 letras, p. ej. «salmo»), normalizados. */
+const FULL_NAMES: Map<string, CanonBook> = (() => {
+  const m = new Map<string, CanonBook>();
+  for (const b of CANON) {
+    for (const k of [b.names.es, b.names.en, b.names.la, ...b.aliases.filter((a) => a.replace(/^\d\s*/, '').length >= 5)]) {
+      const n = normalizeBookToken(k);
+      if (!m.has(n)) m.set(n, b);
+    }
+  }
+  return m;
+})();
 
 export function tryParseReferences(input: string): BibleRef[] | null {
   try {

@@ -41,6 +41,8 @@ interface Field {
   fuzzy: boolean;
   /** Candidato a «empieza por»: título, títulos alternativos y primera línea */
   lead: boolean;
+  /** Título sin su tipo delante: solo cuenta como comienzo exacto (ver `bareTitle`) */
+  bare: boolean;
 }
 
 /** Puntuación relativa de una coincidencia aproximada frente a la exacta */
@@ -48,9 +50,9 @@ const FUZZY_FACTOR = 0.55;
 /** Suma a la puntuación si la consulta es el comienzo del título/alias/incipit */
 const LEAD_BONUS = 20;
 
-function field(weight: number, opts: { fuzzy?: boolean; lead?: boolean }, ...texts: (string | undefined)[]): Field {
+function field(weight: number, opts: { fuzzy?: boolean; lead?: boolean; bare?: boolean }, ...texts: (string | undefined)[]): Field {
   const parts = texts.filter((t): t is string => !!t).map((t) => tokenize(normalize(t)));
-  return { weight, words: parts.flat(), joined: parts.map((w) => w.join('')).filter(Boolean), fuzzy: !!opts.fuzzy, lead: !!opts.lead };
+  return { weight, words: parts.flat(), joined: parts.map((w) => w.join('')).filter(Boolean), fuzzy: !!opts.fuzzy, lead: !!opts.lead, bare: !!opts.bare };
 }
 
 /** Faltas toleradas: 1, o 2 si la palabra tiene ≥7 letras; nunca en palabras de <4. */
@@ -114,11 +116,22 @@ function scoreFields(fields: Field[], terms: string[]): number {
   return total;
 }
 
+/** Título sin su tipo delante («Novena a san Judas Tadeo» → «san Judas Tadeo»), para que «san judas» sea el comienzo. */
+export function bareTitle(title: string): string | undefined {
+  const b = title.replace(/^(?:novena|oraci[oó]n|coronilla|letan[ií]a|acto|consagraci[oó]n|s[uú]plica|rosario)\s+(?:(?:a|al|de|del|en honor de|por|para)\s+)?(?:la\s+|los\s+|las\s+|el\s+)?/i, '');
+  return b !== title && b.trim() ? b : undefined;
+}
+
 /** ¿La consulta (unida) es el comienzo del título, de un alias o de la primera línea, con alguna falta tolerada? */
 function leads(fields: Field[], terms: string[]): boolean {
   const q = terms.join('');
   const tol = tolerance(q.length);
   for (const f of fields) {
+    // Título sin tipo («san Judas Tadeo»): solo comienzo exacto y con dos palabras o más («misericordia» sola es genérica).
+    if (f.bare) {
+      if (terms.length >= 2 && f.joined.some((j) => j.startsWith(q))) return true;
+      continue;
+    }
     if (!f.lead) continue;
     for (const j of f.joined) {
       if (j.startsWith(q)) return true;
@@ -147,6 +160,7 @@ export function searchPrayers(cat: SearchableCatalog, query: string, opts: { lim
     const cats = p.categories.map((c) => catTitle.get(c) ?? '');
     const fields = [
       field(W.title, { fuzzy: true, lead: true }, p.title),
+      field(W.title, { bare: true }, bareTitle(p.title)),
       field(W.alt, { fuzzy: true, lead: true }, ...(p.altTitles ?? [])),
       field(W.incipit, { fuzzy: true, lead: true }, incipit(p.text)),
       field(W.saint, { fuzzy: true }, ...(p.saints ?? []), p.attribution),
@@ -175,6 +189,7 @@ export function searchPrayers(cat: SearchableCatalog, query: string, opts: { lim
   for (const n of cat.novenas) {
     const fields = [
       field(W.title, { fuzzy: true, lead: true }, n.title),
+      field(W.title, { bare: true }, bareTitle(n.title)),
       field(W.saint, { fuzzy: true }, ...(n.saints ?? []), n.attribution, n.feast?.label),
       field(W.tag, { fuzzy: true }, ...(n.tags ?? []), 'novena'),
       field(W.nature, {}, NATURE_LABEL[n.nature]),

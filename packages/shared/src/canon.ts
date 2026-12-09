@@ -256,7 +256,13 @@ export function compactBookName(raw: string): string | null {
     .replace(/(\d)\.?(?:era|ra|da|a)\b/g, '$1');
   let num = '';
   const rest: string[] = [];
+  // «pablo» solo es relleno en «carta (de san) Pablo a los…»; «Juan Pablo 2» no es Juan 2.
+  const letter = /\b(?:carta|epistola)\b/.test(s);
   for (const t of s.split(/[\s.]+/).filter(Boolean)) {
+    if (t === 'pablo' && !letter) {
+      rest.push(t);
+      continue;
+    }
     const lead = !num && !rest.length;
     if (lead && ORDINALS[t]) num = ORDINALS[t]!;
     else if (lead && /^[1-3]$/.test(t)) num = t;

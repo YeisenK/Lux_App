@@ -59,7 +59,10 @@ const CASES: [query: string, expected: string][] = [
   ['evangelio de san lucas', 'book:Luke'],
   ['1 corintios', 'book:1Cor'],
   ['primera de juan', 'book:1John'],
-  ['genisis', 'book:Gen'],
+  ['genisis', 'text'],
+  ['amo', 'text'],
+  ['san judas', 'best:san-judas-tadeo'],
+  ['juan pablo 2', 'text'],
   ['apocalipsis', 'book:Rev'],
   // Oraciones: títulos, juntos, con faltas y por alias
   ['padre nuestro', 'best:padre-nuestro'],

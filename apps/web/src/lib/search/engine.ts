@@ -62,9 +62,9 @@ export const dropIndexCache = (packId: string) => void cache.delete(packId);
 
 /**
  * «¿Quisiste decir…?»: corrige con el vocabulario del índice las palabras que no aparecen en ninguna de las
- * versiones elegidas. Devuelve la consulta corregida, o null si no hay nada que corregir o ningún candidato claro.
+ * versiones elegidas ni en `known` (vocabulario normalizado de oraciones y novenas). Devuelve la consulta corregida, o null si no hay nada que corregir o ningún candidato claro.
  */
-export async function didYouMean(q: string, versions: string[], db: AppDb = getDb()): Promise<string | null> {
+export async function didYouMean(q: string, versions: string[], db: AppDb = getDb(), known?: ReadonlySet<string>): Promise<string | null> {
   const words = tokenize(normalize(q.replace(/["“”«»]/g, ' ')));
   if (!words.length) return null;
   const indexes: MiniSearch<IndexDoc>[] = [];
@@ -76,6 +76,8 @@ export async function didYouMean(q: string, versions: string[], db: AppDb = getD
   let changed = false;
   const fixed = words.map((w) => {
     if (w.length < 4) return w;
+    // Palabras de otras secciones (oraciones, latín…): «regina» no está en la Biblia, pero no es una errata.
+    if (known?.has(w)) return w;
     // ¿La palabra (o un prefijo suyo) existe en el vocabulario?
     if (indexes.some((ms) => ms.search(w, { prefix: true }).length > 0)) return w;
     const tol = w.length >= 7 ? 2 : 1;

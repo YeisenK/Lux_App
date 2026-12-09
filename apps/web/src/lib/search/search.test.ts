@@ -150,6 +150,11 @@ describe('¿Quisiste decir…?', () => {
     expect(await didYouMean('señor pastro', base.versions, db)).toBe('senor pastor');
     expect(await didYouMean('xyzxyzxyz', base.versions, db)).toBeNull();
   });
+  it('no corrige palabras que existen en las oraciones («salve regina» no es «salve resina»)', async () => {
+    const known = new Set(['salve', 'regina', 'pastro']);
+    expect(await didYouMean('pastro', base.versions, db, known)).toBeNull();
+    expect(await didYouMean('regina pastro', base.versions, db, known)).toBeNull();
+  });
   it('no toca palabras de menos de 4 letras', async () => {
     expect(await didYouMean('dioz', base.versions, db)).toBe('dios');
     expect(await didYouMean('abc', base.versions, db)).toBeNull();

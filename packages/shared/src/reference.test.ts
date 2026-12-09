@@ -235,8 +235,15 @@ describe('citas flexibles (prefijos, relleno, faltas)', () => {
     expect(detectBook('evangelio de san juan')?.book.osis).toBe('John');
     expect(detectBook('1 juan')?.book.osis).toBe('1John');
     expect(detectBook('primera de juan')?.book.osis).toBe('1John');
-    expect(detectBook('genisis')?.book.osis).toBe('Gen');
-    expect(detectBook('jua')?.book.osis).toBe('John');
+    expect(detectBook('salmo')?.book.osis).toBe('Ps');
+    expect(detectBook('carta a los romanos')?.book.osis).toBe('Rom');
+    // Sin capítulo, nada de prefijos ni faltas: palabras corrientes, nombres y santos no son libros
+    for (const q of ['jua', 'genisis', 'amo', 'mi', 'ha', 'michael', 'actus', 'cantico', 'san judas', 'juan pablo', 'san pablo', 'santo tomas']) expect(detectBook(q), q).toBeNull();
+    // Con capítulo, en cambio, sí son citas
+    expect(parseReferences('jua 3')[0]!.book).toBe('John');
+    expect(parseReferences('genisis 1')[0]!.book).toBe('Gen');
+    expect(tryParseReferences('juan pablo 2')).toBeNull();
+    expect(parseReferences('carta de san pablo a los romanos 8')[0]!.book).toBe('Rom');
     expect(detectBook('juan 3')).toBeNull();
     expect(detectBook('ju')).toBeNull();
     expect(detectBook('amor')).toBeNull();
