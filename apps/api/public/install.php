@@ -55,6 +55,7 @@ try {
     // Acciones de administración (sin SSH en el hosting): POST JSON, token solo en la cabecera X-Setup-Token.
     //   {"action":"set-temporary-password","email":"…","password":"…","verify":true}
     // Hace lo mismo que `php admin.php user:set-password <correo> --temporary [--verify]`.
+    //   {"action":"set-role","email":"…","role":"user|educator|admin"}   (= `php admin.php user:set-role`; necesita la migración 004)
     if (strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) === 'POST') {
         if (!isset($_SERVER['HTTP_X_SETUP_TOKEN'])) {
             lux_install_out(400, ['error' => 'token_header_required', 'message' => 'En las acciones POST el token va en la cabecera X-Setup-Token.']);
@@ -72,6 +73,13 @@ try {
                     is_string($b['email'] ?? null) ? $b['email'] : '',
                     is_string($b['password'] ?? null) ? $b['password'] : '',
                     ($b['verify'] ?? false) === true
+                );
+                lux_install_out(200, ['ok' => true, 'user' => $r, 'aviso' => 'Vacía setup_token en la configuración ahora mismo.']);
+            }
+            if ($action === 'set-role') {
+                $r = Lux\Admin::setRole(
+                    is_string($b['email'] ?? null) ? $b['email'] : '',
+                    is_string($b['role'] ?? null) ? $b['role'] : ''
                 );
                 lux_install_out(200, ['ok' => true, 'user' => $r, 'aviso' => 'Vacía setup_token en la configuración ahora mismo.']);
             }

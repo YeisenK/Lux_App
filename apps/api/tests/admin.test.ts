@@ -142,6 +142,18 @@ describe.skipIf(!phpAvailable())('contraseña temporal y cambio obligatorio', ()
     expect(q.status).toBe(400);
   });
 
+  it('install.php: set-role da el rol (también admin) como el CLI, y valida el rol', async () => {
+    const email = uniqueEmail('role');
+    const c = new Client(srv);
+    await c.register(email);
+    const r = await setup({ action: 'set-role', email, role: 'admin' });
+    expect(r.status, r.body).toBe(200);
+    expect(JSON.parse(r.body)).toMatchObject({ ok: true, user: { email, role: 'admin', previous: 'user' } });
+    expect((await c.get('/api/auth/me')).body.user.role).toBe('admin');
+    expect((await setup({ action: 'set-role', email, role: 'rey' })).status).toBe(422);
+    expect((await setup({ action: 'set-role', email: uniqueEmail('no'), role: 'admin' })).status).toBe(404);
+  });
+
   it('install.php: sin token o con uno erróneo se niega (y se limita por IP); sin setup_token está desactivado', async () => {
     const s = await startServer({ config: { rate_limits: { setup_ip: [3, 600] } } });
     try {
