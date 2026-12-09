@@ -5,7 +5,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import type { ReactNode } from 'react';
 import { formatReference } from '@bc/shared';
 import { ROUTE_READY } from '@/components/AppShell';
-import { LuxLogo } from '@/components/brand/LuxLogo';
+import { LogoBadge, LuxLogo, LuxMark } from '@/components/brand/LuxLogo';
+import { roleOf } from '@/lib/account/roles';
 import { AccountCard } from '@/components/account/AccountCard';
 import { useAccount } from '@/lib/account/session';
 import { FavoritePrayers } from '@/components/prayer/FavoritePrayers';
@@ -67,6 +68,18 @@ function CountUp({ n }: { n: number }) {
   return <RollingNumber value={n} />;
 }
 
+/** Etiqueta de cuenta de educador junto a la estrella de Lux (en móvil es donde se ve el logotipo). */
+function EducatorTag() {
+  const { status, user } = useAccount();
+  if (status !== 'authed' || roleOf(user) !== 'educator') return null;
+  return (
+    <Link href="/educadores/" className="relative mt-2 inline-flex min-h-[32px] items-center gap-1.5 text-accent" aria-label="Cuenta de educador: abrir la sección Educadores">
+      <LuxMark size={18} />
+      <LogoBadge label="Educador" />
+    </Link>
+  );
+}
+
 /** Cabecera: resumen personal con las cifras reales (solo las que existen). El color viene del tiempo litúrgico (--lit). */
 function Hero({ headline, week }: { headline: string; week: ReturnType<typeof weekProgress> | null }) {
   return (
@@ -75,6 +88,7 @@ function Hero({ headline, week }: { headline: string; week: ReturnType<typeof we
       <div className="esp-drift pointer-events-none absolute -right-6 -top-6 text-lit-text opacity-[0.12]" aria-hidden><LuxLogo size={150} showName={false} /></div>
       <p className="label-lit relative">Tu camino en Lux</p>
       <h1 className="h-page relative mt-1">Mi espacio</h1>
+      <EducatorTag />
       <p className="relative mt-1 max-w-[34ch] text-[14px] leading-snug text-muted">{headline}</p>
       {week && week.count > 0 && (
         <div className="relative mt-5 rounded-md border border-line bg-bg/50 px-4 py-3 backdrop-blur-sm" role="group" aria-label={`Oración de los últimos 7 días: ${week.count} de 7`}>

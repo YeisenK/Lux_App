@@ -7,6 +7,9 @@ import { useSettings } from '@/hooks/useSettings';
 import { EdgeSwipeBack } from './motion/EdgeSwipeBack';
 import { useRouteTransition } from '@/lib/motion/useRouteTransition';
 import { LuxLogo } from './brand/LuxLogo';
+import { EducatorWelcome } from './educators/EducatorWelcome';
+import { useAccount } from '@/lib/account/session';
+import { roleOf } from '@/lib/account/roles';
 import { LitColor } from './LitColor';
 import { useAccountsMode } from '@/lib/account/useAccountsMode';
 import { BookmarkIcon, ColumnsIcon, CompassIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon, UserIcon } from './Icons';
@@ -80,9 +83,11 @@ const visited = new Set<string>();
 
 /** Marca de la app: solo el nombre, en sans. */
 function Brand() {
+  const { status, user } = useAccount();
+  const educator = status === 'authed' && roleOf(user) === 'educator';
   return (
-    <Link href="/" aria-label="Lux, inicio">
-      <LuxLogo size={26} />
+    <Link href="/" aria-label={educator ? 'Lux, inicio (cuenta de educador)' : 'Lux, inicio'}>
+      <LuxLogo size={26} {...(educator ? { badge: 'Educador', badgeClassName: 'hidden lg:inline-block' } : {})} />
     </Link>
   );
 }
@@ -132,6 +137,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh md:flex">
       <LitColor />
+      <EducatorWelcome />
       {/* Franja de fondo bajo la barra de estado (Android edge-to-edge): en lectura el texto no se dibuja bajo ella. */}
       {reading && <div aria-hidden="true" data-testid="status-strip" className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-bg md:hidden" style={{ height: 'var(--sat)' }} />}
       <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-line bg-bg px-2 py-6 md:flex lg:w-64 lg:px-4">
