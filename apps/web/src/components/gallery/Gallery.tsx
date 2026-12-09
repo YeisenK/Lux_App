@@ -1,9 +1,13 @@
 'use client';
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useQuery } from '@tanstack/react-query';
 import { ArtImage, ScreenHeader, Tabs, EmptyState } from '@/components/ui';
 import { Modal } from '@/components/Modal';
 import { artImgAttrs } from '@/lib/artHd';
 import { GALLERY, GALLERY_CATEGORIES, fullResUrl, type GalleryCategory, type GalleryWork } from '@/lib/art';
+import { mergeGallery } from '@/lib/gallery';
+import { loadWallpaperCatalog } from '@/lib/wallpapers/catalog';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -11,15 +15,19 @@ export function Gallery() {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<GalleryCategory | null>(null);
   const [sel, setSel] = useState<GalleryWork | null>(null);
+  // Los fondos de pantalla se suman a la Galería (sin conexión y sin catálogo guardado, solo las obras de la app).
+  const walls = useQuery({ queryKey: ['wallpapers-catalog'], queryFn: () => loadWallpaperCatalog(), staleTime: 60 * 60 * 1000, retry: 1 });
+  const works = useMemo(() => mergeGallery(GALLERY, walls.data?.catalog.items ?? []), [walls.data]);
 
   const list = useMemo(() => {
     const n = norm(q.trim());
-    return GALLERY.filter((a) => (!cat || a.category === cat) && (!n || norm(`${a.title} ${a.artist}`).includes(n)));
-  }, [q, cat]);
+    return works.filter((a) => (!cat || a.category === cat) && (!n || norm(`${a.title} ${a.artist}`).includes(n)));
+  }, [q, cat, works]);
+  const cats = useMemo(() => GALLERY_CATEGORIES.filter((c) => works.some((a) => a.category === c)), [works]);
 
   return (
     <div>
-      <ScreenHeader eyebrow="Arte sacro" title="Galería" subtitle={`${GALLERY.length} obras de dominio público que acompañan tu oración.`} back />
+      <ScreenHeader eyebrow="Arte sacro" title="Galería" subtitle={`${works.length} obras de dominio público que acompañan tu oración; muchas, también como fondo de pantalla.`} back />
       <input
         type="search"
         className="input mb-3"
@@ -36,7 +44,7 @@ export function Gallery() {
         label="Categoría"
         value={cat ?? 'all'}
         onChange={(v) => setCat(v === 'all' ? null : (v as GalleryCategory))}
-        options={[{ value: 'all', label: 'Todas' }, ...GALLERY_CATEGORIES.map((c) => ({ value: c, label: c }))]}
+        options={[{ value: 'all', label: 'Todas' }, ...cats.map((c) => ({ value: c, label: c }))]}
       />
       {list.length === 0 ? (
         <EmptyState title="Sin resultados">Prueba con otro título o autor.</EmptyState>
@@ -46,7 +54,8 @@ export function Gallery() {
             <li key={a.src}>
               <button type="button" onClick={() => setSel(a)} className="group block w-full text-left" aria-label={`${a.title}, ${a.artist}`}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-sunken">
-                  <ArtImage src={a.src} focus={a.focus} poi={a.poi} ratio={a.ratio} />
+                  <ArtImage src={a.src} focus={a.focus} {...(a.poi ? { poi: a.poi } : {})} {...(a.ratio ? { ratio: a.ratio } : {})} />
+                  {a.wallpaperId && <span className="absolute right-1.5 top-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white">Fondo</span>}
                 </div>
                 <p className="mt-1.5 line-clamp-2 font-display text-[0.95rem] leading-snug">{a.title}</p>
                 <p className="line-clamp-1 text-[12px] text-muted">{a.artist}</p>
@@ -64,7 +73,10 @@ export function Gallery() {
             <p className="mt-3 font-display text-lg">{sel.title}</p>
             <p className="text-sm text-muted">{sel.artist}{sel.year ? `, ${sel.year}` : ''}</p>
             <p className="mt-1 text-[12px] text-muted">Licencia: {sel.license}</p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              {sel.wallpaperId && (
+                <Link className="btn btn-primary" href={`/fondos/?id=${encodeURIComponent(sel.wallpaperId)}`}>Usar como fondo de pantalla</Link>
+              )}
               <a className="btn" href={sel.sourceUrl} target="_blank" rel="noreferrer noopener">Ver en Wikimedia Commons</a>
               <a className="btn" href={fullResUrl(sel)} target="_blank" rel="noreferrer noopener">Abrir en máxima resolución</a>
             </div>

@@ -61,6 +61,13 @@ export function WallpapersPage() {
   useEffect(refresh, [refresh]);
 
   const catalog = q.data?.catalog;
+  // Enlace directo desde la Galería: /fondos/?id=<id> abre ese fondo.
+  useEffect(() => {
+    if (!catalog) return;
+    const id = new URLSearchParams(window.location.search).get('id');
+    const w = id ? catalog.items.find((x) => x.id === id) : undefined;
+    if (w) setOpen(w);
+  }, [catalog]);
   const items = useMemo(() => {
     const all = catalog?.items ?? [];
     if (cat === ALL) return all;

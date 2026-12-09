@@ -8193,13 +8193,15 @@ export function fullResUrl(art: Pick<Art, 'sourceUrl'>): string {
   return m ? `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}` : art.sourceUrl;
 }
 
-export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Santos' | 'Virgen María' | 'Iconos' | 'Libros' | 'Otras';
-export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Santos', 'Virgen María', 'Iconos', 'Libros', 'Otras'];
+export type GalleryCategory = 'Jesucristo' | 'Virgen María' | 'Santos' | 'Iconos' | 'Rosario' | 'Oraciones' | 'Novenas' | 'Libros' | 'Otras';
+export const GALLERY_CATEGORIES: GalleryCategory[] = ['Jesucristo', 'Virgen María', 'Santos', 'Iconos', 'Rosario', 'Oraciones', 'Novenas', 'Libros', 'Otras'];
 
 export interface GalleryWork extends Art {
   category: GalleryCategory;
   /** Primera clave de arte de la obra (sirve de `artKey` en `ArtCard`). */
   key: string;
+  /** Id del fondo de pantalla con la misma obra (en el catálogo de fondos), si lo hay. */
+  wallpaperId?: string;
 }
 
 function categoryOf(keys: string[]): GalleryCategory {
