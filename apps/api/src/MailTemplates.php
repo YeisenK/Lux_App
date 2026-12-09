@@ -68,6 +68,59 @@ final class MailTemplates
         ]);
     }
 
+    /** Texto libre de una persona, acortado y sin saltos para citarlo en un correo. */
+    private static function quote(string $s, int $max): string
+    {
+        $s = trim(preg_replace('/\s+/u', ' ', $s) ?? $s);
+        return mb_strlen($s) > $max ? mb_substr($s, 0, $max - 1) . '…' : $s;
+    }
+
+    /** Aviso al administrador de una solicitud nueva de acceso de educador. @return array{0:string,1:string,2:string} */
+    public static function educatorRequestToAdmin(string $email, string $institution, string $level, string $reason, string $link): array
+    {
+        return self::compose([
+            'subject' => 'Nueva solicitud de educador en Lux',
+            'preheader' => 'Una cuenta pide acceso a la sección de educadores.',
+            'title' => 'Nueva solicitud de educador',
+            'hero' => 'luz-del-mundo.jpg',
+            'caption' => 'William Holman Hunt, «La luz del mundo» (1851-1853)',
+            'greeting' => 'Hola:',
+            'intro' => [
+                'La cuenta ' . $email . ' ha solicitado acceso a la sección de educadores.',
+                'Centro: ' . self::quote($institution, 190) . '. Nivel: ' . self::quote($level, 60) . '.',
+                'Motivo: ' . self::quote($reason, 400),
+            ],
+            'button' => 'Revisar la solicitud',
+            'link' => $link,
+            'outro' => ['Para aprobarla o rechazarla tendrás que confirmar con tu contraseña.'],
+        ]);
+    }
+
+    /** Resultado de la solicitud, para quien la envió. @return array{0:string,1:string,2:string} */
+    public static function educatorDecision(?string $name, bool $approved, ?string $note, string $link): array
+    {
+        $intro = $approved
+            ? ['Tu solicitud de acceso a la sección de educadores ha sido aprobada. Ya puedes entrar al material para educadores con tu cuenta.']
+            : ['Tu solicitud de acceso a la sección de educadores no ha sido aprobada por ahora.'];
+        if ($note !== null && $note !== '') {
+            $intro[] = 'Nota del administrador: ' . self::quote($note, 500);
+        }
+        return self::compose([
+            'subject' => $approved ? 'Tu acceso de educador en Lux está aprobado' : 'Sobre tu solicitud de educador en Lux',
+            'preheader' => $approved ? 'Ya tienes acceso a la sección de educadores.' : 'Resultado de tu solicitud de educador.',
+            'title' => $approved ? 'Solicitud aprobada' : 'Solicitud no aprobada',
+            'hero' => 'pentecostes.jpg',
+            'caption' => 'El Greco, «Pentecostés» (c. 1600)',
+            'greeting' => self::greeting($name),
+            'intro' => $intro,
+            'button' => $approved ? 'Ir a la sección de educadores' : 'Abrir Lux',
+            'link' => $link,
+            'outro' => $approved
+                ? ['Si no esperabas este mensaje, ignóralo.']
+                : ['Puedes volver a escribir al administrador si crees que ha sido un error.'],
+        ]);
+    }
+
     /**
      * Correo con el aspecto de la app: fondo negro, cuadro arriba, título serif y botón blanco en píldora.
      * Maquetado con tablas y estilos en línea (Gmail, Outlook y Apple Mail); las imágenes llevan alt y medidas, así

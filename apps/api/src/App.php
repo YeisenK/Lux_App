@@ -48,6 +48,18 @@ final class App
             '/account/password' => ['POST' => [Auth::class, 'changePassword']],
             '/account/sessions' => ['GET' => [Auth::class, 'sessions']],
             '/account' => ['DELETE' => [Auth::class, 'deleteAccount']],
+            '/educator/request' => ['GET' => [Educator::class, 'getRequest'], 'POST' => [Educator::class, 'postRequest']],
+            '/educator/catalog' => ['GET' => [Educator::class, 'catalog']],
+            '/educator/item' => ['GET' => [Educator::class, 'item']],
+            '/admin/stats' => ['GET' => [AdminPanel::class, 'stats']],
+            '/admin/users' => ['GET' => [AdminPanel::class, 'users']],
+            '/admin/user' => ['GET' => [AdminPanel::class, 'user']],
+            '/admin/user/role' => ['POST' => [AdminPanel::class, 'setRole']],
+            '/admin/user/verify' => ['POST' => [AdminPanel::class, 'verify']],
+            '/admin/user/logout-all' => ['POST' => [AdminPanel::class, 'logoutAll']],
+            '/admin/requests' => ['GET' => [AdminPanel::class, 'requests']],
+            '/admin/request/decide' => ['POST' => [AdminPanel::class, 'decide']],
+            '/admin/audit' => ['GET' => [AdminPanel::class, 'audit']],
             '/sync' => ['GET' => [Sync::class, 'pull'], 'POST' => [Sync::class, 'push']],
         ];
     }
