@@ -32,7 +32,7 @@ export interface MockServer {
   /** Contenido de educadores de prueba (`GET /educator/*`). */
   eduItems: MockItem[];
   eduRequests: EduRequest[];
-  audit: { id: number; actor: string; action: string; target: string | null; detail: string | null; createdAt: string }[];
+  audit: { id: number; actor: { id: number | string; email: string } | null; action: string; target: { id: number | string; email: string } | null; detail: Record<string, unknown> | null; createdAt: string }[];
 }
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -231,7 +231,7 @@ export function createMockServer(): MockServer {
           if (method === 'POST') {
             // Toda acción de administración exige la contraseña (reautenticación) y queda en el registro.
             if (u.password !== body.password) return err(403, 'invalid_password', 'La contraseña no es correcta.');
-            const log = (action: string, target: User | undefined, detail: string | null = null) => audit.push({ id: audit.length + 1, actor: u.email, action, target: target?.email ?? null, detail, createdAt: new Date().toISOString() });
+            const log = (action: string, target: User | undefined, detail: Record<string, unknown> | null = null) => audit.push({ id: audit.length + 1, actor: { id: u.id, email: u.email }, action, target: target ? { id: target.id, email: target.email } : null, detail, createdAt: new Date().toISOString() });
             if (path === '/admin/request/decide') {
               const r = eduRequests.find((x) => x.id === Number(body.id));
               if (!r || r.status !== 'pending') return err(404, 'not_found', 'No se encontró lo que buscabas.');
@@ -239,7 +239,7 @@ export function createMockServer(): MockServer {
               r.note = typeof body.note === 'string' ? body.note : null;
               const t = users.get(r.userId)!;
               if (body.approve) t.role = 'educator';
-              log(body.approve ? 'request.approve' : 'request.reject', t, r.note);
+              log(body.approve ? 'request_approve' : 'request_reject', t, { requestId: r.id });
               return new Response(null, { status: 204 });
             }
             const t = users.get(Number(body.id));
@@ -247,11 +247,11 @@ export function createMockServer(): MockServer {
             if (path === '/admin/user/role') {
               if (t.id === u.id || t.role === 'admin' || (body.role !== 'user' && body.role !== 'educator')) return err(403, 'forbidden', 'No tienes permiso para hacer esto.');
               t.role = body.role;
-              log('user.role', t, String(body.role));
+              log('user_role', t, { to: String(body.role) });
               return new Response(null, { status: 204 });
             }
-            if (path === '/admin/user/verify') { t.verified = true; log('user.verify', t); return new Response(null, { status: 204 }); }
-            if (path === '/admin/user/logout-all') { for (const [k, s] of sessions) if (s.userId === t.id) sessions.delete(k); log('user.logout_all', t); return new Response(null, { status: 204 }); }
+            if (path === '/admin/user/verify') { t.verified = true; log('user_verify', t); return new Response(null, { status: 204 }); }
+            if (path === '/admin/user/logout-all') { for (const [k, s] of sessions) if (s.userId === t.id) sessions.delete(k); log('user_logout_all', t); return new Response(null, { status: 204 }); }
           }
         }
         if (path === '/sync' && method === 'GET') {

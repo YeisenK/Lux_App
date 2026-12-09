@@ -19,7 +19,45 @@ export interface AdminRequest {
   status: 'pending' | 'approved' | 'rejected'; createdAt: string | number;
 }
 export interface AdminUserDetail { user: AdminUserRow; sessions: AdminSession[]; requests: AdminRequest[] }
-export interface AuditEntry { id: number | string; actor: string; action: string; target: string | null; detail: string | null; createdAt: string | number }
+/** Persona del registro: `null` = el servidor (línea de órdenes o instalador). */
+export interface AuditWho { id: number | string; email: string | null }
+/** Tal como lo envía la API: `actor`/`target` objetos, `detail` objeto JSON (o texto en registros antiguos). */
+export interface AuditEntry {
+  id: number | string;
+  actor: AuditWho | string | null;
+  action: string;
+  target: AuditWho | string | null;
+  detail: Record<string, unknown> | string | null;
+  createdAt: string | number;
+}
+
+const ROLE_ES: Record<string, string> = { user: 'usuario', educator: 'educador', admin: 'administrador' };
+const ACTION_ES: Record<string, string> = {
+  user_role: 'Cambio de rol',
+  user_role_cli: 'Cambio de rol (servidor)',
+  user_verify: 'Correo verificado',
+  user_logout_all: 'Sesiones cerradas',
+  request_approve: 'Solicitud aprobada',
+  request_reject: 'Solicitud rechazada',
+  educator_request: 'Solicitud de educador',
+};
+
+export const auditWho = (w: AuditEntry['actor']): string =>
+  w === null || w === undefined ? 'Servidor' : typeof w === 'string' ? w : w.email ?? `Cuenta ${w.id}`;
+export const auditAction = (a: string): string => ACTION_ES[a] ?? a;
+/** Detalle legible: «de usuario a administrador», «3 sesiones», «solicitud n.º 4»… Nunca pinta un objeto crudo. */
+export function auditDetail(d: AuditEntry['detail']): string {
+  if (d === null || d === undefined) return '';
+  if (typeof d !== 'object') return String(d);
+  const parts: string[] = [];
+  const role = (v: unknown) => ROLE_ES[String(v)] ?? String(v);
+  if ('from' in d || 'to' in d) parts.push(`de ${role(d.from)} a ${role(d.to)}`);
+  if (typeof d.closed === 'number') parts.push(d.closed === 1 ? '1 sesión' : `${d.closed} sesiones`);
+  if (d.requestId !== undefined) parts.push(`solicitud n.º ${String(d.requestId)}`);
+  if (typeof d.note === 'string' && d.note) parts.push(`nota: ${d.note}`);
+  for (const [k, v] of Object.entries(d)) if (!['from', 'to', 'closed', 'requestId', 'note'].includes(k)) parts.push(`${k}: ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`);
+  return parts.join(' · ');
+}
 
 export interface UsersQuery { q?: string; role?: AdminRole | ''; verified?: 'yes' | 'no' | ''; page?: number }
 

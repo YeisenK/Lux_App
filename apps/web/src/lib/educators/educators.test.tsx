@@ -133,7 +133,7 @@ describe('guardas de rol: /admin/', () => {
     await userEvent.type(screen.getByLabelText('Tu contraseña'), 'secreta123');
     await userEvent.click(screen.getByRole('button', { name: 'Confirmar' }));
     await waitFor(() => expect([...server.users.values()].find((u) => u.email === 'b@x.es')!.role).toBe('educator'));
-    expect(server.audit.at(-1)?.action).toBe('user.role');
+    expect(server.audit.at(-1)?.action).toBe('user_role');
   });
 });
 
@@ -229,5 +229,19 @@ describe('presentación', () => {
     unmount();
     expect(document.querySelector('.slides-print-root')).toBeNull();
     expect(document.body.classList.contains('printing-slides')).toBe(false);
+  });
+});
+
+describe('Registro del panel (forma real de la API)', () => {
+  it('muestra quién, acción y detalle legibles sin pintar objetos', async () => {
+    const { auditWho, auditAction, auditDetail } = await import('@/lib/admin/api');
+    expect(auditWho(null)).toBe('Servidor');
+    expect(auditWho({ id: 1, email: 'a@b.c' })).toBe('a@b.c');
+    expect(auditAction('user_role_cli')).toBe('Cambio de rol (servidor)');
+    expect(auditDetail({ from: 'user', to: 'admin' })).toBe('de usuario a administrador');
+    expect(auditDetail({ closed: 3 })).toBe('3 sesiones');
+    expect(auditDetail({ requestId: 4 })).toBe('solicitud n.º 4');
+    expect(auditDetail('texto')).toBe('texto');
+    expect(auditDetail(null)).toBe('');
   });
 });

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Banner, EmptyState, Loading } from '@/components/ui';
-import { adminApi } from '@/lib/admin/api';
+import { adminApi, auditAction, auditDetail, auditWho } from '@/lib/admin/api';
 import { errorMessage } from '@/lib/account/api';
 import { fmtDateTime } from './format';
 
@@ -25,10 +25,10 @@ export function AdminAudit() {
             {entries.map((e) => (
               <tr key={e.id} className="border-t border-line align-top">
                 <td className="whitespace-nowrap px-3 py-2">{fmtDateTime(e.createdAt)}</td>
-                <td className="px-3 py-2">{e.actor}</td>
-                <td className="px-3 py-2 font-medium">{e.action}</td>
-                <td className="px-3 py-2">{e.target ?? '—'}</td>
-                <td className="px-3 py-2 text-muted">{e.detail ?? ''}</td>
+                <td className="px-3 py-2">{auditWho(e.actor)}</td>
+                <td className="px-3 py-2 font-medium">{auditAction(e.action)}</td>
+                <td className="px-3 py-2">{e.target ? auditWho(e.target) : '—'}</td>
+                <td className="px-3 py-2 text-muted">{auditDetail(e.detail)}</td>
               </tr>
             ))}
           </tbody>
