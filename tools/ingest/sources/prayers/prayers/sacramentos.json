@@ -148,6 +148,10 @@
         "label": "Devocionario católico (Libre Biblia, CC BY-SA 4.0)"
       }
     ],
-    "minutes": 2
+    "minutes": 2,
+    "altTitles": [
+      "Anima Christi",
+      "Alma de Cristo, santifícame"
+    ]
   }
 ]

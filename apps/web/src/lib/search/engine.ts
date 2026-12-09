@@ -1,5 +1,5 @@
 import MiniSearch, { type Query } from 'minisearch';
-import { CANON } from '@bc/shared';
+import { CANON, editDistance } from '@bc/shared';
 
 /** words = todas las palabras · any = cualquiera · exact = frase exacta · fuzzy = aproximada */
 export type SearchMode = 'words' | 'any' | 'exact' | 'fuzzy';
@@ -59,6 +59,39 @@ export async function ensureIndex(packId: string, db: AppDb = getDb()): Promise<
 }
 
 export const dropIndexCache = (packId: string) => void cache.delete(packId);
+
+/**
+ * «¿Quisiste decir…?»: corrige con el vocabulario del índice las palabras que no aparecen en ninguna de las
+ * versiones elegidas. Devuelve la consulta corregida, o null si no hay nada que corregir o ningún candidato claro.
+ */
+export async function didYouMean(q: string, versions: string[], db: AppDb = getDb()): Promise<string | null> {
+  const words = tokenize(normalize(q.replace(/["“”«»]/g, ' ')));
+  if (!words.length) return null;
+  const indexes: MiniSearch<IndexDoc>[] = [];
+  for (const code of versions) {
+    const meta = await db.bibleMeta.where('code').equals(code).first();
+    if (meta) indexes.push(await ensureIndex(meta.packId, db));
+  }
+  if (!indexes.length) return null;
+  let changed = false;
+  const fixed = words.map((w) => {
+    if (w.length < 4) return w;
+    // ¿La palabra (o un prefijo suyo) existe en el vocabulario?
+    if (indexes.some((ms) => ms.search(w, { prefix: true }).length > 0)) return w;
+    const tol = w.length >= 7 ? 2 : 1;
+    const votes = new Map<string, number>();
+    for (const ms of indexes) {
+      for (const r of ms.search(w, { fuzzy: 0.25, prefix: false }).slice(0, 40)) {
+        for (const t of r.terms) if (editDistance(w, t, tol) <= tol) votes.set(t, (votes.get(t) ?? 0) + 1);
+      }
+    }
+    const best = [...votes].sort((a, b) => editDistance(w, a[0], tol) - editDistance(w, b[0], tol) || b[1] - a[1])[0];
+    if (!best) return w;
+    changed = true;
+    return best[0];
+  });
+  return changed ? fixed.join(' ') : null;
+}
 
 export interface BibleHit {
   version: string;

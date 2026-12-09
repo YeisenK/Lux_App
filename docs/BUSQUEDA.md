@@ -10,11 +10,17 @@ Pantalla `/buscar/` (`components/Search.tsx`). Todo se calcula en el dispositivo
 2. **Palabras.** Insensible a tildes y mayúsculas. Modos: **Todas** (por defecto), **Cualquiera**, **Frase exacta** y **Aproximada** (tolera erratas). Una frase entre comillas (`"dios es amor"`, también «…» o “…”) se exige completa en cualquier modo y se puede mezclar con palabras sueltas (`"dios es amor" luz`). Por defecto se incluyen variantes de singular/plural («amores» encuentra «amor», «luces» encuentra «luz»; las palabras de 4 letras o menos no se tocan para no confundir «Dios» con «dio»); se desactiva en Filtros. Las coincidencias salen con `<mark>` (el texto se escapa antes de resaltar).
 3. **Filtros.** Versión (una o varias), testamento, grupo de libros (Pentateuco, Históricos, Sapienciales y Salmos, Profetas, Evangelios, Hechos, Cartas, Cartas de san Pablo, Cartas católicas, Apocalipsis, Deuterocanónicos; ver `lib/search/groups.ts`) y libro. La lista «resultados por libro» se mantiene al elegir un libro, así que se puede saltar de uno a otro tocándolos. Orden bíblico por defecto (libro, capítulo, versículo, versión) u orden por relevancia. Paginación de 25.
 
+4. **Búsqueda rápida unificada** (`docs/PLAN_BUSCADOR.md`). `lib/search/resolve.ts` decide, en este orden, qué se quiso decir: cita → mejor resultado (oración o novena cuyo título, alias o primera línea empieza por lo escrito, con faltas toleradas) → libro solo (tarjeta «Abrir Juan») → texto. Las citas admiten prefijos de ≥2 letras (`jua 3`, `ecle 3`; si es ambiguo se elige por `BOOK_PREFIX_PRIORITY` y salen cápsulas con las alternativas), relleno (`evangelio de san juan 3`, `carta a los romanos 8`), ordinales (`primera de juan 4`, `1ª`, `1.ª`) y faltas (`genisis 1`). Mientras se escribe hay sugerencias (combobox ARIA: flechas, Intro, Esc) con la cita entendida, libros, oraciones/novenas y recientes (`bc.search.recent`, máx. 10, con «Borrar»). Sin resultados exactos la Biblia pasa sola a «Aproximada» y se ofrece «¿Quisiste decir…?» con el vocabulario del índice. En «Todo» las secciones se ordenan por fuerza de coincidencia. `GoToBox` usa el mismo resolvedor (un libro solo abre su capítulo 1).
+
 ## Módulos
 
 | Archivo | Papel |
 | --- | --- |
 | `packages/shared/src/reference.ts` | `parseReferences` / `tryParseReferences` (lista), `parseReference` (la primera), `formatReference`. Con pruebas en `reference.test.ts`. |
+| `packages/shared/src/canon.ts` | `resolveBookLoose` (exacto → prefijo → falta), `compactBookName`, `editDistance`, `BOOK_PREFIX_PRIORITY`. `resolveBook` sigue siendo estricto. |
+| `lib/search/resolve.ts` | `resolveQuery`, `resolveGoTo`, `suggest`, recientes. `reference.ts` añade `parseReferencesDetailed` y `detectBook`. |
+| `lib/prayers/search.ts` | Oraciones: palabras juntas, faltas, primera línea y `lead` (candidato a mejor resultado). |
+| `components/search/` | `SearchCombobox`, `QuickResults` (mejor resultado, «Abrir libro», aviso de cita adivinada). |
 | `lib/search/query.ts` | `parseQuery` (palabras y frases entre comillas), `variantsOf` (singular/plural). |
 | `lib/search/groups.ts` | Grupos de libros para el filtro. |
 | `lib/search/text.ts` | Normalización, rangos de resaltado, `snippetFor`. |
@@ -32,7 +38,7 @@ Medido (Node + fake-indexeddb, Biblia BLL completa, 35 379 versículos): instala
 
 ## Pruebas
 
-`packages/shared/src/reference.test.ts` (referencias), `lib/search/search.test.ts` (consulta, modos, filtros, grupos, recuentos, orden, paginación y pasajes), `lib/search/text.test.ts` y `lib/integration.test.ts`.
+`packages/shared/src/reference.test.ts` (referencias), `lib/search/search.test.ts` (consulta, modos, filtros, grupos, recuentos, orden, paginación y pasajes), `lib/search/acceptance.test.ts` (~75 consultas → primer resultado esperado, con el devocionario real), `lib/prayers/search.test.ts`, `lib/search/text.test.ts` y `lib/integration.test.ts`.
 
 ## Límites
 

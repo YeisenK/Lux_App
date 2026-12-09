@@ -837,8 +837,8 @@
       "description": "Oraciones tradicionales de la Iglesia, devociones, novenas, Santo Rosario con sus veinte misterios y rutinas de oración, en español.",
       "language": "es",
       "url": "packs/prayers.es.json.gz",
-      "bytes": 246015,
-      "sha256": "3c6547072d5a664f410387058ef05acb4cc57a8321e720128ed606ea743354d6",
+      "bytes": 246033,
+      "sha256": "06facf8c376e7275f54dcb1d8adffee1108a3e147b254f97bff7bd1796e3b1b2",
       "authority": "devotional",
       "collection": "Oraciones",
       "source": {

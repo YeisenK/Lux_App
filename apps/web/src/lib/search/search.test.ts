@@ -5,7 +5,7 @@ import type { BiblePack } from '@bc/shared';
 import { AppDb } from '../db';
 import { installPack } from '../packs/install';
 import { entryFor } from '@/test/fixtures';
-import { buildBibleQuery, dropIndexCache, searchBible } from './engine';
+import { buildBibleQuery, didYouMean, dropIndexCache, searchBible } from './engine';
 import { bookInGroup, SEARCH_GROUPS } from './groups';
 import { lookupPassages, referencesIn } from './passages';
 import { parseQuery, variantsOf } from './query';
@@ -140,5 +140,22 @@ describe('pasajes por referencia', () => {
     expect(sal!.verses).toHaveLength(2);
     expect(sal!.truncated).toBe(true);
     expect(await lookupPassages(referencesIn('Rom 8')!, ['BUS'], 40, db)).toEqual([]);
+  });
+});
+
+describe('¿Quisiste decir…?', () => {
+  it('corrige palabras ausentes con el vocabulario del índice', async () => {
+    expect(await didYouMean('pastro', base.versions, db)).toBe('pastor');
+    expect(await didYouMean('praderas verdes', base.versions, db)).toBeNull();
+    expect(await didYouMean('señor pastro', base.versions, db)).toBe('senor pastor');
+    expect(await didYouMean('xyzxyzxyz', base.versions, db)).toBeNull();
+  });
+  it('no toca palabras de menos de 4 letras', async () => {
+    expect(await didYouMean('dioz', base.versions, db)).toBe('dios');
+    expect(await didYouMean('abc', base.versions, db)).toBeNull();
+  });
+  it('la búsqueda aproximada encuentra lo que la exacta no', async () => {
+    expect((await searchBible({ ...base, q: 'pastpr', mode: 'words' }, db)).total).toBe(0);
+    expect((await searchBible({ ...base, q: 'pastpr', mode: 'fuzzy' }, db)).total).toBeGreaterThan(0);
   });
 });
