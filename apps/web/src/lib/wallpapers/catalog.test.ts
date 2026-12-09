@@ -1,8 +1,9 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { WALLPAPERS_BASE, WALLPAPERS_CATALOG_URL, desktopOf, fetchWallpaperFile, phoneOf } from './catalog';
+import { WALLPAPERS_BASE, WALLPAPERS_CATALOG_URL, desktopOf, downloadWallpaper, downloadedIds, fetchWallpaperFile, getWallpaperBlob, phoneOf, removeAllWallpapers, variantBytes } from './catalog';
 
 const dir = path.resolve(__dirname, '../../../../../content/wallpapers');
 
@@ -54,6 +55,34 @@ describe('fondos de pantalla', () => {
     expect(blob.size).toBe(body.length);
     expect(seen[0]).toBe(WALLPAPERS_BASE + 'desktop/x.jpg');
     await expect(fetchWallpaperFile({ file: 'desktop/x.jpg', thumb: '', width: 3840, height: 2160, bytes: 4, sha256: 'c'.repeat(64) }, undefined, f)).rejects.toThrow(/no coincide/);
+  });
+  it('tableta: guarda la versión apaisada aparte de la de celular', async () => {
+    const store = new Map<string, Response>();
+    const cache = {
+      put: async (k: string, r: Response) => void store.set(k, r),
+      match: async (k: string) => store.get(k)?.clone(),
+      delete: async (k: string | Request) => store.delete(typeof k === 'string' ? k : k.url),
+      keys: async () => [...store.keys()].map((url) => ({ url }) as Request),
+    };
+    (globalThis as { caches?: unknown }).caches = { open: async () => cache };
+    try {
+      const phone = new TextEncoder().encode('vertical');
+      const wide = new TextEncoder().encode('apaisada!');
+      const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
+      const w = { id: 'x', category: 'santos', title: 'X', artist: 'Y', year: '1600', license: 'Public domain', sourceUrl: 'https://commons.wikimedia.org/', file: 'x.jpg', thumb: 'thumbs/x.webp', width: 1440, height: 3120, bytes: phone.length, sha256: sha(phone), desktop: { file: 'desktop/x.jpg', thumb: 'desktop/thumbs/x.webp', width: 3840, height: 2160, bytes: wide.length, sha256: sha(wide) } };
+      const f = (async (u: string) => new Response(u.includes('desktop/') ? wide : phone)) as unknown as typeof fetch;
+      expect(variantBytes(w, 'tablet')).toBe(wide.length);
+      await downloadWallpaper(w, undefined, f, 'tablet');
+      expect([...(await downloadedIds('tablet'))]).toEqual(['x']);
+      expect([...(await downloadedIds())]).toEqual([]);
+      expect((await getWallpaperBlob('x', 'tablet'))?.size).toBe(wide.length);
+      await downloadWallpaper(w, undefined, f);
+      expect((await getWallpaperBlob('x'))?.size).toBe(phone.length);
+      await removeAllWallpapers();
+      expect((await downloadedIds('tablet')).size + (await downloadedIds()).size).toBe(0);
+    } finally {
+      delete (globalThis as { caches?: unknown }).caches;
+    }
   });
   it('los fondos no se copian a la app (public/)', () => {
     expect(existsSync(path.resolve(__dirname, '../../../public/wallpapers'))).toBe(false);

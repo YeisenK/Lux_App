@@ -24,6 +24,8 @@ import {
   loadWallpaperCatalog,
   removeAllWallpapers,
   removeWallpaper,
+  variantBytes,
+  type WallpaperVariant,
   localThumb,
   type Wallpaper,
 } from '@/lib/wallpapers/catalog';
@@ -46,10 +48,16 @@ export function WallpapersPage() {
   const [open, setOpen] = useState<Wallpaper | null>(null);
   // App nativa (vertical, poner como fondo) o web (computadora por defecto). Se decide al montar: null hasta entonces.
   const [app, setApp] = useState<boolean | null>(null);
-  useEffect(() => setApp(isNativeApp()), []);
+  // Tableta (lado corto ≥ 600 dp): en la app se ofrece también la versión apaisada, que es la de computadora.
+  const [tablet, setTablet] = useState(false);
+  useEffect(() => {
+    setApp(isNativeApp());
+    setTablet(isTabletScreen());
+  }, []);
   const [format, setFormat] = useState<Format>('desktop');
-  const fmt: Format = app === false ? format : 'phone';
-  const refresh = useCallback(() => void downloadedIds().then(setHave), []);
+  const fmt: Format = app === false || tablet ? format : 'phone';
+  const variant: WallpaperVariant = app && tablet && fmt === 'desktop' ? 'tablet' : 'phone';
+  const refresh = useCallback(() => void downloadedIds(variant).then(setHave), [variant]);
   useEffect(refresh, [refresh]);
 
   const catalog = q.data?.catalog;
@@ -59,7 +67,7 @@ export function WallpapersPage() {
     if (cat === MINE) return all.filter((w) => have.has(w.id));
     return all.filter((w) => w.category === cat);
   }, [catalog, cat, have]);
-  const usedBytes = (catalog?.items ?? []).filter((w) => have.has(w.id)).reduce((a, w) => a + w.bytes, 0);
+  const usedBytes = (catalog?.items ?? []).filter((w) => have.has(w.id)).reduce((a, w) => a + variantBytes(w, variant), 0);
   // En la web no se guardan en el dispositivo: «Descargados» solo aparece si quedan fondos guardados de antes.
   const showMine = app === true || have.size > 0;
 
@@ -68,7 +76,7 @@ export function WallpapersPage() {
       <ScreenHeader
         back="/mas/"
         title="Fondos de pantalla"
-        subtitle={app ? 'Cuadros de dominio público para tu pantalla. Se descargan aparte: solo ocupan espacio los que eliges.' : 'Cuadros de dominio público para tu pantalla, en versión para computadora y para celular.'}
+        subtitle={app ? `Cuadros de dominio público para tu pantalla${tablet ? ', en versión para tableta y para celular' : ''}. Se descargan aparte: solo ocupan espacio los que eliges.` : 'Cuadros de dominio público para tu pantalla, en versión para computadora y para celular.'}
       />
 
       {q.isLoading && <Loading variant="cards" rows={5}>Cargando el catálogo…</Loading>}
@@ -86,9 +94,9 @@ export function WallpapersPage() {
 
       {catalog && app !== null && (
         <>
-          {!app && (
+          {(!app || tablet) && (
             <div className="mb-4 max-w-sm">
-              <Segmented label="Formato" value={format} onChange={setFormat} options={[{ value: 'desktop', label: 'Computadora' }, { value: 'phone', label: 'Celular' }]} />
+              <Segmented label="Formato" value={format} onChange={setFormat} options={[{ value: 'desktop', label: app ? 'Tableta' : 'Computadora' }, { value: 'phone', label: 'Celular' }]} />
             </div>
           )}
           <Tabs
@@ -123,12 +131,12 @@ export function WallpapersPage() {
             )}
           </div>}
           <p className={`pb-6 text-[12px] leading-relaxed text-muted ${showMine ? '' : 'mt-8'}`}>
-            Obras de dominio público o CC0 tomadas de Wikimedia Commons; cada fondo indica su autor, fecha y procedencia. {app ? 'Lux las adapta a la pantalla del celular.' : 'Lux las adapta a la pantalla de la computadora y del celular.'}
+            Obras de dominio público o CC0 tomadas de Wikimedia Commons; cada fondo indica su autor, fecha y procedencia. {app ? (tablet ? 'Lux las adapta a la pantalla de la tableta y del celular.' : 'Lux las adapta a la pantalla del celular.') : 'Lux las adapta a la pantalla de la computadora y del celular.'}
           </p>
         </>
       )}
 
-      {open && (app ? <Viewer w={open} downloaded={have.has(open.id)} onClose={() => setOpen(null)} onChange={refresh} /> : <WebViewer w={open} format={format} onFormat={setFormat} onClose={() => setOpen(null)} />)}
+      {open && (app ? <Viewer w={open} variant={variant} downloaded={have.has(open.id)} onClose={() => setOpen(null)} onChange={refresh} /> : <WebViewer w={open} format={format} onFormat={setFormat} onClose={() => setOpen(null)} />)}
     </div>
   );
 }
@@ -156,7 +164,7 @@ function WallThumb({ w, desktop = false }: { w: Wallpaper; desktop?: boolean }) 
   return <span className={`absolute inset-0 block bg-night ${src === undefined ? 'skeleton !rounded-none opacity-40' : ''}`} aria-hidden />;
 }
 
-function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded: boolean; onClose: () => void; onChange: () => void }) {
+function Viewer({ w, variant = 'phone', downloaded, onClose, onChange }: { w: Wallpaper; variant?: WallpaperVariant; downloaded: boolean; onClose: () => void; onChange: () => void }) {
   const [src, setSrc] = useState<string>('');
   const [blob, setBlob] = useState<Blob | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
@@ -184,16 +192,16 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
   // Mientras llega el archivo completo (o si no está descargado), la miniatura guardada en el dispositivo.
   useEffect(() => {
     let alive = true;
-    void localThumb(w).then((u) => alive && u && setSrc((cur) => cur || u));
+    void localThumb(w, fetch, variant === 'tablet').then((u) => alive && u && setSrc((cur) => cur || u));
     return () => {
       alive = false;
     };
-  }, [w]);
+  }, [w, variant]);
   useEffect(() => {
     let url: string | null = null;
     let alive = true;
     if (downloaded)
-      void getWallpaperBlob(w.id).then((b) => {
+      void getWallpaperBlob(w.id, variant).then((b) => {
         if (!b || !alive) return;
         url = URL.createObjectURL(b);
         setBlob(b);
@@ -203,13 +211,13 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [w.id, downloaded]);
+  }, [w.id, downloaded, variant]);
 
   const download = async () => {
     setMsg(null);
     setProgress(0);
     try {
-      const b = await downloadWallpaper(w, setProgress);
+      const b = await downloadWallpaper(w, setProgress, fetch, variant);
       setBlob(b);
       setSrc(URL.createObjectURL(b));
       onChange();
@@ -243,9 +251,9 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
     }
   };
   const remove = async () => {
-    await removeWallpaper(w.id);
+    await removeWallpaper(w.id, variant);
     setBlob(null);
-    setSrc((await localThumb(w)) ?? '');
+    setSrc((await localThumb(w, fetch, variant === 'tablet')) ?? '');
     onChange();
   };
 
@@ -278,7 +286,7 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
           {msg && <p role="status" className={`mt-3 rounded-md px-3 py-2 text-[14px] ${msg.tone === 'ok' ? 'bg-white/15' : 'bg-red-600/70'}`}>{msg.text}</p>}
           {!blob ? (
             <button type="button" onClick={() => void download()} disabled={progress !== null} className="mt-4 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-white text-[16px] font-semibold text-black disabled:opacity-80">
-              {progress !== null ? <><DownloadRing progress={progress} className="mr-2" size={22} />{`Descargando… ${Math.round(progress * 100)} %`}</> : `Descargar (${formatMB(w.bytes)})`}
+              {progress !== null ? <><DownloadRing progress={progress} className="mr-2" size={22} />{`Descargando… ${Math.round(progress * 100)} %`}</> : `Descargar${variant === 'tablet' ? ' para tableta' : ''} (${formatMB(variantBytes(w, variant))})`}
             </button>
           ) : choosing ? (
             <div className="mt-4 grid gap-2">
@@ -301,6 +309,12 @@ function Viewer({ w, downloaded, onClose, onChange }: { w: Wallpaper; downloaded
       </div>
     </div>
   );
+}
+
+/** ¿Pantalla de tableta? Lado corto ≥ 600 px CSS (= dp en Android), como el umbral de Android para «sw600dp». */
+export function isTabletScreen(): boolean {
+  if (typeof window === 'undefined' || !window.screen) return false;
+  return Math.min(window.screen.width, window.screen.height) >= 600;
 }
 
 /** Selector «Computadora / Celular» del visor (sobre fondo oscuro). */

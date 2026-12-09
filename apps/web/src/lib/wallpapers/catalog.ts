@@ -9,7 +9,9 @@ export const WALLPAPERS_BASE = wallpapersBase();
 export const WALLPAPERS_CATALOG_URL = WALLPAPERS_BASE + 'wallpapers.json';
 const CACHE = 'lux-wallpapers-v1';
 const CATALOG_KEY = 'https://lux.local/wallpapers/catalog.json';
-const fileKey = (id: string) => `https://lux.local/wallpapers/${id}.jpg`;
+/** Versión guardada en el dispositivo: la de celular (vertical) o, en tabletas, la apaisada (la «de computadora»). */
+export type WallpaperVariant = 'phone' | 'tablet';
+const fileKey = (id: string, v: WallpaperVariant = 'phone') => (v === 'tablet' ? `https://lux.local/wallpapers/tablet/${id}.jpg` : `https://lux.local/wallpapers/${id}.jpg`);
 const thumbKey = (id: string) => `https://lux.local/wallpapers/thumbs/${id}`;
 
 /**
@@ -117,11 +119,12 @@ export async function loadWallpaperCatalog(fetchImpl: typeof fetch = fetch): Pro
 }
 
 /** Ids de los fondos descargados. */
-export async function downloadedIds(): Promise<Set<string>> {
+export async function downloadedIds(v: WallpaperVariant = 'phone'): Promise<Set<string>> {
   const store = await cacheApi()?.open(CACHE);
   if (!store) return new Set();
   const keys = await store.keys();
-  return new Set(keys.map((k) => /\/wallpapers\/([^/]+)\.jpg$/.exec(k.url)?.[1]).filter((x): x is string => !!x));
+  const re = v === 'tablet' ? /\/wallpapers\/tablet\/([^/]+)\.jpg$/ : /\/wallpapers\/([^/]+)\.jpg$/;
+  return new Set(keys.map((k) => re.exec(k.url)?.[1]).filter((x): x is string => !!x));
 }
 
 /** Descarga un archivo de fondo (celular o computadora) con progreso y verifica su sha256. No lo guarda. */
@@ -148,32 +151,39 @@ export async function fetchWallpaperFile(f: WallpaperFile, onProgress?: (f: numb
   return new Blob([buf], { type: 'image/jpeg' });
 }
 
-/** Descarga un fondo (versión de celular), verifica su sha256 y lo guarda en el dispositivo. */
-export async function downloadWallpaper(w: Wallpaper, onProgress?: (f: number) => void, fetchImpl: typeof fetch = fetch): Promise<Blob> {
-  const blob = await fetchWallpaperFile(phoneOf(w), onProgress, fetchImpl);
+/** Bytes de la versión que se descargaría (la apaisada en tableta, si el catálogo la trae). */
+export const variantBytes = (w: Wallpaper, v: WallpaperVariant = 'phone') => (v === 'tablet' ? desktopOf(w)?.bytes ?? w.bytes : w.bytes);
+
+/**
+ * Descarga un fondo, verifica su sha256 y lo guarda en el dispositivo: la versión de celular o, con 'tablet', la apaisada
+ * 3840 × 2160 (si el catálogo no la trae, la de celular).
+ */
+export async function downloadWallpaper(w: Wallpaper, onProgress?: (f: number) => void, fetchImpl: typeof fetch = fetch, v: WallpaperVariant = 'phone'): Promise<Blob> {
+  const d = v === 'tablet' ? desktopOf(w) : null;
+  const blob = await fetchWallpaperFile(d ?? phoneOf(w), onProgress, fetchImpl);
   const store = await cacheApi()?.open(CACHE);
-  await store?.put(fileKey(w.id), new Response(blob, { headers: { 'content-type': 'image/jpeg' } }));
-  // Su miniatura queda también en el dispositivo, para verla sin conexión.
-  void thumbFromBlob(blob).then((t) => (t ? store?.put(thumbKey(w.id), new Response(t)) : undefined)).catch(() => undefined);
+  await store?.put(fileKey(w.id, v), new Response(blob, { headers: { 'content-type': 'image/jpeg' } }));
+  // Su miniatura (vertical) queda también en el dispositivo, para verla sin conexión.
+  if (!d) void thumbFromBlob(blob).then((t) => (t ? store?.put(thumbKey(w.id), new Response(t)) : undefined)).catch(() => undefined);
   return blob;
 }
 
-export async function getWallpaperBlob(id: string): Promise<Blob | null> {
+export async function getWallpaperBlob(id: string, v: WallpaperVariant = 'phone'): Promise<Blob | null> {
   const store = await cacheApi()?.open(CACHE);
-  const r = await store?.match(fileKey(id));
+  const r = await store?.match(fileKey(id, v));
   return r ? r.blob() : null;
 }
 
-export async function removeWallpaper(id: string): Promise<void> {
+export async function removeWallpaper(id: string, v: WallpaperVariant = 'phone'): Promise<void> {
   const store = await cacheApi()?.open(CACHE);
-  await store?.delete(fileKey(id));
+  await store?.delete(fileKey(id, v));
 }
 
 export async function removeAllWallpapers(): Promise<void> {
   const store = await cacheApi()?.open(CACHE);
   if (!store) return;
   // Solo los archivos completos: el catálogo y las miniaturas se conservan (pesan poco y sirven sin conexión).
-  for (const k of await store.keys()) if (/\/wallpapers\/[^/]+\.jpg$/.test(k.url)) await store.delete(k);
+  for (const k of await store.keys()) if (/\/wallpapers\/(?:tablet\/)?[^/]+\.jpg$/.test(k.url)) await store.delete(k);
 }
 
 /** Reduce una imagen a miniatura (240 px de ancho, JPEG). Null si el navegador no puede. */
