@@ -1,6 +1,6 @@
 # Fuentes y licencias del contenido
 
-El **código** de Lux se distribuye bajo **GNU AGPL-3.0-or-later** (ver `LICENSE`).
+El **código** de Lux es **propietario**, todos los derechos reservados (ver `LICENSE`; hasta el 8 de diciembre de 2026 fue AGPL-3.0-or-later).
 El **contenido** (textos bíblicos y, en el futuro, comentarios y documentos) tiene su propia licencia, registrada en la tabla `Source` y visible en la app (Ajustes → Fuentes y licencias).
 
 Regla del proyecto: solo se incluye contenido de dominio público o con licencia abierta verificada. Nunca se rellena ni se reconstruye texto que falte en una fuente.

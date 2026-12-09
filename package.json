@@ -2,7 +2,7 @@
   "name": "libre-biblia",
   "version": "0.7.0",
   "private": true,
-  "license": "AGPL-3.0-or-later",
+  "license": "UNLICENSED",
   "packageManager": "pnpm@9.15.9",
   "engines": {
     "node": ">=22"

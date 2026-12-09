@@ -2,7 +2,7 @@
   "name": "@bc/mobile",
   "version": "0.7.0",
   "private": true,
-  "license": "AGPL-3.0-or-later",
+  "license": "UNLICENSED",
   "scripts": {
     "build:web": "pnpm --filter @bc/web build",
     "sync": "cap sync android",

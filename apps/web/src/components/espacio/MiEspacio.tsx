@@ -374,7 +374,7 @@ export function MiEspacio() {
         <ListGroup>
           <ListRow title="Ajustes" detail="Apariencia, lectura, oración y copia de seguridad" href="/ajustes/" />
           <ListRow title="Fuentes y licencias" detail="Procedencia de cada texto" href="/fuentes/" />
-          <ListRow title="Acerca de Lux" detail={user ? 'Código abierto · sincronizado con tu cuenta' : 'Código abierto, sin cuenta, todo en tu dispositivo'} href="/fuentes/" />
+          <ListRow title="Acerca de Lux" detail={user ? 'Sin anuncios · sincronizado con tu cuenta' : 'Sin anuncios, sin cuenta, todo en tu dispositivo'} href="/fuentes/" />
         </ListGroup>
       </Section></Rise>
 

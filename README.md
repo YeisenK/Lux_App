@@ -2,7 +2,7 @@
 
 > Antes «Libre Biblia». Desde la 0.6.0 el identificador es `io.github.yeisenk.lux` y el repositorio `YeisenK/Lux_App`; la base de datos local (`bc-local`) y las claves `bc.*` no cambian; ver [ADR-019](docs/adr/019-identidad-lux.md).
 
-Aplicación católica **libre** para leer y estudiar la Sagrada Escritura, rezar y conocer la cultura hispánica. Funciona en el **navegador** (PWA instalable) y en **Android** (Google Play), **sin cuentas, sin servidor, sin anuncios y sin rastreo**. Todo lo que guardas (marcadores, historial, ajustes) se queda en tu dispositivo.
+Aplicación católica para leer y estudiar la Sagrada Escritura, rezar y conocer la cultura hispánica. Funciona en el **navegador** (PWA instalable) y en **Android** (Google Play), **sin anuncios y sin rastreo**; la cuenta es opcional y solo sirve para sincronizar. Todo lo que guardas (marcadores, historial, ajustes) se queda en tu dispositivo.
 
 El contenido no viene incluido: lo descargas, si quieres, desde **repositorios públicos**. El oficial es la carpeta [`content/`](content/) de este repositorio, pero puedes añadir otros.
 
@@ -101,5 +101,5 @@ Más detalle en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) y [`docs/ROADMAP.
 La app no recoge ni envía datos personales. Solo se conecta a los repositorios de contenido que tú elijas, para descargar paquetes. Ver [`PRIVACY.md`](PRIVACY.md).
 
 ## Licencia
-- **Código:** [GNU Affero General Public License v3.0 o posterior](LICENSE) (AGPL-3.0-or-later). Puedes usarlo, estudiarlo, modificarlo y redistribuirlo; si publicas una versión modificada, incluso como servicio web, debes compartir su código bajo la misma licencia.
+- **Código:** software **propietario**, todos los derechos reservados (ver [LICENSE](LICENSE)). El repositorio es visible, pero no se concede licencia para copiar, modificar ni redistribuir el código. Las versiones publicadas hasta el 8 de diciembre de 2026 se distribuyeron bajo AGPL-3.0-or-later y siguen bajo esa licencia para quien las obtuvo.
 - **Contenido:** cada paquete conserva su propia licencia (dominio público o CC BY-SA 4.0, según el caso), indicada en el catálogo y en la app.
