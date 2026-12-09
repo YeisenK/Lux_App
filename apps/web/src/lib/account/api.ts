@@ -19,6 +19,8 @@ export interface ApiUser {
   createdAt: string | number;
   /** Contraseña temporal puesta por un administrador: hay que cambiarla antes de usar la cuenta. */
   mustChangePassword?: boolean;
+  /** Rol (docs/PLAN_EDUCADORES.md). Si falta, es 'user'. */
+  role?: 'user' | 'educator' | 'admin';
 }
 export interface ApiSession {
   id: number | string;

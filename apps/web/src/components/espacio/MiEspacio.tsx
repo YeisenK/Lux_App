@@ -184,7 +184,7 @@ export function MiEspacio() {
   const novenasNow = useNovenasInProgress();
   const routines = useRoutines();
   const today = useToday();
-  const { user } = useAccount();
+  const { user, mode } = useAccount();
 
   const counts: EspacioCounts | null = data
     ? {
@@ -217,6 +217,12 @@ export function MiEspacio() {
     <div>
       <Hero week={week} headline={data && !stats.length ? headline(stats, !!user) : user ? 'Tu oración, tus lecturas y tus descargas. Sincronizado con tu cuenta.' : 'Tu oración, tus lecturas y tus descargas. Todo guardado solo en este dispositivo.'} />
       <AccountCard />
+      {mode !== 'off' && user && (
+        <Link href="/educadores/" data-testid="educadores-entry" className="tap card-soft mb-6 flex min-h-[56px] items-center justify-between gap-3">
+          <span><span className="block font-medium">Educadores</span><span className="block text-[13px] text-muted">Material de apoyo para enseñar</span></span>
+          <RowChevron />
+        </Link>
+      )}
       <PreloadNotice compact />
       <Stats stats={stats} />
       <QuickActions

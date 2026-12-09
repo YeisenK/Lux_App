@@ -17,6 +17,8 @@ import { useAccountsMode } from './useAccountsMode';
 import { setGuest, useGuest } from './guest';
 import { ACCOUNT_CACHE_KEY, purgeLocal, signOutFlow, startSync, stopSync } from '../sync/controller';
 import { withBase } from '@/lib/base';
+import { hasEducatorAccess } from './roles';
+import { clearEducatorCache } from '../educators/cache';
 
 export type AccountStatus = 'loading' | 'anon' | 'authed' | 'expired';
 export interface AccountCtx {
@@ -63,6 +65,7 @@ function readCache(): ApiUser | null {
       id: o.id, email: o.email, name: typeof o.name === 'string' ? o.name : null, verified: o.verified === true,
       createdAt: typeof o.createdAt === 'string' || typeof o.createdAt === 'number' ? o.createdAt : '',
       ...(o.mustChangePassword === true ? { mustChangePassword: true } : {}),
+      ...(o.role === 'educator' || o.role === 'admin' ? { role: o.role } : {}),
     };
   } catch {
     return null;
@@ -70,7 +73,7 @@ function readCache(): ApiUser | null {
 }
 const writeCache = (u: ApiUser | null) => {
   try {
-    if (u) localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({ id: u.id, email: u.email, name: u.name, verified: u.verified, createdAt: u.createdAt, ...(u.mustChangePassword ? { mustChangePassword: true } : {}) }));
+    if (u) localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({ id: u.id, email: u.email, name: u.name, verified: u.verified, createdAt: u.createdAt, ...(u.mustChangePassword ? { mustChangePassword: true } : {}), ...(u.role && u.role !== 'user' ? { role: u.role } : {}) }));
     else localStorage.removeItem(ACCOUNT_CACHE_KEY);
   } catch { /* sin almacenamiento */ }
 };
@@ -79,10 +82,13 @@ async function fetchMe(): Promise<MeData> {
   try {
     const { user } = await api.me();
     writeCache(user);
+    // Sin rol de educador, la caché del catálogo se borra (el contenido es solo para educadores).
+    if (!hasEducatorAccess(user)) void clearEducatorCache();
     return { user, offline: false };
   } catch (e) {
     if (isApiError(e) && e.status === 401) {
       writeCache(null);
+      void clearEducatorCache();
       return { user: null, offline: false };
     }
     const cached = readCache();
@@ -153,6 +159,7 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
   const logout = useCallback(async (opts?: { force?: boolean }) => {
     const res = await signOutFlow({ logoutRemote: () => api.logout(), force: opts?.force, userId: qc.getQueryData<MeData>(ME_KEY)?.user?.id });
     if (!res.ok) return res;
+    await clearEducatorCache();
     setMe(null);
     qc.clear();
     // Al salir deja de ser visitante (si lo fue): vuelve a Entrar y elige de nuevo.
@@ -163,6 +170,7 @@ function ActiveProvider({ mode, children }: { mode: AccountsMode; children: Reac
   }, [qc, setMe]);
   const afterDelete = useCallback(async () => {
     await purgeLocal();
+    await clearEducatorCache();
     setMe(null);
     qc.clear();
     setGuest(false);

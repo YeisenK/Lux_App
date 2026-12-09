@@ -1,0 +1,28 @@
+/* Presentaciones: el contenedor de impresión solo existe en papel. */
+.slides-print-root { display: none; }
+.slides-stage .reading { font-size: clamp(1.1rem, 2.6vw, 2rem); max-width: none; }
+.slides-stage .reading h3 { font-size: 1.8em; }
+.slides-stage .reading h4 { font-size: 1.3em; }
+
+@page { size: A4 landscape; margin: 14mm; }
+
+@media print {
+  body.printing-slides > *:not(.slides-print-root) { display: none !important; }
+  body.printing-slides { background: #fff !important; }
+  .slides-print-root { display: block; }
+  .slides-print-root .slide-page {
+    break-after: page;
+    page-break-after: always;
+    min-height: 170mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    color: #000;
+    background: #fff;
+    font-size: 20pt;
+  }
+  .slides-print-root .slide-page:last-child { break-after: auto; page-break-after: auto; }
+  .slides-print-root .reading { max-width: none; color: #000; }
+  .slides-print-root .slide-num { position: absolute; right: 0; bottom: 0; font-size: 11pt; color: #555; }
+}

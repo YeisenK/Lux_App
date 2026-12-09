@@ -34,7 +34,7 @@ Cliente de las cuentas de Lux y motor de sincronización. El contrato de la API 
 
 ## Motor de sincronización (`src/lib/sync/`)
 
-Local primero, sin tocar el esquema de Dexie (sigue en la versión 4).
+Local primero. El motor no toca el esquema de Dexie (la versión 5 solo añade `educatorCache`, que no se sincroniza).
 
 - **Estado** en `localStorage`: `lux.sync.<userId>` = `{ rev, map, lastSyncAt }`, con `map` = `tabla:clave → "hash|updatedAt"`; `lux.sync.owner` = usuario dueño de los datos del dispositivo.
 - **Ciclo** (`engine.ts`): 1) pull desde `rev` (paginado; se aplica con `bulkPut`/`bulkDelete`); 2) diferencias locales frente al mapa (nuevos, cambiados y borrados = tombstones); 3) push por lotes (≤300 cambios y ≤1,2 MB); 4) se actualiza el mapa. Si el servidor rechaza algo por `stale`, se relee todo y se acepta su versión. Nunca se fija `since` al `rev` del POST sin haber hecho pull.
@@ -78,3 +78,11 @@ API_PROXY=http://127.0.0.1:8787 PORT=4620 node scripts/serve-out.mjs
   - Contraseña temporal: añade `E2E_SETUP_TOKEN=<setup_token de la API>` (usa `install.php` por el proxy).
   - App nativa simulada: compila además con `NEXT_PUBLIC_NATIVE_API_BASE=http://127.0.0.1:<puerto API>/api`, pon en la API `'native_origins' => ['http://127.0.0.1:4620']` y añade `E2E_NATIVE_BASE_URL=http://127.0.0.1:4620 E2E_NATIVE_API_BASE=http://127.0.0.1:<puerto API>/api` (la misma web en otro origen, que habla directamente con la API por Bearer).
 - e2e estáticas (modo `off`): `rm -rf .next && pnpm build`, `PORT=46xx node scripts/serve-out.mjs` y `CI=1 E2E_BASE_URL=http://localhost:46xx npx playwright test -c playwright.static.config.ts`.
+
+## Roles, educadores y panel (E2/E3, ver [PLAN_EDUCADORES.md](PLAN_EDUCADORES.md))
+
+- `user.role` (`user` | `educator` | `admin`; si falta, `user`) viaja en `/auth/me` y se recuerda en `lux.account` para el modo sin conexión (`lib/account/roles.ts`).
+- `/educadores/` y `/educadores/item/?id=`: `components/educators/*`, cliente en `lib/educators/*`. Las presentaciones (`kind: 'slides'`) parten el Markdown por líneas `---` (`parseSlides`), se presentan a pantalla completa y se exportan a PDF con `window.print()` y CSS `@media print` (`educators.css`: A4 horizontal, una diapositiva por página).
+- Caché sin conexión: tabla Dexie `educatorCache` (catálogo e items). Se borra al cerrar sesión, al borrar la cuenta, si `me()` ya no da rol, con un 401 o con un 403 del catálogo/item. No entra en la sincronización ni en las copias de seguridad.
+- «Reportar un error»: `mailto:` a `NEXT_PUBLIC_EDU_REPORT_EMAIL` (buzón genérico del proyecto, nunca el correo de una persona). TODO: fijarlo; sin él se muestra un texto en vez del enlace.
+- `/admin/` (`components/admin/*`, cliente `lib/admin/api.ts`): Resumen, Cuentas, Solicitudes y Registro. Sin enlace en menús; en Android redirige a inicio, con cuentas `off` dice «No disponible», sin rol `admin` dice «No tienes acceso». Cada acción POST pide la contraseña (`ConfirmAction`). Nunca se piden ni se muestran los `records` sincronizados.
