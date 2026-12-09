@@ -44,6 +44,33 @@ final class Admin
         return self::summary($id);
     }
 
+    /**
+     * Cambia el rol de una cuenta (`user` | `educator` | `admin`). Es la ÚNICA vía para crear o quitar un administrador
+     * (la web nunca da ni quita `admin`). Queda en `audit_log` (actor nulo = línea de órdenes).
+     *
+     * @return array{id:int,email:string,role:string,previous:string}
+     */
+    public static function setRole(string $email, string $role): array
+    {
+        if (!in_array($role, Roles::ALL, true)) {
+            throw new ApiError(422, 'validation_error', 'El rol debe ser user, educator o admin.');
+        }
+        if (!Roles::ready()) {
+            throw new ApiError(503, 'migration_pending', 'Falta aplicar la migración 004 (php migrate.php).');
+        }
+        $id = self::userId(Validation::email($email));
+        $prev = Db::transaction(static function () use ($id, $role): string {
+            $u = Db::lockUser($id);
+            $prev = Roles::of($u ?? []);
+            $now = time();
+            Db::q('UPDATE users SET role = ?, role_granted_at = ?, role_granted_by = NULL, updated_at = ? WHERE id = ?', [$role, $now, $now, $id]);
+            Roles::audit(null, 'user_role_cli', $id, ['from' => $prev, 'to' => $role], false);
+            return $prev;
+        });
+        $u = Db::one('SELECT id, email FROM users WHERE id = ?', [$id]) ?? [];
+        return ['id' => (int) $u['id'], 'email' => (string) $u['email'], 'role' => $role, 'previous' => $prev];
+    }
+
     private static function userId(string $email): int
     {
         $u = Db::one('SELECT id FROM users WHERE email = ?', [$email]);

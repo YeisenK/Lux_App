@@ -59,7 +59,33 @@ Todas las peticiones y respuestas son JSON. Los errores tienen la forma `{ "erro
 | `POST /api/sync` | `{ changes: [{ table, key, data, updatedAt, deleted }] }` | `{ rev, applied, rejected: [{ table, key, reason }] }` |
 | `GET /api/health` | | `{ ok: true, db: true }` |
 
-`user` tiene la forma `{ id, email, name, verified, createdAt }` y, solo si hay que cambiar la contraseña, `mustChangePassword: true`.
+`user` tiene la forma `{ id, email, name, verified, createdAt, role }` (`role`: `user` | `educator` | `admin`; siempre `user` si la migración 004 no está aplicada) y, solo si hay que cambiar la contraseña, `mustChangePassword: true`.
+
+**Roles, educadores y administración (migración 004).** Detalle y decisiones en `PLAN_EDUCADORES.md`. Todas exigen sesión (`401`) y rol suficiente (`403 forbidden`); sin la migración 004 responden `503 migration_pending` (el resto de la API no cambia). Con el cambio de contraseña obligatorio pendiente, `403 password_change_required` como siempre.
+
+| Método y ruta | Rol | Cuerpo / respuesta |
+|---|---|---|
+| `GET /api/educator/request` | verificado | `{ request: { status, institution, level, reason, note, createdAt } \| null }` (la última) |
+| `POST /api/educator/request` | verificado, rol `user` | `{ institution (190), level (60), reason (2000) }` → `201 { request }`; `409 request_pending` / `already_educator`; `403 email_not_verified`; 3 al día; avisa por correo a los administradores |
+| `GET /api/educator/catalog` | educator, admin | `{ items: [{ id, kind: topic\|source\|slides, title, summary, tags, status: draft\|review, updatedAt }] }` |
+| `GET /api/educator/item?id=` | educator, admin | `{ item: { …, body, sources: [{ label, url }] } }`; `id` con formato `[a-z0-9][a-z0-9_-]{0,63}` (`422`) y presente en `index.json` (`404`) |
+| `GET /api/admin/stats` | admin | `{ users, verified, educators, admins, pendingRequests, active30d, signupsByWeek: [{ week: '2026-W49', count }] }` (12 semanas) |
+| `GET /api/admin/users?q=&role=&verified=&page=` | admin | `{ total, page, pageSize: 50, users: [{ id, email, name, role, verified, createdAt, lastSeenAt, sessions }] }` |
+| `GET /api/admin/user?id=` | admin | `{ user (+ roleGrantedAt), sessions: [{ id, label, userAgent, ip, lastSeenAt, createdAt }], requests }` |
+| `POST /api/admin/user/role` | admin + `password` | `{ id, role: user\|educator, password }` → `{ user }`. `admin` no se da ni se quita por web (`403`), ni se puede tocar el propio rol |
+| `POST /api/admin/user/verify` | admin + `password` | `{ id, password }` → `{ user }` |
+| `POST /api/admin/user/logout-all` | admin + `password` | `{ id, password }` → `{ ok: true, closed }` |
+| `GET /api/admin/requests?status=` | admin | `pending` (por defecto) \| `approved` \| `rejected` \| `all` → `{ requests: [{ id, user: { id, email, name }, institution, level, reason, status, note, createdAt, decidedAt }] }` |
+| `POST /api/admin/request/decide` | admin + `password` | `{ id, approve: boolean, note?, password }` → `{ request }`; aprobar = rol `educator` y correo; `409 already_decided` |
+| `GET /api/admin/audit?page=` | admin | `{ total, page, pageSize: 50, entries: [{ id, actor: { id, email } \| null, action, target: { id, email } \| null, detail, createdAt }] }` |
+
+Seguridad de estas rutas:
+- el único modo de crear o quitar un administrador es `php admin.php user:set-role <correo> <user|educator|admin>` (anota en `audit_log` con actor nulo);
+- cada `POST /admin/*` pide la contraseña del administrador (`403 invalid_password`, mismo límite de intentos que borrar la cuenta) y anota la acción en `audit_log` en la misma transacción;
+- límites (`rate_limits`): `educator_request` 3/día por cuenta, `educator_read` 120/min, `admin_read` 300/min y `admin_write` 60/h por administrador;
+- el panel nunca consulta `records` ni hashes de contraseña (los `SELECT` nombran columnas);
+- el contenido de educadores vive en `educator_content_dir` (fuera de la web y del repositorio; por defecto el de prueba `apps/api/educator-content.example/`), nunca se empaqueta en `dist-hostinger` y el `.htaccess` lo bloquea;
+- `audit_log` no tiene claves foráneas: sobrevive al borrado de cuentas (solo guarda ids, acciones y la IP del administrador); `educator_requests` se borra en cascada con la cuenta.
 
 **Cambio de contraseña obligatorio.** `users.must_change_password` (migración 003) se activa cuando un administrador pone una contraseña temporal (`php admin.php user:set-password <correo> --temporary`, o `install.php` con el `setup_token`: ver `DESPLIEGUE_HOSTINGER.md`). Con él activo, la sesión solo sirve para `/auth/me`, `/auth/logout`, `/auth/logout-all`, `/auth/change-password` y `/health`; todo lo demás responde `403 password_change_required`. Cambiarla (o restablecerla por correo) lo desactiva.
 

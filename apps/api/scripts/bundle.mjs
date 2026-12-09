@@ -8,6 +8,9 @@
 //   dist-hostinger/api/migrate.php  migración por SSH (bloqueado desde la web por api/.htaccess)
 //   dist-hostinger/api/admin.php    administración de cuentas por SSH (ídem)
 //
+// NO se empaqueta ningún contenido de educadores (ni siquiera educator-content.example/): el real vive fuera del
+// repositorio y de la web (config `educator_content_dir`, p. ej. domains/yeisen.dev/lux-educadores/) y se sube a mano.
+//
 // La web estática (apps/web/out) se copia aparte a dist-hostinger/ (ver docs/DESPLIEGUE_HOSTINGER.md).
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';

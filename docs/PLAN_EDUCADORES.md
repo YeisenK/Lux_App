@@ -48,6 +48,18 @@ Límite de peticiones en `/educator/request` (3/día) y `/admin/*`.
 Contenido de educadores: directorio con `index.json` (lista de items sin `body`) y `items/<id>.md` con *frontmatter*.
 `apps/api/educator-content.example/` trae 2-3 items de prueba para tests y desarrollo.
 
+### E1: implementado (2026-12-08)
+
+Sin desviaciones del contrato; la tabla detallada con los códigos de error está en `PLAN_WEB_MULTIUSUARIO.md` (apartado 3). Concreciones donde el contrato no decía la forma exacta de la respuesta:
+- `POST /admin/user/role` y `/admin/user/verify` → `{ user }` (misma forma que en `/admin/users`); `POST /admin/user/logout-all` → `{ ok: true, closed }`; `POST /admin/request/decide` → `{ request }` (con `user`, `note` y `decidedAt`).
+- `GET /admin/audit` → `{ total, page, pageSize, entries }`, con `actor` y `target` como `{ id, email } | null` y `detail` como objeto; `GET /admin/users` y `/admin/audit` pagan 50 por página.
+- `GET /admin/requests?status=` admite `pending` (por defecto), `approved`, `rejected` y `all`.
+- Sin migración 004: `/auth/me` da `role: 'user'` y todas las rutas de `/admin` y `/educator` (incluida `GET /educator/request`) responden `503 migration_pending` (`401` si no hay sesión). El frontend debe tratar ese 503 como «función no disponible todavía».
+- Errores nuevos: `403 forbidden`, `403 invalid_password` (reautenticación), `403 email_not_verified`, `409 request_pending`, `409 already_educator`, `409 already_decided`, `404 user_not_found`, `404 request_not_found`, `429 rate_limited`.
+- Una persona `admin` también puede leer el catálogo de educadores. Los avisos de solicitud van a todos los administradores verificados y, si se configura, a `admin_notify_email`.
+- Contenido: `educator_content_dir` (por defecto `apps/api/educator-content.example/`, 3 items de PRUEBA). `index.json` manda en los metadatos (`id`, `kind`, `title`, `summary`, `tags`, `status`, `updatedAt`); el `.md` aporta `body` y, en el frontmatter, `sources:` como líneas `  - Etiqueta | https://url` (solo http/https). Solo se sirven ids presentes en `index.json`.
+- Despliegue: la migración 004 se aplica a mano (`php migrate.php` o `install.php`); después, crear el administrador con `php admin.php user:set-role <correo> admin`. El empaquetado (`bundle.mjs`) no sube ningún contenido de educadores: el real se copia a mano a la ruta de `educator_content_dir`.
+
 ## E2. Panel `/admin/` (web)
 
 `app/admin/page.tsx` + `components/admin/*`: Resumen (tarjetas + gráfico de altas), Cuentas (tabla, búsqueda, filtros, detalle con acciones y confirmación + contraseña), Solicitudes, Registro. Sin enlace en el menú; en Android no existe (redirige a inicio). Sin rol admin → «No tienes acceso».

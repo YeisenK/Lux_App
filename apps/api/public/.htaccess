@@ -19,6 +19,8 @@ DirectoryIndex index.php
   # Código, migraciones y datos nunca se sirven, aunque el servidor ignore los .htaccess «Require all denied»
   # de esas carpetas (defensa en profundidad: mod_rewrite lo entienden Apache y LiteSpeed por igual).
   RewriteRule ^(?:src|migrations|var)(?:/|$) - [R=404,L]
+  # Contenido de educadores (también el de ejemplo): solo lo sirve la API tras comprobar el rol
+  RewriteRule ^educator-content[^/]*(?:/|$) - [R=404,L]
   # Ningún .php salvo los dos puntos de entrada (migrate.php, admin.php, router-dev.php, config*.php…)
   RewriteCond %{REQUEST_URI} \.php$ [NC]
   RewriteCond %{REQUEST_URI} !(?:^|/)(?:index|install)\.php$

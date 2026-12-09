@@ -1,6 +1,6 @@
 # Política de privacidad / Privacy Policy
 
-Última actualización / Last updated: 2026-12-07
+Última actualización / Last updated: 2026-12-08
 
 ## Español
 
@@ -23,6 +23,11 @@ Si creas una cuenta para sincronizar, nuestro servidor (alojado en Hostinger, co
 - **Tu contraseña**, únicamente como resumen criptográfico (hash Argon2id); nunca en claro.
 - **Los datos que sincronizas**: marcadores, subrayados y notas, historial y posición de lectura, ajustes, favoritos, rutinas y su registro, progreso de novenas y rosarios, colecciones, la lista de libros importados (título y metadatos, no los archivos) y las **entradas de tu diario**. El diario se guarda en el servidor sin cifrado de extremo a extremo; si prefieres que no salga del dispositivo, no uses la cuenta o no escribas ahí nada que no quieras sincronizar.
 - **Datos de las sesiones**: dirección IP, navegador o dispositivo (user agent) y fechas de inicio de sesión, para que puedas ver y cerrar tus sesiones activas y para proteger la cuenta frente a abusos.
+
+- **Rol de la cuenta**: toda cuenta es de tipo «usuario». Si pides acceso a la sección para educadores (opcional), guardamos tu **solicitud** (centro, nivel, motivo que escribas, estado y fechas) y, si se aprueba, el rol «educador» con su fecha. Se envía un correo al administrador cuando llega la solicitud y a ti cuando se resuelve. Se borra al borrar la cuenta.
+- **Registro de acciones de administración**: las acciones del administrador sobre cuentas (cambiar un rol, verificar un correo, cerrar sesiones, resolver una solicitud) quedan anotadas con la fecha, la cuenta afectada y la IP del administrador, para poder auditarlas. No incluye contraseñas ni datos sincronizados.
+
+**Qué ve la persona administradora**: desde un panel privado solo ve datos de la cuenta: **correo, nombre, rol, fechas de alta y de último uso, y tus sesiones activas** (dispositivo/navegador, IP y fechas), además de tus solicitudes de educador. **Nunca** ve lo que sincronizas (marcadores, notas, diario, ajustes…): el panel no puede leerlo. No puede ver tu contraseña, y para cada cambio tiene que volver a introducir la suya.
 
 Estos datos se usan **solo** para el funcionamiento de la cuenta y la sincronización. **No se venden ni se comparten con terceros**, salvo los proveedores que alojan y protegen el servicio (Hostinger y Cloudflare), y lo que exija la ley. Todo viaja cifrado (HTTPS).
 
@@ -57,6 +62,11 @@ If you create an account to sync, our server (hosted at Hostinger, behind Cloudf
 - **Your password**, only as a cryptographic hash; never in plain text.
 - **The data you sync**: bookmarks, highlights and notes, reading history and position, settings, favorites, routines and their log, novena and rosary progress, collections, the list of imported books (title and metadata, not the files) and your **journal entries**. The journal is stored on the server without end-to-end encryption.
 - **Session data**: IP address, browser/device (user agent) and sign-in dates, so you can see and close your active sessions and to protect the account from abuse.
+
+- **Account role**: every account is a regular "user". If you ask for access to the educators section (optional), we store your **request** (institution, level, the reason you write, status and dates) and, if approved, the "educator" role with its date. An email is sent to the administrator when the request arrives and to you when it is resolved. It is deleted when you delete your account.
+- **Administration action log**: administrator actions on accounts (changing a role, verifying an email, closing sessions, resolving a request) are recorded with the date, the affected account and the administrator's IP, so they can be audited. It contains no passwords or synced data.
+
+**What the administrator can see**: from a private panel, only account data: **email, name, role, sign-up and last-use dates, and your active sessions** (device/browser, IP and dates), plus your educator requests. They **never** see what you sync (bookmarks, notes, journal, settings…): the panel cannot read it. They cannot see your password, and must re-enter their own for every change.
 
 This data is used **only** to run your account and sync. **It is not sold or shared with third parties**, except the providers that host and protect the service (Hostinger and Cloudflare) and where required by law. Everything travels encrypted (HTTPS).
 

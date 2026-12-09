@@ -1,0 +1,8 @@
+# Acceso web denegado: este directorio solo lo lee PHP (la API lo sirve tras comprobar el rol).
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

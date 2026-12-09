@@ -5,6 +5,7 @@ declare(strict_types=1);
 //
 //   php admin.php user:set-password <correo> --temporary [--verify] [--config=ruta]   (lee la contraseña de STDIN)
 //   php admin.php user:verify <correo> [--config=ruta]
+//   php admin.php user:set-role <correo> <user|educator|admin> [--config=ruta]   (único modo de crear un administrador)
 //
 // Ejemplo: printf '%s' 'Contraseña-temporal-1' | php admin.php user:set-password ana@example.com --temporary --verify
 // La contraseña nunca va en la línea de órdenes (quedaría en el historial y en la lista de procesos).
@@ -30,7 +31,8 @@ function lux_admin_usage(): never
 {
     fwrite(STDERR, "Uso:\n"
         . "  php admin.php user:set-password <correo> --temporary [--verify]   (contraseña por STDIN)\n"
-        . "  php admin.php user:verify <correo>\n");
+        . "  php admin.php user:verify <correo>\n"
+        . "  php admin.php user:set-role <correo> <user|educator|admin>\n");
     exit(2);
 }
 
@@ -40,7 +42,7 @@ try {
     Lux\App::boot($root);
     $cmd = $args[0] ?? '';
     $email = $args[1] ?? '';
-    if ($email === '' || count($args) !== 2) {
+    if ($email === '' || count($args) !== ($cmd === 'user:set-role' ? 3 : 2)) {
         lux_admin_usage();
     }
     if ($cmd === 'user:set-password') {
@@ -58,6 +60,9 @@ try {
     } elseif ($cmd === 'user:verify') {
         $r = Lux\Admin::verify($email);
         fwrite(STDOUT, "Correo verificado: {$r['email']}\n");
+    } elseif ($cmd === 'user:set-role') {
+        $r = Lux\Admin::setRole($email, (string) $args[2]);
+        fwrite(STDOUT, "Rol de {$r['email']}: {$r['previous']} -> {$r['role']}\n");
     } else {
         lux_admin_usage();
     }

@@ -71,6 +71,8 @@ final class Auth
             'name' => $u['name'] !== null && $u['name'] !== '' ? (string) $u['name'] : null,
             'verified' => $u['email_verified_at'] !== null,
             'createdAt' => gmdate('c', (int) $u['created_at']),
+            // Sin la migración 004 no hay columna: todos son «user» (ver Roles).
+            'role' => Roles::of($u),
         ] + ((int) ($u['must_change_password'] ?? 0) === 1 ? ['mustChangePassword' => true] : []);
     }
 
@@ -289,7 +291,7 @@ final class Auth
     // ---------- Auxiliares ----------
 
     /** Comprueba la contraseña actual del usuario con límite de intentos. */
-    private static function checkPassword(array $user, mixed $given): void
+    public static function checkPassword(array $user, mixed $given): void
     {
         $key = (string) $user['id'];
         RateLimit::hit('password_user', $key); // se anota antes de comprobar (sin carreras); un acierto lo borra

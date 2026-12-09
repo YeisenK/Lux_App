@@ -1,0 +1,32 @@
+{
+  "_aviso": "CONTENIDO DE PRUEBA. Solo sirve para desarrollo y tests. El contenido real vive fuera del repositorio (config: educator_content_dir).",
+  "items": [
+    {
+      "id": "ejemplo-tema",
+      "kind": "topic",
+      "title": "[EJEMPLO] Tema de prueba: la ley natural",
+      "summary": "Texto de relleno para probar el catálogo. No es contenido real.",
+      "tags": ["ejemplo", "filosofía"],
+      "status": "draft",
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "ejemplo-fuente",
+      "kind": "source",
+      "title": "[EJEMPLO] Fuente de prueba",
+      "summary": "Ficha de fuente inventada para probar el catálogo. No es contenido real.",
+      "tags": ["ejemplo", "fuentes"],
+      "status": "review",
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "ejemplo-presentacion",
+      "kind": "slides",
+      "title": "[EJEMPLO] Presentación de prueba",
+      "summary": "Tres diapositivas de relleno separadas por «---». No es contenido real.",
+      "tags": ["ejemplo", "presentación"],
+      "status": "draft",
+      "updatedAt": "2026-12-08"
+    }
+  ]
+}

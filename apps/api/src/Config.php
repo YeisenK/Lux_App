@@ -26,6 +26,10 @@ final class Config
             'setup_token' => '',
             'log_file' => null,
             'quota_bytes' => 50 * 1024 * 1024,
+            // Contenido para educadores (index.json + items/<id>.md). Fuera de la web y del repositorio público;
+            // por defecto, el contenido de PRUEBA del repositorio. Relativa a la raíz de la API, o absoluta.
+            'educator_content_dir' => 'educator-content.example',
+            'admin_notify_email' => null,    // correo extra para avisar de solicitudes (además de los administradores)
             'cookie_secure' => null,         // null = automático (Secure salvo en localhost por loopback)
             'ip_header' => null,             // p. ej. 'HTTP_CF_CONNECTING_IP' detrás de Cloudflare
             // Solo se lee `ip_header` si la conexión viene de uno de estos rangos (CIDR) o de 'cloudflare';
@@ -66,6 +70,9 @@ final class Config
                 'forgot_ip' => [10, 3600], 'forgot_email' => [3, 3600],
                 'resend_user' => [3, 3600], 'resend_cooldown' => [1, 60],
                 'password_user' => [10, 900], 'reset_ip' => [20, 900], 'verify_ip' => [30, 900],
+                'educator_request' => [3, 86400],                   // por cuenta
+                'educator_read' => [120, 60],                      // catálogo y fichas, por cuenta
+                'admin_read' => [300, 60], 'admin_write' => [60, 3600], // /admin/*, por administrador
                 'setup_ip' => [10, 3600],    // intentos fallidos de install.php
             ],
             'limits' => [

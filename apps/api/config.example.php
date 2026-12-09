@@ -39,6 +39,11 @@ return [
         // 'dir' => __DIR__ . '/var/mail',
     ],
 
+    // Sección de educadores: directorio con index.json e items/<id>.md, FUERA de public_html y del repositorio.
+    // Por defecto se usa el contenido de PRUEBA del repositorio (apps/api/educator-content.example).
+    // 'educator_content_dir' => '/home/USUARIO/domains/tu-dominio.com/lux-educadores',
+    // 'admin_notify_email' => 'tu@correo.com',  // aviso extra de solicitudes (además de los administradores)
+
     // Opcionales (valores por defecto entre paréntesis):
     // 'cookie_secure' => null,                  // null = Secure salvo en localhost (y conexión por loopback)
     // 'ip_header' => 'HTTP_CF_CONNECTING_IP',   // IP real tras un proxy; solo se lee si la conexión viene
