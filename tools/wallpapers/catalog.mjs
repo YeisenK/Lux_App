@@ -9,6 +9,8 @@
  */
 export const WALLPAPERS = [
   // ── Jesucristo
+  { id: 'pantocrator-sinai', cat: 'cristo', file: 'Spas vsederzhitel sinay.jpg', title: 'Cristo Pantocrátor del Sinaí', artist: 'Anónimo (monasterio de Santa Catalina del Sinaí)', year: 'siglo VI', focus: [50, 40] },
+  { id: 'deesis-santa-sofia', cat: 'cristo', file: 'Christ Pantocrator Deesis mosaic Hagia Sophia.jpg', title: 'Cristo de la Déesis (mosaico de Santa Sofía)', artist: 'Anónimo (Constantinopla)', year: 'h. 1261', focus: [50, 45], maxUpscale: 1.02 },
   { id: 'zurbaran-cristo-crucificado', cat: 'cristo', file: 'Francisco de Zurbarán - Christ Crucified - Google Art Project.jpg', title: 'Cristo crucificado', artist: 'Francisco de Zurbarán y taller', year: '1655', focus: [50, 45] },
   { id: 'greco-cristo-en-la-cruz', cat: 'cristo', file: 'El Greco (Domenico Theotocopuli) - Christ on the Cross - Google Art Project.jpg', title: 'Cristo en la cruz', artist: 'El Greco', year: 'h. 1600-1610', focus: [50, 45] },
   { id: 'greco-cristo-salvador', cat: 'cristo', file: 'El Greco - Christ as Saviour - Google Art Project.jpg', title: 'Cristo Salvador', artist: 'El Greco', year: 'h. 1610-1614', focus: [50, 45] },
@@ -19,6 +21,7 @@ export const WALLPAPERS = [
   { id: 'murillo-adoracion-magos', cat: 'cristo', file: 'Bartolomé Esteban Murillo - Adoration of the Magi - Google Art Project.jpg', title: 'La Adoración de los Magos', artist: 'Bartolomé Esteban Murillo', year: 'h. 1655-1660', focus: [50, 50] },
   { id: 'murillo-huida-egipto', cat: 'cristo', file: 'Bartolomé Esteban Murillo - The Flight into Egypt - Google Art Project.jpg', title: 'La huida a Egipto', artist: 'Bartolomé Esteban Murillo', year: 'h. 1647-1650', focus: [50, 50] },
   // ── Virgen María
+  { id: 'virgen-vladimir', cat: 'virgen', file: 'Virgin of Vladimir.jpg', title: 'Virgen de Vladímir', artist: 'Anónimo (Constantinopla)', year: 'siglo XII', focus: [50, 40] },
   { id: 'murillo-inmaculada-venerables', cat: 'virgen', file: 'Immaculate Conception of the Venerable Ones - leveled.jpg', title: 'Inmaculada Concepción de los Venerables', artist: 'Bartolomé Esteban Murillo', year: '1678', focus: [50, 45] },
   { id: 'guadalupe', cat: 'virgen', file: '1531 Nuestra Señora de Guadalupe anagoria.jpg', title: 'Nuestra Señora de Guadalupe', artist: 'Imagen de la tilma de san Juan Diego', year: '1531', focus: [50, 50], desktopCrop: [3, 0, 94, 95] },
   { id: 'rafael-madonna-sixtina', cat: 'virgen', file: 'Raphael - The Sistine Madonna - Google Arts & Culture.jpg', title: 'La Virgen de San Sixto', artist: 'Rafael', year: '1512-1513', focus: [50, 45] },

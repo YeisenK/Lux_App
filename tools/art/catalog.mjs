@@ -6,6 +6,12 @@
 //         Se detectó con un detector de caras (YuNet) y se revisó a ojo con montajes; sin `face` se usa `focus`.
 // Claves: set:, mystery:, novena:, moment:, category:, home:default, prayer:<id>, book:<packId>.
 export const CATALOG = [
+  // Iconos (tradición bizantina y rusa): clave icono:<id> → categoría «Iconos» de la Galería.
+  {keys:["icono:pantocrator-sinai"], file:"Spas vsederzhitel sinay.jpg", title:"Cristo Pantocrátor del Sinaí", artist:"Anónimo (monasterio de Santa Catalina del Sinaí)", year:"s. VI", focus:"50% 35%", face:"50% 30%"},
+  {keys:["icono:trinidad-rublev"], file:"Andrej Rublëv 001.jpg", title:"La Trinidad (la hospitalidad de Abrahán)", artist:"Andréi Rubliov", year:"h. 1411-1425", focus:"50% 40%", face:"50% 30%"},
+  {keys:["icono:deesis-santa-sofia"], file:"Christ Pantocrator Deesis mosaic Hagia Sophia.jpg", title:"Cristo de la Déesis (mosaico de Santa Sofía)", artist:"Anónimo (Constantinopla)", year:"h. 1261", focus:"50% 35%", face:"50% 33%"},
+  {keys:["icono:virgen-vladimir"], file:"Virgin of Vladimir.jpg", title:"Virgen de Vladímir (Theotokos de la ternura)", artist:"Anónimo (Constantinopla)", year:"s. XII", focus:"50% 35%", face:"50% 30%"},
+  {keys:["icono:virgen-kazan"], file:"Kazanskaya.jpg", title:"Virgen de Kazán", artist:"Anónimo (tradición rusa)", year:"s. XVI", focus:"50% 35%", face:"50% 32%"},
   // La Virgen vence a la serpiente (Gn 3,15; Ap 12): clave virgen:<id> → categoría «Virgen María» de la Galería.
   {keys:["virgen:madonna-palafrenieri"], file:"Caravaggio - La Madonna dei Palafrenieri, 1605, 110.jpg", title:"La Madonna dei Palafrenieri", artist:"Caravaggio", year:"1605-1606", focus:"50% 40%", face:"45% 25%"},
   {keys:["virgen:mujer-apocalipsis-rubens"], file:"Peter Paul Rubens - The Virgin as the Woman of the Apocalypse - 85.PB.146 - J. Paul Getty Museum.jpg", title:"La Virgen como Mujer del Apocalipsis", artist:"Pedro Pablo Rubens", year:"h. 1623-1624", focus:"50% 40%"},

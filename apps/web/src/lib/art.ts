@@ -39,6 +39,91 @@ export function cleanArtist(raw: string | undefined | null): string {
 const ENTRIES: ArtEntry[] = [
   {
     "keys": [
+      "icono:pantocrator-sinai"
+    ],
+    "src": "/art/icono-pantocrator-sinai.webp",
+    "title": "Cristo Pantocrátor del Sinaí",
+    "artist": "Anónimo (monasterio de Santa Catalina del Sinaí)",
+    "year": "s. VI",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.425
+    ]
+  },
+  {
+    "keys": [
+      "icono:trinidad-rublev"
+    ],
+    "src": "/art/icono-trinidad-rublev.webp",
+    "title": "La Trinidad (la hospitalidad de Abrahán)",
+    "artist": "Andréi Rubliov",
+    "year": "h. 1411-1425",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrej_Rubl%C3%ABv_001.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%",
+    "ratio": 0.811,
+    "poi": [
+      0.5,
+      0.3
+    ]
+  },
+  {
+    "keys": [
+      "icono:deesis-santa-sofia"
+    ],
+    "src": "/art/icono-deesis-santa-sofia.webp",
+    "title": "Cristo de la Déesis (mosaico de Santa Sofía)",
+    "artist": "Anónimo (Constantinopla)",
+    "year": "h. 1261",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christ_Pantocrator_Deesis_mosaic_Hagia_Sophia.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.335
+    ]
+  },
+  {
+    "keys": [
+      "icono:virgen-vladimir"
+    ],
+    "src": "/art/icono-virgen-vladimir.webp",
+    "title": "Virgen de Vladímir (Theotokos de la ternura)",
+    "artist": "Anónimo (Constantinopla)",
+    "year": "s. XII",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgin_of_Vladimir.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.35
+    ]
+  },
+  {
+    "keys": [
+      "icono:virgen-kazan"
+    ],
+    "src": "/art/icono-virgen-kazan.webp",
+    "title": "Virgen de Kazán",
+    "artist": "Anónimo (tradición rusa)",
+    "year": "s. XVI",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kazanskaya.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.337
+    ]
+  },
+  {
+    "keys": [
       "virgen:madonna-palafrenieri"
     ],
     "src": "/art/virgen-madonna-palafrenieri.webp",
@@ -98,7 +183,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.46,
-      0.28
+      0.282
     ]
   },
   {
@@ -151,7 +236,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.45,
-      0.328
+      0.322
     ]
   },
   {
@@ -273,7 +358,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.42,
-      0.166
+      0.169
     ]
   },
   {
@@ -461,7 +546,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.52,
-      0.365
+      0.375
     ]
   },
   {
@@ -607,7 +692,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.31,
-      0.355
+      0.343
     ]
   },
   {
@@ -644,7 +729,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.48,
-      0.18
+      0.176
     ]
   },
   {
@@ -680,7 +765,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.83,
     "poi": [
       0.45,
-      0.36
+      0.379
     ]
   },
   {
@@ -770,7 +855,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.42,
-      0.163
+      0.164
     ]
   },
   {
@@ -1256,7 +1341,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.16,
-      0.492
+      0.502
     ]
   },
   {
@@ -1632,7 +1717,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.43,
-      0.243
+      0.242
     ]
   },
   {
@@ -2033,7 +2118,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.47,
-      0.297
+      0.295
     ]
   },
   {
@@ -2098,7 +2183,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.45,
-      0.285
+      0.289
     ]
   },
   {
@@ -2200,7 +2285,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.55,
-      0.485
+      0.484
     ]
   },
   {
@@ -2523,7 +2608,7 @@ const ENTRIES: ArtEntry[] = [
     "focus": "50% 50%",
     "ratio": 1.333,
     "poi": [
-      0.444,
+      0.44,
       0.43
     ]
   },
@@ -2558,7 +2643,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.56,
-      0.214
+      0.217
     ]
   },
   {
@@ -2592,7 +2677,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.806,
     "poi": [
       0.35,
-      0.29
+      0.296
     ]
   },
   {
@@ -3119,7 +3204,7 @@ const ENTRIES: ArtEntry[] = [
     "focus": "50% 40%",
     "ratio": 1.332,
     "poi": [
-      0.746,
+      0.749,
       0.38
     ]
   },
@@ -3235,7 +3320,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.32,
-      0.541
+      0.547
     ]
   },
   {
@@ -3588,7 +3673,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.72,
-      0.311
+      0.314
     ]
   },
   {
@@ -3604,7 +3689,7 @@ const ENTRIES: ArtEntry[] = [
     "focus": "50% 40%",
     "ratio": 1.333,
     "poi": [
-      0.223,
+      0.219,
       0.71
     ]
   },
@@ -3707,7 +3792,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.834,
     "poi": [
       0.52,
-      0.43
+      0.482
     ]
   },
   {
@@ -3907,7 +3992,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.44,
-      0.275
+      0.27
     ]
   },
   {
@@ -3958,7 +4043,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.55,
-      0.291
+      0.294
     ]
   },
   {
@@ -4022,7 +4107,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.58,
-      0.573
+      0.514
     ]
   },
   {
@@ -4039,7 +4124,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.43,
-      0.26
+      0.258
     ]
   },
   {
@@ -4098,7 +4183,7 @@ const ENTRIES: ArtEntry[] = [
     "focus": "50% 40%",
     "ratio": 1.332,
     "poi": [
-      0.589,
+      0.59,
       0.56
     ]
   },
@@ -4163,7 +4248,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.49,
-      0.288
+      0.286
     ]
   },
   {
@@ -4231,7 +4316,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.47,
-      0.273
+      0.265
     ]
   },
   {
@@ -4546,7 +4631,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.799,
     "poi": [
       0.29,
-      0.579
+      0.581
     ]
   },
   {
@@ -5182,7 +5267,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.23,
-      0.076
+      0.077
     ]
   },
   {
@@ -5345,7 +5430,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.52,
-      0.301
+      0.29
     ]
   },
   {
@@ -7275,7 +7360,7 @@ const ENTRIES: ArtEntry[] = [
     "focus": "65% 55%",
     "ratio": 1.334,
     "poi": [
-      0.418,
+      0.428,
       0.27
     ]
   },
@@ -7476,7 +7561,7 @@ const ENTRIES: ArtEntry[] = [
     "ratio": 0.8,
     "poi": [
       0.5,
-      0.35
+      0.324
     ]
   },
   {
@@ -8108,8 +8193,8 @@ export function fullResUrl(art: Pick<Art, 'sourceUrl'>): string {
   return m ? `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}` : art.sourceUrl;
 }
 
-export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Santos' | 'Virgen María' | 'Libros' | 'Otras';
-export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Santos', 'Virgen María', 'Libros', 'Otras'];
+export type GalleryCategory = 'Rosario' | 'Oraciones' | 'Novenas' | 'Santos' | 'Virgen María' | 'Iconos' | 'Libros' | 'Otras';
+export const GALLERY_CATEGORIES: GalleryCategory[] = ['Rosario', 'Oraciones', 'Novenas', 'Santos', 'Virgen María', 'Iconos', 'Libros', 'Otras'];
 
 export interface GalleryWork extends Art {
   category: GalleryCategory;
@@ -8124,6 +8209,7 @@ function categoryOf(keys: string[]): GalleryCategory {
   if (k.startsWith('novena:')) return 'Novenas';
   if (k.startsWith('saint:')) return 'Santos';
   if (k.startsWith('virgen:')) return 'Virgen María';
+  if (k.startsWith('icono:')) return 'Iconos';
   if (k.startsWith('book:')) return 'Libros';
   return 'Otras';
 }

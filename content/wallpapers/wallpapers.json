@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generatedAt": "2026-12-08",
+ "generatedAt": "2026-12-09",
  "width": 1440,
  "height": 3120,
  "categories": [
@@ -22,6 +22,52 @@
   }
  ],
  "items": [
+  {
+   "id": "pantocrator-sinai",
+   "category": "cristo",
+   "title": "Cristo Pantocrátor del Sinaí",
+   "artist": "Anónimo (monasterio de Santa Catalina del Sinaí)",
+   "year": "siglo VI",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg",
+   "file": "pantocrator-sinai.jpg",
+   "thumb": "thumbs/pantocrator-sinai.webp",
+   "width": 1440,
+   "height": 3120,
+   "bytes": 1268716,
+   "sha256": "31ffb5bbe541f6e8cda922a30d756fb29cbb493e8b68aba83b567b4119cbff5e",
+   "desktop": {
+    "file": "desktop/pantocrator-sinai.jpg",
+    "thumb": "desktop/thumbs/pantocrator-sinai.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 654283,
+    "sha256": "bc5dddfe64fd12e473c51b2093b1f4e531c53028b55cdc6e49400897e5c19e3c"
+   }
+  },
+  {
+   "id": "deesis-santa-sofia",
+   "category": "cristo",
+   "title": "Cristo de la Déesis (mosaico de Santa Sofía)",
+   "artist": "Anónimo (Constantinopla)",
+   "year": "h. 1261",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christ_Pantocrator_Deesis_mosaic_Hagia_Sophia.jpg",
+   "file": "deesis-santa-sofia.jpg",
+   "thumb": "thumbs/deesis-santa-sofia.webp",
+   "width": 1440,
+   "height": 3120,
+   "bytes": 2147991,
+   "sha256": "a4ad0124e1fa20898ff2a68e6e421595f5bade1a5a2f287b37b03ed97349dbe6",
+   "desktop": {
+    "file": "desktop/deesis-santa-sofia.jpg",
+    "thumb": "desktop/thumbs/deesis-santa-sofia.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1451035,
+    "sha256": "acc6c7ebcd906b5760097e99eb92a23d34b0815ff59edc853ab0850d70cd6912"
+   }
+  },
   {
    "id": "zurbaran-cristo-crucificado",
    "category": "cristo",
@@ -227,6 +273,29 @@
     "height": 2160,
     "bytes": 928290,
     "sha256": "f67c705325322bd2917c5c4b2ec3b81047e38498d6efb9c7e7877375574a90a8"
+   }
+  },
+  {
+   "id": "virgen-vladimir",
+   "category": "virgen",
+   "title": "Virgen de Vladímir",
+   "artist": "Anónimo (Constantinopla)",
+   "year": "siglo XII",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgin_of_Vladimir.jpg",
+   "file": "virgen-vladimir.jpg",
+   "thumb": "thumbs/virgen-vladimir.webp",
+   "width": 1440,
+   "height": 3120,
+   "bytes": 3331655,
+   "sha256": "74374238e795b8ff5ffb5563ebfd7b3c53ae1da10d2f8fe883249f7d454cfb3f",
+   "desktop": {
+    "file": "desktop/virgen-vladimir.jpg",
+    "thumb": "desktop/thumbs/virgen-vladimir.webp",
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1578760,
+    "sha256": "e8b695d5b39cf9383eb1accc406c309f0f42eecc8ee78526f64f4a11432ff710"
    }
   },
   {
