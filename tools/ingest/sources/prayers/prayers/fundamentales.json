@@ -242,6 +242,56 @@
     "minutes": 3
   },
   {
+    "id": "confiteor",
+    "title": "Yo confieso (Confiteor)",
+    "altTitles": [
+      "Confiteor",
+      "Yo confieso ante Dios todopoderoso",
+      "Yo pecador",
+      "Yo pecador me confieso",
+      "Acto penitencial"
+    ],
+    "categories": [
+      "fundamentales",
+      "sacramentos",
+      "latin"
+    ],
+    "moments": [
+      "any",
+      "night"
+    ],
+    "nature": "prayer",
+    "text": "Yo confieso ante Dios todopoderoso,\ny ante ustedes, hermanos,\nque he pecado mucho\nde pensamiento, palabra, obra y omisión.\n*(Golpeándose el pecho:)*\nPor mi culpa, por mi culpa, por mi gran culpa.\n\nPor eso ruego a santa María, siempre Virgen,\na los ángeles, a los santos\ny a ustedes, hermanos,\nque intercedan por mí ante Dios, nuestro Señor.",
+    "latin": "Confiteor Deo omnipotenti\net vobis, fratres,\nquia peccavi nimis\ncogitatione, verbo, opere et omissione:\nmea culpa, mea culpa, mea maxima culpa.\nIdeo precor beatam Mariam semper Virginem,\nomnes Angelos et Sanctos,\net vos, fratres,\norare pro me ad Dominum Deum nostrum.",
+    "variants": [
+      {
+        "id": "yo-pecador",
+        "label": "Forma tradicional «Yo pecador»",
+        "text": "Yo pecador me confieso a Dios todopoderoso,\na la bienaventurada siempre Virgen María,\nal bienaventurado san Miguel arcángel,\nal bienaventurado san Juan Bautista,\na los santos apóstoles san Pedro y san Pablo,\na todos los santos, y a vos, padre,\nque pequé gravemente de pensamiento, palabra y obra:\npor mi culpa, por mi culpa, por mi grandísima culpa.\n\nPor tanto, ruego a la bienaventurada siempre Virgen María,\nal bienaventurado san Miguel arcángel,\nal bienaventurado san Juan Bautista,\na los santos apóstoles san Pedro y san Pablo,\na todos los santos, y a vos, padre,\nque roguéis por mí a Dios nuestro Señor. Amén.",
+        "note": "Traducción propia del Confiteor del Misal Romano anterior a 1969, que se usaba al pie del altar y antes de la confesión; sigue en uso en la forma extraordinaria y en muchos devocionarios."
+      }
+    ],
+    "context": "Oración de reconocimiento de los propios pecados ante Dios y ante la comunidad. Es una de las fórmulas del **acto penitencial** al comienzo de la Misa, y se usa también en Completas y como preparación personal para la confesión. Golpearse el pecho al decir «por mi culpa» es un gesto antiguo de arrepentimiento (cf. Lc 18,13).\n\nNo sustituye al sacramento de la Reconciliación: los pecados graves se confiesan al sacerdote. El texto de arriba es una traducción propia, fiel al latín del Misal Romano actual; el de tu Misa puede variar ligeramente según el país (por ejemplo, «vosotros» en España).",
+    "rubric": "En la Misa lo reza toda la asamblea tras la invitación del sacerdote; él concluye con la absolución general («Dios todopoderoso tenga misericordia de nosotros…»), que no es la absolución sacramental.",
+    "sources": [
+      {
+        "label": "Missale Romanum, Ordo Missae, actus paenitentialis (latín)",
+        "url": "https://www.vatican.va/"
+      },
+      {
+        "label": "Catecismo de la Iglesia Católica, 1434-1439 y 1458",
+        "url": "https://www.vatican.va/archive/catechism_sp/index_sp.html"
+      }
+    ],
+    "attribution": "Liturgia romana; traducción propia",
+    "scripture": [
+      "Lc 18,13",
+      "1 Jn 1,8-9",
+      "Sant 5,16"
+    ],
+    "minutes": 1
+  },
+  {
     "id": "acto-de-fe",
     "title": "Acto de fe",
     "categories": [
