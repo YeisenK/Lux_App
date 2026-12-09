@@ -45,7 +45,9 @@
     "title": "Padre Nuestro",
     "altTitles": [
       "Oración del Señor",
-      "Pater Noster"
+      "Pater Noster",
+      "Padrenuestro",
+      "Padre nuestro que estás en el cielo"
     ],
     "categories": [
       "fundamentales",
@@ -109,7 +111,9 @@
     "altTitles": [
       "Dios te salve, María",
       "Salutación angélica",
-      "Ave Maria"
+      "Ave Maria",
+      "Avemaría",
+      "Dios te salve, María, llena de gracia"
     ],
     "categories": [
       "fundamentales",
@@ -143,7 +147,8 @@
     "title": "Gloria al Padre",
     "altTitles": [
       "Gloria Patri",
-      "Doxología menor"
+      "Doxología menor",
+      "Gloria al Padre, al Hijo y al Espíritu Santo"
     ],
     "categories": [
       "fundamentales",
@@ -172,7 +177,10 @@
     "title": "Credo de los Apóstoles",
     "altTitles": [
       "Símbolo de los Apóstoles",
-      "Symbolum Apostolorum"
+      "Symbolum Apostolorum",
+      "Credo",
+      "Credo apostólico",
+      "Creo en Dios Padre todopoderoso"
     ],
     "categories": [
       "fundamentales",
@@ -202,7 +210,9 @@
     "altTitles": [
       "Credo de la Misa",
       "Símbolo niceno-constantinopolitano",
-      "Credo in unum Deum"
+      "Credo in unum Deum",
+      "Credo niceno",
+      "Credo largo"
     ],
     "categories": [
       "fundamentales",
