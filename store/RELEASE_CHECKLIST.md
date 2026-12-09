@@ -1,6 +1,6 @@
 # Lista de publicación en Google Play (Lux)
 
-Identificador: `io.github.yeisenk.lux` · Versión actual: 12 (0.9.0) · Idioma por defecto: español (Latinoamérica, `es-419`).
+Identificador: `io.github.yeisenk.lux` · Versión actual: 13 (0.10.0) · Idioma por defecto: español (Latinoamérica, `es-419`).
 
 ## 0. Antes de empezar (una sola vez)
 1. **Respalda** `~/.android-keys/librebiblia-upload.jks` y `~/.android-keys/librebiblia-keystore.properties` en al menos dos lugares seguros (gestor de contraseñas / disco cifrado). Sin ellos no podrás subir actualizaciones sin pedir un restablecimiento de la clave de subida.
