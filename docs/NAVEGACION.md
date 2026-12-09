@@ -72,6 +72,9 @@ Toques: 1 = un enlace visible en la pestaña; 2 = un toque más desde esa pantal
 | `/ajustes/` | Mi espacio | Mi espacio > Aplicación (1). |
 | `/fuentes/` | Mi espacio | Mi espacio > Aplicación (1). |
 | `/cuenta/` | Mi espacio | Mi espacio > tarjeta de cuenta (1); barra lateral > Cuenta. Solo con cuentas (`NEXT_PUBLIC_ACCOUNTS`, ver [CUENTAS.md](CUENTAS.md)); en modo `off` muestra un aviso. |
+| `/educadores/` | Mi espacio | Mi espacio > «Educadores» (solo con sesión y cuentas distintas de `off`). Sin rol: solicitud de acceso; con rol `educator`/`admin`: catálogo (Temas, Fuentes, Presentaciones). Ver [PLAN_EDUCADORES.md](PLAN_EDUCADORES.md). |
+| `/educadores/item/` | Mi espacio | Desde el catálogo de Educadores (`?id=`). Markdown, o presentación si es `slides`. |
+| `/admin/` | Mi espacio | **Sin enlace en ningún menú** (se escribe la dirección). Solo rol `admin`; no existe en Android ni con cuentas `off`. |
 | `/entrar/` | Mi espacio | Mi espacio > tarjeta de cuenta > Entrar (1); con cuentas obligatorias, es la pantalla inicial sin sesión. |
 | `/registro/` | Mi espacio | Mi espacio > tarjeta de cuenta > Crear cuenta (1); desde Entrar. |
 | `/recuperar/` | Mi espacio | Entrar > «¿Olvidaste tu contraseña?» (1). |

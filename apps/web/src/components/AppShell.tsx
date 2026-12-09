@@ -61,7 +61,7 @@ const GROUPS: Record<Dest, string[]> = {
   orar: ['/orar', '/misa', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
   biblia: ['/leer', '/comparar'],
   descubrir: ['/descubrir', '/buscar', '/formacion', '/catecismo', '/documentos', '/documento-iglesia', '/diccionario', '/latin', '/itinerario', '/galeria', '/historia', '/padres', '/santuarios'],
-  mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/cuenta', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],
+  mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/cuenta', '/educadores', '/admin', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],
 };
 
 const norm = (p: string) => p.replace(/\/$/, '') || '/';

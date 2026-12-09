@@ -296,6 +296,13 @@ export interface RepositoryRow {
   builtin: boolean;
 }
 
+/** Caché de /educadores/: `catalog` y `item:<id>` (docs/PLAN_EDUCADORES.md). */
+export interface EducatorCacheRow {
+  key: string;
+  data: unknown;
+  savedAt: number;
+}
+
 export class AppDb extends Dexie {
   installedPacks!: Table<InstalledPack, string>;
   bibleMeta!: Table<BibleMetaRow, string>;
@@ -328,6 +335,7 @@ export class AppDb extends Dexie {
   diaryEntries!: Table<DiaryEntryRow, string>;
   luxFavorites!: Table<LuxFavoriteRow, string>;
   saintPacks!: Table<{ id: string; pack: SaintsPack }, string>;
+  educatorCache!: Table<EducatorCacheRow, string>;
 
   constructor(name = 'bc-local') {
     super(name);
@@ -370,6 +378,10 @@ export class AppDb extends Dexie {
       diaryEntries: 'id, date, kind, updatedAt',
       luxFavorites: 'key, savedAt',
       saintPacks: 'id',
+    });
+    // v5: caché sin conexión del contenido para educadores (se borra al perder el rol o cerrar sesión; no se sincroniza).
+    this.version(5).stores({
+      educatorCache: 'key',
     });
   }
 }
