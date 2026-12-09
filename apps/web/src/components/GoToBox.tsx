@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useId, useState, type FormEvent } from 'react';
-import { parseReference } from '@bc/shared';
+import { resolveGoTo } from '@/lib/search/resolve';
 import { refHref } from '@/lib/links';
 
 export function GoToBox({ version, label = 'Ir a referencia', onDone }: { version: string | null; label?: string; onDone?: () => void }) {
@@ -14,7 +14,7 @@ export function GoToBox({ version, label = 'Ir a referencia', onDone }: { versio
     e.preventDefault();
     if (!value.trim()) return;
     try {
-      const ref = parseReference(value);
+      const ref = resolveGoTo(value); // mismo resolvedor que el buscador: cita, prefijo, faltas o libro solo
       setError(null);
       setValue('');
       onDone?.();
@@ -35,7 +35,7 @@ export function GoToBox({ version, label = 'Ir a referencia', onDone }: { versio
           className="min-h-[48px] w-full rounded-lg bg-sunken px-4 text-base placeholder:text-muted"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Rom 8,28 · Jn 3,16"
+          placeholder="Rom 8,28 · Jn 3,16 · Juan"
           autoCapitalize="off"
           autoCorrect="off"
           enterKeyHint="go"

@@ -2,18 +2,23 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { CANON, formatReference } from '@bc/shared';
-import { searchBible, searchDocuments, type SearchMode } from '@/lib/search/engine';
+import { didYouMean, searchBible, searchDocuments, type SearchMode } from '@/lib/search/engine';
 import { SEARCH_GROUPS } from '@/lib/search/groups';
-import { lookupPassages, referencesIn } from '@/lib/search/passages';
+import { lookupPassages } from '@/lib/search/passages';
+import { resolveQuery, suggest, type Suggestion } from '@/lib/search/resolve';
+import { searchPrayers } from '@/lib/prayers/search';
 import { documentHref, readerHref } from '@/lib/links';
 import { useDefaultVersion, useVersions } from '@/hooks/useBible';
+import { usePrayerCatalog } from '@/hooks/usePrayers';
+import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { NoBibles } from './NoBibles';
 import { Modal } from './Modal';
-import { SearchIcon } from './Icons';
 import { PrayerResults } from './prayer/PrayerSearch';
 import { PassageList, QuoteButtons } from './search/SearchBible';
+import { SearchCombobox } from './search/SearchCombobox';
+import { BestResultCard, BookCard, ReferenceNote } from './search/QuickResults';
 import { Banner, EmptyState, Loading, RollingNumber, ScreenHeader, Tabs } from './ui';
 
 const MODES: { id: SearchMode; label: string }[] = [
@@ -58,7 +63,13 @@ export function Search() {
     router.push(`/buscar/?${n.toString()}`);
   };
 
-  const refs = q && (scope === 'bible' || all) ? referencesIn(q) : null;
+  // Resolvedor único: cita > mejor resultado > libro > texto (ver lib/search/resolve.ts)
+  const cat = usePrayerCatalog().data;
+  const { recents, add: addRecent, clear: clearRecents } = useRecentSearches();
+  const resolved = useMemo(() => resolveQuery(q, cat), [q, cat]);
+  const refs = scope === 'bible' || all ? (resolved.kind === 'reference' ? resolved.refs : null) : null;
+  const prayerHits = useMemo(() => (cat && q.trim() && !refs ? searchPrayers(cat, q, { limit: 4 }).length : 0), [cat, q, refs]);
+  const suggestions = useMemo(() => (scope === 'docs' ? [] : suggest(text, cat, recents)), [scope, text, cat, recents]);
   const passagesQ = useQuery({
     queryKey: ['search-passages', q, versions.join(',')],
     queryFn: () => lookupPassages(refs!, versions),
@@ -69,6 +80,19 @@ export function Search() {
     queryFn: () => searchBible({ q, mode, versions, testament, group, book, page: all ? 1 : page, pageSize: all ? 4 : PAGE_SIZE, variants, order: all || byRelevance ? 'relevance' : 'canon' }),
     enabled: (scope === 'bible' || all) && !!q.trim() && !refs && versions.length > 0,
   });
+  // Sin resultados exactos pasa sola a «Aproximada» y propone una corrección con el vocabulario del índice
+  const exactEmpty = mode === 'words' && !refs && !!q.trim() && bibleQ.data?.total === 0;
+  const fuzzyQ = useQuery({
+    queryKey: ['search-bible-fuzzy', q, versions.join(','), testament, group, book, page, byRelevance, all],
+    queryFn: () => searchBible({ q, mode: 'fuzzy', versions, testament, group, book, page: all ? 1 : page, pageSize: all ? 4 : PAGE_SIZE, variants: false, order: all || byRelevance ? 'relevance' : 'canon' }),
+    enabled: exactEmpty,
+  });
+  const dymQ = useQuery({
+    queryKey: ['search-dym', q, versions.join(',')],
+    queryFn: () => didYouMean(q, versions),
+    enabled: exactEmpty,
+  });
+  const approx = exactEmpty && (fuzzyQ.data?.total ?? 0) > 0;
   const docsQ = useQuery({
     queryKey: ['search-docs', q, mode, docId, page, all],
     queryFn: () => searchDocuments({ q, mode, page: all ? 1 : page, ...(all ? { pageSize: 3 } : {}), ...(docId && !all ? { docId } : {}) }),
@@ -77,7 +101,20 @@ export function Search() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (text.trim()) addRecent(text);
     push({ q: text.trim() || null });
+  };
+  const pick = (s: Suggestion) => {
+    if (s.href) {
+      addRecent(text);
+      router.push(s.href);
+    } else if (s.q !== undefined) {
+      setText(s.q);
+      if (s.run) {
+        addRecent(s.q);
+        push({ q: s.q.trim() || null });
+      }
+    }
   };
   const bookName = (osis: string) => CANON.find((b) => b.osis === osis)?.names.es ?? osis;
   const metaOf = (code: string) => versionsQ.data?.find((v) => v.code === code) ?? { code };
@@ -159,7 +196,7 @@ export function Search() {
     />
   );
 
-  const bd = bibleQ.data;
+  const bd = approx ? fuzzyQ.data : bibleQ.data;
   const dd = docsQ.data;
   const total = all ? 0 : scope === 'bible' ? bd?.total : dd?.total;
   const pages = total ? Math.max(1, Math.ceil(total / PAGE_SIZE)) : 1;
@@ -204,16 +241,43 @@ export function Search() {
     </div>
   );
   const docsEmpty = dd?.total === 0;
+  const bibleSkeleton = <div className="flex flex-col gap-2" aria-hidden>{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[128px] w-full rounded-lg" />)}</div>;
+  const bibleSection = versionsQ.data && versionsQ.data.length > 0 && (
+    <section key="bible">
+      {groupHead('Biblia', refs ? undefined : bd?.total, 'bible', refs ? 'Abrir en Biblia' : 'Ver todos')}
+      {refs ? (
+        passagesQ.data ? (passagesQ.data.length ? <PassageList passages={passagesQ.data} metaOf={metaOf} /> : <p className="text-sm text-muted">Ese pasaje no está en tus versiones.</p>) : bibleSkeleton
+      ) : bd ? (
+        bd.total ? bibleHits(bd.hits) : exactEmpty && fuzzyQ.isFetching ? bibleSkeleton : <p className="text-sm text-muted">Ningún versículo con «{q}».</p>
+      ) : (
+        bibleSkeleton
+      )}
+    </section>
+  );
+  // Con una cita bíblica, las oraciones solo darían coincidencias sueltas («Jn» → Judas).
+  const prayerSection = !refs && (
+    <section key="prayers">
+      {groupHead('Oraciones y novenas', undefined, 'prayers', 'Ver todas')}
+      <PrayerResults q={q} limit={4} count={false} />
+    </section>
+  );
+  const docsSection = !docsEmpty && (
+    <section key="docs">
+      {groupHead('Biblioteca', dd?.total, 'docs', 'Ver todo')}
+      {dd ? docHits(dd.hits) : <Loading rows={2} />}
+    </section>
+  );
+  // Secciones por fuerza de coincidencia: la cita manda; si una oración empieza por lo escrito (o la Biblia no tiene nada y
+  // sí hay oraciones), las oraciones van primero.
+  const prayersFirst = !refs && (resolved.kind === 'best' || (bd?.total === 0 && !approx && prayerHits > 0));
+  const sections = prayersFirst ? [prayerSection, bibleSection, docsSection] : [bibleSection, prayerSection, docsSection];
 
   return (
     <div>
       <ScreenHeader title="Buscar" subtitle="Versículos, oraciones, novenas y obras de tu biblioteca, a la vez." />
       {(
         <form onSubmit={submit} role="search" className="mb-4 flex gap-2">
-          <label className="relative block min-w-0 flex-1">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"><SearchIcon /></span>
-            <input className="min-h-[48px] w-full rounded-lg bg-surface py-2 pl-12 pr-4 text-[15px] shadow-soft ring-1 ring-line placeholder:text-muted" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={scope === 'docs' ? 'Buscar en la biblioteca' : scope === 'prayers' ? 'Oraciones, novenas, santos…' : 'Palabras, «frase» o cita (Jn 3,16)'} aria-label="Consulta" enterKeyHint="search" autoComplete="off" />
-          </label>
+          <SearchCombobox value={text} onChange={setText} suggestions={suggestions} onPick={pick} placeholder={scope === 'docs' ? 'Buscar en la biblioteca' : scope === 'prayers' ? 'Oraciones, novenas, santos…' : 'Palabras, «frase» o cita (Jn 3,16)'} />
           <button className="btn btn-primary !rounded-lg" type="submit">
             Buscar
           </button>
@@ -221,36 +285,64 @@ export function Search() {
       )}
       {(q || scope !== 'all') && <div className="mb-4">{scopeToggle}</div>}
 
+      {(all || scope === 'bible') && q.trim() && resolved.kind === 'reference' && resolved.guess && (
+        <ReferenceNote guess={resolved.guess} alternatives={resolved.alternatives} onPick={(alt) => { addRecent(alt); push({ q: alt }); }} />
+      )}
+      {(all || scope === 'bible') && q.trim() && resolved.kind === 'book' && (
+        <BookCard book={resolved.book} version={versions[0] ?? null} how={resolved.how} alternatives={resolved.alternatives} />
+      )}
+      {approx && (
+        <Banner tone="info" className="mb-4">
+          Sin coincidencias exactas con «{q}»: se muestran resultados aproximados.
+          {dymQ.data && (
+            <>
+              {' '}¿Quisiste decir{' '}
+              <button type="button" className="tap min-h-[44px] font-semibold underline" onClick={() => { addRecent(dymQ.data!); push({ q: dymQ.data! }); }}>
+                {dymQ.data}
+              </button>
+              ?
+            </>
+          )}
+        </Banner>
+      )}
+      {exactEmpty && !approx && !fuzzyQ.isFetching && dymQ.data && (
+        <p className="mb-4 text-sm" aria-live="polite">
+          ¿Quisiste decir{' '}
+          <button type="button" className="tap min-h-[44px] font-semibold text-accent underline" onClick={() => { addRecent(dymQ.data!); push({ q: dymQ.data! }); }}>
+            {dymQ.data}
+          </button>
+          ?
+        </p>
+      )}
+
       {all && q.trim() && (
         <div className="stagger space-y-8" aria-live="polite">
-          {versionsQ.data && versionsQ.data.length > 0 && (
-            <section>
-              {groupHead('Biblia', refs ? undefined : bd?.total, 'bible', refs ? 'Abrir en Biblia' : 'Ver todos')}
-              {refs ? (
-                passagesQ.data ? (passagesQ.data.length ? <PassageList passages={passagesQ.data} metaOf={metaOf} /> : <p className="text-sm text-muted">Ese pasaje no está en tus versiones.</p>) : <div className="flex flex-col gap-2" aria-hidden>{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[128px] w-full rounded-lg" />)}</div>
-              ) : bd ? (
-                bd.total ? bibleHits(bd.hits) : <p className="text-sm text-muted">Ningún versículo con «{q}».</p>
-              ) : (
-                <div className="flex flex-col gap-2" aria-hidden>{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[128px] w-full rounded-lg" />)}</div>
-              )}
-            </section>
-          )}
-          {/* Con una cita bíblica, las oraciones solo darían coincidencias sueltas («Jn» → Judas). */}
-          {!refs && (
-            <section>
-              {groupHead('Oraciones y novenas', undefined, 'prayers', 'Ver todas')}
-              <PrayerResults q={q} limit={4} count={false} />
-            </section>
-          )}
-          {!docsEmpty && (
-            <section>
-              {groupHead('Biblioteca', dd?.total, 'docs', 'Ver todo')}
-              {dd ? docHits(dd.hits) : <Loading rows={2} />}
-            </section>
-          )}
+          {resolved.kind === 'best' && <BestResultCard result={resolved.result} />}
+          {sections}
         </div>
       )}
-      {all && !q.trim() && <EmptyState icon="search" title="Busca en todo Lux">Escribe una cita como «Jn 3,16», unas palabras del Evangelio, el nombre de una oración o de un santo.</EmptyState>}
+      {all && !q.trim() && (
+        <>
+          <EmptyState icon="search" title="Busca en todo Lux">Escribe una cita como «Jn 3,16», unas palabras del Evangelio, el nombre de una oración o de un santo.</EmptyState>
+          {recents.length > 0 && (
+            <section aria-labelledby="recent-searches" className="mt-6">
+              <div className="mb-2 flex items-baseline justify-between gap-3">
+                <h2 id="recent-searches" className="h-section">Búsquedas recientes</h2>
+                <button type="button" className="tap min-h-[44px] text-[14px] font-medium text-accent" onClick={clearRecents}>Borrar</button>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {recents.map((r) => (
+                  <li key={r}>
+                    <button type="button" className="tap min-h-[44px] rounded-full border border-line bg-surface px-3.5 text-[14px] font-medium hover:bg-sunken/60" onClick={() => { setText(r); push({ q: r }); }}>
+                      {r}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
       {scope === 'prayers' && <PrayerResults q={text} />}
 
       {(scope === 'bible' || scope === 'docs') && (

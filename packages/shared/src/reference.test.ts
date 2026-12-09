@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CANON, resolveBook } from './canon';
-import { formatReference, formatVerseList, parseReference, parseReferences, tryParseReference, tryParseReferences } from './reference';
+import { CANON, resolveBook, resolveBookLoose } from './canon';
+import { detectBook, formatReference, formatVerseList, parseReference, parseReferences, parseReferencesDetailed, tryParseReference, tryParseReferences } from './reference';
 
 describe('canon', () => {
   it('tiene 73 libros, 46 AT y 27 NT, 7 deuterocanónicos', () => {
@@ -167,5 +167,79 @@ describe('parseReferences', () => {
     expect(tryParseReferences('Jn 3,16-')).toBeNull();
     expect(tryParseReferences('Jn 99')).toBeNull();
     expect(tryParseReferences('')).toBeNull();
+  });
+});
+
+describe('citas flexibles (prefijos, relleno, faltas)', () => {
+  const ref = (s: string) => tryParseReferences(s);
+  const TABLE: [string, string, number, number?][] = [
+    ['jua 3', 'John', 3],
+    ['jua 3,16', 'John', 3, 16],
+    ['gene 1', 'Gen', 1],
+    ['ecle 3', 'Eccl', 3],
+    ['evangelio de juan 3', 'John', 3],
+    ['Evangelio según san Mateo 5,3', 'Matt', 5, 3],
+    ['san juan 3', 'John', 3],
+    ['santo evangelio de san lucas 2', 'Luke', 2],
+    ['primera de juan 4', '1John', 4],
+    ['primera carta de san juan 4,8', '1John', 4, 8],
+    ['1 carta de juan 4', '1John', 4],
+    ['1ª de juan 4', '1John', 4],
+    ['1.ª Juan 4', '1John', 4],
+    ['1a juan 4', '1John', 4],
+    ['segunda de pedro 1', '2Pet', 1],
+    ['tercera de juan 4', '3John', 1, 4],
+    ['carta a los romanos 8,28', 'Rom', 8, 28],
+    ['carta de san pablo a los gálatas 5', 'Gal', 5],
+    ['libro del génesis 1', 'Gen', 1],
+    ['libro de los salmos 23', 'Ps', 23],
+    ['profeta isaías 53', 'Isa', 53],
+    ['genisis 1', 'Gen', 1],
+    ['exodp 3', 'Exod', 3],
+    ['apocalipsys 21', 'Rev', 21],
+    ['cantar de los cantares 2', 'Song', 2],
+    ['hechos de los apostoles 2', 'Acts', 2],
+    ['jn 3,16', 'John', 3, 16],
+    ['ju 3', 'John', 3],
+    ['jo 1', 'John', 1],
+    ['ma 5', 'Matt', 5],
+  ];
+  it.each(TABLE)('«%s»', (q, book, chapter, verse) => {
+    const r = ref(q);
+    expect(r?.[0]?.book).toBe(book);
+    expect(r?.[0]?.chapter).toBe(chapter);
+    expect(r?.[0]?.verseStart).toBe(verse);
+  });
+  it('libro solo no es una cita', () => {
+    for (const q of ['juan', 'genesis', 'romanos', 'evangelio de juan', 'amor', 'paz', 'dios 3', 'el 3']) expect(ref(q)).toBeNull();
+  });
+  it('prefijo ambiguo: elige por prioridad y da alternativas', () => {
+    const d = parseReferencesDetailed('ju 3');
+    expect(d.guesses[0]?.chosen.osis).toBe('John');
+    expect(d.guesses[0]?.alternatives.map((b) => b.osis)).toContain('Jude');
+    expect(d.guesses[0]?.rest).toBe('3');
+    expect(parseReferencesDetailed('Jn 3,16').guesses).toHaveLength(0);
+    expect(parseReferencesDetailed('jua 3').guesses[0]?.alternatives).toEqual([]);
+  });
+  it('resolveBookLoose', () => {
+    expect(resolveBookLoose('Juan')?.how).toBe('exact');
+    expect(resolveBookLoose('jua')?.how).toBe('prefix');
+    expect(resolveBookLoose('genisis')?.how).toBe('fuzzy');
+    expect(resolveBookLoose('xyzw')).toBeNull();
+    expect(resolveBookLoose('san')).toBeNull();
+    expect(resolveBook('jua')).toBeUndefined();
+  });
+  it('detectBook', () => {
+    expect(detectBook('juan')?.book.osis).toBe('John');
+    expect(detectBook('Romanos')?.book.osis).toBe('Rom');
+    expect(detectBook('evangelio de san juan')?.book.osis).toBe('John');
+    expect(detectBook('1 juan')?.book.osis).toBe('1John');
+    expect(detectBook('primera de juan')?.book.osis).toBe('1John');
+    expect(detectBook('genisis')?.book.osis).toBe('Gen');
+    expect(detectBook('jua')?.book.osis).toBe('John');
+    expect(detectBook('juan 3')).toBeNull();
+    expect(detectBook('ju')).toBeNull();
+    expect(detectBook('amor')).toBeNull();
+    expect(detectBook('')).toBeNull();
   });
 });

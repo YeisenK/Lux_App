@@ -1,4 +1,4 @@
-import { CANON, CanonBook, resolveBook } from './canon';
+import { CANON, CanonBook, resolveBookLoose, type LooseBook, type LooseOptions } from './canon';
 
 /**
  * Referencia bíblica normalizada. Los capítulos/versículos son 1-based.
@@ -98,14 +98,27 @@ interface Prev {
   hadVerses: boolean;
 }
 
-function parseSegment(seg: string, prev?: Prev): { refs: BibleRef[]; prev: Prev } {
+/** Libro elegido por prefijo o con falta de ortografía; si es ambiguo, trae las alternativas. */
+export interface BookGuess {
+  /** Lo que escribió el usuario como nombre («jua», «evangelio de juan») */
+  token: string;
+  /** Lo que sigue al nombre («3,16») */
+  rest: string;
+  chosen: CanonBook;
+  alternatives: CanonBook[];
+  how: LooseBook['how'];
+}
+
+function parseSegment(seg: string, prev?: Prev, guesses?: BookGuess[]): { refs: BibleRef[]; prev: Prev } {
   const m = SEG_RE.exec(seg);
   if (m) {
     const [, num, roman, name, rest] = m;
     const n = num ?? (roman ? ROMAN[roman.toLowerCase()]! : '');
     const label = `${n} ${name}`.trim();
-    const book = resolveBook(label);
-    if (!book) throw new ReferenceParseError(`Libro no reconocido: "${label}"`);
+    const loose = resolveBookLoose(label);
+    if (!loose) throw new ReferenceParseError(`Libro no reconocido: "${label}"`);
+    const book = loose.book;
+    if (loose.how !== 'exact') guesses?.push({ token: label, rest: rest!, chosen: book, alternatives: loose.alternatives, how: loose.how });
     const p = parseRest(rest!);
     const refs = buildRefs(book, p.chapter, p.chapterEnd, p.items);
     return { refs, prev: { book, chapter: refs[refs.length - 1]!.chapter, hadVerses: refs[0]!.verseStart !== undefined } };
@@ -130,19 +143,36 @@ function parseSegment(seg: string, prev?: Prev): { refs: BibleRef[]; prev: Prev 
  * de línea («Rom 8,28; Jn 3,16», «Jn 3,16; 4,1»). Lanza `ReferenceParseError` si algo no se entiende.
  */
 export function parseReferences(input: string): BibleRef[] {
+  return parseReferencesDetailed(input).refs;
+}
+
+/** Como `parseReferences`, pero indica qué libros se adivinaron (prefijo o falta) y sus alternativas. */
+export function parseReferencesDetailed(input: string): { refs: BibleRef[]; guesses: BookGuess[] } {
   const segs = input
     .split(/;|\n|,\s*(?=(?:[1-3]|i{1,3}\s)?\s*\.?\s*\p{L})/iu)
     .map((s) => s.trim())
     .filter(Boolean);
   if (!segs.length) throw new ReferenceParseError(`Referencia no reconocida: "${input}"`);
   const out: BibleRef[] = [];
+  const guesses: BookGuess[] = [];
   let prev: Prev | undefined;
   for (const seg of segs) {
-    const r = parseSegment(seg, prev);
+    const r = parseSegment(seg, prev, guesses);
     out.push(...r.refs);
     prev = r.prev;
   }
-  return out;
+  return { refs: out, guesses };
+}
+
+/**
+ * ¿La consulta es solo el nombre de un libro («juan», «evangelio de san juan», «1 corintios», «romanos»)?
+ * No es una cita (`tryParseReferences` sigue dando null); sirve para la tarjeta «Abrir libro».
+ * Más estricto que en las citas: prefijo de ≥3 letras y faltas solo en nombres de ≥5.
+ */
+export function detectBook(q: string, opts: LooseOptions = {}): LooseBook | null {
+  const s = q.trim();
+  if (!s || /\d\s*$/.test(s.replace(/^\s*(?:[1-3]|i{1,3})[\s.]/i, '')) || s.length > 40) return null;
+  return resolveBookLoose(s, { minPrefix: 3, minFuzzy: 5, ...opts });
 }
 
 export function tryParseReferences(input: string): BibleRef[] | null {

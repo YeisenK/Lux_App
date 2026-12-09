@@ -188,3 +188,130 @@ export function resolveBook(token: string): CanonBook | undefined {
   const osis = aliasIndex.get(normalizeBookToken(token));
   return osis ? byOsis.get(osis) : undefined;
 }
+
+// ───────────────────────── Resolución tolerante de libros (buscador) ─────────────────────────
+
+/**
+ * Prioridad cuando un prefijo es ambiguo («ju», «jo», «ma», «ecl»): Evangelios > resto del NT >
+ * AT protocanónico > deuterocanónicos. Dentro de cada grupo, el orden del canon.
+ */
+export const BOOK_PREFIX_PRIORITY: readonly string[] = [
+  ...['Matt', 'Mark', 'Luke', 'John'],
+  ...CANON.filter((b) => b.testament === 'NT' && b.group !== 'gospels').map((b) => b.osis),
+  ...CANON.filter((b) => b.testament === 'OT' && !b.deuterocanonical).map((b) => b.osis),
+  ...CANON.filter((b) => b.deuterocanonical).map((b) => b.osis),
+];
+const priorityOf = (osis: string) => {
+  const i = BOOK_PREFIX_PRIORITY.indexOf(osis);
+  return i < 0 ? 999 : i;
+};
+
+export interface LooseBook {
+  book: CanonBook;
+  /** Otros libros posibles, por orden de prioridad (vacío si es inequívoco) */
+  alternatives: CanonBook[];
+  how: 'exact' | 'prefix' | 'fuzzy';
+}
+
+export interface LooseOptions {
+  /** Letras mínimas para aceptar un prefijo (por defecto 2) */
+  minPrefix?: number;
+  /** Letras mínimas para aceptar una falta de ortografía (por defecto 4) */
+  minFuzzy?: number;
+}
+
+const ORDINALS: Record<string, string> = {
+  primera: '1', primero: '1', primer: '1', segunda: '2', segundo: '2', tercera: '3', tercero: '3', tercer: '3',
+};
+/** Palabras de relleno antes del nombre («evangelio de san juan», «carta a los romanos», «libro del Génesis»). */
+const FILLER = new Set(['evangelio', 'segun', 'de', 'del', 'la', 'el', 'los', 'las', 'san', 'santo', 'santa', 'carta', 'epistola', 'a', 'libro', 'profeta', 'apostol', 'pablo']);
+
+/** Distancia de Damerau-Levenshtein (la transposición de letras contiguas cuenta 1). */
+export function editDistance(a: string, b: string, max = 3): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d: number[][] = [];
+  for (let i = 0; i <= a.length; i++) d.push([i, ...new Array<number>(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0]![j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, d[i - 2]![j - 2]! + 1);
+      d[i]![j] = v;
+    }
+  }
+  return d[a.length]![b.length]!;
+}
+
+/**
+ * Nombre escrito a mano → clave compacta («evangelio de san juan» → «juan», «primera de juan» → «1juan»,
+ * «1.ª carta de san pedro» → «1pedro»). Devuelve null si solo queda relleno.
+ */
+export function compactBookName(raw: string): string | null {
+  const s = raw
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[ªº]/g, '')
+    .replace(/(\d)\.?(?:era|ra|da|a)\b/g, '$1');
+  let num = '';
+  const rest: string[] = [];
+  for (const t of s.split(/[\s.]+/).filter(Boolean)) {
+    const lead = !num && !rest.length;
+    if (lead && ORDINALS[t]) num = ORDINALS[t]!;
+    else if (lead && /^[1-3]$/.test(t)) num = t;
+    else if (lead && /^(i|ii|iii)$/.test(t)) num = String(t.length);
+    else if (!FILLER.has(t)) rest.push(t);
+  }
+  return rest.length ? num + rest.join('') : null;
+}
+
+const aliasKeys = [...aliasIndex.keys()];
+const lettersOf = (k: string) => k.replace(/^\d/, '');
+
+/**
+ * Libro por nombre tolerante: exacto → prefijo (≥2 letras) → falta de ortografía (Damerau-Levenshtein ≤1,
+ * ≤2 si el nombre tiene ≥7 letras; nunca en palabras de <4 letras). `resolveBook` (estricto) no cambia.
+ */
+export function resolveBookLoose(token: string, opts: LooseOptions = {}): LooseBook | null {
+  const minPrefix = opts.minPrefix ?? 2;
+  const minFuzzy = opts.minFuzzy ?? 4;
+  const direct = resolveBook(token);
+  if (direct) return { book: direct, alternatives: [], how: 'exact' };
+  const key = compactBookName(token);
+  if (!key) return null;
+  const viaKey = aliasIndex.get(key);
+  if (viaKey) return { book: byOsis.get(viaKey)!, alternatives: [], how: 'exact' };
+
+  const rank = (set: Set<string>): CanonBook[] => [...set].sort((a, b) => priorityOf(a) - priorityOf(b)).map((o) => byOsis.get(o)!);
+  const letters = lettersOf(key);
+  if (letters.length >= minPrefix) {
+    const hit = new Set<string>();
+    for (const k of aliasKeys) if (k.startsWith(key)) hit.add(aliasIndex.get(k)!);
+    if (hit.size) {
+      const [book, ...alternatives] = rank(hit);
+      return { book: book!, alternatives, how: 'prefix' };
+    }
+  }
+  if (letters.length >= minFuzzy) {
+    let best = 99;
+    const hit = new Set<string>();
+    for (const k of aliasKeys) {
+      const kl = lettersOf(k).length;
+      if (kl < 4 || k[0] !== key[0]) continue;
+      const max = kl >= 7 ? 2 : 1;
+      const d = editDistance(key, k, max);
+      if (d > max) continue;
+      if (d < best) {
+        best = d;
+        hit.clear();
+      }
+      if (d === best) hit.add(aliasIndex.get(k)!);
+    }
+    if (hit.size) {
+      const [book, ...alternatives] = rank(hit);
+      return { book: book!, alternatives, how: 'fuzzy' };
+    }
+  }
+  return null;
+}
