@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "teresa-del-nino-jesus",
+  "spirituality": "Su «pequeña vía» no es una santidad rebajada, sino un camino de confianza. Teresa no se apoya en sus méritos: se presenta ante Dios con las manos vacías y se deja amar, para amar después en lo concreto.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Teresita",
+      "text": "Padre bueno,\nque revelas tus secretos a los pequeños,\nte damos gracias por santa Teresa del Niño Jesús.\n\nPor su intercesión, enséñanos a confiar en ti\ncuando nos vemos débiles,\na ofrecerte las cosas pequeñas de cada día\ny a no cansarnos de amar.\nSostén a los misioneros\ny a quienes atraviesan la noche de la fe.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Las manos vacías",
+      "text": "Teresa quería ser santa y, al compararse con los grandes santos, se veía diminuta. Pudo desanimarse. En cambio sacó otra conclusión: si no podía subir sola, tendría que dejarse llevar.\n\nA menudo aplazamos a Dios para cuando seamos mejores: cuando tengamos más tiempo, menos defectos, más ganas. Teresa invita a ir ahora, tal como estamos. No porque el pecado dé igual, sino porque el amor de Dios va por delante de nuestro esfuerzo.",
+      "practice": "Dile hoy a Dios, con tus palabras, en qué te sientes débil. No le prometas nada todavía: solo confíaselo."
+    },
+    {
+      "title": "La oración de un día cualquiera",
+      "text": "Teresa contaba que, sin saber qué oración escoger, hacía como los niños que no saben leer: decirle sencillamente a Dios lo que quería decirle. Hay en ello un alivio para quien cree que no sabe rezar.\n\nLa oración puede empezar con un nombre, una queja, un gracias. Lo importante es a quién se dirige.",
+      "practice": "Detente un minuto a mitad del día y cuéntale a Dios lo que tengas delante."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Para mí, la oración es un impulso del corazón, una simple mirada lanzada al cielo.",
+      "source": {
+        "label": "«Historia de un alma», cap. X (ed. francesa de 1912; traducción de Lux)"
+      }
+    },
+    {
+      "text": "En el corazón de la Iglesia, mi Madre, yo seré el amor.",
+      "source": {
+        "label": "«Historia de un alma», cap. XI (ed. francesa de 1912; traducción de Lux)"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Entró en el Carmelo de Lisieux el 9 de abril de 1888 y murió de tuberculosis el 30 de septiembre de 1897.",
+      "Fue canonizada en 1925 y declarada doctora de la Iglesia en 1997."
+    ],
+    "writings": [
+      "«Historia de un alma» reúne sus recuerdos, escritos por obediencia. Las primeras ediciones salieron retocadas por su comunidad."
+    ],
+    "devotion": [
+      "El pueblo cristiano la representa esparciendo rosas, por su deseo de seguir haciendo el bien en la tierra desde el cielo."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «Thérèse of Lisieux, Saint»",
+      "url": "https://www.newadvent.org/cathen/17721a.htm"
+    },
+    {
+      "label": "liturgiapapal.org, Calendario litúrgico 2026-2027 (octubre: rangos y títulos de las celebraciones)",
+      "url": "https://www.liturgiapapal.org/files/26-27.pdf"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    },
+    {
+      "label": "Teresa del Niño Jesús, «Histoire d’une âme», edición de 1912 (incluida en la biblioteca de Lux)"
+    }
+  ]
+}

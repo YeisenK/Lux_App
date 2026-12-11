@@ -19,10 +19,10 @@ async function dbWith(installed: [string, string][] = []) {
 beforeEach(() => resetPreloadStatus());
 
 describe('planPreload', () => {
-  it('omite lo instalado al día, incluye lo que falta o está desactualizado y deja el audio al final', () => {
-    const c = catalog([entry('audio.a', 'audio'), entry('bible.A', 'bible', '2'), entry('doc.b', 'document'), entry('bible.C', 'bible', '1'), entry('doc.d', 'document'), entry('audio.b', 'audio')]);
-    const plan = planPreload(c, new Map([['bible.A', '1'], ['bible.C', '1'], ['audio.b', '2026.12.06-r2']]));
-    expect(plan.map((e) => e.id)).toEqual(['bible.A', 'doc.b', 'doc.d', 'audio.a']);
+  it('omite lo instalado al día, incluye lo que falta o está desactualizado; las voces solo se actualizan, no se precargan', () => {
+    const c = catalog([entry('audio.a', 'audio'), entry('bible.A', 'bible', '2'), entry('doc.b', 'document'), entry('bible.C', 'bible', '1'), entry('doc.d', 'document'), entry('audio.b', 'audio'), entry('audio.c', 'audio', '2')]);
+    const plan = planPreload(c, new Map([['bible.A', '1'], ['bible.C', '1'], ['audio.b', '2026.12.06-r2'], ['audio.c', '1']]));
+    expect(plan.map((e) => e.id)).toEqual(['bible.A', 'doc.b', 'doc.d', 'audio.c']);
   });
   it('respeta lo que la persona quitó a propósito', () => {
     expect(planPreload(catalog([entry('a', 'bible'), entry('b', 'bible')]), new Map(), new Set(['a'])).map((e) => e.id)).toEqual(['b']);
@@ -40,7 +40,7 @@ describe('preloadAll', () => {
     const installed: string[] = [];
     const st = await preloadAll({
       ...base,
-      db: await dbWith(),
+      db: await dbWith([['audio.a', '0']]),
       fetchCatalogImpl: async () => c,
       install: async (e, url, cb) => {
         expect(url).toBe('/lux/content/catalog.json');
@@ -59,7 +59,7 @@ describe('preloadAll', () => {
   });
 
   it('reanuda sin repetir: lo ya instalado en una pasada anterior no se pide otra vez', async () => {
-    const c = catalog([entry('bible.A', 'bible'), entry('doc.b', 'document'), entry('audio.a', 'audio')]);
+    const c = catalog([entry('bible.A', 'bible'), entry('doc.b', 'document'), entry('doc.z', 'document')]);
     const db = await dbWith([['bible.A', '1']]);
     const calls: string[] = [];
     const install = vi.fn(async (e: CatalogEntry) => {
@@ -72,7 +72,7 @@ describe('preloadAll', () => {
     expect(getPreloadStatus().phase).toBe('paused');
     // segunda pasada (otra visita): solo lo que falta
     await preloadAll({ ...base, db, fetchCatalogImpl: async () => c, install });
-    expect(calls).toEqual(['doc.b', 'audio.a']);
+    expect(calls).toEqual(['doc.b', 'doc.z']);
     expect(getPreloadStatus()).toMatchObject({ phase: 'done', total: 1 });
     // tercera: nada que hacer
     await preloadAll({ ...base, db, fetchCatalogImpl: async () => c, install });

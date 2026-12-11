@@ -2,7 +2,7 @@
 
 Cinco pestañas en la barra inferior (menú lateral en escritorio): **Inicio · Orar · Biblia · Descubrir · Mi espacio**. Toda ruta de `apps/web/src/app/` se alcanza en **≤ 2 toques** desde una pestaña. Lo vigila `src/lib/navigation.test.ts`: falla si una ruta de `app/` no figura en este mapa o si ninguna pantalla enlaza a ella.
 
-Destino activo de cada ruta: `GROUPS` y `destinationOf` en `components/AppShell.tsx` (el indicador deslizante sigue a ese destino). El modo sencillo conserva su barra de cuatro pestañas (Inicio · Oraciones · Biblia · Ajustes).
+Destino activo de cada ruta: `GROUPS` y `destinationOf` en `components/AppShell.tsx` (el indicador deslizante sigue a ese destino). En escritorio, la barra lateral muestra además los atajos elegidos por la persona (ver [INICIO.md](INICIO.md#atajos)) y, al pie, Cuenta y Ajustes. El modo sencillo conserva su barra de cuatro pestañas (Inicio · Oraciones · Biblia · Ajustes).
 
 ## Pestañas
 
@@ -23,7 +23,10 @@ Toques: 1 = un enlace visible en la pestaña; 2 = un toque más desde esa pantal
 | `/` | Inicio | Pestaña Inicio (0). |
 | `/hoy/` | Inicio | Tarjeta «Hoy» de Inicio (1); Descubrir > Explorar. |
 | `/calendario/` | Inicio | Inicio > tarjeta de temporada (1); Descubrir > Explorar (1); Mi espacio > Explorar (1). |
-| `/santo/` | Inicio | Inicio > Santo del día (1); Descubrir > Santo del día (1); Mi espacio > Explorar > Santoral (2). |
+| `/santo/` | Inicio | Inicio > Santo del día (1); Descubrir > Santo del día (1); Mi espacio > Explorar > Santoral (2). Sin `?id=` muestra el catálogo. |
+| `/santos/` | Inicio | «Santos que te acompañan»: atajo «Mis santos» de Inicio (1); Orar > Orar con los santos (1); Descubrir (1); Mi espacio (1). |
+| `/santos/descubrir/` | Inicio | Descubrir > Descubre a tu santo amigo (1); Santos que te acompañan (2). |
+| `/santos/explorar/` | Inicio | Descubrir > Explorar santos (1); Buscar > Santos > Explorar (2). |
 | `/orar/` | Orar | Pestaña Orar (0). |
 | `/oraciones/` | Orar | Orar > Oraciones (1); Guardados vacío (2). |
 | `/oraciones/santos/` | Orar | Orar > Oraciones > Santos (2). |

@@ -75,8 +75,12 @@ export async function runCycle(d: CycleDeps): Promise<CycleResult> {
     // `stale`: el servidor tiene algo más reciente; se acepta su versión en el pull siguiente.
     if (r.rejected.some((x) => x.reason === 'stale')) stale = true;
     pushRev = Math.max(pushRev, r.rev);
+    // Un servidor antiguo que aún no conoce una tabla (`table_not_allowed`) no «recibe» nada: se deja el mapa
+    // como estaba para reintentarlo más adelante (ni se marca como enviado ni se pierde el dato local).
+    const retry = new Set(r.rejected.filter((x) => x.reason === 'table_not_allowed').map((x) => mapKey(x.table, x.key)));
     for (const c of batch) {
       const mk = mapKey(c.table, c.key);
+      if (retry.has(mk)) continue;
       // 4. Mapa: lo enviado queda como «conocido por el servidor» (también lo rechazado, para no reintentar sin fin).
       if (c.deleted) delete state.map[mk];
       else state.map[mk] = packEntry(c.hash, c.updatedAt);

@@ -8,6 +8,7 @@ import type { DedicationGroup, Shrine, ShrineType, ShrinesPack } from '@bc/share
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { hasInstalled } from '../packs/installed';
 import { withBase } from '@/lib/base';
 
 export const BUNDLED_SHRINES_URL = withBase('/packs/shrines.es.pack');
@@ -263,7 +264,8 @@ export async function ensureBundledShrines(db: AppDb = getDb(), fetcher: typeof 
 }
 
 export async function loadShrinesEnsured(db: AppDb = getDb(), fetcher: typeof fetch = fetch): Promise<ShrinesPack | null> {
-  await ensureBundledShrines(db, fetcher).catch(() => false);
+  // Ya instalado: se lee del dispositivo sin tocar la red; `installBundled` lo actualiza en segundo plano.
+  if (!(await hasInstalled(db, 'shrines'))) await ensureBundledShrines(db, fetcher).catch(() => false);
   return loadShrines(db);
 }
 

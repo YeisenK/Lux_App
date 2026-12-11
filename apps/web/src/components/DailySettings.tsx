@@ -3,10 +3,8 @@ import { SettingsGroup } from '@/components/ui';
 import { useEffect, useState } from 'react';
 import { getCalendar, listCalendars } from '@bc/shared';
 import { useVersions } from '@/hooks/useBible';
-import { useSettings } from '@/hooks/useSettings';
+import { useNotifications } from '@/hooks/useNotifications';
 import { isTime, isValidTimeZone, todayIso } from '@/lib/daily/date';
-import { isNative } from '@/lib/native/platform';
-import { notificationPermission, requestNotificationPermission, type PermissionState } from '@/lib/notifications/native';
 import { Modal } from './Modal';
 import { statusSuffix } from './StatusBadges';
 import { Checkbox, Radio } from '@/components/ui/Switch';
@@ -20,25 +18,19 @@ function zones(): string[] {
 }
 
 export function DailySettings() {
-  const { settings: s, update } = useSettings();
+  const { settings: s, update, native, perm, enable } = useNotifications();
   const versions = useVersions();
-  const [native, setNative] = useState(false);
-  const [perm, setPerm] = useState<PermissionState>('prompt');
   const [explain, setExplain] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [tz, setTz] = useState('');
   const device = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-  useEffect(() => {
-    void isNative().then(setNative);
-    void notificationPermission().then(setPerm).catch(() => undefined);
-  }, []);
   useEffect(() => setTz(s.timeZone ?? ''), [s.timeZone]);
 
   const calDef = getCalendar(s.calendar).defaults;
   const cal = { epiphanySunday: s.epiphanySunday ?? calDef.epiphanySunday, ascensionSunday: s.ascensionSunday ?? calDef.ascensionSunday, corpusSunday: s.corpusSunday ?? calDef.corpusSunday };
   const tzOk = tz === '' || isValidTimeZone(tz);
-  const time = (label: string, value: string, key: 'notifyVerseTime' | 'notifyReadingTime' | 'notifyPrayerTime' | 'notifySaintTime' | 'notifyCelebrationsTime' | 'notifySeasonsTime' | 'notifyNovenasTime' | 'notifyRosaryTime') => (
+  const time = (label: string, value: string, key: 'notifyVerseTime' | 'notifyReadingTime' | 'notifyPrayerTime' | 'notifySaintTime' | 'notifyCompanionsTime' | 'notifyCelebrationsTime' | 'notifySeasonsTime' | 'notifyNovenasTime' | 'notifyRosaryTime') => (
     <label className="flex items-center justify-between gap-3 text-sm">
       <span>{label}</span>
       <input type="time" className="input !w-auto" value={value} onChange={(e) => isTime(e.target.value) && update({ [key]: e.target.value })} aria-label={label} />
@@ -52,17 +44,12 @@ export function DailySettings() {
 
   async function confirmEnable() {
     setExplain(false);
-    const p = await requestNotificationPermission();
-    setPerm(p);
-    if (p === 'granted') {
-      update({ notifyEnabled: true });
-      setNote(null);
-    } else if (p === 'unsupported') setNote('Este navegador no admite notificaciones.');
-    else setNote('No se concedió el permiso. Puedes activarlo después en los ajustes del sistema para esta app.');
+    setNote(await enable());
   }
 
   return (
-<SettingsGroup id="dv" title="Versículo del día">
+    <>
+    <SettingsGroup id="dv" title="Versículo del día y calendario">
       <p className="mb-3 text-sm text-muted">La cabecera litúrgica (tiempo, celebración y color) se muestra siempre. El versículo depende solo de la fecha, sin aleatoriedad.</p>
 
       <fieldset className="mb-4" data-testid="verse-mode">
@@ -126,7 +113,8 @@ export function DailySettings() {
         <p className="mt-1 text-xs text-muted">Hoy es {todayIso(s.timeZone)} en {s.timeZone ?? `${device} (la del dispositivo)`}.</p>
       </div>
 
-      <h3 className="mb-1 text-sm font-semibold">Notificaciones</h3>
+    </SettingsGroup>
+    <SettingsGroup id="notificaciones" title="Avisos" className="scroll-mt-20">
       <p className="mb-2 text-sm text-muted" data-testid="notify-explain">
         {native
           ? 'Al abrir la app se programan las notificaciones de los próximos 7 días (las litúrgicas, 4 semanas) con el texto de cada una; llegan aunque la app esté cerrada. No usan alarmas exactas, así que pueden retrasarse unos minutos. Si pasan más de 7 días sin abrir la app, dejarán de llegar el versículo y los recordatorios hasta que la abras.'
@@ -137,13 +125,17 @@ export function DailySettings() {
       ) : (
         <div className="flex flex-col gap-2">
           {perm === 'denied' && <p role="alert" className="text-sm text-danger">El sistema tiene bloqueadas las notificaciones de esta app. Actívalas en los ajustes del sistema.</p>}
-          {time('Hora del versículo', s.notifyVerseTime, 'notifyVerseTime')}
+          {check('Versículo del día', s.notifyVerse, (v) => update({ notifyVerse: v }))}
+          {s.notifyVerse && time('Hora del versículo', s.notifyVerseTime, 'notifyVerseTime')}
           {check('Recordatorio de lectura', s.notifyReading, (v) => update({ notifyReading: v }))}
           {s.notifyReading && time('Hora de lectura', s.notifyReadingTime, 'notifyReadingTime')}
           {check('Recordatorio de oración', s.notifyPrayer, (v) => update({ notifyPrayer: v }))}
           {s.notifyPrayer && time('Hora de oración', s.notifyPrayerTime, 'notifyPrayerTime')}
           <h4 className="mt-2 text-sm font-semibold">Liturgia (máximo 2 al día)</h4>
           <p className="text-xs text-muted">Se generan desde el calendario elegido, con antelación, para que lleguen sin conexión. Si coinciden varias el mismo día, se avisa de las más importantes.</p>
+          {check('Fiestas de mis santos', s.notifyCompanions, (v) => update({ notifyCompanions: v }))}
+          {s.notifyCompanions && check('Avisarme también la víspera', s.notifyCompanionsEve, (v) => update({ notifyCompanionsEve: v }))}
+          {s.notifyCompanions && time('Hora de las fiestas de mis santos', s.notifyCompanionsTime, 'notifyCompanionsTime')}
           {check('Santo del día', s.notifySaint, (v) => update({ notifySaint: v }))}
           {s.notifySaint && time('Hora del santo', s.notifySaintTime, 'notifySaintTime')}
           {check('Solemnidades y fiestas', s.notifyCelebrations, (v) => update({ notifyCelebrations: v }))}
@@ -175,5 +167,6 @@ export function DailySettings() {
         </div>
       </Modal>
     </SettingsGroup>
+    </>
   );
 }

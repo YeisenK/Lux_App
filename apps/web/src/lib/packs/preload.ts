@@ -49,6 +49,7 @@ function set(next: Partial<PreloadStatus>) {
 }
 
 /** Paquetes a instalar: los que faltan o tienen una versión anterior; texto primero y audio al final (orden del catálogo dentro de cada grupo). */
+/** Las voces no se precargan: pesan mucho y se descargan al usarlas. Las ya instaladas sí se actualizan. */
 export function planPreload(catalog: Catalog, installed: Map<string, string>, dismissed: ReadonlySet<string> = new Set()): CatalogEntry[] {
   const seen = new Set<string>();
   const need = catalog.packs.filter((e) => {
@@ -56,6 +57,7 @@ export function planPreload(catalog: Catalog, installed: Map<string, string>, di
     seen.add(e.id);
     if (dismissed.has(e.id)) return false;
     const v = installed.get(e.id);
+    if (v === undefined && e.kind === 'audio') return false;
     return v === undefined || compareVersions(v, e.version) < 0;
   });
   return [...need.filter((e) => e.kind !== 'audio'), ...need.filter((e) => e.kind === 'audio')];

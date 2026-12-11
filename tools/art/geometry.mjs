@@ -6,6 +6,12 @@
 //   La app recibe ese punto ya traducido al recorte (`poi`) y coloca la imagen para que la cara quede visible en cualquier
 //   proporción (ver apps/web/src/lib/artFocus.ts).
 
+/** `cut` ("x y ancho alto", % del original) → rectángulo en px para sharp.extract. */
+export function cutBox(cut, width, height) {
+  const [x, y, w, h] = cut.split(/\s+/).map((v) => parseFloat(v) / 100);
+  return { left: Math.round(x * width), top: Math.round(y * height), width: Math.round(w * width), height: Math.round(h * height) };
+}
+
 export const pct = (s) => s.split(/\s+/).map((v) => parseFloat(v) / 100);
 
 /**

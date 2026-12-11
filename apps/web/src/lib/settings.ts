@@ -27,12 +27,18 @@ export interface UserSettings {
   corpusSunday: boolean | null;
   /** Notificaciones locales */
   notifyEnabled: boolean;
+  /** Versículo del día. Se apaga solo si la persona activó los avisos desde otra pantalla (p. ej. solo las fiestas de sus santos). */
+  notifyVerse: boolean;
   notifyVerseTime: string; // HH:MM
   notifyReading: boolean;
   notifyReadingTime: string;
   notifyPrayer: boolean;
   notifyPrayerTime: string;
   /** Notificaciones litúrgicas (generadas desde el calendario; máx. 2 al día) */
+  /** Fiestas de los santos elegidos por la persona, y aviso la víspera */
+  notifyCompanions: boolean;
+  notifyCompanionsTime: string;
+  notifyCompanionsEve: boolean;
   notifySaint: boolean;
   notifySaintTime: string;
   notifyCelebrations: boolean;
@@ -73,6 +79,10 @@ export interface UserSettings {
   prayerShowLatin: boolean;
   /** Modo sencillo: letra grande, botones enormes, inicio y navegación reducidos (pensado para personas mayores). */
   simpleMode: boolean;
+  /** Santo fijado en cada tarjeta de Inicio (id de tarjeta → id de santo). Sin entrada: uno distinto cada día. */
+  homeSaints: Record<string, string>;
+  /** Atajos elegidos, en orden (lib/shortcuts.ts); null = los de fábrica */
+  shortcuts: string[] | null;
   /** Tarjetas visibles en Inicio, en orden y con tamaño (lib/home/cards.ts); null = por defecto. También admite el formato antiguo: solo ids. */
   homeLayout: Array<string | { id: string; size: 'small' | 'large' }> | null;
 }
@@ -95,11 +105,15 @@ export const DEFAULT_SETTINGS: UserSettings = {
   ascensionSunday: null,
   corpusSunday: null,
   notifyEnabled: false,
+  notifyVerse: true,
   notifyVerseTime: '08:00',
   notifyReading: false,
   notifyReadingTime: '20:00',
   notifyPrayer: false,
   notifyPrayerTime: '07:00',
+  notifyCompanions: false,
+  notifyCompanionsTime: '08:00',
+  notifyCompanionsEve: false,
   notifySaint: false,
   notifySaintTime: '07:30',
   notifyCelebrations: false,
@@ -126,6 +140,8 @@ export const DEFAULT_SETTINGS: UserSettings = {
   prayerFontScale: 1,
   prayerShowLatin: false,
   simpleMode: false,
+  shortcuts: null,
+  homeSaints: {},
   homeLayout: null,
 };
 

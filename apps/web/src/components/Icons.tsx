@@ -27,3 +27,11 @@ export const DownloadIcon = () => <Svg><path d="M12 3v12M7 11l5 5 5-5M4 20h16" /
 export const SunIcon = () => <Svg><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" /></Svg>;
 export const HeartIcon = () => <Svg><path d="M12 20s-7-4.400-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.600-9 9-9 9z" /></Svg>;
 export const CompassIcon = () => <Svg><circle cx="12" cy="12" r="9" /><path d="m15.500 8.500-2 5-5 2 2-5z" /></Svg>;
+export const CalendarIcon = () => <Svg><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 2.800v4M16 2.800v4M12 12.500v5M10 14.300h4" /></Svg>;
+export const ImageIcon = () => <Svg><rect x="3.500" y="4" width="17" height="16" rx="2" /><circle cx="9" cy="9.500" r="1.600" /><path d="m4 17 5-4.500 3.500 3 3-2.500 5 4.500" /></Svg>;
+export const ChurchIcon = () => <Svg><path d="M12 2v5M10 4h4M12 7l5 4v9.500H7V11zM7 14l-3.500 2.200v4.300H7M17 14l3.500 2.200v4.300H17M10.500 20.500V17a1.500 1.500 0 0 1 3 0v3.500" /></Svg>;
+export const ScrollIcon = () => <Svg><path d="M6 4h11a2 2 0 0 1 2 2v11M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2zM8 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1H12v1a2 2 0 0 1-2 2M11 9h5M11 12.500h5" /></Svg>;
+export const PenIcon = () => <Svg><path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 2.800 0l.7.7a2 2 0 0 1 0 2.800L8.500 19zM14 6.500 17.500 10" /></Svg>;
+export const SchoolIcon = () => <Svg><path d="M2.500 9 12 4.500 21.500 9 12 13.500zM6.500 11v5c1.500 1.500 3.300 2.200 5.500 2.200s4-.7 5.500-2.200v-5M21.500 9v5.500" /></Svg>;
+/** Santo: figura con nimbo. */
+export const SaintIcon = () => <Svg><circle cx="12" cy="8.500" r="5.700" strokeDasharray="1.500 2.200" /><circle cx="12" cy="8.800" r="2.800" /><path d="M5 21c.6-4 3.300-6.200 7-6.200s6.400 2.200 7 6.200" /></Svg>;

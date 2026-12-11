@@ -45,7 +45,7 @@ Local primero. El motor no toca el esquema de Dexie (la versión 5 solo añade `
 
 ### Qué se sincroniza
 
-Tablas: `bookmarks`, `history`, `readingPosition`, `settings`, `repositories` (solo las añadidas por la persona), `dailyFavorites`, `dailyHistory`, `routines`, `routineLog`, `prayerFavorites`, `novenaProgress`, `rosarySessions`, `prayerHistory`, `importedBooks` (sin `coverBlob`), `annotations`, `userCollections`, `diaryEntries`, `luxFavorites`. Tabla `local` (claves de `localStorage`): `bc.settings`, `bc.lastRead`, `bc.hours.*`, `bc.adoracion.prefs.v1`, `bc.examen.nota.v1`, `lux.reader.prefs`, `lux.quoteOptions`, `bc.routines.seeded`.
+Tablas: `bookmarks`, `history`, `readingPosition`, `settings`, `repositories` (solo las añadidas por la persona), `dailyFavorites`, `dailyHistory`, `routines`, `routineLog`, `prayerFavorites`, `novenaProgress`, `rosarySessions`, `prayerHistory`, `importedBooks` (sin `coverBlob`), `annotations`, `userCollections`, `diaryEntries`, `luxFavorites`, `saintCompanions` (santos que te acompañan; las fichas ampliadas `saintDetails` no se sincronizan y se borran al cerrar sesión). Tabla `local` (claves de `localStorage`): `bc.settings`, `bc.lastRead`, `bc.hours.*`, `bc.adoracion.prefs.v1`, `bc.examen.nota.v1`, `lux.reader.prefs`, `lux.quoteOptions`, `bc.routines.seeded`, `lux.saints.discovery.v1`.
 
 **No** se sincroniza: `bookFiles` (los archivos de libros se quedan en el dispositivo donde se importaron), el contenido y los paquetes descargados, `bc.onboarding.v1` ni nada de `lux.sync.*`.
 

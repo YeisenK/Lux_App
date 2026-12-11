@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "escolastica",
+  "spirituality": "De Escolástica solo conocemos un episodio, pero es suficiente: una mujer consagrada que pasa el día con su hermano entre oraciones y conversación y que, al caer la tarde, pide más tiempo. Su manera de seguir a Cristo fue la amistad espiritual y la oración confiada.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Escolástica",
+      "text": "Dios y Padre nuestro,\ntú escuchaste a santa Escolástica cuando te rezó confiada;\npor su intercesión, escúchanos también a nosotros.\n\nDanos amistades donde se hable de ti\ny encuentros que no tengan prisa por terminar.\nEnséñanos a pedir con sencillez\ny a recibir con gratitud lo que nos concedes.\n\nBendice a los hermanos y hermanas que se visitan una vez al año\ny a las monjas benedictinas de todo el mundo.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una tarde que se alarga",
+      "text": "Según Gregorio Magno, Escolástica visitaba a su hermano una vez al año. En el último encuentro, ya de noche, le pidió que se quedara para seguir hablando de la vida del cielo. Benito se negó, ella rezó y estalló una tormenta que los dejó juntos hasta la mañana.\n\nSe trata de un relato. Lo que deja es una forma de amistad: dos personas que no quieren dejar de hablar de Dios. Eso se puede buscar hoy con cualquiera que quieras.",
+      "practice": "Invita a un amigo o hermano a una conversación larga, sin teléfonos, sobre lo que cada uno espera."
+    },
+    {
+      "title": "Pudo más quien más amaba",
+      "text": "Gregorio comenta el episodio con una frase célebre: pudo más quien más amaba. No se trata de ganar una discusión con la regla, sino de reconocer que el amor tiene su propio peso.\n\nSomos propensos a ordenar la vida en reglas y horarios, y eso es bueno. Pero hay momentos en los que lo importante es quedarse y escuchar. Pedirlo con sencillez, como Escolástica, ya es oración.",
+      "practice": "Hoy, si alguien te pide un rato más, concédeselo, aunque tengas planeado otra cosa."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Casi todo lo que sabemos es el relato de Gregorio Magno en los «Diálogos»; fue sepultada en el sepulcro que Benito había preparado para sí."
+    ],
+    "tradition": [
+      "Que fuera hermana gemela de Benito, nacida hacia 480 en Nursia, es una tradición que aceptó Beda; la tormenta, la paloma y su fecha de muerte (hacia 543) son relato o conjetura."
+    ],
+    "devotion": [
+      "Su fiesta es el 10 de febrero; se la representa con hábito, paloma y libro, a veces con una tormenta."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907), «St. Benedict of Nursia» (con el relato de Gregorio Magno, Diálogos II)",
+      "url": "https://www.newadvent.org/cathen/02467b.htm"
+    },
+    {
+      "label": "GCatholic, Calendario litúrgico de México 2026 (febrero): fechas, rangos y títulos de las celebraciones",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    }
+  ]
+}

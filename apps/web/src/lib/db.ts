@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import type { Authority, CatalogEntry, DailyEntry, MysterySet, PackSource, PrayerMoment, PrayersPack, SaintsPack } from '@bc/shared';
+import type { Authority, CatalogEntry, DailyEntry, MysterySet, PackSource, PrayerMoment, PrayersPack, SaintDetail, SaintsPack } from '@bc/shared';
 import type { UserSettings } from './settings';
 import type { ChapterIndex } from './chapters';
 
@@ -289,6 +289,34 @@ export interface LuxFavoriteRow {
   savedAt: string;
 }
 
+// ── Santos que te acompañan (esquema v6, docs/SANTOS.md) ──
+
+/** year = santo del año; confirmation y baptism tienen una sola fila cada una (id = la propia relación). */
+export type CompanionRelation = 'year' | 'devotion' | 'inspires' | 'confirmation' | 'baptism' | 'stage' | 'intention';
+/** Relación de la persona con un santo. Dato personal y privado. Un santo puede tener varias filas. */
+export interface SaintCompanionRow {
+  id: string;
+  saintId: string;
+  /** Nombre al elegirlo: se muestra si el santoral aún no está instalado */
+  name: string;
+  relation: CompanionRelation;
+  /** Periodo en fecha local YYYY-MM-DD, ambos incluidos */
+  from?: string;
+  to?: string;
+  /** Día en que se cerró antes de tiempo (cambio de santo del año): pasa al historial */
+  endedAt?: string;
+  reason?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+/** Ficha ampliada descargada de un santo elegido. No se sincroniza y se borra al cerrar sesión. */
+export interface SaintDetailRow {
+  id: string;
+  detail: SaintDetail;
+  image?: Blob;
+  savedAt: string;
+}
+
 export interface RepositoryRow {
   url: string;
   name?: string;
@@ -336,6 +364,8 @@ export class AppDb extends Dexie {
   luxFavorites!: Table<LuxFavoriteRow, string>;
   saintPacks!: Table<{ id: string; pack: SaintsPack }, string>;
   educatorCache!: Table<EducatorCacheRow, string>;
+  saintCompanions!: Table<SaintCompanionRow, string>;
+  saintDetails!: Table<SaintDetailRow, string>;
 
   constructor(name = 'bc-local') {
     super(name);
@@ -382,6 +412,11 @@ export class AppDb extends Dexie {
     // v5: caché sin conexión del contenido para educadores (se borra al perder el rol o cerrar sesión; no se sincroniza).
     this.version(5).stores({
       educatorCache: 'key',
+    });
+    // v6: santos que acompañan a la persona (se sincroniza) y sus fichas ampliadas descargadas (no).
+    this.version(6).stores({
+      saintCompanions: 'id, saintId, relation, updatedAt',
+      saintDetails: 'id',
     });
   }
 }

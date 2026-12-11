@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "catalina-de-alejandria",
+  "spirituality": "Su historia es una leyenda que la Iglesia ha custodiado como símbolo: la fe que dialoga con la razón y que no se esconde ante el poder. Catalina aparece como una mujer que piensa, argumenta y se mantiene firme. De su vida real sabemos poco, y conviene decirlo.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Catalina de Alejandría",
+      "text": "Dios de la verdad,\nque quisiste que santa Catalina\nfuera recordada como testigo de tu Evangelio,\nabre nuestra mente a tu luz.\n\nPor su intercesión,\ndanos humildad para estudiar,\nvalentía para hablar con respeto de nuestra fe\ny serenidad ante quienes piensan distinto.\n\nBendice a los estudiantes, a los maestros\ny a quienes buscan la verdad con honradez.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Fe y razón sin pelea",
+      "text": "Según el relato legendario, Catalina venció en debate a los sabios que el emperador reunió para refutarla. No sabemos si ocurrió así; la leyenda fue creciendo con los siglos.\n\nLo que queda es una imagen: una fe que no teme argumentos y una razón que no se cree dueña de todo. En una conversación difícil, no hace falta ganar; basta decir lo que uno cree con claridad y sin desprecio.",
+      "practice": "Hoy, en una conversación de desacuerdo, pregunta primero para entender."
+    },
+    {
+      "title": "Una memoria que hay que cuidar",
+      "text": "La Iglesia ha reconocido que la historia de Catalina está muy transformada por episodios fantásticos. Su fiesta incluso desapareció de algunos breviarios, pero su culto fue muy extenso en la Edad Media.\n\nEs una lección de honestidad: podemos amar una devoción y, a la vez, distinguir lo seguro de lo legendario. Querer a un santo no exige creer todo lo que se cuenta de él.",
+      "practice": "Al leer una historia de santos, distingue qué es documentado y qué es tradición."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Se admite que existió una mártir con ese nombre y que su culto fue muy extenso en la Edad Media; su memoria es libre el 25 de noviembre."
+    ],
+    "tradition": [
+      "Su debate con los sabios, el suplicio de las ruedas, su decapitación y el traslado por ángeles al monte Sinaí son relato legendario.",
+      "Que se apareciera a Juana de Arco es una creencia de la época, no un dato histórico."
+    ],
+    "devotion": [
+      "Se la venera como patrona de las doncellas, los estudiantes, los teólogos y los artesanos de la rueda; fue uno de los Catorce Santos Auxiliadores."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «St. Catherine of Alexandria»",
+      "url": "https://www.newadvent.org/cathen/03445a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

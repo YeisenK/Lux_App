@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "juan-damasceno",
+  "spirituality": "Juan Damasceno dejó un puesto en la corte de Damasco y se hizo monje. Su fe unió el pensamiento riguroso con la poesía litúrgica, y su defensa de los iconos parte de un hecho: Dios se hizo visible en Cristo. Distinguió la adoración, debida solo a Dios, del honor que se da a las imágenes.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Juan Damasceno",
+      "text": "Dios invisible, que te hiciste visible en tu Hijo,\npor intercesión de san Juan Damasceno\nenséñanos a adorarte solo a ti\ny a honrar con respeto las imágenes que nos llevan a ti.\n\nBendice a quienes cantan en la liturgia\ny a quienes pintan y esculpen la belleza de tu fe.\nDanos serenidad cuando la presión política o social\nquiera apartarnos de lo que creemos.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Del consejo del califa al desierto",
+      "text": "Juan nació en una familia cristiana acomodada que servía a los califas omeyas, y desempeñó cargos de consejero en la corte de Damasco. Más adelante dejó la administración y se retiró al monasterio de San Sabas.\n\nCambió un puesto de influencia por una vida de estudio y oración. No para huir, sino porque descubrió que era lo que debía hacer. Un cambio de vida a veces consiste en reducir para poder dedicarte a lo esencial.",
+      "practice": "Quita hoy una obligación opcional de tu agenda para hacer algo que de verdad importa."
+    },
+    {
+      "title": "Porque Dios se hizo visible",
+      "text": "En 726 y 730 el emperador León III prohibió la veneración de las imágenes. Juan escribió tres tratados en defensa de los iconos. Su argumento: porque el Hijo de Dios se hizo visible, la materia puede representar lo divino y ser camino de veneración.\n\nLa fe cristiana no desprecia lo material. El pan, el agua, una imagen o un abrazo pueden ser mediaciones.",
+      "practice": "Detente ante una imagen sagrada, un icono o una cruz, y reza en silencio un minuto."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació en Damasco hacia 675, fue monje en San Sabas y murió hacia mediados del siglo VIII; León XIII lo declaró doctor de la Iglesia en 1890."
+    ],
+    "tradition": [
+      "Que el califa le cortara la mano y la Virgen se la devolviera ante un icono viene de una biografía tardía y legendaria, no de fuentes contemporáneas."
+    ],
+    "writings": [
+      "La «Fuente del conocimiento», con sus «Capítulos filosóficos», «Sobre las herejías» y la «Exposición exacta de la fe ortodoxa», y tres tratados sobre las imágenes."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. John Damascene»",
+      "url": "https://www.newadvent.org/cathen/08459b.htm"
+    },
+    {
+      "label": "Wikipedia en español, «Juan Damasceno» (CC BY-SA 4.0; solo para cotejar datos)",
+      "url": "https://es.wikipedia.org/wiki/Juan_Damasceno"
+    },
+    {
+      "label": "GCatholic, Calendario litúrgico de México 2026 (rangos de las celebraciones de diciembre)",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    }
+  ]
+}

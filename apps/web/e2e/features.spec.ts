@@ -131,8 +131,8 @@ test('Fondos (web): versión para computadora por defecto, descarga directa y op
   await viewer.getByRole('button', { name: 'Celular' }).click();
   await expect(viewer).toHaveAttribute('data-format', 'phone');
   await expect(viewer.getByTestId('wallpaper-image')).toHaveAttribute('src', /\/giordano-san-miguel\.jpg$/);
-  const box = await viewer.getByTestId('wallpaper-image').boundingBox();
-  expect(box!.height / box!.width).toBeGreaterThan(2);
+  // La imagen se vuelve a montar al cambiar de formato: se espera a que tenga tamaño.
+  await expect.poll(async () => { const b = await viewer.getByTestId('wallpaper-image').boundingBox(); return b ? b.height / b.width : 0; }).toBeGreaterThan(2);
   const [dl2] = await Promise.all([page.waitForEvent('download'), viewer.getByRole('button', { name: /^Descargar para celular \(1440 × 3120 · / }).click()]);
   expect(dl2.suggestedFilename()).toBe('Lux - San Miguel vence a Satanás.jpg');
   await viewer.getByRole('button', { name: 'Cerrar' }).click();

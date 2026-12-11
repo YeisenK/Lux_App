@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "agustin-de-cantorbery",
+  "spirituality": "Agustín siguió a Cristo desde la obediencia monástica: dejó el monasterio de Roma porque se lo pidieron y volvió a ponerse en camino cuando el miedo lo detuvo. Su misión fue lenta, con avances y fracasos. Su fe se apoyó en el consejo del papa y en la vida común de una comunidad.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Agustín de Cantorbery",
+      "text": "Señor Dios, que enviaste monjes a un país lejano\npara anunciar tu Evangelio,\nescúchanos por intercesión de san Agustín de Cantorbery.\n\nCuando el miedo nos detenga a mitad del camino,\ndanos la voz de quien nos anima a seguir.\nCuando nuestro trabajo parezca quedar incompleto,\nenséñanos a sembrar sin exigir cosecha.\n\nHaz que sepamos acercarnos a otras culturas\ncon respeto y con mansedumbre,\ny sostén a quienes anuncian tu nombre en tierras extrañas.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Regresar a pedir permiso",
+      "text": "En Provenza los monjes oyeron cuán duros eran los anglosajones y se desanimaron. Agustín volvió a Roma para pedir que se cancelara el viaje. Nadie lo trató de cobarde: el papa le escribió y los animó a continuar.\n\nA veces el miedo no es una señal de que el camino sea equivocado, sino de que hace falta hablarlo con alguien. Agustín no decidió solo: preguntó, escuchó y volvió a partir.",
+      "practice": "Cuéntale hoy a una persona de confianza una decisión que te asusta, y escucha su respuesta antes de resolver."
+    },
+    {
+      "title": "Sembrar sin ver la cosecha",
+      "text": "La misión de Agustín tuvo dificultades y quedó incompleta. Sus encuentros con los obispos británicos no lograron el acuerdo que buscaba, y la organización de la Iglesia inglesa continuó después de él con su sucesor Lorenzo.\n\nHay trabajos que uno empieza y otros terminan. Aceptarlo libera de una exigencia: lo que te toca es hacer bien tu parte con las personas que tienes delante, y confiar el resto a Dios.",
+      "practice": "Haz hoy una parte concreta de una tarea larga y deja el resto para quien siga después."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Hacia 596 Gregorio Magno lo envió a Inglaterra, desembarcó en Kent en 597 y fundó su sede en Canterbury; murió el 26 de mayo de 604."
+    ],
+    "tradition": [
+      "Que el rey Etelberto se bautizara en Pentecostés de 597 y la anécdota de Gregorio con los jóvenes ingleses de Roma («anglos» y «ángeles») nos llegan por la tradición que transmite Beda."
+    ],
+    "writings": [
+      "Las respuestas de Gregorio a sus consultas, el «Libellus responsionum», son un documento pastoral importante, aunque se ha discutido su autenticidad."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907), «St. Augustine of Canterbury»",
+      "url": "https://www.newadvent.org/cathen/02081a.htm"
+    },
+    {
+      "label": "Calendario litúrgico de México 2026 (gcatholic.org): rangos y títulos de las celebraciones de mayo",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales sobre el año litúrgico y el Calendario Romano General (marco de rangos)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

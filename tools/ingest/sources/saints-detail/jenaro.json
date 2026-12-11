@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "jenaro",
+  "spirituality": "Jenaro es un santo de culto más que de biografía: se sabe poco de su vida y se ha querido mucho. Su sentido es el de un pastor que permanece con los suyos hasta el fin. Los relatos prodigiosos que se le atribuyen deben leerse como tradición.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Jenaro",
+      "text": "Dios y Padre nuestro,\nque diste a san Jenaro permanecer fiel a su pueblo\nhasta el martirio,\nescucha a quienes acuden a ti con confianza.\n\nPor su intercesión,\nsostén a los pastores en su servicio,\nprotege a los pueblos amenazados\npor la fuerza de la naturaleza\ny danos constancia en lo que prometimos.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Un santo casi sin biografía",
+      "text": "La Enciclopedia Católica reconoce que de Jenaro sabemos casi nada. Las actas de su martirio son tardías y poco fiables. Aun así, Nápoles lo venera desde hace siglos.\n\nLa santidad no depende de los datos que conservemos. Muchas personas buenas dejaron poca huella y no por eso su entrega vale menos ante Dios.",
+      "practice": "Da gracias hoy por alguien de quien casi nadie habla y que sostiene a otros."
+    },
+    {
+      "title": "Fe y prudencia ante lo extraordinario",
+      "text": "Tres veces al año, en Nápoles, se licúa una sustancia que la tradición considera sangre del santo. La Iglesia no ha pronunciado un juicio sobre su carácter sobrenatural, y la causa del fenómeno sigue sin resolverse.\n\nPuedes acercarte a una devoción popular con respeto, sin imponer explicaciones. La fe se sostiene en Cristo, no en un fenómeno.",
+      "practice": "Antes de aceptar un relato extraordinario, pregunta qué dice la Iglesia sobre él."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Fue obispo de Benevento y consta el culto temprano a un mártir de ese nombre en Campania; la memoria es opcional el 19 de septiembre."
+    ],
+    "tradition": [
+      "Su decapitación en Pozzuoli hacia 305 y los nombres de sus compañeros vienen del Martirologio Romano.",
+      "El horno, las fieras y la curación del gobernador Timoteo son relato legendario de las actas."
+    ],
+    "devotion": [
+      "En Nápoles se conserva en dos ampollas una sustancia que la tradición considera su sangre y que se licúa tres veces al año; la Iglesia no se ha pronunciado sobre su carácter sobrenatural."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «St. Januarius»",
+      "url": "https://www.newadvent.org/cathen/08295a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

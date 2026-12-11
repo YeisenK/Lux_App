@@ -6,6 +6,7 @@ import type { CccNode, ChurchDoc, CompendioNode, DictCategory, DictEntry, Format
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { hasInstalled } from '../packs/installed';
 import { withBase } from '@/lib/base';
 
 export const BUNDLED_FORMATION_URL = withBase('/packs/formation.es.pack');
@@ -111,7 +112,8 @@ export async function ensureBundledFormation(db: AppDb = getDb(), fetcher: typeo
 }
 
 export async function loadFormationEnsured(db: AppDb = getDb(), fetcher: typeof fetch = fetch): Promise<FormationPack | null> {
-  await ensureBundledFormation(db, fetcher).catch(() => false);
+  // Ya instalado: se lee del dispositivo sin tocar la red; `installBundled` lo actualiza en segundo plano.
+  if (!(await hasInstalled(db, 'formation'))) await ensureBundledFormation(db, fetcher).catch(() => false);
   return loadFormation(db);
 }
 

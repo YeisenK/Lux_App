@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "francisco-javier",
+  "spirituality": "Francisco siguió a Cristo en movimiento. Su celo misionero nace de la unión con Cristo y se concreta en cosas muy prácticas: aprender la cultura ajena, enseñar con cantos y oraciones traducidas, apoyarse en colaboradores locales. Murió casi solo, enfermo y a las puertas de China, sin haber visto realizado su proyecto.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Francisco Javier",
+      "text": "Padre de todos los pueblos,\ntú llamaste a san Francisco Javier\ndesde las aulas de París hasta tierras lejanas.\n\nPor su intercesión,\nbendice a los misioneros y a los catequistas,\ny a quienes sirven en culturas que no son las suyas.\n\nDanos paciencia para aprender del otro,\nconfianza en quienes colaboran con nosotros\ny deseo sincero de anunciar a Cristo.\n\nAcompaña a quienes mueren lejos de su casa\ny llévalos a tu paz.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una pregunta repetida",
+      "text": "En París, Francisco era un estudiante y profesor brillante. Según la tradición, Ignacio de Loyola le repetía una pregunta del Evangelio: de qué sirve ganar el mundo entero si se pierde el alma.\n\nHay preguntas que no se responden de una vez. Regresan hasta que uno las escucha de verdad. La suya lo condujo a dejar sus ambiciones académicas y a abrirse a otra vocación.",
+      "practice": "Pregúntate hoy qué buscas con tu trabajo y reza unos minutos con esa pregunta."
+    },
+    {
+      "title": "Aprender la cultura del otro",
+      "text": "En Japón, Francisco dialogó con monjes budistas y comprendió el peso cultural de China, de donde el país recibía su sabiduría. En la India enseñó la doctrina con cantos y oraciones traducidas y formó catequistas locales.\n\nSu método fue escuchar antes de hablar y confiar en los colaboradores de cada lugar. Quien quiere compartir algo valioso debe primero atender a quien lo recibe.",
+      "practice": "Escucha hoy a alguien sin interrumpir, antes de decirle lo que piensas."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 7 de abril de 1506 en Javier, llegó a Goa en 1542, pasó a Japón en 1549 y murió en diciembre de 1552 en la isla de Sancián.",
+      "Fue canonizado en 1622 y Pío XI lo declaró patrono de las misiones en 1927."
+    ],
+    "tradition": [
+      "La pregunta evangélica que Ignacio le repetía en París es una tradición."
+    ],
+    "writings": [
+      "Sus cartas a Roma y a Portugal circularon por Europa."
+    ],
+    "devotion": [
+      "Su cuerpo se venera en la basílica del Buen Jesús, en Goa."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Francis Xavier»",
+      "url": "https://www.newadvent.org/cathen/06233b.htm"
+    },
+    {
+      "label": "Wikipedia en español, «Francisco Javier» (CC BY-SA 4.0; solo para cotejar datos)",
+      "url": "https://es.wikipedia.org/wiki/Francisco_Javier"
+    },
+    {
+      "label": "GCatholic, Calendario litúrgico de México 2026 (rangos de las celebraciones de diciembre)",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import type { Practice, Mystery, MysterySet, Novena, Prayer, PrayerCategory, Pra
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { bundledVersion } from '../packs/installed';
 import { withBase } from '@/lib/base';
 
 export interface PrayerCatalog {
@@ -104,6 +105,12 @@ export const BUNDLED_PRAYERS_ID = 'prayers.es';
  * solo escribe si no está instalado o si la versión incluida es más nueva.
  */
 export async function ensureBundledPrayers(db: AppDb = getDb(), fetcher: typeof fetch = fetch): Promise<boolean> {
+  // Ya instalado y al día: no se vuelve a descargar.
+  const have = await db.installedPacks.get(BUNDLED_PRAYERS_ID);
+  if (have) {
+    const v = await bundledVersion(BUNDLED_PRAYERS_ID, fetcher);
+    if (v && have.version >= v) return false;
+  }
   let res: Response;
   try {
     res = await fetcher(BUNDLED_PRAYERS_URL, { cache: 'no-cache' });

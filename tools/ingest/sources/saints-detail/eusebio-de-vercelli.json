@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "eusebio-de-vercelli",
+  "spirituality": "Eusebio siguió a Cristo con firmeza tranquila: no cedió ante las presiones, pero tampoco dejó de buscar la reconciliación cuando fue posible. Su idea de comunidad entre los sacerdotes nació de la convicción de que quien sirve a la Iglesia necesita vivir en fraternidad.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Eusebio de Vercelli",
+      "text": "Señor Dios, fuente de la verdad,\ntú sostuviste a san Eusebio en el destierro\ny en la defensa de la fe de Nicea.\n\nPor su intercesión,\ndanos firmeza cuando haya que decir que no,\nbondad para tender la mano a quien se arrepiente\ny alegría de vivir en comunidad.\n\nCuida a los sacerdotes y a quienes viven en común,\ny sostén a los desterrados por su fe.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "No firmó",
+      "text": "En el sínodo de Milán, los obispos de tendencia arriana exigieron condenar a Atanasio. Eusebio, que había intentado evitar esa reunión, protestó y se negó a firmar. Las amenazas imperiales no lo hicieron cambiar.\n\nHay situaciones, en el trabajo o en un grupo, donde la presión empuja a firmar o callar lo que sabemos injusto. Eusebio recuerda que a veces la fidelidad tiene un precio, y que se puede pagar sin odio.",
+      "practice": "Si hoy te piden avalar algo que no te parece justo, di con calma tu desacuerdo."
+    },
+    {
+      "title": "Vivir juntos",
+      "text": "Su aportación más característica fue organizar a sus presbíteros en una comunidad que vivía en común. San Ambrosio lo recordó como el primero en Occidente en unir vida monástica y clerical.\n\nServir sin compañía agota. La vida compartida, con horarios, oración y comida común, sostiene la misión. Lo mismo vale para una familia o un grupo parroquial.",
+      "practice": "Hoy come o reza con alguien de tu comunidad o familia, sin pantallas."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Fue elegido primer obispo de Vercelli hacia el año 340, fue desterrado tras el sínodo de Milán del 355, regresó en 363 y murió el 1 de agosto del 371."
+    ],
+    "writings": [
+      "Se conservan de él tres cartas breves; que escribiera el «Codex Vercellensis» es una atribución sin certeza."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Eusebius (of Vercelli)»",
+      "url": "https://www.newadvent.org/cathen/05614b.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

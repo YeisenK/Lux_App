@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "clara-de-asis",
+  "spirituality": "Clara siguió a Cristo con una pobreza que consideró libertad, sin idealizarla: la defendió ante papas y cardenales. Su vida de clausura en San Damián se sostuvo en la oración, el trabajo de las manos y la contemplación de Cristo como un espejo. Es la rama contemplativa de la familia franciscana.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Clara de Asís",
+      "text": "Señor Jesucristo, espejo de toda belleza,\ntú llamaste a santa Clara\na dejar la casa de su padre y seguirte en pobreza.\n\nPor su intercesión,\nenséñanos a desprendernos de lo que sobra,\na contemplarte con sencillez\ny a perseverar en lo que hemos prometido.\n\nBendice a las hermanas clarisas\ny a quienes buscan en el silencio tu rostro.\n\nTú que vives y reinas por los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una noche de Domingo de Ramos",
+      "text": "En la noche del Domingo de Ramos de 1212, Clara salió en secreto de su casa y fue a la Porciúncula, donde Francisco le cortó el cabello y le dio un hábito tosco. Tenía dieciocho años.\n\nHay decisiones que se toman en silencio y sin aplausos. Lo que importa no es la escena, sino la claridad de quien sabe a quién sigue. Las decisiones grandes suelen comenzar con un paso concreto y sin testigos.",
+      "practice": "Toma hoy una pequeña decisión pendiente que has estado aplazando."
+    },
+    {
+      "title": "No quiero ser dispensada",
+      "text": "Hugolino quiso darle una regla que permitía poseer bienes y, más tarde, el papa le ofreció dispensarla de su voto de pobreza. Clara respondió que no quería ser dispensada de seguir a Cristo.\n\nA menudo buscamos excusas razonables para aflojar lo que prometimos. Ella muestra otra mirada: lo que parece una carga puede ser lo que sostiene.",
+      "practice": "Recuerda un compromiso que te pesa y renueva hoy una forma pequeña de cumplirlo."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació en Asís el 16 de julio de 1194, murió en San Damián el 11 de agosto de 1253 y fue canonizada en 1255; su regla fue aprobada dos días antes de su muerte."
+    ],
+    "tradition": [
+      "Que en 1234 se presentara con la Eucaristía ante los soldados que asaltaban San Damián y estos se retiraran lo narran sus biógrafos, sin otra documentación precisa."
+    ],
+    "writings": [
+      "Se conservan sus cartas a Inés de Bohemia."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «Clare of Assisi, Saint»",
+      "url": "https://www.newadvent.org/cathen/04004a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

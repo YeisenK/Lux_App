@@ -1,7 +1,7 @@
 import { todayIso, shiftIso, zonedInstant, isTime } from '../daily/date';
 import type { RoutineRow } from '../db';
 import type { UserSettings } from '../settings';
-import { buildLiturgicalPlan, LITURGICAL_DAYS, type LiturgicalKind, type LiturgicalSettings, type NovenaRef, type SaintFor } from './liturgical';
+import { buildLiturgicalPlan, LITURGICAL_DAYS, type LiturgicalKind, type LiturgicalSettings, type NovenaRef, type SaintFor, type CompanionFor } from './liturgical';
 
 export type NotificationKind = 'verse' | 'reading' | 'prayer' | 'routine' | 'moment' | LiturgicalKind;
 
@@ -16,7 +16,7 @@ export interface PlannedNotification {
   path: string;
 }
 
-export type NotifySettings = Pick<UserSettings, 'notifyEnabled' | 'notifyVerseTime' | 'notifyReading' | 'notifyReadingTime' | 'notifyPrayer' | 'notifyPrayerTime' | 'timeZone'> & LiturgicalSettings;
+export type NotifySettings = Pick<UserSettings, 'notifyEnabled' | 'notifyVerse' | 'notifyVerseTime' | 'notifyReading' | 'notifyReadingTime' | 'notifyPrayer' | 'notifyPrayerTime' | 'timeZone'> & LiturgicalSettings;
 
 export type VerseFor = (iso: string) => Promise<{ title: string; body: string } | null>;
 
@@ -83,7 +83,7 @@ const KIND_BASE = { verse: 100, reading: 200, prayer: 300, routine: ROUTINE_ID_B
 
 /** Tope de notificaciones pendientes: iOS admite 64; se deja margen. Android admite más, pero no hace falta. */
 export const MAX_PENDING = 60;
-const LITURGICAL_KINDS = new Set<NotificationKind>(['saint', 'celebration', 'season', 'content', 'novena', 'rosary']);
+const LITURGICAL_KINDS = new Set<NotificationKind>(['companion', 'companionEve', 'saint', 'celebration', 'season', 'content', 'novena', 'rosary']);
 
 /** Recorta el plan a `max`: las del usuario (versículo, lectura, oración, rutinas) nunca ceden ante las litúrgicas; de estas se conservan las más próximas. */
 export function capPlan(plan: PlannedNotification[], max = MAX_PENDING): PlannedNotification[] {
@@ -97,7 +97,7 @@ export function capPlan(plan: PlannedNotification[], max = MAX_PENDING): Planned
  * Notificaciones de los próximos `days` días (por defecto 7) con el texto concreto de cada día.
  * Solo incluye instantes futuros. No usa alarmas exactas: el sistema puede retrasarlas unos minutos.
  */
-export async function buildPlan(input: { now: Date; settings: NotifySettings; verseFor: VerseFor; days?: number; routines?: RoutineRow[]; saintFor?: SaintFor; novenas?: NovenaRef[]; liturgicalDays?: number; maxPending?: number }): Promise<PlannedNotification[]> {
+export async function buildPlan(input: { now: Date; settings: NotifySettings; verseFor: VerseFor; days?: number; routines?: RoutineRow[]; saintFor?: SaintFor; companionFor?: CompanionFor; novenas?: NovenaRef[]; liturgicalDays?: number; maxPending?: number }): Promise<PlannedNotification[]> {
   const { now, settings: s, verseFor } = input;
   const routines = routineReminders(input.routines);
   if (!s.notifyEnabled && !routines.length) return [];
@@ -114,7 +114,7 @@ export async function buildPlan(input: { now: Date; settings: NotifySettings; ve
       if (when > now) out.push({ id: ROUTINE_ID_BASE + idx * 10 + i, kind: 'routine', at: when, ...routineMessage(r, Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000)), path: `/rezar/?r=${encodeURIComponent(r.id)}` });
     });
     if (!s.notifyEnabled) continue;
-    if (isTime(s.notifyVerseTime)) {
+    if (s.notifyVerse !== false && isTime(s.notifyVerseTime)) {
       const when = at(s.notifyVerseTime);
       const v = when > now ? await verseFor(iso) : null;
       if (v) out.push({ id: KIND_BASE.verse + i, kind: 'verse', at: when, title: v.title, body: v.body, path: `/hoy/?d=${iso}` });
@@ -128,6 +128,6 @@ export async function buildPlan(input: { now: Date; settings: NotifySettings; ve
       if (when > now) out.push({ id: KIND_BASE.prayer + i, kind: 'prayer', at: when, title: 'Es momento de orar 🙏', body: 'Un momento de silencio con el versículo de hoy.', path: `/hoy/?d=${iso}` });
     }
   }
-  if (s.notifyEnabled) out.push(...(await buildLiturgicalPlan({ now, settings: s, days: input.liturgicalDays ?? LITURGICAL_DAYS, ...(input.saintFor ? { saintFor: input.saintFor } : {}), ...(input.novenas ? { novenas: input.novenas } : {}) })));
+  if (s.notifyEnabled) out.push(...(await buildLiturgicalPlan({ now, settings: s, days: input.liturgicalDays ?? LITURGICAL_DAYS, ...(input.saintFor ? { saintFor: input.saintFor } : {}), ...(input.companionFor ? { companionFor: input.companionFor } : {}), ...(input.novenas ? { novenas: input.novenas } : {}) })));
   return capPlan(out.sort((a, b) => a.at.getTime() - b.at.getTime()), input.maxPending ?? MAX_PENDING);
 }

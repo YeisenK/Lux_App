@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { MissingVoiceCard } from '@/components/audio/VoiceDownload';
 import { MYSTERY_SET_LABEL, type MysterySet } from '@bc/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
@@ -104,6 +105,7 @@ export function RosaryIntro() {
             </span>
             <span aria-hidden="true" className="rounded-md border-2 border-fg px-3 py-1 text-[1rem] font-bold">{voiceOn ? 'Sí' : 'No'}</span>
           </button>
+          <MissingVoiceCard voice={settings.prayerVoice} />
           {voiceOn && (
             <button
               type="button"
@@ -220,6 +222,7 @@ export function RosaryIntro() {
       </Section>
 
       <Section title="Ajustes del rezo">
+        <MissingVoiceCard voice={settings.prayerVoice} className="mb-3" />
         <ListGroup>
           <Toggle checked={settings.rosaryLatin} onChange={(v) => update({ rosaryLatin: v })} label="Rezar en latín" detail="Oraciones y misterios en latín, con su audio; los pasajes y las reflexiones siguen en español" />
           <Toggle checked={settings.rosaryPassages} onChange={(v) => update({ rosaryPassages: v })} label="Leer el pasaje bíblico" detail="Al comenzar cada misterio" />

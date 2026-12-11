@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildPlan, ROUTINE_MESSAGES, routineMessage, type NotifySettings } from './plan';
 
-const base: NotifySettings = { notifyEnabled: true, notifyVerseTime: '08:00', notifyReading: false, notifyReadingTime: '20:00', notifyPrayer: false, notifyPrayerTime: '07:00', timeZone: 'America/Mexico_City' };
+const base: NotifySettings = { notifyEnabled: true, notifyVerse: true, notifyVerseTime: '08:00', notifyReading: false, notifyReadingTime: '20:00', notifyPrayer: false, notifyPrayerTime: '07:00', timeZone: 'America/Mexico_City' };
 const verseFor = async (iso: string) => ({ title: `Ref ${iso}`, body: `Texto ${iso}` });
 
 describe('plan de notificaciones', () => {
@@ -15,6 +15,10 @@ describe('plan de notificaciones', () => {
     expect(plan[0]!.at.toISOString()).toBe('2026-11-20T14:00:00.000Z');
     expect(plan[6]!.title).toBe('Ref 2026-11-26');
     expect(new Set(plan.map((p) => p.id)).size).toBe(7);
+  });
+  it('sin el versículo: solo llega lo que se pidió', async () => {
+    const now = new Date('2026-11-20T10:00:00Z');
+    expect(await buildPlan({ now, settings: { ...base, notifyVerse: false }, verseFor })).toEqual([]);
   });
   it('omite lo que ya pasó hoy', async () => {
     const now = new Date('2026-11-20T15:00:00Z'); // 09:00 en México

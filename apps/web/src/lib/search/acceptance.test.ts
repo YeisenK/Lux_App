@@ -6,11 +6,13 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { PrayersPack } from '@bc/shared';
+import type { PrayersPack, SaintsPack } from '@bc/shared';
 import type { SearchableCatalog } from '../prayers/search';
+import { searchSaints } from './saints';
 import { bookSuggestions, pushRecent, resolveGoTo, resolveQuery, suggest } from './resolve';
 
 const pack = JSON.parse(gunzipSync(readFileSync(path.resolve(import.meta.dirname, '../../../../../content/packs/prayers.es.json.gz'))).toString('utf8')) as PrayersPack;
+const saints = (JSON.parse(gunzipSync(readFileSync(path.resolve(import.meta.dirname, '../../../../../content/packs/saints.es.json.gz'))).toString('utf8')) as SaintsPack).saints;
 const catalog: SearchableCatalog = { categories: pack.categories, prayers: pack.prayers, novenas: pack.novenas };
 
 /** «ref:John.3.16», «best:ave-maria», «book:John», «text» */
@@ -62,6 +64,10 @@ const CASES: [query: string, expected: string][] = [
   ['genisis', 'text'],
   ['amo', 'text'],
   ['san judas', 'best:san-judas-tadeo'],
+  // Santos: no secuestran la búsqueda rápida (salen como grupo propio); «san josé» ya llevaba a su consagración
+  ['san josé', 'best:consagracion-a-san-jose'],
+  ['santa mónica', 'text'],
+  ['patrono de los farmacéuticos', 'text'],
   ['juan pablo 2', 'text'],
   ['apocalipsis', 'book:Rev'],
   // Oraciones: títulos, juntos, con faltas y por alias
@@ -162,5 +168,40 @@ describe('sugerencias', () => {
     expect(pushRecent(l, 'Q13')[0]).toBe('Q13');
     expect(pushRecent(l, 'q13')).toHaveLength(10);
     expect(pushRecent(l, '  ')).toBe(l);
+  });
+});
+
+describe('santos en el buscador', () => {
+  const top = (q: string, n = 1) => searchSaints(saints, q, n).map((h) => h.id);
+  it('«san josé»: la coincidencia directa va primero y salen también los demás José', () => {
+    const ids = top('san josé', 6);
+    expect(ids[0]).toBe('san-jose');
+    expect(ids).toContain('jose-de-calasanz');
+  });
+  it('«santa mónica»', () => expect(top('santa mónica')).toEqual(['monica-de-hipona']));
+  it('«patrono de los farmacéuticos»', () => expect(top('patrono de los farmacéuticos')).toEqual(['juan-leonardi']));
+  it('tildes ausentes o sobrantes dan lo mismo', () => {
+    expect(top('san jose', 3)).toEqual(top('san josé', 3));
+    expect(top('santa monica')).toEqual(['monica-de-hipona']);
+    expect(top('SANTA MÓNICA')).toEqual(['monica-de-hipona']);
+    expect(top('farmaceuticos')).toEqual(['juan-leonardi']);
+  });
+  it('la forma alternativa lleva a la ficha principal sin duplicarla', () => {
+    const l = searchSaints([...saints, { ...saints.find((s) => s.id === 'san-jose')!, id: 'jose-obrero-x', name: 'San José Obrero', aliasOf: 'san-jose' }], 'obrero', 5);
+    expect(l.filter((h) => h.id === 'san-jose')).toHaveLength(1);
+  });
+  it('enlace con vuelta al buscador', () => {
+    expect(searchSaints(saints, 'santa mónica')[0]!.href).toBe('/santo/?id=monica-de-hipona&from=/buscar/');
+  });
+  it('sin consulta o sin catálogo: nada', () => {
+    expect(searchSaints(saints, '  ')).toEqual([]);
+    expect(searchSaints(null, 'jose')).toEqual([]);
+  });
+  it('sugerencias: santos (máx. 2) tras las oraciones, con enlace', () => {
+    const s = suggest('santa mónica', catalog, [], 7, saints).filter((x) => x.kind === 'saint');
+    expect(s[0]).toMatchObject({ id: 'saint:monica-de-hipona', label: 'Santa Mónica', href: '/santo/?id=monica-de-hipona&from=/buscar/' });
+    expect(suggest('san josé', catalog, [], 7, saints).filter((x) => x.kind === 'saint').length).toBeLessThanOrEqual(2);
+    expect(suggest('jn 3', catalog, [], 7, saints).some((x) => x.kind === 'saint')).toBe(false);
+    expect(suggest('santa mónica', catalog, []).some((x) => x.kind === 'saint')).toBe(false);
   });
 });

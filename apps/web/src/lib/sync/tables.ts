@@ -15,7 +15,7 @@ import type { AppDb } from '../db';
 export const SYNC_TABLES = [
   'bookmarks', 'history', 'readingPosition', 'settings', 'repositories', 'dailyFavorites', 'dailyHistory', 'routines',
   'routineLog', 'prayerFavorites', 'novenaProgress', 'rosarySessions', 'prayerHistory', 'importedBooks', 'annotations',
-  'userCollections', 'diaryEntries', 'luxFavorites',
+  'userCollections', 'diaryEntries', 'luxFavorites', 'saintCompanions',
 ] as const;
 export type SyncTable = (typeof SYNC_TABLES)[number];
 export const LOCAL_TABLE = 'local';
@@ -70,16 +70,20 @@ export const SPECS: Record<SyncTable, TableSpec> = {
   userCollections: spec('userCollections', prop('id')),
   diaryEntries: spec('diaryEntries', prop('id')),
   luxFavorites: spec('luxFavorites', prop('key')),
+  saintCompanions: spec('saintCompanions', prop('id')),
 };
 
-/** Tablas de Dexie con datos personales que se borran al cerrar sesión (incluye `bookFiles`, que no se sincroniza). */
-export const WIPE_TABLES = [...SYNC_TABLES, 'bookFiles'] as const;
+/**
+ * Tablas de Dexie con datos personales que se borran al cerrar sesión (incluye `bookFiles` y `saintDetails`,
+ * que no se sincronizan: las fichas descargadas delatarían la elección).
+ */
+export const WIPE_TABLES = [...SYNC_TABLES, 'bookFiles', 'saintDetails'] as const;
 
-export const table = (db: AppDb, name: SyncTable | 'bookFiles') => db.table(name);
+export const table = (db: AppDb, name: SyncTable | 'bookFiles' | 'saintDetails') => db.table(name);
 
 /** Claves de `localStorage` de usuario que se sincronizan: exactas o por prefijo (`*`). */
 export const LOCAL_KEYS: readonly string[] = [
-  'bc.settings', 'bc.lastRead', 'bc.hours.*', 'bc.adoracion.prefs.v1', 'bc.examen.nota.v1', 'lux.reader.prefs', 'lux.quoteOptions', 'bc.routines.seeded',
+  'bc.settings', 'bc.lastRead', 'bc.hours.*', 'bc.adoracion.prefs.v1', 'bc.examen.nota.v1', 'lux.reader.prefs', 'lux.quoteOptions', 'bc.routines.seeded', 'lux.saints.discovery.v1',
 ];
 export function isLocalKey(k: string): boolean {
   if (k.startsWith('lux.sync.') || k === 'bc.onboarding.v1') return false;

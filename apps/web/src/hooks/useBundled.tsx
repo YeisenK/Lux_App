@@ -15,7 +15,9 @@ export function BundledPacksBootstrap() {
     // Tras el devocionario y sin competir con el primer pintado.
     const t = setTimeout(() => {
       void installBundled({
-        onInstalled: () => {
+        onInstalled: (item) => {
+          // Santoral, historia, formación… leen lo instalado sin esperar a la red: al actualizarse, se vuelve a leer.
+          if (item.kind !== 'bible' && item.group !== 'voice') void qc.invalidateQueries();
           void qc.invalidateQueries({ queryKey: ['versions'] });
           void qc.invalidateQueries({ queryKey: ['packs'] });
           void qc.invalidateQueries({ queryKey: ['books'] });

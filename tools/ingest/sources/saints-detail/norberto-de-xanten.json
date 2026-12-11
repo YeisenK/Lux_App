@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "norberto-de-xanten",
+  "spirituality": "Norberto pasó de la vida de corte a la penitencia y la predicación itinerante. Su orden combinó oración litúrgica, vida común y ministerio pastoral, con especial devoción a la Eucaristía. Como arzobispo se encontró con resistencias, y siguió con la reforma.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Norberto",
+      "text": "Señor Dios, que llamaste a san Norberto\ndesde la corte a la pobreza y la predicación,\npor su intercesión escúchanos.\n\nDanos valor para cambiar de rumbo\ncuando nos hablas por un acontecimiento inesperado.\nHaz que la Eucaristía sea el centro de nuestras comunidades\ny que nuestra oración se vuelva servicio.\n\nBendice a los canónigos premonstratenses,\na los pastores y a quienes trabajan por reformar la Iglesia\ncon paciencia y verdad.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "El rayo junto al caballo",
+      "text": "Según el relato más antiguo de su vida, un rayo cayó junto a su caballo y lo derribó. Norberto quedó casi una hora como muerto y, al volver en sí, cambió de vida: renunció a sus cargos, repartió sus bienes y empezó a predicar.\n\nNo todos necesitamos un golpe así. Lo importante es la respuesta: una vida acomodada puede dejarse con un acto concreto. Algunos cambios empiezan con un pequeño sí que cuesta menos de lo temido.",
+      "practice": "Escoge hoy un pequeño cambio que lleves tiempo aplazando y hazlo, aunque sea mínimo."
+    },
+    {
+      "title": "La Eucaristía en el centro",
+      "text": "En Amberes predicó contra las doctrinas de Tanquelmo, que negaba el valor de los sacramentos y profanaba la Eucaristía. Por eso la devoción eucarística quedó como una de las señas de identidad de su orden, junto con el cuidado de la liturgia.\n\nPara quien reza, la Eucaristía es el punto desde donde el resto de la vida se ordena. Un rato ante el Santísimo o en la Misa dominical da forma a la semana.",
+      "practice": "Dedica hoy unos minutos a estar en silencio ante el Santísimo o recuerda en tu oración la última Misa a la que fuiste."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació hacia 1080 en Xanten, fundó Prémontré hacia 1119-1120, fue arzobispo de Magdeburgo desde 1126 y murió el 6 de junio de 1134. Gregorio XIII lo canonizó en 1582."
+    ],
+    "tradition": [
+      "Su conversión por el rayo viene del relato más antiguo de su vida."
+    ],
+    "devotion": [
+      "En 1627 sus restos se trasladaron a la abadía de Strahov, en Praga, y fue proclamado patrono de Bohemia."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Norbert»",
+      "url": "https://www.newadvent.org/cathen/11100b.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

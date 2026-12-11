@@ -1,11 +1,18 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Catalog, CatalogEntry, Novena, Prayer, Saint } from '@bc/shared';
+import type { Catalog, CatalogEntry, Novena, Prayer, Saint, SaintDetail } from '@bc/shared';
 import type { PrayerSources } from '../src/prayers';
 import {
   checkArtBookKeys,
   checkCatalog,
   checkPrayerContent,
+  checkPublishedDetails,
+  checkSaintRefs,
   checkSaints,
+  PENDING_SAINTS,
+  runValidateContent,
   declaredNovenaDays,
   extractArtBookKeys,
   extractSaints,
@@ -194,5 +201,76 @@ describe('formatContentReport', () => {
     expect(txt).toMatch(/Errores \(1\):\n {2}- x: roto/);
     expect(txt).toMatch(/Avisos \(1\)/);
     expect(txt).toMatch(/Resultado: 1 error/);
+  });
+});
+
+describe('referencias a santos desde oraciones y novenas', () => {
+  const ids = new Set(['juan-diego', 'martin-de-porres']);
+  const srcWith = (saints: string[]) => ({
+    prayers: [{ ...prayer('p'), saints }],
+    novenas: [{ ...novena('n'), saints: ['juan-diego'] }],
+  }) as Pick<PrayerSources, 'prayers' | 'novenas'>;
+
+  it('acepta ids existentes en el santoral', () => {
+    expect(checkSaintRefs(srcWith(['juan-diego']), ids)).toEqual({ errors: [], warnings: [] });
+  });
+  it('un id inexistente es un ERROR (también en novenas)', () => {
+    const r = checkSaintRefs(srcWith(['santa-rita-de-casia']), ids);
+    expect(r.errors).toEqual(['oración p: santo inexistente en el santoral «santa-rita-de-casia»']);
+    const n = checkSaintRefs({ prayers: [], novenas: [{ ...novena('n'), saints: ['nadie'] }] }, ids);
+    expect(n.errors).toEqual(['novena n: santo inexistente en el santoral «nadie»']);
+  });
+  it('la lista blanca PENDING_SAINTS solo da aviso', () => {
+    expect(PENDING_SAINTS).toEqual([]); // sin pendientes desde el 11-XII-2026
+    const pending = ['gaspar-del-bufalo', 'claudio-de-la-colombiere'];
+    const r = checkSaintRefs(srcWith(pending), ids, pending);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toHaveLength(2);
+    expect(r.warnings[0]).toMatch(/santo pendiente «gaspar-del-bufalo»/);
+  });
+  it('la lista blanca se puede sustituir (parámetro)', () => {
+    expect(checkSaintRefs(srcWith(['x']), ids, ['x']).warnings).toHaveLength(1);
+  });
+});
+
+describe('fichas publicadas frente a sus fuentes', () => {
+  const src = (id: string) => ({ format: 1, id, prayers: [], reflections: [], certainty: { documented: ['x'] }, sources: [{ label: 'F' }] }) as unknown as SaintDetail;
+  it('coincide si la publicada es la fuente más su version', () => {
+    const r = checkPublishedDetails(new Map([['a', src('a')]]), new Map([['a', { ...src('a'), version: '2026.01.01' }]]));
+    expect(r.errors).toEqual([]);
+  });
+  it('detecta una publicada distinta de su fuente', () => {
+    const r = checkPublishedDetails(new Map([['a', src('a')]]), new Map([['a', { ...src('a'), version: '1', sources: [] }]]));
+    expect(r.errors[0]).toMatch(/no coincide con sources\/saints-detail/);
+  });
+  it('detecta una fuente no publicada y una publicada sin fuente', () => {
+    expect(checkPublishedDetails(new Map([['a', src('a')]]), new Map()).errors[0]).toMatch(/no está publicada/);
+    expect(checkPublishedDetails(new Map(), new Map([['b', { version: '1' }]])).errors[0]).toMatch(/publicada en content\/saints\/ sin fuente/);
+  });
+  it('exige version en lo publicado', () => {
+    const r = checkPublishedDetails(new Map([['a', src('a')]]), new Map([['a', src('a')]]));
+    expect(r.errors[0]).toMatch(/publicada sin version/);
+  });
+});
+
+describe('runValidateContent con fichas y perfiles temporales', () => {
+  it('informa de fichas publicadas sin fuente y de perfiles de santos inexistentes', () => {
+    const root = mkdtempSync(join(tmpdir(), 'integ-'));
+    const contentDir = join(root, 'content');
+    mkdirSync(join(contentDir, 'saints'), { recursive: true });
+    writeFileSync(join(contentDir, 'saints', 'huerfana.json'), JSON.stringify({ id: 'huerfana', version: '1' }));
+    writeFileSync(join(contentDir, 'catalog.json'), JSON.stringify({ format: 1, name: 'x', updatedAt: '', packs: [] }));
+    const saintsDir = join(root, 'saints');
+    mkdirSync(saintsDir);
+    writeFileSync(join(saintsDir, '01.json'), JSON.stringify([{ id: 'a', name: 'A', status: 'saint', categories: ['martyr'], summary: 's', biography: 'b', celebrations: [{ date: '01-02', rank: 'memorial', calendar: 'general', title: 'T' }], sources: [{ label: 'F' }] }]));
+    const profilesDir = join(root, 'profiles');
+    mkdirSync(profilesDir);
+    writeFileSync(join(profilesDir, 'p.json'), JSON.stringify({ zz: { virtues: [], situations: [], interests: [], witness: [], spirituality: [], teaching: 't', evidence: {} } }));
+    const r = runValidateContent({
+      prayersDir: join(root, 'no-prayers'), saintsDir, profilesDir, detailsDir: join(root, 'no-details'), contentDir,
+      catalogFile: join(contentDir, 'catalog.json'), artFile: join(root, 'no-art.ts'),
+    });
+    expect(r.errors).toContain('fichas publicadas: ficha huerfana: publicada en content/saints/ sin fuente en sources/saints-detail');
+    expect(r.errors.some((e) => e.startsWith('perfiles: perfil zz: el santo no existe'))).toBe(true);
   });
 });

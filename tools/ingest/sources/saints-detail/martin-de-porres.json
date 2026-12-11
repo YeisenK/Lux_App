@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "martin-de-porres",
+  "spirituality": "Martín contemplaba a Cristo crucificado y lo reconocía después en el enfermo. Oración y servicio eran una misma caridad, vivida por un hombre a quien su sociedad ponía en el último lugar.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Martín de Porres",
+      "text": "Dios, Padre de todos,\nque no haces distinción de personas\ny enriqueciste a san Martín con el don de la caridad,\npor su intercesión\nlíbranos del desprecio y del racismo,\nabre nuestros ojos a quien sufre a nuestro lado\ny enséñanos a servir sin buscar recompensa.\n\nAlivia a los enfermos,\nsostén a quienes los cuidan\ny haz justicia a los pobres.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "El último lugar",
+      "text": "La Lima de Martín tenía claro quién valía más y quién menos, y a él le tocaba abajo. No respondió con desprecio ni se creyó lo que decían de él. Sirvió a todos: a frailes, a esclavos, a indígenas.\n\nSu humildad no fue aceptar la injusticia, sino saber cuánto valía ante Dios. Desde ahí se puede servir sin sentirse menos y tratar a cualquiera sin sentirse más.",
+      "practice": "Aprende hoy el nombre de alguien a quien sueles ver sin saludar."
+    },
+    {
+      "title": "Caridad con las manos",
+      "text": "De Martín se cuentan prodigios. Lo que más claramente retrata su santidad es más sencillo: ropa limpia, comida, remedios, una visita.\n\nAmar suele tener esa forma concreta. Antes que sentir mucho, es hacer algo por alguien.",
+      "practice": "Revisa tu armario o tu despensa y aparta algo en buen estado para quien lo necesite."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Fue llamado por la voz popular Martín de la Caridad.",
+      "source": {
+        "label": "San Juan XXIII, homilía de la canonización (6-V-1962; sobre san Martín de Porres)",
+        "url": "https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martino-porres.html"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Fue hermano cooperador dominico en el convento del Rosario de Lima y murió el 3 de noviembre de 1639.",
+      "Juan XXIII lo canonizó el 6 de mayo de 1962."
+    ],
+    "tradition": [
+      "Los prodigios que narran las biografías antiguas y su trato con los animales se reciben como tradición devota."
+    ],
+    "devotion": [
+      "Se le representa con una escoba, y en muchos lugares con un perro, un gato y un ratón que comen juntos."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Juan XXIII, homilía en la canonización de san Martín de Porres (6-V-1962)",
+      "url": "https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martino-porres.html"
+    },
+    {
+      "label": "Britannica, «St. Martín de Porres» (fechas de nacimiento, muerte, beatificación y canonización, leídas en resumen de búsqueda; página no accesible directamente)",
+      "url": "https://www.britannica.com/biography/Saint-Martin-de-Porres"
+    },
+    {
+      "label": "GCatholic: Calendario litúrgico de México (rango de la celebración en México)",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

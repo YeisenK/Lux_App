@@ -3,16 +3,19 @@
  * Reproductor de audio de oración con las voces de Juglar (paquetes `audio.oraciones.<voz>`).
  * `clipKey` sigue `AudioClip.key` ("prayer:padre-nuestro", "mystery:joyful-1:reflection"...).
  * No renderiza nada si no hay voz elegida o si el clip no existe en el paquete de audio.
+ * En la web la voz se descarga al usarla: si falta, el botón lo ofrece y, al terminar, empieza a sonar.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { resolvePrayerAudioKey } from '@bc/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ProgressRing } from '@/components/ui';
+import { Modal } from '@/components/Modal';
 import { PauseIcon, PlayIcon } from '@/components/icons/Sacred';
 import { useSettings } from '@/hooks/useSettings';
 import { hasClip } from '@/lib/audio/clips';
 import { clipId, player } from '@/lib/audio/player';
 import { useAudioState } from '@/lib/audio/useAudio';
+import { useMissingVoice, VoiceDownload } from './VoiceDownload';
 
 /**
  * `repeat`: número de veces que suena el clip seguido (p. ej. 10 Ave Marías de una decena
@@ -24,6 +27,8 @@ export function PrayerAudioButton({ clipKey: baseKey, autoPlay, onEnded, repeat 
   // Si el usuario eligió otra forma de la oración (p. ej. «Por la señal…»), suena esa forma.
   const clipKey = resolvePrayerAudioKey(baseKey, settings.prayerVariants);
   const exists = useLiveQuery(() => hasClip(voice, clipKey), [voice, clipKey]);
+  const missing = useMissingVoice(voice);
+  const [offer, setOffer] = useState(false);
   const audio = useAudioState();
   const doneRef = useRef(onEnded);
   doneRef.current = onEnded;
@@ -56,6 +61,17 @@ export function PrayerAudioButton({ clipKey: baseKey, autoPlay, onEnded, repeat 
     return () => player.stop(id);
   }, [id]);
 
+  if (voice && exists === false && missing?.keys?.includes(clipKey))
+    return (
+      <>
+        <button type="button" onClick={() => setOffer(true)} aria-label="Escuchar oración" aria-haspopup="dialog" title="Escuchar oración" className={`tap inline-grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sunken text-accent ${className}`}>
+          <PlayIcon size={20} />
+        </button>
+        <Modal open={offer} onClose={() => setOffer(false)} title="Escuchar las oraciones" variant="dialog">
+          <VoiceDownload item={missing} onReady={() => { setOffer(false); void player.play(voice, clipKey, { onEnded: () => endedRef.current?.() }); }} />
+        </Modal>
+      </>
+    );
   if (!voice || !exists) return null;
   const playing = mine && audio.status === 'playing';
   const loading = mine && audio.status === 'loading';

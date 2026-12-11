@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "dionisio-y-companeros",
+  "spirituality": "Dionisio, obispo, Rústico, presbítero, y Eleuterio, diácono, aparecen como una pequeña comunidad que sostuvo la fe en París. Del obispo se sabe con certeza muy poco: que sufrió por el nombre de Cristo y murió a espada. El resto lo ha construido la tradición, con mezcla de leyendas.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Dionisio y compañeros",
+      "text": "Dios de los pastores y de los mártires,\ntú diste a la Iglesia de París a Dionisio, Rústico y Eleuterio;\npor su intercesión, escúchanos.\n\nHaz que honremos la fe de quienes nos precedieron,\naunque de ellos sepamos poco.\nDanos la fidelidad sencilla de quien sirve en lo escondido\ny la unión de los que caminan juntos.\n\nBendice a los obispos, presbíteros y diáconos\nde tu pueblo, y a las comunidades que ellos acompañan.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Los tres juntos",
+      "text": "La tradición recuerda a Dionisio con dos compañeros: el presbítero Rústico y el diácono Eleuterio. Se habrían establecido en una isla del Sena, construido una iglesia y rezado juntos hasta el final.\n\nNo sabemos más de ellos. Pero el hecho de que sean un trío dice algo: la fe casi nunca se vive en solitario. Alguien siempre nos ha sostenido, y otro nos mira con la misma confianza.",
+      "practice": "Agradece hoy, por escrito o de palabra, a una persona con quien compartes tu camino de fe."
+    },
+    {
+      "title": "Separar la historia de la leyenda",
+      "text": "Con el tiempo a Dionisio de París se le confundió con Dionisio el Areopagita y con el Pseudo-Dionisio, autor de escritos místicos. La crítica moderna distinguió las tres figuras. También el relato del santo que camina con la cabeza en las manos es legendario.\n\nPuede ser sano aprender a separar lo que sabemos de lo que añadió la imaginación. Sirve para amar a los santos tal como fueron, y también para hablar con honestidad de lo que ignoramos.",
+      "practice": "La próxima vez que oigas un relato sobre un santo, pregúntate de dónde viene y quién lo contó primero."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Gregorio de Tours, en el siglo VI, atestigua que Dionisio, obispo de París, sufrió castigos por Cristo y murió por la espada."
+    ],
+    "tradition": [
+      "Que Fabián lo enviara a la Galia, que fundara una iglesia en una isla del Sena, el martirio hacia 250, 270 o 275 y el relato de la cabeza en las manos son tradición; la «Passio» más antigua es de finales del siglo VI o principios del VII y mezcla leyendas."
+    ],
+    "devotion": [
+      "Sobre su tumba se levantó la basílica y luego la abadía de Saint-Denis, panteón de los reyes de Francia; su memoria libre es el 9 de octubre."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Denis»",
+      "url": "https://www.newadvent.org/cathen/04721a.htm"
+    },
+    {
+      "label": "liturgiapapal.org, Calendario litúrgico 2026-2027 (octubre: rangos y títulos de las celebraciones)",
+      "url": "https://www.liturgiapapal.org/files/26-27.pdf"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

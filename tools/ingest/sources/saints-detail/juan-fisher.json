@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "juan-fisher",
+  "spirituality": "Fisher fue un hombre de estudio y de iglesia. Se mantuvo siempre en la misma sede de Rochester, atento al clero y a la predicación, y en la prueba se mantuvo fiel a su conciencia. En prisión, según la Enciclopedia Católica, mantuvo correspondencia con Tomás Moro.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Juan Fisher",
+      "text": "Señor Dios, fuente de toda verdad,\ntú diste a san Juan Fisher fidelidad hasta el final.\nPor su intercesión, escúchanos.\n\nDanos libertad interior ante quien tiene poder,\ny respeto para quienes piensan distinto.\nSostén a quienes sufren por su conciencia\ny a quienes están presos por sus convicciones.\n\nBendice a los obispos y a quienes enseñan en las universidades,\ny haz que busquemos siempre tu verdad.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "El único que dijo no",
+      "text": "En 1534 Fisher se negó a jurar el Acta de Sucesión y fue encerrado en la Torre de Londres. Según la Enciclopedia Católica, fue el único obispo que rehusó el nuevo juramento.\n\nNo sabemos qué le costó por dentro, pero sí que no cambió de postura aunque quedaba solo. Ser fiel a la conciencia a veces significa no unirse a lo que hacen todos, sin dramatismo y sin atacar a nadie.",
+      "practice": "Si hoy te piden hacer algo que va contra tu conciencia, di que no con calma y con respeto."
+    },
+    {
+      "title": "Cartas desde la cárcel",
+      "text": "Desde la prisión mantuvo correspondencia con Tomás Moro, también preso, aunque el testimonio es más conocido por el lado de Moro.\n\nEstar encerrado no lo dejó sin amigos. Una carta, una llamada o un mensaje pueden llegar a quien esté pasando una prueba, por aislada que parezca su situación.",
+      "practice": "Escribe hoy a alguien que esté en una situación difícil, aunque sea una línea."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació hacia 1459 en Beverley, fue obispo de Rochester desde 1504 y murió decapitado el 22 de junio de 1535 en Tower Hill. León XIII lo beatificó en 1886 y Pío XI lo canonizó en 1935 junto con Tomás Moro."
+    ],
+    "writings": [
+      "Escribió obras teológicas, entre ellas una de 1527 contra Ecolampadio sobre la Eucaristía."
+    ],
+    "devotion": [
+      "La liturgia celebra su memoria libre el 22 de junio, junto con Tomás Moro."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. John Fisher»",
+      "url": "https://www.newadvent.org/cathen/08462b.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

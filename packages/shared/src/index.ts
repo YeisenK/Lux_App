@@ -8,6 +8,7 @@ export * from './lectionary';
 export * from './prayers';
 export * from './rosary-latin';
 export * from './saints';
+export * from './saintTaxonomy';
 export * from './formation';
 export * from './hours';
 export * from './history';

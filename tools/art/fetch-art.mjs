@@ -13,7 +13,7 @@ import { mkdir, readFile, writeFile, access, rename } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOG } from './catalog.mjs';
-import { cropBox, poiInCrop } from './geometry.mjs';
+import { cropBox, cutBox, poiInCrop } from './geometry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CACHE = join(ROOT, 'tools/art/.cache');
@@ -178,8 +178,14 @@ for (let pass = 1; pass <= PASSES; pass++) {
     if (await exists(raw)) { todo.delete(name); continue; }
     const m = meta.get(c.file);
     let ok = false;
-    for (const url of [m.thumb, m.thumb.replace(/\/\d+px-/, '/960px-')]) {
-      try { await download(url, raw + '.part'); await rename(raw + '.part', raw); ok = true; break; }
+    // Con `cut` hace falta una miniatura mayor: solo se usa una parte.
+    const big = m.thumb.replace(/\/\d+px-/, '/1920px-');
+    for (const url of [...(c.cut ? [big] : []), m.thumb, m.thumb.replace(/\/\d+px-/, '/960px-')]) {
+      try {
+        await download(url, raw + '.part');
+        if (c.cut) { const b = await sharp(raw + '.part').rotate().toBuffer({ resolveWithObject: true }); await writeFile(raw + '.part', await sharp(b.data).extract(cutBox(c.cut, b.info.width, b.info.height)).jpeg({ quality: 92 }).toBuffer()); }
+        await rename(raw + '.part', raw); ok = true; break;
+      }
       catch (e) { console.error(`pasada ${pass}: ${name}: ${e.message}`); }
     }
     if (ok) todo.delete(name);

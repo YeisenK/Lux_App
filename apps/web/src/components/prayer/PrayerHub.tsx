@@ -148,6 +148,13 @@ export function PrayerHub() {
               </Section>
             )}
 
+            <Section title="Orar con los santos">
+              <ListGroup>
+                <ListRow title="Santos que te acompañan" detail="Pide la intercesión de tu santo del año y de tus santos" href="/santos/" />
+                <ListRow title="Por santo o advocación" detail="Novenas, oraciones y letanías" href="/oraciones/santos/" />
+              </ListGroup>
+            </Section>
+
             <Section title="Sacramentos y adoración">
               <ListGroup>
                 <ListRow title="La Santa Misa" detail="Cada momento explicado, para seguirla y un librito para imprimir" href="/misa/" />

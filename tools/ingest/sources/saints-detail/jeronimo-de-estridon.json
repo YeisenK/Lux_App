@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "jeronimo-de-estridon",
+  "spirituality": "Jerónimo siguió a Cristo a través de la Palabra: la estudió, la tradujo y la comentó durante décadas, primero en el desierto y luego en Belén. Su carácter era áspero y a veces excesivo en la polémica, y la Iglesia recuerda con él la convicción de que la fe se alimenta de la Escritura.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Jerónimo",
+      "text": "Dios y Padre nuestro,\ntú diste a san Jerónimo un amor tenaz por tu Palabra;\npor su intercesión, escúchanos.\n\nHaz que leamos la Escritura con atención y con alegría\ny que busquemos en ella a tu Hijo.\nBendice a los traductores, a los estudiosos de la Biblia\ny a quienes la explican a los demás.\n\nDanos mansedumbre en las discusiones\ny humildad para reconocer nuestros excesos.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Aprender hebreo en el desierto",
+      "text": "Entre 374 y 379 Jerónimo vivió como asceta en el desierto de Calcis. Allí aprendió hebreo. Años más tarde, en Belén, tradujo del hebreo el Antiguo Testamento.\n\nSu trabajo en la Biblia nació de una decisión pequeña y difícil: aprender una lengua. Aprender lleva tiempo, y quien persevera en ello suele encontrar más de lo que buscaba.",
+      "practice": "Dedica hoy quince minutos a estudiar algo difícil que has postergado."
+    },
+    {
+      "title": "El tono de las palabras",
+      "text": "Jerónimo fue un polemista vigoroso. Su amistad con Rufino se rompió, y la Enciclopedia Católica admite que no siempre estuvo exento de culpa en el tono. También defendió el ascetismo, a veces con excesiva dureza.\n\nLa verdad puede decirse mal. Su ejemplo es doble: un hombre de gran saber que no supo siempre cuidar a las personas. Podemos aprender de lo uno y evitar lo otro.",
+      "practice": "Antes de responder hoy a un mensaje que te molesta, espera diez minutos y reescríbelo con más amabilidad."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació hacia 342-347 en Estridón, vivió en Roma, en el desierto de Calcis y desde 386 en Belén, donde murió el 30 de septiembre de 420. Su traducción y revisiones dieron origen a la Vulgata."
+    ],
+    "tradition": [
+      "La tradición del león que lo acompañaba es una leyenda tardía, y el capelo cardenalicio con que se le representa es anacrónico."
+    ],
+    "writings": [
+      "La Vulgata, comentarios bíblicos, cartas, el «De viris illustribus» y la «Apología contra Rufino» (401)."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «St. Jerome»",
+      "url": "https://www.newadvent.org/cathen/08341a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

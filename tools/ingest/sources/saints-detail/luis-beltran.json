@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "luis-beltran",
+  "spirituality": "Luis Beltrán fue un dominico de método sencillo: convivir, enseñar lo esencial de la fe y organizar comunidades. En Valencia cuidó a enfermos y formó novicios. En América se puso del lado de los indígenas frente a los abusos de los colonos. Las vidas antiguas añaden prodigios que cuesta comprobar.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Luis Beltrán",
+      "text": "Dios y Padre de todos los pueblos,\ntú llamaste a san Luis Beltrán a anunciar tu Evangelio\nen tierras lejanas y a defender a los pequeños.\nPor su intercesión, escúchanos.\n\nHaz que la evangelización respete siempre\nla dignidad y la cultura de cada persona.\nBendice a los pueblos indígenas de América,\na los misioneros y a quienes atienden a los enfermos.\n\nDanos valor para defender a quien sufre abuso.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "En la peste de Valencia",
+      "text": "En 1557 una peste asoló Valencia. Luis, que ya era sacerdote y maestro de novicios, se dedicó a atender a los enfermos y a enterrar a los muertos.\n\nHay momentos en que lo que la vida pide es muy concreto y poco vistoso. No hubo discursos: hubo manos. Cuando alguien cercano pasa por una enfermedad o un duelo, a veces lo mejor es estar presente y hacer lo necesario.",
+      "practice": "Ofrece hoy una ayuda práctica a una persona enferma o cansada: una comida, un trámite, un rato de compañía."
+    },
+    {
+      "title": "Entre la fe y los abusos",
+      "text": "Luis misionó unos siete años en América, y defendió los derechos de los indígenas ante los abusos de los colonos. La evangelización de su tiempo estuvo atravesada por una tensión: se anunciaba la fe y a la vez se cometían abusos.\n\nMirar esa historia con honestidad ayuda a distinguir entre quienes anunciaron el Evangelio con respeto y quienes se aprovecharon de los más débiles. Luis, según las fuentes, estuvo del lado de los primeros.",
+      "practice": "Infórmate hoy sobre una comunidad indígena cercana a ti o a tu país y reza por ella."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació en Valencia el 1 de enero de 1526, fue dominico, misionó en América entre 1562 y 1569 y murió el 9 de octubre de 1581. Fue beatificado en 1608 y canonizado en 1671."
+    ],
+    "tradition": [
+      "Los biógrafos antiguos le atribuyen milagros, el don de lenguas y miles de bautismos, datos piadosos y difíciles de comprobar."
+    ],
+    "devotion": [
+      "Se le venera como patrono de Colombia, aunque la fecha y la autoridad de ese patronazgo no están verificadas."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Wikipedia en inglés, «Louis Bertrand (saint)» (CC BY-SA 4.0; solo para cotejar datos, redacción propia)",
+      "url": "https://en.wikipedia.org/wiki/Louis_Bertrand_(saint)"
+    }
+  ]
+}

@@ -55,6 +55,7 @@ Se instalan desde `/packs/*.pack` (ver `docs/PLAN_LUX.md`, sección 7): `bible.B
 - **Qué es:** 72 clips del Rosario generados con Juglar (proyecto propio, licencia MIT) usando el modelo de diseño de voz **Qwen3-TTS-12Hz-1.7B-VoiceDesign** (Qwen/Alibaba). La voz se describe por texto; no se clona ninguna voz real.
 - **Licencia del modelo:** Apache-2.0 (campo `license` de la ficha en Hugging Face, verificado el 25-11-2026 en la web y en la copia local del modelo). Apache-2.0 permite uso comercial y redistribuir la salida; el modelo **no** se distribuye con la app, solo el audio resultante.
 - **Licencia del audio:** CC BY-SA 4.0 (misma que los textos de `prayers.es`); los pasajes bíblicos leídos son de la BLL (dominio público). Se declara el audio como sintético.
+- **Descarga:** en la web, la voz se descarga solo cuando alguien quiere escucharla. En el APK va incluida.
 - **Actualización:** el paquete lleva `version` (hoy `2026.11.22`). Si se regenera, se sube la versión en `content/catalog.json`, se recompila y la app reinstala la voz solo si la versión incluida es más nueva que la instalada.
 
 ## Oración y devoción
@@ -155,6 +156,10 @@ Referencias cruzadas de OpenBible.info (CC-BY), comentario Haydock (1859) y *Cat
 ## Oración de las Horas (`hours.es`, ola 2)
 Estructura (salterio de cuatro semanas, tablas de lecturas): datos de hecho consultados el 26-11-2026 en catholic-resources.org (Fr. Felix Just, SJ) y en la tabla de Laudes y Vísperas de la Liturgy Office (Inglaterra y Gales); solo se usan las referencias, no sus textos. Himnos latinos: dominio público (Breviario Romano anterior a 1568). Colectas latinas: Misal/Breviario Romano anteriores a 1970, pendiente de cotejo. Traducciones, invocaciones y rótulos: Composición de Lux, CC BY-SA 4.0. Salmos, cánticos y lecturas: de la Biblia instalada. No contiene texto oficial CEM/CEE/LEV. Detalle en `docs/HORAS.md`.
 
+## Santos (`saints.es` y `content/saints/`)
+
+Biografías, enseñanzas, reflexiones y oraciones rotuladas «Composición de Lux»: redacción propia, CC BY-SA 4.0. Cada ficha enlaza las fuentes leídas (sobre todo vatican.va, Vatican News y la Catholic Encyclopedia; Wikipedia como apoyo). Las citas son breves y llevan su fuente. Las fichas con datos sin cotejar llevan `unverified`.
+
 ## Arte sacro (`tools/art`)
 
-Cuadros de Wikimedia Commons en dominio público o CC0, verificados por `tools/art/fetch-art.mjs`. Única excepción: `saint:carlo-acutis`, foto de AndyScott bajo CC BY-SA 4.0, con atribución visible en la Galería y en las imágenes compartidas (ver `tools/art/README.md`). Santa Gianna Beretta Molla: retrato anónimo de 1957 con su hijo, PD-Italy (fotografía simple de más de 20 años en 1996), fuente medicaesposaemae.blogspot.com.
+Cuadros de Wikimedia Commons en dominio público o CC0, verificados por `tools/art/fetch-art.mjs`. Excepciones: nueve imágenes de santos con licencia Creative Commons, con atribución visible en la Galería y en las imágenes compartidas (lista en `tools/art/README.md`). La fotografía de santa María Goretti es la que se le atribuye tradicionalmente. Santa Gianna Beretta Molla: retrato anónimo de 1957 con su hijo, PD-Italy (fotografía simple de más de 20 años en 1996), fuente medicaesposaemae.blogspot.com.

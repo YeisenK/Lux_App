@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "bonifacio",
+  "spirituality": "Bonifacio vivió la fe como edificación: monasterios, diócesis, concilios, cartas. Su misión se sostuvo en la comunión con Roma y en la amistad con monjes y monjas que lo acompañaron escribiéndole. A edad avanzada regresó a Frisia, el lugar donde había fracasado, y allí murió.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Bonifacio",
+      "text": "Dios y Padre de todos los pueblos,\nque enviaste a san Bonifacio a anunciar tu Evangelio\nen tierras lejanas,\nmira con bondad a tu Iglesia.\n\nPor su intercesión,\ndanos constancia después de los fracasos,\nunidad entre las comunidades\ny amistad fiel con quienes nos acompañan en la tarea.\n\nSostén a los misioneros\ny a quienes organizan, escriben y sirven en silencio.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Volver a Frisia",
+      "text": "Su primer intento de misión en Frisia, en 716, fracasó por las guerras. No se quedó ahí: viajó a Roma, recibió la encomienda del papa Gregorio II y comenzó en otras tierras. Ya anciano, regresó a Frisia, donde murió.\n\nHay proyectos que no salen a la primera. Bonifacio sugiere que un fracaso no siempre significa un cierre, sino a veces un rodeo que prepara el regreso.",
+      "practice": "Retoma hoy un proyecto que dejaste a medias y da un pequeño primer paso."
+    },
+    {
+      "title": "La correspondencia",
+      "text": "Bonifacio no actuó solo. Mantuvo una abundante correspondencia con papas, reyes y monjes ingleses, en especial con monjas que colaboraron en su misión.\n\nLa misión se sostiene con vínculos: alguien que reza, alguien que escribe, alguien que anima desde lejos. Si trabajas en algo exigente, no lo hagas aislado.",
+      "practice": "Escribe hoy un mensaje de ánimo a alguien que sirve lejos de ti."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació en Wessex entre 672 y 680, fue enviado por Gregorio II en 719, llegó a arzobispo de Maguncia y murió en Dokkum, Frisia, el 5 de junio de 754 o 755."
+    ],
+    "tradition": [
+      "La tala del roble de Thor cerca de Geismar hacia 723 la recuerda la tradición; la hagiografía la convirtió en emblema de su misión y su fecha no está fijada."
+    ],
+    "writings": [
+      "Conservamos su abundante correspondencia con papas, reyes y monjes ingleses."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Boniface»",
+      "url": "https://www.newadvent.org/cathen/02656a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

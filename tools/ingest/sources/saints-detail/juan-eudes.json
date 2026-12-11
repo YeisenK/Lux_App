@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "juan-eudes",
+  "spirituality": "Juan Eudes centró su vida en el amor de Cristo y de María, expresado en los corazones de Jesús y de María, tema de sus libros y de las fiestas que compuso. Esa espiritualidad se hizo acción: misiones populares, seminarios, una casa de acogida para mujeres.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Juan Eudes",
+      "text": "Señor Jesucristo, de corazón manso y humilde,\ntú inspiraste a san Juan Eudes\nel amor a tu corazón y al de tu Madre.\n\nPor su intercesión,\nrenueva a los sacerdotes y a los seminaristas,\nbendice a los misioneros\ny a quienes sirven en las parroquias.\n\nAcoge a quienes buscan comenzar de nuevo\ny danos un corazón abierto, capaz de ofrecer\nuna segunda oportunidad.\n\nTú que vives y reinas con el Padre. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una casa para empezar de nuevo",
+      "text": "En 1641, Juan Eudes fundó en Caen una congregación para acoger a mujeres que querían dejar una vida desordenada e iniciar un camino nuevo. Fue una obra de misericordia concreta, con una casa y un acompañamiento.\n\nPara que alguien pueda cambiar, suele necesitar un lugar donde no sea juzgado a cada paso. Ofrecer ese espacio, aunque sea una conversación sin reproches, es una forma de acogida que abre posibilidades.",
+      "practice": "Hoy, ante el error de alguien cercano, ofrece una palabra de apoyo antes de un consejo."
+    },
+    {
+      "title": "Mejores sacerdotes, mejor pueblo",
+      "text": "Tras predicar más de ciento diez misiones, Juan Eudes comprendió que la renovación del pueblo exigía mejores sacerdotes. Por eso se interesó por los seminarios y fundó la congregación de los eudistas.\n\nA veces el problema que vemos nos pide ir a su raíz y no solo a los síntomas. Formar, enseñar y preparar a quienes servirán a otros es una inversión lenta, de la que hoy aún vivimos.",
+      "practice": "Reza hoy por un sacerdote o un maestro que te haya ayudado."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 14 de noviembre de 1601 en Ri, fue ordenado sacerdote el 20 de diciembre de 1625 y murió en Caen el 19 de agosto de 1680.",
+      "Pío XI lo canonizó en 1925."
+    ],
+    "writings": [
+      "Escribió «El reino de Jesús», «El buen confesor», «El predicador apostólico» y «El corazón admirable de la Santísima Madre de Dios»."
+    ],
+    "devotion": [
+      "León XIII lo llamó «autor del culto litúrgico» de los corazones de Jesús y de María."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «Blessed Jean Eudes»",
+      "url": "https://www.newadvent.org/cathen/05596a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

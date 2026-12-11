@@ -16,7 +16,9 @@ import {
   type LooseBook,
 } from '@bc/shared';
 import { searchPrayers, type PrayerSearchResult, type SearchableCatalog } from '../prayers/search';
+import type { Saint } from '@bc/shared';
 import { normalize } from './text';
+import { searchSaints } from './saints';
 
 /** Alternativa a un libro adivinado: «Judas 3» en lugar de «Juan 3» */
 export interface BookChoice {
@@ -65,7 +67,7 @@ export function resolveGoTo(q: string): BibleRef {
   return parseReferencesDetailed(s).refs[0]!;
 }
 
-export type SuggestionKind = 'book' | 'reference' | 'prayer' | 'novena' | 'recent';
+export type SuggestionKind = 'book' | 'reference' | 'prayer' | 'novena' | 'saint' | 'recent';
 
 export interface Suggestion {
   /** Estable, para `key` y `aria-activedescendant` */
@@ -92,10 +94,10 @@ export function bookSuggestions(q: string, limit = 3): CanonBook[] {
 }
 
 /**
- * Sugerencias mientras se escribe: la cita entendida, libros, oraciones/novenas y búsquedas recientes.
+ * Sugerencias mientras se escribe: la cita entendida, libros, oraciones/novenas, santos (máx. 2) y búsquedas recientes.
  * Sin texto escrito: solo recientes.
  */
-export function suggest(q: string, catalog: SearchableCatalog | null | undefined, recents: string[], limit = 7): Suggestion[] {
+export function suggest(q: string, catalog: SearchableCatalog | null | undefined, recents: string[], limit = 7, saints?: readonly Saint[] | null): Suggestion[] {
   const s = q.trim();
   const out: Suggestion[] = [];
   if (!s) return recents.slice(0, 5).map((r) => ({ id: `recent:${r}`, kind: 'recent', label: r, hint: 'Reciente', q: r, run: true }));
@@ -111,6 +113,9 @@ export function suggest(q: string, catalog: SearchableCatalog | null | undefined
     const hits = searchPrayers(catalog, s, { limit: 6 });
     const ordered = [...hits.filter((h) => h.lead), ...hits.filter((h) => !h.lead)].slice(0, 4);
     for (const h of ordered) out.push({ id: h.key, kind: h.kind, label: h.title, hint: h.subtitle, href: h.href });
+  }
+  if (r.kind !== 'reference') {
+    for (const h of searchSaints(saints, s, 2)) out.push({ id: `saint:${h.id}`, kind: 'saint', label: h.name, hint: h.subtitle, href: h.href });
   }
   const n = normalize(s);
   for (const rec of recents) {

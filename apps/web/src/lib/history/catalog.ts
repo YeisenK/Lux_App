@@ -7,6 +7,7 @@ import { historyYearLabel, tryParseReference, type HistoryEntry, type HistoryEra
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { hasInstalled } from '../packs/installed';
 import { refHref } from '../links';
 import { withBase } from '@/lib/base';
 
@@ -234,6 +235,7 @@ export async function ensureBundledHistory(db: AppDb = getDb(), fetcher: typeof 
 }
 
 export async function loadHistoryEnsured(db: AppDb = getDb(), fetcher: typeof fetch = fetch): Promise<HistoryPack | null> {
-  await ensureBundledHistory(db, fetcher).catch(() => false);
+  // Ya instalado: se lee del dispositivo sin tocar la red; `installBundled` lo actualiza en segundo plano.
+  if (!(await hasInstalled(db, 'history'))) await ensureBundledHistory(db, fetcher).catch(() => false);
   return loadHistory(db);
 }

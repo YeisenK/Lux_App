@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "san-jose",
+  "spirituality": "San José enseña una fe que se expresa en actos. El Evangelio lo llama «hombre justo» y lo muestra escuchando, levantándose y cuidando. Su silencio no es ausencia: es el espacio de quien atiende a Dios y a los suyos.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san José",
+      "text": "Dios y Padre nuestro,\nque confiaste a san José el cuidado de tu Hijo\ny de la Virgen María,\nconcédenos, por su intercesión,\nescuchar tu voz en el silencio\ny cumplir con sencillez lo que nos pides.\n\nSostén a quienes trabajan por su familia,\na quienes buscan empleo\ny a quienes han tenido que dejar su tierra.\nHaz de nuestros hogares un lugar donde Jesús pueda crecer.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "El valor de lo que nadie ve",
+      "text": "Nos gusta que se note lo que hacemos. José sostuvo el hogar de Jesús y, sin embargo, el Evangelio no conserva ni una frase suya. Sabemos lo que hizo: recibió a María, buscó un lugar en Belén, cruzó la frontera de noche, volvió, trabajó.\n\nBuena parte de tu vida también transcurre así: preparar la comida, llegar puntual, cuidar a un enfermo, pagar una cuenta, volver a empezar. Nada de eso es pequeño si se hace por amor. José recuerda que Dios quiso crecer precisamente ahí, en una casa y en un taller.",
+      "practice": "Elige una tarea que te pese y hazla hoy con cuidado, ofreciéndola por alguien de tu familia."
+    },
+    {
+      "title": "Cuando los planes cambian",
+      "text": "José tenía un proyecto de vida, y Dios le pidió acoger otro más grande que no había imaginado. No recibió todas las explicaciones: le bastó el paso siguiente. «Levántate, toma al niño y a su madre».\n\nTambién nosotros quisiéramos ver el camino entero antes de caminar. La confianza de José no consiste en no tener miedo, sino en no dejar que el miedo decida.",
+      "practice": "Piensa en un cambio que te inquieta. Pregúntale a Dios solo por el siguiente paso, y dalo."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Su silencio persistente no contempla quejas, sino gestos concretos de confianza.",
+      "source": {
+        "label": "Francisco, carta apostólica «Patris corde», n. 7 (sobre san José)",
+        "url": "https://www.vatican.va/content/francesco/es/apost_letters/documents/papa-francesco-lettera-ap_20201208_patris-corde.html"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Los evangelios de Mateo y Lucas lo presentan como esposo de María, de la casa de David, artesano y «hombre justo».",
+      "Pío IX lo proclamó patrono de la Iglesia universal en 1870."
+    ],
+    "tradition": [
+      "Que muriera antes de la vida pública de Jesús, asistido por Él y por María, es una tradición: los evangelios no lo cuentan.",
+      "Lo que narran los apócrifos sobre su edad o su vara florida es leyenda piadosa."
+    ],
+    "devotion": [
+      "Se le invoca como patrono de los trabajadores, de los padres de familia y de la buena muerte."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Francisco, carta apostólica «Patris corde» (8-XII-2020)",
+      "url": "https://www.vatican.va/content/francesco/es/apost_letters/documents/papa-francesco-lettera-ap_20201208_patris-corde.html"
+    },
+    {
+      "label": "Juan Pablo II, exhortación apostólica «Redemptoris custos» (15-VIII-1989)",
+      "url": "https://www.vatican.va/content/john-paul-ii/es/apost_exhortations/documents/hf_jp-ii_exh_15081989_redemptoris-custos.html"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    },
+    {
+      "label": "Evangelio según san Mateo 1,18-25; 2,13-23; Evangelio según san Lucas 2,1-52"
+    }
+  ]
+}

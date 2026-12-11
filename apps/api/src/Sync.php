@@ -14,7 +14,7 @@ final class Sync
     public const TABLES = [
         'bookmarks', 'history', 'readingPosition', 'settings', 'repositories', 'dailyFavorites', 'dailyHistory',
         'routines', 'routineLog', 'prayerFavorites', 'novenaProgress', 'rosarySessions', 'prayerHistory',
-        'importedBooks', 'annotations', 'userCollections', 'diaryEntries', 'luxFavorites', 'local',
+        'importedBooks', 'annotations', 'userCollections', 'diaryEntries', 'luxFavorites', 'saintCompanions', 'local',
     ];
 
     private const KEY_MAX = 190;

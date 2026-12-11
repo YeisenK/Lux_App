@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "carlo-acutis",
+  "spirituality": "Los medios de Carlo estaban al alcance de cualquiera: Misa, adoración, confesión, oración a la Virgen y ayuda a los demás. Su originalidad fue tomárselos en serio dentro de una vida corriente.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Carlo Acutis",
+      "text": "Señor Jesús,\npresente en la Eucaristía,\nte damos gracias por la vida breve y alegre de san Carlo.\n\nPor su intercesión, acompaña a los adolescentes y jóvenes:\nque descubran que los amas,\nque no vivan como copias de otros\ny que usen la tecnología para el bien.\nConsuela a los enfermos\ny a los padres que han perdido a un hijo.\n\nTú, que vives y reinas por los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una vida normal",
+      "text": "Carlo estudiaba, hacía deporte y le gustaban los ordenadores. No esperó a ser mayor ni a tener una vida distinta para buscar a Dios.\n\nA veces imaginamos la santidad como una existencia rara y lejana. En Carlo aparece con mochila y horario de clases. Lo decisivo no era lo que hacía de especial, sino a Quién ponía en el centro.",
+      "practice": "Mira tu horario de mañana y reserva un momento concreto para Dios."
+    },
+    {
+      "title": "La pantalla y el prójimo",
+      "text": "Carlo aprendió informática y la empleó para hablar de la Eucaristía. La misma herramienta puede aislarnos o acercarnos.\n\nLa pregunta no es solo cuánto tiempo pasamos conectados, sino qué hacemos con él y a quién beneficia.",
+      "practice": "Envía hoy un mensaje que anime de verdad a alguien que esté solo."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "No yo, sino Dios.",
+      "source": {
+        "label": "San Carlo Acutis, citado por León XIV en la homilía de su canonización (7-IX-2025)",
+        "url": "https://www.vatican.va/content/leo-xiv/es/homilies/2025/documents/20250907-omelia-frassati-acutis.html"
+      }
+    },
+    {
+      "text": "La tristeza es dirigir la mirada hacia uno mismo, la felicidad es dirigir la mirada hacia Dios.",
+      "source": {
+        "label": "San Carlo Acutis, citado por León XIV en la homilía de su canonización (7-IX-2025)",
+        "url": "https://www.vatican.va/content/leo-xiv/es/homilies/2025/documents/20250907-omelia-frassati-acutis.html"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació en Londres en 1991 y murió de leucemia en Monza el 12 de octubre de 2006.",
+      "León XIV lo canonizó el 7 de septiembre de 2025, junto con Pier Giorgio Frassati."
+    ],
+    "writings": [
+      "Se conservan frases suyas, citadas en la homilía de su canonización."
+    ],
+    "devotion": [
+      "Jóvenes y catequistas lo invocan a menudo en relación con internet. No nos consta un patronazgo oficial."
+    ]
+  },
+  "sources": [
+    {
+      "label": "León XIV, homilía en la misa de canonización de Pier Giorgio Frassati y Carlo Acutis (7-IX-2025), vatican.va",
+      "url": "https://www.vatican.va/content/leo-xiv/es/homilies/2025/documents/20250907-omelia-frassati-acutis.html"
+    },
+    {
+      "label": "EWTN News, «Vatican establishes feast days of St. Carlo Acutis and St. Pier Giorgio Frassati» (memoria del 12 de octubre en las diócesis de Asís y Milán)",
+      "url": "https://www.ewtnnews.com/vatican/vatican-establishes-feast-days-of-st-carlo-acutis-and-st-pier-giorgio-frassati"
+    },
+    {
+      "label": "Wikipedia, «Carlo Acutis» (fechas y lugares de nacimiento, muerte y traslado)",
+      "url": "https://en.wikipedia.org/wiki/Carlo_Acutis"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "juan-diego",
+  "spirituality": "La espiritualidad de Juan Diego es la del mensajero: escucha, camina, vuelve a intentarlo y, cumplido el encargo, se queda cerca para servir. Todo en él señala a otro: a María, y por ella a Jesucristo.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Juan Diego",
+      "text": "Dios de bondad,\nque miras con amor a los humildes,\nte damos gracias por san Juan Diego,\nhijo de estas tierras de América.\n\nPor su intercesión, enséñanos a escuchar,\na cumplir con sencillez lo que nos encargas\ny a volver a intentarlo cuando no nos creen.\nBendice a los pueblos originarios,\nsus lenguas y sus familias,\ny llévanos, de la mano de María, hasta tu Hijo.\n\nÉl, que vive y reina por los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "«Manda a otro»",
+      "text": "El relato guadalupano cuenta que, tras la primera negativa, Juan Diego pidió a la Señora que enviara a alguien más importante. Ella no cambió de mensajero.\n\nEs una tentación conocida: pensar que nuestra voz no cuenta, que hace falta más preparación, otro apellido, otra historia. Dios suele elegir de otra manera. No pide que seamos los más indicados, sino que vayamos.",
+      "practice": "Haz hoy esa llamada, esa visita o esa conversación que dejaste en manos de otros."
+    },
+    {
+      "title": "Quedarse",
+      "text": "Según la tradición, después del hecho extraordinario Juan Diego pasó el resto de su vida junto a la ermita, recibiendo a quienes llegaban. Lo asombroso duró unos días; el servicio, años.\n\nLa fe se prueba ahí: en lo que seguimos haciendo cuando pasa la emoción.",
+      "practice": "Recuerda un momento en que sentiste cerca a Dios. ¿Qué costumbre sencilla te ayudaría a permanecer?"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "El indio sencillo y humilde que contempló el rostro dulce y sereno de la Virgen del Tepeyac.",
+      "source": {
+        "label": "San Juan Pablo II, homilía de la canonización, n. 1 (31-VII-2002; sobre san Juan Diego)",
+        "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Juan Pablo II lo beatificó en 1990 y lo canonizó el 31 de julio de 2002.",
+      "El culto guadalupano está bien atestiguado desde mediados del siglo XVI."
+    ],
+    "tradition": [
+      "Las apariciones de diciembre de 1531 y su vida junto a la ermita se conocen por relatos de los siglos XVI y XVII, como el «Nican Mopohua». Los historiadores discuten la fecha de los primeros documentos."
+    ],
+    "devotion": [
+      "El 9 de diciembre se recuerda la primera aparición, según la tradición."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Santa Sede, biografía de san Juan Diego Cuauhtlatoatzin (canonización, 2002)",
+      "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20020731_juan-diego_sp.html"
+    },
+    {
+      "label": "GCatholic, Calendario litúrgico de México 2026 (rangos de las celebraciones de diciembre)",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    },
+    {
+      "label": "«Nican Mopohua», relato náhuatl de las apariciones"
+    }
+  ]
+}

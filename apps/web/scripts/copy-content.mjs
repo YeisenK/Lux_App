@@ -1,6 +1,7 @@
-// Copia el contenido descargable (content/catalog.json, content/packs/, content/wallpapers/) a out/content/
+// Copia el contenido descargable (content/catalog.json, content/packs/, content/wallpapers/, content/saints/) a out/content/
 // para servirlo desde el propio sitio. Solo actúa si NEXT_PUBLIC_CONTENT_BASE está definida (ver src/lib/content.ts);
 // sin ella no hace nada (el APK y el desarrollo siguen usando GitHub). No copia drafts/ ni README.
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +26,8 @@ await mkdir(dest, { recursive: true });
 const skip = (p) => /(^|[\\/])(README\.md|drafts)([\\/]|$)/i.test(p) || /\.(md|map)$/i.test(p);
 await cp(join(src, 'catalog.json'), join(dest, 'catalog.json'));
 for (const dir of ['packs', 'wallpapers']) await cp(join(src, dir), join(dest, dir), { recursive: true, filter: (s) => !skip(s) });
+// Fichas ampliadas del santoral (content/saints/, con su img/); solo si existen.
+if (existsSync(join(src, 'saints'))) await cp(join(src, 'saints'), join(dest, 'saints'), { recursive: true, filter: (s) => !skip(s) });
 
 let files = 0;
 let bytes = 0;

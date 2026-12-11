@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "vicente-de-paul",
+  "spirituality": "Vicente vio a Cristo en los pobres y entendió que amarlos exige organización: cofradías, equipos, hospitales, formación de sacerdotes. Su fe es práctica y tenaz. No se quedó en la limosna sino que formó a servidores y estructuras para atender a los necesitados.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Vicente de Paúl",
+      "text": "Señor Jesucristo, que te haces presente en los pobres,\ntú diste a san Vicente de Paúl\nun corazón sencillo y un espíritu práctico.\n\nPor su intercesión,\ndanos ojos para ver a quien sufre,\nmanos para organizar el bien\ny humildad para trabajar en equipo.\n\nBendice a las Hijas de la Caridad, a los paúles\ny a quienes sirven a presos y enfermos.\n\nTú que vives y reinas por los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Caridad con método",
+      "text": "En Châtillon-les-Dombes, Vicente organizó la primera cofradía de la caridad para atender a los pobres enfermos. De ahí pasó a organizar la caridad de forma más amplia, con las Hijas de la Caridad y las Damas de la Caridad.\n\nAyudar con buena voluntad no basta si cada quien lo hace solo y sin continuidad. Una lista, un horario y un equipo pueden convertir un impulso en un servicio estable.",
+      "practice": "Propón hoy a alguien ayudar juntos a una persona necesitada y fijen un día."
+    },
+    {
+      "title": "Un santo tenaz y brusco",
+      "text": "Sus cartas y conferencias muestran un carácter humilde, de gascón sencillo, tenaz y a veces brusco consigo mismo. No era un santo suave de estampa.\n\nEso da permiso para ser quien eres. Dios trabaja con un carácter concreto, con sus rudezas, y lo vuelve capaz de servir. Lo importante es la dirección, no la perfección del temperamento.",
+      "practice": "Reconoce hoy un rasgo áspero de tu carácter y ofrécelo a Dios para servir mejor."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació en Pouy el 24 de abril de 1581 según el Martirologio (otras fuentes dan 1580 o 1576), fue ordenado en 1600 y murió en París el 27 de septiembre de 1660; fue canonizado el 16 de junio de 1737.",
+      "Fundó la Congregación de la Misión hacia 1625 y, con Luisa de Marillac, las Hijas de la Caridad en 1633."
+    ],
+    "tradition": [
+      "Su captura por piratas turcos en 1605, su esclavitud en Túnez y su fuga en 1607 son un relato sin fuente que los historiadores debaten."
+    ],
+    "devotion": [
+      "León XIII lo declaró patrono de las Hijas de la Caridad en 1885."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «St. Vincent de Paul»",
+      "url": "https://www.newadvent.org/cathen/15434c.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

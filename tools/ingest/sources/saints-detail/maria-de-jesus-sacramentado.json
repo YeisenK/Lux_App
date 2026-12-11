@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "maria-de-jesus-sacramentado",
+  "spirituality": "María Natividad Venegas siguió a Cristo en una enfermería: cuidar a los enfermos pobres fue su modo de rezar, apoyada en su amor a la Eucaristía. Sus años coincidieron con tiempos duros para la Iglesia en México, y siguió con su trabajo sin hacer ruido.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa María de Jesús Sacramentado Venegas",
+      "text": "Señor Jesús, presente en la Eucaristía,\ntú te hiciste cercano a los enfermos pobres\npor medio de santa María de Jesús Sacramentado.\nPor su intercesión, escúchanos.\n\nBendice a las enfermeras, a los enfermeros\ny a quienes cuidan a personas que sufren.\nDa a los hospitales de nuestro país\nrecursos, paciencia y ternura.\n\nSostén a quienes perdieron la salud o la esperanza\ny haznos servidores sencillos de quienes nos necesitan.\n\nTú que vives y reinas con el Padre y el Espíritu Santo,\npor los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Más de cincuenta años en una enfermería",
+      "text": "Después de unos ejercicios espirituales en Guadalajara, en 1905, María Natividad se unió a un pequeño grupo de mujeres que atendían enfermos en el Hospital del Sacro Corazón. Allí trabajó como enfermera durante décadas. El Martirologio recuerda que pasó más de cincuenta años curando a enfermos pobres.\n\nUna vocación puede ser una constancia larga en un solo lugar. Ahí, sin cambios visibles, se vive la santidad cotidiana.",
+      "practice": "Visita o llama hoy a un enfermo o a una persona mayor que esté sola."
+    },
+    {
+      "title": "Entre la persecución y el trabajo",
+      "text": "Su vida coincidió con la Revolución, las leyes anticlericales y la guerra cristera, que afectó a Jalisco más que a ningún otro estado. El hospital y la comunidad siguieron atendiendo a los enfermos, a veces con grandes dificultades.\n\nAlgunas veces lo más valiente es seguir cumpliendo la tarea de cada día mientras alrededor todo se agita. Sin discursos, la caridad continúa.",
+      "practice": "En una jornada difícil, cumple una tarea concreta de cuidado y pon tu atención solo en ella."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 8 de septiembre de 1868 en Zapotlanejo, trabajó desde 1905 en el Hospital del Sacro Corazón, fue superiora general desde 1921 y murió el 30 de julio de 1959. Juan Pablo II la beatificó en 1992 y la canonizó el 21 de mayo de 2000."
+    ],
+    "tradition": [
+      "La recuperación de Anastasio Ledezma Mora tras un paro cardíaco fue el milagro reconocido por la Iglesia para su canonización."
+    ],
+    "devotion": [
+      "Su memoria libre del 30 de julio pertenece al calendario propio de México."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Santa Sede (Liturgia), biografía de santa María de Jesús Sacramentado Venegas de la Torre, canonización 21-V-2000",
+      "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20000521_venegas-de-la-torre_it.html"
+    },
+    {
+      "label": "Juan Pablo II, homilía en la canonización de 27 santos mexicanos (21-V-2000)",
+      "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2000/documents/hf_jp-ii_hom_20000521_canonizations.pdf"
+    },
+    {
+      "label": "packages/shared/src/liturgy-calendars.ts, calendario propio de México (rango y fecha)"
+    }
+  ]
+}

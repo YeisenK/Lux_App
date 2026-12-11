@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "carlos-borromeo",
+  "spirituality": "Carlos entendió su cargo como presencia: residir en la diócesis, visitar parroquias, formar sacerdotes, quedarse en la peste. Su fe es práctica y exigente. Algunos contemporáneos lo juzgaron riguroso, y esa dureza también forma parte de su historia.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Carlos Borromeo",
+      "text": "Señor Jesucristo, buen pastor,\nque concediste a san Carlos Borromeo\nquedarse junto a su pueblo en la peste,\nmira a quienes hoy sufren enfermedad y miedo.\n\nPor su intercesión,\ndanos valor para acompañar sin huir,\ngenerosidad para compartir lo que tenemos\ny humildad para reconocer nuestra dureza.\n\nBendice a los obispos y a los sacerdotes,\na los catequistas y a los seminaristas,\ny haz que sirvan a tu pueblo con cercanía.\n\nTú que vives y reinas por los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Quedarse cuando otros se van",
+      "text": "En la peste de 1576, mientras otras autoridades se ausentaban, Carlos visitó a los enfermos, organizó hospitales y lazaretos y se endeudó para socorrer a los pobres.\n\nNo todos podemos hacer algo así, pero muchas veces la pregunta es más pequeña: ¿me quedo o me voy cuando alguien lo pasa mal? Su ejemplo no pide heroísmo imposible, sino la decisión de no desentenderse.",
+      "practice": "Visita o llama hoy a alguien enfermo o solo, aunque sea unos minutos."
+    },
+    {
+      "title": "Residir donde estás",
+      "text": "Carlos decidió ir a residir en su diócesis, algo muy poco habitual en su época. Sus cargos en Roma eran más cómodos y prestigiosos.\n\nHay momentos en que lo importante es estar de verdad donde se nos necesita, no donde se nos reconoce. Estar presente, con atención, es una forma de cuidado.",
+      "practice": "En una conversación de hoy, deja el teléfono a un lado y escucha con atención."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 2 de octubre de 1538, fue arzobispo de Milán, cardenal desde 1560, y murió el 3 de noviembre de 1584; fue canonizado el 1 de noviembre de 1610.",
+      "Se entregó a su pueblo durante la peste de 1576 y escribió un «Memoriale» sobre ella."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «St. Charles Borromeo»",
+      "url": "https://www.newadvent.org/cathen/03619a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

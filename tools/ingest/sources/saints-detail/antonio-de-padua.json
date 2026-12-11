@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "antonio-de-padua",
+  "spirituality": "Antonio llegó a los franciscanos buscando el martirio y terminó como predicador y maestro. Su fe se alimentó de la Escritura y de los Padres, y se tradujo en sermones llenos de imágenes tomadas de la vida diaria. Benedicto XVI destacó su doctrina sobre la oración y su insistencia en el silencio interior.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Antonio de Padua",
+      "text": "Señor Dios, fuente de toda sabiduría,\nque hiciste de san Antonio un predicador del Evangelio,\npor su intercesión te pedimos\nque tu Palabra sea para nosotros luz y alimento.\n\nEnséñanos a unir el estudio con la oración,\nla pobreza con la alegría,\ny la verdad con el amor al más pobre.\n\nDanos un silencio interior donde podamos escucharte\ny palabras sencillas para hablar de ti.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Los cuerpos de Coímbra",
+      "text": "En 1220 Antonio vio llegar a Coímbra los cuerpos de cinco frailes franciscanos martirizados en Marruecos. Aquel testimonio lo movió a pedir el hábito franciscano.\n\nPartió hacia Marruecos con deseo de martirio, pero una enfermedad lo obligó a volver y una tempestad lo llevó a Sicilia. Su camino no fue el que había planeado y, sin embargo, fue el suyo. A menudo Dios usa nuestros planes frustrados para llevarnos a donde de verdad se nos necesita.",
+      "practice": "Piensa en un plan tuyo que no salió como esperabas y pregunta qué puerta abrió."
+    },
+    {
+      "title": "Imágenes de lo cotidiano",
+      "text": "Los sermones de Antonio tienen base bíblica y utilizan con abundancia imágenes de la naturaleza y de la vida diaria. No predicaba para lucirse: quería que el pueblo entendiera.\n\nQuien conoce bien algo puede decirlo con sencillez. Si quieres hablar a otros de lo que crees, no necesitas términos complicados. Basta que lo cuentes con lo que ves cada día: un camino, un pan, una casa.",
+      "practice": "Explica hoy a alguien, con una imagen cotidiana, algo que has aprendido de tu fe."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació hacia 1195 en Lisboa, se hizo franciscano en 1220 y murió el 13 de junio de 1231 en Arcella, junto a Padua. Gregorio IX lo canonizó en 1232."
+    ],
+    "tradition": [
+      "La predicación a los peces de Rímini y su aparición con el Niño Jesús pertenecen a la tradición piadosa posterior, no a las fuentes más antiguas."
+    ],
+    "writings": [
+      "Conservamos dos series de sermones: dominicales y de los santos."
+    ],
+    "devotion": [
+      "Su patrocinio sobre los objetos perdidos procede de una devoción posterior."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Anthony of Padua»",
+      "url": "https://www.newadvent.org/cathen/01556a.htm"
+    },
+    {
+      "label": "Benedicto XVI, audiencia general sobre san Antonio de Padua (10-II-2010)",
+      "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100210.html"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

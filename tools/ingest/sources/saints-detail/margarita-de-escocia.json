@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "margarita-de-escocia",
+  "spirituality": "Margarita vivió su fe desde el palacio: oración, lectura de la Escritura y caridad concreta con los pobres. Según la tradición, había deseado ser religiosa y aceptó, sin embargo, el matrimonio y el trono como el lugar donde servir. Fue esposa, madre y reina, y ejerció su influencia para favorecer la reforma de la Iglesia escocesa.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Margarita de Escocia",
+      "text": "Dios, Rey de reyes y servidor de los pobres,\ntú hiciste de santa Margarita una reina atenta\na los huérfanos y a los hambrientos.\n\nPor su intercesión,\nbendice a quienes gobiernan,\npara que sirvan con justicia y con caridad.\n\nProtege a las familias,\nsostén a las madres y a los padres\ny haz que la mesa compartida\nsea signo de tu bondad para todos.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Los pobres primero",
+      "text": "Según la tradición, Margarita daba de comer a los pobres antes de sentarse a la mesa y recibía a huérfanos y mendigos. Era reina, con obligaciones y poder, y aun así dedicaba tiempo a las personas más pequeñas.\n\nNo se puede comprobar cada detalle de su biografía, pero su fama de caridad es constante. Indica una prioridad: quien tiene más, sirve primero. El orden en que atendemos las necesidades revela lo que valoramos.",
+      "practice": "Antes de comer hoy, comparte algo con alguien que no tiene."
+    },
+    {
+      "title": "Cuando el destino cambia el rumbo",
+      "text": "Según la tradición, una tempestad llevó el barco de su familia a Escocia cuando quisieron volver al continente. El rey Malcolm los acogió y años después se casó con ella, aunque había deseado entrar en un convento.\n\nA veces los planes son otros. Margarita aceptó su lugar y lo llenó de sentido. Hacer de lo imprevisto un lugar de servicio es una forma de confianza.",
+      "practice": "Frente a un cambio no deseado, escribe qué bien podrías hacer desde allí."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació hacia 1045, se casó con Malcolm III entre 1067 y 1070 y murió en Edimburgo el 16 de noviembre de 1093; Inocencio IV la canonizó en 1250.",
+      "Se conserva en la Biblioteca Bodleiana un libro de evangelios que, según la tradición, le perteneció."
+    ],
+    "tradition": [
+      "La tempestad que llevó su nave a Escocia y su deseo de ser religiosa proceden de su biografía principal, cuya atribución a Turgot se discute.",
+      "Que diera de comer a los pobres antes de sentarse a la mesa es tradición."
+    ],
+    "devotion": [
+      "Se la recuerda en Escocia como figura central de su historia religiosa; su fiesta es el 16 de noviembre."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «St. Margaret of Scotland»",
+      "url": "https://www.newadvent.org/cathen/09655c.htm"
+    },
+    {
+      "label": "GCatholic: Calendario litúrgico de México 2026 (memoria facultativa el 16 de noviembre)",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

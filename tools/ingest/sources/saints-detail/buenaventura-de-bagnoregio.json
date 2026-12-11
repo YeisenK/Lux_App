@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "buenaventura-de-bagnoregio",
+  "spirituality": "Buenaventura une la inteligencia y la devoción sin oponerlas. Para él, las criaturas son huella de Dios y el conocimiento llega a su plenitud en el amor. En la orden dividida que gobernó buscó caminos medios y escribió la vida oficial de san Francisco.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Buenaventura",
+      "text": "Dios de verdad y de amor,\nque diste a san Buenaventura\nunir el estudio con la oración,\nilumina nuestra inteligencia con tu luz.\n\nPor su intercesión,\nayúdanos a ver tu huella en las criaturas,\na estudiar con humildad\ny a servir en lugar de buscar honores.\n\nDa paz a las comunidades divididas\ny sabiduría a quienes las gobiernan.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Saber para amar",
+      "text": "Buenaventura enseñó en París junto a grandes maestros y recibió el título de doctor. Aun así, su teología insistía en que el conocimiento verdadero termina en el amor.\n\nEs fácil usar lo que sabemos para ganar discusiones. Él propone un uso distinto: que lo aprendido nos haga más capaces de querer. Antes de opinar sobre algo hoy, pregúntate a quién puede servir lo que sabes.",
+      "practice": "Comparte hoy con alguien algo que sabes, sin corregirle ni lucirte."
+    },
+    {
+      "title": "El camino medio",
+      "text": "La orden que gobernó estaba dividida entre quienes querían suavizar la pobreza y los espirituales radicales. Buscó un camino intermedio y dio constituciones que ordenaran la vida común.\n\nEn conflictos de familia o de trabajo, los extremos suelen ser más ruidosos. Buenaventura recuerda el valor de quien se queda en el centro escuchando a ambas partes.",
+      "practice": "Escucha hoy a una persona con la que difieres hasta que termine, antes de responder."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació en Bagnoregio entre 1217 y 1221, fue ministro general desde 1257 y murió en Lyon el 15 de julio de 1274; fue canonizado en 1482 y declarado doctor en 1588."
+    ],
+    "tradition": [
+      "Que san Francisco lo curó de niño y exclamó «oh buena ventura» es una tradición piadosa que la Enciclopedia Católica considera improbable.",
+      "Que muriera envenenado en Lyon es solo una sugerencia de una crónica, sin pruebas."
+    ],
+    "writings": [
+      "Escribió la «Leyenda mayor» sobre san Francisco, el «Itinerario de la mente a Dios» y el «Breviloquio»."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (New Advent), «St. Bonaventure»",
+      "url": "https://www.newadvent.org/cathen/02648c.htm"
+    },
+    {
+      "label": "Calendario Romano General, mes de julio (Universal Calendar, Liturgy Office of England and Wales): fecha y rango de la celebración",
+      "url": "https://liturgyoffice.org.uk/Calendar/Universal/JulUC.html"
+    }
+  ]
+}

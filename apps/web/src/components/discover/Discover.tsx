@@ -262,7 +262,7 @@ function Directory() {
       <Section title="Explorar">
         <ListGroup>
           {row('Calendario', 'Fiestas, santos y tiempos litúrgicos', '/calendario/')}
-          {row('Santoral', 'Vidas de los santos, por mes', '/santo/')}
+          {row('Santoral', 'Vidas de los santos, con búsqueda y filtros', '/santo/')}
           {row('Galería', 'Arte sacro de dominio público', '/galeria/')}
           {row('Historia de la Iglesia', 'Desde Pentecostés hasta hoy', '/historia/')}
           {row('Padres y Doctores', 'Vidas, obras y citas verificadas', '/padres/')}
@@ -303,6 +303,13 @@ export function Discover() {
         body(
           <>
             {show('santos') && <div key="santo"><SaintOfDayCard className="mb-8" backTo="/descubrir/" /></div>}
+            {show('santos') && (
+              <div key="companeros"><Section title="Santos que te acompañan"><ListGroup>
+                <ListRow title="Descubre a tu santo amigo" detail="Un recorrido por virtudes, situaciones e intereses" href="/santos/descubrir/" />
+                <ListRow title="Mis santos" detail="El del año, los personales y tu historial" href="/santos/" />
+                <ListRow title="Explorar santos" detail="Colecciones, filtros y «Conoce un santo»" href="/santos/explorar/" />
+              </ListGroup></Section></div>
+            )}
             {show('padres') && <div key="padres"><FatherQuote today={today} /></div>}
             {show('historia') && <div key="historia"><HistoryOfDay today={today} /></div>}
             {show('oracion') && <div key="practicas"><Practices /></div>}

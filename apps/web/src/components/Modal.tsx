@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { CloseIcon } from './Icons';
 import { registerModal } from '@/lib/native/modalStack';
 import { dur, EASE_OUT, EASE_SPRING, reducedMotion } from '@/lib/motion/tokens';
@@ -22,6 +23,7 @@ const CLOSE_VELOCITY = 0.55;
  * Diálogo accesible: Escape, clic fuera, foco inicial y retorno de foco.
  * Al cerrar sigue montado hasta acabar la animación de salida (la hoja baja y el fondo se funde). En móvil la hoja se
  * cierra arrastrándola hacia abajo (desde el asa, o desde el contenido si está arriba del todo); ver docs/DISENO.md.
+ * Se pinta en <body>: dentro de una tarjeta animada (Inicio) `fixed` sería relativo a ella y otras tarjetas lo taparían.
  */
 export function Modal({ open, onClose, title, children, variant = 'sheet', wide }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -170,13 +172,14 @@ export function Modal({ open, onClose, title, children, variant = 'sheet', wide 
     };
   }, [mounted, open, variant]);
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === 'undefined') return null;
   const shown = open ? { title, children } : last.current;
   const pos = variant === 'sheet' ? 'items-end md:items-center' : 'items-center';
   const anim = variant === 'sheet' ? 'sheet-spring animate-slide-up md:animate-pop-in' : 'animate-pop-in';
   const round = variant === 'sheet' ? 'rounded-t-2xl md:rounded-lg' : 'rounded-lg';
-  return (
-    <div className={`fixed inset-0 z-50 flex justify-center ${pos}`}>
+  return createPortal(
+    // Los eventos de React suben por el árbol de componentes: que mantener pulsado aquí no active la edición de Inicio.
+    <div className={`fixed inset-0 z-50 flex justify-center ${pos}`} onPointerDown={(e) => e.stopPropagation()}>
       <div ref={backRef} className="absolute inset-0 animate-fade-in bg-black/50" onClick={onClose} aria-hidden="true" />
       <div
         ref={ref}
@@ -199,6 +202,7 @@ export function Modal({ open, onClose, title, children, variant = 'sheet', wide 
         </div>
         <div ref={bodyRef} className="overflow-y-auto overscroll-contain p-5">{shown.children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

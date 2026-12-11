@@ -19,6 +19,18 @@ describe('arte sacro', () => {
     expect(new Set(ART_CREDITS.map((a) => a.src)).size).toBe(ART_CREDITS.length);
   });
 
+  it('el cuadro fijado en la ficha de un santo es suyo, no el de otra persona o devoción', () => {
+    const own = new Set(ART_KEYS);
+    for (const f of readdirSync(SAINTS).filter((x) => x.endsWith('.json'))) {
+      const raw = JSON.parse(readFileSync(join(SAINTS, f), 'utf8'));
+      for (const s of (Array.isArray(raw) ? raw : raw.saints) as { id: string; status: string; art?: string }[]) {
+        if (!s.art || (s.status !== 'saint' && s.status !== 'blessed')) continue;
+        expect(own.has(`saint:${s.id}`), `${s.id}: ${s.art}`).toBe(true);
+        expect(artFor(s.art)?.src, s.id).toBe(artFor(`saint:${s.id}`)?.src);
+      }
+    }
+  });
+
   it('los 20 misterios y los 4 conjuntos resuelven', () => {
     const rosary = JSON.parse(readFileSync(join(PRAYERS, 'rosary.json'), 'utf8'));
     expect(rosary.mysteries).toHaveLength(20);

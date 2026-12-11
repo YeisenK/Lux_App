@@ -9,6 +9,8 @@ import { SEARCH_GROUPS } from '@/lib/search/groups';
 import { lookupPassages } from '@/lib/search/passages';
 import { resolveQuery, suggest, type Suggestion } from '@/lib/search/resolve';
 import { searchPrayers } from '@/lib/prayers/search';
+import { searchSaints } from '@/lib/search/saints';
+import { useSaintCatalog } from '@/hooks/useSaints';
 import { documentHref, readerHref } from '@/lib/links';
 import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
@@ -19,7 +21,8 @@ import { PrayerResults } from './prayer/PrayerSearch';
 import { PassageList, QuoteButtons } from './search/SearchBible';
 import { SearchCombobox } from './search/SearchCombobox';
 import { BestResultCard, BookCard, ReferenceNote } from './search/QuickResults';
-import { Banner, EmptyState, Loading, RollingNumber, ScreenHeader, Tabs } from './ui';
+import { SacredIcon } from './icons/Sacred';
+import { Banner, EmptyState, ListGroup, Loading, RollingNumber, ScreenHeader, Tabs } from './ui';
 
 const MODES: { id: SearchMode; label: string }[] = [
   { id: 'words', label: 'Todas' },
@@ -69,7 +72,9 @@ export function Search() {
   const resolved = useMemo(() => resolveQuery(q, cat), [q, cat]);
   const refs = scope === 'bible' || all ? (resolved.kind === 'reference' ? resolved.refs : null) : null;
   const prayerHits = useMemo(() => (cat && q.trim() && !refs ? searchPrayers(cat, q, { limit: 4 }).length : 0), [cat, q, refs]);
-  const suggestions = useMemo(() => (scope === 'docs' ? [] : suggest(text, cat, recents)), [scope, text, cat, recents]);
+  const saintCat = useSaintCatalog().data;
+  const saintHits = useMemo(() => (refs ? [] : searchSaints(saintCat?.saints, q, 4)), [saintCat, q, refs]);
+  const suggestions = useMemo(() => (scope === 'docs' ? [] : suggest(text, cat, recents, 7, saintCat?.saints)), [scope, text, cat, recents, saintCat]);
   const passagesQ = useQuery({
     queryKey: ['search-passages', q, versions.join(',')],
     queryFn: () => lookupPassages(refs!, versions),
@@ -252,6 +257,26 @@ export function Search() {
     </div>
   );
   const docsEmpty = dd?.total === 0;
+  // Santos: solo si hay coincidencias (con una cita bíblica no se buscan)
+  const saintSection = saintHits.length > 0 && (
+    <section key="saints">
+      <div className="mb-2 flex items-baseline justify-between gap-3">
+        <h2 className="h-section">Santos<span className="ml-2 text-sm font-normal text-muted">{saintHits.length}</span></h2>
+        <Link href={`/santos/explorar/?q=${encodeURIComponent(q.trim())}`} className="tap inline-flex min-h-[44px] items-center text-[14px] font-medium text-accent">Explorar</Link>
+      </div>
+      <ListGroup>
+        {saintHits.map((h) => (
+          <Link key={h.id} href={h.href} className="tap flex min-h-[56px] items-center gap-3 px-4 py-3 hover:bg-sunken/60">
+            <span className="shrink-0 text-muted"><SacredIcon name="star" size={20} /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-medium">{h.name}</span>
+              <span className="block text-[12px] text-muted">{h.subtitle}</span>
+            </span>
+          </Link>
+        ))}
+      </ListGroup>
+    </section>
+  );
   const bibleSkeleton = <div className="flex flex-col gap-2" aria-hidden>{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[128px] w-full rounded-lg" />)}</div>;
   const bibleSection = versionsQ.data && versionsQ.data.length > 0 && (
     <section key="bible">
@@ -281,7 +306,8 @@ export function Search() {
   // Secciones por fuerza de coincidencia: la cita manda; si una oración empieza por lo escrito (o la Biblia no tiene nada y
   // sí hay oraciones), las oraciones van primero.
   const prayersFirst = !refs && (resolved.kind === 'best' || (bd?.total === 0 && !approx && prayerHits > 0));
-  const sections = prayersFirst ? [prayerSection, bibleSection, docsSection] : [bibleSection, prayerSection, docsSection];
+  // Los santos van tras las oraciones y novenas
+  const sections = prayersFirst ? [prayerSection, saintSection, bibleSection, docsSection] : [bibleSection, prayerSection, saintSection, docsSection];
 
   return (
     <div>

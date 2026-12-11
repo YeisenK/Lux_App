@@ -1,6 +1,7 @@
 'use client';
 /** «Mi espacio»: lo que el usuario tiene (lectura, oración, guardados, diario, descargas) con datos reales; ajustes al final. */
 import Link from 'next/link';
+import { CompanionRow } from '@/components/saints/CompanionCard';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { ReactNode } from 'react';
 import { formatReference } from '@bc/shared';
@@ -237,6 +238,7 @@ export function MiEspacio() {
           <RowChevron />
         </Link>
       )}
+      <CompanionRow />
       <PreloadNotice compact />
       <Stats stats={stats} />
       <QuickActions
@@ -360,7 +362,8 @@ export function MiEspacio() {
           <ListRow title="Comparar versiones" detail="Lectura en paralelo" href="/comparar/" />
           <ListRow title="Hoy" detail="Lecturas y versículo del día" href="/hoy/" />
           {ROUTE_READY['/calendario/'] && <ListRow title="Calendario" detail="Fiestas, santos y tiempos litúrgicos" href="/calendario/" />}
-          <ListRow title="Santoral" detail="Vidas de los santos, por mes" href="/santo/" />
+          <ListRow title="Santos que te acompañan" detail="Tu santo del año, tus santos y su historia contigo" href="/santos/" />
+          <ListRow title="Santoral" detail="Vidas de los santos, con búsqueda y filtros" href="/santo/" />
           <ListRow title="Galería" detail="Arte sacro de dominio público" href="/galeria/" />
           {ROUTE_READY['/formacion/'] && <ListRow title="Formación" detail="Catecismo, documentos de la Iglesia e itinerarios" href="/formacion/" />}
           <ListRow title="Oración de las Horas" detail="Laudes, Vísperas, Completas…" href="/horas/" />

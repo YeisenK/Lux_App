@@ -21,7 +21,7 @@ export const SAINT_PATRONAGE: Record<string, { name: string; patronage: string }
   'tomas-de-aquino': { name: 'Santo Tomás de Aquino', patronage: 'Doctor de la Iglesia; patrono de los estudiantes y de las escuelas católicas (León XIII, 1880).' },
   'benito-de-nursia': { name: 'San Benito de Nursia', patronage: 'Patrono de Europa (Pablo VI, 1964); padre del monacato occidental.' },
   'antonio-de-padua': { name: 'San Antonio de Padua', patronage: 'Doctor evangélico; predicador. La tradición popular le invoca por las cosas perdidas.' },
-  'santa-rita-de-casia': { name: 'Santa Rita de Casia', patronage: 'Esposa, madre, viuda y religiosa agustina (†1457); invocada por la paz en las familias y por los casos difíciles.' },
+  'rita-de-casia': { name: 'Santa Rita de Casia', patronage: 'Esposa, madre, viuda y religiosa agustina (†1457); invocada por la paz en las familias y por los casos difíciles.' },
   'judas-tadeo': { name: 'San Judas Tadeo', patronage: 'Apóstol, autor de la carta de Judas; invocado en las causas difíciles (devoción popular).' },
   'monica-de-hipona': { name: 'Santa Mónica', patronage: 'Madre de san Agustín; modelo de oración perseverante por los hijos y patrona de las madres.' },
   'francisco-de-sales': { name: 'San Francisco de Sales', patronage: 'Doctor de la Iglesia; patrono de los periodistas y escritores (Pío XI, 1923); maestro de la dulzura y la vida devota.' },

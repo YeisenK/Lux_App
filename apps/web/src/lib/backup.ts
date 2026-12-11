@@ -1,7 +1,8 @@
-import type { AnnotationRow, AppDb, BookmarkRow, DiaryEntryRow, ImportedBookRow, UserCollectionRow, DailyFavoriteRow, DailyHistoryRow, HistoryRow, NovenaProgressRow, PositionRow, PrayerFavoriteRow, PrayerHistoryRow, RoutineLogRow, RoutineRow, RosarySessionRow } from './db';
+import type { AnnotationRow, AppDb, BookmarkRow, DiaryEntryRow, ImportedBookRow, SaintCompanionRow, UserCollectionRow, DailyFavoriteRow, DailyHistoryRow, HistoryRow, NovenaProgressRow, PositionRow, PrayerFavoriteRow, PrayerHistoryRow, RoutineLogRow, RoutineRow, RosarySessionRow } from './db';
 import type { UserSettings } from './settings';
 import { DEFAULT_SETTINGS, mergeSettings } from './settings';
 import { getPosition, getSettings } from './personal';
+import { parseCompanionRow } from './saints/companions';
 import { decryptDiary, encryptDiary, isDiaryEnvelope, type DiaryEnvelope } from './diary/crypto';
 
 export const BACKUP_APP = 'biblia-catolica';
@@ -39,6 +40,8 @@ export interface Backup {
   annotations?: AnnotationRow[];
   bookCollections?: UserCollectionRow[];
   bookFiles?: BackupBookFile[];
+  /** Santos que te acompañan (opcional: copias anteriores no lo traen). Las fichas descargadas no se copian. */
+  saintCompanions?: SaintCompanionRow[];
   /** Diario espiritual: SOLO si el usuario lo incluyó, cifrado con su contraseña (ver lib/diary/crypto.ts). */
   diary?: DiaryEnvelope;
 }
@@ -68,7 +71,7 @@ export interface ExportOptions {
 }
 
 export async function exportBackup(db: AppDb, opts: ExportOptions = {}): Promise<Backup> {
-  const [bookmarks, history, position, settings, repos, dailyFavorites, dailyHistory, routines, routineLog, prayerFavorites, novenaProgress, rosarySessions, prayerHistory, books, annotations, bookCollections] = await Promise.all([
+  const [bookmarks, history, position, settings, repos, dailyFavorites, dailyHistory, routines, routineLog, prayerFavorites, novenaProgress, rosarySessions, prayerHistory, books, annotations, bookCollections, saintCompanions] = await Promise.all([
     db.bookmarks.toArray(),
     db.history.toArray(),
     getPosition(db),
@@ -85,6 +88,7 @@ export async function exportBackup(db: AppDb, opts: ExportOptions = {}): Promise
     db.importedBooks.toArray(),
     db.annotations.toArray(),
     db.userCollections.where('kind').equals('books').toArray(),
+    db.saintCompanions.toArray(),
   ]);
   const importedBooks: BackupBook[] = [];
   for (const { coverBlob, ...rest } of books) importedBooks.push({ ...rest, ...(coverBlob ? { cover: await blobToDataUrl(coverBlob) } : {}) });
@@ -115,6 +119,7 @@ export async function exportBackup(db: AppDb, opts: ExportOptions = {}): Promise
     importedBooks,
     annotations,
     bookCollections,
+    saintCompanions,
     ...(opts.includeBookFiles ? { bookFiles } : {}),
     ...(opts.diaryPassword ? { diary: await encryptDiary(await db.diaryEntries.toArray(), opts.diaryPassword) } : {}),
   };
@@ -139,6 +144,7 @@ export interface ImportSummary {
   bookCollections: number;
   bookFiles: number;
   diaryEntries: number;
+  saintCompanions: number;
   /** Hay diario en la copia pero no se indicó contraseña: no se restauró. */
   diarySkipped: boolean;
 }
@@ -242,6 +248,17 @@ export function parseLibrary(raw: Record<string, unknown>): Required<Pick<Backup
   return { importedBooks, annotations, bookCollections, bookFiles };
 }
 
+/** Valida los santos de la copia; descarta lo que no tenga la forma esperada (y repetidos: gana el más reciente). */
+export function parseSaintCompanions(raw: Record<string, unknown>): SaintCompanionRow[] {
+  const byId = new Map<string, SaintCompanionRow>();
+  for (const x of Array.isArray(raw.saintCompanions) ? raw.saintCompanions : []) {
+    const r = parseCompanionRow(x);
+    const c = r && byId.get(r.id);
+    if (r && (!c || c.updatedAt < r.updatedAt)) byId.set(r.id, r);
+  }
+  return [...byId.values()];
+}
+
 export function parseBackup(text: string): Backup {
   let raw: unknown;
   try {
@@ -292,7 +309,7 @@ export function parseBackup(text: string): Backup {
     packId: isStr(x.packId) ? x.packId : null,
     seenAt: isStr(x.seenAt) ? x.seenAt : new Date().toISOString(),
   }));
-  return { app: BACKUP_APP, format: BACKUP_FORMAT, exportedAt: isStr(raw.exportedAt) ? raw.exportedAt : '', bookmarks, history, position, settings, repositories, dailyFavorites, dailyHistory, ...parsePrayerLife(raw), ...parseLibrary(raw), ...(isDiaryEnvelope(raw.diary) ? { diary: raw.diary } : {}) };
+  return { app: BACKUP_APP, format: BACKUP_FORMAT, exportedAt: isStr(raw.exportedAt) ? raw.exportedAt : '', bookmarks, history, position, settings, repositories, dailyFavorites, dailyHistory, ...parsePrayerLife(raw), ...parseLibrary(raw), saintCompanions: parseSaintCompanions(raw), ...(isDiaryEnvelope(raw.diary) ? { diary: raw.diary } : {}) };
 }
 
 const bmKey = (b: { version: string | null; book: string; chapter: number; verse: number | null }) => `${b.version ?? ''}|${b.book}|${b.chapter}|${b.verse ?? ''}`;
@@ -317,7 +334,7 @@ export async function importBackup(db: AppDb, text: string, opts: ImportOptions 
   // Descifrar primero: una contraseña incorrecta falla limpio, sin restaurar a medias.
   let diary: DiaryEntryRow[] | null = null;
   if (b.diary && opts.diaryPassword) diary = await decryptDiary(b.diary, opts.diaryPassword);
-  const sum: ImportSummary = { bookmarks: 0, history: 0, position: false, settings: false, repositories: 0, dailyFavorites: 0, dailyHistory: 0, routines: 0, routineLog: 0, prayerFavorites: 0, novenaProgress: 0, rosarySessions: 0, prayerHistory: 0, books: 0, annotations: 0, bookCollections: 0, bookFiles: 0, diaryEntries: 0, diarySkipped: !!b.diary && !diary };
+  const sum: ImportSummary = { bookmarks: 0, history: 0, position: false, settings: false, repositories: 0, dailyFavorites: 0, dailyHistory: 0, routines: 0, routineLog: 0, prayerFavorites: 0, novenaProgress: 0, rosarySessions: 0, prayerHistory: 0, books: 0, annotations: 0, bookCollections: 0, bookFiles: 0, diaryEntries: 0, saintCompanions: 0, diarySkipped: !!b.diary && !diary };
 
   const existing = await db.bookmarks.toArray();
   const keys = new Set(existing.map(bmKey));
@@ -402,6 +419,15 @@ export async function importBackup(db: AppDb, text: string, opts: ImportOptions 
       sum.bookFiles++;
     }
   }
+
+  // Santos que te acompañan: por id, gana el más reciente; las filas distintas de ambos lados se conservan.
+  const curSaints = new Map((await db.saintCompanions.toArray()).map((x) => [x.id, x]));
+  const newSaints = (b.saintCompanions ?? []).filter((x) => {
+    const c = curSaints.get(x.id);
+    return !c || c.updatedAt < x.updatedAt;
+  });
+  await db.saintCompanions.bulkPut(newSaints);
+  sum.saintCompanions = newSaints.length;
 
   // Diario: se añade lo que falta; si una entrada existe, gana la más reciente.
   if (diary) {

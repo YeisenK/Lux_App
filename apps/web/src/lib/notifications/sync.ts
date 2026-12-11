@@ -9,7 +9,9 @@ import { calendarDay, saintOfDay } from '../calendar/day';
 import { liturgyOptionsOf } from '../daily/mass';
 import { loadCatalog } from '../prayers/catalog';
 import { loadSaintCatalog, RANK_LABEL, type SaintCatalog } from '../saints/catalog';
-import type { NovenaRef, SaintFor } from './liturgical';
+import { activeSaintIds, upcomingFeasts } from '../saints/view';
+import { todayIso } from '../daily/date';
+import { LITURGICAL_DAYS, type CompanionFor, type NovenaRef, type SaintFor } from './liturgical';
 import { applyPlan, cancelAllNotifications, notificationPermission } from './native';
 import { buildPlan, routineReminders, type VerseFor } from './plan';
 
@@ -43,6 +45,15 @@ export function makeSaintFor(settings: Partial<Pick<UserSettings, 'calendar' | '
   };
 }
 
+/** Fiestas de los santos elegidos (el del año vigente y los personales; el historial no) en las próximas semanas. */
+export async function makeCompanionFor(settings: Partial<Pick<UserSettings, 'calendar' | 'epiphanySunday' | 'ascensionSunday' | 'corpusSunday' | 'timeZone'>>, cat: SaintCatalog | null, now: Date, db: AppDb = getDb()): Promise<CompanionFor> {
+  if (!cat || cat.empty) return () => [];
+  const start = todayIso(settings.timeZone ?? null, now);
+  const ids = activeSaintIds(await db.saintCompanions.toArray(), start);
+  const feasts = upcomingFeasts(cat, ids, start, liturgyOptionsOf(settings), LITURGICAL_DAYS + 1);
+  return (iso) => feasts.filter((f) => f.iso === iso).map((f) => ({ saintId: f.saint.id, name: f.saint.name, celebrated: f.celebrated, rankLabel: f.celebration.rank === 'none' ? null : RANK_LABEL[f.celebration.rank] }));
+}
+
 /**
  * Reprograma los próximos 7 días (se llama al abrir la app y al cambiar los ajustes o las rutinas).
  * Los recordatorios de rutina funcionan aunque el versículo diario esté desactivado.
@@ -54,9 +65,9 @@ export async function syncNotifications(settings: UserSettings, now: Date = new 
     return 'off';
   }
   if ((await notificationPermission()) !== 'granted') return 'no-permission';
-  const cat = settings.notifySaint ? await loadSaintCatalog(db).catch(() => null) : null;
+  const cat = settings.notifySaint || settings.notifyCompanions ? await loadSaintCatalog(db).catch(() => null) : null;
   const novenas: NovenaRef[] | undefined = settings.notifyNovenas ? (await loadCatalog(db).catch(() => null))?.novenas.map((n) => ({ id: n.id, title: n.title, ...(n.feast ? { feast: n.feast } : {}) })) : undefined;
-  const plan = await buildPlan({ now, settings, verseFor: makeVerseFor(settings, db), routines, saintFor: makeSaintFor(settings, cat), ...(novenas ? { novenas } : {}) });
+  const plan = await buildPlan({ now, settings, verseFor: makeVerseFor(settings, db), routines, saintFor: makeSaintFor(settings, cat), ...(settings.notifyCompanions ? { companionFor: await makeCompanionFor(settings, cat, now, db) } : {}), ...(novenas ? { novenas } : {}) });
   await applyPlan(plan, now);
   return 'scheduled';
 }

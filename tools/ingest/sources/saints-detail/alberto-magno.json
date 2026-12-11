@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "alberto-magno",
+  "spirituality": "Alberto vivió la fe como una invitación a conocer. Para él, estudiar las plantas, los minerales o a Aristóteles no apartaba de Dios, porque la razón y la fe no se oponen. Su modo de seguir a Cristo fue enseñar con paciencia y servir a la Iglesia donde se le pidiera, incluso como obispo.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Alberto Magno",
+      "text": "Dios, Creador y Señor de todo saber,\ntú diste a san Alberto el gusto de estudiar\nlas obras de tus manos\ny el don de enseñarlas a otros.\n\nPor su intercesión,\nbendice a quienes investigan y a quienes enseñan,\nconcédeles rigor y honradez,\ny que su trabajo los lleve a reconocerte\nen la belleza de lo creado.\n\nEnséñanos a unir la inteligencia y la fe\ncon sencillez de corazón.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Mirar antes de afirmar",
+      "text": "Alberto escribió sobre animales, plantas y minerales basándose en lo que él mismo observaba. No se conformó con repetir lo que otros decían. Para él, mirar con atención la creación era una forma de honrar a quien la hizo.\n\nEn un tiempo de opiniones rápidas, su ejemplo invita a comprobar antes de hablar y a maravillarse antes de juzgar. La curiosidad bien dirigida puede ser una manera de oración.",
+      "practice": "Dedica cinco minutos a observar una planta o un animal, sin el teléfono, y da gracias por él."
+    },
+    {
+      "title": "Un maestro que reconoce a su discípulo",
+      "text": "En Colonia, Tomás de Aquino fue alumno y colaborador de Alberto. Según una anécdota tradicional, Alberto reconoció públicamente su talento cuando otros lo tenían por callado.\n\nEs una forma de humildad poco común: ver en otro un don mayor y ayudarlo a florecer. Quien enseña, cuida o dirige, puede preguntarse si hace crecer a los demás o sólo a sí mismo.",
+      "practice": "Reconoce hoy en voz alta algo bueno que ves en un compañero de trabajo o estudio."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació hacia 1200, aunque las fuentes dan fechas entre 1193 y 1206; ingresó en los dominicos en 1223 y murió en Colonia el 15 de noviembre de 1280.",
+      "Fue obispo de Ratisbona hasta renunciar en 1262, y Pío XI lo canonizó y proclamó doctor de la Iglesia en 1931."
+    ],
+    "tradition": [
+      "La frase sobre el «buey mudo» que atribuyen a Alberto respecto de Tomás es una anécdota tradicional de las biografías."
+    ],
+    "writings": [
+      "Dejó una obra inmensa de comentarios a Aristóteles, tratados de ciencias naturales y obras teológicas como la «Summa theologiae»."
+    ],
+    "devotion": [
+      "En 1941 Pío XII lo declaró patrono de los cultivadores de las ciencias naturales."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «Albertus Magnus»",
+      "url": "https://www.newadvent.org/cathen/01264a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

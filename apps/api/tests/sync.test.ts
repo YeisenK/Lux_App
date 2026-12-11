@@ -4,7 +4,7 @@ import { Client, phpAvailable, startServer, uniqueEmail, type Server } from './h
 export const TABLES = [
   'bookmarks', 'history', 'readingPosition', 'settings', 'repositories', 'dailyFavorites', 'dailyHistory', 'routines',
   'routineLog', 'prayerFavorites', 'novenaProgress', 'rosarySessions', 'prayerHistory', 'importedBooks', 'annotations',
-  'userCollections', 'diaryEntries', 'luxFavorites', 'local',
+  'userCollections', 'diaryEntries', 'luxFavorites', 'saintCompanions', 'local',
 ];
 
 const QUOTA = 300_000;

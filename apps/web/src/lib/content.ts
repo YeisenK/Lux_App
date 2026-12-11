@@ -25,3 +25,9 @@ export function wallpapersBase(): string {
   const b = contentBase();
   return b ? b + 'wallpapers/' : new URL('wallpapers/', OFFICIAL_CATALOG_URL).toString();
 }
+
+/** Carpeta de las fichas ampliadas de los santos (con barra final): `<id>.json` e `img/<id>.webp`. */
+export function saintsContentBase(): string {
+  const b = contentBase();
+  return b ? b + 'saints/' : new URL('saints/', OFFICIAL_CATALOG_URL).toString();
+}

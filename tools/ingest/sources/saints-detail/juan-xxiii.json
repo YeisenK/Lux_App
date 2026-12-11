@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "juan-xxiii",
+  "spirituality": "Juan XXIII vivió la fe con sencillez campesina y apertura de espíritu. Escribió desde joven notas espirituales que formaron su «Diario del alma». Como papa propuso mirar al mundo con misericordia y abrir las ventanas de la Iglesia por medio del concilio.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Juan XXIII",
+      "text": "Dios y Padre bueno,\ntú diste a san Juan XXIII un corazón sencillo\ny la confianza para abrir tu Iglesia al mundo.\n\nPor su intercesión,\nconcédenos mirar con misericordia\na quienes piensan distinto,\ntrabajar por la paz entre los pueblos\ny confiar cuando el futuro parezca incierto.\n\nBendice a los ancianos, a las familias campesinas\ny a quienes sirven en lugares de frontera.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Un papa de transición",
+      "text": "Cuando fue elegido, a los setenta y siete años, se pensó que sería un papa de transición. Sin embargo, convocó un sínodo romano, creó una comisión para reformar el Código de Derecho Canónico y anunció el Concilio Vaticano II.\n\nNo hay edad para dejar de ser útil. Quizá estés viviendo una etapa que otros consideran de espera. Puede ser, en realidad, el momento de abrir algo nuevo.",
+      "practice": "Empieza hoy algo que has pospuesto porque creías que ya era tarde."
+    },
+    {
+      "title": "Medicina de misericordia",
+      "text": "En su discurso inaugural del concilio pidió usar más la medicina de la misericordia que las condenas. Esa frase condensa su estilo: mirar al otro con bondad y proponer en lugar de reprimir.\n\nAl corregir a un hijo, a un colega o a un amigo, tenemos esa misma opción. La verdad no pierde fuerza si se dice con bondad.",
+      "practice": "Ante un error ajeno, hoy elige la palabra que ayuda antes que la que castiga."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 25 de noviembre de 1881, fue elegido papa el 28 de octubre de 1958, anunció el Concilio Vaticano II el 25 de enero de 1959 y lo inauguró el 11 de octubre de 1962; murió el 3 de junio de 1963.",
+      "Fue canonizado por Francisco el 27 de abril de 2014, junto con Juan Pablo II."
+    ],
+    "writings": [
+      "Escribió las encíclicas «Mater et magistra» (1961) y «Pacem in terris» (1963); su «Diario del alma» recoge notas espirituales desde su juventud."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Santa Sede, Biografía de Juan XXIII (canonización, 27-IV-2014)",
+      "url": "https://www.vatican.va/special/canonizzazione-27042014/documents/biografia_gxxiii_canonizzazione_en.html"
+    },
+    {
+      "label": "liturgiapapal.org, Calendario litúrgico 2026-2027 (octubre: rangos y títulos de las celebraciones)",
+      "url": "https://www.liturgiapapal.org/files/26-27.pdf"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import type { Saint, SaintCelebration, SaintRank, SaintsPack } from '@bc/shared'
 import { getDb, type AppDb } from '../db';
 import { gunzipToText, parsePack, sha256Hex } from '../packs/pack';
 import { entryFromPack, installPack } from '../packs/install';
+import { hasInstalled } from '../packs/installed';
 import { withBase } from '@/lib/base';
 
 export const BUNDLED_SAINTS_URL = withBase('/packs/saints.es.pack');
@@ -63,7 +64,8 @@ export async function ensureBundledSaints(db: AppDb = getDb(), fetcher: typeof f
 
 /** Instala si falta y carga. */
 export async function loadSaintCatalogEnsured(db: AppDb = getDb(), fetcher: typeof fetch = fetch): Promise<SaintCatalog> {
-  await ensureBundledSaints(db, fetcher).catch(() => false);
+  // Ya instalado: se lee del dispositivo sin tocar la red; `installBundled` lo actualiza en segundo plano.
+  if (!(await hasInstalled(db, 'saints'))) await ensureBundledSaints(db, fetcher).catch(() => false);
   return loadSaintCatalog(db);
 }
 
@@ -95,11 +97,11 @@ export function celebrationFor(s: Saint, md: string, calendar: string): SaintCel
   return on.find((c) => c.calendar === calendar && calendar !== 'general') ?? on.find((c) => c.calendar === 'general') ?? null;
 }
 
-/** Primera celebración de un santo en el calendario elegido (para fichas). */
+/** Celebraciones de un santo en el calendario elegido; si no está en él, su fiesta propia (otro país, su orden o su diócesis). */
 export function celebrationsInCalendar(s: Saint, calendar: string): SaintCelebration[] {
   const own = calendar !== 'general' ? s.celebrations.filter((c) => c.calendar === calendar) : [];
   const gen = s.celebrations.filter((c) => c.calendar === 'general' && !own.some((o) => o.date === c.date));
-  return [...own, ...gen];
+  return own.length || gen.length ? [...own, ...gen] : s.celebrations;
 }
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

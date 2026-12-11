@@ -12,6 +12,8 @@ Pantalla `/buscar/` (`components/Search.tsx`). Todo se calcula en el dispositivo
 
 4. **Búsqueda rápida unificada** (`docs/PLAN_BUSCADOR.md`). `lib/search/resolve.ts` decide, en este orden, qué se quiso decir: cita → mejor resultado (oración o novena cuyo título, alias o primera línea empieza por lo escrito, con faltas toleradas) → libro solo (tarjeta «Abrir Juan») → texto. Las citas admiten prefijos de ≥2 letras (`jua 3`, `ecle 3`; si es ambiguo se elige por `BOOK_PREFIX_PRIORITY` y salen cápsulas con las alternativas), relleno (`evangelio de san juan 3`, `carta a los romanos 8`), ordinales (`primera de juan 4`, `1ª`, `1.ª`) y faltas (`genisis 1`). Mientras se escribe hay sugerencias (combobox ARIA: flechas, Intro, Esc) con la cita entendida, libros, oraciones/novenas y recientes (`bc.search.recent`, máx. 10, con «Borrar»). Sin resultados exactos la Biblia pasa sola a «Aproximada» y se ofrece «¿Quisiste decir…?» con el vocabulario del índice. En «Todo» las secciones se ordenan por fuerza de coincidencia. `GoToBox` usa el mismo resolvedor (un libro solo abre su capítulo 1).
 
+5. **Santos.** En «Todo» aparece el grupo «Santos» (hasta 4 fichas y «Explorar») tras oraciones y novenas, y el combobox sugiere hasta 2 santos (`kind: 'saint'`). El enlace es `/santo/?id=<id>&from=/buscar/`. Busca por nombre, nombre completo, patronazgo («patrono de los farmacéuticos» → san Juan Leonardi), orden y resumen, sin tildes; los tratamientos «san/santa» exigen palabra entera. La coincidencia directa va primero («san josé» → San José y después San José de Calasanz). Los santos no alteran el resolvedor: «san judas» sigue llevando a su novena y «san josé» a su consagración; las advocaciones marianas y los misterios aparecen con su propio rótulo. Con una cita bíblica no se buscan santos.
+
 ## Módulos
 
 | Archivo | Papel |
@@ -20,6 +22,7 @@ Pantalla `/buscar/` (`components/Search.tsx`). Todo se calcula en el dispositivo
 | `packages/shared/src/canon.ts` | `resolveBookLoose` (exacto → prefijo → falta), `compactBookName`, `editDistance`, `BOOK_PREFIX_PRIORITY`. `resolveBook` sigue siendo estricto. |
 | `lib/search/resolve.ts` | `resolveQuery`, `resolveGoTo`, `suggest`, recientes. `reference.ts` añade `parseReferencesDetailed` y `detectBook`. |
 | `lib/prayers/search.ts` | Oraciones: palabras juntas, faltas, primera línea y `lead` (candidato a mejor resultado). |
+| `lib/search/saints.ts` | `searchSaints`: grupo «Santos» (nombre > nombre completo > patronazgos > orden > resumen, sin tildes; relleno como «patrono de los» se ignora). Reutiliza `saintTextScore` de `lib/saints/explore.ts`. Las fichas `aliasOf` llevan a la principal. |
 | `components/search/` | `SearchCombobox`, `QuickResults` (mejor resultado, «Abrir libro», aviso de cita adivinada). |
 | `lib/search/query.ts` | `parseQuery` (palabras y frases entre comillas), `variantsOf` (singular/plural). |
 | `lib/search/groups.ts` | Grupos de libros para el filtro. |
@@ -38,7 +41,7 @@ Medido (Node + fake-indexeddb, Biblia BLL completa, 35 379 versículos): instala
 
 ## Pruebas
 
-`packages/shared/src/reference.test.ts` (referencias), `lib/search/search.test.ts` (consulta, modos, filtros, grupos, recuentos, orden, paginación y pasajes), `lib/search/acceptance.test.ts` (~75 consultas → primer resultado esperado, con el devocionario real), `lib/prayers/search.test.ts`, `lib/search/text.test.ts` y `lib/integration.test.ts`.
+`packages/shared/src/reference.test.ts` (referencias), `lib/search/search.test.ts` (consulta, modos, filtros, grupos, recuentos, orden, paginación y pasajes), `lib/search/acceptance.test.ts` (~95 consultas → primer resultado esperado, con el devocionario y el santoral reales; incluye «san josé», «santa mónica», «patrono de los farmacéuticos» y tildes ausentes), `lib/prayers/search.test.ts`, `lib/search/text.test.ts` y `lib/integration.test.ts`.
 
 ## Límites
 

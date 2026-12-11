@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "teresa-de-calcuta",
+  "spirituality": "Teresa unió la oración y la acción: la adoración eucarística de cada día sostenía el servicio a los más pobres, en los que veía el rostro de Cristo. Sus escritos póstumos muestran que vivió años de sequedad interior, que muchos han leído como participación en la sed de Cristo en la cruz.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Teresa de Calcuta",
+      "text": "Señor Jesucristo, que tienes sed de nuestro amor,\ntú llamaste a santa Teresa de Calcuta a servirte en los más pobres.\nPor su intercesión, escúchanos.\n\nAbre nuestros ojos a quienes mueren solos,\na quienes nadie quiere recibir\ny a quienes sufren una pobreza que no se ve.\n\nSostén a quienes viven largos tiempos de oscuridad interior\ny enséñanos a servir con sencillez, sin buscar nada.\nBendice a las Misioneras de la Caridad.\n\nTú que vives y reinas con el Padre y el Espíritu Santo,\npor los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una llamada dentro de la llamada",
+      "text": "El 10 de septiembre de 1946, en un tren a Darjeeling, Teresa vivió lo que ella llamó «una llamada dentro de la llamada»: dejar el convento para servir a Cristo en los más pobres, en las calles de Calcuta. Ya era religiosa y dirigía una escuela.\n\nPudo haber seguido como estaba. Una vocación puede afinarse con los años sin cancelar lo anterior. A veces lo que Dios pide es más concreto de lo que imaginábamos al comienzo.",
+      "practice": "Pregúntate hoy si hay algo más concreto que Dios te pide en lo que ya haces."
+    },
+    {
+      "title": "Años de oscuridad",
+      "text": "Escritos suyos publicados después de su muerte muestran que durante largos años vivió una sequedad interior y una sensación de lejanía de Dios. La sobrellevó con fidelidad, y muchos la han leído como participación en la sed de Cristo en la cruz.\n\nSi te sientes lejos de Dios, no tiene por qué ser señal de que algo vaya mal. Seguir sirviendo, aun así, ya es una forma de fe. Si esa oscuridad se vuelve pesada, hablar con un guía espiritual o un profesional también ayuda.",
+      "practice": "Haz hoy un acto de servicio sin sentir nada especial, y no esperes consuelo."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 26 de agosto de 1910 en Skopie, ingresó en las Hermanas de Loreto en 1928, fundó las Misioneras de la Caridad en 1950, recibió el Nobel de la Paz en 1979 y murió el 5 de septiembre de 1997. Francisco la canonizó el 4 de septiembre de 2016."
+    ],
+    "tradition": [
+      "La interpretación de su «oscuridad» como participación en la sed de Cristo es una lectura de muchos creyentes."
+    ],
+    "devotion": [
+      "Su memoria libre se celebra el 5 de septiembre."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Santa Sede, biografía de la Madre Teresa de Calcuta (beatificación, 2003)",
+      "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20031019_madre-teresa_sp.html"
+    },
+    {
+      "label": "Francisco, homilía en la canonización de la Madre Teresa (4-IX-2016)",
+      "url": "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20160904_omelia-canonizzazione-madre-teresa.html"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

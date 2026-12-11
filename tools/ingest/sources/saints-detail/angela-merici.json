@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "angela-merici",
+  "spirituality": "Ángela sigue a Cristo desde una casa cualquiera, con una escuela de niñas y visitas a enfermos. Su novedad fue pensar la consagración sin muros: mujeres que viven en sus casas y se entregan a educar. En sus escritos, la dulzura y el respeto a la libertad de cada persona pesan más que cualquier presión.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Ángela Merici",
+      "text": "Señor Jesús, maestro bueno,\ntú inspiraste a santa Ángela\na abrir su casa para enseñar a las niñas.\n\nPor su intercesión,\nbendice a quienes educan,\na quienes cuidan a los más pequeños\ny a quienes enseñan sin que nadie lo note.\n\nDanos dulzura para guiar,\nrespeto por la libertad de cada persona\ny confianza en tu Espíritu.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una escuela en casa",
+      "text": "Ángela no esperó a tener un edificio ni un título. Hacia los veinte años convirtió su hogar en escuela y enseñó la doctrina a las niñas del pueblo.\n\nMuchas veces creemos que para ayudar hace falta un cargo o una estructura. Ella empezó con lo que tenía: una casa, tiempo y ganas de enseñar. De esa semilla nació una compañía que se extendió por Europa y América.",
+      "practice": "Dedica hoy diez minutos a enseñar algo a un niño o a alguien más joven."
+    },
+    {
+      "title": "Respeto a la libertad",
+      "text": "En sus escritos, Ángela pide dulzura y respeto a la libertad de cada persona. En una época en que se educaba con severidad, esa mirada era una novedad.\n\nQuien acompaña a otro, sea hijo, alumno o amigo, está tentado de empujar. Ella propone otra cosa: indicar el camino y dejar que el Espíritu actúe.",
+      "practice": "Hoy ofrece un consejo una sola vez y deja que la otra persona decida."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 21 de marzo de 1474 en Desenzano, fundó la Compañía de Santa Úrsula el 25 de noviembre de 1535 y murió el 27 de enero de 1540 en Brescia; fue canonizada en 1807."
+    ],
+    "tradition": [
+      "La revelación en éxtasis de fundar la asociación y la ceguera recuperada en Creta aparecen como relato tradicional."
+    ],
+    "writings": [
+      "Se le atribuyen la «Regla», los «Recuerdos» y los «Legados»."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «Angela Merici, Saint»",
+      "url": "https://www.newadvent.org/cathen/01481a.htm"
+    },
+    {
+      "label": "GCatholic, Calendario litúrgico de México 2026 (enero; rango y título de la celebración, coincidente con el Calendario Romano General)",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

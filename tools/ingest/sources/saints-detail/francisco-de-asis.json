@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "francisco-de-asis",
+  "spirituality": "La pobreza de Francisco no es desprecio de las cosas: es libertad para amar a Cristo pobre y crucificado. Por eso puede llamar hermanas a las criaturas, sin poseerlas, y alabar a Dios por ellas.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Francisco",
+      "text": "Altísimo y buen Señor,\nque llamaste a san Francisco\na seguir a tu Hijo pobre y crucificado,\nconcédenos, por su intercesión,\nun corazón libre de lo que nos ata,\nmanos dispuestas a cuidar\ny ojos capaces de alabarte en tus criaturas.\n\nHaznos hermanos de quienes nadie quiere a su lado\ny constructores de paz en nuestra casa.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Reparar la casa",
+      "text": "Cuando Francisco oyó que debía reparar la casa del Señor, empezó por lo que tenía delante: piedras y una capilla en ruinas. Con el tiempo entendió que la llamada era más honda.\n\nA veces esperamos una misión clara y grandiosa para ponernos en marcha. Francisco empezó obedeciendo en lo inmediato, y lo demás se fue aclarando mientras caminaba.",
+      "practice": "¿Qué hay «en ruinas» cerca de ti: una relación, una costumbre, un rincón? Pon hoy la primera piedra."
+    },
+    {
+      "title": "Alabar desde la enfermedad",
+      "text": "El «Cántico del hermano Sol» no nació en una mañana feliz. Francisco estaba enfermo y casi ciego. Alabó a Dios por un sol que apenas podía mirar.\n\nLa gratitud cristiana no niega el dolor. Reconoce que, aun ahí, hay un bien que nos precede y un Padre a quien decírselo.",
+      "practice": "Antes de dormir, da gracias a Dios por tres criaturas concretas de este día."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Alabado seas, mi Señor, por aquellos que perdonan por tu amor.",
+      "source": {
+        "label": "San Francisco de Asís, «Cántico del hermano Sol» (texto de dominio público; traducción de Lux)"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Honorio III confirmó la Regla definitiva el 29 de noviembre de 1223.",
+      "Murió en la Porciúncula el 3 de octubre de 1226 y fue canonizado en 1228.",
+      "Los estigmas están atestiguados por sus primeros biógrafos y por el hermano León."
+    ],
+    "tradition": [
+      "El nacimiento en un establo solo aparece en relatos del siglo XV."
+    ],
+    "writings": [
+      "El «Cántico del hermano Sol» y la Regla son textos suyos."
+    ],
+    "devotion": [
+      "La oración «Señor, haz de mí un instrumento de tu paz» se asocia a su espíritu, pero no es suya: se publicó por primera vez en 1912."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Francis of Assisi»",
+      "url": "https://www.newadvent.org/cathen/06221a.htm"
+    },
+    {
+      "label": "liturgiapapal.org, Calendario litúrgico 2026-2027 (octubre: rangos y títulos de las celebraciones)",
+      "url": "https://www.liturgiapapal.org/files/26-27.pdf"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

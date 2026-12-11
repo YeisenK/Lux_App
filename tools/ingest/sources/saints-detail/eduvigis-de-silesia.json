@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "eduvigis-de-silesia",
+  "spirituality": "Eduvigis vivió su fe en la corte y en la familia: apoyó monasterios, tuvo siete hijos y atendió a mujeres con lepra. Ya viuda, se fue a vivir a Trebnitz, vestida con el hábito gris y sin profesar para poder disponer de sus rentas a favor de los pobres. Su caridad mostró que el poder también puede servir.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Eduvigis",
+      "text": "Señor Dios, que miras a los pobres y a los enfermos,\npor intercesión de santa Eduvigis de Silesia\nescucha nuestra oración.\n\nBendice a las madres y a los padres de familia,\nconsuela a quienes han perdido un hijo\ny acompaña a quienes viven largos duelos.\n\nA los que tienen autoridad concédeles un corazón\nsensible a los más débiles,\ny enséñanos a usar nuestros bienes con generosidad.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Rentas para los necesitados",
+      "text": "Tras la muerte de su marido, Eduvigis se estableció en Trebnitz. Vistió el hábito gris cisterciense, pero no profesó, para poder disponer de sus rentas en favor de los necesitados.\n\nSu decisión fue práctica: una duquesa con recursos prefirió no atarse a una regla que la hubiera obligado a renunciar a ellos. Sirve preguntarnos qué recursos tenemos, no solo dinero, y para quién podrían servir mejor.",
+      "practice": "Separa hoy una parte de lo que tienes, dinero, ropa o tiempo, para alguien concreto."
+    },
+    {
+      "title": "Muchos duelos",
+      "text": "De sus siete hijos varios murieron jóvenes, y solo Gertrudis, que llegó a ser abadesa de Trebnitz, la sobrevivió. En 1241 su hijo Enrique II murió en la batalla de Wahlstatt; la tradición dice que ella recibió la noticia con serenidad cristiana.\n\nLa tradición habla de serenidad; no sabemos qué lloró en privado. Es un buen recordatorio de que el duelo puede convivir con la fe, y de que acompañarlo no exige explicaciones.",
+      "practice": "Visita o llama hoy a alguien que haya perdido a un ser querido y escúchalo."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació hacia 1174 en Andechs, se casó con Enrique I de Silesia, tuvo siete hijos, vivió en Trebnitz tras enviudar en 1238 y murió en 1243. Clemente IV la canonizó en 1267."
+    ],
+    "tradition": [
+      "Que recibiera con serenidad la noticia de la muerte de su hijo Enrique II en 1241 es lo que dice la tradición."
+    ],
+    "devotion": [
+      "Es patrona de Silesia; su memoria libre se celebra el 16 de octubre."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «St. Hedwig»",
+      "url": "https://www.newadvent.org/cathen/07189a.htm"
+    },
+    {
+      "label": "liturgiapapal.org, Calendario litúrgico 2026-2027 (octubre: rangos y títulos de las celebraciones)",
+      "url": "https://www.liturgiapapal.org/files/26-27.pdf"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

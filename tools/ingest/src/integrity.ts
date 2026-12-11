@@ -11,9 +11,12 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
-import type { Catalog, Novena, Prayer, Saint } from '@bc/shared';
+import type { Catalog, Novena, Prayer, Saint, SaintDetail } from '@bc/shared';
 import { CONTENT_DIR, CATALOG_FILE, PKG_ROOT } from './paths';
 import { loadPrayerSources, validatePrayers, type PrayerSources } from './prayers';
+import {
+  SAINT_DETAIL_DIR, SAINT_PROFILES_DIR, canonicalJson, loadDetails, loadProfiles, validateDetails, validateProfiles,
+} from './saints';
 
 export interface IntegrityReport {
   /** Incumplimientos: la orden termina con código 1. */
@@ -153,6 +156,30 @@ export function checkSaints(files: SaintsFile[], known: { prayers: Set<string>; 
   return { errors, warnings };
 }
 
+/**
+ * Santos citados en oraciones y novenas que todavía no están en el santoral.
+ * Solo dan aviso; cualquier otro id desconocido es un error.
+ */
+export const PENDING_SAINTS: readonly string[] = [];
+
+/** Campo `saints` de oraciones y novenas: cada id debe existir en el santoral (salvo `PENDING_SAINTS`, aviso). */
+export function checkSaintRefs(src: Pick<PrayerSources, 'prayers' | 'novenas'>, saintIds: Set<string>, pending: readonly string[] = PENDING_SAINTS): IntegrityReport {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const items: [string, string, string[] | undefined][] = [
+    ...src.prayers.map((p: Prayer): [string, string, string[] | undefined] => ['oración', p.id, p.saints]),
+    ...src.novenas.map((n: Novena): [string, string, string[] | undefined] => ['novena', n.id, n.saints]),
+  ];
+  for (const [kind, id, saints] of items) {
+    for (const sid of saints ?? []) {
+      if (saintIds.has(sid)) continue;
+      if (pending.includes(sid)) warnings.push(`${kind} ${id}: santo pendiente «${sid}» aún no está en el santoral`);
+      else errors.push(`${kind} ${id}: santo inexistente en el santoral «${sid}»`);
+    }
+  }
+  return { errors, warnings };
+}
+
 // ── Catálogo ────────────────────────────────────────────────────────────────
 
 export interface PackFileInfo {
@@ -206,6 +233,26 @@ export function checkArtBookKeys(bookIds: string[], catalogIds: Set<string>): In
   return { errors: [], warnings };
 }
 
+/**
+ * Lo publicado en content/saints/ debe corresponder a su fuente: misma ficha (sin `version`)
+ * y ninguna ficha publicada sin fuente. `published` se indexa por nombre de archivo sin `.json`.
+ */
+export function checkPublishedDetails(sources: Map<string, SaintDetail>, published: Map<string, unknown>): IntegrityReport {
+  const errors: string[] = [];
+  for (const [stem, d] of sources) {
+    const w = `ficha ${stem}`;
+    if (!published.has(stem)) {
+      errors.push(`${w}: no está publicada en content/saints/ (ejecutar «saints»)`);
+      continue;
+    }
+    const { version, ...rest } = (published.get(stem) ?? {}) as Record<string, unknown>;
+    if (typeof version !== 'string' || !version) errors.push(`${w}: publicada sin version`);
+    if (canonicalJson(rest) !== canonicalJson(d)) errors.push(`${w}: la publicada no coincide con sources/saints-detail (ejecutar «saints»)`);
+  }
+  for (const stem of published.keys()) if (!sources.has(stem)) errors.push(`ficha ${stem}: publicada en content/saints/ sin fuente en sources/saints-detail`);
+  return { errors, warnings: [] };
+}
+
 // ── Lectura de archivos (única parte con E/S) ───────────────────────────────
 
 export const SAINTS_DIR = join(PKG_ROOT, 'sources', 'saints');
@@ -214,6 +261,8 @@ export const ART_FILE = join(PKG_ROOT, '..', '..', 'apps', 'web', 'src', 'lib', 
 export interface ValidateContentOptions {
   prayersDir?: string;
   saintsDir?: string;
+  profilesDir?: string;
+  detailsDir?: string;
   catalogFile?: string;
   contentDir?: string;
   artFile?: string;
@@ -223,6 +272,14 @@ export interface ContentReport extends IntegrityReport {
   /** Notas informativas (p. ej. santoral omitido porque no existe la carpeta). */
   notes: string[];
   counts: { prayers: number; novenas: number; categories: number; routines: number; saints: number; catalogEntries: number };
+}
+
+/** Fichas publicadas en content/saints/ (archivos .json de primer nivel; img/ no cuenta). */
+export function readPublishedDetails(dir: string): Map<string, unknown> {
+  const out = new Map<string, unknown>();
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) out.set(f.slice(0, -'.json'.length), readJsonFile(join(dir, f)));
+  return out;
 }
 
 const readJsonFile = <T>(file: string): T => {
@@ -292,6 +349,19 @@ export function runValidateContent(opts: ValidateContentOptions = {}): ContentRe
         novenas: new Set((src?.novenas ?? []).map((n) => n.id)),
       }),
     );
+    const saintIds = new Set(parsed.flatMap((f) => f.saints.map((s) => s?.id).filter((x): x is string => typeof x === 'string')));
+    const saintList = parsed.flatMap((f) => f.saints);
+    if (src) {
+      const loaded = src;
+      section('referencias a santos', () => checkSaintRefs(loaded, saintIds));
+    }
+
+    // Perfiles y fichas ampliadas (fuentes) y su publicación en content/saints/
+    const detailsDir = opts.detailsDir ?? SAINT_DETAIL_DIR;
+    const contentSaintsDir = join(opts.contentDir ?? CONTENT_DIR, 'saints');
+    section('perfiles', () => ({ errors: validateProfiles(loadProfiles(opts.profilesDir ?? SAINT_PROFILES_DIR), saintIds), warnings: [] }));
+    section('fichas', () => ({ errors: validateDetails(loadDetails(detailsDir), saintList, { contentSaintsDir }), warnings: [] }));
+    section('fichas publicadas', () => checkPublishedDetails(loadDetails(detailsDir), readPublishedDetails(contentSaintsDir)));
   }
 
   // Catálogo

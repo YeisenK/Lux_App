@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "lorenzo-ruiz-y-companeros",
+  "spirituality": "Lorenzo Ruiz fue un laico filipino de origen chino y filipino, educado por los dominicos, casado y padre de tres hijos. Su fe se vivió en la Cofradía del Rosario y, al final, en la prueba. Según la tradición, no le faltó la duda, y eso lo hace cercano.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Lorenzo Ruiz y compañeros",
+      "text": "Dios de todos los pueblos,\ntú llamaste a san Lorenzo Ruiz y a sus compañeros\ndesde Filipinas, Japón, España, Italia y Francia\na ser testigos de Cristo.\n\nPor su intercesión te pedimos por los padres de familia\ny por los laicos que viven su fe con sencillez.\nSostén a los que dudan,\nconsuela a los que están presos por su fe\ny bendice a la Iglesia de Filipinas y de Japón.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Un hombre común",
+      "text": "Lorenzo nació en el barrio de Binondo, en Manila, de padre chino y madre filipina. Fue educado por los dominicos, colaboró con ellos y perteneció a la Cofradía del Rosario. Se casó y tuvo tres hijos.\n\nSegún la causa de canonización, un episodio de sangre, del que las fuentes dan pocos detalles, lo llevó a unirse a los misioneros. No fue un héroe planeado. Dios llega a veces por caminos que uno no elige.",
+      "practice": "Piensa en una circunstancia inesperada que te cambió la vida y agradece lo que de ella resultó."
+    },
+    {
+      "title": "Dudar y seguir",
+      "text": "Según la tradición, Lorenzo dudó al principio ante las promesas de libertad a cambio de renegar de la fe, pero se mantuvo firme. La frase famosa que se le atribuye procede de la devoción popular y no ha podido contrastarse con las actas.\n\nLa duda no excluye la fe. Muchas veces se sigue creyendo mientras se duda, y eso ya es una forma de fidelidad.",
+      "practice": "Si hoy tienes una duda de fe, escríbela y preséntala a Dios en tu oración."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Lorenzo nació hacia 1600 en Binondo, se casó, tuvo tres hijos y murió en Nagasaki en septiembre de 1637. Juan Pablo II canonizó a los dieciséis mártires el 18 de octubre de 1987."
+    ],
+    "tradition": [
+      "Su duda inicial y su frase famosa proceden de la tradición y la devoción popular, no están contrastadas con las actas; la fecha del 29 de septiembre también es tradicional."
+    ],
+    "devotion": [
+      "Su memoria opcional es el 28 de septiembre."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Santa Sede, biografía de Lorenzo Ruiz y compañeros (canonización, 1987)",
+      "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19871018_ruiz-compagni_sp.html"
+    },
+    {
+      "label": "Juan Pablo II, homilía en la canonización de 16 mártires de Japón (18-X-1987)",
+      "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/1987/documents/hf_jp-ii_hom_19871018_canonizzaz-martiri.html"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

@@ -8,6 +8,7 @@
  * El devocionario sigue su propio camino (`ensureBundledPrayers`) y se refleja como un elemento más.
  */
 import { getDb, type AppDb } from '../db';
+import { isNative } from '../native/platform';
 import { lsGet, lsSet } from '../storage';
 import { dropIndexCache, ensureIndex } from '../search/engine';
 import { entryFromPack, installPack } from './install';
@@ -33,6 +34,8 @@ export interface BundledItem {
   file: string;
   bytes: number;
   sha256: string;
+  /** Solo voces: claves de sus clips, para ofrecer el audio antes de descargarla */
+  keys?: string[];
 }
 export interface BundledManifest {
   format: 1;
@@ -86,6 +89,8 @@ export interface InstallBundledOptions {
   onInstalled?: (item: BundledItem) => void;
   /** Indexa la Biblia instalada para la búsqueda (por defecto, ensureIndex en segundo plano). */
   indexer?: (packId: string, db: AppDb) => Promise<unknown>;
+  /** En la web la voz (16 MB) no se instala sola: se descarga al usarla (`lib/audio/voiceDownload.ts`). Si ya está, se actualiza. */
+  voiceOnDemand?: boolean;
   /** Paquetes extra ya gestionados por otro camino (devocionario): solo se muestran. */
   extra?: ItemStatus[];
 }
@@ -124,6 +129,11 @@ async function run(o: InstallBundledOptions): Promise<BundledStatus> {
   } catch {
     setStatus(o.extra ?? [], 'done'); // sin manifiesto (p. ej. compilación sin paquetes): no hay nada que instalar
     return status;
+  }
+  const onDemand = o.voiceOnDemand ?? !(await isNative());
+  if (onDemand) {
+    const have = new Set(await db.installedPacks.toCollection().primaryKeys());
+    manifest = { ...manifest, packs: manifest.packs.filter((p) => p.group !== 'voice' || have.has(p.id)) };
   }
   const items: ItemStatus[] = [
     ...(o.extra ?? []),

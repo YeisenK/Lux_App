@@ -56,13 +56,16 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @bc/shared build
+      # Con el contenido servido por la propia web, como en producción: las fichas ampliadas de los santos no dependen de GitHub.
       - name: Compilar la web (export estático)
         run: pnpm --filter @bc/web build
+        env:
+          NEXT_PUBLIC_CONTENT_BASE: /content/
       - name: Comprobar que los fondos de pantalla no van en la app
-        run: test ! -e apps/web/out/wallpapers && ! find apps/web/out -name '*.jpg' -path '*wallpaper*' | grep -q .
+        run: test ! -e apps/web/out/wallpapers && ! find apps/web/out -path apps/web/out/content -prune -o -name '*.jpg' -path '*wallpaper*' -print | grep -q .
       - name: Instalar Chromium para Playwright
         run: pnpm --filter @bc/web exec playwright install --with-deps chromium
-      - name: Inicio, Misa, fondos y biblioteca personal
+      - name: Inicio, Misa, fondos, biblioteca, santos y atajos
         working-directory: apps/web
         run: pnpm exec playwright test -c playwright.static.config.ts
       - name: Primer uso y funcionamiento sin conexión

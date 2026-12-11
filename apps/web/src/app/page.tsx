@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CANON, HOUR_LABEL, MYSTERY_SET_LABEL, suggestHour } from '@bc/shared';
 import { GoToBox } from '@/components/GoToBox';
 import { TodayCard } from '@/components/TodayCard';
+import { CompanionCard, SmallCompanion } from '@/components/saints/CompanionCard';
+import { ShortcutsCard } from '@/components/shortcuts/ShortcutsCard';
 import { SaintOfDayCard } from '@/components/saints/SaintOfDayCard';
 import { TodayInHistory } from '@/components/history';
 import { SeasonHighlight } from '@/components/seasons/SeasonHighlight';
@@ -80,32 +82,6 @@ function NovenasRail({ today }: { today: string | null }) {
   );
 }
 
-/** Accesos rápidos en cuadrícula de 3: Laudes · Rosario · Novena en curso. */
-function QuickAccess({ set }: { set: ReturnType<typeof todaySet> }) {
-  const cat = usePrayerCatalog().data;
-  const running = useNovenasInProgress();
-  const first = running?.[0];
-  const n = first ? cat?.novenaById.get(first.novenaId) : undefined;
-  const novena = n && first
-    ? { title: 'Novena', sub: `${n.title} · ${currentDay(first, n.days.length) ?? n.days.length}`, href: `/novena/?id=${encodeURIComponent(n.id)}&day=${currentDay(first, n.days.length) ?? n.days.length}` }
-    : { title: 'Novena', sub: 'Novenas', href: '/novenas/' };
-  const items = [
-    { title: 'Laudes', sub: 'Oración de las Horas', href: '/horas/' },
-    { title: 'Rosario', sub: MYSTERY_SET_LABEL[set], href: '/rosario/' },
-    novena,
-  ];
-  return (
-    <nav aria-label="Accesos rápidos" className="mb-8 grid grid-cols-3 gap-2" data-testid="quick-access">
-      {items.map((i) => (
-        <Link key={i.title} href={i.href} className="tap flex min-h-[76px] min-w-0 flex-col justify-between gap-1 rounded-md border border-line bg-surface px-2.5 py-3 shadow-card hover:bg-sunken">
-          <span className="text-[15px] font-semibold">{i.title}</span>
-          <span className="line-clamp-2 text-[12px] leading-snug text-muted">{i.sub}</span>
-        </Link>
-      ))}
-    </nav>
-  );
-}
-
 export default function Home() {
   const { settings } = useSettings();
   return settings.simpleMode ? <SimpleHome /> : <NormalHome />;
@@ -142,6 +118,12 @@ function NormalHome() {
         return <SmallVerse />;
       case 'santo':
         return <SmallSaint />;
+      case 'companero':
+      case 'santo-devocion':
+      case 'santo-confirmacion':
+      case 'santo-bautismo':
+      case 'mis-santos':
+        return <SmallCompanion card={id} />;
       case 'temporada':
         return <SmallSeason />;
       case 'novenas':
@@ -183,8 +165,14 @@ function NormalHome() {
         return <VerseCard />;
       case 'santo':
         return <SaintOfDayCard className="mb-8" />;
+      case 'companero':
+      case 'santo-devocion':
+      case 'santo-confirmacion':
+      case 'santo-bautismo':
+      case 'mis-santos':
+        return <CompanionCard card={id} className="mb-8" />;
       case 'accesos':
-        return <QuickAccess set={set} />;
+        return <ShortcutsCard />;
       case 'temporada':
         return <SeasonHighlight className="mb-8" />;
       case 'historia':

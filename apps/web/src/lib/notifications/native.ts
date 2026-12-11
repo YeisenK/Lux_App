@@ -20,6 +20,8 @@ const STYLE: Record<PlannedNotification['kind'], { channel: string; summary: str
   routine: { channel: 'prayer', summary: 'Tu rutina' },
   rosary: { channel: 'prayer', summary: 'Santo Rosario' },
   saint: { channel: 'liturgy', summary: 'Santo del día' },
+  companion: { channel: 'liturgy', summary: 'Santos' },
+  companionEve: { channel: 'liturgy', summary: 'Santos' },
   celebration: { channel: 'liturgy', summary: 'Liturgia' },
   season: { channel: 'liturgy', summary: 'Tiempo litúrgico' },
   content: { channel: 'liturgy', summary: 'Para meditar' },

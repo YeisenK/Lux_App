@@ -1,16 +1,22 @@
 import { expect, test } from '@playwright/test';
 
-// Primer uso: la app instala sola Biblias y voz incluidas; después todo funciona sin red.
+// Primer uso en la web: se instalan solas las Biblias y el devocionario; la voz, al usarla. Después todo funciona sin red.
 test('primer uso con bienvenida y lectura, búsqueda, marcadores e historial sin conexión', async ({ page, context }) => {
   await page.goto('/');
   const welcome = page.getByTestId('welcome');
   await expect(welcome).toBeVisible();
   await expect(welcome.getByText('Biblias en español y latín')).toBeVisible();
-  await expect(welcome.getByText('Voz Fraile para el Rosario')).toBeVisible();
+  await expect(welcome.getByText(/La voz .* se descarga la primera vez/)).toBeVisible();
   await expect(welcome.getByText('Todo listo.')).toBeVisible({ timeout: 150_000 });
   await welcome.getByRole('button', { name: 'Empezar' }).click();
   await expect(welcome).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem('bc.onboarding.v1'))).toBe('true');
+
+  // La voz (16 MB) se descarga al querer escuchar.
+  await page.goto('/oracion/?id=padre-nuestro');
+  await page.getByRole('button', { name: 'Escuchar oración' }).first().click();
+  await page.getByRole('button', { name: 'Descargar la voz' }).click();
+  await expect(page.getByTestId('voice-download')).toBeHidden({ timeout: 60_000 });
 
   // Instalado en IndexedDB: 3 Biblias + voz + devocionario.
   const ids = await page.evaluate(
@@ -64,7 +70,7 @@ test('primer uso con bienvenida y lectura, búsqueda, marcadores e historial sin
   await page.getByRole('tab', { name: 'Historial' }).click();
   await expect(page.getByText(/Génesis/).first()).toBeVisible();
 
-  // Rosario con voz Fraile ya instalada (sin descargar nada).
+  // Rosario con voz Fraile ya descargada (sin pedir nada más).
   await page.goto('/rosario/');
   await expect(page.getByRole('heading').first()).toBeVisible();
   const clips = await page.evaluate(

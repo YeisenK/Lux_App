@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "calixto-i",
+  "spirituality": "De Calixto sabemos poco y casi todo por un adversario, Hipólito. Lo que queda claro es su convicción de que la Iglesia puede reconciliar a quien se arrepiente. Su fe no fue la de una comunidad de «puros», sino la de una Iglesia que recibe de nuevo al pecador.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Calixto I",
+      "text": "Dios misericordioso,\ntú nos recibes de nuevo cada vez que volvemos a ti;\npor intercesión de san Calixto,\nenséñanos a acoger como tú acoges.\n\nLibra a tu Iglesia de la dureza que cierra puertas\ny de la blandura que olvida la verdad.\nAyuda a quienes deben dar o recibir el perdón\na encontrar las palabras y la paz.\n\nRecuerda a los mártires de Roma,\ny a quienes descansan en las catacumbas que llevan su nombre.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Quien lo conoce por sus adversarios",
+      "text": "Casi todo lo que sabemos de Calixto viene de Hipólito, que se opuso a él y encabezó un cisma. Por eso hay que leerlo con prudencia: las fuentes hostiles cuentan lo que quieren contar.\n\nTambién a nosotros nos conocen a veces por quienes nos critican. Calixto muestra que se puede seguir trabajando con paz mientras otros lo juzgan, y que la historia termina dando su lugar a lo que se hizo por amor a la reconciliación.",
+      "practice": "Ante un juicio injusto sobre ti, reza hoy por quien lo hizo antes de responder."
+    },
+    {
+      "title": "Abrir la puerta al que vuelve",
+      "text": "Hipólito le atribuye haber admitido a la comunión, tras la penitencia, a quienes habían cometido faltas graves. La disciplina de Calixto abrió camino a la práctica de la reconciliación en la Iglesia.\n\nEn casa o en el trabajo, a veces es más fácil mantener una distancia que permitir volver a alguien que falló. La penitencia y el cambio sincero merecen una puerta abierta.",
+      "practice": "Escribe hoy a alguien con quien perdiste contacto tras un desacuerdo, solo para saludarlo."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Fue obispo de Roma hacia 218-222, estuvo al frente del cementerio de la Iglesia de Roma que lleva su nombre y la «Depositio martyrum» lo registra como mártir el 14 de octubre."
+    ],
+    "tradition": [
+      "Su vida anterior (esclavo, minas, pensión en Anzio) viene de Hipólito, su adversario; la Enciclopedia Católica discute su interpretación. La tradición de que fue arrojado a un pozo es posterior y no está atestiguada."
+    ],
+    "devotion": [
+      "Su memoria libre se celebra el 14 de octubre."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «Pope Callistus I»",
+      "url": "https://www.newadvent.org/cathen/03183d.htm"
+    },
+    {
+      "label": "liturgiapapal.org, Calendario litúrgico 2026-2027 (octubre: rangos y títulos de las celebraciones)",
+      "url": "https://www.liturgiapapal.org/files/26-27.pdf"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

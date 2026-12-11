@@ -6,6 +6,7 @@
  * Reglas para no saturar:
  *  - como máximo MAX_PER_DAY (2) de estas notificaciones por día, por orden de prioridad;
  *  - cada categoría se activa o desactiva por separado y tiene su hora;
+ *  - «fiestas de mis santos» no repite el aviso del santo del día ni el de una solemnidad o fiesta ya avisada;
  *  - los momentos de gracia (Hora de Gracia, Porciúncula…) avisan 15 min antes de empezar, fuera de ese límite
  *    (tienen hora propia); se activan con «Inicio de tiempos» o con «Celebraciones»;
  *  - se programan con antelación (LITURGICAL_DAYS) para llegar sin conexión; la app reprograma al abrirse.
@@ -16,11 +17,11 @@ import type { UserSettings } from '../settings';
 import { activeSeasons, momentsStartingBetween, seasonsStartingOn } from '../seasons';
 import type { PlannedNotification } from './plan';
 
-export type LiturgicalKind = 'saint' | 'celebration' | 'season' | 'content' | 'novena' | 'rosary';
+export type LiturgicalKind = 'saint' | 'celebration' | 'season' | 'content' | 'novena' | 'rosary' | 'companion' | 'companionEve';
 
 /** Menor número = más prioridad cuando coinciden varias en un día. */
-export const LITURGICAL_PRIORITY: Record<LiturgicalKind, number> = { season: 1, celebration: 2, novena: 3, rosary: 4, saint: 5, content: 6 };
-const SLOT: Record<LiturgicalKind, number> = { saint: 0, celebration: 1, season: 2, content: 3, novena: 4, rosary: 5 };
+export const LITURGICAL_PRIORITY: Record<LiturgicalKind, number> = { season: 1, celebration: 2, companion: 2.2, companionEve: 2.4, novena: 3, rosary: 4, saint: 5, content: 6 };
+const SLOT: Record<LiturgicalKind, number> = { saint: 0, celebration: 1, season: 2, content: 3, novena: 4, rosary: 5, companion: 7, companionEve: 8 };
 export const MAX_PER_DAY = 2;
 /** Momentos de gracia: minutos de antelación del aviso y casilla de id propia (0-5 son las categorías de arriba). */
 export const MOMENT_LEAD_MIN = 15;
@@ -31,7 +32,7 @@ export const LITURGICAL_ID_BASE = 1_000_000;
 export const NOVENA_DAYS = 9;
 
 export type LiturgicalSettings = Pick<UserSettings, 'timeZone'> &
-  Partial<Pick<UserSettings, 'calendar' | 'epiphanySunday' | 'ascensionSunday' | 'corpusSunday' | 'notifySaint' | 'notifySaintTime' | 'notifyCelebrations' | 'notifyCelebrationsTime' | 'notifySeasons' | 'notifySeasonsTime' | 'notifySeasonContent' | 'notifyNovenas' | 'notifyNovenasTime' | 'notifyRosary' | 'notifyRosaryTime'>>;
+  Partial<Pick<UserSettings, 'calendar' | 'epiphanySunday' | 'ascensionSunday' | 'corpusSunday' | 'notifyCompanions' | 'notifyCompanionsTime' | 'notifyCompanionsEve' | 'notifySaint' | 'notifySaintTime' | 'notifyCelebrations' | 'notifyCelebrationsTime' | 'notifySeasons' | 'notifySeasonsTime' | 'notifySeasonContent' | 'notifyNovenas' | 'notifyNovenasTime' | 'notifyRosary' | 'notifyRosaryTime'>>;
 
 export interface SaintMessage {
   title: string;
@@ -43,6 +44,15 @@ export interface NovenaRef {
   title: string;
   feast?: { month: number; day: number; label: string };
 }
+/** Fiesta de un santo elegido. `celebrated`: la liturgia de ese día lo celebra. `saintId` evita repetir el aviso del santo del día. */
+export interface CompanionFeast {
+  saintId: string;
+  name: string;
+  rankLabel: string | null;
+  celebrated: boolean;
+}
+export type CompanionFor = (iso: string) => CompanionFeast[];
+
 export type SaintFor = (iso: string) => Promise<SaintMessage | null>;
 
 /** Novenas de fiesta móvil: id de novena → cómo se calcula la fiesta desde el calendario. */
@@ -94,9 +104,10 @@ const firstSentence = (t: string) => {
   return (m ? m[0] : t).trim();
 };
 
-export async function buildLiturgicalPlan(input: { now: Date; settings: LiturgicalSettings; days?: number; saintFor?: SaintFor; novenas?: NovenaRef[] }): Promise<PlannedNotification[]> {
+export async function buildLiturgicalPlan(input: { now: Date; settings: LiturgicalSettings; days?: number; saintFor?: SaintFor; companionFor?: CompanionFor; novenas?: NovenaRef[] }): Promise<PlannedNotification[]> {
   const { now, settings: s } = input;
   const on = {
+    companion: !!s.notifyCompanions,
     saint: !!s.notifySaint,
     celebration: !!s.notifyCelebrations,
     season: !!s.notifySeasons,
@@ -109,6 +120,8 @@ export async function buildLiturgicalPlan(input: { now: Date; settings: Liturgic
   const days = input.days ?? LITURGICAL_DAYS;
   const start = todayIso(s.timeZone, now);
   const times: Record<LiturgicalKind, string> = {
+    companion: s.notifyCompanionsTime ?? '08:00',
+    companionEve: s.notifyCompanionsTime ?? '08:00',
     saint: s.notifySaintTime ?? '07:30',
     celebration: s.notifyCelebrationsTime ?? '08:00',
     season: s.notifySeasonsTime ?? '08:00',
@@ -135,9 +148,18 @@ export async function buildLiturgicalPlan(input: { now: Date; settings: Liturgic
       for (const n of novenasStartingOn(iso, input.novenas, options)) cands.push({ kind: 'novena', time: times.novena, title: `Empieza hoy una novena 🙏`, body: `${n.title}: nueve días de oración para preparar ${n.feast ? n.feast.label.replace(/^(Fiesta|Memoria|Solemnidad) de /, '') : 'la fiesta'}.`, path: `/novena/?id=${encodeURIComponent(n.id)}` });
     }
     if (on.rosary) cands.push({ kind: 'rosary', time: times.rosary, title: 'Recemos el Rosario 📿', body: `Hoy meditamos los misterios ${ROSARY_BY_WEEKDAY[day.weekday]}. ¿Te unes?`, path: '/rosario/' });
+    // El texto no dice qué relación tiene la persona con el santo ni por qué lo eligió (se ve con la pantalla bloqueada).
+    const mine = on.companion && input.companionFor ? input.companionFor(iso) : [];
+    if (mine.length) {
+      const f = mine[0]!;
+      const said = cands.some((c) => c.kind === 'celebration') && f.celebrated;
+      if (!said) cands.push({ kind: 'companion', time: times.companion, title: `Hoy recordamos a ${mine.map((x) => x.name).join(' y ')} 🕯️`, body: `${f.celebrated && f.rankLabel ? `${f.rankLabel}. ` : ''}Un buen día para conocer su vida y pedir su intercesión.`, path: `/santo/?id=${encodeURIComponent(f.saintId)}&from=/santos/` });
+    }
+    const eve = on.companion && s.notifyCompanionsEve && input.companionFor ? input.companionFor(shiftIso(iso, 1)) : [];
+    if (eve.length) cands.push({ kind: 'companionEve', time: times.companionEve, title: `Mañana recordamos a ${eve.map((x) => x.name).join(' y ')}`, body: 'Puedes prepararte con una de sus oraciones.', path: `/santo/?id=${encodeURIComponent(eve[0]!.saintId)}&from=/santos/` });
     if (on.saint && input.saintFor) {
       const m = await input.saintFor(iso);
-      if (m) cands.push({ kind: 'saint', time: times.saint, ...m });
+      if (m && !mine.some((f) => m.path.includes(`id=${encodeURIComponent(f.saintId)}&`))) cands.push({ kind: 'saint', time: times.saint, ...m });
     }
     if (on.content) {
       const a = activeSeasons(iso, options).find((x) => x.dayIndex > 1 && (x.dayIndex - 1) % 7 === 0 && x.length > 14);

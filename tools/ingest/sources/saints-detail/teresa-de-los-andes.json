@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "teresa-de-los-andes",
+  "spirituality": "Teresa vivió su fe con alegría y sencillez: una joven chilena deportista, lectora de santa Teresa de Lisieux, que halló en el Carmelo el lugar de su amistad con Cristo. Su vida fue breve y su noviciado también, pero su diario y sus cartas muestran una vida interior profunda.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Teresa de los Andes",
+      "text": "Señor Jesucristo, amigo de los jóvenes,\ntú llamaste a santa Teresa de los Andes\nen medio de una vida alegre y sencilla.\n\nPor su intercesión,\nacompaña a quienes discernimos nuestro camino,\nda alegría a nuestra oración\ny paciencia en las enfermedades.\n\nBendice a la juventud de América\ny a las carmelitas que oran por todos.\n\nTú que vives y reinas por los siglos de los siglos. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Deportista y carmelita",
+      "text": "Teresa era alegre, amante de los paseos a caballo y de la naturaleza. Al mismo tiempo, sus escritos muestran que luchaba contra su propio orgullo.\n\nLa vida interior no es opuesta a una vida alegre y activa. Un día con amigos puede ser oración si recuerdas a Quien lo regala. Su diario está lleno de ese tono cotidiano y confiado.",
+      "practice": "Cuando hagas algo que disfrutas hoy, di un breve gracias a Dios."
+    },
+    {
+      "title": "Una vida breve",
+      "text": "Teresa murió a los diecinueve años, sin haber vivido el primer aniversario de su ingreso. Su noviciado fue breve y hizo su profesión en peligro de muerte.\n\nLa duración no mide el valor de una vida. A veces lo corto es completo. Lo que importa es cómo se vive el tiempo recibido.",
+      "practice": "Piensa qué quieres que tenga hoy de verdad, y hazlo con atención."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 13 de julio de 1900 en Santiago de Chile, ingresó al Carmelo de Los Andes el 7 de mayo de 1919 y murió el 12 de abril de 1920; fue canonizada el 21 de marzo de 1993, primera santa chilena."
+    ],
+    "writings": [
+      "Dejó un diario y numerosas cartas publicadas después de su muerte."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Santa Sede (Liturgia), biografía de santa Teresa de Jesús de los Andes, canonización 21-III-1993",
+      "url": "https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_19930321_teresa-de-jesus_en.html"
+    },
+    {
+      "label": "Calendario Romano General, mes de julio (Universal Calendar, Liturgy Office of England and Wales): fecha y rango de la celebración",
+      "url": "https://liturgyoffice.org.uk/Calendar/Universal/JulUC.html"
+    }
+  ]
+}

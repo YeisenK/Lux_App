@@ -2,7 +2,7 @@
   "format": 1,
   "name": "Libre Biblia — repositorio oficial",
   "homepage": "https://github.com/YeisenK/Lux_App",
-  "updatedAt": "2026-12-08-3T00:00:00.000Z",
+  "updatedAt": "2026-12-11T00:00:00.000Z",
   "packs": [
     {
       "id": "audio.oraciones.fraile",
@@ -832,13 +832,13 @@
     {
       "id": "prayers.es",
       "kind": "prayers",
-      "version": "2026.12.08.3",
+      "version": "2026.12.10.1",
       "title": "Oraciones y Rosario",
       "description": "Oraciones tradicionales de la Iglesia, devociones, novenas, Santo Rosario con sus veinte misterios y rutinas de oración, en español.",
       "language": "es",
       "url": "packs/prayers.es.json.gz",
-      "bytes": 247006,
-      "sha256": "3c0e76a289c964c559ccc584d747eff9a98e9888aa9c4474ff18318c1c10bd2d",
+      "bytes": 246997,
+      "sha256": "5596132c65a7e9637c1e3f6f05c79d5d93ebcbace3b79899d7444a65cafa3767",
       "authority": "devotional",
       "collection": "Oraciones",
       "source": {
@@ -846,20 +846,20 @@
         "license": "CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-08-3T00:00:00.000Z",
+        "retrievedAt": "2026-12-10-1T00:00:00.000Z",
         "notes": "Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial."
       }
     },
     {
       "id": "saints.es",
       "kind": "saints",
-      "version": "2026.12.06.1",
+      "version": "2026.12.11",
       "title": "Santoral",
       "description": "Santos del Calendario Romano General, del Propio de México y santos hispanos y latinoamericanos, con biografías y fuentes, en español.",
       "language": "es",
       "url": "packs/saints.es.json.gz",
-      "bytes": 338449,
-      "sha256": "1e62d4ac484ad370dcdb8a7467d9b275ec303c21dbfab85a5fcc06bbd6151fc4",
+      "bytes": 445217,
+      "sha256": "f29933ee21ff53e330563d91c6742071915e23e74dbd5f9251767118532f6a16",
       "authority": "devotional",
       "collection": "Santoral",
       "source": {
@@ -867,7 +867,7 @@
         "license": "CC BY-SA 4.0 (textos propios); datos históricos de dominio público o de fuentes citadas en cada ficha.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/saints",
-        "retrievedAt": "2026-12-06-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-11T00:00:00.000Z",
         "notes": "Biografías redactadas a partir de las fuentes de cada santo; las fichas con unverified muestran un aviso. No es texto litúrgico oficial."
       }
     },

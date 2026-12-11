@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "junipero-serra",
+  "spirituality": "Junípero siguió a Cristo con una tenacidad que cruzó el océano y la Sierra Gorda hasta California. Su legado es debatido: las misiones formaron parte del proyecto colonial de la Corona y muchos señalan sus efectos duros sobre los pueblos indígenas. Esa discusión forma parte honesta de su historia.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Junípero Serra",
+      "text": "Señor Dios de todos los pueblos,\ntú llamaste a san Junípero Serra a dejar su cátedra\npara anunciar tu Evangelio en tierras lejanas.\n\nPor su intercesión,\ndanos constancia en la tarea,\nhumildad para reconocer lo que hicimos mal\ny respeto por los pueblos y sus culturas.\n\nSana las heridas del pasado colonial\ny acompaña a los pueblos originarios de América.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Dejar la cátedra",
+      "text": "En 1749 Junípero dejó una carrera académica brillante en Mallorca para pasar a la Nueva España. En la Sierra Gorda aprendió la lengua de los pames y tradujo el catecismo.\n\nDejar una vida cómoda por otra incierta es una decisión que pocas personas toman. No todos estamos llamados a emigrar, pero sí a preguntarnos qué estamos dispuestos a soltar por lo que creemos importante.",
+      "practice": "Piensa qué comodidad pequeña podrías dejar hoy para ayudar a alguien."
+    },
+    {
+      "title": "Un legado que se discute",
+      "text": "Sus misiones formaron parte del proyecto colonial español, y muchos historiadores y comunidades indígenas señalan epidemias, pérdida de tierras y disciplina severa. También consta que intercedió ante las autoridades por el trato a los indígenas.\n\nPodemos reconocer lo bueno y lo doloroso de una historia sin simplificarla. Escuchar a quienes sufrieron las consecuencias es parte de amar la verdad.",
+      "practice": "Escucha o lee hoy el testimonio de una persona indígena sobre su historia."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 24 de noviembre de 1713 en Petra, Mallorca, ingresó en 1730 a los frailes menores y murió el 28 de agosto de 1784 en Carmel; fue canonizado por Francisco el 23 de septiembre de 2015.",
+      "Su figura es debatida: sus misiones formaron parte del proyecto colonial y tuvieron efectos duros sobre los pueblos indígenas."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (New Advent), «Junípero Serra»",
+      "url": "https://www.newadvent.org/cathen/13730b.htm"
+    },
+    {
+      "label": "Papa Francisco, homilía de canonización, Washington D. C. (23-IX-2015)",
+      "url": "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20150923_usa-omelia-washington-dc.html"
+    },
+    {
+      "label": "Calendario Romano General, mes de julio (Universal Calendar, Liturgy Office of England and Wales): fecha y rango de la celebración",
+      "url": "https://liturgyoffice.org.uk/Calendar/Universal/JulUC.html"
+    }
+  ]
+}

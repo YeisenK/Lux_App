@@ -1,0 +1,1397 @@
+[
+ {
+  "id": "bernardita-soubirous",
+  "name": "Santa Bernardita Soubirous",
+  "fullName": "María Bernarda Soubirous",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "04-16",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Bernardita Soubirous, virgen",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "religious"
+  ],
+  "born": {
+   "date": "7 de enero de 1844",
+   "place": "Lourdes (Francia)"
+  },
+  "died": {
+   "date": "16 de abril de 1879",
+   "place": "Nevers (Francia)"
+  },
+  "century": 19,
+  "countries": [
+   "FR"
+  ],
+  "order": "Hermanas de la Caridad de Nevers",
+  "canonization": {
+   "date": "8 de diciembre de 1933",
+   "by": "Pío XI",
+   "note": "Beatificada por Pío XI el 14 de junio de 1925."
+  },
+  "summary": "Joven pobre de Lourdes que vio dieciocho veces a la Virgen en la gruta de Massabielle en 1858. Fue después religiosa en Nevers y vivió enferma y oculta hasta su muerte a los 35 años.",
+  "virtues": [
+   "Contó lo que vio sin añadir ni quitar y no cambió su relato ante los interrogatorios.",
+   "Rechazó sacar provecho de su historia.",
+   "Vivió como religiosa una vida oculta de oración y sacrificio, con una larga enfermedad."
+  ],
+  "significance": "Su testimonio sencillo está en el origen del santuario de Lourdes, uno de los grandes lugares de peregrinación del mundo católico.",
+  "patronages": [
+   "Trabajadoras del campo y pastores (según el Dicasterio para las Causas de los Santos)"
+  ],
+  "sources": [
+   {
+    "label": "Dicasterio para las Causas de los Santos: Bernadette Soubirous",
+    "url": "https://www.causesanti.va/it/santi-e-beati/bernadette-soubirous.html"
+   },
+   {
+    "label": "Santuarios de Lourdes: Bernardita Soubirous",
+    "url": "https://www.lourdes-france.org/es/bernadette-soubirous/"
+   },
+   {
+    "label": "Vatican News: Santa Bernadette Soubirous",
+    "url": "https://www.vaticannews.va/it/santo-del-giorno/04/16/santa-maria-bernardetta-soubirous--vergine.html"
+   }
+  ],
+  "biography": "Joven pobre de Lourdes que vio dieciocho veces a la Virgen en la gruta de Massabielle en 1858. Fue después religiosa en Nevers y vivió enferma y oculta hasta su muerte a los 35 años.",
+  "remote": true
+ },
+ {
+  "id": "carlos-de-foucauld",
+  "name": "San Carlos de Foucauld",
+  "fullName": "Charles de Foucauld (Hermano Carlos de Jesús)",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "12-01",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Carlos de Foucauld",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "priest",
+   "religious",
+   "mystic",
+   "missionary"
+  ],
+  "born": {
+   "date": "15 de septiembre de 1858",
+   "place": "Estrasburgo, Francia"
+  },
+  "died": {
+   "date": "1 de diciembre de 1916",
+   "place": "Tamanrasset, Argelia"
+  },
+  "century": 20,
+  "countries": [
+   "FR",
+   "DZ"
+  ],
+  "canonization": {
+   "date": "15 de mayo de 2022",
+   "by": "Francisco",
+   "note": "Beatificado por Benedicto XVI el 13 de noviembre de 2005."
+  },
+  "summary": "Oficial y explorador francés que recuperó la fe en 1886, fue trapense y sacerdote, y vivió como ermitaño entre los tuaregs del Sahara hasta que lo asesinaron en Tamanrasset en 1916.",
+  "virtues": [
+   "Dejó una vida cómoda y volvió a la fe tras confesarse con un sacerdote en 1886.",
+   "Buscó vivir como los pobres de Nazaret, desde la sencillez y la cercanía a quienes no tenían nada.",
+   "Dedicó años a conocer la lengua y la cultura de los tuaregs, entre los que vivía."
+  ],
+  "significance": "Su vida ha inspirado una espiritualidad de fraternidad universal y de presencia silenciosa entre los pueblos del desierto.",
+  "works": [
+   {
+    "title": "Estudios sobre la cultura y la lengua tuareg"
+   },
+   {
+    "title": "Regla de vida para una futura congregación"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vatican News: San Carlos de Foucauld",
+    "url": "https://www.vaticannews.va/en/saints/12/01/saint-charles-de-foucauld.html"
+   },
+   {
+    "label": "Wikipedia en español: Carlos de Foucauld",
+    "url": "https://es.wikipedia.org/wiki/Carlos_de_Foucauld"
+   }
+  ],
+  "biography": "Oficial y explorador francés que recuperó la fe en 1886, fue trapense y sacerdote, y vivió como ermitaño entre los tuaregs del Sahara hasta que lo asesinaron en Tamanrasset en 1916.",
+  "remote": true
+ },
+ {
+  "id": "catalina-laboure",
+  "name": "Santa Catalina Labouré",
+  "fullName": "Zoé Labouré",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "11-28",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Catalina Labouré, virgen",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "religious",
+   "mystic"
+  ],
+  "born": {
+   "date": "2 de mayo de 1806",
+   "place": "Fain-lès-Moutiers, Borgoña (Francia)"
+  },
+  "died": {
+   "date": "31 de diciembre de 1876",
+   "place": "París (Francia)"
+  },
+  "century": 19,
+  "countries": [
+   "FR"
+  ],
+  "order": "Hijas de la Caridad de San Vicente de Paúl",
+  "canonization": {
+   "date": "27 de julio de 1947",
+   "by": "Pío XII",
+   "note": "Beatificada por Pío XI el 28 de mayo de 1933."
+  },
+  "summary": "Hija de la Caridad francesa, hija de campesinos. En 1830 recibió, en la capilla de la calle du Bac, el encargo de acuñar la Medalla Milagrosa. Sirvió 46 años a los ancianos de un hospicio de París.",
+  "virtues": [
+   "Guardó silencio durante cuarenta y seis años sobre las gracias recibidas.",
+   "Sirvió a ancianos y enfermos en el hospicio de Enghien, en París.",
+   "Asumió desde joven el cuidado de su casa tras la muerte de su madre."
+  ],
+  "significance": "Con la Medalla Milagrosa, que se difundió por todo el mundo, su vida muestra una humildad que prefirió quedar ignorada.",
+  "sources": [
+   {
+    "label": "Dicasterio para las Causas de los Santos: Caterina Labouré",
+    "url": "https://www.causesanti.va/it/santi-e-beati/caterina-laboure.html"
+   },
+   {
+    "label": "Pío XII: discurso a los peregrinos con ocasión de la canonización de santa Catalina Labouré (28-VII-1947)",
+    "url": "https://www.vatican.va/content/pius-xii/fr/speeches/1947/documents/hf_p-xii_spe_19470728_beata-caterina-laboure.html"
+   }
+  ],
+  "biography": "Hija de la Caridad francesa, hija de campesinos. En 1830 recibió, en la capilla de la calle du Bac, el encargo de acuñar la Medalla Milagrosa. Sirvió 46 años a los ancianos de un hospicio de París.",
+  "remote": true
+ },
+ {
+  "id": "claudio-de-la-colombiere",
+  "name": "San Claudio de la Colombière",
+  "fullName": "Claude La Colombière",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "02-15",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Claudio de la Colombière, presbítero",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "priest",
+   "religious"
+  ],
+  "born": {
+   "date": "2 de febrero de 1641",
+   "place": "Saint-Symphorien-d'Ozon, Delfinado (Francia)"
+  },
+  "died": {
+   "date": "15 de febrero de 1682",
+   "place": "Paray-le-Monial (Francia)"
+  },
+  "century": 17,
+  "countries": [
+   "FR",
+   "GB"
+  ],
+  "order": "Compañía de Jesús",
+  "canonization": {
+   "date": "31 de mayo de 1992",
+   "by": "Juan Pablo II",
+   "note": "Beatificado por Pío XI el 16 de junio de 1929."
+  },
+  "summary": "Jesuita francés, predicador y director espiritual. En Paray-le-Monial acompañó a santa Margarita María Alacoque y la ayudó a difundir la devoción al Corazón de Jesús.",
+  "virtues": [
+   "Forjó su espiritualidad con los Ejercicios de san Ignacio y los anotó en un diario.",
+   "Reconoció y apoyó la experiencia espiritual de santa Margarita María Alacoque.",
+   "Aceptó la prisión y el destierro en Inglaterra, y la enfermedad, poniéndose en manos de Dios."
+  ],
+  "significance": "Con santa Margarita María, está unido a los orígenes de la devoción al Corazón de Jesús.",
+  "sources": [
+   {
+    "label": "Santa Sede: biografía de Claude La Colombière, S.I. (1641-1682)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19920531_la-colombiere_en.html"
+   },
+   {
+    "label": "Dicasterio para las Causas de los Santos: Claude La Colombière",
+    "url": "https://www.causesanti.va/it/santi-e-beati/claude-la-colombiere.html"
+   },
+   {
+    "label": "Juan Pablo II: homilía en la canonización de Claude La Colombière (31-V-1992)",
+    "url": "https://www.vatican.va/content/john-paul-ii/fr/homilies/1992/documents/hf_jp-ii_hom_19920531_la-colombiere.html"
+   }
+  ],
+  "biography": "Jesuita francés, predicador y director espiritual. En Paray-le-Monial acompañó a santa Margarita María Alacoque y la ayudó a difundir la devoción al Corazón de Jesús.",
+  "remote": true
+ },
+ {
+  "id": "damian-de-molokai",
+  "name": "San Damián de Molokai",
+  "fullName": "Jozef De Veuster",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "05-10",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Damián de Molokai",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "priest",
+   "religious",
+   "missionary"
+  ],
+  "born": {
+   "date": "3 de enero de 1840",
+   "place": "Tremelo, Brabante Flamenco, Bélgica"
+  },
+  "died": {
+   "date": "15 de abril de 1889",
+   "place": "Kalawao, isla de Molokai, Hawái"
+  },
+  "century": 19,
+  "countries": [
+   "BE",
+   "US"
+  ],
+  "order": "Congregación de los Sagrados Corazones de Jesús y de María (Picpus)",
+  "canonization": {
+   "date": "11 de octubre de 2009",
+   "by": "Benedicto XVI",
+   "note": "Beatificado por Juan Pablo II en Bruselas el 4 de junio de 1995."
+  },
+  "summary": "Sacerdote belga de los Sagrados Corazones, partió a Hawái en 1864 y desde 1873 sirvió a los enfermos de lepra de Molokai. Contrajo la enfermedad y murió entre ellos en 1889.",
+  "virtues": [
+   "Eligió quedarse junto a quienes todos habían abandonado, a pesar del miedo y la repugnancia.",
+   "Cuidó el cuerpo y el alma de los enfermos: curó llagas, construyó capillas y casas y enterró a los muertos.",
+   "Perseveró hasta contagiarse de lepra y siguió sirviendo hasta su muerte."
+  ],
+  "significance": "Benedicto XVI lo presentó como el misionero que se hizo «leproso con los leprosos», y es conocido como el apóstol de los leprosos.",
+  "patronages": [
+   "Personas con lepra",
+   "Diócesis de Honolulu"
+  ],
+  "works": [
+   {
+    "title": "Parroquia de Santa Filomena, Kalawao (Molokai)"
+   },
+   {
+    "title": "Capillas, casas, hospitales y caminos en el asentamiento de Kalawao"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede: homilía de Benedicto XVI en la canonización (11-X-2009)",
+    "url": "https://www.vatican.va/content/benedict-xvi/es/homilies/2009/documents/hf_ben-xvi_hom_20091011_canonizzazioni.html"
+   },
+   {
+    "label": "Agencia Fides: el padre Damián, pionero en la promoción de los enfermos de lepra (7-X-2009)",
+    "url": "https://fides.org/en/news/25126-EUROPE_BELGIUM_Father_Damien_missionary_pioneer_in_working_for_the_promotion_of_those_suffering_leprosy_to_be_canonized_Sunday_October_11"
+   },
+   {
+    "label": "Wikipedia: Father Damien (fechas y obras)",
+    "url": "https://en.wikipedia.org/wiki/Father_Damien"
+   }
+  ],
+  "biography": "Sacerdote belga de los Sagrados Corazones, partió a Hawái en 1864 y desde 1873 sirvió a los enfermos de lepra de Molokai. Contrajo la enfermedad y murió entre ellos en 1889.",
+  "remote": true
+ },
+ {
+  "id": "domingo-savio",
+  "name": "Santo Domingo Savio",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "03-09",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santo Domingo Savio",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "lay"
+  ],
+  "born": {
+   "date": "2 de abril de 1842",
+   "place": "Riva presso Chieri (Turín, Italia)"
+  },
+  "died": {
+   "date": "9 de marzo de 1857",
+   "place": "Mondonio (Asti, Italia)"
+  },
+  "century": 19,
+  "countries": [
+   "IT"
+  ],
+  "canonization": {
+   "date": "12 de junio de 1954",
+   "by": "Pío XII",
+   "note": "Beatificado por Pío XII el 5 de marzo de 1950."
+  },
+  "summary": "Joven alumno de Don Bosco en el Oratorio de Turín. Murió a los catorce años y fue canonizado sin ser mártir. En la familia salesiana se celebra el 6 de mayo.",
+  "virtues": [
+   "Desde niño tomó propósitos de vida cristiana.",
+   "Se consagró a la Inmaculada y ayudó a otros muchachos del Oratorio.",
+   "Aceptó con serenidad la enfermedad que lo llevó a morir joven."
+  ],
+  "significance": "Fue el primer adolescente no mártir proclamado santo, y recuerda que la santidad cabe en la vida de un estudiante.",
+  "patronages": [
+   "Pueri Cantores (Pequeños Cantores), declarado por Pío XII el 8 de junio de 1956"
+  ],
+  "sources": [
+   {
+    "label": "Dicasterio para las Causas de los Santos: Domingo Savio",
+    "url": "https://www.causesanti.va/it/santi-e-beati/domenico-savio.html"
+   },
+   {
+    "label": "Congregación Salesiana: Pío XII y Don Bosco (beatificación y canonización de Domingo Savio)",
+    "url": "https://www.sdb.org/en/Don_Bosco/With_the_Popes/Don_Bosco_Popes/Pope_Pius_XII"
+   },
+   {
+    "label": "Catholic.net: Domingo Savio, santo",
+    "url": "https://es.catholic.net/op/articulos/53015/domingo-savio-santo.html"
+   }
+  ],
+  "biography": "Joven alumno de Don Bosco en el Oratorio de Turín. Murió a los catorce años y fue canonizado sin ser mártir. En la familia salesiana se celebra el 6 de mayo.",
+  "remote": true
+ },
+ {
+  "id": "francisca-javier-cabrini",
+  "name": "Santa Francisca Javier Cabrini",
+  "fullName": "Maria Francesca Cabrini",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "12-22",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Francisca Javier Cabrini",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "religious",
+   "founder",
+   "missionary"
+  ],
+  "born": {
+   "date": "15 de julio de 1850",
+   "place": "Sant'Angelo Lodigiano, Lombardía, Italia"
+  },
+  "died": {
+   "date": "22 de diciembre de 1917",
+   "place": "Chicago, Estados Unidos"
+  },
+  "century": 20,
+  "countries": [
+   "IT",
+   "US"
+  ],
+  "order": "Misioneras del Sagrado Corazón de Jesús (fundadora)",
+  "canonization": {
+   "date": "7 de julio de 1946",
+   "by": "Pío XII",
+   "note": "Beatificada por Pío XI el 13 de noviembre de 1938."
+  },
+  "summary": "Maestra lombarda de salud frágil, fundó en 1880 las Misioneras del Sagrado Corazón y cruzó muchas veces el océano para atender a emigrantes italianos con escuelas, orfanatos y hospitales.",
+  "virtues": [
+   "Siguió adelante con una salud frágil y con rechazos iniciales a su vocación.",
+   "Acompañó a emigrantes italianos en un país nuevo, con escuelas, orfanatos y hospitales.",
+   "Mantuvo su obra en tres continentes con viajes constantes y un gobierno sereno de su congregación."
+  ],
+  "significance": "Fue la primera ciudadana estadounidense declarada santa, y la Iglesia la proclamó en 1950 patrona celestial de los emigrantes.",
+  "patronages": [
+   "Emigrantes"
+  ],
+  "works": [
+   {
+    "title": "Misioneras del Sagrado Corazón de Jesús (1880)"
+   },
+   {
+    "title": "Hospital Columbus (Nueva York y Chicago)"
+   },
+   {
+    "title": "Orfanatos y escuelas para inmigrantes"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vatican News: Santa Francisca Javier Cabrini, virgen, fundadora de las Misioneras del Sagrado Corazón",
+    "url": "https://www.vaticannews.va/en/saints/12/22/st--francesca-saverio-cabrini--virgin--foundress-of-the--mission.print.html"
+   },
+   {
+    "label": "Enciclopedia: «Cabrini, Frances Xavier, St.» (New Catholic Encyclopedia)",
+    "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/cabrini-frances-xavier-st"
+   },
+   {
+    "label": "Wikipedia: Frances Xavier Cabrini (beatificación y patronazgo)",
+    "url": "https://en.wikipedia.org/wiki/Frances_Xavier_Cabrini"
+   }
+  ],
+  "biography": "Maestra lombarda de salud frágil, fundó en 1880 las Misioneras del Sagrado Corazón y cruzó muchas veces el océano para atender a emigrantes italianos con escuelas, orfanatos y hospitales.",
+  "remote": true
+ },
+ {
+  "id": "gaspar-del-bufalo",
+  "name": "San Gaspar del Búfalo",
+  "fullName": "Gaspar Melchor Baltasar del Búfalo",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "10-21",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Gaspar del Búfalo, presbítero",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "priest",
+   "founder",
+   "missionary"
+  ],
+  "born": {
+   "date": "6 de enero de 1786",
+   "place": "Roma (Italia)"
+  },
+  "died": {
+   "date": "28 de diciembre de 1837",
+   "place": "Roma o Albano (las fuentes difieren)"
+  },
+  "century": 19,
+  "countries": [
+   "IT"
+  ],
+  "order": "Misioneros de la Preciosa Sangre (fundador)",
+  "canonization": {
+   "date": "12 de junio de 1954",
+   "by": "Pío XII",
+   "note": "Beatificado por Pío X el 18 de diciembre de 1904."
+  },
+  "summary": "Sacerdote romano que se negó a jurar fidelidad al régimen napoleónico y sufrió cuatro años de cárcel y destierro. En 1815 fundó los Misioneros de la Preciosa Sangre.",
+  "virtues": [
+   "Fue catequista de los pobres de Roma desde muy joven.",
+   "Rechazó el juramento a Napoleón y aceptó cárcel y destierro por ello.",
+   "Predicó misiones por el centro de Italia, hasta cinco veces al día."
+  ],
+  "significance": "Fundó una congregación misionera dedicada a predicar y a difundir la devoción a la Preciosa Sangre de Cristo.",
+  "sources": [
+   {
+    "label": "Dicasterio para las Causas de los Santos: Gaspare Del Bufalo",
+    "url": "https://www.causesanti.va/it/santi-e-beati/gaspare-del-bufalo.html"
+   },
+   {
+    "label": "Catholic Encyclopedia: St. Gaspare del Bufalo",
+    "url": "https://www.newadvent.org/cathen/06390b.htm"
+   },
+   {
+    "label": "Vatican News: San Gaspar del Búfalo, santo del día",
+    "url": "https://www.vaticannews.va/es/santos/10/21/s--gaspar-del-bufalo--sacerdote--fundador-de-los-misioneros-de-l.html"
+   }
+  ],
+  "biography": "Sacerdote romano que se negó a jurar fidelidad al régimen napoleónico y sufrió cuatro años de cárcel y destierro. En 1815 fundó los Misioneros de la Preciosa Sangre.",
+  "remote": true
+ },
+ {
+  "id": "isabel-ana-seton",
+  "name": "Santa Isabel Ana Seton",
+  "fullName": "Elizabeth Ann Bayley Seton",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "01-04",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Isabel Ana Seton",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "founder",
+   "religious",
+   "married",
+   "lay"
+  ],
+  "born": {
+   "date": "28 de agosto de 1774",
+   "place": "Nueva York, Estados Unidos"
+  },
+  "died": {
+   "date": "4 de enero de 1821",
+   "place": "Emmitsburg, Maryland, Estados Unidos"
+  },
+  "century": 19,
+  "countries": [
+   "US"
+  ],
+  "order": "Hermanas de la Caridad de San José (fundadora)",
+  "canonization": {
+   "date": "14 de septiembre de 1975",
+   "by": "Pablo VI",
+   "note": "Beatificada por Juan XXIII el 17 de marzo de 1963."
+  },
+  "summary": "Esposa, madre y viuda neoyorquina, se convirtió al catolicismo en 1805 y fundó en Emmitsburg las Hermanas de la Caridad de San José. Fue la primera santa nacida en Estados Unidos.",
+  "virtues": [
+   "Sostuvo a sus hijos y a su comunidad en medio de la ruina económica y la viudez.",
+   "Aceptó el costo de cambiar de Iglesia cuando entendió que Dios la llamaba a ello.",
+   "Mantuvo su entrega al servicio de niñas pobres aun en largos períodos de desolación interior."
+  ],
+  "significance": "Es la primera persona nacida en Estados Unidos que la Iglesia declaró santa, y su vida une la maternidad, la viudez y la vida consagrada.",
+  "works": [
+   {
+    "title": "Hermanas de la Caridad de San José (Emmitsburg, 1809)"
+   },
+   {
+    "title": "Escuela gratuita para niñas pobres en Emmitsburg"
+   },
+   {
+    "title": "Traducciones de obras espirituales francesas para su comunidad"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Vatican News: Santa Isabel Ana Bayley Seton, fundadora de las Hermanas de la Caridad de San José",
+    "url": "https://www.vaticannews.va/en/saints/01/04/st--elizabeth-ann-bayley-seton--foundress--sisters-of-charity-of.print.html"
+   },
+   {
+    "label": "Enciclopedia Católica (1912): «Mother Seton»",
+    "url": "https://www.newadvent.org/cathen/13739a.htm"
+   },
+   {
+    "label": "Santa Sede: homilía de Pablo VI en la canonización de Isabel Ana Seton (14-IX-1975)",
+    "url": "https://www.vatican.va/content/paul-vi/en/homilies/1975/documents/hf_p-vi_hom_19750914.html"
+   }
+  ],
+  "biography": "Esposa, madre y viuda neoyorquina, se convirtió al catolicismo en 1805 y fundó en Emmitsburg las Hermanas de la Caridad de San José. Fue la primera santa nacida en Estados Unidos.",
+  "remote": true
+ },
+ {
+  "id": "isabel-de-la-trinidad",
+  "name": "Santa Isabel de la Trinidad",
+  "fullName": "Élisabeth Catez",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "11-08",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Isabel de la Trinidad",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "religious",
+   "mystic"
+  ],
+  "born": {
+   "date": "18 de julio de 1880",
+   "place": "Campo militar de Avord, Cher, Francia"
+  },
+  "died": {
+   "date": "9 de noviembre de 1906",
+   "place": "Dijon, Francia"
+  },
+  "century": 20,
+  "countries": [
+   "FR"
+  ],
+  "order": "Carmelitas Descalzas",
+  "canonization": {
+   "date": "16 de octubre de 2016",
+   "by": "Francisco",
+   "note": "Beatificada por Juan Pablo II en París el 25 de noviembre de 1984."
+  },
+  "summary": "Joven pianista de Dijon, entró en el Carmelo a los 21 años y vivió su vocación como «alabanza de gloria» de la Trinidad. Murió de la enfermedad de Addison a los 26 años.",
+  "virtues": [
+   "Aprendió a dominar un carácter fuerte desde la infancia.",
+   "Vivió la enfermedad sin autocompasión y con atención a los demás.",
+   "Buscó la presencia de Dios dentro de sí misma, en lo cotidiano del Carmelo."
+  ],
+  "significance": "Enseñó que Dios habita en el alma y que cada persona puede unirse allí a la adoración de la Trinidad.",
+  "works": [
+   {
+    "title": "Oración «Oh Dios mío, Trinidad a quien adoro»"
+   },
+   {
+    "title": "Cartas a familiares y amigos"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Orden del Carmen (OCarm): Santa Isabel de la Trinidad, OCD, virgen",
+    "url": "https://ocarm.org/en/item/223-s-isabel-de-la-trinidad-ocd-virgen"
+   },
+   {
+    "label": "National Catholic Register: Elizabeth of the Trinity, «May my life be a continual prayer»",
+    "url": "https://www.ncregister.com/features/elizabeth-of-the-trinity-may-my-life-be-a-continual-prayer"
+   },
+   {
+    "label": "Wikipedia: Elizabeth of the Trinity (beatificación y canonización)",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_of_the_Trinity"
+   }
+  ],
+  "biography": "Joven pianista de Dijon, entró en el Carmelo a los 21 años y vivió su vocación como «alabanza de gloria» de la Trinidad. Murió de la enfermedad de Addison a los 26 años.",
+  "remote": true
+ },
+ {
+  "id": "jose-maria-de-yermo-y-parres",
+  "name": "San José María de Yermo y Parres",
+  "fullName": "José María de Yermo y Parres",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "09-19",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San José María de Yermo y Parres",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "priest",
+   "founder"
+  ],
+  "born": {
+   "date": "10 de noviembre de 1851",
+   "place": "Hacienda de Jalmolonga, Malinalco, Estado de México, México"
+  },
+  "died": {
+   "date": "20 de septiembre de 1904",
+   "place": "Puebla de los Ángeles, México"
+  },
+  "century": 20,
+  "countries": [
+   "MX"
+  ],
+  "order": "Siervas del Sagrado Corazón de Jesús y de los Pobres (fundador)",
+  "canonization": {
+   "date": "21 de mayo de 2000",
+   "by": "Juan Pablo II",
+   "note": "Beatificado por Juan Pablo II el 6 de mayo de 1990 en la Basílica de Guadalupe, Ciudad de México."
+  },
+  "summary": "Sacerdote mexicano que, movido por el abandono de niños en León, abrió en 1885 el Asilo del Sagrado Corazón y fundó las Siervas del Sagrado Corazón de Jesús y de los Pobres.",
+  "virtues": [
+   "Aceptó por obediencia un destino que vivió como humillación y lo convirtió en obra de caridad.",
+   "Sostuvo sus fundaciones entre incomprensiones, calumnias y pobreza.",
+   "Vivió con oración, sacrificio y confianza en la Providencia, según Juan Pablo II."
+  ],
+  "significance": "Fundó una congregación al servicio de niños abandonados, enfermos y ancianos, y Juan Pablo II lo presentó como ejemplo de caridad que se olvida de sí mismo.",
+  "works": [
+   {
+    "title": "Asilo del Sagrado Corazón en la colina del Calvario, León (1885)"
+   },
+   {
+    "title": "Escuelas, hospitales, casas para ancianos y orfanatos"
+   },
+   {
+    "title": "Misión de sus religiosas entre los tarahumaras"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede: biografía de José María de Yermo y Parres (canonización, 2000)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20000521_de-yermo-y-parres_sp.html"
+   },
+   {
+    "label": "Santa Sede: discurso de Juan Pablo II a los peregrinos mexicanos tras la canonización (22-V-2000)",
+    "url": "https://www.vatican.va/content/john-paul-ii/es/speeches/2000/apr-jun/documents/hf_jp-ii_spe_20000522_canonization.html"
+   },
+   {
+    "label": "Wikipedia: José María de Yermo y Parres (canonización y fiesta)",
+    "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Maria_de_Yermo_y_Parres"
+   }
+  ],
+  "biography": "Sacerdote mexicano que, movido por el abandono de niños en León, abrió en 1885 el Asilo del Sagrado Corazón y fundó las Siervas del Sagrado Corazón de Jesús y de los Pobres.",
+  "remote": true
+ },
+ {
+  "id": "jose-moscati",
+  "name": "San José Moscati",
+  "fullName": "Giuseppe Moscati",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "04-12",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San José Moscati",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "lay"
+  ],
+  "born": {
+   "date": "25 de julio de 1880",
+   "place": "Benevento (Italia)"
+  },
+  "died": {
+   "date": "12 de abril de 1927",
+   "place": "Nápoles (Italia)"
+  },
+  "century": 20,
+  "countries": [
+   "IT"
+  ],
+  "canonization": {
+   "date": "25 de octubre de 1987",
+   "by": "Juan Pablo II",
+   "note": "Beatificado por Pablo VI el 16 de noviembre de 1975."
+  },
+  "summary": "Médico napolitano, investigador y profesor universitario. Atendió a los enfermos pobres en el Hospital de los Incurables y presentó al médico como quien acude con amor a quien sufre.",
+  "virtues": [
+   "Atendía a los enfermos más pobres y no les cobraba.",
+   "Vivía con sencillez, asistía a Misa cada día y tenía devoción a la Virgen.",
+   "Cuidaba el cuerpo y también el espíritu de sus pacientes."
+  ],
+  "significance": "Juan Pablo II lo presentó como ejemplo de laico cristiano, sobre todo para quienes trabajan en el cuidado de la salud.",
+  "sources": [
+   {
+    "label": "Dicasterio para las Causas de los Santos: Giuseppe Moscati",
+    "url": "https://www.causesanti.va/it/santi-e-beati/giuseppe-moscati.html"
+   },
+   {
+    "label": "Juan Pablo II: homilía en la canonización de Giuseppe Moscati (25-X-1987)",
+    "url": "https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19871025_canonizzaz-moscati.html"
+   },
+   {
+    "label": "Vatican News: San Giuseppe Moscati, médico de Nápoles",
+    "url": "https://www.vaticannews.va/it/santo-del-giorno/04/12/san-giuseppe-moscati--medico-di-napoli.html"
+   }
+  ],
+  "biography": "Médico napolitano, investigador y profesor universitario. Atendió a los enfermos pobres en el Hospital de los Incurables y presentó al médico como quien acude con amor a quien sufre.",
+  "remote": true
+ },
+ {
+  "id": "juana-de-arco",
+  "name": "Santa Juana de Arco",
+  "fullName": "Jeanne d'Arc, la Doncella de Orleans",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "05-30",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Juana de Arco",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "lay",
+   "mystic"
+  ],
+  "born": {
+   "date": "hacia 1412 (probablemente 6 de enero de 1412)",
+   "place": "Domrémy, Francia"
+  },
+  "died": {
+   "date": "30 de mayo de 1431",
+   "place": "Rouen, Francia"
+  },
+  "century": 15,
+  "countries": [
+   "FR"
+  ],
+  "canonization": {
+   "date": "16 de mayo de 1920",
+   "by": "Benedicto XV",
+   "note": "Beatificada por Pío X en 1909."
+  },
+  "summary": "Joven campesina de Domrémy que, guiada por voces que atribuyó a santos, ayudó a liberar Orleans en 1429. Capturada y juzgada en Rouen, murió en la hoguera a los 19 años; su condena fue anulada en 1456.",
+  "virtues": [
+   "Obró por obediencia a lo que creía voluntad de Dios, desde su juventud.",
+   "Mantuvo la fe y la oración en medio de la prisión y de un juicio injusto.",
+   "Puso su valentía al servicio de la liberación de su pueblo."
+  ],
+  "significance": "Es patrona secundaria de Francia, junto con santa Teresa del Niño Jesús; su proceso de nulidad de 1456 declaró sin valor la condena.",
+  "patronages": [
+   "Francia (patrona secundaria, junto con santa Teresa del Niño Jesús)"
+  ],
+  "sources": [
+   {
+    "label": "Enciclopedia Católica (1910): «Joan of Arc, Venerable»",
+    "url": "https://www.newadvent.org/cathen/08409c.htm"
+   },
+   {
+    "label": "Santa Sede: audiencia general de Benedicto XVI sobre santa Juana de Arco (26-I-2011)",
+    "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110126.html"
+   },
+   {
+    "label": "National Catholic Register: Joan of Arc, Saint of the Eternal",
+    "url": "https://www.ncregister.com/features/joan-of-arc-saint-of-the-eternal"
+   }
+  ],
+  "biography": "Joven campesina de Domrémy que, guiada por voces que atribuyó a santos, ayudó a liberar Orleans en 1429. Capturada y juzgada en Rouen, murió en la hoguera a los 19 años; su condena fue anulada en 1456.",
+  "remote": true
+ },
+ {
+  "id": "katharine-drexel",
+  "name": "Santa Catalina Drexel",
+  "fullName": "Catherine Mary Drexel",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "03-03",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Catalina Drexel",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "religious",
+   "founder",
+   "missionary"
+  ],
+  "born": {
+   "date": "26 de noviembre de 1858",
+   "place": "Filadelfia, Pensilvania, Estados Unidos"
+  },
+  "died": {
+   "date": "3 de marzo de 1955",
+   "place": "Bensalem, Pensilvania, Estados Unidos"
+  },
+  "century": 20,
+  "countries": [
+   "US"
+  ],
+  "order": "Hermanas del Santísimo Sacramento (fundadora)",
+  "canonization": {
+   "date": "1 de octubre de 2000",
+   "by": "Juan Pablo II",
+   "note": "Beatificada por Juan Pablo II el 20 de noviembre de 1988."
+  },
+  "summary": "Heredera de una familia de banqueros de Filadelfia, entregó su fortuna y su vida a la educación de indígenas y afroamericanos, y fundó en 1891 las Hermanas del Santísimo Sacramento.",
+  "virtues": [
+   "Compartió su fortuna familiar y después se entregó ella misma a la misión.",
+   "Sostuvo durante décadas escuelas para quienes la sociedad dejaba sin educación.",
+   "Unió la oración eucarística con el trabajo contra el racismo mediante la educación."
+  ],
+  "significance": "Juan Pablo II la presentó como ejemplo de caridad práctica y recordó que su apostolado ayudó a tomar conciencia de la necesidad de combatir el racismo mediante la educación y los servicios sociales.",
+  "works": [
+   {
+    "title": "Hermanas del Santísimo Sacramento (1891)"
+   },
+   {
+    "title": "Escuelas para indígenas y afroamericanos"
+   },
+   {
+    "title": "Xavier University of Louisiana (origen en 1915)"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede: homilía de Juan Pablo II en la canonización (1-X-2000)",
+    "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2000/documents/hf_jp-ii_hom_20001001_canonization.html"
+   },
+   {
+    "label": "Wikipedia: Katharine Drexel (fechas y obras)",
+    "url": "https://en.wikipedia.org/wiki/Katharine_Drexel"
+   }
+  ],
+  "biography": "Heredera de una familia de banqueros de Filadelfia, entregó su fortuna y su vida a la educación de indígenas y afroamericanos, y fundó en 1891 las Hermanas del Santísimo Sacramento.",
+  "remote": true
+ },
+ {
+  "id": "luis-orione",
+  "name": "San Luis Orione",
+  "fullName": "Luigi Orione",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "03-12",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Luis Orione, presbítero",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "priest",
+   "founder",
+   "missionary"
+  ],
+  "born": {
+   "date": "23 de junio de 1872",
+   "place": "Pontecurone, diócesis de Tortona (Italia)"
+  },
+  "died": {
+   "date": "12 de marzo de 1940",
+   "place": "Sanremo (Italia)"
+  },
+  "century": 20,
+  "countries": [
+   "IT"
+  ],
+  "order": "Pequeña Obra de la Divina Providencia (fundador)",
+  "canonization": {
+   "date": "16 de mayo de 2004",
+   "by": "Juan Pablo II",
+   "note": "Beatificado por Juan Pablo II el 26 de octubre de 1980."
+  },
+  "summary": "Sacerdote italiano, hijo de un empedrador, que fundó la Pequeña Obra de la Divina Providencia para atender a los pobres, huérfanos y enfermos. Llevó sus misiones a América, Tierra Santa y Europa.",
+  "virtues": [
+   "Se consagró a los pobres y se llamó a sí mismo mozo de cuerda de la Divina Providencia.",
+   "Trabajó sin descanso, entre cansancio e incomprensiones.",
+   "Socorrió a los damnificados de los terremotos de Messina y de la Marsica."
+  ],
+  "significance": "Fundó una familia religiosa que une caridad concreta, misión y devoción a María, y que hoy sigue activa en varios continentes.",
+  "works": [
+   {
+    "title": "Hijos de la Divina Providencia"
+   },
+   {
+    "title": "Pequeñas Hermanas Misioneras de la Caridad"
+   },
+   {
+    "title": "Hermanas Sacramentinas Ciegas Adoradoras"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede: biografía de Luigi Orione (1872-1940)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_orione_it.html"
+   },
+   {
+    "label": "Dicasterio para las Causas de los Santos: Luigi Orione",
+    "url": "https://www.causesanti.va/it/santi-e-beati/luigi-orione.html"
+   },
+   {
+    "label": "Juan Pablo II: homilía en la canonización de seis beatos (16-V-2004)",
+    "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2004/documents/hf_jp-ii_hom_20040516_canonizations.html"
+   },
+   {
+    "label": "Juan Pablo II: discurso a la familia orionina (15-V-2004)",
+    "url": "https://www.vatican.va/content/john-paul-ii/it/speeches/2004/may/documents/hf_jp-ii_spe_20040515_don-orione-meeting.html"
+   }
+  ],
+  "biography": "Sacerdote italiano, hijo de un empedrador, que fundó la Pequeña Obra de la Divina Providencia para atender a los pobres, huérfanos y enfermos. Llevó sus misiones a América, Tierra Santa y Europa.",
+  "remote": true
+ },
+ {
+  "id": "luis-y-celia-martin",
+  "name": "Santos Luis Martin y Celia Guérin",
+  "fullName": "Luis Martin y María Azelia (Celia) Guérin",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "07-12",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santos Luis Martin y Celia Guérin, esposos",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "married",
+   "lay"
+  ],
+  "born": {
+   "date": "22 de agosto de 1823 (Luis) y 23 de diciembre de 1831 (Celia)",
+   "place": "Burdeos (Luis) y Saint-Denis-sur-Sarthon, Orne (Celia)"
+  },
+  "died": {
+   "date": "28 de agosto de 1877 (Celia) y 29 de julio de 1894 (Luis)",
+   "place": "Alençon (Celia) y Arnières, cerca de Évreux (Luis)"
+  },
+  "century": 19,
+  "countries": [
+   "FR"
+  ],
+  "canonization": {
+   "date": "18 de octubre de 2015",
+   "by": "Francisco",
+   "note": "Beatificados el 19 de octubre de 2008 en Lisieux por Benedicto XVI. Fueron la primera pareja de esposos canonizada como tal."
+  },
+  "summary": "Relojero y encajera de Alençon, esposos y padres de nueve hijos, entre ellos santa Teresa del Niño Jesús. Vivieron su santidad en el trabajo, la parroquia, los pobres y la enfermedad.",
+  "virtues": [
+   "Vivieron la fe de cada día: Misa diaria y devoción a la Virgen.",
+   "Fueron generosos con los pobres y activos en su parroquia.",
+   "Celia afrontó el cáncer con esperanza cristiana y Luis, su enfermedad incapacitante, con dignidad."
+  ],
+  "significance": "Son la primera pareja de esposos canonizada como tal, y muestran que el matrimonio y el trabajo corriente son camino de santidad.",
+  "sources": [
+   {
+    "label": "Dicasterio para las Causas de los Santos: Luis Martin y María Azelia Guérin",
+    "url": "https://www.causesanti.va/it/santi-e-beati/ludovico-martin-e-maria-azelia-guerin.html"
+   },
+   {
+    "label": "Santa Sede: biografía de Luis Martin y Celia Guérin (beatificación, 2008)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/2008/ns_lit_doc_20081019_martin-guerin_sp.html"
+   },
+   {
+    "label": "Carmelitas Descalzos (Postulación general): Luis y Celia Martin, biografía",
+    "url": "https://postocd.org/en/causes/saints/luigi-e-maria-azelia-martin-en/"
+   },
+   {
+    "label": "León XIV: mensaje por el décimo aniversario de la canonización de los padres de santa Teresa (1-X-2025)",
+    "url": "https://press.vatican.va/content/leo-xiv/it/messages/pont-messages/2025/documents/20251001-messaggio-10canonizzazione-genitori-teresa.html"
+   }
+  ],
+  "biography": "Relojero y encajera de Alençon, esposos y padres de nueve hijos, entre ellos santa Teresa del Niño Jesús. Vivieron su santidad en el trabajo, la parroquia, los pobres y la enfermedad.",
+  "remote": true
+ },
+ {
+  "id": "maravillas-de-jesus",
+  "name": "Santa Maravillas de Jesús",
+  "fullName": "María de las Maravillas Pidal y Chico de Guzmán",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "12-11",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Maravillas de Jesús",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "religious",
+   "founder",
+   "mystic"
+  ],
+  "born": {
+   "date": "4 de noviembre de 1891",
+   "place": "Madrid, España"
+  },
+  "died": {
+   "date": "11 de diciembre de 1974",
+   "place": "Carmelo de La Aldehuela, Madrid, España"
+  },
+  "century": 20,
+  "countries": [
+   "ES",
+   "IN"
+  ],
+  "order": "Carmelitas Descalzas",
+  "canonization": {
+   "date": "4 de mayo de 2003",
+   "by": "Juan Pablo II",
+   "note": "Beatificada por Juan Pablo II el 10 de mayo de 1998."
+  },
+  "summary": "Hija de un embajador español ante la Santa Sede, entró en el Carmelo de El Escorial en 1919 y fundó el monasterio del Cerro de los Ángeles y otros Carmelos en España y la India.",
+  "virtues": [
+   "Eligió una vida austera y escondida, con Dios como centro de su existencia.",
+   "Sostuvo a sus hermanas como priora durante casi toda su vida religiosa.",
+   "Usó las ayudas que recibía para socorrer a monasterios, sacerdotes y obras necesitadas."
+  ],
+  "significance": "Juan Pablo II destacó que, pese a la clausura, atendió a las personas que trataba y promovió obras sociales y caritativas a su alrededor.",
+  "works": [
+   {
+    "title": "Monasterio del Cerro de los Ángeles (inaugurado en 1926)"
+   },
+   {
+    "title": "Carmelo de Kottayam, India (1933)"
+   },
+   {
+    "title": "Asociación de Santa Teresa (aprobada en 1972)"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede: biografía de María Maravillas de Jesús (canonización, 2003)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20030504_maravillas_en.html"
+   },
+   {
+    "label": "Santa Sede: homilía de Juan Pablo II en la beatificación (10-V-1998)",
+    "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/1998/documents/hf_jp-ii_hom_10051998.html"
+   },
+   {
+    "label": "Santa Sede: homilía de Juan Pablo II en la canonización en Madrid (4-V-2003)",
+    "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2003/documents/hf_jp-ii_hom_20030504_canonization-spain.html"
+   }
+  ],
+  "biography": "Hija de un embajador español ante la Santa Sede, entró en el Carmelo de El Escorial en 1919 y fundó el monasterio del Cerro de los Ángeles y otros Carmelos en España y la India.",
+  "remote": true
+ },
+ {
+  "id": "maximo-el-confesor",
+  "name": "San Máximo el Confesor",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "08-13",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Máximo el Confesor, abad",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "religious"
+  ],
+  "born": {
+   "date": "hacia el año 580",
+   "place": "Palestina o Constantinopla (las fuentes difieren)"
+  },
+  "died": {
+   "date": "13 de agosto de 662",
+   "place": "Cólquida, junto al mar Negro (hoy Georgia)"
+  },
+  "century": 7,
+  "countries": [
+   "GE"
+  ],
+  "canonization": {
+   "date": "Sin fecha de canonización formal",
+   "by": "Veneración de la Iglesia; reconocido como Padre de la Iglesia por católicos y ortodoxos"
+  },
+  "summary": "Monje y teólogo bizantino del siglo VII que defendió que Cristo tiene voluntad humana y divina. Lo mutilaron en la lengua y la mano derecha y murió desterrado.",
+  "virtues": [
+   "Defendió la fe sobre las dos voluntades de Cristo ante el emperador y soportó por ello el destierro.",
+   "Afrontó un juicio, la mutilación y el destierro pasados los ochenta años.",
+   "Unió el estudio de la teología con la vida monástica."
+  ],
+  "significance": "Su enseñanza sobre las dos voluntades de Cristo fue confirmada por el Tercer Concilio de Constantinopla, y la Iglesia católica y las ortodoxas lo reconocen como Padre de la Iglesia.",
+  "works": [
+   {
+    "title": "Mistagogia"
+   },
+   {
+    "title": "Disputa con Pirro"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Benedicto XVI: audiencia general sobre san Máximo el Confesor (25-VI-2008)",
+    "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080625.html"
+   },
+   {
+    "label": "Vatican News: San Máximo el Confesor (santo del día, 13 de agosto)",
+    "url": "https://vaticannews.va/en/saints/08/13/st--maximus-the-confessor.html"
+   }
+  ],
+  "biography": "Monje y teólogo bizantino del siglo VII que defendió que Cristo tiene voluntad humana y divina. Lo mutilaron en la lengua y la mano derecha y murió desterrado.",
+  "remote": true
+ },
+ {
+  "id": "miguel-febres-cordero",
+  "name": "San Miguel Febres Cordero",
+  "fullName": "Francisco Luis Febres Cordero Muñoz (Hermano Miguel)",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "02-09",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Miguel Febres Cordero",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "religious",
+   "lay"
+  ],
+  "born": {
+   "date": "7 de noviembre de 1854",
+   "place": "Cuenca, Ecuador"
+  },
+  "died": {
+   "date": "9 de febrero de 1910",
+   "place": "Premià de Mar, Barcelona, España"
+  },
+  "century": 20,
+  "countries": [
+   "EC",
+   "ES"
+  ],
+  "order": "Hermanos de las Escuelas Cristianas (lasalianos)",
+  "canonization": {
+   "date": "21 de octubre de 1984",
+   "by": "Juan Pablo II",
+   "note": "Beatificado por Pablo VI el 30 de octubre de 1977."
+  },
+  "summary": "Primer ecuatoriano lasaliano, maestro de lengua y literatura, escribió textos escolares y catecismos y preparó a niños para la Primera Comunión. Murió en Premià de Mar en 1910.",
+  "virtues": [
+   "Mantuvo su vocación pese a la oposición de su familia y a una discapacidad física de nacimiento.",
+   "Vivió con sencillez, piedad eucarística y devoción al Niño Jesús y a la Virgen.",
+   "Dedicó su vida a enseñar, escribir manuales y catequizar niños."
+  ],
+  "significance": "Juan Pablo II lo presentó como modelo de religioso humilde, catequista entregado a la evangelización y educador que ayudó a niños y jóvenes a encontrar sentido en Jesús.",
+  "patronages": [
+   "Maestros",
+   "Escritores"
+  ],
+  "works": [
+   {
+    "title": "Manuales de lengua y literatura españolas adoptados por el gobierno ecuatoriano"
+   },
+   {
+    "title": "Obras de poesía y filología"
+   },
+   {
+    "title": "Catecismos para niños"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede: biografía de Miguel Febres Cordero (canonización, 1984)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19841021_febres-cordero_sp.html"
+   },
+   {
+    "label": "Hermanos de las Escuelas Cristianas (lasalle.org): San Miguel Febres Cordero",
+    "url": "https://www.lasalle.org/en/lasallian-holiness/saint-miguel-febres-cordero/"
+   },
+   {
+    "label": "Wikipedia: Miguel Febres Cordero (patronazgos y discapacidad)",
+    "url": "https://en.wikipedia.org/wiki/Miguel_Febres_Cordero"
+   }
+  ],
+  "biography": "Primer ecuatoriano lasaliano, maestro de lengua y literatura, escribió textos escolares y catecismos y preparó a niños para la Primera Comunión. Murió en Premià de Mar en 1910.",
+  "remote": true
+ },
+ {
+  "id": "narcisa-de-jesus-martillo-moran",
+  "name": "Santa Narcisa de Jesús Martillo Morán",
+  "fullName": "Narcisa de Jesús Martillo Morán",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "08-30",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "Santa Narcisa de Jesús Martillo Morán",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "virgin",
+   "lay",
+   "mystic"
+  ],
+  "born": {
+   "date": "1832",
+   "place": "Hacienda San José, Nobol, Daule, Ecuador"
+  },
+  "died": {
+   "date": "8 de diciembre de 1869",
+   "place": "Lima, Perú"
+  },
+  "century": 19,
+  "countries": [
+   "EC",
+   "PE"
+  ],
+  "canonization": {
+   "date": "12 de octubre de 2008",
+   "by": "Benedicto XVI",
+   "note": "Beatificada por Juan Pablo II el 25 de octubre de 1992."
+  },
+  "summary": "Laica ecuatoriana nacida en Nobol, costurera y catequista en Guayaquil, vivió una vida de oración intensa y murió en Lima, en el beaterio dominicano del Patrocinio, a los 37 años.",
+  "virtues": [
+   "Respondió desde niña a la llamada de Dios con generosidad.",
+   "Se ganó la vida como costurera y atendió a pobres y enfermos.",
+   "Buscó consejo en directores espirituales y vivió una oración intensa."
+  ],
+  "significance": "Benedicto XVI la presentó como una joven laica ecuatoriana que muestra un camino de perfección cristiana alcanzable por todos los fieles.",
+  "works": [
+   {
+    "title": "Catequesis a familiares y niños del vecindario"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Santa Sede: biografía de santa Narcisa de Jesús Martillo Morán (canonización, 2008)",
+    "url": "https://www.vatican.va/news_services/liturgy/saints/2008/ns_lit_doc_20081012_narcisa_sp.html"
+   },
+   {
+    "label": "Santa Sede: homilía de Benedicto XVI en la canonización (12-X-2008)",
+    "url": "https://www.vatican.va/content/benedict-xvi/en/homilies/2008/documents/hf_ben-xvi_hom_20081012_canonizzazioni.html"
+   },
+   {
+    "label": "Wikipedia: Narcisa de Jesús (fiesta)",
+    "url": "https://en.wikipedia.org/wiki/Narcisa_de_Jes%C3%BAs"
+   }
+  ],
+  "biography": "Laica ecuatoriana nacida en Nobol, costurera y catequista en Guayaquil, vivió una vida de oración intensa y murió en Lima, en el beaterio dominicano del Patrocinio, a los 37 años.",
+  "remote": true
+ },
+ {
+  "id": "pier-giorgio-frassati",
+  "name": "San Pier Giorgio Frassati",
+  "status": "saint",
+  "celebrations": [
+   {
+    "date": "07-04",
+    "rank": "none",
+    "calendar": "proper",
+    "title": "San Pier Giorgio Frassati",
+    "color": "white"
+   }
+  ],
+  "categories": [
+   "lay"
+  ],
+  "born": {
+   "date": "6 de abril de 1901",
+   "place": "Turín (Italia)"
+  },
+  "died": {
+   "date": "4 de julio de 1925",
+   "place": "Turín (Italia)"
+  },
+  "century": 20,
+  "countries": [
+   "IT"
+  ],
+  "order": "Tercera Orden Dominicana (laico)",
+  "canonization": {
+   "date": "7 de septiembre de 2025",
+   "by": "León XIV",
+   "note": "Beatificado por Juan Pablo II el 20 de mayo de 1990."
+  },
+  "summary": "Joven turinés, universitario y alpinista, miembro de la Conferencia de San Vicente y terciario dominico. Sirvió a los pobres y murió a los 24 años de una poliomielitis fulminante.",
+  "virtues": [
+   "Comulgaba a diario y prolongaba la oración en el servicio a los pobres.",
+   "Atendió de modo discreto a los enfermos y abandonados de Turín.",
+   "Defendió sus convicciones cristianas, incluso ante el fascismo, hasta ser arrestado en una manifestación."
+  ],
+  "significance": "Es un modelo de laico joven que unió estudio, política, montaña, oración y caridad concreta con los pobres.",
+  "sources": [
+   {
+    "label": "Dicasterio para las Causas de los Santos: Pier Giorgio Frassati",
+    "url": "https://www.causesanti.va/it/santi-e-beati/pier-giorgio-frassati.html"
+   },
+   {
+    "label": "Orden de Predicadores: Pier Giorgio Frassati (Hermano Jerónimo), canonizado en 2025",
+    "url": "https://www.op.org/blessed-dominican-pier-giorgio-frassati-brother-jerome-canonized-in-summer-2025/"
+   },
+   {
+    "label": "Vatican News: Frassati, un «verdadero hermano» que León XIV proclama santo",
+    "url": "https://www.vaticannews.va/it/chiesa/news/2025-09/frassati-canonizzazione-santo-azione-cattolica.html"
+   }
+  ],
+  "biography": "Joven turinés, universitario y alpinista, miembro de la Conferencia de San Vicente y terciario dominico. Sirvió a los pobres y murió a los 24 años de una poliomielitis fulminante.",
+  "remote": true
+ }
+]

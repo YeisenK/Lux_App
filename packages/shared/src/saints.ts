@@ -5,6 +5,7 @@
  */
 import type { SourceRef } from './prayers';
 import type { Authority, PackSource } from './packs';
+import type { SaintInterestId, SaintSituationId, SaintSpiritualityId, SaintTag, SaintVirtueId, SaintWitnessId } from './saintTaxonomy';
 
 /** Rango litúrgico en el calendario donde se celebra (Normas universales sobre el año litúrgico). */
 export type SaintRank = 'solemnity' | 'feast' | 'memorial' | 'optional' | 'commemoration' | 'none';
@@ -27,6 +28,59 @@ export type SaintCategory =
   | 'apostle' | 'evangelist' | 'martyr' | 'virgin' | 'pastor' | 'doctor' | 'church_father'
   | 'religious' | 'founder' | 'missionary' | 'pope' | 'bishop' | 'priest' | 'deacon'
   | 'lay' | 'married' | 'mystic' | 'virgin_mary' | 'angel' | 'old_testament' | 'blessed';
+
+/** Atributos para descubrir y filtrar (docs/SANTOS.md). Cada etiqueta necesita su hecho en `evidence`. */
+export interface SaintProfile {
+  virtues: SaintVirtueId[];
+  situations: SaintSituationId[];
+  interests: SaintInterestId[];
+  witness: SaintWitnessId[];
+  spirituality: SaintSpiritualityId[];
+  /** Enseñanza concreta para la vida (1-2 frases). */
+  teaching: string;
+  /** "<faceta>:<id>" → hecho de su vida, presente en la biografía, que justifica la etiqueta. */
+  evidence: Partial<Record<SaintTag, string>>;
+}
+
+/**
+ * Naturaleza de una oración de la ficha ampliada:
+ * traditional = tradicional documentada; saint = escrita por el santo; contemporary = contemporánea con autor o fuente;
+ * lux = composición devocional propia de Lux.
+ */
+export type SaintPrayerNature = 'traditional' | 'saint' | 'contemporary' | 'lux';
+export interface SaintDetailPrayer {
+  title: string;
+  text: string;
+  nature: SaintPrayerNature;
+  /** Obligatoria salvo en `lux`. */
+  source?: SourceRef;
+}
+
+/** Ficha ampliada, alojada en `content/saints/<id>.json`; solo se guarda en el dispositivo si la persona elige al santo. */
+export interface SaintDetail {
+  format: 1;
+  id: string;
+  version: string;
+  /** Solo en santos con `remote`: la biografía completa y su contexto. */
+  biography?: string;
+  context?: string;
+  /** Aspectos de su espiritualidad (Markdown breve). */
+  spirituality?: string;
+  prayers: SaintDetailPrayer[];
+  reflections: { title: string; text: string; /** Pregunta o propósito para el día */ practice?: string }[];
+  /** Palabras auténticas, siempre con su fuente. */
+  quotes?: { text: string; source: SourceRef }[];
+  /** Grado de certeza de lo que se cuenta. */
+  certainty: {
+    documented: string[];
+    tradition?: string[];
+    writings?: string[];
+    devotion?: string[];
+  };
+  /** Imagen alojada (`img/<id>.webp`), solo si no viene en la app. */
+  image?: { file: string; title: string; artist: string; year?: string; license: string; sourceUrl: string };
+  sources: SourceRef[];
+}
 
 export interface Saint {
   /** id estable en kebab-case sin tildes: "juan-diego", "teresa-de-jesus" */
@@ -70,6 +124,14 @@ export interface Saint {
   sources: SourceRef[];
   /** true si algún dato está pendiente de verificación (se muestra un aviso) */
   unverified?: boolean;
+  /** Perfil para el descubrimiento; sin él, el santo no se recomienda */
+  profile?: SaintProfile;
+  /** Existe ficha ampliada en `content/saints/<id>.json` (lo pone la ingesta) */
+  detail?: true;
+  /** La biografía completa está en la ficha ampliada; aquí `biography` repite el resumen */
+  remote?: true;
+  /** Misma persona que otra ficha (p. ej. San José Obrero → `san-jose`): está en el calendario, pero no se elige ni se recomienda */
+  aliasOf?: string;
   /** Nota editorial: dudas de verificación pendientes, discrepancias entre fuentes (opcional, compatible) */
   note?: string;
 }

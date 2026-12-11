@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "edith-stein",
+  "spirituality": "Edith llegó a Dios por la inteligencia y por una lectura que la dejó sin defensas. En el Carmelo vivió la cruz como solidaridad con su pueblo, no como adorno. Su figura une raíces judías y fe en Cristo, y pide diálogo y respeto por la dignidad de toda persona.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Teresa Benedicta de la Cruz",
+      "text": "Dios de nuestros padres,\nque por una lectura serena llevaste a Edith Stein\na la fe en tu Hijo,\nconcédenos buscar siempre la verdad.\n\nPor su intercesión,\ndanos inteligencia humilde,\nrespeto por todos los pueblos\ny esperanza ante los odios de la historia.\n\nRecuerda a las víctimas de la persecución,\nconsuela a sus familias\ny haz crecer el diálogo entre judíos y cristianos.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Un libro encontrado",
+      "text": "Edith había dejado de rezar a los catorce años y confiaba solo en sí misma. Años después leyó la autobiografía de santa Teresa de Ávila y reconoció en ella la verdad que buscaba. Se bautizó el 1 de enero de 1922.\n\nA veces una lectura abre lo que mucho razonamiento no logra. Su historia muestra que la inteligencia y la fe no se oponen: la primera puede ser el camino de la segunda.",
+      "practice": "Dedica hoy veinte minutos a leer algo valioso, sin distracciones."
+    },
+    {
+      "title": "Con su pueblo",
+      "text": "Edith, de familia judía, entendió la cruz como participación en el destino de su pueblo. En 1942 fue detenida junto con otros judíos conversos y murió en Auschwitz con su hermana Rosa.\n\nSu testimonio nos pide recordar sin odio y rezar por todas las víctimas del antisemitismo y de cualquier violencia. También pide escuchar la historia de quienes han sufrido por su origen.",
+      "practice": "Reza hoy por las víctimas de persecuciones, sin distinguir su pueblo ni su religión."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 12 de octubre de 1891 en Breslau, se bautizó el 1 de enero de 1922, ingresó al Carmelo de Colonia en 1933 y murió en Auschwitz el 9 de agosto de 1942; fue canonizada el 11 de octubre de 1998.",
+      "Juan Pablo II la declaró copatrona de Europa el 1 de octubre de 1999."
+    ],
+    "writings": [
+      "Escribió «Ser finito y ser eterno» y «Ciencia de la cruz»."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Juan Pablo II, homilía en la canonización de Edith Stein (11-X-1998)",
+      "url": "https://www.vatican.va/content/john-paul-ii/en/homilies/1998/documents/hf_jp-ii_hom_11101998_stein.html"
+    },
+    {
+      "label": "Juan Pablo II, motu proprio «Spes aedificandi» (1-X-1999)",
+      "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

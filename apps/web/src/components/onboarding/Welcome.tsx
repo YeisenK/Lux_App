@@ -38,13 +38,14 @@ export function Welcome() {
   };
   if (!open) return null;
   const running = st.phase !== 'done';
+  const hasVoice = st.items.some((i) => i.group === 'voice'); // en la web la voz no se instala sola
   const rows: { title: string; detail: string; state: ItemState | 'static' }[] = [
     { title: 'Biblias en español y latín', detail: 'Biblia libre Latinoamericana (completa), Scío de San Miguel (Nuevo Testamento) y Vulgata latina.', state: stateOf(st.items, ['bible.BLL', 'bible.SCIO', 'bible.VULG']) },
     { title: 'Versículo del día', detail: 'Un pasaje para cada día del año, con reflexión, preguntas y oración.', state: stateOf(st.items, ['daily.ciclo-tematico']) },
     { title: 'Devocionario', detail: 'Unas 150 oraciones, 60 novenas, letanías, coronillas, el Rosario, Vía Crucis y rutinas para el día.', state: 'static' },
     { title: 'Santoral y calendario', detail: 'Más de 250 santos con su biografía y el calendario litúrgico de México.', state: 'static' },
     { title: 'Oración de las Horas', detail: 'Laudes, Vísperas, Completas y las demás horas, con textos de dominio público.', state: 'static' },
-    { title: 'Voz Fraile para el Rosario', detail: 'Una voz serena que guía cada oración, sin conexión.', state: stateOf(st.items, ['audio.oraciones.fraile']) },
+    ...(hasVoice ? [{ title: 'Voz Fraile para el Rosario', detail: 'Una voz serena que guía cada oración, sin conexión.', state: stateOf(st.items, ['audio.oraciones.fraile']) }] : []),
   ];
   const pct = Math.round(st.progress * 100);
   return (
@@ -73,6 +74,7 @@ export function Welcome() {
           <p className="text-sm text-accent" role="status">Todo listo.</p>
         )}
         <p className="text-sm text-muted">
+          {!hasVoice && 'La voz que acompaña el Rosario y las oraciones se descarga la primera vez que pulsas escuchar. '}
           Después puedes descargar más Biblias (Biblia libre para el mundo, Douay-Rheims), otras voces y obras clásicas en{' '}
           <Link href="/descargas/" onClick={close} className="text-accent underline">Contenido</Link>.
         </p>

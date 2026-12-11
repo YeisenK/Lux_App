@@ -35,6 +35,6 @@ export function navKind(prev: string, next: string, opts: { popped: boolean; tab
 /** Listas a las que se vuelve con el scroll en el punto donde se dejó. */
 const RESTORE = new Set([
   '/galeria', '/novenas', '/descubrir', '/buscar', '/oraciones', '/rutinas', '/guardados', '/marcadores', '/favoritos',
-  '/historia', '/padres', '/santuarios', '/formacion', '/orar', '/calendario', '/documentos', '/biblioteca',
+  '/santos/explorar', '/historia', '/padres', '/santuarios', '/formacion', '/orar', '/calendario', '/documentos', '/biblioteca',
 ]);
 export const restoresScroll = (path: string) => RESTORE.has(norm(path));

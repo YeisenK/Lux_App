@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "nereo-y-aquileo",
+  "spirituality": "De Nereo y Aquileo sabemos poco con certeza, pero lo esencial está grabado en piedra: eran soldados al servicio de un poder tiránico, se convirtieron, dejaron las armas y murieron por la fe. Su santidad es la de una decisión: no seguir sirviendo a la violencia. La Iglesia ha cuidado su memoria durante siglos, sin necesidad de más detalles.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de los santos Nereo y Aquileo",
+      "text": "Dios de la paz,\ntú acogiste el testimonio de los santos Nereo y Aquileo,\nque dejaron las armas para seguir a tu Hijo.\n\nPor su intercesión,\nconvierte nuestros corazones a la paz,\nsostén a quienes se niegan a hacer daño\ny a quienes sufren por su conciencia.\n\nProtege a los soldados y a quienes\nviven la violencia en sus países,\ny haz crecer en el mundo\nla justicia que no necesita armas.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Lo escrito en la piedra",
+      "text": "Hacia el año 380, el papa Dámaso mandó grabar un epigrama en el sepulcro de Nereo y Aquileo. Dice que eran soldados al servicio de un poder tiránico, que se convirtieron, abandonaron la milicia, arrojaron sus armas y murieron por la fe.\n\nEs lo más antiguo y fiable que se conserva. La Pasión posterior, con eunucos, Domitila y Simón el Mago, es legendaria. A veces lo esencial cabe en unas líneas.",
+      "practice": "Escribe en tres líneas lo esencial de lo que quieres vivir esta semana."
+    },
+    {
+      "title": "Una memoria que la ciudad cuidó",
+      "text": "A finales del siglo IV se construyó sobre su tumba una basílica de tres naves. En 1874 se descubrió, con pilares que muestran su decapitación y el nombre de Aquileo grabado. Su veneración fue pública y masiva en la Roma antigua.\n\nUna comunidad que conserva el nombre de dos personas, sin conocer su historia completa, hace un gesto de fidelidad. Mantener la memoria de quienes nos precedieron es parte de la fe.",
+      "practice": "Visita, o piensa en, un lugar de tu ciudad donde se recuerde a alguien de fe."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Eran soldados convertidos que murieron mártires; el epigrama del papa Dámaso, hacia 380, es lo más antiguo y fiable que se conserva.",
+      "Su sepulcro estaba en la catacumba de Domitila, con una basílica que se descubrió en 1874. La fecha de su muerte no puede establecerse."
+    ],
+    "tradition": [
+      "La «Pasión» del siglo VI que los hace camareros de Flavia Domitila y los vincula con Simón el Mago es legendaria y sin valor histórico."
+    ],
+    "devotion": [
+      "Su memoria libre se celebra el 12 de mayo, con san Pancracio."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1911), «Sts. Nereus and Achilleus, Domitilla and Pancratius»",
+      "url": "https://www.newadvent.org/cathen/10751a.htm"
+    },
+    {
+      "label": "Calendario litúrgico de México 2026 (gcatholic.org): rangos y títulos de las celebraciones de mayo",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales sobre el año litúrgico y el Calendario Romano General (marco de rangos)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

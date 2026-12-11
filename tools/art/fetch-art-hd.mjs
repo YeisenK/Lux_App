@@ -68,7 +68,8 @@ async function request(url, asJson) {
 
 // Tareas: cuadros (nombre = clave principal) y retratos (id).
 const tasks = [
-  ...CATALOG.map((c) => ({ kind: 'art', name: slug(c.keys[0]), file: c.file, focus: c.focus, face: c.face, width: c.hdWidth ?? ART_WIDTH })),
+  // Las obras con `cut` salen de un detalle de la foto: no tienen resolución para una versión HD.
+  ...CATALOG.filter((c) => !c.cut).map((c) => ({ kind: 'art', name: slug(c.keys[0]), file: c.file, focus: c.focus, face: c.face, width: c.hdWidth ?? ART_WIDTH })),
   ...PORTRAITS.map((p) => ({ kind: 'portraits', name: p.id, file: p.file, focus: p.focus ?? '50% 30%', width: PORTRAIT_WIDTH })),
 ];
 const dirOf = (t) => join(OUT, t.kind);

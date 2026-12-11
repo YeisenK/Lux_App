@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { SettingsProvider } from '@/hooks/useSettings';
 import { NotificationSync } from '@/components/NotificationSync';
 import { WidgetSync } from '@/components/WidgetSync';
+import { CompanionSync } from '@/components/saints/CompanionSync';
 import { BundledPrayersBootstrap } from '@/hooks/usePrayers';
 import { BundledPacksBootstrap } from '@/hooks/useBundled';
 import { PreloadBootstrap } from '@/hooks/usePreload';
@@ -37,6 +38,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <SettingsProvider>
         <NotificationSync />
         <WidgetSync />
+        <CompanionSync />
         <BundledPrayersBootstrap />
         <BundledPacksBootstrap />
         <PreloadBootstrap />

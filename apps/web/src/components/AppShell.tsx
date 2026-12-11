@@ -12,7 +12,10 @@ import { useAccount } from '@/lib/account/session';
 import { roleOf } from '@/lib/account/roles';
 import { LitColor } from './LitColor';
 import { useAccountsMode } from '@/lib/account/useAccountsMode';
-import { BookmarkIcon, ColumnsIcon, CompassIcon, DownloadIcon, HomeIcon, InfoIcon, LibraryIcon, SearchIcon, SettingsIcon, SunIcon, UserIcon } from './Icons';
+import { resolveShortcuts } from '@/lib/shortcuts';
+import { CompassIcon, HomeIcon, SettingsIcon, UserIcon } from './Icons';
+import { ShortcutIcon } from './shortcuts/ShortcutIcon';
+import { ShortcutsEditor } from './shortcuts/ShortcutsEditor';
 import { BookOpenIcon, HandsIcon, MoreIcon } from './icons/Sacred';
 
 type Dest = 'inicio' | 'orar' | 'biblia' | 'descubrir' | 'mas';
@@ -41,22 +44,10 @@ const SIMPLE_MAIN: { id: Dest; href: string; label: string; Icon: Icon }[] = [
  */
 export const ROUTE_READY: Record<string, boolean> = { '/calendario/': true, '/formacion/': true, '/galeria/': true, '/historia/': true, '/padres/': true, '/santuarios/': true, '/descubrir/': true, '/guardados/': true };
 
-/** Accesos secundarios solo en la barra lateral de escritorio. */
-const SECONDARY: { href: string; label: string; Icon: Icon }[] = [
-  { href: '/hoy/', label: 'Hoy', Icon: () => <SunIcon /> },
-  { href: '/calendario/', label: 'Calendario', Icon: () => <SunIcon /> },
-  { href: '/galeria/', label: 'Galería', Icon: () => <LibraryIcon /> },
-  { href: '/historia/', label: 'Historia de la Iglesia', Icon: () => <LibraryIcon /> },
-  { href: '/padres/', label: 'Padres y Doctores', Icon: () => <LibraryIcon /> },
-  { href: '/santuarios/', label: 'Santuarios', Icon: () => <SunIcon /> },
-  { href: '/buscar/', label: 'Buscar', Icon: () => <SearchIcon /> },
-  { href: '/comparar/', label: 'Comparar', Icon: () => <ColumnsIcon /> },
-  { href: '/guardados/', label: 'Guardados', Icon: () => <BookmarkIcon /> },
-  { href: '/biblioteca/', label: 'Biblioteca', Icon: () => <LibraryIcon /> },
-  { href: '/descargas/', label: 'Contenido', Icon: () => <DownloadIcon /> },
+/** Siempre al pie de la barra lateral de escritorio; lo demás son los atajos que elige la persona (lib/shortcuts.ts). */
+const FOOTER: { href: string; label: string; Icon: Icon }[] = [
   { href: '/cuenta/', label: 'Cuenta', Icon: () => <UserIcon /> },
   { href: '/ajustes/', label: 'Ajustes', Icon: () => <SettingsIcon /> },
-  { href: '/fuentes/', label: 'Fuentes y licencias', Icon: () => <InfoIcon /> },
 ];
 
 const GROUPS: Record<Dest, string[]> = {
@@ -67,6 +58,7 @@ const GROUPS: Record<Dest, string[]> = {
   mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/cuenta', '/educadores', '/admin', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],
 };
 
+const sideLink = (on: boolean) => `flex min-h-[40px] items-center gap-3 rounded-lg px-3 text-[13.5px] transition-colors hover:bg-sunken ${on ? 'font-semibold text-fg' : 'text-muted'}`;
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const within = (path: string, base: string) => path === base || path.startsWith(base + '/');
 
@@ -103,7 +95,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const barHidden = reading && hide && !simple;
   const dark = dest === 'orar' && !within(norm(path), '/rosario');
   const accounts = useAccountsMode() !== 'off';
-  const secondary = SECONDARY.filter((i) => (ROUTE_READY[i.href] ?? true) && (accounts || i.href !== '/cuenta/'));
+  const footer = FOOTER.filter((i) => accounts || i.href !== '/cuenta/');
+  const shortcuts = resolveShortcuts(useSettings().settings.shortcuts);
+  const [editShortcuts, setEditShortcuts] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   // Ancho real del área principal (sin la barra lateral ni la barra de desplazamiento): las cabeceras a sangre lo usan (.bleed-x).
   const areaRef = useRef<HTMLDivElement>(null);
@@ -138,6 +132,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh md:flex">
       <LitColor />
       <EducatorWelcome />
+      <ShortcutsEditor open={editShortcuts} onClose={() => setEditShortcuts(false)} />
       {/* Franja de fondo bajo la barra de estado (Android edge-to-edge): en lectura el texto no se dibuja bajo ella. */}
       {reading && <div aria-hidden="true" data-testid="status-strip" className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-bg md:hidden" style={{ height: 'var(--sat)' }} />}
       <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-line bg-bg px-2 py-6 md:flex lg:w-64 lg:px-4">
@@ -160,15 +155,26 @@ export function AppShell({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
-        <p className="eyebrow mb-2 mt-8 hidden px-3 lg:block">Atajos</p>
-        <nav aria-label="Secundaria" className="hidden flex-1 flex-col gap-0.5 overflow-y-auto lg:flex">
-          {secondary.map((i) => (
-            <Link
-              key={i.href}
-              href={i.href}
-              aria-current={secondaryActive(i.href) ? 'page' : undefined}
-              className={`flex min-h-[40px] items-center gap-3 rounded-lg px-3 text-[13.5px] transition-colors hover:bg-sunken ${secondaryActive(i.href) ? 'font-semibold text-fg' : 'text-muted'}`}
-            >
+        {!simple && (
+          <div className="mt-8 hidden min-h-0 flex-1 flex-col lg:flex">
+            <div className="mb-1 flex items-center justify-between pl-3">
+              <p className="eyebrow" id="sidebar-shortcuts">Atajos</p>
+              <button type="button" onClick={() => setEditShortcuts(true)} className="tap min-h-[36px] rounded-md px-3 text-[12.5px] font-medium text-muted hover:bg-sunken hover:text-fg" aria-label="Editar los atajos">Editar</button>
+            </div>
+            <nav aria-labelledby="sidebar-shortcuts" className="flex min-h-0 flex-col gap-0.5 overflow-y-auto" data-testid="sidebar-shortcuts">
+              {shortcuts.map((i) => (
+                <Link key={i.id} href={i.href} aria-current={secondaryActive(i.href) ? 'page' : undefined} className={sideLink(secondaryActive(i.href))}>
+                  <ShortcutIcon id={i.id} />
+                  <span className="min-w-0 truncate">{i.label}</span>
+                </Link>
+              ))}
+              {!shortcuts.length && <p className="px-3 text-[13px] text-muted">Elige aquí lo que más usas.</p>}
+            </nav>
+          </div>
+        )}
+        <nav aria-label="Ajustes y cuenta" className="mt-auto hidden flex-col gap-0.5 border-t border-line pt-3 lg:flex">
+          {footer.map((i) => (
+            <Link key={i.href} href={i.href} aria-current={secondaryActive(i.href) ? 'page' : undefined} className={sideLink(secondaryActive(i.href))}>
               <i.Icon />
               <span>{i.label}</span>
             </Link>

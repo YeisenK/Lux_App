@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "ines-de-roma",
+  "spirituality": "De Inés conservamos poco de la vida y mucho de la memoria. Su fe aparece como fidelidad de una niña a un amor que no admitió compromisos. Desde el siglo IV la Iglesia de Roma la recuerda con una basílica, himnos y el Canon romano.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Inés",
+      "text": "Dios fiel,\ntú sostuviste a santa Inés en su testimonio de niña\ny haces de los pequeños testigos de tu amor.\n\nPor su intercesión,\nacompaña a los niños y a los jóvenes\nque sufren violencia o miedo,\ny haz de nuestras comunidades un lugar seguro.\n\nDanos valentía sencilla\npara ser fieles a lo que hemos prometido.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una fe de doce años",
+      "text": "Ambrosio le da doce años y Agustín trece; las fuentes concuerdan en que era muy joven. Roma la veneró de inmediato, y un siglo después su tumba tenía ya una basílica.\n\nLa fe no espera la edad adulta para ser verdadera. Los niños creen y aman con una limpieza que a veces nos falta. Escuchar a un joven con respeto es una forma de honrar su camino.",
+      "practice": "Pregunta hoy a un niño o joven qué piensa de Dios y escucha su respuesta."
+    },
+    {
+      "title": "Lo esencial y lo legendario",
+      "text": "Los relatos sobre ella se mezclaron con la tradición: las «Actas» del siglo V añaden episodios que los estudiosos tratan con cautela, y las fechas tradicionales no son seguras.\n\nLo esencial es claro: una joven cristiana fue fiel hasta la muerte, y la Iglesia no la olvidó. Los corderos que se bendicen en su fiesta recuerdan su nombre y al Cordero de Dios.",
+      "practice": "Reza hoy por los niños y jóvenes que viven en peligro."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Su fiesta del 21 de enero figura en el calendario romano del año 354; Ambrosio, Dámaso, Prudencio y Agustín dan testimonio de su martirio.",
+      "Su nombre se pronuncia en el Canon romano."
+    ],
+    "tradition": [
+      "La fecha de su martirio, tradicionalmente hacia 304, es incierta.",
+      "Las «Actas» de la primera mitad del siglo V añaden episodios, como salir ilesa de las llamas, que pertenecen a la tradición."
+    ],
+    "devotion": [
+      "El día de su fiesta se bendicen corderos cuya lana sirve para tejer los palios."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «Agnes of Rome, Saint and Martyr»",
+      "url": "https://www.newadvent.org/cathen/01214a.htm"
+    },
+    {
+      "label": "GCatholic, Calendario litúrgico de México 2026 (enero; rango y título de la celebración, coincidente con el Calendario Romano General)",
+      "url": "https://gcatholic.org/calendar/2026/MX-es"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

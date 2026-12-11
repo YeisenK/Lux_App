@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "juana-de-arco",
+  "biography": "Juana nació probablemente el 6 de enero de 1412 en Domrémy, en Champaña, una aldea leal al delfín Carlos aunque situada en una zona bajo influencia del duque de Borgoña. Francia atravesaba la guerra de los Cien Años. Según su propio testimonio, desde los 13 años, en el verano de 1425, comenzó a oír voces que identificó con san Miguel, santa Margarita y santa Catalina. Benedicto XVI recordó que desde entonces vivió una experiencia mística, hizo voto de virginidad y se volcó en la oración y los sacramentos.\n\nEn mayo de 1428 las voces le pidieron que se presentara ante Robert de Baudricourt, en Vaucouleurs, que al principio la rechazó. Tras volver en enero de 1429, llegó a Chinon el 6 de marzo y dos días después fue recibida por Carlos VII. En Poitiers, un comité de teólogos la examinó y no encontró en ella nada herético. El 30 de abril de 1429 entró en Orleans, y el 8 de mayo se levantó el asedio inglés. Venció en Patay el 18 de junio, y el 17 de julio de 1429 Carlos VII fue coronado en Reims con ella presente junto a su estandarte.\n\nEn septiembre de 1429 un ataque a París fracasó y Juana resultó herida. En mayo de 1430, tras una salida en Compiègne, cayó prisionera de partidarios de Juan de Luxemburgo. Fue entregada a los ingleses y juzgada en Rouen, bajo la presidencia de Pierre Cauchon, entre febrero y mayo de 1431. El 21 de febrero compareció por primera vez ante los jueces. Firmó una retractación, y el 29 de mayo el tribunal la declaró relapsa.\n\nMurió en la hoguera en Rouen el 30 de mayo de 1431, a los 19 años, y sus cenizas fueron arrojadas al Sena. Benedicto XVI señaló que sus jueces, eclesiásticos, no tuvieron la humildad de reconocer la acción de Dios en ella.\n\nUn nuevo proceso, abierto en 1455, declaró nula la condena el 7 de julio de 1456. En 1869 el obispo de Orleans, Félix Dupanloup, presentó su causa de canonización ante la Santa Sede. Pío X decretó su beatificación en 1909 y Benedicto XV la canonizó el 16 de mayo de 1920. Con santa Teresa del Niño Jesús, es patrona secundaria de Francia después de la Virgen María.",
+  "context": "Francia en plena guerra de los Cien Años, dividida entre el partido del delfín Carlos y el de Borgoña, aliado de Inglaterra.",
+  "spirituality": "Juana vivió desde muy joven una experiencia mística y se sostuvo en la oración y los sacramentos. Ante los jueces dijo que le parecía todo uno Nuestro Señor y la Iglesia. Su fe no dependió de que la comprendieran: la mantuvo en el campo, en la corte y en la prisión.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Juana de Arco",
+      "text": "Dios de verdad y de justicia,\nque sostuviste a santa Juana de Arco\ncomo una joven laica en medio de la guerra,\nmira a quienes son juzgados sin razón\ny a quienes llevan cargas muy grandes para su edad.\n\nPor su intercesión,\ndanos valor para obrar con rectitud,\nhumildad para reconocer tu acción en los demás\ny esperanza cuando nadie nos escucha.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Una voz que casi nadie creía",
+      "text": "Juana oyó voces desde los 13 años y tardó años en ser escuchada. Baudricourt la rechazó al principio, y en Poitiers un comité de teólogos examinó su caso antes de que el delfín le diera crédito.\n\nHay vocaciones que necesitan paciencia y discernimiento ante otros. Ser examinado no es una ofensa si se busca la verdad.",
+      "practice": "Cuenta a una persona de confianza una decisión que estás discerniendo y pide su opinión sincera."
+    },
+    {
+      "title": "Jueces sin humildad",
+      "text": "Benedicto XVI señaló que los jueces de Juana eran eclesiásticos que no tuvieron la humildad de reconocer la acción de Dios en ella. Un nuevo proceso, en 1456, declaró nula la condena.\n\nA veces quienes deciden carecen de la apertura para comprender a alguien. Juana mantuvo su fe sin amargura registrada y la Iglesia reconoció después la injusticia.",
+      "practice": "Piensa en alguien a quien juzgaste de prisa y ofrece hoy una oración por esa persona."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "De Nuestro Señor y de la Iglesia, me parece que es todo uno.",
+      "source": {
+        "label": "Santa Juana de Arco, ante sus jueces; citada por Benedicto XVI, audiencia general (26-I-2011)",
+        "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110126.html"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Murió en Rouen el 30 de mayo de 1431, tras un juicio que un proceso posterior declaró nulo el 7 de julio de 1456.",
+      "Pío X decretó su beatificación en 1909 y Benedicto XV la canonizó el 16 de mayo de 1920."
+    ],
+    "tradition": [
+      "Las voces que ella atribuía a san Miguel, santa Margarita y santa Catalina se conocen por su propio testimonio ante los jueces."
+    ],
+    "devotion": [
+      "Se la venera como patrona secundaria de Francia, junto con santa Teresa del Niño Jesús."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Enciclopedia Católica (1910): «Joan of Arc, Venerable»",
+      "url": "https://www.newadvent.org/cathen/08409c.htm"
+    },
+    {
+      "label": "Santa Sede: audiencia general de Benedicto XVI sobre santa Juana de Arco (26-I-2011)",
+      "url": "https://www.vatican.va/content/benedict-xvi/es/audiences/2011/documents/hf_ben-xvi_aud_20110126.html"
+    },
+    {
+      "label": "National Catholic Register: Joan of Arc, Saint of the Eternal",
+      "url": "https://www.ncregister.com/features/joan-of-arc-saint-of-the-eternal"
+    }
+  ]
+}

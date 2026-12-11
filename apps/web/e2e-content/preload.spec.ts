@@ -38,11 +38,8 @@ test('la web precarga todo el contenido desde su propio origen, sin GitHub', asy
   // Los de texto, primero y todos.
   await expect.poll(async () => (await installedIds(page)).filter((id) => textIds.includes(id)).length, { timeout: 240_000, intervals: [1000] }).toBe(textIds.length);
 
-  // Orden: ningún audio se pidió antes que el último paquete de texto.
-  const order = contentReqs.filter((u) => u.includes('/packs/'));
-  const firstAudio = order.findIndex((u) => u.includes('/audio.'));
-  const lastText = Math.max(...order.map((u, i) => (u.includes('/audio.') ? -1 : i)));
-  if (firstAudio >= 0) expect(firstAudio).toBeGreaterThan(lastText);
+  // La voz se descarga solo cuando alguien quiere escucharla.
+  expect(contentReqs.filter((u) => u.includes('/audio.'))).toEqual([]);
 
   // La Biblia y un documento abren.
   await page.goto('/lux/leer/?v=VULG&b=Gen&c=1');
@@ -64,20 +61,19 @@ test('la web precarga todo el contenido desde su propio origen, sin GitHub', asy
   await expect(grid.locator('img').first()).toBeVisible({ timeout: 30_000 });
   await expect.poll(() => grid.locator('img').evaluateAll((l) => l.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length), { timeout: 30_000 }).toBeGreaterThan(3);
   expect(contentReqs.some((u) => u.endsWith('/wallpapers/wallpapers.json'))).toBe(true);
-  expect(contentReqs.some((u) => u.includes('/wallpapers/thumbs/'))).toBe(true);
+  expect(contentReqs.some((u) => /\/wallpapers\/(desktop\/)?thumbs\//.test(u))).toBe(true);
 
   expect(blocked).toEqual([]); // ni una petición a GitHub ni a jsDelivr
 });
 
-test('con el audio terminado, la precarga se completa y se reanuda sin repetir', async ({ page }) => {
-  test.setTimeout(420_000);
+test('la precarga terminada no se repite ni descarga la voz en otra visita', async ({ page }) => {
   await page.route(/https:\/\/(raw\.githubusercontent\.com|cdn\.jsdelivr\.net)\//, (route) => route.abort());
   await page.goto('/lux/');
-  await expect.poll(async () => (await installedIds(page)).filter((id) => audioIds.includes(id)).length, { timeout: 380_000, intervals: [2000] }).toBe(audioIds.length);
-  // Nueva visita: ya está todo, no se pide ningún paquete.
+  await expect.poll(async () => (await installedIds(page)).filter((id) => textIds.includes(id)).length, { timeout: 240_000, intervals: [1000] }).toBe(textIds.length);
   const packReqs: string[] = [];
-  page.on('request', (r) => r.url().includes('/lux/content/packs/') && packReqs.push(r.url()));
+  page.on('request', (r) => /\/packs\/.+\.(gz|pack)$/.test(r.url()) && packReqs.push(r.url()));
   await page.reload();
   await page.waitForTimeout(6000);
   expect(packReqs).toEqual([]);
+  expect((await installedIds(page)).filter((id) => audioIds.includes(id))).toEqual([]);
 });

@@ -23,6 +23,8 @@ export interface MockServer {
   pageSize: number;
   /** Simula caída de red. */
   down: boolean;
+  /** Tablas que este «servidor antiguo» aún no conoce: se rechazan con `table_not_allowed`. */
+  unknownTables: Set<string>;
   /** Fuerza que la sesión de todos deje de valer. */
   expireAll(): void;
   /** Como admin.php: contraseña temporal, cambio obligatorio y cierre de todas sus sesiones. */
@@ -58,7 +60,7 @@ export function createMockServer(): MockServer {
   let nextTok = 1;
   const state = { down: false };
   const server: MockServer = {
-    users, mails, calls, pageSize: 500, eduItems, eduRequests, audit,
+    users, mails, calls, pageSize: 500, unknownTables: new Set<string>(), eduItems, eduRequests, audit,
     setRole(email, role) { [...users.values()].find((x) => x.email === email)!.role = role; },
     get down() { return state.down; },
     set down(v: boolean) { state.down = v; },
@@ -270,6 +272,7 @@ export function createMockServer(): MockServer {
           let applied = 0;
           const rejected: { table: string; key: string; reason: string }[] = [];
           for (const c of changes) {
+            if (server.unknownTables.has(c.table)) { rejected.push({ table: c.table, key: c.key, reason: 'table_not_allowed' }); continue; }
             const k = `${c.table}:${c.key}`;
             const cur = u.records.get(k);
             if (cur && cur.updatedAt >= c.updatedAt) { rejected.push({ table: c.table, key: c.key, reason: 'stale' }); continue; }

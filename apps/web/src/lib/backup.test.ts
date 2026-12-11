@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AppDb } from './db';
+import { AppDb, type SaintCompanionRow } from './db';
 import { exportBackup, importBackup, parseBackup } from './backup';
 import { addBookmark, addHistory, clearAll, getPosition, getSettings, listBookmarks, putPosition, putSettings } from './personal';
 import { DEFAULT_SETTINGS } from './settings';
@@ -98,5 +98,34 @@ describe('copia de seguridad: vida de oración', () => {
     await seed(a);
     await clearAll(a);
     expect(await a.routines.count() + (await a.routineLog.count()) + (await a.prayerFavorites.count()) + (await a.novenaProgress.count()) + (await a.rosarySessions.count()) + (await a.prayerHistory.count())).toBe(0);
+  });
+});
+
+describe('copia de seguridad: santos que te acompañan', () => {
+  const sr = (id: string, extra: object = {}): SaintCompanionRow => ({ id, saintId: 'san-jose', name: 'San José', relation: 'year', from: '2026-01-01', to: '2026-12-31', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', ...extra } as SaintCompanionRow);
+
+  it('exporta e importa; gana el más reciente y se conservan las filas distintas', async () => {
+    await a.saintCompanions.bulkPut([sr('y1') as never, sr('baptism', { relation: 'baptism', from: undefined, to: undefined }) as never]);
+    await b.saintCompanions.put(sr('y1', { reason: 'local', updatedAt: '2026-09-01T00:00:00.000Z' }) as never);
+    await b.saintCompanions.put(sr('y2', { saintId: 'santa-teresa' }) as never);
+    const r = await importBackup(b, JSON.stringify(await exportBackup(a)));
+    expect(r.saintCompanions).toBe(1);
+    expect((await b.saintCompanions.get('y1'))?.reason).toBe('local');
+    expect((await b.saintCompanions.toArray()).map((x) => x.id).sort()).toEqual(['baptism', 'y1', 'y2']);
+  });
+  it('valida estrictamente y las copias antiguas sin el campo siguen valiendo', async () => {
+    const base = await exportBackup(a);
+    const { saintCompanions: _s, ...old } = base;
+    expect((await importBackup(b, JSON.stringify(old))).saintCompanions).toBe(0);
+    const bad = { ...base, saintCompanions: [sr('ok'), sr('mal', { relation: 'rara' }), sr('f', { from: '2026-02-30' }), { id: 5 }, 'x', sr('baptism')] };
+    const p = parseBackup(JSON.stringify(bad));
+    expect(p.saintCompanions!.map((x) => x.id)).toEqual(['ok']);
+  });
+  it('clearAll borra santos, fichas y favoritos de Lux', async () => {
+    await a.saintCompanions.put(sr('y1') as never);
+    await a.saintDetails.put({ id: 'san-jose', detail: { format: 1, id: 'san-jose', version: '1', prayers: [], reflections: [], certainty: { documented: [] }, sources: [] }, savedAt: 'x' });
+    await a.luxFavorites.put({ key: 'k', savedAt: 'x' } as never);
+    await clearAll(a);
+    expect((await a.saintCompanions.count()) + (await a.saintDetails.count()) + (await a.luxFavorites.count())).toBe(0);
   });
 });

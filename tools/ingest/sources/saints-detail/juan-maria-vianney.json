@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "juan-maria-vianney",
+  "spirituality": "Vianney fue un sacerdote de pueblo que hizo de lo cotidiano su camino de santidad: oración, catequesis, confesión y caridad con los pobres. Sus ayunos y penitencias fueron severos, y hoy no son un modelo a copiar. Lo que perdura es su paciencia con las personas y su humildad ante un ministerio que le parecía grande.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Juan María Vianney",
+      "text": "Dios de misericordia, que acoges a quien vuelve a ti,\npor intercesión de san Juan María Vianney\nescucha nuestra oración.\n\nPor los sacerdotes de las parroquias pequeñas,\npor los que confiesan y escuchan,\npor quienes se sienten indignos o cansados.\n\nDanos la gracia de volver a ti con confianza\ny la paciencia de recibir a quienes vuelven.\nQue nuestras parroquias sean casas de acogida.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "El latín que no entraba",
+      "text": "A Jean-Baptiste Vianney el latín le costaba mucho. En el seminario siguió en francés los cursos de filosofía, falló un examen y lo aprobó tres meses más tarde. Además tuvo que esconderse catorce meses tras ser llamado a filas.\n\nSu camino fue lento y de obstáculos. Alguien, el abate Balley, lo acompañó con paciencia. Una vocación a veces necesita más tiempo y más ayuda de lo que uno cree.",
+      "practice": "Agradece hoy a alguien que te tuvo paciencia mientras aprendías algo difícil."
+    },
+    {
+      "title": "Horas en el confesonario",
+      "text": "Con los años su fama como confesor atrajo a peregrinos de toda Francia. En sus últimos años pasaba entre dieciséis y dieciocho horas al día en el confesonario. La gente decía que su verdadero milagro era la conversión de tantos penitentes.\n\nEscuchar largo, sin apuro, ya es una forma de cuidado. Quizá no seas confesor, pero puedes ofrecer a alguien tu atención sin mirar el reloj.",
+      "practice": "Escucha hoy a alguien sin interrumpir ni mirar el teléfono durante diez minutos."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 8 de mayo de 1786 en Dardilly, fue ordenado sacerdote el 13 de agosto de 1815, párroco de Ars desde 1818 y murió el 4 de agosto de 1859. Pío X lo beatificó en 1905 y Pío XI lo canonizó en 1925."
+    ],
+    "tradition": [
+      "Se le atribuyen curaciones y un conocimiento sobrenatural de las conciencias; son relatos de la tradición."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «Jean-Baptiste-Marie Vianney, Saint»",
+      "url": "https://www.newadvent.org/cathen/08326c.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

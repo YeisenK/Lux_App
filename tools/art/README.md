@@ -3,7 +3,7 @@
 Cuadros de dominio público de Wikimedia Commons para la app (ver `docs/DISENO_V2.md`, sección «Arte»).
 
 - `catalog.mjs`: lista clave(s) → archivo de Commons → foco del recorte, con título, artista y año en español.
-- `fetch-art.mjs`: consulta la API de Commons (metadatos y licencia; se guardan en `.cache/meta.json`), **se detiene si alguna obra no es dominio público/CC0**, descarga la miniatura de 720 px (`iiurlwidth=720`; si falla, la de 960 px) a `tools/art/.cache/` (ignorada por git), la recorta alrededor del foco (entre 4:5 y 4:3), la convierte a WebP de 720 px de ancho (calidad 70, bajando hasta ≤ 70 KB) en `apps/web/public/art/<clave-con-guiones>.webp` y regenera el bloque `GENERADO` de `apps/web/src/lib/art.ts`.
+- `fetch-art.mjs`: consulta la API de Commons (metadatos y licencia; se guardan en `.cache/meta.json`), **se detiene si alguna obra no es dominio público/CC0** (salvo `allowLicense`), descarga la miniatura de 720 px (`iiurlwidth=720`; si falla, la de 960 px) a `tools/art/.cache/` (ignorada por git), la recorta alrededor del foco (entre 4:5 y 4:3), la convierte a WebP de 720 px de ancho (calidad 70, bajando hasta ≤ 70 KB) en `apps/web/public/art/<clave-con-guiones>.webp` y regenera el bloque `GENERADO` de `apps/web/src/lib/art.ts`.
 
 ```
 node tools/art/fetch-art.mjs          # todo (varias pasadas hasta completar; reutiliza la caché)
@@ -32,11 +32,30 @@ Un mismo cuadro sirve a varias claves (`keys`; la primera da nombre al archivo).
 
 ## Notas de licencia y reutilizaciones
 
-- Fátima (novena y oración) usa la Virgen del Rosario de Sassoferrato; san Martín de Porres, san Diego de Alcalá de Murillo (no hay imagen libre adecuada del santo). Divina Misericordia y la coronilla usan el hijo pródigo de Rembrandt (la imagen de Kazimirowski es de 1934).
+- Fátima (novena y oración) usa la Virgen del Rosario de Sassoferrato. Divina Misericordia y la coronilla usan el hijo pródigo de Rembrandt (la imagen de Kazimirowski es de 1934).
 - Los libros con retrato usan fotografías o grabados de dominio público (Darío, Garcilaso, Tomás de Kempis, Martí, Teresita con Céline).
 - Guadalupe usa una fotografía CC0 de la imagen de la tilma; santa Teresita, una fotografía de 1895.
-- Las fotos de lienzos «in situ» con licencia CC BY-SA se descartan; solo se aceptan `Public domain`/PD-Art/CC0.
+- Se prefieren `Public domain`/PD-Art/CC0. Una licencia CC BY o CC BY-SA solo se acepta si no hay otra imagen fiel (ver abajo).
 
-## Excepción de licencia (CC BY-SA)
+- San Martín de Porres usa su retrato del siglo XVII (Monasterio de Santa Rosa, Lima). Sin versión HD: la fuente es pequeña.
+- **Nunca** se usa como retrato de un santo un cuadro de otra persona: mejor la tarjeta sin imagen.
 
-Solo una entrada lo usa: `saint:carlo-acutis` (relieve del santuario de Corpus Christi, Covent Garden; foto de AndyScott, CC BY-SA 4.0), porque no existe retrato libre de dominio público. Se marca en `catalog.mjs` con `allowLicense:"CC BY-SA 4.0"`; `fetch-art` solo la acepta si Commons declara exactamente esa licencia. Licencia y autor se guardan en `art.ts`, se muestran en la ficha de la Galería y, al compartir una cita con ese cuadro, el crédito de la imagen incluye «AndyScott, CC BY-SA 4.0» (`creditLine`).
+## Recorte previo (`cut`)
+
+`cut:"x y ancho alto"` (en % del original) aísla a la persona antes de encuadrar: quita marcos, fondos o escenas alrededor. `focus` y `face` se miden sobre el recorte. Estas entradas no tienen versión HD.
+
+## Excepciones de licencia (CC BY y CC BY-SA)
+
+| Clave | Autor en Commons | Licencia |
+|---|---|---|
+| `saint:carlo-acutis` | AndyScott | CC BY-SA 4.0 |
+| `saint:rafael-guizar-y-valencia` | Isaacvp | CC BY-SA 4.0 |
+| `saint:carlos-lwanga-y-companeros` | Wulman83 | CC BY-SA 4.0 |
+| `saint:bartolome-gutierrez` | EnchiladasyZacahuil | CC BY-SA 4.0 |
+| `saint:facundo-y-primitivo` | Parroquia de San Facundo y San Primitivo, Las Quintanillas | CC BY 3.0 |
+| `saint:jose-moscati` | Inviaggio | CC BY-SA 3.0 |
+| `saint:isabel-de-la-trinidad` | Willuconquer | CC BY-SA 3.0 |
+| `saint:maravillas-de-jesus` | José Luiz | CC BY-SA 3.0 |
+| `saint:miguel-febres-cordero` | NN (sin identificar) | CC BY 4.0 |
+
+Se marcan con `allowLicense`; `fetch-art` solo las acepta si Commons declara exactamente esa licencia. Autor y licencia se guardan en `art.ts`, se muestran en la Galería y van en el crédito al compartir una cita con ese cuadro (`creditLine`).

@@ -8,7 +8,7 @@ import type { Suggestion } from '@/lib/search/resolve';
 import { SearchIcon } from '../Icons';
 import { SacredIcon } from '../icons/Sacred';
 
-const ICON: Record<Suggestion['kind'], string> = { book: 'cross', reference: 'cross', prayer: 'hands', novena: 'candle', recent: 'cross' };
+const ICON: Record<Suggestion['kind'], string> = { book: 'cross', reference: 'cross', prayer: 'hands', novena: 'candle', saint: 'star', recent: 'cross' };
 
 export function SearchCombobox({ value, onChange, suggestions, onPick, placeholder, ariaLabel = 'Consulta' }: {
   value: string;

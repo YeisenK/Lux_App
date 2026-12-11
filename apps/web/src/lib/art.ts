@@ -787,8 +787,24 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-juan-diego",
       "saint:juan-diego"
+    ],
+    "src": "/art/saint-juan-diego.webp",
+    "title": "Fiel retrato del venerable Juan Diego",
+    "artist": "Miguel Cabrera",
+    "year": "1752",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MIguel_Cabrera_-_Fiel_retrato_do_vener%C3%A1vel_Juan_Diego.jpg",
+    "license": "Public domain",
+    "focus": "50% 25%",
+    "ratio": 0.799,
+    "poi": [
+      0.52,
+      0.292
+    ]
+  },
+  {
+    "keys": [
+      "novena:san-juan-diego"
     ],
     "src": "/art/novena-san-juan-diego.webp",
     "title": "Retablo de la Virgen de Guadalupe con san Juan Diego",
@@ -1383,20 +1399,54 @@ const ENTRIES: ArtEntry[] = [
   },
   {
     "keys": [
-      "novena:san-martin-de-porres",
-      "saint:martin-de-porres"
+      "saint:faustina-kowalska"
     ],
-    "src": "/art/novena-san-martin-de-porres.webp",
-    "title": "San Diego de Alcalá, hermano lego",
-    "artist": "Bartolomé Esteban Murillo",
-    "year": "h. 1646",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartolome_murillo-diego_de_alcala.JPG",
+    "src": "/art/saint-faustina-kowalska.webp",
+    "title": "Santa Faustina Kowalska",
+    "artist": "Fotografía anónima",
+    "year": "1931",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Faustyna_Kowalska_portrait_(1931).jpg",
     "license": "Public domain",
-    "focus": "50% 40%",
-    "ratio": 1.064,
+    "focus": "50% 30%",
+    "ratio": 0.8,
     "poi": [
-      0.43,
-      0.33
+      0.57,
+      0.358
+    ]
+  },
+  {
+    "keys": [
+      "saint:margarita-maria-alacoque"
+    ],
+    "src": "/art/saint-margarita-maria-alacoque.webp",
+    "title": "Santa Margarita María Alacoque con la imagen del Sagrado Corazón",
+    "artist": "Anónimo",
+    "year": "siglo XIX",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marguerite-Marie_Alacoque.jpg",
+    "license": "Public domain",
+    "focus": "50% 30%",
+    "ratio": 0.804,
+    "poi": [
+      0.47,
+      0.26
+    ]
+  },
+  {
+    "keys": [
+      "saint:martin-de-porres",
+      "novena:san-martin-de-porres"
+    ],
+    "src": "/art/saint-martin-de-porres.webp",
+    "title": "San Martín de Porres (retrato del Monasterio de Santa Rosa, Lima)",
+    "artist": "Anónimo",
+    "year": "siglo XVII",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Martin_de_Porres_huaycan.jpg",
+    "license": "Public domain",
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.258
     ]
   },
   {
@@ -6360,11 +6410,11 @@ const ENTRIES: ArtEntry[] = [
     "artist": "Juan Carreño de Miranda",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Virgen_lactante_con_san_Bernardo_-_Juan_Carre%C3%B1o_de_Miranda.jpg",
     "license": "Public domain",
-    "focus": "35% 22%",
+    "focus": "60% 34%",
     "ratio": 0.8,
     "poi": [
-      0.55,
-      0.169
+      0.6,
+      0.382
     ]
   },
   {
@@ -8122,6 +8172,618 @@ const ENTRIES: ArtEntry[] = [
     "poi": [
       0.57,
       0.379
+    ]
+  },
+  {
+    "keys": [
+      "saint:anscario"
+    ],
+    "src": "/art/saint-anscario.webp",
+    "title": "San Anscario",
+    "artist": "Hans Bornemann",
+    "year": "1457",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bornemann,_Hans_-_St._Ansgar_-_Google_Arts_Project.jpg",
+    "license": "CC0",
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.336
+    ]
+  },
+  {
+    "keys": [
+      "saint:antonio-maria-zaccaria"
+    ],
+    "src": "/art/saint-antonio-maria-zaccaria.webp",
+    "title": "San Antonio María Zaccaria",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonio_Maria_Zaccaria.jpg",
+    "license": "Public domain",
+    "focus": "52% 35%",
+    "ratio": 0.801,
+    "poi": [
+      0.52,
+      0.351
+    ]
+  },
+  {
+    "keys": [
+      "saint:eduvigis-de-silesia"
+    ],
+    "src": "/art/saint-eduvigis-de-silesia.webp",
+    "title": "Santa Eduvigis de Silesia (Códice de Eduvigis)",
+    "artist": "Taller de la corte de Luis I de Liegnitz",
+    "year": "1353",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hedwig_von_Schlesien.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.354
+    ]
+  },
+  {
+    "keys": [
+      "saint:josemaria-escriva"
+    ],
+    "src": "/art/saint-josemaria-escriva.webp",
+    "title": "San Josemaría Escrivá (altar de la Peterskirche, Viena)",
+    "artist": "Fotografía: Jebulon",
+    "year": "2012",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Detail_autel_Jose_Maria_Escriva_de_Balaguer_Peterskirche_Vienna.jpg",
+    "license": "CC0",
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.315
+    ]
+  },
+  {
+    "keys": [
+      "saint:juan-de-kety"
+    ],
+    "src": "/art/saint-juan-de-kety.webp",
+    "title": "Milagro de san Juan de Kety",
+    "artist": "Tadeusz Kuntze",
+    "year": "h. 1767",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tadeusz_Kuntze_-_Miracle_of_St_Jan_Kanty_-_MNK_II-a-448_(377412).jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.54,
+      0.265
+    ]
+  },
+  {
+    "keys": [
+      "saint:maria-goretti"
+    ],
+    "src": "/art/saint-maria-goretti.webp",
+    "title": "Fotografía atribuida a santa María Goretti con su familia",
+    "artist": "Fotografía anónima",
+    "year": "1902",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photograph_of_Saint_Maria_Goretti,_1902.jpg",
+    "license": "Public domain",
+    "focus": "45% 20%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.141
+    ]
+  },
+  {
+    "keys": [
+      "saint:pedro-claver"
+    ],
+    "src": "/art/saint-pedro-claver.webp",
+    "title": "San Pedro Claver (vitral de la iglesia de San José, Macon)",
+    "artist": "Mayer & Co., Múnich",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Joseph_Church_(Macon,_GA)_-_stained_glass,_St._Peter_Claver_%26_St._Vincent_de_Paul,_detail_-_St._Peter_Claver.jpg",
+    "license": "CC0",
+    "focus": "50% 55%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.282
+    ]
+  },
+  {
+    "keys": [
+      "saint:siete-fundadores-servitas"
+    ],
+    "src": "/art/saint-siete-fundadores-servitas.webp",
+    "title": "La Virgen con los siete fundadores de los Siervos de María",
+    "artist": "Agostino Masucci",
+    "year": "1728",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agostino_Masucci_-_The_Madonna_with_the_Seven_Founders_of_the_Servite_Order_-_1977.485_-_Art_Institute_of_Chicago.jpg",
+    "license": "Public domain",
+    "focus": "50% 60%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.43
+    ]
+  },
+  {
+    "keys": [
+      "saint:teresa-de-calcuta"
+    ],
+    "src": "/art/saint-teresa-de-calcuta.webp",
+    "title": "Santa Teresa de Calcuta en Liverpool",
+    "artist": "Fotografía: Noble36",
+    "year": "1980",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kay_Kelly_of_Liverpool_%26_Mother_Teresa_in_1980_(cropped).jpg",
+    "license": "CC0",
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.52,
+      0.401
+    ]
+  },
+  {
+    "keys": [
+      "saint:protomartires-de-roma"
+    ],
+    "src": "/art/saint-protomartires-de-roma.webp",
+    "title": "Las antorchas de Nerón",
+    "artist": "Henryk Siemiradzki",
+    "year": "1882",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henryk_Siemiradzki_-_Pochodnie_Nerona.jpg",
+    "license": "Public domain",
+    "focus": "80% 45%",
+    "ratio": 1.333,
+    "poi": [
+      0.718,
+      0.45
+    ]
+  },
+  {
+    "keys": [
+      "saint:pedro-de-betancur"
+    ],
+    "src": "/art/saint-pedro-de-betancur.webp",
+    "title": "Santo Hermano Pedro (iglesia de Santa Úrsula, Adeje)",
+    "artist": "Fotografía: CanaryIslands",
+    "year": "2025",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santo_Hermano_Pedro_de_Adeje.jpg",
+    "license": "CC0",
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.44,
+      0.23
+    ]
+  },
+  {
+    "keys": [
+      "saint:rafael-guizar-y-valencia"
+    ],
+    "src": "/art/saint-rafael-guizar-y-valencia.webp",
+    "title": "San Rafael Guízar y Valencia (catedral de Córdoba, Veracruz)",
+    "artist": "Fotografía: Isaacvp",
+    "year": "2019",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Escultura_de_San_Rafael_Gu%C3%ADzar_y_Valencia_en_exterior_de_la_Catedral_de_C%C3%B3rdoba,_Veracruz_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.49,
+      0.373
+    ]
+  },
+  {
+    "keys": [
+      "saint:carlos-lwanga-y-companeros"
+    ],
+    "src": "/art/saint-carlos-lwanga-y-companeros.webp",
+    "title": "San Carlos Lwanga bautiza a san Kizito (santuario de Munyonyo)",
+    "artist": "Fotografía: Wulman83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Kizito_being_baptised_by_St._Charles_Lwanga_at_Munyonyo.jpg",
+    "license": "CC BY-SA 4.0",
+    "focus": "60% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.66,
+      0.181
+    ]
+  },
+  {
+    "keys": [
+      "saint:bartolome-gutierrez"
+    ],
+    "src": "/art/saint-bartolome-gutierrez.webp",
+    "title": "Beato Bartolomé Gutiérrez (templo de San Agustín, San Luis Potosí)",
+    "artist": "Fotografía: EnchiladasyZacahuil",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beato_Fray_Bartolom%C3%A9_Gutierrez,_Templo_de_San_Agust%C3%ADn_S.L.P.jpg",
+    "license": "CC BY-SA 4.0",
+    "focus": "50% 40%",
+    "ratio": 0.87,
+    "poi": [
+      0.55,
+      0.2
+    ]
+  },
+  {
+    "keys": [
+      "saint:facundo-y-primitivo"
+    ],
+    "src": "/art/saint-facundo-y-primitivo.webp",
+    "title": "Santos Facundo y Primitivo (imágenes procesionales, Las Quintanillas)",
+    "artist": "Fotografía: Parroquia de San Facundo y San Primitivo, Las Quintanillas",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ss._facundo_y_primitivo.jpg",
+    "license": "CC BY 3.0",
+    "focus": "50% 45%",
+    "ratio": 0.801,
+    "poi": [
+      0.5,
+      0.34
+    ]
+  },
+  {
+    "keys": [
+      "saint:maria-de-jesus-sacramentado"
+    ],
+    "src": "/art/saint-maria-de-jesus-sacramentado.webp",
+    "title": "Santa María de Jesús Sacramentado Venegas",
+    "artist": "Fotografía anónima",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maria_de_Jesus_Sacramentado_Venegas_de_la_Torre.jpg",
+    "license": "Public domain",
+    "focus": "45% 35%",
+    "ratio": 0.839,
+    "poi": [
+      0.38,
+      0.21
+    ]
+  },
+  {
+    "keys": [
+      "saint:luis-y-celia-martin"
+    ],
+    "src": "/art/saint-luis-y-celia-martin.webp",
+    "title": "Santos Luis Martin y Celia Guérin",
+    "artist": "Fotografía anónima",
+    "year": "s. XIX",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collagelouiszeliemartin.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%",
+    "ratio": 1.308,
+    "poi": [
+      0.5,
+      0.28
+    ]
+  },
+  {
+    "keys": [
+      "saint:domingo-savio"
+    ],
+    "src": "/art/saint-domingo-savio.webp",
+    "title": "Santo Domingo Savio",
+    "artist": "Anónimo",
+    "year": "s. XIX",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Life_of_Dominic_Savio_(page_6_crop).jpg",
+    "license": "Public domain",
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.412
+    ]
+  },
+  {
+    "keys": [
+      "saint:pier-giorgio-frassati"
+    ],
+    "src": "/art/saint-pier-giorgio-frassati.webp",
+    "title": "San Pier Giorgio Frassati",
+    "artist": "Fotografía anónima",
+    "year": "h. 1920",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PierGiorgioFrassati-Pr%C3%A9sentation.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.47,
+      0.331
+    ]
+  },
+  {
+    "keys": [
+      "saint:jose-moscati"
+    ],
+    "src": "/art/saint-jose-moscati.webp",
+    "title": "San José Moscati",
+    "artist": "Fotografía: Inviaggio",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Giuseppe_Moscati.jpg",
+    "license": "CC BY-SA 3.0",
+    "focus": "50% 40%",
+    "ratio": 0.885,
+    "poi": [
+      0.52,
+      0.33
+    ]
+  },
+  {
+    "keys": [
+      "saint:claudio-de-la-colombiere"
+    ],
+    "src": "/art/saint-claudio-de-la-colombiere.webp",
+    "title": "San Claudio de la Colombière",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ClaudedelaColombiere.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.66,
+      0.423
+    ]
+  },
+  {
+    "keys": [
+      "saint:gaspar-del-bufalo"
+    ],
+    "src": "/art/saint-gaspar-del-bufalo.webp",
+    "title": "San Gaspar del Búfalo",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GasparddelBuffalo.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.268
+    ]
+  },
+  {
+    "keys": [
+      "saint:bernardita-soubirous"
+    ],
+    "src": "/art/saint-bernardita-soubirous.webp",
+    "title": "Santa Bernardita Soubirous",
+    "artist": "Auguste Billard-Perrin",
+    "year": "1863",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bernadette_Soubirous_en_1863_photo_Billard-Perrin_4.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.48,
+      0.305
+    ]
+  },
+  {
+    "keys": [
+      "saint:maximo-el-confesor"
+    ],
+    "src": "/art/saint-maximo-el-confesor.webp",
+    "title": "San Máximo el Confesor con escenas de su vida",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maksim_ispovednik.jpg",
+    "license": "Public domain",
+    "focus": "50% 45%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.29
+    ]
+  },
+  {
+    "keys": [
+      "saint:luis-orione"
+    ],
+    "src": "/art/saint-luis-orione.webp",
+    "title": "San Luis Orione",
+    "artist": "Fotografía anónima",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cara_Don_Orione.jpg",
+    "license": "Public domain",
+    "focus": "50% 45%",
+    "ratio": 0.884,
+    "poi": [
+      0.5,
+      0.38
+    ]
+  },
+  {
+    "keys": [
+      "saint:catalina-laboure"
+    ],
+    "src": "/art/saint-catalina-laboure.webp",
+    "title": "Santa Catalina Labouré",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catherine_Laboure.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.799,
+    "poi": [
+      0.5,
+      0.471
+    ]
+  },
+  {
+    "keys": [
+      "saint:isabel-ana-seton"
+    ],
+    "src": "/art/saint-isabel-ana-seton.webp",
+    "title": "Santa Isabel Ana Seton",
+    "artist": "Amabilia Filicchi",
+    "year": "1888 (reproducción)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elizabeth_Ann_Seton_portrait_by_Amabilia_Filicchi.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.55,
+      0.282
+    ]
+  },
+  {
+    "keys": [
+      "saint:francisca-javier-cabrini"
+    ],
+    "src": "/art/saint-francisca-javier-cabrini.webp",
+    "title": "Santa Francisca Javier Cabrini",
+    "artist": "Fotografía anónima",
+    "year": "h. 1880",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francesca_Cabrini.JPG",
+    "license": "Public domain",
+    "focus": "45% 35%",
+    "ratio": 0.844,
+    "poi": [
+      0.45,
+      0.27
+    ]
+  },
+  {
+    "keys": [
+      "saint:katharine-drexel"
+    ],
+    "src": "/art/saint-katharine-drexel.webp",
+    "title": "Santa Catalina Drexel",
+    "artist": "Fotografía anónima",
+    "year": "h. 1915",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katharine_Drexel.jpg",
+    "license": "Public domain",
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.181
+    ]
+  },
+  {
+    "keys": [
+      "saint:damian-de-molokai"
+    ],
+    "src": "/art/saint-damian-de-molokai.webp",
+    "title": "San Damián de Molokai",
+    "artist": "Henry L. Chase",
+    "year": "1878",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Father_Damien_in_1878,_HSA.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.864,
+    "poi": [
+      0.52,
+      0.22
+    ]
+  },
+  {
+    "keys": [
+      "saint:isabel-de-la-trinidad"
+    ],
+    "src": "/art/saint-isabel-de-la-trinidad.webp",
+    "title": "Santa Isabel de la Trinidad",
+    "artist": "Fotografía: Willuconquer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Visage_d%27Elisabeth_de_la_Trinit%C3%A9.jpg",
+    "license": "CC BY-SA 3.0",
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.448
+    ]
+  },
+  {
+    "keys": [
+      "saint:maravillas-de-jesus"
+    ],
+    "src": "/art/saint-maravillas-de-jesus.webp",
+    "title": "Santa Maravillas de Jesús (catedral de la Almudena, Madrid)",
+    "artist": "Fotografía: José Luiz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Maravillas_de_Jes%C3%BAs_-_Catedral_de_la_Almudena.JPG",
+    "license": "CC BY-SA 3.0",
+    "focus": "50% 25%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.114
+    ]
+  },
+  {
+    "keys": [
+      "saint:narcisa-de-jesus-martillo-moran"
+    ],
+    "src": "/art/saint-narcisa-de-jesus-martillo-moran.webp",
+    "title": "Santa Narcisa de Jesús",
+    "artist": "Anónimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Narcisa.jpg",
+    "license": "Public domain",
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.5,
+      0.178
+    ]
+  },
+  {
+    "keys": [
+      "saint:miguel-febres-cordero"
+    ],
+    "src": "/art/saint-miguel-febres-cordero.webp",
+    "title": "San Miguel Febres Cordero",
+    "artist": "Autor sin identificar",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hermanomiguel.png",
+    "license": "CC BY 4.0",
+    "focus": "50% 40%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.405
+    ]
+  },
+  {
+    "keys": [
+      "saint:jose-maria-de-yermo-y-parres"
+    ],
+    "src": "/art/saint-jose-maria-de-yermo-y-parres.webp",
+    "title": "San José María de Yermo y Parres",
+    "artist": "Fotografía anónima",
+    "year": "1904",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Jos%C3%A9_de_Yermo_y_los_hermanos_Tritschler.JPG",
+    "license": "Public domain",
+    "focus": "50% 30%",
+    "ratio": 0.799,
+    "poi": [
+      0.54,
+      0.251
+    ]
+  },
+  {
+    "keys": [
+      "saint:carlos-de-foucauld"
+    ],
+    "src": "/art/saint-carlos-de-foucauld.webp",
+    "title": "San Carlos de Foucauld",
+    "artist": "Fotografía anónima",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charles_de_Foucauld.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%",
+    "ratio": 0.8,
+    "poi": [
+      0.53,
+      0.257
+    ]
+  },
+  {
+    "keys": [
+      "saint:juana-de-arco"
+    ],
+    "src": "/art/saint-juana-de-arco.webp",
+    "title": "Santa Juana de Arco",
+    "artist": "Albert Lynch",
+    "year": "1901",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albert_Lynch_-_Jeanne_d%27Arc.png",
+    "license": "Public domain",
+    "focus": "50% 30%",
+    "ratio": 0.8,
+    "poi": [
+      0.46,
+      0.249
     ]
   }
 ];

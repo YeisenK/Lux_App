@@ -23,7 +23,7 @@ import { PKG_ROOT } from './paths';
 
 export const PRAYERS_DIR = join(PKG_ROOT, 'sources', 'prayers');
 export const PRAYERS_PACK_ID = 'prayers.es';
-export const PRAYERS_VERSION = '2026.12.08.3';
+export const PRAYERS_VERSION = '2026.12.10.1';
 export const WEB_PACKS_DIR = join(PKG_ROOT, '..', '..', 'apps', 'web', 'public', 'packs');
 
 export const CATEGORY_ICONS = ['cross', 'sun', 'moon', 'rosary', 'dove', 'heart', 'star', 'candle', 'shield', 'bread', 'family', 'hours', 'book', 'angel', 'crown', 'hands'];

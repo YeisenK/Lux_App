@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "luis-maria-grignion-de-montfort",
+  "spirituality": "Luis María unió la misión popular y la pobreza radical con una devoción mariana que conduce a Cristo. Propuso la consagración total a Jesús por María, y su vida fue itinerante, de predicación sencilla y cuidado de los pobres. Vivió oposición y persecuciones sin perder la alegría.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de san Luis María Grignion de Montfort",
+      "text": "Dios y Padre nuestro,\ntú llamaste a san Luis María a recorrer pueblos y ciudades\nanunciando a Jesucristo con sencillez.\nPor su intercesión, escúchanos.\n\nHaz que nos consagremos a tu Hijo por medio de María,\nque nos lleva siempre a él.\nBendice a los misioneros populares,\na las Hijas de la Sabiduría y a la Compañía de María.\n\nDanos alegría cuando nuestras obras sean destruidas\ny una pobreza que nos acerque a los demás.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "El calvario derribado",
+      "text": "En Pontchâteau cientos de campesinos pasaron quince meses construyendo un gran calvario. Recién terminado, el rey mandó demolerlo, porque los adversarios jansenistas de Montfort lo habían presentado como una fortaleza.\n\nSe cuenta que Luis María solo dio gracias a Dios. No es poca cosa perder lo construido con el esfuerzo de otros. Su respuesta fue seguir adelante sin amargura.",
+      "practice": "Si hoy sufres una pérdida de trabajo o esfuerzo, da gracias por lo que sí quedó y retoma una cosa pequeña."
+    },
+    {
+      "title": "Del camino a París",
+      "text": "A los diecinueve años marchó a pie a París para estudiar teología. En el camino dio su dinero a los pobres, cambió de ropa con ellos y se obligó a vivir de limosna.\n\nSu desprendimiento fue radical y no es un modelo para copiar al pie de la letra. Pero sí plantea una pregunta práctica: ¿qué tengo que me sobra y podría ser de alguien que lo necesita hoy?",
+      "practice": "Separa hoy un objeto o una cantidad pequeña para dárselo a alguien que lo necesite."
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Nació el 31 de enero de 1673 en Montfort-sur-Meu, fue ordenado sacerdote en 1700, fundó en 1715 las Hijas de la Sabiduría y la Compañía de María y murió el 28 de abril de 1716. Pío XII lo canonizó el 20 de julio de 1947."
+    ],
+    "tradition": [
+      "Se cuenta que alguien envenenó su caldo en La Rochelle y evitó una emboscada cambiando de calle; son relatos de la tradición."
+    ],
+    "writings": [
+      "El «Tratado de la verdadera devoción a la Santísima Virgen», «El secreto de María» y «El secreto del Santo Rosario»."
+    ],
+    "devotion": [
+      "Su lema «Totus tuus» fue adoptado por Juan Pablo II."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1913), «Louis-Marie Grignion de Montfort, Saint»",
+      "url": "https://www.newadvent.org/cathen/09384a.htm"
+    },
+    {
+      "label": "Wikipedia en inglés, «Louis de Montfort» (CC BY-SA 4.0; solo para cotejar datos, redacción propia)",
+      "url": "https://en.wikipedia.org/wiki/Louis_de_Montfort"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    }
+  ]
+}

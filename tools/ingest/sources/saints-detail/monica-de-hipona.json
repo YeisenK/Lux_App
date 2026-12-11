@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "monica-de-hipona",
+  "spirituality": "En Mónica la oración es una forma de amar cuando ya no quedan palabras. Intercede, llora, busca consejo y sigue cerca. Su esperanza no se apoya en su influencia, sino en Dios, que sabe esperar.",
+  "prayers": [
+    {
+      "title": "Para pedir la intercesión de santa Mónica",
+      "text": "Dios de misericordia,\nque acogiste las lágrimas de santa Mónica\ny la conversión de su hijo Agustín,\nescucha a quienes hoy rezan\npor un hijo, un esposo o un amigo alejado.\n\nPor su intercesión,\ndanos paciencia sin amargura,\npalabras oportunas y silencios a tiempo,\ny la certeza de que tú amas a los nuestros\nmás de lo que nosotros sabemos amarlos.\n\nPor Jesucristo, nuestro Señor. Amén.",
+      "nature": "lux"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Hablar menos de Dios, hablar más con Dios",
+      "text": "Mónica insistió, argumentó y buscó a quien pudiera convencer a Agustín. Un obispo le dio otro consejo: que siguiera rezando.\n\nCuando alguien querido se aleja de la fe, es fácil que cada conversación se convierta en un pleito. Mónica no renunció a la verdad, pero aprendió a confiar su hijo a Dios. Lo suyo no fue resignación: lo siguió al otro lado del mar.",
+      "practice": "Escribe el nombre de una persona que te preocupa y reza por ella a la misma hora durante nueve días."
+    },
+    {
+      "title": "Lo único que pidió",
+      "text": "Al morir lejos de su tierra, Mónica no reclamó un sepulcro en su patria. Solo pidió que la recordaran ante el altar.\n\nDespués de tantos años, sabía qué era lo importante. La Eucaristía une a quienes la muerte o la distancia separan.",
+      "practice": "En la próxima Misa, recuerda por su nombre a un difunto de tu familia."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Solo os pido que, dondequiera que estéis, os acordéis de mí ante el altar del Señor.",
+      "source": {
+        "label": "San Agustín, «Confesiones» IX, 11, 27 (palabras de santa Mónica; traducción de Lux del latín)"
+      }
+    },
+    {
+      "text": "Es imposible que se pierda el hijo de esas lágrimas.",
+      "source": {
+        "label": "San Agustín, «Confesiones» III, 12, 21 (respuesta de un obispo a santa Mónica; traducción de Lux del latín)"
+      }
+    }
+  ],
+  "certainty": {
+    "documented": [
+      "Lo esencial de su vida lo cuenta su hijo, san Agustín, en las «Confesiones».",
+      "Murió en Ostia en el año 387."
+    ],
+    "writings": [
+      "No dejó escritos. Sus palabras nos llegan a través de san Agustín."
+    ],
+    "devotion": [
+      "Se la invoca especialmente por los hijos alejados y por las madres. En 1850 nació en París una asociación de madres cristianas bajo su patrocinio."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Catholic Encyclopedia (1907-1913), «Monica, Saint»",
+      "url": "https://www.newadvent.org/cathen/10482a.htm"
+    },
+    {
+      "label": "Pablo VI, motu proprio «Mysterii paschalis» (14-II-1969): Normas universales y Calendario Romano General (rango de la celebración, con las inscripciones posteriores de la Congregación para el Culto Divino)",
+      "url": "https://www.vatican.va/content/paul-vi/es/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"
+    },
+    {
+      "label": "San Agustín, «Confesiones», libros III, V y IX (texto latino incluido en la biblioteca de Lux)"
+    }
+  ]
+}

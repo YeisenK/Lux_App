@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api as realApi, type SyncApi } from '../account/api';
-import { AppDb } from '../db';
+import { AppDb, type SaintCompanionRow } from '../db';
 import { runCycle, countPending } from './engine';
 import { applyRecords, countPersonal, diffLocal, scanLocal } from './local';
 import { createMockServer, type MockServer } from './mockServer';
@@ -389,6 +389,49 @@ describe('cerrar sesión', () => {
     expect(forced).toEqual({ ok: true });
     expect(await d.db.bookmarks.count()).toBe(0);
   }, 10_000);
+});
+
+describe('santos que te acompañan', () => {
+  const row = (id: string, extra: object = {}): SaintCompanionRow => ({ id, saintId: 'san-jose', name: 'San José', relation: 'year' as const, from: '2026-01-01', to: '2026-12-31', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', ...extra });
+
+  it('dos dispositivos con elecciones distintas conservan ambas', async () => {
+    const a1 = device(server), a2 = device(server);
+    await a1.register('a@x.es');
+    await a2.login('a@x.es');
+    await a1.db.saintCompanions.put(row('year-1'));
+    await a2.db.saintCompanions.put(row('year-2', { saintId: 'santa-teresa', name: 'Santa Teresa', createdAt: '2026-03-01T00:00:00.000Z', updatedAt: '2026-03-01T00:00:00.000Z' }));
+    await cycle(a1, '1');
+    await cycle(a2, '1');
+    await cycle(a1, '1');
+    expect((await a1.db.saintCompanions.toArray()).map((x) => x.id).sort()).toEqual(['year-1', 'year-2']);
+    expect((await a2.db.saintCompanions.toArray()).map((x) => x.id).sort()).toEqual(['year-1', 'year-2']);
+  });
+
+  it('un servidor antiguo que rechaza la tabla no la marca como enviada y se reintenta después', async () => {
+    const d = device(server);
+    await d.register('a@x.es');
+    server.unknownTables.add('saintCompanions');
+    await d.db.saintCompanions.put(row('year-1'));
+    const r1 = await cycle(d, '1');
+    expect(r1.rejected).toBe(1);
+    expect(loadState(d.storage, '1').map['saintCompanions:year-1']).toBeUndefined();
+    expect(await d.db.saintCompanions.count()).toBe(1);
+    expect((await countPending({ db: d.db, storage: d.storage, userId: '1' }))).toBe(1);
+    server.unknownTables.clear();
+    const r2 = await cycle(d, '1');
+    expect(r2.pushed).toBe(1);
+    expect(server.recordsOf('a@x.es').get('saintCompanions:year-1')).toBeTruthy();
+  });
+
+  it('cerrar sesión borra santos y fichas descargadas', async () => {
+    const d = device(server);
+    await d.db.saintCompanions.put(row('year-1'));
+    await d.db.saintDetails.put({ id: 'san-jose', detail: { format: 1, id: 'san-jose', version: '1', prayers: [], reflections: [], certainty: { documented: [] }, sources: [] }, savedAt: '2026-01-01T00:00:00.000Z' });
+    const { wipePersonal } = await import('./local');
+    await wipePersonal(d.db, d.storage);
+    expect(await d.db.saintCompanions.count()).toBe(0);
+    expect(await d.db.saintDetails.count()).toBe(0);
+  });
 });
 
 describe('modo off', () => {
