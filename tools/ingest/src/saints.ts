@@ -19,7 +19,7 @@ export const SAINT_DETAIL_DIR = join(PKG_ROOT, 'sources', 'saints-detail');
 /** Destino publicado de las fichas ampliadas (`content/saints/<id>.json`; las imágenes van en `img/`). */
 export const CONTENT_SAINTS_DIR = join(CONTENT_DIR, 'saints');
 export const SAINTS_PACK_ID = 'saints.es';
-export const SAINTS_VERSION = '2026.12.11';
+export const SAINTS_VERSION = '2026.12.11.1';
 
 const PROFILE_FACETS = ['virtues', 'situations', 'interests', 'witness', 'spirituality'] as const;
 const PROFILE_TEXT_MAX = 280;
@@ -213,9 +213,9 @@ export function validateProfiles(profiles: Map<string, SaintProfile>, saintIds: 
     }
     const labels = new Set<SaintTag>();
     for (const facet of PROFILE_FACETS) {
-      const values = p[facet] ?? [];
+      const values = p[facet];
       if (!Array.isArray(values)) {
-        err(`${facet} debe ser una lista`);
+        err(`${facet} debe ser una lista (vacía si no hay ninguna)`);
         continue;
       }
       const vocab = SAINT_FACETS[facet] as Record<string, string>;

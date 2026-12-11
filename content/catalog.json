@@ -2,7 +2,7 @@
   "format": 1,
   "name": "Libre Biblia — repositorio oficial",
   "homepage": "https://github.com/YeisenK/Lux_App",
-  "updatedAt": "2026-12-11T00:00:00.000Z",
+  "updatedAt": "2026-12-11-1T00:00:00.000Z",
   "packs": [
     {
       "id": "audio.oraciones.fraile",
@@ -853,13 +853,13 @@
     {
       "id": "saints.es",
       "kind": "saints",
-      "version": "2026.12.11",
+      "version": "2026.12.11.1",
       "title": "Santoral",
       "description": "Santos del Calendario Romano General, del Propio de México y santos hispanos y latinoamericanos, con biografías y fuentes, en español.",
       "language": "es",
       "url": "packs/saints.es.json.gz",
-      "bytes": 445217,
-      "sha256": "f29933ee21ff53e330563d91c6742071915e23e74dbd5f9251767118532f6a16",
+      "bytes": 445236,
+      "sha256": "f8d9a76c3be1eaa4d73f3ecd8d76879bbbb74b7068fb6689715085b94e024a3b",
       "authority": "devotional",
       "collection": "Santoral",
       "source": {
@@ -867,7 +867,7 @@
         "license": "CC BY-SA 4.0 (textos propios); datos históricos de dominio público o de fuentes citadas en cada ficha.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/saints",
-        "retrievedAt": "2026-12-11T00:00:00.000Z",
+        "retrievedAt": "2026-12-11-1T00:00:00.000Z",
         "notes": "Biografías redactadas a partir de las fuentes de cada santo; las fichas con unverified muestran un aviso. No es texto litúrgico oficial."
       }
     },

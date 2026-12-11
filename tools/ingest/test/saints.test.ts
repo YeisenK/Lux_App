@@ -174,6 +174,10 @@ describe('perfiles (loadProfiles y validateProfiles)', () => {
   it('los ids van dentro de cada vocabulario', () => {
     expect(check(profile({ virtues: ['humildad', 'zzz' as never] }))).toContain('perfil a: virtues: id fuera del vocabulario «zzz»');
   });
+  it('toda faceta es una lista, aunque esté vacía: la app las recorre sin más', () => {
+    const { witness: _, ...rest } = profile();
+    expect(check(rest as SaintProfile).join()).toContain('witness debe ser una lista');
+  });
   it('los ids no se repiten', () => {
     expect(check(profile({ virtues: ['humildad', 'humildad'] }))).toContain('perfil a: virtues: id repetido «humildad»');
   });

@@ -21,9 +21,16 @@ export interface SaintCatalog {
   empty: boolean;
 }
 
+/** Un paquete instalado puede traer un perfil sin alguna faceta: se completa con listas vacías. */
+function normalizeProfile(s: Saint): Saint {
+  const p = s.profile;
+  if (!p) return s;
+  return { ...s, profile: { ...p, virtues: p.virtues ?? [], situations: p.situations ?? [], interests: p.interests ?? [], witness: p.witness ?? [], spirituality: p.spirituality ?? [], evidence: p.evidence ?? {} } };
+}
+
 export function buildSaintCatalog(packs: SaintsPack[]): SaintCatalog {
   const byId = new Map<string, Saint>();
-  for (const p of packs) for (const s of p.saints) byId.set(s.id, s);
+  for (const p of packs) for (const s of p.saints) byId.set(s.id, normalizeProfile(s));
   const saints = [...byId.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'));
   const byDate = new Map<string, Saint[]>();
   for (const s of saints) {

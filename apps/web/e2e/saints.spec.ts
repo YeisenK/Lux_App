@@ -69,6 +69,19 @@ test('el descubrimiento se puede omitir entero, volver atrás y justifica lo que
   await expect(page.getByRole('button', { name: 'Borrar mis respuestas' })).toBeVisible();
 });
 
+test('el descubrimiento funciona con todas las respuestas marcadas', async ({ page }) => {
+  await page.goto('/santos/descubrir/');
+  await page.getByRole('button', { name: 'Comenzar' }).click();
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.getByText(`Paso ${i} de 5`)).toBeVisible();
+    for (const chip of await page.locator('fieldset button').all()) await chip.click();
+    await page.getByRole('button', { name: i === 5 ? 'Ver sugerencias' : 'Continuar' }).click();
+  }
+  await expect(page.getByTestId('discover-results')).toContainText('Por qué te lo sugerimos');
+  await page.getByRole('button', { name: 'Conocer a otros' }).click();
+  expect(await page.getByTestId('suggestion').count()).toBeGreaterThanOrEqual(3);
+});
+
 test('cambiar el santo del año deja el anterior en el historial y no toca la confirmación', async ({ page }) => {
   await choose(page, 'monica-de-hipona', 'Es mi santo de confirmación');
   await choose(page, 'san-jose', 'Elegir como santo del año');
