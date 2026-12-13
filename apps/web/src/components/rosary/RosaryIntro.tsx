@@ -10,7 +10,7 @@ import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { useSettings } from '@/hooks/useSettings';
 import { isValidTimeZone } from '@/lib/daily/date';
 import { mysteriesOf } from '@/lib/prayers/catalog';
-import { SET_ORDER, mysteryHeading, optionsFromSettings, todaySet } from '@/lib/rosary/flow';
+import { SET_ORDER, isSoulsExtra, mysteryHeading, optionsFromSettings, soulsModeOf, todaySet, withSouls, type SoulsMode } from '@/lib/rosary/flow';
 import { createSession, planResume, realignSession } from '@/lib/rosary/sessions';
 import { Markdown } from '../Markdown';
 import { ChevronRight } from '../Icons';
@@ -26,9 +26,12 @@ export function RosaryIntro() {
   const catalog = usePrayerCatalog();
   const active = useActiveRosary();
   // ?set=joyful|luminous|sorrowful|glorious abre directamente esos misterios (p. ej. desde Orar).
-  const setParam = useSearchParams().get('set');
+  const sp = useSearchParams();
+  const setParam = sp.get('set');
+  // ?difuntos=1|velorio llega desde «En memoria»: el Rosario se ofrece por los difuntos.
+  const [souls, setSouls] = useState<SoulsMode>(() => soulsModeOf(sp.get('difuntos')));
   const [picked, setPicked] = useState<MysterySet | null>(SET_ORDER.includes(setParam as MysterySet) ? (setParam as MysterySet) : null);
-  const [intention, setIntention] = useState('');
+  const [intention, setIntention] = useState(() => (soulsModeOf(sp.get('difuntos')) !== 'off' ? 'Por los fieles difuntos' : ''));
   const [busy, setBusy] = useState(false);
   const [confirmNew, setConfirmNew] = useState(false);
   const [moreOptions, setMoreOptions] = useState(false);
@@ -50,7 +53,7 @@ export function RosaryIntro() {
   const set = picked ?? today;
   const info = rosary.sets.find((s) => s.set === set);
   const mysteries = mysteriesOf(rosary, set);
-  const opts = optionsFromSettings(settings);
+  const opts = withSouls(optionsFromSettings(settings), souls);
   const session = active.data ?? null;
   const plan = session ? planResume(session, rosary, opts) : null;
   const weekday = new Intl.DateTimeFormat('es', { weekday: 'long', ...(settings.timeZone && isValidTimeZone(settings.timeZone) ? { timeZone: settings.timeZone } : {}) }).format(new Date());
@@ -91,6 +94,7 @@ export function RosaryIntro() {
         <button type="button" disabled={busy} onClick={() => void start()} className={`flex min-h-[88px] w-full items-center justify-center rounded-3xl px-6 text-[1.35rem] font-bold disabled:opacity-60 ${session && plan?.kind === 'resume' ? 'border-2 border-fg' : primaryBtn}`}>
           Comenzar el Rosario de hoy
         </button>
+        {souls !== 'off' && <p className="mt-3 text-center text-[1rem]">Por los difuntos: {souls === 'velorio' ? 'Rosario de velorio' : 'con «Dales, Señor, el descanso eterno»'}.</p>}
         <div className="mt-6 flex flex-col gap-3">
           <button
             type="button"
@@ -221,13 +225,25 @@ export function RosaryIntro() {
         )}
       </Section>
 
+      <Section title="Por los difuntos">
+        <Segmented
+          label="Rosario por los difuntos"
+          value={souls}
+          options={[{ value: 'off', label: 'No' }, { value: 'jaculatoria', label: 'Con jaculatoria' }, { value: 'velorio', label: 'De velorio' }]}
+          onChange={setSouls}
+        />
+        <p className="mt-2 px-1 text-[13px] text-muted" data-testid="souls-help">
+          {souls === 'off' ? 'Puedes ofrecer este Rosario por quienes nos precedieron.' : souls === 'jaculatoria' ? 'Tras cada misterio: «Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Descansen en paz. Amén».' : 'Como en los velorios y novenarios: una oración por el difunto al comenzar, el «Descanso eterno» tras cada misterio y el De profundis al final.'}
+        </p>
+      </Section>
+
       <Section title="Ajustes del rezo">
         <MissingVoiceCard voice={settings.prayerVoice} className="mb-3" />
         <ListGroup>
           <Toggle checked={settings.rosaryLatin} onChange={(v) => update({ rosaryLatin: v })} label="Rezar en latín" detail="Oraciones y misterios en latín, con su audio; los pasajes y las reflexiones siguen en español" />
           <Toggle checked={settings.rosaryPassages} onChange={(v) => update({ rosaryPassages: v })} label="Leer el pasaje bíblico" detail="Al comenzar cada misterio" />
           <Toggle checked={settings.rosaryReflections} onChange={(v) => update({ rosaryReflections: v })} label="Reflexión breve" detail="Un momento de meditación en cada misterio" />
-          {rosary.extras.map((e) => (
+          {rosary.extras.filter((e) => !isSoulsExtra(e.id)).map((e) => (
             <Toggle key={e.id} checked={settings.rosaryExtras.includes(e.id)} onChange={(v) => toggleExtra(e.id, v)} label={e.title} detail={e.note ?? (e.place === 'after_decade' ? 'Al terminar cada decena' : e.place === 'final' ? 'Al final del Rosario' : 'Al comienzo')} />
           ))}
           {settings.prayerVoice !== null && <Toggle checked={settings.rosaryAutoplay} onChange={(v) => update({ rosaryAutoplay: v })} label="Avanzar solo con la voz" detail="Al terminar cada oración pasa a la siguiente" />}

@@ -63,8 +63,10 @@ ErrorDocument 404 __LUX_BASE__/404.html
   #   raw.githubusercontent.com y cdn.jsdelivr.net  catálogo y paquetes de contenido, fondos de pantalla (con sha256)
   #   commons/upload/thumb.wikimedia.org             cuadros en alta calidad y miniaturas de santuarios
   #   tile.openstreetmap.org                         teselas del mapa de santuarios
+  #   www.gstatic.com                                Google Cast: emisor (transmitir a la tele) y receptor /cast/
+  #   media-src data:                                el receptor de la tele reproduce los clips de voz como data:
   # Si añades un repositorio de paquetes en otro dominio, añádelo a connect-src (y a img-src si sirve imágenes).
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://raw.githubusercontent.com https://cdn.jsdelivr.net; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob:; child-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://raw.githubusercontent.com https://cdn.jsdelivr.net; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://www.gstatic.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob:; child-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
 
   # Caché: los recursos con hash son inmutables; el service worker y el HTML se revalidan siempre.
   <FilesMatch "\.(html|webmanifest)$">

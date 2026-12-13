@@ -20,6 +20,11 @@ export function commonsKey(url: string): string {
   return name.replace(/_/g, ' ').normalize('NFC').toLowerCase().trim();
 }
 
+/** Identificador de una obra en la URL de la Galería: el nombre de su archivo («/lux/art/saint-juan.webp» → «saint-juan»). */
+export const workSlug = (src: string): string => src.split(/[?#]/)[0]!.split('/').pop()!.replace(/\.\w+$/, '');
+/** La Galería abierta en esa obra. */
+export const galleryHref = (src: string): string => `/galeria/?obra=${encodeURIComponent(workSlug(src))}`;
+
 export function mergeGallery(base: GalleryWork[], walls: Wallpaper[]): GalleryWork[] {
   const byKey = new Map<string, Wallpaper>();
   for (const w of walls) byKey.set(commonsKey(w.sourceUrl), w);

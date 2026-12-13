@@ -60,6 +60,7 @@ jobs:
           NEXT_PUBLIC_ACCOUNTS: required
           NEXT_PUBLIC_BASE_PATH: ${{ inputs.base_path }}
           NEXT_PUBLIC_ART_HD: "1"
+          NEXT_PUBLIC_CAST_APP_ID: ${{ vars.CAST_APP_ID || secrets.CAST_APP_ID }}
         run: pnpm --filter @bc/web build
 
       - name: Preparar la API y juntarla con la web en dist-hostinger/

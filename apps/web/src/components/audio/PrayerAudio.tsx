@@ -87,7 +87,7 @@ export function PrayerAudioButton({ clipKey: baseKey, autoPlay, onEnded, repeat 
       className={`tap relative inline-grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sunken text-accent transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${loading ? 'animate-pulse' : ''} ${className}`}
     >
       <span className="absolute inset-0" aria-hidden>
-        <ProgressRing value={mine ? audio.progress : 0} size={48} stroke={3} />
+        <ProgressRing value={mine ? audio.progress : 0} size={48} stroke={3} fluid />
       </span>
       <span className="relative">{playing ? <PauseIcon size={20} /> : <PlayIcon size={20} />}</span>
     </button>

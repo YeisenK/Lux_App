@@ -138,3 +138,32 @@ describe('tope de notificaciones pendientes', () => {
     expect(plan).toHaveLength(7);
   });
 });
+
+describe('avisos de En memoria', () => {
+  const now = new Date(at('2026-03-01', '06:00'));
+  const memorialFor = (iso: string) => (iso === '2026-03-03' ? [{ name: 'Rosa', years: 7 }] : iso === '2026-03-05' ? [{ name: 'Juan', years: null }, { name: 'Ana', years: 2 }] : []);
+  const plan = (extra: Partial<LiturgicalSettings>) => buildLiturgicalPlan({ now, days: 7, settings: { timeZone: TZ, notifyMemorials: true, notifyMemorialsTime: '09:15', ...extra } as LiturgicalSettings, memorialFor });
+
+  it('apagado por defecto', async () => {
+    expect(await buildLiturgicalPlan({ now, days: 7, settings: { timeZone: TZ }, memorialFor })).toEqual([]);
+  });
+  it('genérico por defecto: no dice el nombre', async () => {
+    const p = await plan({});
+    expect(p.map((x) => [localDay(x), x.kind])).toEqual([['2026-03-03', 'memorial'], ['2026-03-05', 'memorial']]);
+    expect(p[0]!.at.toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' })).toBe('09:15');
+    expect(p[0]!.path).toBe('/en-memoria/');
+    for (const x of p) expect(`${x.title} ${x.body}`).not.toMatch(/Rosa|Juan|Ana|años/);
+    expect(p[1]!.title).toMatch(/personas/);
+  });
+  it('con nombres: nombre y años si se saben', async () => {
+    const p = await plan({ notifyMemorialsNames: true });
+    expect(p[0]!.title).toBe('Hoy recordamos a Rosa 🕯️');
+    expect(p[0]!.body).toMatch(/7 años/);
+    expect(p[1]!.title).toBe('Hoy recordamos a Juan y Ana 🕯️');
+    expect(p[1]!.body).not.toMatch(/años/);
+  });
+  it('víspera: un solo aviso al día, gana el de hoy', async () => {
+    const p = await plan({ notifyMemorialsEve: true });
+    expect(p.map((x) => [localDay(x), x.title.startsWith('Mañana')])).toEqual([['2026-03-02', true], ['2026-03-03', false], ['2026-03-04', true], ['2026-03-05', false]]);
+  });
+});

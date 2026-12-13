@@ -6,12 +6,15 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { PACK_FORMAT_VERSION, assertPack, parseReference, type Catalog, type CatalogEntry, type DailyEntry, type DailyPack } from '@bc/shared';
+import { PACK_FORMAT_VERSION, assertPack, liturgicalDay, parseReference, type Catalog, type CatalogEntry, type DailyEntry, type DailyPack } from '@bc/shared';
 import { readCatalog, upsertCatalogEntries, writePack } from './catalog';
 import { CATALOG_FILE, CONTENT_DIR, PACKS_DIR, PKG_ROOT } from './paths';
 
 export const DAILY_DIR = join(PKG_ROOT, 'sources', 'daily');
-export const DAILY_FILES = ['ciclo-01-mar.md', 'ciclo-04-jun.md', 'ciclo-07-sep.md', 'ciclo-10-dic.md'];
+export const DAILY_FILES = ['ciclo-01-mar.md', 'ciclo-04-jun.md', 'ciclo-07-sep.md', 'ciclo-10-dic.md', 'fiestas-moviles.md'];
+/** Prefijo de las entradas de fiestas móviles: `date` = `@<id de la celebración>` (ver `liturgicalDay`). */
+export const FEAST_PREFIX = '@';
+export const isFeastEntry = (date: string) => date.startsWith(FEAST_PREFIX);
 export const DRAFTS_DIR = join(CONTENT_DIR, 'drafts');
 export const DAILY_ID = 'daily.ciclo-tematico';
 
@@ -22,11 +25,11 @@ const wc = (s: string) => (s.match(/\S+/g) ?? []).length;
 /** Parsea un .md del ciclo. Lanza error con la fecha ante entradas mal formadas. */
 export function parseDailyMarkdown(md: string, file?: string): ParsedDaily[] {
   const out: ParsedDaily[] = [];
-  const parts = md.replace(/\r\n/g, '\n').split(/^## (?=\d{2}-\d{2} · )/m).slice(1);
+  const parts = md.replace(/\r\n/g, '\n').split(/^## (?=(?:\d{2}-\d{2}|@[a-z0-9-]+) · )/m).slice(1);
   for (const part of parts) {
     const nl = part.indexOf('\n');
     const head = part.slice(0, nl);
-    const hm = /^(\d{2}-\d{2}) · (.+)$/.exec(head.trim());
+    const hm = /^(\d{2}-\d{2}|@[a-z0-9-]+) · (.+)$/.exec(head.trim());
     if (!hm) throw new Error(`Encabezado inválido: ${head}`);
     const date = hm[1]!;
     const body = part.slice(nl + 1);
@@ -62,13 +65,28 @@ export function allDates(): string[] {
   return dim.flatMap((n, m) => Array.from({ length: n }, (_, d) => `${String(m + 1).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`));
 }
 
+/** Ids de las celebraciones que existen en los calendarios general y de México (años 2024-2040). */
+export function knownCelebrationIds(): Set<string> {
+  const ids = new Set<string>();
+  for (const calendar of ['general', 'mx']) for (let y = 2024; y <= 2040; y++) {
+    for (let t = Date.UTC(y, 0, 1); t < Date.UTC(y + 1, 0, 1); t += 86400000) {
+      const d = liturgicalDay(new Date(t).toISOString().slice(0, 10), { calendar });
+      if (d.celebration) ids.add(d.celebration.id);
+      for (const o of d.others) ids.add(o.id);
+    }
+  }
+  return ids;
+}
+
 /** Validación estructural y editorial; devuelve la lista de errores (vacía si todo bien). */
-export function validateDaily(entries: DailyEntry[], opts: { strictWords?: boolean } = {}): string[] {
+export function validateDaily(entries: DailyEntry[], opts: { strictWords?: boolean; feastIds?: ReadonlySet<string> } = {}): string[] {
   const errs: string[] = [];
   const seen = new Set<string>();
   const dates = new Set(allDates());
   for (const e of entries) {
-    if (!dates.has(e.date)) errs.push(`${e.date}: fecha no válida`);
+    if (isFeastEntry(e.date)) {
+      if (opts.feastIds && !opts.feastIds.has(e.date.slice(1))) errs.push(`${e.date}: celebración desconocida`);
+    } else if (!dates.has(e.date)) errs.push(`${e.date}: fecha no válida`);
     if (seen.has(e.date)) errs.push(`${e.date}: fecha duplicada`);
     seen.add(e.date);
     for (const k of ['title', 'theme', 'ref', 'context', 'reflection', 'prayer'] as const) if (!e[k]?.trim()) errs.push(`${e.date}: «${k}» vacío`);
@@ -83,7 +101,8 @@ export function validateDaily(entries: DailyEntry[], opts: { strictWords?: boole
   }
   for (const d of dates) if (!seen.has(d)) errs.push(`${d}: falta la fecha`);
   const byRef = new Map<string, string[]>();
-  for (const e of entries) byRef.set(e.ref, [...(byRef.get(e.ref) ?? []), e.date]);
+  // Las fiestas móviles pueden repetir una cita del ciclo (caen cada año en una fecha distinta).
+  for (const e of entries) if (!isFeastEntry(e.date)) byRef.set(e.ref, [...(byRef.get(e.ref) ?? []), e.date]);
   for (const [r, ds] of byRef) if (ds.length > 1) errs.push(`Cita repetida «${r}»: ${ds.join(', ')}`);
   return errs;
 }
@@ -134,7 +153,7 @@ export function runCheck(opts: { from?: string; to?: string; quiet?: boolean } =
     if (!main.error) console.log(`  TEXTO: ${main.text}`);
     console.log(`  REFL: ${firstSentence(e.reflection)}`);
   }
-  const verr = validateDaily(entries, { strictWords: true });
+  const verr = validateDaily(entries, { strictWords: true, feastIds: knownCelebrationIds() });
   for (const v of verr) console.log(`  !! VALIDACIÓN ${v}`);
   nerr += verr.length;
   console.log(`\n${entries.length} entradas; ${nerr} errores.`);
@@ -152,7 +171,7 @@ export function buildDailyPack(entries: DailyEntry[], originalSha256: string, re
     format: PACK_FORMAT_VERSION, kind: 'daily', id: DAILY_ID, version: retrievedAt.slice(0, 10).replace(/-/g, '.'),
     meta: {
       title: 'Ciclo temático — versículo del día',
-      description: 'Un pasaje bíblico para cada día del año (366), con contexto, reflexión, preguntas para meditar y oración. Contenido devocional propio de Lux, no Magisterio.',
+      description: 'Un pasaje bíblico para cada día del año (366) y para las fiestas móviles (Semana Santa, Pascua, Pentecostés, Cristo Rey…), con contexto, reflexión, preguntas para meditar y oración. Contenido devocional propio de Lux, no Magisterio.',
       authority: 'devotional', language: 'es', status: 'reviewed',
       source: {
         name: 'Lux — ciclo temático del versículo del día', license: 'CC BY-SA 4.0',
@@ -165,7 +184,7 @@ export function buildDailyPack(entries: DailyEntry[], originalSha256: string, re
 
 export function runPack(): { bytes: number; sha256: string; file: string } {
   const entries = loadDailyEntries();
-  const errs = validateDaily(entries, { strictWords: true });
+  const errs = validateDaily(entries, { strictWords: true, feastIds: knownCelebrationIds() });
   if (errs.length) throw new Error('Validación con errores:\n' + errs.join('\n'));
   const concat = DAILY_FILES.map((f) => readFileSync(join(DAILY_DIR, f))).reduce((h, b) => h.update(b), createHash('sha256')).digest('hex');
   // Fecha de obtención determinista: se conserva la del catálogo si el contenido no cambió.

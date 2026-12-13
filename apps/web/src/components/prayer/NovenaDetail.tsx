@@ -2,7 +2,8 @@
 /** /novena/?id=<id>[&day=N]: introducción, día de la novena, progreso y navegación entre días. */
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useQuery } from '@tanstack/react-query';
 import { NATURE_HELP, NATURE_LABEL, NOVENA_GROUP_LABEL, type Novena, type PrayerStep } from '@bc/shared';
 import { useDefaultVersion, useVersions } from '@/hooks/useBible';
@@ -126,6 +127,12 @@ export function NovenaDetail() {
   const progress = useNovenaProgress(id);
   const fav = useIsFavorite(`novena:${id}`);
   const [intention, setIntention] = useState('');
+  // ?en=<id> llega desde «En memoria»: la intención se rellena con el nombre (el nombre no viaja en la URL).
+  const memorialId = sp.get('en');
+  const memorial = useLiveQuery(async () => (memorialId ? ((await getDb().memorials.get(memorialId)) ?? null) : null), [memorialId]);
+  useEffect(() => {
+    if (memorial) setIntention((cur) => cur || `Por ${memorial.name}`);
+  }, [memorial]);
   const [confirm, setConfirm] = useState<null | 'restart' | 'abandon'>(null);
   const [busy, setBusy] = useState(false);
   const [schedule, setSchedule] = useState(false);
@@ -178,6 +185,8 @@ export function NovenaDetail() {
   // ── Vista de un día ───────────────────────────────────────────────
   if (inDay) {
     const d = novena.days.find((x) => x.day === dayParam) ?? novena.days[dayParam - 1]!;
+    // Textos con «N.» (novenas por los difuntos, por un enfermo…): se dice el nombre de la persona.
+    const sayName = /\bN\.(?=[\s,;:)]|$)/.test(JSON.stringify([novena.opening, d, novena.closing]));
     const isDone = !!p?.done[dayParam];
     const suggested = p && running ? calendarDay(p, total, today) : null;
     const finish = async () => {
@@ -190,6 +199,7 @@ export function NovenaDetail() {
     return (
       <div className="mx-auto max-w-read">
         <ArtHeader artKey={`novena:${id}`} back={href()} eyebrow={`${novena.title} · Día ${dayParam} de ${total}`} title={d.title ?? `Día ${dayParam}`} actions={actions} meta={p ? <NineDays className="text-white" done={p.done} current={dayParam} total={total} look={settings.rosaryLook} /> : undefined} />
+        {sayName && <p className="mb-5 rounded-lg bg-sunken px-4 py-3 text-[14px]" data-testid="say-name">Donde el texto dice «N.», di el nombre de la persona{p?.intention ? <> ({p.intention.replace(/^Por /, '')})</> : null}.</p>}
         <div className="mb-6 flex items-center gap-1.5" role="group" aria-label="Días de la novena">
           {novena.days.map((x) => (
             <Link key={x.day} href={href(x.day)} aria-label={`Día ${x.day}${p?.done[x.day] ? ' (hecho)' : ''}`} aria-current={x.day === dayParam ? 'page' : undefined} className={`tap grid h-9 min-w-0 flex-1 place-items-center rounded-full text-[12px] font-semibold ring-1 ${x.day === dayParam ? 'bg-fg text-bg ring-fg' : p?.done[x.day] ? 'bg-ok/15 text-ok ring-ok/30' : 'bg-surface ring-line'}`}>

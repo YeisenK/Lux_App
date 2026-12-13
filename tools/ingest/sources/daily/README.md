@@ -5,7 +5,10 @@
 Naturaleza del contenido: `devotional` (ayuda para la oración personal; **no es Magisterio** ni comentario autorizado). El texto bíblico NO se copia aquí: la app lo toma de la Biblia instalada por el usuario.
 
 ## Archivos
-`ciclo-01-mar.md` (1 ene – 31 mar, incluye 29 feb), `ciclo-04-jun.md`, `ciclo-07-sep.md`, `ciclo-10-dic.md`.
+`ciclo-01-mar.md` (1 ene – 31 mar, incluye 29 feb), `ciclo-04-jun.md`, `ciclo-07-sep.md`, `ciclo-10-dic.md`, y `fiestas-moviles.md`.
+
+## Fiestas móviles
+`fiestas-moviles.md` trae entradas con encabezado `## @<id> · Título`, donde `<id>` es el de la celebración en `packages/shared/src/liturgy.ts` (Miércoles de Ceniza, Domingo de Ramos, Lunes a Miércoles Santo, Triduo, octava de Pascua, Divina Misericordia, Ascensión, Pentecostés, Trinidad, Corpus, Sagrado Corazón, Inmaculado Corazón, Sumo y Eterno Sacerdote, Sagrada Familia, Bautismo del Señor y Cristo Rey). Cuando ese día se celebra la fiesta según el calendario elegido en la app (México por defecto), su entrada sustituye a la de `MM-DD` (`getDailyEntry` en `apps/web/src/lib/daily/select.ts`). Las fiestas de fecha fija (Guadalupe, Navidad, Inmaculada…) siguen en su `MM-DD`. La validación rechaza ids que no existan en el calendario; aquí sí se admite repetir una cita del ciclo. El widget de Android incluido en el APK solo lleva los 366 días: la app le envía el de la fiesta al abrirse.
 
 ## Formato exacto de cada entrada
 ```markdown

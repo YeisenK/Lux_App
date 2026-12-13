@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lux en la tele</title>
+<!-- Receptor de Google Cast de Lux (src/lib/cast/cast.ts). Muestra el paso del rezo guiado y reproduce su voz. -->
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#0b0a09;color:#f1ece4;font-family:Georgia,'Noto Serif',serif;overflow:hidden}
+  #bg{position:fixed;inset:0;background-size:cover;background-position:center;opacity:.22;filter:blur(18px) saturate(1.1);transform:scale(1.1);transition:background-image .6s}
+  main{position:relative;height:100%;display:flex;flex-direction:column;padding:5vh 8vw 6vh;box-sizing:border-box}
+  header{display:flex;justify-content:space-between;align-items:baseline;font-family:system-ui,sans-serif;font-size:2.2vh;color:#bfb6a8}
+  #bar{display:flex;gap:.5vw;margin-top:1.6vh}
+  #bar i{flex:1;height:.6vh;border-radius:1vh;background:#3a352e}
+  #bar.one{background:#3a352e;border-radius:1vh}
+  #bar i.done{background:#d9a646}#bar i.now{background:#f1ece4}
+  section{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  #eyebrow{font-family:system-ui,sans-serif;font-size:2.4vh;color:#d9a646;margin:0 0 1.5vh}
+  h1{font-size:6vh;line-height:1.08;margin:0 0 3.5vh;font-weight:600}
+  #text{font-size:4.1vh;line-height:1.45;max-width:72ch;white-space:pre-line;overflow:hidden}
+  #text.long{font-size:3.3vh}#text.xlong{font-size:2.7vh}
+  footer{font-family:system-ui,sans-serif;font-size:2vh;color:#8f877b;display:flex;justify-content:space-between}
+  #idle{position:fixed;inset:0;display:grid;place-items:center;text-align:center}
+  #idle h1{font-size:9vh}#idle p{font-family:system-ui,sans-serif;color:#bfb6a8;font-size:2.6vh}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="idle"><div><h1>Lux</h1><p>Elige un rezo en tu teléfono para verlo aquí.</p></div></div>
+<main id="screen" hidden>
+  <header><span id="title"></span><span id="count"></span></header>
+  <div id="bar"></div>
+  <section><p id="eyebrow"></p><h1 id="heading"></h1><div id="text"></div></section>
+  <footer><span id="audio"></span><span>Lux</span></footer>
+</main>
+<script>
+{
+  const NS = 'urn:x-cast:dev.yeisen.lux';
+  const $ = (id) => document.getElementById(id);
+  const ctx = cast.framework.CastReceiverContext.getInstance();
+  const packs = new Map(); // url → Promise<Map<key, {mime,data}>>
+  const audio = new Audio();
+  window.luxAudio = audio; // para las pruebas
+  let current = null; // {key, autoplay, repeat}
+  let plays = 0;
+  let last = null;
+
+  const send = (msg) => { try { if (last) ctx.sendCustomMessage(NS, last, msg); } catch (e) {} };
+
+  async function loadPack(url) {
+    if (!packs.has(url)) packs.set(url, (async () => {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('pack ' + r.status);
+      let buf = new Uint8Array(await r.arrayBuffer());
+      if (buf[0] === 0x1f && buf[1] === 0x8b) buf = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+      const pack = JSON.parse(new TextDecoder().decode(buf));
+      return new Map((pack.clips || []).map((c) => [c.key, c]));
+    })().catch((e) => { packs.delete(url); throw e; }));
+    return packs.get(url);
+  }
+
+  async function play(voice) {
+    audio.pause();
+    if (!voice) { $('audio').textContent = ''; return; }
+    current = voice;
+    plays = 0;
+    try {
+      const clips = await loadPack(voice.pack);
+      if (current !== voice) return;
+      const c = clips.get(voice.key);
+      if (!c) { $('audio').textContent = ''; send({ type: 'audio', status: 'missing' }); return; }
+      audio.src = 'data:' + c.mime + ';base64,' + c.data;
+      if (voice.autoplay) { await audio.play(); }
+    } catch (e) { $('audio').textContent = 'No se pudo cargar la voz'; }
+  }
+  audio.onplay = () => { $('audio').textContent = '♪ Sonando'; send({ type: 'audio', status: 'playing' }); };
+  audio.onpause = () => { if (!audio.ended) { $('audio').textContent = ''; send({ type: 'audio', status: 'paused' }); } };
+  audio.onended = () => {
+    plays++;
+    if (current && plays < (current.repeat || 1)) { audio.currentTime = 0; audio.play().catch(() => {}); return; }
+    $('audio').textContent = '';
+    if (current) send({ type: 'ended', key: current.key });
+  };
+
+  function show(s) {
+    $('idle').hidden = true; $('screen').hidden = false;
+    $('title').textContent = s.title || '';
+    $('count').textContent = s.progress ? (s.progress.i + 1) + ' de ' + s.progress.total : '';
+    $('eyebrow').textContent = s.eyebrow || '';
+    $('heading').textContent = s.heading || '';
+    const t = $('text'); t.textContent = s.text || '';
+    t.className = (s.text || '').length > 900 ? 'xlong' : (s.text || '').length > 480 ? 'long' : '';
+    const bar = $('bar'); bar.textContent = ''; bar.className = s.progress && s.progress.total > 24 ? 'one' : '';
+    if (s.progress && s.progress.total > 24) { const el = document.createElement('i'); el.className = 'done'; el.style.flex = 'none'; el.style.width = Math.round(100 * (s.progress.i + 1) / s.progress.total) + '%'; bar.appendChild(el); }
+    else if (s.progress) for (let i = 0; i < s.progress.total; i++) { const el = document.createElement('i'); if (i < s.progress.i) el.className = 'done'; if (i === s.progress.i) el.className = 'now'; bar.appendChild(el); }
+    if (s.art) $('bg').style.backgroundImage = 'url("' + String(s.art).replace(/["\\]/g, '') + '")';
+    play(s.voice || null);
+  }
+
+  ctx.addCustomMessageListener(NS, (ev) => {
+    last = ev.senderId;
+    const m = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;
+    if (m.type === 'screen') show(m);
+    else if (m.type === 'play') audio.play().catch(() => {});
+    else if (m.type === 'pause') audio.pause();
+    else if (m.type === 'end') { audio.pause(); $('screen').hidden = true; $('idle').hidden = false; $('idle').querySelector('p').textContent = m.message || ''; }
+  });
+  ctx.addEventListener(cast.framework.system.EventType.SENDER_CONNECTED, (e) => { last = e.senderId; send({ type: 'ready' }); });
+  const opts = new cast.framework.CastReceiverOptions();
+  opts.disableIdleTimeout = true;
+  opts.skipPlayersLoad = true;
+  opts.customNamespaces = { [NS]: cast.framework.system.MessageType.JSON };
+  ctx.start(opts);
+}
+</script>
+</body>
+</html>

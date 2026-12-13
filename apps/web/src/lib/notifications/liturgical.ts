@@ -17,11 +17,11 @@ import type { UserSettings } from '../settings';
 import { activeSeasons, momentsStartingBetween, seasonsStartingOn } from '../seasons';
 import type { PlannedNotification } from './plan';
 
-export type LiturgicalKind = 'saint' | 'celebration' | 'season' | 'content' | 'novena' | 'rosary' | 'companion' | 'companionEve';
+export type LiturgicalKind = 'saint' | 'celebration' | 'season' | 'content' | 'novena' | 'rosary' | 'companion' | 'companionEve' | 'memorial';
 
 /** Menor número = más prioridad cuando coinciden varias en un día. */
-export const LITURGICAL_PRIORITY: Record<LiturgicalKind, number> = { season: 1, celebration: 2, companion: 2.2, companionEve: 2.4, novena: 3, rosary: 4, saint: 5, content: 6 };
-const SLOT: Record<LiturgicalKind, number> = { saint: 0, celebration: 1, season: 2, content: 3, novena: 4, rosary: 5, companion: 7, companionEve: 8 };
+export const LITURGICAL_PRIORITY: Record<LiturgicalKind, number> = { season: 1, celebration: 2, companion: 2.2, memorial: 2.3, companionEve: 2.4, novena: 3, rosary: 4, saint: 5, content: 6 };
+const SLOT: Record<LiturgicalKind, number> = { saint: 0, celebration: 1, season: 2, content: 3, novena: 4, rosary: 5, companion: 7, companionEve: 8, memorial: 9 };
 export const MAX_PER_DAY = 2;
 /** Momentos de gracia: minutos de antelación del aviso y casilla de id propia (0-5 son las categorías de arriba). */
 export const MOMENT_LEAD_MIN = 15;
@@ -32,7 +32,7 @@ export const LITURGICAL_ID_BASE = 1_000_000;
 export const NOVENA_DAYS = 9;
 
 export type LiturgicalSettings = Pick<UserSettings, 'timeZone'> &
-  Partial<Pick<UserSettings, 'calendar' | 'epiphanySunday' | 'ascensionSunday' | 'corpusSunday' | 'notifyCompanions' | 'notifyCompanionsTime' | 'notifyCompanionsEve' | 'notifySaint' | 'notifySaintTime' | 'notifyCelebrations' | 'notifyCelebrationsTime' | 'notifySeasons' | 'notifySeasonsTime' | 'notifySeasonContent' | 'notifyNovenas' | 'notifyNovenasTime' | 'notifyRosary' | 'notifyRosaryTime'>>;
+  Partial<Pick<UserSettings, 'calendar' | 'epiphanySunday' | 'ascensionSunday' | 'corpusSunday' | 'notifyCompanions' | 'notifyCompanionsTime' | 'notifyCompanionsEve' | 'notifyMemorials' | 'notifyMemorialsTime' | 'notifyMemorialsEve' | 'notifyMemorialsNames' | 'notifySaint' | 'notifySaintTime' | 'notifyCelebrations' | 'notifyCelebrationsTime' | 'notifySeasons' | 'notifySeasonsTime' | 'notifySeasonContent' | 'notifyNovenas' | 'notifyNovenasTime' | 'notifyRosary' | 'notifyRosaryTime'>>;
 
 export interface SaintMessage {
   title: string;
@@ -52,6 +52,32 @@ export interface CompanionFeast {
   celebrated: boolean;
 }
 export type CompanionFor = (iso: string) => CompanionFeast[];
+
+/** Aniversario de un difunto encomendado («En memoria»): nombre y años cumplidos (null si no se sabe el año). */
+export interface MemorialDay {
+  name: string;
+  years: number | null;
+}
+export type MemorialFor = (iso: string) => MemorialDay[];
+
+/**
+ * Texto del aviso de aniversario. Por defecto no dice el nombre (se lee con la pantalla bloqueada); con `names`, sí.
+ * Nunca incluye el parentesco ni la nota.
+ */
+export function memorialMessage(list: MemorialDay[], opts: { eve: boolean; names: boolean }): { title: string; body: string } {
+  const who = list.map((x) => x.name);
+  const joined = who.length <= 1 ? (who[0] ?? '') : `${who.slice(0, -1).join(', ')} y ${who[who.length - 1]}`;
+  const prayer = 'Dales, Señor, el descanso eterno.';
+  if (opts.eve) {
+    return opts.names
+      ? { title: `Mañana recordamos a ${joined}`, body: 'Puedes preparar una oración por su eterno descanso.' }
+      : { title: list.length > 1 ? 'Mañana recordamos a personas que encomiendas' : 'Mañana recordamos a alguien que encomiendas', body: 'Puedes preparar una oración por su eterno descanso.' };
+  }
+  if (!opts.names) return { title: list.length > 1 ? 'Hoy recordamos a personas que encomiendas 🕯️' : 'Hoy recordamos a alguien que encomiendas 🕯️', body: `Un buen día para rezar por quienes nos precedieron. «${prayer}»` };
+  const y = list.length === 1 ? list[0]!.years : null;
+  const years = y === null ? '' : y === 1 ? 'Hoy se cumple 1 año de su partida. ' : `Hoy se cumplen ${y} años de su partida. `;
+  return { title: `Hoy recordamos a ${joined} 🕯️`, body: `${years}«${prayer}»` };
+}
 
 export type SaintFor = (iso: string) => Promise<SaintMessage | null>;
 
@@ -104,10 +130,11 @@ const firstSentence = (t: string) => {
   return (m ? m[0] : t).trim();
 };
 
-export async function buildLiturgicalPlan(input: { now: Date; settings: LiturgicalSettings; days?: number; saintFor?: SaintFor; companionFor?: CompanionFor; novenas?: NovenaRef[] }): Promise<PlannedNotification[]> {
+export async function buildLiturgicalPlan(input: { now: Date; settings: LiturgicalSettings; days?: number; saintFor?: SaintFor; companionFor?: CompanionFor; memorialFor?: MemorialFor; novenas?: NovenaRef[] }): Promise<PlannedNotification[]> {
   const { now, settings: s } = input;
   const on = {
     companion: !!s.notifyCompanions,
+    memorial: !!s.notifyMemorials,
     saint: !!s.notifySaint,
     celebration: !!s.notifyCelebrations,
     season: !!s.notifySeasons,
@@ -122,6 +149,7 @@ export async function buildLiturgicalPlan(input: { now: Date; settings: Liturgic
   const times: Record<LiturgicalKind, string> = {
     companion: s.notifyCompanionsTime ?? '08:00',
     companionEve: s.notifyCompanionsTime ?? '08:00',
+    memorial: s.notifyMemorialsTime ?? '08:00',
     saint: s.notifySaintTime ?? '07:30',
     celebration: s.notifyCelebrationsTime ?? '08:00',
     season: s.notifySeasonsTime ?? '08:00',
@@ -157,6 +185,14 @@ export async function buildLiturgicalPlan(input: { now: Date; settings: Liturgic
     }
     const eve = on.companion && s.notifyCompanionsEve && input.companionFor ? input.companionFor(shiftIso(iso, 1)) : [];
     if (eve.length) cands.push({ kind: 'companionEve', time: times.companionEve, title: `Mañana recordamos a ${eve.map((x) => x.name).join(' y ')}`, body: 'Puedes prepararte con una de sus oraciones.', path: `/santo/?id=${encodeURIComponent(eve[0]!.saintId)}&from=/santos/` });
+    // «En memoria»: el aniversario de hoy o, si se pidió, el de mañana (uno solo al día; gana el de hoy).
+    if (on.memorial && input.memorialFor) {
+      const names = !!s.notifyMemorialsNames;
+      const today = input.memorialFor(iso);
+      const tomorrow = s.notifyMemorialsEve ? input.memorialFor(shiftIso(iso, 1)) : [];
+      if (today.length) cands.push({ kind: 'memorial', time: times.memorial, ...memorialMessage(today, { eve: false, names }), path: '/en-memoria/' });
+      else if (tomorrow.length) cands.push({ kind: 'memorial', time: times.memorial, ...memorialMessage(tomorrow, { eve: true, names }), path: '/en-memoria/' });
+    }
     if (on.saint && input.saintFor) {
       const m = await input.saintFor(iso);
       if (m && !mine.some((f) => m.path.includes(`id=${encodeURIComponent(f.saintId)}&`))) cands.push({ kind: 'saint', time: times.saint, ...m });

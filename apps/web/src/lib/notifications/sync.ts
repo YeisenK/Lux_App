@@ -11,7 +11,8 @@ import { loadCatalog } from '../prayers/catalog';
 import { loadSaintCatalog, RANK_LABEL, type SaintCatalog } from '../saints/catalog';
 import { activeSaintIds, upcomingFeasts } from '../saints/view';
 import { todayIso } from '../daily/date';
-import { LITURGICAL_DAYS, type CompanionFor, type NovenaRef, type SaintFor } from './liturgical';
+import { anniversariesOn } from '../memorials/memorials';
+import { LITURGICAL_DAYS, type CompanionFor, type MemorialFor, type NovenaRef, type SaintFor } from './liturgical';
 import { applyPlan, cancelAllNotifications, notificationPermission } from './native';
 import { buildPlan, routineReminders, type VerseFor } from './plan';
 
@@ -25,7 +26,7 @@ export function makeVerseFor(settings: Pick<UserSettings, 'dailyBible' | 'defaul
       const p = await loadMassPassage(db, gospel.ref, versions, settings.dailyBible ?? settings.defaultVersion);
       return p ? { title: `Evangelio: ${p.label}`, body: firstWords(verseText(p.verses)) } : { title: `Evangelio: ${gospel.ref}`, body: mass!.celebration };
     }
-    const found = await getDailyEntry(db, iso);
+    const found = await getDailyEntry(db, iso, liturgyOptionsOf(settings));
     if (!found) return null;
     const versions = await listVersions(db);
     const verse = await loadDailyVerse(db, found.entry, versions, settings.dailyBible ?? settings.defaultVersion);
@@ -54,6 +55,12 @@ export async function makeCompanionFor(settings: Partial<Pick<UserSettings, 'cal
   return (iso) => feasts.filter((f) => f.iso === iso).map((f) => ({ saintId: f.saint.id, name: f.saint.name, celebrated: f.celebrated, rankLabel: f.celebration.rank === 'none' ? null : RANK_LABEL[f.celebration.rank] }));
 }
 
+/** Aniversarios de «En memoria» de cada día (se calcula en el dispositivo). */
+export async function makeMemorialFor(db: AppDb = getDb()): Promise<MemorialFor> {
+  const rows = await db.memorials.toArray().catch(() => []);
+  return (iso) => anniversariesOn(rows, iso).map((a) => ({ name: a.row.name, years: a.years }));
+}
+
 /**
  * Reprograma los próximos 7 días (se llama al abrir la app y al cambiar los ajustes o las rutinas).
  * Los recordatorios de rutina funcionan aunque el versículo diario esté desactivado.
@@ -67,7 +74,7 @@ export async function syncNotifications(settings: UserSettings, now: Date = new 
   if ((await notificationPermission()) !== 'granted') return 'no-permission';
   const cat = settings.notifySaint || settings.notifyCompanions ? await loadSaintCatalog(db).catch(() => null) : null;
   const novenas: NovenaRef[] | undefined = settings.notifyNovenas ? (await loadCatalog(db).catch(() => null))?.novenas.map((n) => ({ id: n.id, title: n.title, ...(n.feast ? { feast: n.feast } : {}) })) : undefined;
-  const plan = await buildPlan({ now, settings, verseFor: makeVerseFor(settings, db), routines, saintFor: makeSaintFor(settings, cat), ...(settings.notifyCompanions ? { companionFor: await makeCompanionFor(settings, cat, now, db) } : {}), ...(novenas ? { novenas } : {}) });
+  const plan = await buildPlan({ now, settings, verseFor: makeVerseFor(settings, db), routines, saintFor: makeSaintFor(settings, cat), ...(settings.notifyCompanions ? { companionFor: await makeCompanionFor(settings, cat, now, db) } : {}), ...(settings.notifyMemorials ? { memorialFor: await makeMemorialFor(db) } : {}), ...(novenas ? { novenas } : {}) });
   await applyPlan(plan, now);
   return 'scheduled';
 }

@@ -6,6 +6,7 @@ import { useSettings } from './useSettings';
 import { useToday } from './useToday';
 import { getDailyEntry, loadDailyVerse, verseText } from '@/lib/daily/select';
 import { getDb } from '@/lib/db';
+import { liturgyOptionsOf } from '@/lib/daily/mass';
 import { readerHref } from '@/lib/links';
 import { pushWidgetVerse } from '@/lib/native/widget';
 
@@ -18,7 +19,7 @@ export interface DailyVerseView {
 }
 
 /**
- * Versículo del día del ciclo temático (siempre el versículo, aunque la tarjeta Hoy muestre el
+ * Versículo del día del ciclo temático, con las fiestas móviles (siempre el versículo, aunque la tarjeta Hoy muestre el
  * Evangelio). También lo envía al widget de Android. `null` = sin ciclo descargado o sin Biblia que lo tenga.
  */
 export function useDailyVerse() {
@@ -28,10 +29,10 @@ export function useDailyVerse() {
   const def = useDefaultVersion();
   const preferred = settings.dailyBible ?? def;
   return useQuery({
-    queryKey: ['daily-verse', today, preferred, versions.data?.map((v) => v.code).join(',')],
+    queryKey: ['daily-verse', today, preferred, JSON.stringify(liturgyOptionsOf(settings)), versions.data?.map((v) => v.code).join(',')],
     enabled: !!today && !!versions.data,
     queryFn: async (): Promise<DailyVerseView | null> => {
-      const found = await getDailyEntry(getDb(), today!);
+      const found = await getDailyEntry(getDb(), today!, liturgyOptionsOf(settings));
       if (!found) return null;
       const v = await loadDailyVerse(getDb(), found.entry, versions.data!, preferred);
       void pushWidgetVerse(today!, v);

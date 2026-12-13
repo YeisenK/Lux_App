@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allDates, buildDailyPack, parseDailyMarkdown, validateDaily } from '../src/daily';
+import { allDates, buildDailyPack, knownCelebrationIds, loadDailyEntries, parseDailyMarkdown, validateDaily } from '../src/daily';
 import type { DailyEntry } from '@bc/shared';
 
 const words = (n: number) => Array.from({ length: n }, () => 'palabra').join(' ');
@@ -59,5 +59,25 @@ describe('buildDailyPack', () => {
     expect(p.meta).toMatchObject({ status: 'reviewed', authority: 'devotional', language: 'es' });
     expect(p.entries.map((e) => e.date)).toEqual(['01-01', '03-01']);
     expect(p.meta.source.originalSha256).toBe('abc');
+  });
+});
+
+describe('fiestas móviles', () => {
+  it('parsea encabezados «@id» y valida el id contra el calendario', () => {
+    const es = parseDailyMarkdown(md('01-01') + md('@christ-king', 'Jn 18,36-37') + md('@no-existe', 'Mt 5,1-3'), 'x.md');
+    expect(es.map((e) => e.date)).toEqual(['01-01', '@christ-king', '@no-existe']);
+    const errs = validateDaily(es, { feastIds: knownCelebrationIds() });
+    expect(errs).toContain('@no-existe: celebración desconocida');
+    expect(errs.some((e) => e.startsWith('@christ-king'))).toBe(false);
+  });
+  it('una fiesta móvil puede repetir una cita del ciclo', () => {
+    const es = parseDailyMarkdown(md('01-01', 'Mt 5,1-3') + md('@trinity', 'Mt 5,1-3'));
+    expect(validateDaily(es).some((e) => e.startsWith('Cita repetida'))).toBe(false);
+  });
+  it('las entradas reales de fiestas móviles son válidas', () => {
+    const real = loadDailyEntries();
+    const feasts = real.filter((e) => e.date.startsWith('@'));
+    expect(feasts.length).toBeGreaterThanOrEqual(26);
+    expect(validateDaily(real, { strictWords: true, feastIds: knownCelebrationIds() })).toEqual([]);
   });
 });

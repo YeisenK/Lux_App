@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { Mystery, MysterySet, RosaryData } from '@bc/shared';
-import { buildSteps, firstStepOfDecade, mysteryHeading, optionsKey, parseOptionsKey, phaseOf, progressOf, reachedBead, todaySet, BEAD_COUNT } from './flow';
+import { buildSteps, firstStepOfDecade, isSoulsExtra, mysteryHeading, optionsKey, parseOptionsKey, phaseOf, progressOf, reachedBead, soulsModeOf, todaySet, withSouls, BEAD_COUNT, type SoulsMode } from './flow';
 
 const sets: MysterySet[] = ['joyful', 'luminous', 'sorrowful', 'glorious'];
 const mysteries: Mystery[] = sets.flatMap((set) =>
@@ -155,5 +155,40 @@ describe('rosario físico (Ave Marías agrupadas)', () => {
   it('la firma de opciones distingue el modo y es compatible con las antiguas', () => {
     expect(parseOptionsKey(optionsKey(opts))).toEqual(opts);
     expect(parseOptionsKey('r1p0xfatima')).toEqual({ reflections: true, passages: false, extras: ['fatima'] });
+  });
+});
+
+describe('Rosario por los difuntos', () => {
+  const r: RosaryData = {
+    ...rosary,
+    extras: [
+      ...rosary.extras,
+      { id: 'difuntos', title: 'Descanso eterno', place: 'after_decade', prayer: 'requiem-aeternam', defaultOn: false },
+      { id: 'difuntos-inicio', title: 'Por el difunto', place: 'opening', prayer: 'oracion-por-un-difunto', defaultOn: false },
+      { id: 'difuntos-final', title: 'De profundis', place: 'final', prayer: 'de-profundis', defaultOn: false },
+    ],
+  };
+  const base = { reflections: false, passages: false, extras: ['fatima', 'difuntos-final'] };
+  const ids = (mode: SoulsMode) => buildSteps(r, 'joyful', withSouls(base, mode)).map((s) => s.prayerId);
+
+  it('el modo sin difuntos quita los extras de difuntos que hubiera', () => {
+    expect(withSouls(base, 'off').extras).toEqual(['fatima']);
+    expect(ids('off')).not.toContain('de-profundis');
+  });
+  it('con jaculatoria: Requiem tras cada misterio, nada al comienzo ni al final', () => {
+    const p = ids('jaculatoria');
+    expect(p.filter((x) => x === 'requiem-aeternam')).toHaveLength(5);
+    expect(p).not.toContain('oracion-por-un-difunto');
+    expect(p).not.toContain('de-profundis');
+  });
+  it('de velorio: oración por el difunto al comenzar, Requiem en cada misterio y De profundis al final', () => {
+    const p = ids('velorio');
+    expect(p.filter((x) => x === 'requiem-aeternam')).toHaveLength(5);
+    expect(p.indexOf('oracion-por-un-difunto')).toBeLessThan(p.indexOf('credo-apostoles') + 8);
+    expect(p.indexOf('de-profundis')).toBeGreaterThan(p.lastIndexOf('requiem-aeternam'));
+  });
+  it('lee el modo de la URL y reconoce los extras de difuntos', () => {
+    expect([soulsModeOf('1'), soulsModeOf('velorio'), soulsModeOf(null), soulsModeOf('x')]).toEqual(['jaculatoria', 'velorio', 'off', 'off']);
+    expect(['difuntos', 'difuntos-final', 'fatima'].map(isSoulsExtra)).toEqual([true, true, false]);
   });
 });

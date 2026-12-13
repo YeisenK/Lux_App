@@ -32,13 +32,16 @@ Toques: 1 = un enlace visible en la pestaña; 2 = un toque más desde esa pantal
 | `/oraciones/santos/` | Orar | Orar > Oraciones > Santos (2). |
 | `/oracion/` | Orar | Cualquier oración (Orar, Descubrir > «Una oración para hoy», Guardados). |
 | `/novenas/` | Orar | Orar > Novenas (1). |
-| `/novena/` | Orar | Novena concreta desde Orar, Inicio o Mi espacio (2). |
+| `/novena/` | Orar | Novena concreta desde Orar, Inicio o Mi espacio (2). Con `&en=<id>` llega desde En memoria y rellena la intención con el nombre (el nombre no va en la URL). |
 | `/momento/` | Inicio | Momento de gracia (Hora de Gracia, Porciúncula, Urbi et Orbi…): tarjeta de Inicio la víspera y durante el momento (1); aviso 15 min antes. |
 | `/momento/rezar/` | Inicio | Rezo guiado del momento (Hora de Gracia): desde la tarjeta de Inicio mientras dura, o «Rezar guiado» en `/momento/` (2). |
 | `/rutinas/` | Orar | Orar > Mis rutinas (1); Mi espacio > Mis rutinas (1). |
 | `/rutina/` | Orar | Rutina concreta desde Orar o Mi espacio (2). |
 | `/rezar/` | Orar | Reproductor de una rutina: «Rezar» en `/rutina/` (2). |
-| `/rosario/` | Orar | Orar > Rosario (1); Inicio > Rosario de hoy (1). |
+| `/en-memoria/` | Orar | Orar > Orar con los santos > En memoria (1); Mi espacio (1); atajo «En memoria»; tarjeta de Inicio «En memoria» (opcional); aviso de aniversario. |
+| `/en-memoria/entender/` | Orar | En memoria > Para entender (2). |
+| `/en-memoria/rezar/` | Orar | En memoria > Rezar guiado (`?que=hoy`) o Novenario guiado (`?que=novenario[&en=<id>]`); `&tv=1` abre en modo TV (2). |
+| `/rosario/` | Orar | Orar > Rosario (1); Inicio > Rosario de hoy (1); En memoria > Rosario por los difuntos (`?difuntos=1`) o de velorio (`?difuntos=velorio`) (2). |
 | `/rosario/historial/` | Orar | Rosario > Historial (2); Mi espacio > Mi oración (1). |
 | `/misa/` | Orar | Orar > La Santa Misa (1); Descubrir > Para rezar (1). |
 | `/misa/librito/` | Orar | Misa > Librito (2). |
@@ -59,7 +62,7 @@ Toques: 1 = un enlace visible en la pestaña; 2 = un toque más desde esa pantal
 | `/diccionario/` | Descubrir | Descubrir > Formación (1-2). |
 | `/latin/` | Descubrir | Descubrir > Explorar > Latín (1); Formación (2). |
 | `/itinerario/` | Descubrir | Formación > Itinerarios (2). |
-| `/galeria/` | Descubrir | Descubrir > Cuadro del día (1). |
+| `/galeria/` | Descubrir | Descubrir > Cuadro del día (1). «Ver imagen en galería», en las pantallas con una imagen de fondo, la abre en esa obra (`?obra=<archivo>`). |
 | `/historia/` | Descubrir | Descubrir > Tal día como hoy (1); Inicio > Tal día como hoy (1). |
 | `/padres/` | Descubrir | Descubrir > Palabra de los Padres (1). |
 | `/santuarios/` | Descubrir | Descubrir > Santuarios (1). |

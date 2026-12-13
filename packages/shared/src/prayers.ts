@@ -322,6 +322,19 @@ export const NOVENA_GROUP_LABEL: Record<NovenaGroup, string> = {
 export const variantAudioKey = (prayerId: string, variantId: string) => `prayer:${prayerId}~${variantId}`;
 
 /**
+ * Clave de audio de un texto propio de una novena: paso de texto de la apertura o el cierre (`open:<i>`, `close:<i>`,
+ * índice del paso en `opening`/`closing`) o parte de un día (`day:<n>:reading|reflection|prayer`).
+ * Los pasos que remiten a una oración del catálogo usan su propia clave `prayer:<id>`.
+ */
+export const novenaAudioKey = (novenaId: string, part: string) => `novena:${novenaId}:${part}`;
+
+/** Novenas que tienen voz grabada para sus textos propios (tools/audio). */
+export const NOVENAS_WITH_VOICE: readonly string[] = ['por-los-difuntos'];
+
+/** Texto para leer en voz alta: sin la «N.» que marca dónde va el nombre (la voz no puede decirlo). */
+export const spokenNovenaText = (s: string) => s.replace(/\s+N\.(?=[\s,;:)]|$)/g, '').replace(/\s+\(o a [^)]*\)/g, '');
+
+/**
  * Clave de audio que corresponde al texto que ve el usuario: si para esa oración eligió otra forma
  * (`prayerVariants`), la de esa forma. Las demás claves (latín `:la`, misterios, novenas…) no cambian.
  */

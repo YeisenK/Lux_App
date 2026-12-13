@@ -362,6 +362,7 @@ export function MiEspacio() {
           <ListRow title="Comparar versiones" detail="Lectura en paralelo" href="/comparar/" />
           <ListRow title="Hoy" detail="Lecturas y versículo del día" href="/hoy/" />
           {ROUTE_READY['/calendario/'] && <ListRow title="Calendario" detail="Fiestas, santos y tiempos litúrgicos" href="/calendario/" />}
+          <ListRow title="En memoria" detail="Tus difuntos, su oración y sus aniversarios" href="/en-memoria/" />
           <ListRow title="Santos que te acompañan" detail="Tu santo del año, tus santos y su historia contigo" href="/santos/" />
           <ListRow title="Santoral" detail="Vidas de los santos, con búsqueda y filtros" href="/santo/" />
           <ListRow title="Galería" detail="Arte sacro de dominio público" href="/galeria/" />

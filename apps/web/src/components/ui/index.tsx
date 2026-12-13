@@ -10,6 +10,7 @@ import { RowChevron } from '../Icons';
 import { BackButton, useCompactBar } from './PageHeader';
 import { CheckIcon, SacredIcon } from '../icons/Sacred';
 import { ArtImage } from './ArtImage';
+import { GalleryLink } from './GalleryLink';
 import { flyShared, markShared } from '@/lib/motion/shared';
 import { ART_TEXT_SHADOW, ArtScrim } from './ArtScrim';
 import { Switch } from './Switch';
@@ -17,6 +18,7 @@ import { ParallaxLayer } from './Parallax';
 import { useReadingFocus } from '@/lib/motion/focusMode';
 
 export { ArtImage } from './ArtImage';
+export { GalleryLink } from './GalleryLink';
 export { StepCheck } from './StepCheck';
 export { Switch, Checkbox, Radio } from './Switch';
 export { FavoriteButton } from './FavoriteButton';
@@ -175,13 +177,14 @@ export function ProgressBar({ value, className = '' }: { value: number; classNam
   );
 }
 
-export function ProgressRing({ value, size = 44, stroke = 3, label }: { value: number; size?: number; stroke?: number; label?: ReactNode }) {
+/** `fluid`: ocupa todo su contenedor (p. ej. un botón que crece en el modo sencillo); `size` solo fija las proporciones. */
+export function ProgressRing({ value, size = 44, stroke = 3, label, fluid = false }: { value: number; size?: number; stroke?: number; label?: ReactNode; fluid?: boolean }) {
   const v = Math.max(0, Math.min(1, value));
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
-    <span className="relative inline-grid place-items-center" style={{ width: size, height: size }} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)}>
-      <svg width={size} height={size} className="-rotate-90" aria-hidden>
+    <span className="relative inline-grid place-items-center" style={fluid ? { width: '100%', height: '100%' } : { width: size, height: size }} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)}>
+      <svg width={fluid ? '100%' : size} height={fluid ? '100%' : size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" strokeOpacity={0.2} strokeWidth={stroke} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--gold))" strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - v)} className="transition-[stroke-dashoffset] duration-500" />
       </svg>
@@ -546,13 +549,17 @@ export function ArtHeader({ artKey, title, subtitle, eyebrow, meta, back, action
           {back ? <BackButton back={back} tone="light" /> : <span />}
           {actions && <div className="-mr-2 flex items-center gap-0.5 drop-shadow-[0_1px_3px_rgb(0_0_0/0.5)]">{actions}</div>}
         </div>
-        <div className="mt-auto pt-24">
+        {/* El botón va bajo el texto en el móvil y a su derecha en pantallas anchas. */}
+        <div className="mt-auto pt-24 md:flex md:items-end md:justify-between md:gap-6">
+          <div className="min-w-0 md:flex-1">
           {eyebrow && <p className={`mb-1 text-[12px] font-medium text-white/90 ${ART_TEXT_SHADOW}`}>{eyebrow}</p>}
           <h1 ref={h1Ref} className={`h-page ${ART_TEXT_SHADOW}`}>{title}</h1>
           <span ref={sentinelRef} aria-hidden="true" className="block h-0" />
           {subtitle && <p className={`mt-1.5 text-[15px] leading-relaxed text-white/90 ${ART_TEXT_SHADOW}`}>{subtitle}</p>}
           {meta && <div className="mt-3">{meta}</div>}
           {children && <div className="mt-4">{children}</div>}
+          </div>
+          <GalleryLink artKey={artKey} className="mt-4 md:mt-0" />
         </div>
       </div>
     </header>

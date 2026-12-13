@@ -202,6 +202,7 @@ export interface LocalCounts {
   routines: number;
   novenas: number;
   saints: number;
+  memorials: number;
   rosaries: number;
   books: number;
   history: number;
@@ -209,12 +210,12 @@ export interface LocalCounts {
 }
 export async function countPersonal(db: AppDb): Promise<LocalCounts> {
   const c = async (n: SyncTable) => db.table(n).count();
-  const [pf, lf, df, bookmarks, annotations, diary, routines, novenas, rosaries, books, history, prayerHistory, routineLog, collections, dailyHistory, saints] = await Promise.all([
-    c('prayerFavorites'), c('luxFavorites'), c('dailyFavorites'), c('bookmarks'), c('annotations'), c('diaryEntries'), c('routines'), c('novenaProgress'), c('rosarySessions'), c('importedBooks'), c('history'), c('prayerHistory'), c('routineLog'), c('userCollections'), c('dailyHistory'), c('saintCompanions'),
+  const [pf, lf, df, bookmarks, annotations, diary, routines, novenas, rosaries, books, history, prayerHistory, routineLog, collections, dailyHistory, saints, memorials] = await Promise.all([
+    c('prayerFavorites'), c('luxFavorites'), c('dailyFavorites'), c('bookmarks'), c('annotations'), c('diaryEntries'), c('routines'), c('novenaProgress'), c('rosarySessions'), c('importedBooks'), c('history'), c('prayerHistory'), c('routineLog'), c('userCollections'), c('dailyHistory'), c('saintCompanions'), c('memorials'),
   ]);
   const favorites = pf + lf + df;
-  const total = favorites + bookmarks + annotations + diary + routines + novenas + rosaries + books + history + prayerHistory + routineLog + collections + dailyHistory + saints;
-  return { favorites, bookmarks, notes: annotations, diary, routines, novenas, saints, rosaries, books, history: history + prayerHistory, total };
+  const total = favorites + bookmarks + annotations + diary + routines + novenas + rosaries + books + history + prayerHistory + routineLog + collections + dailyHistory + saints + memorials;
+  return { favorites, bookmarks, notes: annotations, diary, routines, novenas, saints, memorials, rosaries, books, history: history + prayerHistory, total };
 }
 
 /** Claves de localStorage con rastro personal que no se sincronizan pero también se borran al cerrar sesión. */

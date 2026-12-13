@@ -45,6 +45,9 @@ Opciones: `--voz narrador|fraile|helena|micael|todas` (admite lista separada por
 - Rosario en latín: `prayer:<id>:la` (oraciones del Rosario con campo `latin`) y `mystery:<set>-<n>:announce:la`
   («Primum mysterium gaudiosum: Annuntiatio Domini.», de `@bc/shared/rosary-latin`). Se generan sin revisión de Whisper
   (no transcribe bien el latín) y se leen con la pronunciación hispana habitual en México.
+- `novena:<id>:open|close:<i>` y `novena:<id>:day:<n>:reading|reflection|prayer`: textos propios de las novenas de
+  `NOVENAS_WITH_VOICE` (`@bc/shared`; hoy, `por-los-difuntos`, para el novenario guiado de «En memoria»). Se quita la «N.»
+  del nombre y los párrafos en cursiva (rúbricas); las lecturas salen de `bible.BLL`.
 - `rosary:cue:<id>` solo con `--indicaciones`.
 - Cada clip lleva `textSha256` (sha256 del texto leído) para detectar audios desfasados.
 

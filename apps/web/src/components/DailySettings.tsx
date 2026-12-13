@@ -30,7 +30,7 @@ export function DailySettings() {
   const calDef = getCalendar(s.calendar).defaults;
   const cal = { epiphanySunday: s.epiphanySunday ?? calDef.epiphanySunday, ascensionSunday: s.ascensionSunday ?? calDef.ascensionSunday, corpusSunday: s.corpusSunday ?? calDef.corpusSunday };
   const tzOk = tz === '' || isValidTimeZone(tz);
-  const time = (label: string, value: string, key: 'notifyVerseTime' | 'notifyReadingTime' | 'notifyPrayerTime' | 'notifySaintTime' | 'notifyCompanionsTime' | 'notifyCelebrationsTime' | 'notifySeasonsTime' | 'notifyNovenasTime' | 'notifyRosaryTime') => (
+  const time = (label: string, value: string, key: 'notifyVerseTime' | 'notifyReadingTime' | 'notifyPrayerTime' | 'notifySaintTime' | 'notifyCompanionsTime' | 'notifyMemorialsTime' | 'notifyCelebrationsTime' | 'notifySeasonsTime' | 'notifyNovenasTime' | 'notifyRosaryTime') => (
     <label className="flex items-center justify-between gap-3 text-sm">
       <span>{label}</span>
       <input type="time" className="input !w-auto" value={value} onChange={(e) => isTime(e.target.value) && update({ [key]: e.target.value })} aria-label={label} />
@@ -136,6 +136,10 @@ export function DailySettings() {
           {check('Fiestas de mis santos', s.notifyCompanions, (v) => update({ notifyCompanions: v }))}
           {s.notifyCompanions && check('Avisarme también la víspera', s.notifyCompanionsEve, (v) => update({ notifyCompanionsEve: v }))}
           {s.notifyCompanions && time('Hora de las fiestas de mis santos', s.notifyCompanionsTime, 'notifyCompanionsTime')}
+          {check('Aniversarios en «En memoria»', s.notifyMemorials, (v) => update({ notifyMemorials: v }))}
+          {s.notifyMemorials && check('Avisarme también la víspera', s.notifyMemorialsEve, (v) => update({ notifyMemorialsEve: v }))}
+          {s.notifyMemorials && check('Decir el nombre en el aviso', s.notifyMemorialsNames, (v) => update({ notifyMemorialsNames: v }))}
+          {s.notifyMemorials && time('Hora de los aniversarios', s.notifyMemorialsTime, 'notifyMemorialsTime')}
           {check('Santo del día', s.notifySaint, (v) => update({ notifySaint: v }))}
           {s.notifySaint && time('Hora del santo', s.notifySaintTime, 'notifySaintTime')}
           {check('Solemnidades y fiestas', s.notifyCelebrations, (v) => update({ notifyCelebrations: v }))}

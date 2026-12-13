@@ -2,7 +2,7 @@
   "format": 1,
   "name": "Libre Biblia — repositorio oficial",
   "homepage": "https://github.com/YeisenK/Lux_App",
-  "updatedAt": "2026-12-11-1T00:00:00.000Z",
+  "updatedAt": "2026-12-13T05:51:13.266Z",
   "packs": [
     {
       "id": "audio.oraciones.fraile",
@@ -238,13 +238,13 @@
     {
       "id": "daily.ciclo-tematico",
       "kind": "daily",
-      "version": "2026.12.02",
+      "version": "2026.12.13",
       "title": "Ciclo temático — versículo del día",
-      "description": "Un pasaje bíblico para cada día del año (366), con contexto, reflexión, preguntas para meditar y oración. Contenido devocional propio de Lux, no Magisterio.",
+      "description": "Un pasaje bíblico para cada día del año (366) y para las fiestas móviles (Semana Santa, Pascua, Pentecostés, Cristo Rey…), con contexto, reflexión, preguntas para meditar y oración. Contenido devocional propio de Lux, no Magisterio.",
       "language": "es",
       "url": "packs/daily.ciclo-tematico.json.gz",
-      "bytes": 164626,
-      "sha256": "6267d2bb5431ff59ce8b4e9f157e0021281ac62ff724ece92feaf7e585756e58",
+      "bytes": 176995,
+      "sha256": "cb0af576875322b91e101c326514d0a48f600a0a0a6e4fc5f4e7168d2d367bd9",
       "authority": "devotional",
       "collection": "Versículo del día",
       "source": {
@@ -252,8 +252,8 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/daily",
-        "originalSha256": "9860b42b66d09f3c056a55ce7af7999e35c442bb940a22ca4108eee17a614f06",
-        "retrievedAt": "2026-12-02T03:16:41.285Z"
+        "originalSha256": "69fb1ce8e9bf5e3daa81342e0f896df1cf6588269153c3dcb4375861d9bd66a3",
+        "retrievedAt": "2026-12-13T05:51:13.266Z"
       }
     },
     {
@@ -832,13 +832,13 @@
     {
       "id": "prayers.es",
       "kind": "prayers",
-      "version": "2026.12.10.1",
+      "version": "2026.12.12",
       "title": "Oraciones y Rosario",
       "description": "Oraciones tradicionales de la Iglesia, devociones, novenas, Santo Rosario con sus veinte misterios y rutinas de oración, en español.",
       "language": "es",
       "url": "packs/prayers.es.json.gz",
-      "bytes": 246997,
-      "sha256": "5596132c65a7e9637c1e3f6f05c79d5d93ebcbace3b79899d7444a65cafa3767",
+      "bytes": 247183,
+      "sha256": "9a847be8a9fe0537502e04ad4b9fe969a330a65f69d89fc425a7d58bbfdca4b5",
       "authority": "devotional",
       "collection": "Oraciones",
       "source": {
@@ -846,7 +846,7 @@
         "license": "CC BY-SA 4.0 (recopilación y textos propios); oraciones tradicionales de dominio público. No incluye textos litúrgicos oficiales con derechos de autor.",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
         "provenanceUrl": "https://github.com/YeisenK/Lux_App/tree/main/tools/ingest/sources/prayers",
-        "retrievedAt": "2026-12-10-1T00:00:00.000Z",
+        "retrievedAt": "2026-12-12T00:00:00.000Z",
         "notes": "Cada texto declara su naturaleza (litúrgica, oración de la Iglesia, devoción privada o piedad popular). No es texto litúrgico oficial."
       }
     },

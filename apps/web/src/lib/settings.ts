@@ -39,6 +39,11 @@ export interface UserSettings {
   notifyCompanions: boolean;
   notifyCompanionsTime: string;
   notifyCompanionsEve: boolean;
+  /** «En memoria»: aniversarios de los difuntos encomendados. El nombre solo sale en el aviso si se activa `notifyMemorialsNames`. */
+  notifyMemorials: boolean;
+  notifyMemorialsTime: string;
+  notifyMemorialsEve: boolean;
+  notifyMemorialsNames: boolean;
   notifySaint: boolean;
   notifySaintTime: string;
   notifyCelebrations: boolean;
@@ -114,6 +119,10 @@ export const DEFAULT_SETTINGS: UserSettings = {
   notifyCompanions: false,
   notifyCompanionsTime: '08:00',
   notifyCompanionsEve: false,
+  notifyMemorials: false,
+  notifyMemorialsTime: '08:00',
+  notifyMemorialsEve: false,
+  notifyMemorialsNames: false,
   notifySaint: false,
   notifySaintTime: '07:30',
   notifyCelebrations: false,

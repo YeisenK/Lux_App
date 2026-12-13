@@ -434,6 +434,32 @@ describe('santos que te acompañan', () => {
   });
 });
 
+describe('En memoria', () => {
+  const mr = (id: string, name = 'Rosa', updatedAt = '2026-01-01T00:00:00.000Z') => ({ id, name, createdAt: '2026-01-01T00:00:00.000Z', updatedAt });
+
+  it('se sincroniza entre dispositivos y gana la edición más reciente', async () => {
+    const a1 = device(server), a2 = device(server);
+    await a1.register('a@x.es');
+    await a2.login('a@x.es');
+    await a1.db.memorials.put(mr('m1'));
+    await cycle(a1, '1');
+    await cycle(a2, '1');
+    expect((await a2.db.memorials.get('m1'))?.name).toBe('Rosa');
+    await a2.db.memorials.put(mr('m1', 'Rosa María', '2026-05-01T00:00:00.000Z'));
+    await cycle(a2, '1');
+    await cycle(a1, '1');
+    expect((await a1.db.memorials.get('m1'))?.name).toBe('Rosa María');
+  });
+
+  it('cerrar sesión la borra', async () => {
+    const d = device(server);
+    await d.db.memorials.put(mr('m1'));
+    const { wipePersonal } = await import('./local');
+    await wipePersonal(d.db, d.storage);
+    expect(await d.db.memorials.count()).toBe(0);
+  });
+});
+
 describe('modo off', () => {
   it('el cliente no hace ninguna llamada de red', async () => {
     delete process.env.NEXT_PUBLIC_ACCOUNTS;

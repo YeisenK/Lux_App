@@ -8,7 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { PACK_FORMAT_VERSION, latinAudioKey, latinMysteryAnnounce, parseReference, variantAudioKey, type AudioClip, type AudioPack, type BiblePack, type CatalogEntry, type PrayersPack } from '@bc/shared';
+import { NOVENAS_WITH_VOICE, PACK_FORMAT_VERSION, latinAudioKey, novenaAudioKey, spokenNovenaText, latinMysteryAnnounce, parseReference, variantAudioKey, type AudioClip, type AudioPack, type BiblePack, type CatalogEntry, type PrayersPack } from '@bc/shared';
 import { gzipDeterministic, upsertCatalogEntries } from '../../ingest/src/catalog';
 import { CATALOG_FILE, PACKS_DIR } from '../../ingest/src/paths';
 import { anuncioMisterio, limpiarMarkdown, textoVersiculos } from './texto';
@@ -151,6 +151,28 @@ export function planificar(pack: PrayersPack, biblia: BiblePack | null, o: Pick<
       if (t) clips.push({ key: `${base}:passage`, texto: t });
       else console.warn(`  (sin pasaje para ${m.set}-${m.n}: ${m.ref})`);
     }
+  }
+  // Novenas con voz: textos propios de apertura, días y cierre. Las oraciones del catálogo que citan se añaden arriba.
+  for (const nid of NOVENAS_WITH_VOICE) {
+    const n = pack.novenas.find((x) => x.id === nid);
+    if (!n) continue;
+    // Sin las notas en cursiva (rúbricas y autoría), que no son parte de la oración.
+    const texto = (s: string) => spokenNovenaText(limpiarMarkdown(s.split(/\n\s*\n/).filter((par) => !/^\*[^*][\s\S]*\*$/.test(par.trim())).join('\n\n')));
+    const pasos = (list: typeof n.opening, part: 'open' | 'close') => list.forEach((st, i) => {
+      if ('text' in st) { const t = texto(st.text); if (t) clips.push({ key: novenaAudioKey(nid, `${part}:${i}`), texto: t }); }
+      else if (!clips.some((c) => c.key === `prayer:${st.prayer}`)) {
+        const p = porId.get(st.prayer);
+        const t = p && limpiarMarkdown(p.text);
+        if (t) clips.push({ key: `prayer:${st.prayer}`, texto: t });
+      }
+    });
+    pasos(n.opening, 'open');
+    for (const d of n.days) {
+      if (d.reading && biblia) { const t = pasaje(biblia, d.reading); if (t) clips.push({ key: novenaAudioKey(nid, `day:${d.day}:reading`), texto: t }); }
+      const r = texto(d.reflection); if (r) clips.push({ key: novenaAudioKey(nid, `day:${d.day}:reflection`), texto: r });
+      const p = texto(d.prayer); if (p) clips.push({ key: novenaAudioKey(nid, `day:${d.day}:prayer`), texto: p });
+    }
+    pasos(n.closing, 'close');
   }
   if (o.indicaciones) for (const [id, t] of Object.entries(INDICACIONES)) clips.push({ key: `rosary:cue:${id}`, texto: t });
   return clips;

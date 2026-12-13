@@ -34,7 +34,10 @@ export function NotificationSync() {
   // Y de los santos elegidos, para sus fiestas (el motivo no influye).
   const companionsSig = useLiveQuery(async () => JSON.stringify((await getDb().saintCompanions.toArray()).map((r) => [r.saintId, r.relation, r.from, r.to, r.endedAt])), [], '');
 
-  const key = JSON.stringify([routinesSig, s.notifyEnabled, s.notifyVerse, s.notifyVerseTime, s.notifyReading, s.notifyReadingTime, s.notifyPrayer, s.notifyPrayerTime, s.notifySaint, s.notifySaintTime, s.notifyCompanions, s.notifyCompanionsTime, s.notifyCompanionsEve, companionsSig, s.notifyCelebrations, s.notifyCelebrationsTime, s.notifySeasons, s.notifySeasonsTime, s.notifySeasonContent, s.notifyNovenas, s.notifyNovenasTime, s.notifyRosary, s.notifyRosaryTime, s.calendar, s.epiphanySunday, s.ascensionSunday, s.corpusSunday, s.timeZone, s.dailyBible, s.defaultVersion]);
+  // Y de «En memoria»: nombres y fechas (la nota no influye).
+  const memorialsSig = useLiveQuery(async () => JSON.stringify((await getDb().memorials.toArray()).map((r) => [r.id, r.name, r.date])), [], '');
+
+  const key = JSON.stringify([routinesSig, memorialsSig, s.notifyMemorials, s.notifyMemorialsTime, s.notifyMemorialsEve, s.notifyMemorialsNames, s.notifyEnabled, s.notifyVerse, s.notifyVerseTime, s.notifyReading, s.notifyReadingTime, s.notifyPrayer, s.notifyPrayerTime, s.notifySaint, s.notifySaintTime, s.notifyCompanions, s.notifyCompanionsTime, s.notifyCompanionsEve, companionsSig, s.notifyCelebrations, s.notifyCelebrationsTime, s.notifySeasons, s.notifySeasonsTime, s.notifySeasonContent, s.notifyNovenas, s.notifyNovenasTime, s.notifyRosary, s.notifyRosaryTime, s.calendar, s.epiphanySunday, s.ascensionSunday, s.corpusSunday, s.timeZone, s.dailyBible, s.defaultVersion]);
   useEffect(() => {
     const t = setTimeout(() => {
       chain = chain.then(() => syncNotifications(s)).catch(() => undefined);

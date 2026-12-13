@@ -52,7 +52,7 @@ const FOOTER: { href: string; label: string; Icon: Icon }[] = [
 
 const GROUPS: Record<Dest, string[]> = {
   inicio: ['/hoy', '/calendario', '/santo', '/santos'],
-  orar: ['/orar', '/misa', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario'],
+  orar: ['/orar', '/misa', '/oracion', '/oraciones', '/novena', '/novenas', '/rutina', '/rutinas', '/rosario', '/en-memoria'],
   biblia: ['/leer', '/comparar'],
   descubrir: ['/descubrir', '/buscar', '/formacion', '/catecismo', '/documentos', '/documento-iglesia', '/diccionario', '/latin', '/itinerario', '/galeria', '/historia', '/padres', '/santuarios'],
   mas: ['/mas', '/fondos', '/guardados', '/favoritos', '/marcadores', '/diario', '/cuenta', '/educadores', '/admin', '/ajustes', '/descargas', '/fuentes', '/biblioteca', '/documento', '/libro', '/importar'],

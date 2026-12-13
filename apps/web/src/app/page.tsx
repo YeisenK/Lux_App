@@ -30,6 +30,7 @@ import { HomeGrid } from '@/components/home/HomeGrid';
 import { SmallVerse, VerseCard } from '@/components/home/VerseCard';
 import { useDailyVerse } from '@/hooks/useDailyVerse';
 import { SmallFavorite, SmallNovena, SmallSaint, SmallSeason, SmallTile } from '@/components/home/SmallCards';
+import { MemorialCard, SmallMemorial } from '@/components/memorials/MemorialCard';
 import { layoutToSetting, resolveHomeLayout, type HomeCardSize } from '@/lib/home/cards';
 
 /** «Jueves 3 · Adviento» */
@@ -124,6 +125,8 @@ function NormalHome() {
       case 'santo-bautismo':
       case 'mis-santos':
         return <SmallCompanion card={id} />;
+      case 'memoria':
+        return <SmallMemorial />;
       case 'temporada':
         return <SmallSeason />;
       case 'novenas':
@@ -171,6 +174,8 @@ function NormalHome() {
       case 'santo-bautismo':
       case 'mis-santos':
         return <CompanionCard card={id} className="mb-8" />;
+      case 'memoria':
+        return <MemorialCard className="mb-8" />;
       case 'accesos':
         return <ShortcutsCard />;
       case 'temporada':

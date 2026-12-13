@@ -510,3 +510,12 @@ body:has([role='toolbar'][aria-label='Versículos seleccionados']) [data-testid=
 .shelf-board { display: block; height: 7px; margin: 0 -6px; border-radius: 0 0 3px 3px; background: linear-gradient(to bottom, rgb(var(--fg) / .16), rgb(var(--fg) / .06)); box-shadow: 0 1px 0 rgb(var(--line)); }
 
 :root[data-theme='light'] .shelf-cover, :root[data-theme='sepia'] .shelf-cover { box-shadow: 0 5px 8px -5px rgb(var(--fg) / .35), 0 1px 2px rgb(var(--fg) / .15); }
+
+/* Modo TV de los rezos guiados (components/guided/GuidedPlayer.tsx): letra para leer desde el sofá. */
+.tv-mode .prayer-text { font-size: clamp(1.4rem, 2.5vw, 3rem); line-height: 1.5; }
+.tv-mode .tv-long .prayer-text { font-size: clamp(1.2rem, 1.9vw, 2.3rem); }
+.tv-mode .tv-heading { font-size: clamp(2rem, 4vw, 4.4rem); }
+.tv-mode .tv-controls { transition: opacity .4s; }
+.tv-mode.tv-idle .tv-controls { opacity: 0; pointer-events: none; }
+.tv-mode.tv-idle { cursor: none; }
+@media (prefers-reduced-motion: reduce) { .tv-mode .tv-controls { transition: none; } }

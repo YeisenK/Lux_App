@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AppDb, type SaintCompanionRow } from './db';
+import { AppDb, type MemorialRow, type SaintCompanionRow } from './db';
 import { exportBackup, importBackup, parseBackup } from './backup';
 import { addBookmark, addHistory, clearAll, getPosition, getSettings, listBookmarks, putPosition, putSettings } from './personal';
 import { DEFAULT_SETTINGS } from './settings';
@@ -127,5 +127,30 @@ describe('copia de seguridad: santos que te acompañan', () => {
     await a.luxFavorites.put({ key: 'k', savedAt: 'x' } as never);
     await clearAll(a);
     expect((await a.saintCompanions.count()) + (await a.saintDetails.count()) + (await a.luxFavorites.count())).toBe(0);
+  });
+});
+
+describe('copia de seguridad: En memoria', () => {
+  const mr = (id: string, extra: object = {}): MemorialRow => ({ id, name: 'Rosa', date: '2019-03-12', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', ...extra });
+
+  it('exporta e importa; gana el más reciente', async () => {
+    await a.memorials.bulkPut([mr('m1'), mr('m2', { name: 'Juan', note: 'privada' })]);
+    await b.memorials.put(mr('m1', { name: 'Rosa María', updatedAt: '2026-09-01T00:00:00.000Z' }));
+    const r = await importBackup(b, JSON.stringify(await exportBackup(a)));
+    expect(r.memorials).toBe(1);
+    expect((await b.memorials.get('m1'))?.name).toBe('Rosa María');
+    expect((await b.memorials.get('m2'))?.note).toBe('privada');
+  });
+  it('valida y las copias antiguas sin el campo siguen valiendo', async () => {
+    const base = await exportBackup(a);
+    const { memorials: _m, ...old } = base;
+    expect((await importBackup(b, JSON.stringify(old))).memorials).toBe(0);
+    const p = parseBackup(JSON.stringify({ ...base, memorials: [mr('ok'), mr('f', { date: '2023-02-29' }), mr('n', { name: '' }), 'x', { id: 3 }] }));
+    expect(p.memorials!.map((x) => x.id)).toEqual(['ok']);
+  });
+  it('clearAll la borra', async () => {
+    await a.memorials.put(mr('m1'));
+    await clearAll(a);
+    expect(await a.memorials.count()).toBe(0);
   });
 });

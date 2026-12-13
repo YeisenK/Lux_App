@@ -34,6 +34,7 @@ export const HOME_CARDS: HomeCardDef[] = [
   { id: 'santo-confirmacion', title: 'Mi santo de confirmación', description: 'El patrono de tu confirmación', defaultOn: false, sizes: S },
   { id: 'santo-bautismo', title: 'Mi santo de bautismo', description: 'El santo de tu nombre', defaultOn: false, sizes: S },
   { id: 'mis-santos', title: 'Todos mis santos', description: 'El que elijas, o uno distinto cada día entre todos', defaultOn: false, sizes: S },
+  { id: 'memoria', title: 'En memoria', description: 'Tus difuntos: oración y aniversarios', defaultOn: false, sizes: S },
   { id: 'accesos', title: 'Atajos', description: 'Tus accesos directos: tú eliges cuáles', defaultOn: true },
   { id: 'temporada', title: 'Tiempo litúrgico', description: 'Adviento, Cuaresma, Pascua…', defaultOn: true, sizes: S },
   { id: 'historia', title: 'Tal día como hoy', description: 'Efemérides de la historia de la Iglesia', defaultOn: true },

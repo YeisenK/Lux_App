@@ -26,6 +26,7 @@ export function summarizeCounts(c: LocalCounts): string {
   if (c.routines) parts.push(plural(c.routines, 'rutina', 'rutinas'));
   if (c.novenas) parts.push(plural(c.novenas, 'novena', 'novenas'));
   if (c.saints) parts.push(plural(c.saints, 'santo que te acompaña', 'santos que te acompañan'));
+  if (c.memorials) parts.push(plural(c.memorials, 'persona en «En memoria»', 'personas en «En memoria»'));
   if (c.rosaries) parts.push(plural(c.rosaries, 'rosario', 'rosarios'));
   if (c.books) parts.push(plural(c.books, 'libro', 'libros'));
   if (!parts.length && c.history) parts.push('tu historial de lectura y oración');

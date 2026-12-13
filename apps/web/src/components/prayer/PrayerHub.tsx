@@ -12,7 +12,7 @@ import { currentDay, doneCount, feastHint, startingSoon } from '@/lib/prayers/no
 import { todaySet } from '@/lib/rosary/flow';
 import { SearchIcon, CloseIcon } from '../Icons';
 import { RosaryCard } from '../rosary/RosaryCard';
-import { ArtCard, EmptyState, IconButton, ListGroup, ListRow, MOMENT_GREETING, PageHeader, PrayerScreen, Rail, Section, Skeleton, SkeletonRail, momentOf } from '../ui';
+import { ArtCard, EmptyState, IconButton, ListGroup, ListRow, MOMENT_GREETING, PageHeader, PrayerScreen, Rail, Section, Skeleton, SkeletonRail, momentOf, GalleryLink } from '../ui';
 import { FavoritePrayers } from './FavoritePrayers';
 import { PrayerCollections } from './PrayerCollections';
 import { PrayerSearch } from './PrayerSearch';
@@ -74,11 +74,12 @@ export function PrayerHub() {
         <PageHeader
           title={moment ? MOMENT_GREETING[moment] : 'Orar'}
           className="!mb-5"
-          actions={
+          actions={<>
+            <GalleryLink artKey={`set:${today}`} compact className="mr-1" />
             <IconButton label={open ? 'Cerrar búsqueda' : 'Buscar oraciones'} onClick={() => { setOpen((o) => !o); if (open) setSearching(false); }}>
               {open ? <CloseIcon /> : <SearchIcon />}
             </IconButton>
-          }
+          </>}
         />
         {open && (
           <div className="mb-6">
@@ -150,6 +151,7 @@ export function PrayerHub() {
 
             <Section title="Orar con los santos">
               <ListGroup>
+                <ListRow title="En memoria" detail="Reza por tus difuntos y recuerda sus aniversarios" href="/en-memoria/" />
                 <ListRow title="Santos que te acompañan" detail="Pide la intercesión de tu santo del año y de tus santos" href="/santos/" />
                 <ListRow title="Por santo o advocación" detail="Novenas, oraciones y letanías" href="/oraciones/santos/" />
               </ListGroup>

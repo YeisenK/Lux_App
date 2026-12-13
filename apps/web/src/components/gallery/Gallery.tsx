@@ -1,12 +1,13 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { ArtImage, ScreenHeader, Tabs, EmptyState } from '@/components/ui';
 import { Modal } from '@/components/Modal';
 import { artImgAttrs } from '@/lib/artHd';
 import { GALLERY, GALLERY_CATEGORIES, fullResUrl, type GalleryCategory, type GalleryWork } from '@/lib/art';
-import { mergeGallery } from '@/lib/gallery';
+import { mergeGallery, workSlug } from '@/lib/gallery';
 import { loadWallpaperCatalog } from '@/lib/wallpapers/catalog';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -18,6 +19,18 @@ export function Gallery() {
   // Los fondos de pantalla se suman a la Galería (sin conexión y sin catálogo guardado, solo las obras de la app).
   const walls = useQuery({ queryKey: ['wallpapers-catalog'], queryFn: () => loadWallpaperCatalog(), staleTime: 60 * 60 * 1000, retry: 1 });
   const works = useMemo(() => mergeGallery(GALLERY, walls.data?.catalog.items ?? []), [walls.data]);
+
+  // `?obra=`: llega desde «Ver imagen en galería» y abre esa obra. Al cerrarla se queda en la Galería, sin el parámetro.
+  const router = useRouter();
+  const obra = useSearchParams().get('obra');
+  useEffect(() => {
+    if (obra) setSel(GALLERY.find((a) => workSlug(a.src) === obra) ?? null);
+  }, [obra]);
+  const shown = sel && (works.find((a) => a.src === sel.src) ?? sel); // con su fondo de pantalla, cuando llega el catálogo
+  const close = () => {
+    setSel(null);
+    if (obra) router.replace('/galeria/', { scroll: false });
+  };
 
   const list = useMemo(() => {
     const n = norm(q.trim());
@@ -65,19 +78,19 @@ export function Gallery() {
         </ul>
       )}
 
-      <Modal open={!!sel} onClose={() => setSel(null)} title={sel?.title ?? ''} variant="sheet" wide>
-        {sel && (
+      <Modal open={!!sel} onClose={close} title={shown?.title ?? ''} variant="sheet" wide>
+        {shown && (
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={sel.src} {...artImgAttrs(sel.src, '(min-width: 768px) 640px, 100vw')} alt={`${sel.title}, ${sel.artist}`} className="mx-auto max-h-[55dvh] w-auto max-w-full rounded-lg" />
-            <p className="mt-3 font-display text-lg">{sel.title}</p>
-            <p className="text-sm text-muted">{sel.artist}{sel.year ? `, ${sel.year}` : ''}</p>
-            <p className="mt-1 text-[12px] text-muted">Licencia: {sel.license}</p>
+            <img src={shown.src} {...artImgAttrs(shown.src, '(min-width: 768px) 640px, 100vw')} alt={`${shown.title}, ${shown.artist}`} className="mx-auto max-h-[55dvh] w-auto max-w-full rounded-lg" />
+            <p className="mt-3 font-display text-lg">{shown.title}</p>
+            <p className="text-sm text-muted">{shown.artist}{shown.year ? `, ${shown.year}` : ''}</p>
+            <p className="mt-1 text-[12px] text-muted">Licencia: {shown.license}</p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              {sel.wallpaperId && (
-                <Link className="btn btn-primary" href={`/fondos/?id=${encodeURIComponent(sel.wallpaperId)}`}>Usar como fondo de pantalla</Link>
+              {shown.wallpaperId && (
+                <Link className="btn btn-primary" href={`/fondos/?id=${encodeURIComponent(shown.wallpaperId)}`}>Usar como fondo de pantalla</Link>
               )}
-              <a className="btn" href={sel.sourceUrl} target="_blank" rel="noreferrer noopener">Ver en Wikimedia Commons</a>
+              <a className="btn" href={shown.sourceUrl} target="_blank" rel="noreferrer noopener">Ver en Wikimedia Commons</a>
               <a className="btn" href={fullResUrl(sel)} target="_blank" rel="noreferrer noopener">Abrir en máxima resolución</a>
             </div>
           </div>

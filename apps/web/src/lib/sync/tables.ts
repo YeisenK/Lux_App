@@ -15,7 +15,7 @@ import type { AppDb } from '../db';
 export const SYNC_TABLES = [
   'bookmarks', 'history', 'readingPosition', 'settings', 'repositories', 'dailyFavorites', 'dailyHistory', 'routines',
   'routineLog', 'prayerFavorites', 'novenaProgress', 'rosarySessions', 'prayerHistory', 'importedBooks', 'annotations',
-  'userCollections', 'diaryEntries', 'luxFavorites', 'saintCompanions',
+  'userCollections', 'diaryEntries', 'luxFavorites', 'saintCompanions', 'memorials',
 ] as const;
 export type SyncTable = (typeof SYNC_TABLES)[number];
 export const LOCAL_TABLE = 'local';
@@ -71,6 +71,7 @@ export const SPECS: Record<SyncTable, TableSpec> = {
   diaryEntries: spec('diaryEntries', prop('id')),
   luxFavorites: spec('luxFavorites', prop('key')),
   saintCompanions: spec('saintCompanions', prop('id')),
+  memorials: spec('memorials', prop('id')),
 };
 
 /**

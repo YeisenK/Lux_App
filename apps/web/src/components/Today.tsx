@@ -9,7 +9,7 @@ import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { useSettings } from '@/hooks/useSettings';
 import { useLiturgicalDay, useMassReadings, useToday } from '@/hooks/useToday';
 import { formatLongDate, isIsoDate, shiftIso } from '@/lib/daily/date';
-import { effectiveVerseMode, gospelOf, loadMassPassage, pickVersionFor, spanFor, spanOfPassage, type MassPassage } from '@/lib/daily/mass';
+import { effectiveVerseMode, gospelOf, liturgyOptionsOf, loadMassPassage, pickVersionFor, spanFor, spanOfPassage, type MassPassage } from '@/lib/daily/mass';
 import { getDailyEntry, loadDailyVerse, verseText, type DailyVerse } from '@/lib/daily/select';
 import { isFavorite, listFavorites, listSeen, recordSeen, toggleFavorite } from '@/lib/daily/store';
 import { getDb } from '@/lib/db';
@@ -52,7 +52,8 @@ function TodayInner({ date, today }: { date: string; today: string }) {
   const cycleShown = mode === 'cycle' || showCycle;
   const [busy, setBusy] = useState(false);
 
-  const entryQ = useQuery({ queryKey: ['daily-entry', date], queryFn: () => getDailyEntry(getDb(), date) });
+  const litOpts = liturgyOptionsOf(settings);
+  const entryQ = useQuery({ queryKey: ['daily-entry', date, JSON.stringify(litOpts)], queryFn: () => getDailyEntry(getDb(), date, litOpts) });
   const found = entryQ.data ?? null;
   const verseQ = useQuery({
     queryKey: ['daily-verse', date, found?.entry.ref, preferred, versionsQ.data?.map((v) => v.code).join(',')],

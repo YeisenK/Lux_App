@@ -229,6 +229,22 @@ test('Hoja: se cierra con animación (sigue en el DOM un momento y luego desapar
   expect(last[0] - c).toBeLessThan(600); // y termina
 });
 
+test('«Ver imagen en galería» abre la obra de la cabecera y Volver regresa', async ({ page }) => {
+  await page.goto('/momento/?id=mananitas-guadalupe');
+  const link = page.getByTestId('gallery-link');
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/\/galeria\/\?obra=/);
+  const hoja = page.getByRole('dialog');
+  await expect(hoja.getByRole('heading').first()).toContainText('Guadalupe');
+  await expect.poll(() => hoja.locator('img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(200);
+  await page.keyboard.press('Escape');
+  await expect(hoja).toHaveCount(0);
+  await expect(page).toHaveURL(/\/galeria\/$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/mananitas-guadalupe/);
+});
+
 test('Volver a Galería restaura el scroll y el foco va al título', async ({ page }) => {
   await page.goto('/galeria/');
   await expect(page.getByTestId('gallery-grid')).toBeVisible();

@@ -92,7 +92,9 @@ export function buildWidgetVerses(): { version: string; source: string; days: Re
   const daily = readGz(join(PACKS_DIR, `${DAILY_ID}.json.gz`)) as { entries: { date: string; ref: string }[] };
   const bible = readGz(join(PACKS_DIR, `bible.${BIBLE}.json.gz`)) as { books: Record<string, Chapters> };
   const days: Record<string, WidgetVerse> = {};
+  // Las fiestas móviles («@id») no van en el widget: la app envía el versículo del día al abrirse.
   for (const e of daily.entries) {
+    if (e.date.startsWith('@')) continue;
     const v = shorten(bible.books, e.ref);
     if (!v) throw new Error(`${e.date}: ${e.ref} no está en ${BIBLE}`);
     days[e.date] = v;

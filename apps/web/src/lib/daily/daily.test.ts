@@ -5,7 +5,7 @@ import { AppDb } from '../db';
 import { importBackup, exportBackup } from '../backup';
 import { installPack, removePack } from '../packs/install';
 import { entryFor, testBible, testDaily, testHebrew, testVulgateBible } from '@/test/fixtures';
-import { firstWords, getDailyEntry, loadDailyVerse, pickCandidates } from './select';
+import { feastKeyOf, firstWords, getDailyEntry, loadDailyVerse, pickCandidates } from './select';
 import { isFavorite, listFavorites, listSeen, recordSeen, toggleFavorite } from './store';
 import { getParallel, getPassage, listVersions } from '../queries';
 import { versionSwitchHref } from '../links';
@@ -46,6 +46,28 @@ describe('selección del versículo (determinista, no aleatoria)', () => {
     expect((await getDailyEntry(db, '2028-02-29'))?.entry.title).toBe('Prueba bisiesto');
     expect(await getDailyEntry(db, '2026-05-05')).toBeNull();
     expect(a?.status).toBe('draft');
+  });
+  it('en una fiesta móvil con entrada propia usa esa; si no, la de MM-DD', async () => {
+    const base = testDaily.entries[0]!;
+    const fiestas = { ...testDaily, entries: [
+      ...testDaily.entries,
+      { ...base, date: '11-22', title: 'Día normal' },
+      { ...base, date: '@christ-king', title: 'Cristo Rey', ref: 'Jn 18,36-37' },
+      { ...base, date: '@holy-thursday', title: 'Jueves Santo', ref: 'Jn 13,12-15' },
+    ] };
+    await inst(fiestas);
+    // Cristo Rey: 22-11-2026 y 21-11-2027 (último domingo antes de Adviento)
+    expect((await getDailyEntry(db, '2026-11-22', { calendar: 'mx' }))?.entry.title).toBe('Cristo Rey');
+    expect((await getDailyEntry(db, '2027-11-21', { calendar: 'mx' }))?.entry.title).toBe('Cristo Rey');
+    expect((await getDailyEntry(db, '2027-11-22', { calendar: 'mx' }))?.entry.title).toBe('Día normal');
+    expect((await getDailyEntry(db, '2026-04-02'))?.entry.title).toBe('Jueves Santo');
+    // Sin entrada propia de la fiesta (Navidad no tiene «@»): la del día
+    expect((await getDailyEntry(db, '2026-01-01'))?.entry.title).toBe('Prueba uno');
+  });
+  it('feastKeyOf da el id de la celebración del día', () => {
+    expect(feastKeyOf('2026-12-12', { calendar: 'mx' })).toBe('@guadalupe');
+    expect(feastKeyOf('2026-02-18', {})).toBe('@ash-wednesday');
+    expect(feastKeyOf('no-es-fecha', {})).toBeNull();
   });
   it('sin paquete no hay entrada', async () => {
     expect(await getDailyEntry(db, '2026-01-01')).toBeNull();

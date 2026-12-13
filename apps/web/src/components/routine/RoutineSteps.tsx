@@ -7,7 +7,7 @@ import type { NovenaProgressRow } from '@/lib/db';
 import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { useSettings } from '@/hooks/useSettings';
 import { useLiturgicalDay } from '@/hooks/useToday';
-import { effectiveVerseMode, gospelOf, loadMassPassage, massReadingsOf, spanOfPassage } from '@/lib/daily/mass';
+import { effectiveVerseMode, gospelOf, liturgyOptionsOf, loadMassPassage, massReadingsOf, spanOfPassage } from '@/lib/daily/mass';
 import { getDailyEntry, loadDailyVerse } from '@/lib/daily/select';
 import { getDb } from '@/lib/db';
 import { readerHref } from '@/lib/links';
@@ -123,7 +123,7 @@ export function DailyStepBody({ kind, date }: { kind: 'gospel' | 'verse'; date: 
   const preferred = settings.dailyBible ?? def;
   const liturgy = useLiturgicalDay(date);
   const q = useQuery({
-    queryKey: ['routine-daily', kind, date, preferred, settings.verseMode, settings.epiphanySunday, settings.ascensionSunday, settings.corpusSunday, versions.data?.map((v) => v.code).join(',')],
+    queryKey: ['routine-daily', kind, date, preferred, settings.verseMode, settings.calendar, settings.epiphanySunday, settings.ascensionSunday, settings.corpusSunday, versions.data?.map((v) => v.code).join(',')],
     enabled: !!versions.data,
     queryFn: async () => {
       const mass = massReadingsOf(date, settings);
@@ -131,7 +131,7 @@ export function DailyStepBody({ kind, date }: { kind: 'gospel' | 'verse'; date: 
       if (kind === 'gospel' && gospel && effectiveVerseMode('gospel', mass) === 'gospel') {
         return { type: 'gospel' as const, ref: gospel.ref, passage: await loadMassPassage(getDb(), gospel.ref, versions.data!, preferred).catch(() => null) };
       }
-      const found = await getDailyEntry(getDb(), date);
+      const found = await getDailyEntry(getDb(), date, liturgyOptionsOf(settings));
       if (!found) return null;
       return { type: 'verse' as const, entry: found.entry, verse: await loadDailyVerse(getDb(), found.entry, versions.data!, preferred).catch(() => null) };
     },

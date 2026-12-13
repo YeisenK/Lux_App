@@ -19,6 +19,7 @@ export const SHORTCUTS: ShortcutDef[] = [
   { id: 'novena', label: 'Novenas', detail: 'La que rezas o una nueva', href: '/novenas/', group: 'orar' },
   { id: 'oraciones', label: 'Oraciones', detail: 'Todo el devocionario', href: '/oraciones/', group: 'orar' },
   { id: 'rutinas', label: 'Mi plan de oración', detail: 'Tus rutinas y recordatorios', href: '/rutinas/', group: 'orar' },
+  { id: 'memoria', label: 'En memoria', detail: 'Reza por tus difuntos', href: '/en-memoria/', group: 'orar' },
   { id: 'misa', label: 'La Santa Misa', detail: 'Seguirla y entenderla', href: '/misa/', group: 'orar' },
   { id: 'adoracion', label: 'Hora Santa', detail: 'Adoración de 15, 30 o 60 minutos', href: '/adoracion/', group: 'orar' },
   { id: 'via-crucis', label: 'Vía Crucis', detail: 'Las catorce estaciones', href: '/via-crucis/', group: 'orar' },

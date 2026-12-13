@@ -180,6 +180,22 @@ export function buildSteps(rosary: RosaryData, set: MysterySet, opts: RosaryOpti
   return steps;
 }
 
+/** Rosario por los difuntos: sin nada, con la jaculatoria tras cada misterio, o como Rosario de velorio. */
+export type SoulsMode = 'off' | 'jaculatoria' | 'velorio';
+export const SOULS_EXTRAS: Record<SoulsMode, string[]> = {
+  off: [],
+  jaculatoria: ['difuntos'],
+  velorio: ['difuntos-inicio', 'difuntos', 'difuntos-final'],
+};
+/** Extras que solo se activan con el modo por los difuntos, no sueltos en los ajustes. */
+export const isSoulsExtra = (id: string) => id === 'difuntos' || id.startsWith('difuntos-');
+/** `?difuntos=` de la URL → modo. */
+export const soulsModeOf = (v: string | null): SoulsMode => (v === 'velorio' ? 'velorio' : v === '1' || v === 'jaculatoria' ? 'jaculatoria' : 'off');
+/** Opciones del rezo con el modo por los difuntos aplicado (sustituye a cualquier extra de difuntos anterior). */
+export function withSouls(o: RosaryOptions, mode: SoulsMode): RosaryOptions {
+  return { ...o, extras: [...o.extras.filter((x) => !isSoulsExtra(x)), ...SOULS_EXTRAS[mode]] };
+}
+
 /** Firma de las opciones que determinan el recorrido (para reanudar sin desalinear). */
 export function optionsKey(o: RosaryOptions): string {
   return `r${o.reflections ? 1 : 0}p${o.passages ? 1 : 0}x${[...new Set(o.extras)].sort().join('+')}${o.grouped ? '|g1' : ''}`;

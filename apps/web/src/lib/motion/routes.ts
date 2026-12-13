@@ -7,7 +7,7 @@ const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const ROOTS = new Set(['/', '/orar', '/leer', '/descubrir', '/mas']);
 const DETAILS = new Set([
   '/oracion', '/novena', '/santo', '/documento', '/documento-iglesia', '/libro', '/rutina', '/rosario/historial',
-  '/misa/librito', '/oraciones/santos', '/examen', '/confesion', '/via-crucis', '/via-lucis', '/adoracion', '/rezar',
+  '/misa/librito', '/oraciones/santos', '/en-memoria/entender', '/en-memoria/rezar', '/examen', '/confesion', '/via-crucis', '/via-lucis', '/adoracion', '/rezar',
 ]);
 
 export function routeDepth(path: string): 0 | 1 | 2 {

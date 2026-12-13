@@ -309,6 +309,19 @@ export interface SaintCompanionRow {
   createdAt: string;
   updatedAt: string;
 }
+/** Persona difunta que alguien encomienda («En memoria»). Dato personal y privado; se sincroniza. */
+export interface MemorialRow {
+  id: string;
+  name: string;
+  /** Parentesco o relación, en texto libre («mi abuela») */
+  relation?: string;
+  /** Fallecimiento: `YYYY-MM-DD`, o `--MM-DD` si no se sabe el año */
+  date?: string;
+  /** Nota privada */
+  note?: string;
+  createdAt: string;
+  updatedAt: string;
+}
 /** Ficha ampliada descargada de un santo elegido. No se sincroniza y se borra al cerrar sesión. */
 export interface SaintDetailRow {
   id: string;
@@ -366,6 +379,7 @@ export class AppDb extends Dexie {
   educatorCache!: Table<EducatorCacheRow, string>;
   saintCompanions!: Table<SaintCompanionRow, string>;
   saintDetails!: Table<SaintDetailRow, string>;
+  memorials!: Table<MemorialRow, string>;
 
   constructor(name = 'bc-local') {
     super(name);
@@ -417,6 +431,10 @@ export class AppDb extends Dexie {
     this.version(6).stores({
       saintCompanions: 'id, saintId, relation, updatedAt',
       saintDetails: 'id',
+    });
+    // v7: «En memoria», los difuntos que la persona encomienda (se sincroniza).
+    this.version(7).stores({
+      memorials: 'id, updatedAt',
     });
   }
 }

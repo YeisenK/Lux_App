@@ -265,6 +265,30 @@
       "prayer": "intenciones-papa",
       "defaultOn": false,
       "note": "Costumbre de oración por la Iglesia universal. Opcional."
+    },
+    {
+      "id": "difuntos",
+      "title": "Por los difuntos: descanso eterno",
+      "place": "after_decade",
+      "prayer": "requiem-aeternam",
+      "defaultOn": false,
+      "note": "«Dales, Señor, el descanso eterno» al terminar cada misterio. Costumbre del Rosario que se ofrece por los difuntos."
+    },
+    {
+      "id": "difuntos-inicio",
+      "title": "Oración por el difunto",
+      "place": "opening",
+      "prayer": "oracion-por-un-difunto",
+      "defaultOn": false,
+      "note": "Rosario de velorio: al comenzar, se encomienda a la persona difunta."
+    },
+    {
+      "id": "difuntos-final",
+      "title": "De profundis",
+      "place": "final",
+      "prayer": "de-profundis",
+      "defaultOn": false,
+      "note": "Rosario de velorio: el salmo 129 (130) al final, súplica tradicional por los difuntos."
     }
   ],
   "introduction": "El **Santo Rosario** es una oración vocal y meditativa: se repiten con fe y calma el Padre Nuestro, el Ave María y el Gloria, mientras la mente contempla los misterios de la vida de Cristo con María. Se divide en cuatro series de cinco misterios (gozosos, luminosos, dolorosos y gloriosos).\n\nEs una **devoción mariana y cristocéntrica**: en palabras de Juan Pablo II, «compendio del Evangelio» que lleva a contemplar el rostro de Cristo con los ojos de María. No es una oración litúrgica: es piedad popular, libre y recomendable, que no sustituye la Misa, los sacramentos ni la Liturgia de las Horas.\n\n**Cómo rezarlo.** Señal de la cruz, Credo, un Padre Nuestro, tres Ave Marías y un Gloria; después, cinco decenas: se anuncia el misterio, se reza un Padre Nuestro, diez Ave Marías y un Gloria (a lo que se puede añadir la oración de Fátima). Se concluye con la Salve y, si se desea, la letanía lauretana y la oración final.\n\n**Días tradicionales.** Lunes y sábado, gozosos; martes y viernes, dolorosos; miércoles y domingo, gloriosos; jueves, luminosos (*Rosarium Virginis Mariae*, n. 38). Es una propuesta, no una norma.\n\n**Para saber más.** Pablo VI, *Marialis cultus* (1974), nn. 42-55; Juan Pablo II, *Rosarium Virginis Mariae* (2002); Directorio sobre la piedad popular y la liturgia (2001), nn. 197-202; Catecismo de la Iglesia Católica, 971 y 2678.\n\n**Citas bíblicas.** Las citas de las reflexiones siguen la *Santa Biblia libre Latinoamericana* (la Biblia por defecto de la app). El pasaje de cada misterio se muestra en la versión que tengas elegida en Ajustes."

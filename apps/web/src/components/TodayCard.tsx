@@ -4,7 +4,7 @@ import { Skeleton } from './ui';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { formatReference } from '@bc/shared';
-import { effectiveVerseMode, gospelOf, loadMassPassage, massReadingsOf, spanOfPassage } from '@/lib/daily/mass';
+import { effectiveVerseMode, gospelOf, liturgyOptionsOf, loadMassPassage, massReadingsOf, spanOfPassage } from '@/lib/daily/mass';
 import { readerHref } from '@/lib/links';
 import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { useSettings } from '@/hooks/useSettings';
@@ -23,7 +23,7 @@ export function TodayCard() {
   const def = useDefaultVersion();
   const preferred = settings.dailyBible ?? def;
   const q = useQuery({
-    queryKey: ['home-daily', today, preferred, settings.verseMode, settings.epiphanySunday, settings.ascensionSunday, settings.corpusSunday, versions.data?.map((v) => v.code).join(',')],
+    queryKey: ['home-daily', today, preferred, settings.verseMode, settings.calendar, settings.epiphanySunday, settings.ascensionSunday, settings.corpusSunday, versions.data?.map((v) => v.code).join(',')],
     enabled: !!today && !!versions.data,
     queryFn: async () => {
       const mass = massReadingsOf(today!, settings);
@@ -32,7 +32,7 @@ export function TodayCard() {
         const g = await loadMassPassage(getDb(), gospel.ref, versions.data!, preferred);
         return { gospel: { ref: gospel.ref, passage: g } };
       }
-      const found = await getDailyEntry(getDb(), today!);
+      const found = await getDailyEntry(getDb(), today!, liturgyOptionsOf(settings));
       if (!found) return null;
       const verse = await loadDailyVerse(getDb(), found.entry, versions.data!, preferred);
       void pushWidgetVerse(today!, verse);

@@ -28,6 +28,10 @@ import { markItemDone } from '@/lib/prayers/routines';
 import { clearVolver, getVolver } from '@/lib/routine/flow';
 import { ROSARY_ACTIVE_KEY, ROSARY_HISTORY_KEY } from './hooks';
 import { RollingNumber } from '../ui/RollingNumber';
+import { CastButton, TvHelp, TvToggle, isActivationOnControl, useTvMode } from '../guided/TvCast';
+import { onCastEvent, plainText, sendToCast, useCast } from '@/lib/cast/cast';
+import { contentBase } from '@/lib/content';
+import { artForAny } from '@/lib/art';
 
 const DEFAULT_OPTS: RosaryOptions = { reflections: true, passages: true, extras: [] };
 const SAFE = { paddingTop: 'var(--sat)', paddingBottom: 'var(--sab)' } as const;
@@ -72,6 +76,12 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
   const mainRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
+  // Modo TV y Chromecast (components/guided/TvCast.tsx)
+  const [tv, setTv] = useState(false);
+  const [tvHelp, setTvHelp] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const idle = useTvMode(tv, rootRef);
+  const cast = useCast();
 
   useEffect(() => setView(window.matchMedia('(min-width: 768px)').matches ? 'full' : 'decade'), []);
 
@@ -141,13 +151,18 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
       const t = e.target as HTMLElement | null;
       if (t && ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)) return;
       if (e.key === 'Escape') return setPaused((p) => !p);
-      if (paused) return;
-      if (e.key === 'ArrowRight') next();
+      if (paused || isActivationOnControl(e)) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+        const m = mainRef.current;
+        if (m) { e.preventDefault(); m.scrollBy({ top: (e.key === 'ArrowDown' || e.key === 'PageDown' ? 1 : -1) * m.clientHeight * 0.6, behavior: 'smooth' }); }
+        return;
+      }
+      if (e.key === 'ArrowRight' || (tv && (e.key === 'Enter' || e.key === ' '))) { e.preventDefault(); next(); }
       else if (e.key === 'ArrowLeft') prev();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [completedAt, paused, next, prev]);
+  }, [completedAt, paused, next, prev, tv]);
 
   // Bloquea el desplazamiento de la página de fondo y vuelve arriba en cada paso
   useEffect(() => {
@@ -291,11 +306,18 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
     </div>
   );
 
+  const castText = step.kind === 'prayer' ? plainText(latinText ?? text ?? '') : step.kind === 'reflection' ? plainText(mystery?.reflection ?? '') : step.kind === 'announce' ? plainText(mystery?.teaching ?? '') : `${mystery?.ref ?? ''}`;
+  const castHeading = step.kind === 'announce' ? (latinTitle ?? mystery?.title ?? step.title) : step.kind === 'prayer' ? prayerTitle : step.instruction;
+  const repeat = settings.rosaryRepeatAves ? (step.id === 'open-aves' ? 3 : step.id.endsWith('-aves') ? 10 : 1) : 1;
+
   return (
-    <Shell>
+    <Shell className={`${tv ? 'tv-mode' : ''} ${idle ? 'tv-idle' : ''}`} rootRef={rootRef}>
+      {cast.connected && (
+        <RosaryCast title={topLine} eyebrow={where} heading={castHeading} text={castText} i={idx} total={steps.length} clip={audioKey} repeat={repeat} artKey={mystery && step.decade ? `mystery:${session.set}-${step.decade}` : `set:${session.set}`} onEnded={() => settings.rosaryAutoplay && next()} />
+      )}
       {/* Cabecera discreta */}
       <header className="shrink-0 px-3 pt-2">
-        <div className="flex min-h-[48px] items-center gap-1">
+        <div className="tv-controls flex min-h-[48px] items-center gap-1">
           <button type="button" onClick={exit} className="flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm text-muted hover:text-fg" aria-label="Salir y guardar el progreso">
             <CloseIcon /> <span className="hidden sm:inline">Salir</span>
           </button>
@@ -309,6 +331,8 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
           <div className="hidden md:block">
             <TextSizeControl value={settings.prayerFontScale} onChange={(v) => update({ prayerFontScale: v })} />
           </div>
+          <CastButton />
+          <TvToggle on={tv} onChange={setTv} />
           <button type="button" onClick={() => setPaused(true)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-sunken hover:text-fg" aria-label="Pausar">
             <PauseIcon size={22} />
           </button>
@@ -358,24 +382,28 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
       </div>
 
       {/* Pie: navegación grande + audio */}
-      <footer className="shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
-        <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
-          <button type="button" onClick={prev} disabled={idx === 0} className={`btn !rounded-lg !px-5 text-base ${settings.simpleMode ? '!min-h-[72px]' : '!min-h-[56px]'}`} aria-label="Paso anterior">
-            <ChevronLeft /> <span className={settings.simpleMode ? '' : 'hidden min-[400px]:inline'}>Anterior</span>
+      <footer className="tv-controls shrink-0 border-t border-line/70 bg-bg/95 px-4 pb-3 pt-3">
+        {/* Nunca se sale de la pantalla, también con el texto grande: «Siguiente» se ve entero y, si no cabe,
+            «Anterior» se queda en la flecha (el lector de pantalla oye su etiqueta). */}
+        <div className="mx-auto flex w-full max-w-2xl items-center gap-2 min-[400px]:gap-3">
+          <button type="button" onClick={prev} disabled={idx === 0} className={`btn shrink-0 !rounded-lg !px-4 text-base min-[400px]:!px-5 ${settings.simpleMode ? '!min-h-[72px]' : '!min-h-[56px]'}`} aria-label="Paso anterior">
+            <ChevronLeft /> <span className={settings.simpleMode ? 'hidden min-[560px]:inline' : (settings.fontScale ?? 1) > 1.1 ? 'hidden min-[470px]:inline' : 'hidden min-[400px]:inline'}>Anterior</span>
           </button>
           <div className="flex min-w-[44px] flex-1 justify-center">
-            {!paused && (
+            {cast.connected ? (
+              <button type="button" onClick={() => sendToCast({ type: 'play' })} className="tap inline-grid h-12 w-12 place-items-center rounded-full bg-sunken text-accent" aria-label="Escuchar en la tele"><PlayIcon size={20} /></button>
+            ) : !paused && (
               <PrayerAudioButton
                 key={`${step.id}-${audioKey}`}
                 clipKey={audioKey}
-                className={settings.simpleMode ? '!h-16 !w-16' : ''}
-                repeat={settings.rosaryRepeatAves ? (step.id === 'open-aves' ? 3 : step.id.endsWith('-aves') ? 10 : 1) : 1}
+                className={settings.simpleMode ? '!h-14 !w-14 min-[400px]:!h-16 min-[400px]:!w-16' : ''}
+                repeat={repeat}
                 autoPlay={settings.rosaryAutoplay}
                 onEnded={() => settings.rosaryAutoplay && next()}
               />
             )}
           </div>
-          <button type="button" onClick={next} className={`btn btn-primary !rounded-lg !px-7 text-base ${settings.simpleMode ? '!min-h-[72px] flex-1 !text-[1.25rem]' : '!min-h-[56px]'}`} aria-label={isLast ? 'Terminar el Rosario' : 'Paso siguiente'}>
+          <button type="button" onClick={next} className={`btn btn-primary shrink-0 whitespace-nowrap !rounded-lg !px-4 text-base min-[400px]:!px-6 ${settings.simpleMode ? '!min-h-[72px] !text-[1.25rem]' : '!min-h-[56px]'}`} aria-label={isLast ? 'Terminar el Rosario' : 'Paso siguiente'}>
             {isLast ? 'Terminar' : 'Siguiente'} {!isLast && <ChevronRight />}
           </button>
         </div>
@@ -392,6 +420,7 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
                 <PlayIcon size={20} /> Seguir rezando
               </button>
               <button type="button" onClick={exit} className="btn !min-h-[52px] !rounded-lg">Salir y guardar</button>
+              <button type="button" onClick={() => { setPaused(false); setTvHelp(true); }} className="btn !min-h-[52px] !rounded-lg">¿Cómo verlo en la tele?</button>
             </div>
             <div className="mt-6 flex flex-col items-center gap-3">
               <TextSizeControl value={settings.prayerFontScale} onChange={(v) => update({ prayerFontScale: v })} />
@@ -406,13 +435,29 @@ export function RosaryPlayer({ session }: { session: RosarySessionRow }) {
           </div>
         </div>
       )}
+      <TvHelp open={tvHelp} onClose={() => setTvHelp(false)} onTv={() => setTv(true)} />
     </Shell>
   );
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+/** Envía a la tele el paso actual del Rosario y avanza al terminar su audio allí (si se eligió avanzar solo). */
+function RosaryCast({ title, eyebrow, heading, text, i, total, clip, repeat, artKey, onEnded }: { title: string; eyebrow: string; heading: string; text: string; i: number; total: number; clip: string; repeat: number; artKey: string; onEnded: () => void }) {
+  const { settings } = useSettings();
+  const voice = settings.prayerVoice;
+  const endRef = useRef(onEnded);
+  endRef.current = onEnded;
+  useEffect(() => {
+    const art = artForAny(artKey);
+    const base = new URL(contentBase() || '/content/', location.href).href;
+    sendToCast({ type: 'screen', title, eyebrow, heading, text, progress: { i, total }, art: art?.src ? new URL(art.src, location.href).href : undefined, voice: voice ? { pack: `${base}packs/${voice}.json.gz`, key: clip, autoplay: settings.rosaryAutoplay, repeat } : null });
+  }, [title, eyebrow, heading, text, i, total, clip, repeat, artKey, voice, settings.rosaryAutoplay]);
+  useEffect(() => onCastEvent((e) => { if (e.type === 'ended' && e.key === clip) endRef.current(); }), [clip]);
+  return null;
+}
+
+function Shell({ children, className = '', rootRef }: { children: React.ReactNode; className?: string; rootRef?: React.RefObject<HTMLDivElement | null> }) {
   return (
-    <div className="theme-prayer fixed inset-0 z-50 flex flex-col bg-bg text-fg" style={SAFE} role="region" aria-label="Santo Rosario">
+    <div ref={rootRef} className={`theme-prayer fixed inset-0 z-50 flex flex-col bg-bg text-fg ${className}`} style={SAFE} role="region" aria-label="Santo Rosario">
       <div className="relative flex min-h-0 flex-1 flex-col">{children}</div>
     </div>
   );
