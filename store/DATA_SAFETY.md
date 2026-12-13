@@ -1,6 +1,6 @@
 # Google Play: Seguridad de los datos, clasificación y público
 
-Última actualización: 2026-12-07 (v0.9.0, versión 12: cuentas opcionales para sincronizar).
+Última actualización: 2026-12-12 (v0.11.0, versión 14). Respecto a la 0.9/0.10 **no hay que cambiar nada en el formulario**: no hay permisos nuevos ni tipos de datos nuevos; lo nuevo que se sincroniza (santos y lista «En memoria») cae en «Otro contenido generado por el usuario», ya declarado. Chromecast solo existe en la web, no en la app.
 
 ## Formulario «Seguridad de los datos» (Play Console > Contenido de la aplicación)
 
@@ -22,7 +22,7 @@ Desde la 0.9.0 la app ofrece **cuenta opcional** (correo + contraseña) para sin
 |---|---|---|
 | Información personal | **Dirección de correo electrónico** | Identificar la cuenta, verificarla, recuperar la contraseña |
 | Información personal | **ID de usuario** | Id interno de la cuenta |
-| Mensajes (o «Otro contenido generado por el usuario») | **Otro contenido generado por el usuario** | Diario, notas, subrayados, marcadores y colecciones sincronizados |
+| Mensajes (o «Otro contenido generado por el usuario») | **Otro contenido generado por el usuario** | Diario, notas, subrayados, marcadores y colecciones sincronizados; desde la 0.11, también tus santos (con el motivo que escribas) y la lista «En memoria» (nombre de tus difuntos, parentesco, fecha y nota) |
 | Actividad en la app | **Interacciones con la app** / **Otras acciones** | Historial y posición de lectura, rutinas, progreso de novenas y rosarios, favoritos |
 | Información y rendimiento de la app | — | **No** (sin registros de fallos ni diagnósticos) |
 | Identificadores de dispositivo u otros | **Opcional declararlo**: la IP y el user agent de cada sesión se guardan para mostrar las sesiones activas y frenar abusos. Lo prudente es marcar *Identificadores de dispositivo u otros* con finalidad **Prevención de fraudes, seguridad y cumplimiento**. |

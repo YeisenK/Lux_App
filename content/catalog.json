@@ -70,13 +70,13 @@
     {
       "id": "audio.oraciones.narrador",
       "kind": "audio",
-      "version": "2026.12.06",
+      "version": "2026.12.13",
       "title": "Voz de oración: Narrador (hombre)",
       "description": "Oraciones, misterios del Rosario (también el Rosario en latín) y pasajes leídos con la voz «Narrador (hombre)». Narrador de audiolibros, hombre de unos 40 años, voz grave, cálida y resonante, español latinoamericano neutro, dicción impecable, ritmo pausado y envolvente.",
       "language": "es",
       "url": "packs/audio.oraciones.narrador.json.gz",
-      "bytes": 16646759,
-      "sha256": "69f5d4b419f81e8bf1d3b73fdbc63e64ba10cdd27381439d87ae5f5b19cff660",
+      "bytes": 22616212,
+      "sha256": "68884304d01582e8649817817aa95b56054e92ce7ea40a295c44c0fb6d4bca05",
       "authority": "devotional",
       "collection": "Voces de oración",
       "source": {
