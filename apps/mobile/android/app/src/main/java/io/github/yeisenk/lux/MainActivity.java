@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(LuxWidgetPlugin.class);
+        registerPlugin(LuxCastPlugin.class);
         super.onCreate(savedInstanceState);
         // Capacitor sirve el index.html raíz para cualquier ruta sin extensión (/leer/, /santo/…),
         // así que una carga completa (widget, recarga) mostraba Inicio con la URL del lector.

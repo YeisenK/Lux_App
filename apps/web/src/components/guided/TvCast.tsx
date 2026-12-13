@@ -2,13 +2,15 @@
 /** Piezas compartidas por los rezos guiados (GuidedPlayer) y el Rosario: modo TV, botón de Chromecast y ayuda. */
 import { useEffect, useState, type RefObject } from 'react';
 import { CAST_APP_ID, initCast, startCasting, stopCasting, useCast } from '@/lib/cast/cast';
+
+const castPossible = () => !!CAST_APP_ID || (typeof window !== 'undefined' && !!(window as Window & { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.());
 import { Modal } from '../Modal';
 
 /** Botón de Chromecast: solo aparece si la compilación trae el receptor y el navegador puede transmitir. */
 export function CastButton({ className = '' }: { className?: string }) {
   const cast = useCast();
   useEffect(() => initCast(), []);
-  if (!CAST_APP_ID || !cast.available) return null;
+  if (!cast.available) return null;
   return (
     <button
       type="button"
@@ -66,10 +68,10 @@ export function TvHelp({ open, onClose, onTv }: { open: boolean; onClose: () => 
   return (
     <Modal open={open} onClose={onClose} title="Rezar con la tele" variant="dialog">
       <ul className="mb-4 list-disc space-y-2 pl-5 text-[15px]">
-        {CAST_APP_ID && <li><strong>Chromecast:</strong> en Chrome, toca «Transmitir» y elige tu tele. La tele muestra cada paso y, si tienes una voz elegida, la reproduce. Tú avanzas desde el teléfono.</li>}
+        {castPossible() && <li><strong>Chromecast:</strong> toca «Transmitir» y elige tu tele (en la web, desde Chrome). La tele muestra cada paso y, si tienes una voz elegida, la reproduce. Tú avanzas desde el teléfono.</li>}
         <li><strong>Modo TV:</strong> letra grande a pantalla completa. Se avanza con las flechas o con Intro (también con un teclado o un mando).</li>
-        <li><strong>Desde Chrome en el ordenador:</strong> menú ⋮ › Enviar… › tu tele, y activa el modo TV.</li>
-        <li><strong>Desde Android:</strong> «Enviar pantalla» o «Duplicar pantalla» en los ajustes rápidos, y activa el modo TV.</li>
+        <li><strong>Desde Chrome en el ordenador:</strong> menú ⋮ › Transmitir… › tu tele, y activa el modo TV.</li>
+        <li><strong>Desde Android:</strong> «Transmitir pantalla» o «Smart View» en los ajustes rápidos, y activa el modo TV.</li>
       </ul>
       <button type="button" className="btn btn-primary w-full" onClick={() => { onClose(); onTv(); }}>Activar el modo TV</button>
     </Modal>

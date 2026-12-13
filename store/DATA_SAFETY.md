@@ -1,6 +1,6 @@
 # Google Play: Seguridad de los datos, clasificación y público
 
-Última actualización: 2026-12-12 (v0.11.0, versión 14). Respecto a la 0.9/0.10 **no hay que cambiar nada en el formulario**: no hay permisos nuevos ni tipos de datos nuevos; lo nuevo que se sincroniza (santos y lista «En memoria») cae en «Otro contenido generado por el usuario», ya declarado. Chromecast solo existe en la web, no en la app.
+Última actualización: 2026-12-12 (v0.11.0, versión 14). Respecto a la 0.9/0.10 **no hay que cambiar nada en el formulario**: no hay permisos nuevos ni tipos de datos nuevos; lo nuevo que se sincroniza (santos y lista «En memoria») cae en «Otro contenido generado por el usuario», ya declarado. Chromecast (SDK de Google Cast) solo envía a la tele de la propia red lo que se está rezando; no se recopila nada. Revisa en Play Console si el SDK añade permisos de red (ver docs/ANDROID.md).
 
 ## Formulario «Seguridad de los datos» (Play Console > Contenido de la aplicación)
 

@@ -11,7 +11,7 @@ import { useDefaultVersion, useVersions } from '@/hooks/useBible';
 import { useSettings } from '@/hooks/useSettings';
 import { usePrayerCatalog } from '@/hooks/usePrayers';
 import { artForAny } from '@/lib/art';
-import { onCastEvent, plainText, sendToCast, useCast } from '@/lib/cast/cast';
+import { castAssetUrl, castPackUrl, onCastEvent, plainText, sendToCast, useCast } from '@/lib/cast/cast';
 import { contentBase } from '@/lib/content';
 import { loadMassPassage, type MassPassage } from '@/lib/daily/mass';
 import { getDb } from '@/lib/db';
@@ -122,7 +122,6 @@ export function GuidedPlayer({ title, steps, artKeys, onFinish, onExit, closing,
   const stepText = step.kind === 'prayer' ? (prayer ? plainText(prayerText(prayer, settings.prayerVariants)) : '') : step.kind === 'reading' ? (passage.data ? passageText(passage.data) : step.ref ?? '') : plainText(step.text ?? '');
   useEffect(() => {
     if (!cast.connected || done) return;
-    const base = new URL(contentBase() || '/content/', location.href).href;
     sendToCast({
       type: 'screen',
       title,
@@ -130,8 +129,8 @@ export function GuidedPlayer({ title, steps, artKeys, onFinish, onExit, closing,
       heading: step.kind === 'reading' ? (passage.data?.label ?? step.ref ?? step.title) : `${step.title}${step.times && step.times > 1 ? ` (${step.times} veces)` : ''}`,
       text: stepText,
       progress: { i, total },
-      art: art?.src ? new URL(art.src, location.href).href : undefined,
-      voice: voice && step.clip ? { pack: `${base}packs/${voice}.json.gz`, key: step.clip, autoplay: settings.rosaryAutoplay } : null,
+      art: art?.src ? castAssetUrl(art.src) : undefined,
+      voice: voice && step.clip ? { pack: castPackUrl(voice, contentBase()), key: step.clip, autoplay: settings.rosaryAutoplay } : null,
     });
   }, [cast.connected, done, i, total, title, step, stepText, passage.data, art?.src, voice, settings.rosaryAutoplay]);
   useEffect(() => onCastEvent((e) => { if (e.type === 'ended' && settings.rosaryAutoplay && e.key === step.clip) nextRef.current(); }), [settings.rosaryAutoplay, step.clip]);

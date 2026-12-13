@@ -29,7 +29,7 @@ import { clearVolver, getVolver } from '@/lib/routine/flow';
 import { ROSARY_ACTIVE_KEY, ROSARY_HISTORY_KEY } from './hooks';
 import { RollingNumber } from '../ui/RollingNumber';
 import { CastButton, TvHelp, TvToggle, isActivationOnControl, useTvMode } from '../guided/TvCast';
-import { onCastEvent, plainText, sendToCast, useCast } from '@/lib/cast/cast';
+import { castAssetUrl, castPackUrl, onCastEvent, plainText, sendToCast, useCast } from '@/lib/cast/cast';
 import { contentBase } from '@/lib/content';
 import { artForAny } from '@/lib/art';
 
@@ -448,8 +448,7 @@ function RosaryCast({ title, eyebrow, heading, text, i, total, clip, repeat, art
   endRef.current = onEnded;
   useEffect(() => {
     const art = artForAny(artKey);
-    const base = new URL(contentBase() || '/content/', location.href).href;
-    sendToCast({ type: 'screen', title, eyebrow, heading, text, progress: { i, total }, art: art?.src ? new URL(art.src, location.href).href : undefined, voice: voice ? { pack: `${base}packs/${voice}.json.gz`, key: clip, autoplay: settings.rosaryAutoplay, repeat } : null });
+    sendToCast({ type: 'screen', title, eyebrow, heading, text, progress: { i, total }, art: art?.src ? castAssetUrl(art.src) : undefined, voice: voice ? { pack: castPackUrl(voice, contentBase()), key: clip, autoplay: settings.rosaryAutoplay, repeat } : null });
   }, [title, eyebrow, heading, text, i, total, clip, repeat, artKey, voice, settings.rosaryAutoplay]);
   useEffect(() => onCastEvent((e) => { if (e.type === 'ended' && e.key === clip) endRef.current(); }), [clip]);
   return null;

@@ -26,22 +26,22 @@ Padre bueno, al comenzar esta Cuaresma vuelvo a ti con todo el corazón. Recuér
 
 ## @palm-sunday · Domingo de Ramos
 - Tema: Semana Santa: el Rey humilde
-- Cita: Flp 2,8-11
-- Relacionadas: Mt 21,8-9; Is 50,7
+- Cita: Mt 21,8-11
+- Relacionadas: Za 9,9; Flp 2,8-11
 
 ### Contexto
-San Pablo cita en su carta a los Filipenses un himno de las primeras comunidades cristianas. Describe el camino de Cristo: se abajó hasta la muerte de cruz y por eso fue exaltado. La liturgia lo proclama el Domingo de Ramos, al comenzar la Semana Santa.
+Jesús llega a Jerusalén para la Pascua, montado en un asno, como había anunciado el profeta Zacarías. Mateo narra cómo lo recibe la multitud. La entrada en Jerusalén se proclama al comienzo de la Misa del Domingo de Ramos, con la bendición de los ramos; según el año, en la versión de Mateo, Marcos, Lucas o Juan.
 
 ### Reflexión
-Hoy la Iglesia vive dos escenas que parecen opuestas. Primero, la entrada de Jesús en Jerusalén entre ramos y aclamaciones; después, el relato de la Pasión. El himno de Filipenses las une: el mismo Jesús que entra como rey es el que se humilla hasta la cruz, y precisamente por ese abajamiento recibe el Nombre sobre todo nombre. Es fácil aclamar a Jesús cuando todo va bien y alejarse cuando llega la cruz. Esta semana te invita a acompañarlo hasta el final, sin huir. Guarda tu ramo en casa como recuerdo de que quieres seguirlo también en los días oscuros, y dobla la rodilla ante quien te amó hasta dar la vida.
+Jesús entra en Jerusalén y la gente tiende sus mantos y corta ramas para alfombrar el camino. Gritan hosanna al Hijo de David, bendito el que viene en el nombre del Señor, y toda la ciudad se pregunta quién es este. Jesús acepta ser aclamado como rey, pero entra montado en un asno, no en un caballo de guerra. Viene a dar la vida, no a tomar el poder. Pocos días después, algunas de esas voces gritarán que lo crucifiquen. Hoy empieza la Semana Santa. Puedes recibirlo con tu ramo y preguntarte, como Jerusalén, quién es él para ti. Y pedirle la gracia de seguir aclamándolo cuando llegue la cruz.
 
 ### Para meditar
-1. ¿Acompañas a Jesús también cuando seguirlo cuesta?
-2. ¿Qué te ayudaría a vivir esta Semana Santa con más recogimiento?
-3. ¿Dónde te pide Dios un poco de humildad?
+1. ¿Quién es Jesús para ti hoy?
+2. ¿Lo sigues también cuando seguirlo cuesta?
+3. ¿Cómo quieres vivir esta Semana Santa?
 
 ### Oración
-Señor Jesús, Rey humilde, hoy te aclamo con los ramos en la mano. No permitas que mi alabanza se quede en palabras. Dame fuerza para acompañarte en tu Pasión, para no huir de la cruz y para confesar con mi vida que tú eres el Señor, para gloria de Dios Padre. Amén.
+Señor Jesús, Rey humilde que entras en Jerusalén, hoy te aclamo con mi ramo: bendito el que viene en el nombre del Señor. No permitas que mi hosanna se apague cuando llegue la cruz. Acompáñame en esta Semana Santa y enséñame a amar como tú. Amén.
 
 ## @holy-week-1 · Lunes Santo
 - Tema: Semana Santa: el perfume del amor
@@ -498,3 +498,22 @@ Con esta solemnidad termina el año litúrgico. La Iglesia proclama que Jesús e
 
 ### Oración
 Señor Jesucristo, Rey del universo, reina en mi corazón y en mi vida. No quiero otro señor que tú. Que tu Reino de verdad, de justicia, de amor y de paz llegue a mi familia y a todo el mundo. Venga a nosotros tu Reino. ¡Viva Cristo Rey! Amén.
+
+## @holy-cross-mx · La Santa Cruz
+- Tema: Gloriarse en la cruz
+- Cita: Ga 6,14
+- Relacionadas: Jn 3,14-15; 1 Co 1,18
+
+### Contexto
+San Pablo termina su carta a los gálatas escribiendo de su puño y letra. Frente a quienes presumían de cumplir la Ley, resume en una frase lo único de lo que él se enorgullece. En México la fiesta de la Santa Cruz se celebra el 3 de mayo.
+
+### Reflexión
+Pablo no quiere presumir de nada, salvo de la cruz de Jesucristo. Para el mundo antiguo la cruz era el castigo más vergonzoso; para él es el lugar donde Dios mostró hasta dónde llega su amor. En México, el 3 de mayo se bendicen cruces en obras, casas y campos, y en muchos lugares los albañiles adornan con flores la cruz en lo alto de la construcción. Es una costumbre popular hermosa si no se queda en adorno: recuerda que todo lo que levantamos necesita apoyarse en Cristo. Hoy puedes mirar despacio el crucifijo de tu casa y dar gracias por el amor que te salvó.
+
+### Para meditar
+1. ¿De qué te gusta presumir, y qué lugar ocupa la cruz en eso?
+2. ¿Qué cruz de tu vida puedes unir hoy a la de Jesús?
+3. ¿Hay un crucifijo en tu casa que te recuerde su amor?
+
+### Oración
+Señor Jesús, que por tu santa cruz redimiste al mundo, no quiero gloriarme de otra cosa que de tu amor crucificado. Bendice mi casa, mi trabajo y a los que construyen. Ayúdame a llevar mi cruz contigo, con paciencia y con esperanza. Amén.

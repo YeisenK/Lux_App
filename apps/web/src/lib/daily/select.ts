@@ -1,4 +1,4 @@
-import { liturgicalDay, tryParseReference, type BibleRef, type DailyEntry, type LiturgyOptions } from '@bc/shared';
+import { celebrationsOfYear, liturgicalDay, tryParseReference, type BibleRef, type DailyEntry, type LiturgyOptions } from '@bc/shared';
 import { entryScheme, schemeOf, toVersion } from '../versify';
 import type { AppDb } from '../db';
 import { getPassage, type PassageVerse } from '../queries';
@@ -55,9 +55,58 @@ export function feastKeyOf(iso: string, options: LiturgyOptions): string | null 
 }
 
 /**
+ * Fiestas de fecha fija con entrada propia en su `MM-DD` que el calendario puede trasladar
+ * (Epifanía al domingo en México, Anunciación o San José en Semana Santa, Inmaculada en domingo…).
+ */
+export const TRANSFERABLE_FEASTS: Readonly<Record<string, string>> = {
+  epiphany: '01-06',
+  joseph: '03-19',
+  annunciation: '03-25',
+  'john-baptist': '06-24',
+  'immaculate-conception': '12-08',
+};
+
+const yearCache = new Map<string, Map<string, string>>();
+/** Fecha en que se celebra cada fiesta trasladable ese año: id → ISO. */
+function transferredDates(year: number, options: LiturgyOptions): Map<string, string> {
+  const k = `${year}|${JSON.stringify(options)}`;
+  let m = yearCache.get(k);
+  if (!m) {
+    m = new Map();
+    for (const c of celebrationsOfYear(year, options)) if (TRANSFERABLE_FEASTS[c.celebration.id]) m.set(c.celebration.id, c.date);
+    if (yearCache.size > 20) yearCache.clear();
+    yearCache.set(k, m);
+  }
+  return m;
+}
+
+/**
+ * `MM-DD` cuya entrada corresponde a una fecha: la propia, salvo cuando una fiesta trasladable cambia
+ * de día ese año. Entonces se intercambian: el día en que se celebra muestra la entrada de la fiesta, y el
+ * de su fecha original, la que tocaba en el día al que se trasladó.
+ */
+export function cycleKeyOf(iso: string, options: LiturgyOptions): string {
+  const year = Number(iso.slice(0, 4));
+  if (!Number.isFinite(year)) return mmdd(iso);
+  try {
+    const dates = transferredDates(year, options);
+    for (const [id, nominal] of Object.entries(TRANSFERABLE_FEASTS)) {
+      const actual = dates.get(id);
+      if (!actual || actual.slice(5) === nominal) continue;
+      if (iso === actual) return nominal;
+      if (mmdd(iso) === nominal) return mmdd(actual);
+    }
+  } catch {
+    /* fecha fuera del calendario: la propia */
+  }
+  return mmdd(iso);
+}
+
+/**
  * Entrada del ciclo temático para una fecha civil. No es aleatoria: si ese día se celebra una fiesta
  * móvil con entrada propia (`@id`, p. ej. Cristo Rey o el Jueves Santo) se usa esa; si no, la de `MM-DD`
- * (que ya trae las fiestas de fecha fija: Guadalupe, Navidad…). Con varios paquetes, el primero instalado.
+ * (que ya trae las fiestas de fecha fija: Guadalupe, Navidad…; ver `cycleKeyOf` si la fiesta se traslada).
+ * Con varios paquetes, el primero instalado.
  */
 export async function getDailyEntry(db: AppDb, iso: string, options: LiturgyOptions = {}): Promise<{ entry: DailyEntry; packId: string; status: 'draft' | 'reviewed'; packTitle: string } | null> {
   const metas = await db.dailyMeta.toArray();
@@ -67,7 +116,7 @@ export async function getDailyEntry(db: AppDb, iso: string, options: LiturgyOpti
   metas.sort((a, b) => order.indexOf(a.packId) - order.indexOf(b.packId));
   const feast = feastKeyOf(iso, options);
   for (const m of metas) {
-    const row = (feast ? await db.dailyEntries.get([m.packId, feast]) : undefined) ?? (await db.dailyEntries.get([m.packId, mmdd(iso)]));
+    const row = (feast ? await db.dailyEntries.get([m.packId, feast]) : undefined) ?? (await db.dailyEntries.get([m.packId, cycleKeyOf(iso, options)]));
     if (row) {
       const { packId: _p, ...entry } = row;
       return { entry, packId: m.packId, status: m.status, packTitle: m.title };

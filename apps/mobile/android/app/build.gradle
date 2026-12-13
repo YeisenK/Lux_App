@@ -22,6 +22,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode versionInfo.versionCode as Integer
         versionName versionInfo.versionName
+        // Receptor de Chromecast (consola de Google Cast; URL https://yeisen.dev/lux/cast/). No es secreto.
+        resValue "string", "cast_app_id", (System.getenv('CAST_APP_ID') ?: 'E32D2182')
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -60,6 +62,9 @@ dependencies {
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // Chromecast nativo (LuxCastPlugin): la WebView no tiene Cast
+    implementation "com.google.android.gms:play-services-cast-framework:22.1.0"
+    implementation "androidx.mediarouter:mediarouter:1.7.0"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"

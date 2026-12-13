@@ -48,3 +48,6 @@
 -keep class org.apache.cordova.** { *; }
 -dontwarn com.getcapacitor.**
 -dontwarn org.apache.cordova.**
+
+# Chromecast: la clase de opciones se nombra en el manifiesto (meta-data), R8 no la ve
+-keep class io.github.yeisenk.lux.CastOptionsProvider { *; }

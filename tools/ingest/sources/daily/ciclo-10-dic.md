@@ -1361,22 +1361,22 @@ Señor Jesús, que tú crezcas y yo disminuya. Libérame del afán de protagonis
 
 ## 12-12 · Nuestra Señora de Guadalupe
 - Tema: La alegría que viene: Juan Bautista y Guadalupe
-- Cita: Is 66,12-13
-- Relacionadas: Sal 131,2; Jn 19,26-27
+- Cita: Ap 12,1-2
+- Relacionadas: Lc 1,46-48; Jn 19,26-27
 
 ### Contexto
-Es el final del libro de Isaías, que anuncia la restauración de Jerusalén tras el destierro. Dios promete paz y prosperidad a su pueblo con imágenes de consuelo. Estos versículos emplean la ternura de una madre para describirlo.
+El Apocalipsis narra visiones que revelan la lucha entre Dios y el mal y la victoria final de Cristo. En el capítulo 12 aparece en el cielo una gran señal: una mujer a punto de dar a luz. La tradición de la Iglesia ha visto en ella a María, la madre del Mesías, y también al pueblo de Dios.
 
 ### Reflexión
-Dios compara su consuelo con el de una madre que lleva en brazos a su hijo y lo acaricia sobre sus rodillas. Es una de las imágenes más tiernas del Antiguo Testamento. La devoción a Nuestra Señora de Guadalupe, tan querida en tantos pueblos de América, expresa esa misma experiencia: sentirse acogido en el regazo de una madre que no abandona. María no sustituye a Dios, sino que hace visible su ternura. Lleva a María lo que te aflige, con la confianza con que un niño se acerca a su madre, y pídele que te acompañe hasta Jesús.
+Una mujer vestida de sol, con la luna bajo los pies y una corona de doce estrellas, que espera un hijo. Así describe Juan la gran señal del cielo, y así la reconocieron muchos en la imagen que quedó en la tilma de Juan Diego: María, con el sol detrás, la luna a sus pies, el manto lleno de estrellas y la cinta que muchos entienden como signo de que espera un hijo. No viene a imponerse, sino a traer a Jesús en su seno a un pueblo herido. Tampoco ocupa el lugar de Dios: su grandeza es llevar dentro al Salvador. Lleva hoy a María lo que te aflige, como un hijo, y pídele que te acerque a Jesús.
 
 ### Para meditar
-1. ¿Qué necesitas que te consuelen hoy como a un niño?
-2. ¿Cómo vives tu relación con María?
-3. ¿A quién puedes dar un consuelo tierno y sin juicios?
+1. ¿Qué te dice que María se presente esperando a su Hijo?
+2. ¿Qué le confías hoy a la Virgen de Guadalupe?
+3. ¿A quién puedes llevar a Jesús, como ella?
 
 ### Oración
-Santa María de Guadalupe, madre de los que sufren, acógeme en tu regazo. Consuélame en mis penas y llévame siempre hacia tu Hijo. Que tu ternura sea para mí signo de la de Dios, y que sepa ofrecerla a mis hermanos. Amén.
+Señor, que nos diste en María de Guadalupe una madre llena de ternura, gracias por esta señal de tu amor. Por su intercesión, acoge mis penas y las de mi pueblo. Que, como ella, lleve a Jesús a los que sufren y haga lo que él me diga. Amén.
 
 ## 12-13 · Alégrate, hija de Sión
 - Tema: La alegría que viene: Juan Bautista y Guadalupe
@@ -1588,42 +1588,42 @@ Mateo explica que todo esto sucede para que se cumpla lo que dijo el Señor por 
 Oh Emmanuel, Dios con nosotros, esperanza de las naciones, ven a salvarnos. Haz que descubra tu presencia en cada momento y que no tema la soledad. Quédate conmigo y enséñame a acompañar a quienes están solos. Amén.
 
 ## 12-24 · Nochebuena
-- Tema: «Oh» de Adviento: el Mesías esperado
-- Cita: Lc 1,68-71
-- Relacionadas: Sal 132,11-12; 2 S 7,12-13
-
-### Contexto
-Es la primera parte del Benedictus, el canto de Zacarías tras el nacimiento de Juan. Después de bendecir a Dios, enumera lo que hace por su pueblo. Habla de Dios que visita, redime y suscita un poderoso salvador en la casa de David.
-
-### Reflexión
-Zacarías empieza bendiciendo al Señor, Dios de Israel, porque ha visitado a su pueblo y lo ha redimido. Y habla de un poderoso salvador de la casa de David, tal como lo anunciaron los profetas. Es una síntesis de la espera de siglos, y esa espera está por cumplirse esta noche. Aprende de Zacarías, que pasó meses en silencio, a bendecir antes de pedir. En esta víspera, entre preparativos y prisas, puedes reservar un momento de calma para dar gracias. Dios ha visitado a su pueblo, y se prepara a hacerlo del modo más sencillo. Que tu mesa, tu casa y tu corazón estén listos para recibirlo.
-
-### Para meditar
-1. ¿Qué silencio necesitas esta noche para recibir al Señor?
-2. ¿Qué bendición quieres expresar a Dios por este año?
-3. ¿A quién puedes llevar un gesto de paz antes de la cena?
-
-### Oración
-Bendito seas, Señor, Dios de Israel, que visitas y redimes a tu pueblo. Esta noche prepara mi corazón para recibir al Salvador. Que mi casa sea acogedora, mi mesa fraterna y mi alma agradecida. Ven, Señor Jesús. Amén.
-
-## 12-25 · Natividad del Señor
 - Tema: Navidad: el Verbo se hizo carne
 - Cita: Lc 2,8-14
-- Relacionadas: Is 9,6; Tt 2,11
+- Relacionadas: Is 9,2; Tt 2,11
 
 ### Contexto
-Lucas ha narrado el censo y el nacimiento de Jesús en Belén. Ahora el relato se dirige a unos pastores que velan en el campo. A ellos llega primero el anuncio del ángel y el canto de la multitud celeste.
+Lucas ha narrado el censo y el nacimiento de Jesús en Belén. Ahora el relato se dirige a unos pastores que velan de noche en el campo. A ellos llega primero el anuncio del ángel y el canto de la multitud celeste.
 
 ### Reflexión
-La noticia más importante de la historia no llega a los poderosos, sino a unos pastores que guardaban rebaños de noche. El ángel los tranquiliza y les anuncia una gran alegría para todo el pueblo: ha nacido el Salvador, que es el Mesías, el Señor. La señal es desconcertante: un niño envuelto en pañales y acostado en un pesebre. Dios elige lo pequeño y lo frágil para hacerse cercano. Después, el cielo canta gloria a Dios y paz a los hombres que ama. Detente ante esa imagen y deja que te hable de la ternura de Dios, que no impone sino que se ofrece desde la pobreza.
+La noticia más importante de la historia no llega a los poderosos, sino a unos pastores que guardaban sus rebaños de noche. El ángel los tranquiliza y les anuncia una gran alegría para todo el pueblo: ha nacido el Salvador, que es el Mesías, el Señor. La señal es desconcertante: un niño envuelto en pañales y acostado en un pesebre. Dios elige lo pequeño y lo frágil para hacerse cercano. Después, el cielo canta gloria a Dios y paz a los hombres que ama. Esta noche, entre la cena y los preparativos, detente ante esa imagen y deja que te hable de la ternura de Dios, que no se impone sino que se ofrece desde la pobreza.
 
 ### Para meditar
 1. ¿Qué te dice que Dios nazca como un niño pobre?
 2. ¿Qué miedo necesitas que el «no teman» del ángel calme?
-3. ¿Cómo compartes hoy la alegría de esta noticia?
+3. ¿Cómo puedes compartir esta noche la alegría de esta noticia?
 
 ### Oración
-Señor Jesús, tú naces pobre y pequeño para estar cerca de mí. Que mi corazón sea un pesebre acogedor. Dame la alegría de los pastores y la paz que cantan los ángeles. Que esta Navidad nos haga más humanos y más hermanos. Amén.
+Señor Jesús, esta noche naces pobre y pequeño para estar cerca de mí. Que mi corazón sea un pesebre acogedor. Dame la alegría de los pastores y la paz que cantan los ángeles. Que esta Nochebuena nos haga más humanos y más hermanos. Amén.
+
+## 12-25 · Natividad del Señor
+- Tema: Navidad: nos ha nacido un Rey
+- Cita: Is 9,6-7
+- Relacionadas: Lc 2,10-11; Mt 2,2
+
+### Contexto
+Isaías habla en una época de guerra y de miedo. Después de anunciar una gran luz para el pueblo que caminaba en tinieblas, explica de dónde vendrá: del nacimiento de un niño de la familia de David. La Iglesia proclama este pasaje en la Misa de medianoche de Navidad.
+
+### Reflexión
+Para librar a su pueblo, Dios no manda un ejército: le da un niño. Isaías lo llama Admirable Consejero, Dios Poderoso, Padre Eterno, Príncipe de Paz, y anuncia que reinará sobre el trono de David sin fin. Hoy celebramos que esa promesa se ha cumplido en Belén. El Rey que nos ha nacido no lleva corona, sino pañales; su trono es un pesebre y su poder es el amor que se hace pequeño para que nadie tenga miedo de acercarse. Los magos vendrán preguntando por el Rey que ha nacido. Tú ya sabes dónde está. Hoy puedes arrodillarte ante él, dejar que reine en tu casa y llevar su paz a los tuyos.
+
+### Para meditar
+1. ¿Qué significa para ti que Dios venga como un niño?
+2. ¿Dejas que Jesús reine de verdad en tu vida?
+3. ¿Dónde hace falta hoy su paz en tu familia?
+
+### Oración
+Señor Jesús, Rey nacido en Belén, te adoro en la pobreza del pesebre. Tú eres el Príncipe de la Paz: reina en mi corazón y en mi casa. Que la alegría de tu nacimiento llegue a todos, y especialmente a los que pasan esta Navidad solos o tristes. Amén.
 
 ## 12-26 · San Esteban
 - Tema: Navidad: el Verbo se hizo carne

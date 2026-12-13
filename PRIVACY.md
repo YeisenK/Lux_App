@@ -11,7 +11,7 @@
 - **No hay anuncios, ni analítica, ni rastreadores.**
 - Todo lo que generas (marcadores, historial de lectura, posición, ajustes, diario, rutinas, paquetes de contenido descargados) se guarda **únicamente en tu dispositivo**, en el almacenamiento local de la aplicación. No tenemos acceso a esos datos.
 - Los **avisos** (versículo, oración, rutinas, liturgia, aniversarios de tus difuntos) son notificaciones **locales** programadas en tu teléfono; no pasan por ningún servidor. Android te pide permiso para mostrarlas y puedes negarlo o desactivarlas. Los avisos de aniversarios no muestran el nombre en la pantalla de bloqueo salvo que lo actives.
-- **En la tele**: al transmitir un rezo a Chromecast desde la web (Chrome), el texto del paso, el nombre que hayas escrito en ese rezo y la voz viajan de tu navegador al televisor por tu red; Google Cast carga el receptor de Lux desde yeisen.dev. La app Android no transmite.
+- **En la tele**: al transmitir un rezo a Chromecast (desde la app o desde la web en Chrome), el texto del paso, el nombre que hayas escrito en ese rezo y la voz viajan de tu dispositivo al televisor por tu red; el televisor carga el receptor de Lux, las imágenes y la voz desde yeisen.dev. En la app, Chromecast usa el SDK de Google Cast de los servicios de Google Play.
 - Los **libros que importas** (EPUB, PDF, texto…) se leen y guardan solo en tu dispositivo; nunca se suben, tampoco con cuenta.
 - El widget «Versículo del día» muestra texto guardado en tu dispositivo y no hace peticiones de red.
 - La aplicación hace **peticiones de descarga** a los repositorios de contenido que elijas (por defecto `github.com/YeisenK/Lux_App`, servido por GitHub). No contienen datos personales, pero esos servidores pueden registrar tu dirección IP y los datos técnicos habituales de la conexión según sus propias políticas.
@@ -51,7 +51,7 @@ Contacto: abre una incidencia en https://github.com/YeisenK/Lux_App/issues
 - **No ads, no analytics, no trackers.**
 - Everything you create (bookmarks, reading history, position, settings, journal, routines, downloaded content packs) is stored **only on your device**. We have no access to it.
 - **Reminders** (including anniversaries of your deceased) are **local** notifications scheduled on your phone; they go through no server. Anniversary reminders don't show the name on the lock screen unless you turn that on.
-- **On the TV**: when you cast a prayer to Chromecast from the web (Chrome), the step text, any name you entered for that prayer and the voice travel from your browser to the TV over your network; Google Cast loads Lux's receiver from yeisen.dev. The Android app does not cast.
+- **On the TV**: when you cast a prayer to Chromecast (from the app or from the web in Chrome), the step text, any name you entered for that prayer and the voice travel from your device to the TV over your network; the TV loads Lux's receiver, images and voice from yeisen.dev. In the app, Chromecast uses the Google Cast SDK from Google Play services.
 - **Books you import** (EPUB, PDF, text…) stay on your device; they are never uploaded, not even with an account.
 - The "Verse of the day" widget makes no network requests.
 - The app makes **download requests** to the content repositories you choose (by default `github.com/YeisenK/Lux_App`, served by GitHub). They carry no personal data, but those servers may log your IP address under their own policies.

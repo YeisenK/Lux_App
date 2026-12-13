@@ -738,23 +738,24 @@ El texto dice que el Señor hablaba con Moisés como quien habla con su amigo. E
 ### Oración
 Señor, amigo de Moisés, quiero hablar contigo sin prisas. Que tu presencia vaya conmigo en lo que me espera y me dé descanso. Enséñame a pasar tiempo contigo y no solo a pedirte cosas. Amén.
 
-## 02-11 · Me ha vestido de salvación
-- Tema: Los Mandamientos, camino de libertad
-- Cita: Is 61,10-11
-- Relacionadas: Lc 1,28; Ap 21,2
+## 02-11 · Nuestra Señora de Lourdes
+- Tema: María, salud de los enfermos
+- Cita: Is 66,12-13
+- Relacionadas: Lc 1,48; St 5,14-15
 
 ### Contexto
-Isaías habla en nombre de un pueblo que celebra la liberación tras el destierro. Poco antes ha anunciado la buena noticia para los pobres. En este tramo el profeta prorrumpe en una alegría de fiesta de bodas. La tradición cristiana ha aplicado estas palabras a María.
+Es el final del libro de Isaías, que anuncia la restauración de Jerusalén tras el destierro. Dios promete paz y consuelo a su pueblo con la imagen de una madre. La Iglesia lee este pasaje en la memoria de Nuestra Señora de Lourdes.
 
 ### Reflexión
-Este canto de alegría puede ponerse hoy en boca de María, la Virgen de Lourdes. La imagen es de fiesta: un novio con sus mejores galas, una novia con sus joyas. Pero la alegría no viene de lo que uno se ha puesto, sino de lo que Dios le ha puesto: vestiduras de salvación y manto de justicia. Lourdes evoca peregrinos, enfermos y personas que llegan con una carga. A todos se les ofrece lo mismo: dejarse vestir de nuevo por Dios y recibir un traje que no se compra ni se gana. Quizá hoy necesites quitarte algo, un rencor, un fracaso, una etiqueta que te pusieron, para que sea él quien te vista.
+Dios se compara con una madre que lleva a su hijo en brazos y lo consuela sobre sus rodillas. En 1858, en una gruta de Lourdes, la Virgen se apareció a Bernardita, una muchacha pobre y de salud frágil, y se presentó como la Inmaculada Concepción. Desde entonces, millones de peregrinos, muchos de ellos enfermos, acuden allí a rezar, a lavarse en el agua de la fuente y a pedir consuelo. Por eso este día es también la Jornada Mundial del Enfermo. María no sustituye a Dios, sino que hace visible su ternura. Hoy puedes rezar por los enfermos que conoces y hacerles una visita o una llamada.
 
 ### Para meditar
-1. ¿Qué etiqueta o carga necesitas dejar para que Dios te vista de nuevo?
-2. ¿Por qué enfermo o cansado quieres rezar hoy?
+1. ¿Qué enfermo de tu entorno necesita hoy tu cercanía?
+2. ¿Dejas que Dios te consuele en tus propias heridas?
+3. ¿Cómo vives la enfermedad, la tuya o la de los tuyos?
 
 ### Oración
-Dios mío, tú vistes a tu pueblo de salvación y lo llenas de alegría. Con María, que se alegró en ti, te pido por los enfermos y por quienes llevan una carga pesada. Renueva también mi corazón y hazme signo de tu consuelo. Amén.
+Dios de todo consuelo, que en Lourdes nos mostraste la ternura de la Virgen María, mira a todos los enfermos. Alivia sus dolores, dales paciencia y esperanza, y sostén a quienes los cuidan. Por intercesión de Nuestra Señora de Lourdes, haz que sepa acompañar a los que sufren. Amén.
 
 ## 02-12 · Te saqué de la esclavitud
 - Tema: Los Mandamientos, camino de libertad
@@ -1637,4 +1638,3 @@ El «hágase» de María tiene una raíz más honda en las palabras que la carta
 
 ### Oración
 Padre, tu Hijo entró en el mundo diciendo que venía a cumplir tu voluntad, y María lo acogió con su sí. Une mi respuesta a la suya. Dame un corazón disponible, que no ponga condiciones y se fíe de ti aunque no entienda todo. Amén.
-

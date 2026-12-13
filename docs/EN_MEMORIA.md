@@ -86,13 +86,14 @@ Hay tres caminos, en los rezos guiados y en el Rosario (también el de velorio):
    - **Teclas:** Intro, espacio y ← → avanzan o retroceden; ↑ ↓ (o avanzar y retroceder página) recorren un texto largo. Funcionan con teclado o mando. Si el foco está en un botón, Intro activa solo ese botón. Los textos de más de 600 caracteres usan una letra algo menor (`.tv-long`).
 2. **Chromecast** (botón «Transmitir»). Usa Google Cast (`lib/cast/cast.ts`, emisor web) y el receptor `public/cast/index.html` (se sirve en `/lux/cast/`).
    - **En la tele:** se ve el paso y, si hay voz elegida, la tele reproduce el audio. Descarga el paquete de voz del mismo sitio y avisa al teléfono al acabar cada clip, para avanzar solo.
-   - **Dónde funciona:** en Chrome de escritorio y de Android. No en el APK, porque la WebView no tiene Cast.
-3. **Sin nada más:** «Enviar» de Chrome, o «Enviar pantalla» o «Duplicar pantalla» de Android, más el modo TV. La ayuda «¿Cómo verlo en la tele?» lo explica.
+   - **Dónde funciona:** en Chrome de escritorio y de Android (emisor web) y en el APK desde la 0.11.0 con el plugin nativo `LuxCast` (`apps/mobile/android/.../LuxCastPlugin.java`, SDK `play-services-cast-framework` + `mediarouter`; la WebView no tiene Cast). El plugin abre el selector de dispositivos de Android y pasa los mismos mensajes JSON; `cast.ts` lo elige si corre en la app. Desde el APK, las imágenes y la voz se le pasan a la tele con URLs de `https://yeisen.dev/lux/` (`castAssetUrl`, `castPackUrl`), porque la tele no puede abrir `https://localhost/`.
+   - **Id del receptor en el APK:** recurso `cast_app_id`, que Gradle toma de la variable de entorno `CAST_APP_ID` o, si no está, del id actual (`E32D2182`, en `app/build.gradle`). Sin Google Play Services, el botón no aparece.
+3. **Sin nada más:** «Transmitir…» del menú de Chrome, o «Transmitir pantalla» / «Smart View» de Android, más el modo TV. La ayuda «¿Cómo verlo en la tele?» lo explica.
 
 ### Activar Chromecast (una vez)
 
 1. Registrarse en la consola de Google Cast SDK (https://cast.google.com/publish), con un pago único de 5 USD.
-2. «Add new application» › «Custom Receiver», con la URL `https://yeisen.dev/lux/cast/`.
+2. «Add new application» › «Custom Receiver», con la URL exacta `https://yeisen.dev/lux/cast/` (sin nada después de la barra final).
 3. Copiar el *Application ID* y guardarlo en el repositorio como variable o como secreto (Settings › Secrets and variables › Actions) con el nombre `CAST_APP_ID`. No es un dato sensible: acaba visible en la web. El despliegue lo pasa como `NEXT_PUBLIC_CAST_APP_ID`. Sin él no aparece el botón «Transmitir».
 4. **Mientras la aplicación no esté publicada,** solo la ven los Chromecast registrados como dispositivos de prueba en la consola, con su número de serie. Publicarla la abre a todos.
 

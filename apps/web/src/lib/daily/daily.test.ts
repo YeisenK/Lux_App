@@ -5,7 +5,7 @@ import { AppDb } from '../db';
 import { importBackup, exportBackup } from '../backup';
 import { installPack, removePack } from '../packs/install';
 import { entryFor, testBible, testDaily, testHebrew, testVulgateBible } from '@/test/fixtures';
-import { feastKeyOf, firstWords, getDailyEntry, loadDailyVerse, pickCandidates } from './select';
+import { cycleKeyOf, feastKeyOf, firstWords, getDailyEntry, loadDailyVerse, pickCandidates } from './select';
 import { isFavorite, listFavorites, listSeen, recordSeen, toggleFavorite } from './store';
 import { getParallel, getPassage, listVersions } from '../queries';
 import { versionSwitchHref } from '../links';
@@ -63,6 +63,18 @@ describe('selección del versículo (determinista, no aleatoria)', () => {
     expect((await getDailyEntry(db, '2026-04-02'))?.entry.title).toBe('Jueves Santo');
     // Sin entrada propia de la fiesta (Navidad no tiene «@»): la del día
     expect((await getDailyEntry(db, '2026-01-01'))?.entry.title).toBe('Prueba uno');
+  });
+  it('fiestas trasladadas: se intercambian la entrada de la fiesta y la del día al que pasa', () => {
+    // Epifanía en México 2027: domingo 3 de enero
+    expect(cycleKeyOf('2027-01-03', { calendar: 'mx' })).toBe('01-06');
+    expect(cycleKeyOf('2027-01-06', { calendar: 'mx' })).toBe('01-03');
+    // Calendario general: Epifanía el 6, sin cambios
+    expect(cycleKeyOf('2027-01-06', { calendar: 'general' })).toBe('01-06');
+    // Anunciación 2027 (25-03 es Jueves Santo) → 5 de abril
+    expect(cycleKeyOf('2027-04-05', { calendar: 'mx' })).toBe('03-25');
+    // Días normales
+    expect(cycleKeyOf('2027-02-14', { calendar: 'mx' })).toBe('02-14');
+    expect(cycleKeyOf('2028-02-29', {})).toBe('02-29');
   });
   it('feastKeyOf da el id de la celebración del día', () => {
     expect(feastKeyOf('2026-12-12', { calendar: 'mx' })).toBe('@guadalupe');
