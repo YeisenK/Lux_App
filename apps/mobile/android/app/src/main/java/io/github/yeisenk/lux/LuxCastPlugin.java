@@ -73,8 +73,10 @@ public class LuxCastPlugin extends Plugin {
         int s = cast == null ? CastState.NO_DEVICES_AVAILABLE : cast.getCastState();
         CastSession cur = cast == null ? null : cast.getSessionManager().getCurrentCastSession();
         boolean connected = s == CastState.CONNECTED && cur != null;
-        o.put("supported", cast != null);
-        o.put("available", s != CastState.NO_DEVICES_AVAILABLE);
+        boolean ok = cast != null || supported();
+        o.put("supported", ok);
+        // Antes de arrancar el SDK no se sabe si hay teles: se ofrece el botón y el selector lo dirá.
+        o.put("available", cast == null ? ok : s != CastState.NO_DEVICES_AVAILABLE);
         o.put("connected", connected);
         CastDevice dev = connected ? cur.getCastDevice() : null;
         o.put("device", dev != null ? dev.getFriendlyName() : null);
@@ -85,37 +87,46 @@ public class LuxCastPlugin extends Plugin {
         notifyListeners("state", state(), true);
     }
 
+    /** ¿Puede transmitir este teléfono? (Google Play Services y id de receptor). No arranca el SDK de Cast. */
+    private boolean supported() {
+        try {
+            return GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(getContext()) == ConnectionResult.SUCCESS
+                && !getContext().getString(R.string.cast_app_id).isEmpty();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Arranca el SDK de Cast (descubrimiento y sus registros de uso anónimos para Google) solo cuando la persona
+     * pulsa «Transmitir»: quien no usa Chromecast no envía nada.
+     */
+    private boolean ensureCast() {
+        if (cast != null) return true;
+        try {
+            cast = CastContext.getSharedInstance(getContext());
+        } catch (Exception e) {
+            cast = null;
+            return false;
+        }
+        cast.addCastStateListener(stateListener);
+        SessionManager sm = cast.getSessionManager();
+        sm.addSessionManagerListener(sessionListener, CastSession.class);
+        CastSession cur = sm.getCurrentCastSession();
+        if (cur != null && cur.isConnected()) attach(cur);
+        return true;
+    }
+
     @PluginMethod
     public void init(PluginCall call) {
-        getActivity().runOnUiThread(() -> {
-            if (cast == null) {
-                try {
-                    int gms = GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(getContext());
-                    if (gms != ConnectionResult.SUCCESS || getContext().getString(R.string.cast_app_id).isEmpty()) {
-                        call.resolve(state());
-                        return;
-                    }
-                    cast = CastContext.getSharedInstance(getContext());
-                } catch (Exception e) {
-                    cast = null;
-                }
-                if (cast != null) {
-                    cast.addCastStateListener(stateListener);
-                    SessionManager sm = cast.getSessionManager();
-                    sm.addSessionManagerListener(sessionListener, CastSession.class);
-                    CastSession cur = sm.getCurrentCastSession();
-                    if (cur != null && cur.isConnected()) attach(cur);
-                }
-            }
-            call.resolve(state());
-        });
+        getActivity().runOnUiThread(() -> call.resolve(state()));
     }
 
     /** Abre el selector de dispositivos de Android; la sesión llega por el evento «state». */
     @PluginMethod
     public void start(PluginCall call) {
-        if (cast == null) { call.reject("Cast no disponible"); return; }
         getActivity().runOnUiThread(() -> {
+            if (!supported() || !ensureCast()) { call.reject("Cast no disponible"); return; }
             try {
                 MediaRouteSelector selector = cast.getMergedSelector();
                 if (selector == null) { call.reject("Sin selector de Cast"); return; }

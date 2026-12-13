@@ -1,6 +1,13 @@
 # Google Play: Seguridad de los datos, clasificación y público
 
-Última actualización: 2026-12-12 (v0.11.0, versión 14). Respecto a la 0.9/0.10 **no hay que cambiar nada en el formulario**: no hay permisos nuevos ni tipos de datos nuevos; lo nuevo que se sincroniza (santos y lista «En memoria») cae en «Otro contenido generado por el usuario», ya declarado. Chromecast (SDK de Google Cast) solo envía a la tele de la propia red lo que se está rezando; no se recopila nada. Revisa en Play Console si el SDK añade permisos de red (ver docs/ANDROID.md).
+Última actualización: 2026-12-13 (v0.11.0, versión 14).
+
+**Cambios de la 0.11.0 en el formulario:**
+- Lo nuevo que se sincroniza (santos y lista «En memoria») cae en «Otro contenido generado por el usuario», ya declarado.
+- **Chromecast nativo (SDK de Google Cast, `play-services-cast-framework`)**: según Google ([divulgación del SDK](https://developers.google.com/cast/docs/android_sender/data_disclosure)) el SDK envía a Google, cifrados y anónimos, registros de su uso (descubrimiento, sesiones, información del dispositivo y de la app) para medir adopción y rendimiento y detectar fallos; no los comparte con terceros y no se pueden desactivar. En Lux solo se activa al tocar «Transmitir». Lo prudente es declarar, como **Recopilados** (no compartidos, cifrados en tránsito, **opcionales**):
+  - *Actividad en la app › Interacciones con la app*: añadir la finalidad **Análisis** (ya estaba declarada para la sincronización).
+  - *Información y rendimiento de la app › Diagnósticos*: finalidad **Análisis**.
+- Permisos nuevos en el APK: solo `ACCESS_NETWORK_STATE` (del SDK de Cast). `FOREGROUND_SERVICE` se quita (servicio de reconexión desactivado).
 
 ## Formulario «Seguridad de los datos» (Play Console > Contenido de la aplicación)
 
@@ -24,14 +31,14 @@ Desde la 0.9.0 la app ofrece **cuenta opcional** (correo + contraseña) para sin
 | Información personal | **ID de usuario** | Id interno de la cuenta |
 | Mensajes (o «Otro contenido generado por el usuario») | **Otro contenido generado por el usuario** | Diario, notas, subrayados, marcadores y colecciones sincronizados; desde la 0.11, también tus santos (con el motivo que escribas) y la lista «En memoria» (nombre de tus difuntos, parentesco, fecha y nota) |
 | Actividad en la app | **Interacciones con la app** / **Otras acciones** | Historial y posición de lectura, rutinas, progreso de novenas y rosarios, favoritos |
-| Información y rendimiento de la app | — | **No** (sin registros de fallos ni diagnósticos) |
+| Información y rendimiento de la app | **Diagnósticos** (desde la 0.11.0) | Solo los registros anónimos del SDK de Google Cast al usar Chromecast desde la app; Lux no tiene registros de fallos propios |
 | Identificadores de dispositivo u otros | **Opcional declararlo**: la IP y el user agent de cada sesión se guardan para mostrar las sesiones activas y frenar abusos. Lo prudente es marcar *Identificadores de dispositivo u otros* con finalidad **Prevención de fraudes, seguridad y cumplimiento**. |
 
 Ubicación: **no se declara**. La app pide solo ubicación **aproximada** (`ACCESS_COARSE_LOCATION`) cuando pulsas «Cerca de mí» en Santuarios; se usa en el dispositivo para ordenar por distancia y no se envía a ningún servidor. No usa ubicación precisa ni en segundo plano.
 
 No se recogen: ubicación, contactos, fotos, audio, archivos (los libros importados no se suben), datos financieros ni de salud.
 
-Justificación del resto: sin cuenta, todo sigue solo en el dispositivo (IndexedDB del WebView). No hay SDK de analítica, publicidad ni fallos. Las descargas de contenido van a GitHub u otros repositorios que el usuario añada. Permisos declarados: `INTERNET` y `POST_NOTIFICATIONS` (más `RECEIVE_BOOT_COMPLETED` y `WAKE_LOCK` del plugin de notificaciones locales; sin alarmas exactas).
+Justificación del resto: sin cuenta, todo sigue solo en el dispositivo (IndexedDB del WebView). No hay SDK de analítica, publicidad ni fallos propios; el SDK de Google Cast (solo al usar Chromecast) envía sus registros anónimos a Google, como se explica arriba. Las descargas de contenido van a GitHub u otros repositorios que el usuario añada. Permisos declarados: `INTERNET`, `ACCESS_NETWORK_STATE` (SDK de Cast) y `POST_NOTIFICATIONS` (más `RECEIVE_BOOT_COMPLETED` y `WAKE_LOCK` del plugin de notificaciones locales; sin alarmas exactas).
 
 ## Otras declaraciones de contenido
 

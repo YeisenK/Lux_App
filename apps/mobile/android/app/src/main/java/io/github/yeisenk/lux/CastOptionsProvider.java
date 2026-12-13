@@ -13,6 +13,8 @@ public class CastOptionsProvider implements OptionsProvider {
         return new CastOptions.Builder()
             .setReceiverApplicationId(context.getString(R.string.cast_app_id))
             .setStopReceiverApplicationWhenEndingSession(true)
+            // Sin servicio de reconexión en primer plano (no hace falta y añadiría FOREGROUND_SERVICE)
+            .setEnableReconnectionService(false)
             .build();
     }
 

@@ -8,10 +8,10 @@
 
 ### Sin cuenta
 
-- **No hay anuncios, ni analítica, ni rastreadores.**
+- **No hay anuncios, ni analítica, ni rastreadores.** La única excepción es opcional: si transmites a Chromecast desde la app, el SDK de Google Cast envía a Google registros anónimos de su propio uso (ver «En la tele»).
 - Todo lo que generas (marcadores, historial de lectura, posición, ajustes, diario, rutinas, paquetes de contenido descargados) se guarda **únicamente en tu dispositivo**, en el almacenamiento local de la aplicación. No tenemos acceso a esos datos.
 - Los **avisos** (versículo, oración, rutinas, liturgia, aniversarios de tus difuntos) son notificaciones **locales** programadas en tu teléfono; no pasan por ningún servidor. Android te pide permiso para mostrarlas y puedes negarlo o desactivarlas. Los avisos de aniversarios no muestran el nombre en la pantalla de bloqueo salvo que lo actives.
-- **En la tele**: al transmitir un rezo a Chromecast (desde la app o desde la web en Chrome), el texto del paso, el nombre que hayas escrito en ese rezo y la voz viajan de tu dispositivo al televisor por tu red; el televisor carga el receptor de Lux, las imágenes y la voz desde yeisen.dev. En la app, Chromecast usa el SDK de Google Cast de los servicios de Google Play.
+- **En la tele**: al transmitir un rezo a Chromecast (desde la app o desde la web en Chrome), el texto del paso, el nombre que hayas escrito en ese rezo y la voz viajan de tu dispositivo al televisor por tu red; el televisor carga el receptor de Lux, las imágenes y la voz desde yeisen.dev. En la app, Chromecast usa el SDK de Google Cast de los servicios de Google Play, que solo se activa cuando tocas «Transmitir». Según Google, ese SDK envía a Google, cifrados, registros anónimos de descubrimiento de dispositivos, sesiones e información del teléfono y de la app, para medir y mejorar Cast; no llevan identificadores que te identifiquen, no se comparten con terceros, se guardan poco tiempo y no se pueden desactivar ni borrar ([detalle](https://developers.google.com/cast/docs/android_sender/data_disclosure)). Si no quieres enviarlos, usa la duplicación de pantalla de Android en lugar de «Transmitir».
 - Los **libros que importas** (EPUB, PDF, texto…) se leen y guardan solo en tu dispositivo; nunca se suben, tampoco con cuenta.
 - El widget «Versículo del día» muestra texto guardado en tu dispositivo y no hace peticiones de red.
 - La aplicación hace **peticiones de descarga** a los repositorios de contenido que elijas (por defecto `github.com/YeisenK/Lux_App`, servido por GitHub). No contienen datos personales, pero esos servidores pueden registrar tu dirección IP y los datos técnicos habituales de la conexión según sus propias políticas.
@@ -48,10 +48,10 @@ Contacto: abre una incidencia en https://github.com/YeisenK/Lux_App/issues
 
 ### Without an account
 
-- **No ads, no analytics, no trackers.**
+- **No ads, no analytics, no trackers.** The only, optional, exception: if you cast to Chromecast from the app, the Google Cast SDK sends Google anonymous logs about its own use (see «On the TV»).
 - Everything you create (bookmarks, reading history, position, settings, journal, routines, downloaded content packs) is stored **only on your device**. We have no access to it.
 - **Reminders** (including anniversaries of your deceased) are **local** notifications scheduled on your phone; they go through no server. Anniversary reminders don't show the name on the lock screen unless you turn that on.
-- **On the TV**: when you cast a prayer to Chromecast (from the app or from the web in Chrome), the step text, any name you entered for that prayer and the voice travel from your device to the TV over your network; the TV loads Lux's receiver, images and voice from yeisen.dev. In the app, Chromecast uses the Google Cast SDK from Google Play services.
+- **On the TV**: when you cast a prayer to Chromecast (from the app or from the web in Chrome), the step text, any name you entered for that prayer and the voice travel from your device to the TV over your network; the TV loads Lux's receiver, images and voice from yeisen.dev. In the app, Chromecast uses the Google Cast SDK from Google Play services, which only starts when you tap «Cast». According to Google, that SDK sends Google encrypted, anonymous logs of device discovery, sessions and phone and app information to measure and improve Cast; they carry no identifiers that identify you, are not shared with third parties, are kept briefly and cannot be turned off or deleted ([details](https://developers.google.com/cast/docs/android_sender/data_disclosure)). To avoid them, use Android screen mirroring instead of «Cast».
 - **Books you import** (EPUB, PDF, text…) stay on your device; they are never uploaded, not even with an account.
 - The "Verse of the day" widget makes no network requests.
 - The app makes **download requests** to the content repositories you choose (by default `github.com/YeisenK/Lux_App`, served by GitHub). They carry no personal data, but those servers may log your IP address under their own policies.

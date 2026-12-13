@@ -38,7 +38,7 @@ Los textos incluidos o descargables proceden de fuentes de dominio público o de
 PRIVACIDAD Y LIBERTAD
 • Sin registro obligatorio: la cuenta es opcional y solo sirve para sincronizar.
 • Sin anuncios.
-• Sin rastreo ni analítica.
+• Sin rastreo ni analítica. (Si usas Chromecast, el SDK de Google Cast envía a Google datos anónimos de su uso.)
 • Tus marcadores, notas, historial, rutinas y libros importados se guardan solo en tu dispositivo.
 • Los archivos que importas no salen de tu teléfono.
 • La única actividad de red es la descarga opcional de contenido adicional que tú pides, desde repositorios públicos.
